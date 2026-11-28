@@ -11,7 +11,7 @@ import {
 } from '../auth/authPolicy.js';
 import { MIN_PASSWORD_LENGTH } from '../auth/password.js';
 import { MAX_FAILURES, WINDOW_MS } from '../auth/rateLimit.js';
-import { platformNameProblem } from './brandingInput.js';
+import { BRANDING_IMAGES, decodeBrandingImage, platformNameProblem } from './brandingInput.js';
 import { schedulingSettings } from './schedulingPolicy.js';
 import { DATE_FORMATS, FIELD_LABELS, GENERAL_FIELDS, isValidTimeZone, readField, TIME_FORMATS } from './generalInput.js';
 
@@ -39,13 +39,67 @@ export async function getSettings() {
 }
 
 /**
- * Public branding (no sign-in): the platform name only, never any other setting. null when it is
- * not set, or when the stored value does not meet the Branding rules; the web app then shows EduTrack.
+ * Public branding (no sign-in): the platform name and where to load the logo and favicon, never any
+ * other setting. platformName is null when it is not set, or when the stored value does not meet the
+ * Branding rules; the web app then shows EduTrack. logoUrl / faviconUrl are API paths (relative to
+ * /api) with a version that changes when the image changes, or null when no image is set. The
+ * images themselves are not loaded here (only whether they exist), so this stays small.
  */
 export async function getPublicBranding() {
-  const row = await getPrisma().platformSettings.findUnique({ where: { id: 'platform' }, select: { platformName: true } });
+  const [row] = await getPrisma().$queryRaw`
+    SELECT "platformName", "logo" IS NOT NULL AS "hasLogo", "favicon" IS NOT NULL AS "hasFavicon", "updatedAt"
+    FROM "PlatformSettings" WHERE "id" = 'platform'`;
   const name = row?.platformName ?? null;
-  return { platformName: name !== null && !platformNameProblem(name) ? name.trim() : null };
+  const version = row ? row.updatedAt.getTime().toString(36) : '';
+  return {
+    platformName: name !== null && !platformNameProblem(name) ? name.trim() : null,
+    logoUrl: row?.hasLogo ? `/branding/logo?v=${version}` : null,
+    faviconUrl: row?.hasFavicon ? `/branding/favicon?v=${version}` : null,
+  };
+}
+
+/**
+ * The stored logo or favicon as { type, bytes } for GET /api/branding/{logo|favicon}, or null when
+ * none is set or the stored value no longer meets the rules (then nothing is served).
+ */
+export async function getBrandingImage(kind) {
+  const row = await getPrisma().platformSettings.findUnique({ where: { id: 'platform' }, select: { [kind]: true } });
+  const stored = row?.[kind] ?? null;
+  if (stored === null) return null;
+  const image = decodeBrandingImage(kind, stored);
+  return image.problem ? null : image;
+}
+
+/**
+ * Logo or favicon (approved rules): a Super Admin uploads (`image` a data URL checked by
+ * readBrandingImage) or removes (`image` null) it. Each actual change records one BRANDING_UPDATED
+ * event in the same transaction; the image itself is never written to the audit log. Uploading the
+ * same image or removing a missing one changes nothing and records nothing. Returns the new public
+ * branding (with the new image versions).
+ */
+export async function updateBrandingImage(kind, image, user, req) {
+  const { label } = BRANDING_IMAGES[kind];
+  await getPrisma().$transaction(async (tx) => {
+    // The row may not exist yet (e.g. production before any setting is saved).
+    await tx.$executeRaw`INSERT INTO "PlatformSettings" ("id", "updatedAt") VALUES ('platform', now()) ON CONFLICT ("id") DO NOTHING`;
+    await tx.$queryRaw`SELECT "id" FROM "PlatformSettings" WHERE "id" = 'platform' FOR UPDATE`;
+    const current = await tx.platformSettings.findUnique({ where: { id: 'platform' }, select: { [kind]: true } });
+    const previous = current[kind] ?? null;
+    if (previous === image) return;
+
+    await tx.platformSettings.update({ where: { id: 'platform' }, data: { [kind]: image } });
+    const action = image === null ? 'removed' : previous === null ? 'uploaded' : 'replaced';
+    await recordAuditEvent({
+      client: tx,
+      action: AUDIT_ACTIONS.BRANDING_UPDATED,
+      actor: { id: user.id, name: user.name, role: user.role },
+      target: { type: 'system', id: null, name: 'Platform branding' },
+      description: `${label} ${action}.`,
+      change: { field: label, from: previous === null ? 'Not set' : 'Image', to: image === null ? 'Not set' : 'New image' },
+      req,
+    });
+  });
+  return getPublicBranding();
 }
 
 /**

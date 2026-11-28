@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { BookOpen, ImageUp } from 'lucide-react';
 import { Button, Card, CardContent, CardHeader, Input, Select, Switch, Textarea } from '../../../components/ui';
 import { DEFAULT_PLATFORM_NAME } from '../../branding';
 import { DESCRIPTION_MAX, textLength } from '../utils/generalRules.js';
@@ -80,67 +79,6 @@ export function PlatformInfoCard({ values, errors, conflicts, onChange, disabled
           placeholder="https://www.example.com"
           hint={conflictHint(conflicts.websiteUrl) || 'Optional. A full https:// address.'}
         />
-      </CardContent>
-    </Card>
-  );
-}
-
-function LogoTile({ size = 'lg' }) {
-  return (
-    <span
-      className={
-        size === 'lg'
-          ? 'grid size-20 place-items-center rounded-lg border border-accent/50 bg-sidebar text-accent'
-          : 'grid size-12 place-items-center rounded-md border border-accent/50 bg-sidebar text-accent'
-      }
-    >
-      <BookOpen aria-hidden="true" className={size === 'lg' ? 'size-9' : 'size-6'} />
-    </span>
-  );
-}
-
-/** Current logo and favicon. Uploading and removing need settings persistence, so they are unavailable. */
-export function PlatformLogoCard() {
-  return (
-    <Card as="section" aria-labelledby="settings-logo">
-      <CardHeader titleAs="h2" title={<span id="settings-logo">Platform Logo</span>} description="The logo shown for the platform." />
-      <CardContent className="flex flex-col gap-5">
-        <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border-strong bg-muted/40 px-4 py-6 text-center">
-          <LogoTile />
-          <div className="flex flex-col gap-0.5">
-            <p className="flex items-center justify-center gap-1.5 text-small font-medium text-fg">
-              <ImageUp aria-hidden="true" className="size-4 text-fg-muted" />
-              Logo upload is not available yet
-            </p>
-            <p className="text-caption text-fg-muted">A placeholder logo is shown until a logo is supplied.</p>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" unavailableReason={UNAVAILABLE.persistence}>
-            Change Logo
-          </Button>
-          <Button variant="danger" unavailableReason={UNAVAILABLE.persistence} aria-label="Remove logo">
-            Remove
-          </Button>
-        </div>
-
-        <section aria-labelledby="settings-favicon" className="flex flex-col gap-3 border-t border-border-subtle pt-5">
-          <div className="flex flex-col gap-0.5">
-            <h3 id="settings-favicon" className="text-card-title text-fg">
-              Favicon
-            </h3>
-            <p className="text-small text-fg-muted">The icon shown in the browser tab.</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <LogoTile size="sm" />
-            <Button variant="outline" unavailableReason={UNAVAILABLE.persistence}>
-              Change Favicon
-            </Button>
-            <Button variant="danger" unavailableReason={UNAVAILABLE.persistence} aria-label="Remove favicon">
-              Remove
-            </Button>
-          </div>
-        </section>
       </CardContent>
     </Card>
   );

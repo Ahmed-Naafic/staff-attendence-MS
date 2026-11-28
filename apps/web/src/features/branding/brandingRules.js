@@ -21,3 +21,6 @@ export function platformNameProblem(value) {
 
 /** A stored or received name when it meets the rules, otherwise null. */
 export const validPlatformName = (value) => (platformNameProblem(value) ? null : value.trim());
+
+/** A logo or favicon path from GET /api/branding (e.g. "/branding/logo?v=abc") when it is one, otherwise null. */
+export const validImagePath = (value) => (typeof value === 'string' && /^\/branding\/(logo|favicon)(\?v=[a-z0-9]+)?$/.test(value) ? value : null);

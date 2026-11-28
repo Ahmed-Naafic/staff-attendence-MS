@@ -9,7 +9,7 @@ import { saveBranding } from '../data/saveBranding.js';
  * Branding: the platform name shown in the sidebar, the browser tab and the sign-in page.
  * `savedName` is the stored name ('' when not set); `onSaved(name)` runs after a successful save.
  * The name is checked here first (trimmed, 1–60 characters, no control characters); the API checks
- * again. Saving the current name sends nothing. Logo and favicon uploads are not available.
+ * again. Saving the current name sends nothing. The logo and favicon are changed in General → Platform Logo.
  */
 export function BrandingCard({ savedName, onSaved }) {
   const inputId = useId();
@@ -112,7 +112,7 @@ export function BrandingCard({ savedName, onSaved }) {
             hint={`${length} of ${PLATFORM_NAME_MAX} characters.${savedName ? '' : ` Not set: ${DEFAULT_PLATFORM_NAME} is shown.`}`}
             readOnly={saving}
           />
-          <p className="text-caption text-fg-muted">Logo and favicon uploads are not available yet.</p>
+          <p className="text-caption text-fg-muted">The logo and favicon are changed in General → Platform Logo.</p>
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="outline" onClick={discard} disabled={!isDirty || saving}>
               Discard Changes

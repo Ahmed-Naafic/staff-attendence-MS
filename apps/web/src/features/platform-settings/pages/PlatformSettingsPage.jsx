@@ -11,7 +11,8 @@ import { NotificationSettingsCard } from '../components/NotificationSettingsCard
 import { SchedulingSettingsCard } from '../components/SchedulingSettingsCard.jsx';
 import { RegistrationCard } from '../components/RegistrationCard.jsx';
 import { SaveBar } from '../components/SaveBar.jsx';
-import { ConfigurationCard, LocalizationCard, PlatformInfoCard, PlatformLogoCard } from '../components/SettingsCards.jsx';
+import { PlatformLogoCard } from '../components/PlatformLogoCard.jsx';
+import { ConfigurationCard, LocalizationCard, PlatformInfoCard } from '../components/SettingsCards.jsx';
 import { SettingsSkeleton } from '../components/SettingsSkeleton.jsx';
 import { DangerZoneCard, PlatformStatusCard, QuickActionsCard, SystemInfoCard } from '../components/SystemCards.jsx';
 import { usePlatformSettings } from '../hooks/usePlatformSettings.js';
@@ -41,7 +42,7 @@ const FIELD_LABELS = {
  * reminder defaults and limits, and the digest hour (docs/notifications/). Scheduling & Assignments
  * saves the effective delay and the two "first may start today" switches. Data & Backup manages
  * Neon snapshots, their schedule and staged restores (docs/data-backup/). On General, the platform
- * switches, uploads, operations and dangerous actions are shown but unavailable. The other
+ * switches, operations and dangerous actions are shown but unavailable; the logo and favicon are uploaded there. The other
  * sections are not available yet. The active section lives in the URL (?tab=).
  */
 export default function PlatformSettingsPage() {

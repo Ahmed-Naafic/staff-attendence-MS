@@ -536,11 +536,17 @@ model AuditEvent {
 }
 
 /// Platform-wide settings: a single row (id = 'platform'). Only the fields whose meaning is clear
-/// are stored. A Super Admin can change the platform name (Branding) and the session lifetime and
-/// inactivity timeout (Authentication); the other fields are read-only.
+/// are stored. A Super Admin can change the platform name, logo and favicon (Branding) and the
+/// session lifetime and inactivity timeout (Authentication); the other fields are read-only.
 model PlatformSettings {
   id                       String   @id @default("platform")
   platformName             String?
+  /// Platform logo: a base64 data URL of a PNG, JPEG or WebP image (at most about 300 KB), served
+  /// publicly at GET /api/branding/logo. Null: the built-in mark is shown.
+  logo                     String?
+  /// Browser-tab icon: a base64 data URL of a PNG image (at most about 45 KB), served publicly at
+  /// GET /api/branding/favicon. Null: no icon is set.
+  favicon                  String?
   description              String?
   supportEmail             String?
   supportPhone             String?

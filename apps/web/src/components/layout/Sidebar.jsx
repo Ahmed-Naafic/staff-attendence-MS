@@ -11,7 +11,7 @@ import { useAppShell } from './AppShell.jsx';
  * Sidebar (same background as the page) showing the product, the signed-in role and the navigation.
  * Role-agnostic: pass the sections for the current role.
  *
- * brand:    { name, subtitle, logo? }        e.g. { name: 'EduTrack', subtitle: 'Platform Administrator' }
+ * brand:    { name, subtitle, logo?, logoUrl? } (logoUrl: an uploaded image, shown instead of logo)  e.g. { name: 'EduTrack', subtitle: 'Platform Administrator' }
  * roleLabel: string                           e.g. 'Super Admin'
  * sections: [{ label?, items: [{ to, label, icon, end? } | { id, label, icon, children: [link] }] }]
  *           A group opens and closes; it is open while one of its pages is shown. When the sidebar
@@ -88,8 +88,14 @@ function SidebarContent({ brand, roleLabel, sections, footer, collapsed = false,
   return (
     <>
       <div className={cn('flex items-center gap-3 px-5 pt-6 pb-5', collapsed && 'justify-center px-0')}>
-        <span className="grid size-10 shrink-0 place-items-center rounded-md border border-accent/50 bg-primary text-accent">
-          {Logo ? <Logo aria-hidden="true" className="size-6" /> : <BookOpen aria-hidden="true" className="size-5" />}
+        <span className="grid size-10 shrink-0 place-items-center rounded-md border border-accent/50 bg-primary text-accent overflow-hidden">
+          {brand.logoUrl ? (
+            <img src={brand.logoUrl} alt="" className="size-full rounded-[inherit] bg-white object-contain p-0.5" />
+          ) : Logo ? (
+            <Logo aria-hidden="true" className="size-6" />
+          ) : (
+            <BookOpen aria-hidden="true" className="size-5" />
+          )}
         </span>
         {!collapsed && (
           <div className="flex min-w-0 flex-col items-start">
