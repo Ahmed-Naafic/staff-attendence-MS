@@ -181,6 +181,12 @@
   color: var(--lp-gold);
   filter: drop-shadow(0 4px 10px rgb(245 184 46 / 0.45));
 }
+/* An uploaded logo: kept whole inside the mark's box, without the gold glow. */
+.lp-logo__img {
+  object-fit: contain;
+  border-radius: 0.5rem;
+  filter: none;
+}
 .lp-logo small {
   display: block;
   font-size: 0.75rem;

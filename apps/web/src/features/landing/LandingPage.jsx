@@ -50,7 +50,7 @@ const STAT_ACCENTS = { gold: '#f5b82e', blue: '#4aa3ff', green: '#2fd98f' };
 
 export default function LandingPage({ signIn = false, next = null }) {
   const rootRef = useRef(null);
-  const { platformName, loaded } = useBranding();
+  const { platformName, logoUrl, loaded } = useBranding();
   const name = loaded && platformName ? platformName : 'EduTrack';
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -81,20 +81,20 @@ export default function LandingPage({ signIn = false, next = null }) {
     <div ref={rootRef} className="lp">
       <ParticleWaves />
       <Waves />
-      <Header name={name} onSignIn={openSignIn} />
+      <Header name={name} logoUrl={logoUrl} onSignIn={openSignIn} />
       <main id="main-content">
         <Hero />
         <Features />
         <HowItWorks />
         <FinalCta onSignIn={openSignIn} />
       </main>
-      <Footer name={name} onSignIn={openSignIn} />
-      <SignInDialog open={signInOpen} onClose={closeSignIn} name={name} next={next} />
+      <Footer name={name} logoUrl={logoUrl} onSignIn={openSignIn} />
+      <SignInDialog open={signInOpen} onClose={closeSignIn} name={name} logoUrl={logoUrl} next={next} />
     </div>
   );
 }
 
-function Header({ name, onSignIn }) {
+function Header({ name, logoUrl, onSignIn }) {
   const scrolled = useScrolled();
   const active = useActiveSection(NAV.map((n) => n.id));
   const [open, setOpen] = useState(false);
@@ -108,7 +108,7 @@ function Header({ name, onSignIn }) {
     <header className={`lp-header${scrolled || open ? ' is-scrolled' : ''}`}>
       <div className="lp-container lp-header__bar">
         <a href="#home" className="lp-logo" aria-label={`${name} home`}>
-          <EduTrackMark className="lp-logo__mark" />
+          <BrandMark logoUrl={logoUrl} />
           <span>{name}</span>
         </a>
         <nav className="lp-nav" aria-label="Sections">
@@ -330,7 +330,7 @@ function FinalCta({ onSignIn }) {
   );
 }
 
-function Footer({ name, onSignIn }) {
+function Footer({ name, logoUrl, onSignIn }) {
   const { contactHref, socials } = landingConfig;
   return (
     <footer id="about" className="lp-footer">
@@ -338,7 +338,7 @@ function Footer({ name, onSignIn }) {
         <div className="lp-footer__grid">
           <div className="lp-footer__brand">
             <a href="#home" className="lp-logo">
-              <EduTrackMark className="lp-logo__mark" />
+              <BrandMark logoUrl={logoUrl} />
               <span>
                 {name}
                 <small>School Management System</small>
@@ -443,4 +443,9 @@ function Waves() {
       </svg>
     </div>
   );
+}
+
+/** The uploaded platform logo, or the built-in EduTrack mark when none is set. Decorative (the name follows it). */
+function BrandMark({ logoUrl }) {
+  return logoUrl ? <img src={logoUrl} alt="" className="lp-logo__mark lp-logo__img" /> : <EduTrackMark className="lp-logo__mark" />;
 }

@@ -19,7 +19,7 @@ import NotFoundPage from '../router/NotFoundPage.jsx';
  */
 export default function RoleLayout() {
   const { user, signOut } = useSession();
-  const { platformName, loaded } = useBranding();
+  const { platformName, logoUrl, loaded } = useBranding();
   const navigate = useNavigate();
   const profile = getRoleProfile(user.role);
   const handleSignOut = async () => {
@@ -61,7 +61,7 @@ export default function RoleLayout() {
       sidebar={
         <Sidebar
           // The saved platform name (EduTrack when unavailable); a blank line for the moment it loads.
-          brand={{ name: loaded ? platformName : ' ', subtitle: branchName ? `${branchName} branch · ${profile.subtitle}` : profile.subtitle }}
+          brand={{ name: loaded ? platformName : ' ', logoUrl, subtitle: branchName ? `${branchName} branch · ${profile.subtitle}` : profile.subtitle }}
           roleLabel={profile.label}
           sections={getNavigationForRole(user.role)}
         />

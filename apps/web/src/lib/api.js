@@ -32,6 +32,9 @@ function buildUrl(path, query) {
   return `${BASE_URL}${path}${search ? `?${search}` : ''}`;
 }
 
+/** The full URL of an API path, e.g. for an <img> or a favicon link (no request is made). */
+export const apiUrl = (path) => buildUrl(path);
+
 /** apiRequest('/platform/schools', { query, method, body, signal, quietUnauthorized }) → parsed JSON (or null for 204). */
 export async function apiRequest(path, { method = 'GET', query, body, signal, quietUnauthorized = false } = {}) {
   let response;

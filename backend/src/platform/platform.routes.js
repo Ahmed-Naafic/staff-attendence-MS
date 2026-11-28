@@ -7,7 +7,7 @@ import { FILTERABLE_ACTIONS } from '../features/audit-logs/auditActions.js';
 import { getAuditEvent, listAuditEvents } from '../features/audit-logs/auditQuery.service.js';
 import { DASHBOARD_RANGES, getDashboard } from '../features/dashboard/dashboard.service.js';
 import { readAuthentication } from '../features/platform-settings/authenticationInput.js';
-import { readBranding } from '../features/platform-settings/brandingInput.js';
+import { readBranding, readBrandingImage } from '../features/platform-settings/brandingInput.js';
 import { readGeneral } from '../features/platform-settings/generalInput.js';
 import { readScheduling, updateScheduling } from '../features/platform-settings/schedulingPolicy.js';
 import {
@@ -15,6 +15,7 @@ import {
   platformTimeZone,
   updateAuthentication,
   updateBranding,
+  updateBrandingImage,
   updateGeneral,
 } from '../features/platform-settings/settings.service.js';
 import { getReport, REPORT_PERIODS } from '../features/reports/reports.service.js';
@@ -164,10 +165,20 @@ platformRouter.get('/settings', async (req, res) => {
 platformRouter.put('/settings/general', async (req, res) => {
   res.json({ general: await updateGeneral(readGeneral(jsonBody(req)), req.user, req) });
 });
-// Branding: the platform name only.
+// Branding: the platform name.
 platformRouter.put('/settings/branding', async (req, res) => {
   res.json({ branding: await updateBranding(readBranding(jsonBody(req)), req.user, req) });
 });
+// Branding: the platform logo and favicon (upload or replace with PUT { image }, remove with DELETE).
+// Both answer with the public branding: { platformName, logoUrl, faviconUrl }.
+for (const kind of ['logo', 'favicon']) {
+  platformRouter.put(`/settings/branding/${kind}`, async (req, res) => {
+    res.json({ branding: await updateBrandingImage(kind, readBrandingImage(kind, jsonBody(req)), req.user, req) });
+  });
+  platformRouter.delete(`/settings/branding/${kind}`, async (req, res) => {
+    res.json({ branding: await updateBrandingImage(kind, null, req.user, req) });
+  });
+}
 // Authentication: the session lifetime and inactivity timeout only. The other authentication values are fixed.
 platformRouter.put('/settings/authentication', async (req, res) => {
   res.json({ authentication: await updateAuthentication(readAuthentication(jsonBody(req)), req.user, req) });
