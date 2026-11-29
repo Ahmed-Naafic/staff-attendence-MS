@@ -1,7 +1,9 @@
 import { Menu } from 'lucide-react';
 import { useAppShell } from './AppShell.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
+import { LanguageSwitcher } from './LanguageSwitcher.jsx';
 
+import { t } from '../../i18n/index.js';
 /**
  * Sticky top bar. Slots keep it role-agnostic:
  * - `context`: page title/context text (shown when there is no search, or next to it on wide screens)
@@ -18,8 +20,8 @@ export function Topbar({ context, search, actions, user }) {
       <button
         type="button"
         onClick={openMobileNav}
-        aria-label="Open navigation"
-        className="-ml-1 grid size-10 place-items-center rounded-md text-fg-secondary hover:bg-muted hover:text-fg lg:hidden"
+        aria-label={t('Open navigation')}
+        className="-ms-1 grid size-10 place-items-center rounded-md text-fg-secondary hover:bg-muted hover:text-fg lg:hidden"
       >
         <Menu aria-hidden="true" className="size-5" />
       </button>
@@ -27,10 +29,11 @@ export function Topbar({ context, search, actions, user }) {
       {context && <div className="min-w-0 truncate text-card-title text-fg">{context}</div>}
       {search && <div className="hidden w-full max-w-sm md:block">{search}</div>}
 
-      <div className="ml-auto flex items-center gap-1 sm:gap-2">
+      <div className="ms-auto flex items-center gap-1 sm:gap-2">
         {actions}
+        <LanguageSwitcher className="hidden sm:inline-flex" />
         <ThemeToggle />
-        {user && <div className="ml-1 border-l border-border pl-2 sm:pl-3">{user}</div>}
+        {user && <div className="ms-1 border-s border-border ps-2 sm:ps-3">{user}</div>}
       </div>
     </header>
   );

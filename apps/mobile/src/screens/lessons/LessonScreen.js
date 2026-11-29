@@ -16,7 +16,8 @@ import { allPresent, changedMarks, countText, lessonState, STATUS_LABELS, STATUS
 import { enqueueMarks, lessonOutstanding } from '../../lessons/lessonQueue';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space, TOUCH } from '../../theme/tokens';
-
+
+import { t } from '../../i18n/index.js';
 export default function LessonScreen({ navigation, route }) {
   const { api, user } = useSession();
   const { online, syncNow, openDatabase, clock, reloadQueue } = useAttendance();
@@ -74,11 +75,11 @@ export default function LessonScreen({ navigation, route }) {
       const left = await lessonOutstanding(db2, user.id, ref);
       const waiting = left.filter((m) => m.state === 'pending').length;
       const refused = left.filter((m) => m.state === 'rejected').length;
-      if (refused) setMessage({ tone: 'error', text: `${refused} mark${refused === 1 ? ' was' : 's were'} not accepted. See the students marked below.` });
-      else if (waiting) setMessage({ tone: 'warning', text: `Saved on this phone. ${waiting} mark${waiting === 1 ? '' : 's'} will upload when you’re back online.` });
-      else setMessage({ tone: 'success', text: 'Attendance saved.' });
+      if (refused) setMessage({ tone: 'error', text: t('{refused} mark{v2} not accepted. See the students marked below.', { refused, v2: refused === 1 ? ' was' : 's were' }) });
+      else if (waiting) setMessage({ tone: 'warning', text: t('Saved on this phone. {waiting} mark{v2} will upload when you’re back online.', { waiting, v2: waiting === 1 ? '' : 's' }) });
+      else setMessage({ tone: 'success', text: t('Attendance saved.') });
     } catch {
-      setMessage({ tone: 'error', text: 'The marks could not be saved on this phone. Try again.' });
+      setMessage({ tone: 'error', text: t('The marks could not be saved on this phone. Try again.') });
     } finally {
       setSaving(false);
     }
@@ -86,7 +87,7 @@ export default function LessonScreen({ navigation, route }) {
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <ScreenHeader title={`${lesson.subject.name} · ${lesson.section.displayName}`} subtitle={`${lesson.start}–${lesson.end} · Period ${lesson.period}`} onBack={() => navigation.goBack()} />
+      <ScreenHeader title={`${lesson.subject.name} · ${lesson.section.displayName}`} subtitle={t('{start}–{end} · Period {period}', { start: lesson.start, end: lesson.end, period: lesson.period })} onBack={() => navigation.goBack()} />
       <FlatList
         data={students}
         keyExtractor={(s) => s.id}
@@ -94,15 +95,15 @@ export default function LessonScreen({ navigation, route }) {
         ItemSeparatorComponent={() => <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: colors.border }} />}
         ListHeaderComponent={
           <View style={{ gap: space(3), marginBottom: space(3) }}>
-            {!online ? <Notice tone="warning" icon="wifi" title="You’re offline" message="Marks are saved on this phone with the time you take them, and uploaded later." /> : null}
-            {state === 'upcoming' ? <Notice tone="info" message="Attendance for this lesson is not open yet." /> : null}
-            {state === 'closed' ? <Notice tone="info" message="This lesson’s attendance is closed. Ask your Manager to correct it." /> : null}
+            {!online ? <Notice tone="warning" icon="wifi" title={t('You’re offline')} message={t('Marks are saved on this phone with the time you take them, and uploaded later.')} /> : null}
+            {state === 'upcoming' ? <Notice tone="info" message={t('Attendance for this lesson is not open yet.')} /> : null}
+            {state === 'closed' ? <Notice tone="info" message={t('This lesson’s attendance is closed. Ask your Manager to correct it.')} /> : null}
             {message ? <Notice tone={message.tone} message={message.text} /> : null}
             <View style={styles.row}>
               <AppText variant="small" color={colors.fgSecondary}>
                 {countText(students, draft)}
               </AppText>
-              {editable ? <Button title="All present" variant="ghost" onPress={() => setDraft((d) => allPresent(students, d))} /> : null}
+              {editable ? <Button title={t('All present')} variant="ghost" onPress={() => setDraft((d) => allPresent(students, d))} /> : null}
             </View>
           </View>
         }
@@ -117,10 +118,10 @@ export default function LessonScreen({ navigation, route }) {
                     {item.number}
                   </AppText>
                 </View>
-                {!editable || item.setByManager ? <Badge label={STATUS_LABELS[item.waiting ? item.status : item.effective] ?? 'Not marked'} tone={STATUS_TONES[item.waiting ? item.status : item.effective] ?? 'neutral'} /> : null}
+                {!editable || item.setByManager ? <Badge label={STATUS_LABELS[item.waiting ? item.status : item.effective] ?? t('Not marked')} tone={STATUS_TONES[item.waiting ? item.status : item.effective] ?? 'neutral'} /> : null}
               </View>
               {editable && !item.setByManager ? (
-                <View style={[styles.row, { marginTop: space(2), gap: space(2) }]} accessibilityRole="radiogroup" accessibilityLabel={`Attendance of ${item.name}`}>
+                <View style={[styles.row, { marginTop: space(2), gap: space(2) }]} accessibilityRole="radiogroup" accessibilityLabel={t('Attendance of {name}', { name: item.name })}>
                   {['present', 'absent'].map((status) => {
                     const on = shown === status;
                     const tone = status === 'present' ? 'success' : 'error';
@@ -142,16 +143,16 @@ export default function LessonScreen({ navigation, route }) {
                   })}
                 </View>
               ) : null}
-              {item.waiting ? <AppText variant="caption" color={colors.warningFg} style={{ marginTop: space(1) }}>Waiting to upload</AppText> : null}
-              {item.refused ? <AppText variant="caption" color={colors.errorFg} style={{ marginTop: space(1) }}>Not accepted: {item.refused}</AppText> : null}
-              {item.setByManager ? <AppText variant="caption" color={colors.fgMuted} style={{ marginTop: space(1) }}>Set by {item.markedBy ?? 'a Manager'}</AppText> : null}
-              {item.excuse ? <AppText variant="caption" color={colors.infoFg} style={{ marginTop: space(1) }}>Excused: {item.excuse.reason}</AppText> : null}
+              {item.waiting ? <AppText variant="caption" color={colors.warningFg} style={{ marginTop: space(1) }}>{t('Waiting to upload')}</AppText> : null}
+              {item.refused ? <AppText variant="caption" color={colors.errorFg} style={{ marginTop: space(1) }}>{t('Not accepted:')} {item.refused}</AppText> : null}
+              {item.setByManager ? <AppText variant="caption" color={colors.fgMuted} style={{ marginTop: space(1) }}>{t('Set by')} {item.markedBy ?? t('a Manager')}</AppText> : null}
+              {item.excuse ? <AppText variant="caption" color={colors.infoFg} style={{ marginTop: space(1) }}>{t('Excused:')} {item.excuse.reason}</AppText> : null}
             </View>
           );
         }}
         ListFooterComponent={
           editable ? (
-            <Button testID="save-lesson" title={changes.length ? `Save ${changes.length} mark${changes.length === 1 ? '' : 's'}` : 'Save attendance'} icon="checkmark" onPress={save} loading={saving} disabled={!changes.length} style={{ marginTop: space(5) }} />
+            <Button testID="save-lesson" title={changes.length ? t('Save {length} mark{v2}', { length: changes.length, v2: changes.length === 1 ? '' : 's' }) : t('Save attendance')} icon="checkmark" onPress={save} loading={saving} disabled={!changes.length} style={{ marginTop: space(5) }} />
           ) : null
         }
       />

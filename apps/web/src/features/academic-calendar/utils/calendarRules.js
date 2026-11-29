@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 // Academic calendar rules in the web app (immediate feedback and which actions to offer; the API
 // checks everything again). Rules: docs/business-rules.md → Academic calendar.
 
@@ -7,23 +8,23 @@ export const NOTE_MAX = 300;
 
 /** Weekdays in the order the week is shown (Saturday first, as Somali schools count the week). */
 export const WEEK = ['SAT', 'SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI'];
-export const WEEKDAY_NAMES = { MON: 'Monday', TUE: 'Tuesday', WED: 'Wednesday', THU: 'Thursday', FRI: 'Friday', SAT: 'Saturday', SUN: 'Sunday' };
-export const WEEKDAY_SHORT = { MON: 'Mon', TUE: 'Tue', WED: 'Wed', THU: 'Thu', FRI: 'Fri', SAT: 'Sat', SUN: 'Sun' };
+export const WEEKDAY_NAMES = { MON: t('Monday'), TUE: t('Tuesday'), WED: t('Wednesday'), THU: t('Thursday'), FRI: t('Friday'), SAT: t('Saturday'), SUN: t('Sunday') };
+export const WEEKDAY_SHORT = { MON: t('Mon'), TUE: t('Tue'), WED: t('Wed'), THU: t('Thu'), FRI: t('Fri'), SAT: t('Sat'), SUN: t('Sun') };
 
 export const ENTRY_TYPES = {
-  holiday: { label: 'School holiday', tone: 'info' },
-  closure: { label: 'Branch closure', tone: 'warning' },
-  reopening: { label: 'Branch reopening', tone: 'success' },
-  school_day: { label: 'Extra school day', tone: 'success' },
+  holiday: { label: t('School holiday'), tone: 'info' },
+  closure: { label: t('Branch closure'), tone: 'warning' },
+  reopening: { label: t('Branch reopening'), tone: 'success' },
+  school_day: { label: t('Extra school day'), tone: 'success' },
 };
 
 /** Why a day has no school (schoolDays.js reasons). */
 export const DAY_REASONS = {
-  no_academic_year: 'Outside the academic year',
-  no_school_days: 'School days not set',
-  not_a_school_day: 'Not a school day',
-  holiday: 'School holiday',
-  closure: 'Branch closed',
+  no_academic_year: t('Outside the academic year'),
+  no_school_days: t('School days not set'),
+  not_a_school_day: t('Not a school day'),
+  holiday: t('School holiday'),
+  closure: t('Branch closed'),
 };
 
 export const clean = (value) => (value ?? '').trim().replace(/\s+/g, ' ');
@@ -42,10 +43,10 @@ export function daysText(days) {
 /** { field: message } for a school days form ({ days: [], effectiveFrom } as chosen). */
 export function validateWeekdays({ days, effectiveFrom, followsSchool }, { earliest, yearStart, yearEnd }) {
   const problems = {};
-  if (!followsSchool && !days?.length) problems.days = 'Choose at least one school day.';
-  if (!effectiveFrom) problems.effectiveFrom = 'Choose the date the days apply from.';
+  if (!followsSchool && !days?.length) problems.days = t('Choose at least one school day.');
+  if (!effectiveFrom) problems.effectiveFrom = t('Choose the date the days apply from.');
   else if (effectiveFrom < earliest) problems.effectiveFrom = `Choose ${earliest} or a later date.`;
-  else if (effectiveFrom < yearStart || effectiveFrom > yearEnd) problems.effectiveFrom = `Choose a date within the year (${yearStart} to ${yearEnd}).`;
+  else if (effectiveFrom < yearStart || effectiveFrom > yearEnd) problems.effectiveFrom = t('Choose a date within the year ({yearStart} to {yearEnd}).', { yearStart, yearEnd });
   return problems;
 }
 
@@ -64,21 +65,21 @@ export function validateEntry({ type, name, note, startDate, endDate, branch, ho
   const problems = {};
   const n = clean(name);
   if (type !== 'reopening' || n) {
-    if (n.length < ENTRY_NAME_MIN) problems.name = 'Name is required, e.g. Eid al-Fitr.';
-    else if (n.length > ENTRY_NAME_MAX) problems.name = `Name must be at most ${ENTRY_NAME_MAX} characters.`;
+    if (n.length < ENTRY_NAME_MIN) problems.name = t('Name is required, e.g. Eid al-Fitr.');
+    else if (n.length > ENTRY_NAME_MAX) problems.name = t('Name must be at most {ENTRY_NAME_MAX} characters.', { ENTRY_NAME_MAX });
   }
-  if ((note ?? '').trim().length > NOTE_MAX) problems.note = `Note must be at most ${NOTE_MAX} characters.`;
-  if (creating && needsBranch && (type === 'closure' || type === 'reopening') && !branch) problems.branch = 'Choose a branch.';
-  if (creating && type === 'reopening' && !holiday) problems.holiday = 'Choose the holiday to reopen.';
-  if (type === 'school_day' && !WEEK.includes(timetableDay)) problems.timetableDay = 'Choose the weekday whose timetable the day follows.';
-  if (!startDate) problems.startDate = 'Choose the first day.';
-  if (!endDate) problems.endDate = 'Choose the last day.';
+  if ((note ?? '').trim().length > NOTE_MAX) problems.note = t('Note must be at most {NOTE_MAX} characters.', { NOTE_MAX });
+  if (creating && needsBranch && (type === 'closure' || type === 'reopening') && !branch) problems.branch = t('Choose a branch.');
+  if (creating && type === 'reopening' && !holiday) problems.holiday = t('Choose the holiday to reopen.');
+  if (type === 'school_day' && !WEEK.includes(timetableDay)) problems.timetableDay = t('Choose the weekday whose timetable the day follows.');
+  if (!startDate) problems.startDate = t('Choose the first day.');
+  if (!endDate) problems.endDate = t('Choose the last day.');
   if (startDate && endDate) {
-    if (endDate < startDate) problems.endDate = 'The last day cannot be before the first day.';
-    else if (startDate < yearStart || endDate > yearEnd) problems[startDate < yearStart ? 'startDate' : 'endDate'] = `Choose dates within the year (${yearStart} to ${yearEnd}).`;
-    else if (creating && startDate < firstEditable) problems.startDate = `Days before ${firstEditable} are fixed. Choose ${firstEditable} or later.`;
+    if (endDate < startDate) problems.endDate = t('The last day cannot be before the first day.');
+    else if (startDate < yearStart || endDate > yearEnd) problems[startDate < yearStart ? 'startDate' : 'endDate'] = t('Choose dates within the year ({yearStart} to {yearEnd}).', { yearStart, yearEnd });
+    else if (creating && startDate < firstEditable) problems.startDate = t('Days before {firstEditable} are fixed. Choose {firstEditable2} or later.', { firstEditable, firstEditable2: firstEditable });
     else if (holidayRange && (startDate < holidayRange.start || endDate > holidayRange.end)) {
-      problems[startDate < holidayRange.start ? 'startDate' : 'endDate'] = `A reopening lies within its holiday (${holidayRange.start} to ${holidayRange.end}).`;
+      problems[startDate < holidayRange.start ? 'startDate' : 'endDate'] = t('A reopening lies within its holiday ({start} to {end}).', { start: holidayRange.start, end: holidayRange.end });
     }
   }
   return problems;

@@ -5,7 +5,7 @@ const variants = {
   elevated: 'border border-border-subtle bg-elevated shadow-medium',
   // Whole card is clickable: render as a <button> or <a> via `as`.
   interactive:
-    'border border-border bg-surface text-left transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-medium cursor-pointer',
+    'border border-border bg-surface text-start transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-medium cursor-pointer',
 };
 
 /** Card container. Use `as="button"`/`as="a"` with variant="interactive" for clickable cards. */

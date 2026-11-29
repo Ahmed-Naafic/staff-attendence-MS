@@ -2,7 +2,8 @@ import { ExternalLink } from 'lucide-react';
 import { Badge, LinkButton, Modal, Table, TableBody, TableCell, TableContainer, TableHead, TableHeaderCell, TableRow } from '../../../components/ui';
 import { formatDateTime } from '../../../lib/format.js';
 import { CATEGORY_LABELS, digestSummary, linkTarget, utcLabel } from '../utils/notificationRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 function Counts({ rows }) {
   return (
     <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -21,27 +22,27 @@ function DigestView({ data }) {
   const digest = digestSummary(data);
   if (!digest) return null;
   return (
-    <section aria-label="Digest figures" className="flex flex-col gap-4">
+    <section aria-label={t('Digest figures')} className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <h3 className="text-card-title text-fg">Work date {digest.date}</h3>
+        <h3 className="text-card-title text-fg">{t('Work date')} {digest.date}</h3>
         <Counts rows={digest.day} />
       </div>
       {digest.previous && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-card-title text-fg">{digest.previous.date} (final)</h3>
+          <h3 className="text-card-title text-fg">{digest.previous.date} {t('(final)')}</h3>
           <Counts rows={digest.previous.rows} />
         </div>
       )}
       {digest.branches.length > 0 && (
-        <TableContainer label="Branches">
-          <Table caption={`Branches on ${digest.date}`}>
+        <TableContainer label={t('Branches')}>
+          <Table caption={t('Branches on {date}', { date: digest.date })}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>Branch</TableHeaderCell>
-                <TableHeaderCell align="right">Check-ins</TableHeaderCell>
-                <TableHeaderCell align="right">Late</TableHeaderCell>
-                <TableHeaderCell align="right">Not checked out yet</TableHeaderCell>
-                <TableHeaderCell align="right">No check-out (day before)</TableHeaderCell>
+                <TableHeaderCell>{t('Branch')}</TableHeaderCell>
+                <TableHeaderCell align="right">{t('Check-ins')}</TableHeaderCell>
+                <TableHeaderCell align="right">{t('Late')}</TableHeaderCell>
+                <TableHeaderCell align="right">{t('Not checked out yet')}</TableHeaderCell>
+                <TableHeaderCell align="right">{t('No check-out (day before)')}</TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -60,7 +61,7 @@ function DigestView({ data }) {
           </Table>
         </TableContainer>
       )}
-      <p className="text-small text-fg-muted">Counts only. Absence is not calculated.</p>
+      <p className="text-small text-fg-muted">{t('Counts only. Absence is not calculated.')}</p>
     </section>
   );
 }
@@ -80,13 +81,13 @@ export function NotificationDetail({ item, role, onClose }) {
       footer={
         target && (
           <LinkButton to={target} variant="primary" onClick={onClose}>
-            Open
+           {t('Open')}
           </LinkButton>
         )
       }
     >
       <div className="flex flex-col gap-4">
-        {item.source === 'announcement' && <Badge variant="accent">Platform announcement</Badge>}
+        {item.source === 'announcement' && <Badge variant="accent">{t('Platform announcement')}</Badge>}
         {item.imageUrl && <img src={item.imageUrl} alt="" referrerPolicy="no-referrer" loading="lazy" className="max-h-64 w-full rounded-md border border-border-subtle object-cover" />}
         <p lang={item.language} className="whitespace-pre-line text-body text-fg">
           {item.body}
@@ -94,11 +95,11 @@ export function NotificationDetail({ item, role, onClose }) {
         {item.category === 'DIGEST' && <DigestView data={item.data} />}
         {item.linkUrl && (
           <a href={item.linkUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-small font-medium text-info-fg underline">
-            Open the guide <ExternalLink aria-hidden="true" className="size-4" />
-            <span className="sr-only">(opens in a new tab)</span>
+           {t('Open the guide')} <ExternalLink aria-hidden="true" className="size-4" />
+            <span className="sr-only">{t('(opens in a new tab)')}</span>
           </a>
         )}
-        <p className="text-caption text-fg-muted">Kept until {utcLabel(formatDateTime(item.expiresAt))}.</p>
+        <p className="text-caption text-fg-muted">{t('Kept until')} {utcLabel(formatDateTime(item.expiresAt))}.</p>
       </div>
     </Modal>
   );

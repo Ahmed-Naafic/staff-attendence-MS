@@ -12,13 +12,14 @@ import { BellTimesModal } from '../../timetable/components/BellModals.jsx';
 import { loadBellSchedule } from '../../timetable/data/timetableApi.js';
 import { saveSetup } from '../data/builderApi.js';
 import { bellPeriods, fixActions } from '../utils/builderRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const LABELS = {
-  'bell-choice': { label: 'Choose bell schedule', icon: BellRing },
-  'bell-times': { label: 'Change bell times', icon: BellRing },
-  lessons: { label: 'Edit lessons per week', icon: ListChecks },
-  'school-days': { label: 'Change school days', icon: CalendarDays },
-  assign: { label: 'Assign teacher', icon: UserPlus },
+  'bell-choice': { label: t('Choose bell schedule'), icon: BellRing },
+  'bell-times': { label: t('Change bell times'), icon: BellRing },
+  lessons: { label: t('Edit lessons per week'), icon: ListChecks },
+  'school-days': { label: t('Change school days'), icon: CalendarDays },
+  assign: { label: t('Assign teacher'), icon: UserPlus },
 };
 
 /**
@@ -33,8 +34,8 @@ export function ReadinessFixes({ item, role, context, builder, weekdays, onChang
   if (!actions.length || !builder) return null;
   const section = builder.sections.find((s) => s.id === item.sectionId) ?? null;
   const reason = (a) => {
-    if ((a === 'bell-times' || a === 'bell-choice') && !section && item.sectionId) return 'The class is not in this branch’s list.';
-    if (a === 'bell-times' && !section?.bell) return 'The class has no bell schedule yet: choose one first.';
+    if ((a === 'bell-times' || a === 'bell-choice') && !section && item.sectionId) return t('The class is not in this branch’s list.');
+    if (a === 'bell-times' && !section?.bell) return t('The class has no bell schedule yet: choose one first.');
     return undefined;
   };
   const done = (message) => {
@@ -69,7 +70,7 @@ function BellChoiceModal({ role, context, builder, section, weekdays, onClose, o
   const v = form.values;
   const classes = builder.sections.filter((s) => !s.excluded);
   const save = () => {
-    const problems = v.bell ? {} : { bell: 'Choose a bell schedule.' };
+    const problems = v.bell ? {} : { bell: t('Choose a bell schedule.') };
     const targets = v.scope === 'class' && section ? [section] : classes;
     return form.submit(problems, ['bell'], () => saveSetup(role, context, { sectionBells: Object.fromEntries(targets.map((s) => [s.id, v.bell])) }), () =>
       onSaved(`${usable.find((b) => b.id === v.bell)?.name} is now used by ${targets.length === 1 ? targets[0].displayName : `all ${targets.length} classes`}.`),
@@ -79,25 +80,25 @@ function BellChoiceModal({ role, context, builder, section, weekdays, onClose, o
     <Modal
       open
       onClose={onClose}
-      title="Choose Bell Schedule"
-      description={`The lesson periods the timetable uses. Periods a week are counted on the school days (${weekdays.length} days).`}
+      title={t('Choose Bell Schedule')}
+      description={t('The lesson periods the timetable uses. Periods a week are counted on the school days ({length} days).', { length: weekdays.length })}
       loading={form.saving}
       error={form.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={form.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={form.saving}>
-            Use This Bell Schedule
+           {t('Use This Bell Schedule')}
           </Button>
         </>
       }
     >
       <form id={formId} noValidate onSubmit={(e) => { e.preventDefault(); save(); }} className="flex flex-col gap-4">
-        {!usable.length && <Alert variant="warning">No active bell schedule has times. Make one in Bell Schedules first.</Alert>}
+        {!usable.length && <Alert variant="warning">{t('No active bell schedule has times. Make one in Bell Schedules first.')}</Alert>}
         <RadioGroup
-          legend="Bell schedule"
+          legend={t('Bell schedule')}
           value={v.bell}
           onChange={(value) => form.set('bell', value)}
           options={usable.map((b) => {
@@ -106,21 +107,21 @@ function BellChoiceModal({ role, context, builder, section, weekdays, onClose, o
             return {
               value: b.id,
               label: `${b.name}${b.level === 'school' ? ' (school-wide)' : ''}`,
-              description: `${periods} lesson periods a week${need ? ` · ${section.displayName} needs ${need}${periods === need ? ' ✓ fits' : periods < need ? ` (${need - periods} short)` : ` (${periods - need} more)`}` : ''}`,
+              description: t('{periods} lesson periods a week{v2}', { periods, v2: need ? ` · ${section.displayName} needs ${need}${periods === need ? ' ✓ fits' : periods < need ? ` (${need - periods} short)` : ` (${periods - need} more)`}` : '' }),
             };
           })}
         />
         {form.errors.bell && <p className="text-small text-error-fg">{form.errors.bell}</p>}
         <RadioGroup
-          legend="Use it for"
+          legend={t('Use it for')}
           value={v.scope}
           onChange={(value) => form.set('scope', value)}
           options={[
-            ...(section ? [{ value: 'class', label: `Only ${section.displayName}` }] : []),
-            { value: 'all', label: `Every class of ${builder.branch.name} (${classes.length})` },
+            ...(section ? [{ value: 'class', label: t('Only {displayName}', { displayName: section.displayName }) }] : []),
+            { value: 'all', label: t('Every class of {name} ({length})', { name: builder.branch.name, length: classes.length }) },
           ]}
         />
-        <p className="text-small text-fg-muted">Saved in the builder’s Rules. Published timetables do not change until you generate and publish again.</p>
+        <p className="text-small text-fg-muted">{t('Saved in the builder’s Rules. Published timetables do not change until you generate and publish again.')}</p>
       </form>
     </Modal>
   );
@@ -129,13 +130,13 @@ function BellChoiceModal({ role, context, builder, section, weekdays, onClose, o
 function Loading({ data, onClose }) {
   if (data.status === 'error') {
     return (
-      <Modal open onClose={onClose} title="Could not load">
-        <ErrorState title="The form could not be loaded" description={data.error?.message} onRetry={data.retry} />
+      <Modal open onClose={onClose} title={t('Could not load')}>
+        <ErrorState title={t('The form could not be loaded')} description={data.error?.message} onRetry={data.retry} />
       </Modal>
     );
   }
   return (
-    <Modal open onClose={onClose} title="Loading…">
+    <Modal open onClose={onClose} title={t('Loading…')}>
       <Skeleton className="h-40" />
     </Modal>
   );
@@ -149,7 +150,7 @@ function BellTimesFix({ role, bellId, onClose, onSaved }) {
   if (!bell.canManage) {
     return (
       <Modal open onClose={onClose} title={bell.name}>
-        <Alert variant="info">This is a school-wide bell schedule: your School Owner changes its times. You can choose another bell schedule for the class instead.</Alert>
+        <Alert variant="info">{t('This is a school-wide bell schedule: your School Owner changes its times. You can choose another bell schedule for the class instead.')}</Alert>
       </Modal>
     );
   }
@@ -182,8 +183,8 @@ function SchoolDaysFix({ role, yearId, branchName, onClose, onSaved }) {
   const manager = role === 'MANAGER';
   if (manager && !data.branchWeekdaysAllowed) {
     return (
-      <Modal open onClose={onClose} title="School days">
-        <Alert variant="info">Your School Owner sets the school days for {data.academicYear.name}; branches cannot set their own this year. Ask them, or choose a bell schedule with more periods.</Alert>
+      <Modal open onClose={onClose} title={t('School days')}>
+        <Alert variant="info">{t('Your School Owner sets the school days for {name}; branches cannot set their own this year. Ask them, or choose a bell schedule with more periods.', { name: data.academicYear.name })}</Alert>
       </Modal>
     );
   }

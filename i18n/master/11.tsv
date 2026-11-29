@@ -1,0 +1,301 @@
+# English	Somali	Arabic — batch 11: examinations.
+Its last day becomes yesterday: from today its classes have their normal lessons again. Past examination days stay as they were.	Maalintiisa ugu dambeysa waxay noqonaysaa shalay: maanta laga bilaabo fasalladiisu waxay mar kale yeelanayaan casharradooda caadiga ah. Maalmaha imtixaanka ee dhaafay sidoodii ayay ahaanayaan.	يصبح يومه الأخير أمس: من اليوم تعود حصص صفوفه العادية. تبقى أيام الامتحان الماضية كما كانت.
+It comes off the calendar and its classes keep their normal lessons. It is kept, marked cancelled; this cannot be undone.	Wuxuu ka baxayaa jadwalka sanadka, fasalladiisuna waxay haysanayaan casharradooda caadiga ah. Waa la hayaa isagoo la calaamadiyay inuu baaqday; tan dib looma celin karo.	يُزال من التقويم وتحتفظ صفوفه بحصصها العادية. يُحفظ مع وسمه ملغى؛ لا يمكن التراجع عن ذلك.
+A term or semester of {name} ({startDate} to {endDate}). Periods cannot overlap.	Xilli ama simistar ka mid ah {name} ({startDate} ilaa {endDate}). Xilliyadu isma dul geli karaan.	فصل أو فصل دراسي من {name} ({startDate} إلى {endDate}). لا يمكن أن تتداخل الفترات.
+A whole number from 1 to {maxMarksLimit}.	Tiro dhan oo u dhaxaysa 1 ilaa {maxMarksLimit}.	عدد صحيح من 1 إلى {maxMarksLimit}.
+Mid-Term, Final, Monthly Test… Every examination is of one type.	Bartamaha xilliga, Kama dambays, Imtixaan bille ah… Imtixaan kastaa wuxuu leeyahay hal nooc.	منتصف الفصل، نهائي، اختبار شهري… لكل امتحان نوع واحد.
+On examination days, lessons stop for the classes sitting it (only in the branches holding it). Off for short tests taken during lessons.	Maalmaha imtixaanka, casharradu waa u joogsadaan fasallada gelaya (oo keliya laamaha lagu qabanayo). Dami imtixaannada gaagaaban ee casharrada dhexdooda la qaado.	في أيام الامتحان تتوقف الحصص للصفوف الخاضعة له (فقط في الفروع التي تعقده). أوقفه للاختبارات القصيرة أثناء الحصص.
+The grades cover 0–100% once, highest first. Results already calculated keep the grade they got.	Darajooyinku waxay daboolaan 0–100% hal mar, kan ugu sarreeya marka hore. Natiijooyinka horey loo xisaabiyay waxay haysanayaan darajadii ay heleen.	تغطي التقديرات 0–100% مرة واحدة، الأعلى أولًا. تحتفظ النتائج المحسوبة سابقًا بتقديرها.
+Used by examination types without their own scale.	Waxaa isticmaala noocyada imtixaanka aan lahayn miisaan u gaar ah.	تستخدمه أنواع الامتحانات التي ليس لها سلّم خاص.
+Grade {v1}	Darajada {v1}	التقدير {v1}
+From, grade {v1}	Laga bilaabo, darajada {v1}	من، التقدير {v1}
+To, grade {v1}	Ilaa, darajada {v1}	إلى، التقدير {v1}
+Points, grade {v1}	Dhibcaha, darajada {v1}	النقاط، التقدير {v1}
+Remark, grade {v1}	Faallo, darajada {v1}	ملاحظة، التقدير {v1}
+Passes, grade {v1}	Wuu gudbaa, darajada {v1}	ناجح، التقدير {v1}
+Remove grade {v1}	Ka saar darajada {v1}	إزالة التقدير {v1}
+Room: 1–40 characters.	Qol: 1–40 xaraf.	القاعة: من 1 إلى 40 حرفًا.
+A room used for examinations. Each examination can set its own capacity for the room.	Qol loo isticmaalo imtixaannada. Imtixaan kastaa wuxuu dejin karaa awoodda qolka u gaarka ah.	قاعة تُستخدم للامتحانات. يمكن لكل امتحان تحديد سعته الخاصة للقاعة.
+Students seated for an examination.	Ardayda la fariisiyay imtixaan.	الطلاب المُجلَسون لامتحان.
+By staff and day	Shaqaale iyo maalin kasta	حسب الموظف واليوم
+By room (change)	Qol kasta (beddel)	حسب القاعة (تغيير)
+The invigilators could not be loaded	Ilaaliyayaasha lama soo rari karin	تعذّر تحميل المراقبين
+Loading the invigilators…	Ilaaliyayaasha ayaa la soo rarayaa…	جارٍ تحميل المراقبين…
+No sessions for these filters	Fadhiyo ku habboon shaandhooyinkan ma jiraan	لا توجد جلسات لهذه المرشحات
+Choose another shift, session or dates.	Dooro wareeg, fadhi ama taariikho kale.	اختر نوبة أو جلسة أو تواريخ أخرى.
+{staff} staff member	{staff} shaqaale	{staff} موظف
+· {duties} dut	· {duties} hawl	· {duties} مهمة
+ies	o	ات
+· {roomsShort} room	· {roomsShort} qol	· {roomsShort} قاعة
+without enough invigilators	ilaaliyayaal ku filan la'aan	دون مراقبين كافين
+Invigilators by staff member and day	Ilaaliyayaasha shaqaale iyo maalin kasta	المراقبون حسب الموظف واليوم
+Rooms each staff member invigilates, by day	Qolalka shaqaale kastaa ilaaliyo, maalin kasta	القاعات التي يراقبها كل موظف حسب اليوم
+Assign them in the By room view.	Ku qoondee muuqaalka Qol kasta.	عيّنهم في عرض «حسب القاعة».
+{name} on {weekday}	{name} maalinta {weekday}	{name} يوم {weekday}
+{v1} still a draft. Open {v2} and choose Schedule (its classes and papers must be ready); it then appears here. {description}	{v1} weli waa qabyo. Fur {v2} oo dooro Qorshee (fasalladiisa iyo waraaqihiisu waa inay diyaar yihiin); kadib halkan ayuu ka muuqanayaa. {description}	{v1} ما زال مسودة. افتح {v2} واختر «جدولة» (يجب أن تكون صفوفه وأوراقه جاهزة)؛ ثم يظهر هنا. {description}
+Open the drafts	Fur qabyooyinka	فتح المسودات
+Choose one of: {v1}.	Dooro mid ka mid ah: {v1}.	اختر واحدًا من: {v1}.
+Files · {name} · {v2}	Faylasha · {name} · {v2}	الملفات · {name} · {v2}
+Kept in private storage. Links to view or download expire after two minutes, and every access is recorded in the audit log.	Waxaa lagu hayaa kayd gaar ah. Xiriirrada lagu eego ama lagu soo dejiyo waxay dhacaan laba daqiiqo kadib, gelitaan kastana waxaa lagu diiwaangeliyaa diiwaanka hubinta.	محفوظة في تخزين خاص. تنتهي روابط العرض أو التنزيل بعد دقيقتين، ويُسجَّل كل وصول في سجل التدقيق.
+Paper files are kept in a private storage area that EduTrack support connects for your school.	Faylasha waraaqaha waxaa lagu hayaa meel kayd gaar ah oo taageerada EduTrack u xirto dugsigaaga.	تُحفظ ملفات الأوراق في مساحة تخزين خاصة يربطها دعم EduTrack لمدرستك.
+· up to	· ilaa	· حتى
+Replacing {replacing} with 	Waxaa lagu beddelayaa {replacing} 	استبدال {replacing} بـ
+Uploading 	Waa la soo gelinayaa 	جارٍ رفع
+ · checking…	 · waa la hubinayaa…	 · جارٍ الفحص…
+Files of this paper	Faylasha waraaqdan	ملفات هذه الورقة
+ · removed by {removedBy}	 · waxaa saaray {removedBy}	 · أزالها {removedBy}
+ · replaced by {removedBy}	 · waxaa beddelay {removedBy}	 · استبدلها {removedBy}
+View {fileName}	Eeg {fileName}	عرض {fileName}
+Download {fileName}	Soo deji {fileName}	تنزيل {fileName}
+Replace {fileName}	Beddel {fileName}	استبدال {fileName}
+Remove {fileName}	Ka saar {fileName}	إزالة {fileName}
+{fileName} will be deleted from storage. The record of who uploaded and removed it stays.	{fileName} waa laga tirtiri doonaa kaydka. Diiwaanka cidda soo gelisay iyo cidda saartay wuu sii jiraa.	سيُحذف {fileName} من التخزين. يبقى سجل من رفعه ومن أزاله.
+student	arday	طالب
+Generate the timetable to allocate rooms.	Samee jadwalka si loo qaybiyo qolalka.	أنشئ الجدول لتوزيع القاعات.
+Session {sequence} · {start}–{end}	Fadhiga {sequence} · {start}–{end}	الجلسة {sequence} · {start}–{end}
+This session in numbers	Fadhigan tirooyin ahaan	هذه الجلسة بالأرقام
+{shiftName} · session {sequence}	{shiftName} · fadhiga {sequence}	{shiftName} · الجلسة {sequence}
+The rooms could not be loaded	Qolalka lama soo rari karin	تعذّر تحميل القاعات
+Loading the rooms…	Qolalka ayaa la soo rarayaa…	جارٍ تحميل القاعات…
+Nobody is seated in this session	Cidna laguma fariisin fadhigan	لم يُجلَس أحد في هذه الجلسة
+A whole number from 1 to 6.	Tiro dhan oo u dhaxaysa 1 ilaa 6.	عدد صحيح من 1 إلى 6.
+{name}: {students} students, {days} examination day{v4} (school days from today).	{name}: {students} arday, {days} maalmood imtixaan{v4} (maalmaha dugsiga laga bilaabo maanta).	{name}: {students} طالب، {days} يوم امتحان{v4} (أيام الدراسة من اليوم).
+The current timetable of this branch is replaced, including changes made by hand, and must be published again.	Jadwalka hadda ee laantan waa la beddelayaa, oo ay ku jiraan isbeddellada gacanta lagu sameeyay, waana in mar kale la daabacaa.	يُستبدل الجدول الحالي لهذا الفرع، بما في ذلك التغييرات اليدوية، ويجب نشره مرة أخرى.
+Shifts of each day	Wareegyada maalin kasta	نوبات كل يوم
+Each shift runs its sessions one after another; a session lasts as long as its longest paper.	Wareeg kastaa wuxuu wadaa fadhiyadiisa mid mid; fadhigu wuxuu socdaa inta waraaqdiisa ugu dheer.	تجري كل نوبة جلساتها واحدة تلو الأخرى؛ تستمر الجلسة بطول أطول أوراقها.
+Remove the {v1}	Ka saar {v1}	إزالة {v1}
+Gap between sessions (minutes)	Farqiga u dhexeeya fadhiyada (daqiiqado)	الفاصل بين الجلسات (دقائق)
+Most papers a class sits a day	Waraaqaha ugu badan ee fasal maalintii galo	أقصى عدد أوراق للصف في اليوم
+Students seated in	Ardayda lagu fariisiyay	الطلاب المُجلَسون في
+This branch has no active examination rooms. Add them under Rooms first.	Laantani ma laha qolal imtixaan oo firfircoon. Marka hore ku dar Qolalka.	لا توجد قاعات امتحان نشطة في هذا الفرع. أضفها أولًا في القاعات.
+{capacity} seats normally	{capacity} kursi caadi ahaan	{capacity} مقعدًا عادةً
+Seats in {name} for this examination	Kuraasta {name} ee imtixaankan	مقاعد {name} لهذا الامتحان
+{seats} seats chosen; the largest class has	{seats} kursi ayaa la doortay; fasalka ugu weyn wuxuu leeyahay	تم اختيار {seats} مقعدًا؛ أكبر صف لديه
+students. Papers of one subject sit together when the seats allow.	arday. Waraaqaha hal maaddo waa wada fadhiyaan marka kuraastu oggolaadaan.	طالبًا. تُعقد أوراق المادة الواحدة معًا عندما تسمح المقاعد.
+Use every chosen room in every session	Isticmaal qol kasta oo la doortay fadhi kasta	استخدام كل قاعة مختارة في كل جلسة
+Off: each session uses the fewest rooms that seat its students (fewer invigilators).	Dansan: fadhi kastaa wuxuu isticmaalaa qolalka ugu yar ee fariisin kara ardaydiisa (ilaaliyayaal ka yar).	متوقف: تستخدم كل جلسة أقل عدد من القاعات يكفي طلابها (مراقبون أقل).
+One invigilator per	Hal ilaaliye	مراقب واحد لكل
+students,	arday kasta,	طالبًا،
+one room each per session	hal qol mid kasta fadhiba	قاعة واحدة لكل منهم في الجلسة
+up to {v1} rooms each per session	ilaa {v1} qol mid kasta fadhiba	حتى {v1} قاعات لكل منهم في الجلسة
+, never a teacher of a subject being sat in the room	, weligiis ma aha macallinka maaddo qolka lagu galayo	، وليس أبدًا معلم مادة يُمتحن فيها في القاعة
+(Settings). Untick anyone who should not invigilate.	(Dejinta). Ka saar calaamadda qof kasta oo aan ilaalin.	(الإعدادات). ألغِ تحديد من لا يجب أن يراقب.
+This branch has no active staff.	Laantani ma laha shaqaale firfircoon.	لا يوجد موظفون نشطون في هذا الفرع.
+Choose a paper and when its new session starts. The shift follows the start time; the session lasts as long as the paper, and both sessions are seated and given invigilators again.	Dooro waraaq iyo goorta fadhigeeda cusub bilaabmayo. Wareeggu wuxuu raacaa waqtiga bilowga; fadhigu wuxuu socdaa inta waraaqda, labada fadhiba mar kale ayaa la fariisiyaa oo ilaaliyayaal la siiyaa.	اختر ورقة ووقت بدء جلستها الجديدة. تتبع النوبة وقت البدء؛ تستمر الجلسة بطول الورقة، ويُعاد إجلاس الجلستين وتعيين مراقبين لهما.
+Both sessions are seated and given invigilators again.	Labada fadhiba mar kale ayaa la fariisiyaa oo ilaaliyayaal la siiyaa.	يُعاد إجلاس الجلستين وتعيين مراقبين لهما.
+No paper left to move	Waraaq la dhaqaajiyo ma harin	لم تتبقَّ ورقة للنقل
+{name} · {name2} (now {date} {start})	{name} · {name2} (hadda {date} {start})	{name} · {name2} (حاليًا {date} {start})
+No session without this class	Fadhi aan fasalkan lahayn ma jiro	لا توجد جلسة دون هذا الصف
+Invigilators of {v1}	Ilaaliyayaasha {v1}	مراقبو {v1}
+{date} {start}–{end}: {v4} students ({v5} invigilator{v6} needed).	{date} {start}–{end}: {v4} arday ({v5} ilaaliye{v6} ayaa loo baahan yahay).	{date} {start}–{end}: {v4} طالب (مطلوب {v5} مراقب{v6}).
+In another room this session	Qol kale fadhigan	في قاعة أخرى في هذه الجلسة
+{length} of {plural}	{length} ka mid ah {plural}	{length} من {plural}
+short of invigilators	ilaaliyayaal ayaa ka yar	ينقصها مراقبون
+View {label}	Eeg {label}	عرض {label}
+Edit {label}	Wax ka beddel {label}	تعديل {label}
+More actions for {label}	Ficillo kale oo {label}	إجراءات أخرى لـ {label}
+Changed since published	Waa la beddelay tan iyo daabacaadda	تغيّر منذ النشر
+Examination papers ({length})	Waraaqaha imtixaanka ({length})	أوراق الامتحان ({length})
+Grades:	Fasallada:	الصفوف:
+· {durationMinutes} min	· {durationMinutes} daq	· {durationMinutes} د
+Rooms and invigilators ({length})	Qolalka iyo ilaaliyayaasha ({length})	القاعات والمراقبون ({length})
+View and manage examination sessions, papers, students and room allocation.	Eeg oo maaree fadhiyada imtixaanka, waraaqaha, ardayda iyo qaybinta qolalka.	اعرض وأدر جلسات الامتحان والأوراق والطلاب وتوزيع القاعات.
+Filter the sessions	Shaandhee fadhiyada	تصفية الجلسات
+Subject / Paper	Maaddo / Waraaq	المادة / الورقة
+Subject or grade	Maaddo ama fasal	المادة أو الصف
+on	maalinta	في
+ (of {length})	 (ka mid ah {length})	 (من {length})
+No paper could be timetabled. Check the papers and generate the timetable again.	Waraaq la jadwaleeyo lama helin. Hubi waraaqaha oo mar kale samee jadwalka.	تعذّرت جدولة أي ورقة. تحقق من الأوراق وأنشئ الجدول مرة أخرى.
+No session matches these filters	Fadhi ku habboon shaandhooyinkan ma jiro	لا توجد جلسة تطابق هذه المرشحات
+Change or clear the filters to see more sessions.	Beddel ama nadiifi shaandhooyinka si aad u aragto fadhiyo badan.	غيّر المرشحات أو امسحها لرؤية مزيد من الجلسات.
+Lowest	Ugu hooseeya	الأدنى
+Pass rates, grades and comparisons between classes, subjects and branches.	Heerarka gudbitaanka, darajooyinka iyo isbarbardhigga fasallada, maaddooyinka iyo laamaha.	نسب النجاح والتقديرات والمقارنات بين الصفوف والمواد والفروع.
+Choose the examination	Dooro imtixaanka	اختر الامتحان
+Analytics come from the results of scheduled examinations.	Falanqayntu waxay ka timaaddaa natiijooyinka imtixaannada la qorsheeyay.	تأتي التحليلات من نتائج الامتحانات المجدولة.
+Analytics could not be loaded	Falanqaynta lama soo rari karin	تعذّر تحميل التحليلات
+Loading analytics…	Falanqaynta ayaa la soo rarayaa…	جارٍ تحميل التحليلات…
+No results yet	Weli natiijo ma jirto	لا توجد نتائج بعد
+Analytics appear once marks are entered.	Falanqayntu waxay muuqataa marka dhibcaha la geliyo.	تظهر التحليلات بعد إدخال الدرجات.
+Some classes’ results are not published yet: their figures are provisional.	Natiijooyinka fasallada qaar weli lama daabicin: tirooyinkoodu waa ku meel gaar.	لم تُنشر نتائج بعض الصفوف بعد: أرقامها مؤقتة.
+Examination in numbers	Imtixaanka tirooyin ahaan	الامتحان بالأرقام
+{withResult} with a result	{withResult} leh natiijo	{withResult} لديهم نتيجة
+{passed} passed	{passed} gudbay	{passed} ناجح
+Failure rate	Heerka dhicitaanka	نسبة الرسوب
+{failed} not passed	{failed} ma gudbin	{failed} غير ناجح
+Results by grade	Natiijooyinka darajo kasta	النتائج حسب التقدير
+No grading scale: grades are not given.	Miisaan darajo ma jiro: darajooyin lama bixiyo.	لا يوجد سلّم تقديرات: لا تُعطى تقديرات.
+Pass rate by class	Heerka gudbitaanka fasal kasta	نسبة النجاح حسب الصف
+Pass rate by class (%)	Heerka gudbitaanka fasal kasta (%)	نسبة النجاح حسب الصف (%)
+Average and pass rate of each subject’s papers.	Celceliska iyo heerka gudbitaanka waraaqaha maaddo kasta.	المتوسط ونسبة النجاح لأوراق كل مادة.
+Average by subject (%)	Celceliska maaddo kasta (%)	المتوسط حسب المادة (%)
+Branches compared	Laamaha la barbardhigay	مقارنة الفروع
+Spread of results	Kala firdhinta natiijooyinka	توزيع النتائج
+Students in each band of 10 %.	Ardayda koox kasta oo 10% ah.	الطلاب في كل شريحة 10%.
+Students by percent band	Ardayda koox boqolley kasta	الطلاب حسب شريحة النسبة
+Best results	Natiijooyinka ugu fiican	أفضل النتائج
+The ten best results	Tobanka natiijo ee ugu fiican	أفضل عشر نتائج
+Branch comparison, the spread of results and the best students are shown when Settings → Analytics is set to Advanced.	Isbarbardhigga laamaha, kala firdhinta natiijooyinka iyo ardayda ugu fiican waxaa la muujiyaa marka Dejinta → Falanqayn loo dejiyo Horumarsan.	تُعرض مقارنة الفروع وتوزيع النتائج وأفضل الطلاب عندما تُضبط الإعدادات ← التحليلات على «متقدم».
+An examination and its papers.	Imtixaan iyo waraaqihiisa.	امتحان وأوراقه.
+All examinations	Dhammaan imtixaannada	كل الامتحانات
+This examination could not be loaded	Imtixaankan lama soo rari karin	تعذّر تحميل هذا الامتحان
+It may not exist, or it belongs to another branch.	Waxaa laga yaabaa inuusan jirin, ama uu ka tirsan yahay laan kale.	قد لا يكون موجودًا، أو ينتمي إلى فرع آخر.
+Loading the examination…	Imtixaanka ayaa la soo rarayaa…	جارٍ تحميل الامتحان…
+Back to Draft	Ku celi Qabyo	العودة إلى المسودة
+Whole year	Sanadka oo dhan	العام كاملًا
+Normal lessons	Casharro caadi ah	حصص عادية
+Stop for its classes	Waa u joogsadaan fasalladiisa	تتوقف لصفوفه
+Before it can be scheduled	Ka hor inta aan la qorsheyn karin	قبل أن يمكن جدولته
+Ready to schedule	Diyaar u ah in la qorsheeyo	جاهز للجدولة
+No reason given.	Sabab lama bixin.	لم يُذكر سبب.
+On the academic calendar. From {startDate} to {endDate},	Jadwalka sanad dugsiyeedka ku jira. Laga bilaabo {startDate} ilaa {endDate},	في التقويم الدراسي. من {startDate} إلى {endDate}،
+have no normal lessons	ma lahan casharro caadi ah	لا حصص عادية لـ
+in any branch	laan kasta	في أي فرع
+at {v1}	ee {v1}	في {v1}
+; daily attendance goes on.	; imaanshaha maalinlaha ahi wuu socdaa.	؛ ويستمر الحضور اليومي.
+Classes and papers	Fasallada iyo waraaqaha	الصفوف والأوراق
+{papers} paper{v2} in {length} class{v4}. Sections and students {v5}.	{papers} waraaq{v2} oo ku jira {length} fasal{v4}. Qaybaha iyo ardayda {v5}.	{papers} ورقة{v2} في {length} صف{v4}. الشعب والطلاب {v5}.
+Edit the examination to choose the classes sitting it.	Wax ka beddel imtixaanka si aad u doorato fasallada gelaya.	عدّل الامتحان لاختيار الصفوف الخاضعة له.
+No classes sit this examination.	Fasal ma galo imtixaankan.	لا يخضع أي صف لهذا الامتحان.
+Papers by class	Waraaqaha fasal kasta	الأوراق حسب الصف
+Papers of each class	Waraaqaha fasal kasta	أوراق كل صف
+Length	Dherer	المدة
+{sections} section	{sections} qayb	{sections} شعبة
+· {students} student	· {students} arday	· {students} طالب
+No papers yet	Weli waraaq ma jirto	لا توجد أوراق بعد
+(inactive subject)	(maaddo aan firfircoonayn)	(مادة غير نشطة)
+min	daq	د
+Files of the {name} paper of {name2}	Faylasha waraaqda {name} ee {name2}	ملفات ورقة {name} لـ {name2}
+Change the {name} paper of {name2}	Beddel waraaqda {name} ee {name2}	تغيير ورقة {name} لـ {name2}
+Remove the {name} paper of {name2}	Ka saar waraaqda {name} ee {name2}	إزالة ورقة {name} لـ {name2}
+Remove the {v1} paper	Ka saar waraaqda {v1}	إزالة ورقة {v1}
+{v1} will not sit {v2} in this examination.	{v1} ma geli doono {v2} imtixaankan.	لن يخضع {v1} لـ {v2} في هذا الامتحان.
+Remove Paper	Ka saar Waraaqda	إزالة الورقة
+Schedule {name}	Qorshee {name}	جدولة {name}
+It goes on the academic calendar. From {startDate} to {endDate} its classes have no normal lessons {v3}.	Wuxuu galayaa jadwalka sanad dugsiyeedka. Laga bilaabo {startDate} ilaa {endDate} fasalladiisu ma lahan casharro caadi ah {v3}.	يُضاف إلى التقويم الدراسي. من {startDate} إلى {endDate} لا حصص عادية لصفوفه {v3}.
+It goes on the academic calendar. Its classes keep their normal lessons.	Wuxuu galayaa jadwalka sanad dugsiyeedka. Fasalladiisu waxay haysanayaan casharradooda caadiga ah.	يُضاف إلى التقويم الدراسي. تحتفظ صفوفه بحصصها العادية.
+Return {name} to Draft	Ku celi {name} Qabyo	إعادة {name} إلى مسودة
+It comes off the calendar and its classes keep their normal lessons until you schedule it again.	Wuxuu ka baxayaa jadwalka, fasalladiisuna waxay haysanayaan casharradooda caadiga ah ilaa aad mar kale qorsheyso.	يُزال من التقويم وتحتفظ صفوفه بحصصها العادية حتى تجدوله مرة أخرى.
+Back to draft	Ku celi qabyo	العودة إلى المسودة
+Create, schedule and follow your school’s examinations.	Samee, qorshee oo la soco imtixaannada dugsigaaga.	أنشئ امتحانات مدرستك وجدولها وتابعها.
+Your school’s examinations and your branch’s own.	Imtixaannada dugsigaaga iyo kuwa laantaada.	امتحانات مدرستك وامتحانات فرعك.
+Your School Owner manages examinations. You can see them and your branch’s own.	Milkiilaha dugsigaaga ayaa maareeya imtixaannada. Waad arki kartaa iyaga iyo kuwa laantaada.	يدير مالك مدرستك الامتحانات. يمكنك رؤيتها ورؤية امتحانات فرعك.
+Examinations by status	Imtixaannada xaalad kasta	الامتحانات حسب الحالة
+Being held now	Hadda la qabanayo	تُعقد الآن
+Scheduled, not started	La qorsheeyay, weli ma bilaabmin	مجدولة، لم تبدأ
+Not on the calendar yet	Weli kuma jirto jadwalka	ليست في التقويم بعد
+{cancelled} cancelled	{cancelled} la joojiyay	{cancelled} ملغاة
+Search examinations…	Raadi imtixaannada…	البحث في الامتحانات…
+All periods	Dhammaan xilliyada	كل الفترات
+Examinations table	Shaxda imtixaannada	جدول الامتحانات
+Examinations of the year by first day	Imtixaannada sanadka maalinta koowaad	امتحانات العام حسب اليوم الأول
+First Day	Maalinta Koowaad	اليوم الأول
+Last Day	Maalinta Ugu Dambeysa	اليوم الأخير
+Add an academic year under School Schedule first.	Marka hore ku dar sanad dugsiyeed Jadwalka Dugsiga.	أضف عامًا دراسيًا أولًا في جدول المدرسة.
+No examinations match	Imtixaan ku habboon ma jiro	لا توجد امتحانات مطابقة
+No examinations yet	Weli imtixaan ma jiro	لا توجد امتحانات بعد
+Create one with New Examination: it starts as a draft and goes on the calendar when you schedule it.	Mid ku samee Imtixaan Cusub: wuxuu ku bilaabmaa qabyo wuxuuna galayaa jadwalka marka aad qorsheyso.	أنشئ واحدًا بـ «امتحان جديد»: يبدأ مسودة ويُضاف إلى التقويم عند جدولته.
+Examinations of this year appear here.	Imtixaannada sanadkan halkan ayay ka muuqdaan.	تظهر امتحانات هذا العام هنا.
+{name} · {length} class	{name} · {length} fasal	{name} · {length} صف
+es	o	وف
+· {papers} paper	· {papers} waraaq	· {papers} ورقة
+ · lessons go on	 · casharradu way socdaan	 · تستمر الحصص
+Schedule {v1}	Qorshee {v1}	جدولة {v1}
+It goes on the academic calendar. From {v1} to {v2} its classes have no normal lessons in {v3}.	Wuxuu galayaa jadwalka sanad dugsiyeedka. Laga bilaabo {v1} ilaa {v2} fasalladiisu ma lahan casharro caadi ah {v3}.	يُضاف إلى التقويم الدراسي. من {v1} إلى {v2} لا حصص عادية لصفوفه في {v3}.
+Return {v1} to Draft	Ku celi {v1} Qabyo	إعادة {v1} إلى مسودة
+Say why (3–300 characters).	Sheeg sababta (3–300 xaraf).	اذكر السبب (من 3 إلى 300 حرف).
+Return Marks	Dib u celi Dhibcaha	إعادة الدرجات
+The marks go back to the subject teacher with your reason; they correct them and submit again.	Dhibcaha dib ayay ugu noqonayaan macallinka maaddada iyagoo wata sababtaada; isaga ayaa saxa oo mar kale gudbiya.	تعود الدرجات إلى معلم المادة مع سببك؛ فيصححها ويرسلها مرة أخرى.
+The mark sheet could not be loaded	Xaashida dhibcaha lama soo rari karin	تعذّر تحميل كشف الدرجات
+All mark sheets	Dhammaan xaashiyaha dhibcaha	كل كشوف الدرجات
+{name} · out of {max} ·	{name} · ka mid ah {max} ·	{name} · من {max} ·
+sat on {satOn}	la galay {satOn}	أُجري في {satOn}
+not timetabled	lama jadwaleyn	غير مجدول
+· teacher’s deadline {deadline}	· waqtiga macallinka {deadline}	· الموعد النهائي للمعلم {deadline}
+{entered}/{students} entered · average	{entered}/{students} la geliyay · celcelis	{entered}/{students} مُدخلة · المتوسط
+%) · highest	%) · ugu sarreeya	%) · الأعلى
+· lowest	· ugu hooseeya	· الأدنى
+Blank PDF	PDF madhan	PDF فارغ
+Submit	Gudbi	إرسال
+Reopen	Dib u fur	إعادة فتح
+Return	Dib u celi	إعادة
+Marks are entered once the paper has been sat.	Dhibcaha waxaa la geliyaa marka waraaqda la galo.	تُدخل الدرجات بعد إجراء الورقة.
+The results of this class are published: these marks stay as they are.	Natiijooyinka fasalkan waa la daabacay: dhibcahani sidooda ayay ahaanayaan.	نُشرت نتائج هذا الصف: تبقى هذه الدرجات كما هي.
+Marks of {name} in {name2}	Dhibcaha {name} ee {name2}	درجات {name} في {name2}
+Admission No.	Lambarka diiwaangelinta	رقم القيد
+Marks ({max})	Dhibcaha ({max})	الدرجات ({max})
+No students are enrolled or seated for this paper.	Arday looma qorin lamana fariisin waraaqdan.	لا يوجد طلاب مقيدون أو مُجلَسون لهذه الورقة.
+Marks returned to the teacher.	Dhibcaha dib ayaa loogu celiyay macallinka.	أُعيدت الدرجات إلى المعلم.
+Teachers enter their papers’ marks in the Staff app; Managers and the School Owner review, enter and approve them here.	Macallimiintu waxay dhibcaha waraaqahooda ku geliyaan app-ka shaqaalaha; maamulayaasha iyo milkiilaha dugsigu halkan ayay ku eegaan, geliyaan oo ansixiyaan.	يُدخل المعلمون درجات أوراقهم في تطبيق الموظفين؛ ويراجعها المديرون ومالك المدرسة ويُدخلونها ويعتمدونها هنا.
+{approved} approved · {submitted} waiting for approval · {returned} returned · {draft} in progress	{approved} la ansixiyay · {submitted} sugaya ansixin · {returned} dib loo celiyay · {draft} socda	{approved} معتمدة · {submitted} بانتظار الاعتماد · {returned} مُعادة · {draft} قيد التنفيذ
+Marks are entered for scheduled examinations once their papers are sat.	Dhibcaha waxaa loo geliyaa imtixaannada la qorsheeyay marka waraaqahooda la galo.	تُدخل الدرجات للامتحانات المجدولة بعد إجراء أوراقها.
+Mark sheets could not be loaded	Xaashiyaha dhibcaha lama soo rari karin	تعذّر تحميل كشوف الدرجات
+Mark sheets by class and subject	Xaashiyaha dhibcaha fasal iyo maaddo kasta	كشوف الدرجات حسب الصف والمادة
+Entered	La geliyay	مُدخلة
+Deadline	Waqtiga ugu dambeeya	الموعد النهائي
+No mark sheets	Xaashi dhibco ma jirto	لا توجد كشوف درجات
+Papers of classes with sections appear here.	Waraaqaha fasallada leh qaybo halkan ayay ka muuqdaan.	تظهر هنا أوراق الصفوف التي لها شعب.
+ (overdue)	 (wuu dib u dhacay)	 (متأخر)
+Set up and follow your school’s examinations.	Diyaari oo la soco imtixaannada dugsigaaga.	أعدّ امتحانات مدرستك وتابعها.
+Your branch’s examinations.	Imtixaannada laantaada.	امتحانات فرعك.
+Examination setup in numbers	Diyaarinta imtixaanka tirooyin ahaan	إعداد الامتحانات بالأرقام
+Active examinations	Imtixaannada firfircoon	الامتحانات النشطة
+No current year	Sanad socda ma jiro	لا يوجد عام حالي
+Planned examinations	Imtixaannada la qorsheeyay	الامتحانات المخططة
+{draft} draft{v2}	{draft} qabyo{v2}	{draft} مسودة{v2}
+Rooms (all branches)	Qolalka (dhammaan laamaha)	القاعات (كل الفروع)
+Seats	Kuraas	المقاعد
+Default capacity of active rooms	Awoodda caadiga ah ee qolalka firfircoon	السعة الافتراضية للقاعات النشطة
+Current examination	Imtixaanka hadda	الامتحان الحالي
+Next examination	Imtixaanka xiga	الامتحان التالي
+{startDate} to {endDate} ·	{startDate} ilaa {endDate} ·	{startDate} إلى {endDate} ·
+· {length} class	· {length} fasal	· {length} صف
+No examination is scheduled.	Imtixaan lama qorsheyn.	لا يوجد امتحان مجدول.
+Go to Examinations	U gudub Imtixaannada	الانتقال إلى الامتحانات
+Setup checklist	Liiska hubinta diyaarinta	قائمة مراجعة الإعداد
+{done} of {length} done. Examination types and periods are needed to create examinations; rooms and grading come into play later.	{done} ka mid ah {length} waa la dhammeeyay. Noocyada iyo xilliyada imtixaanka ayaa loo baahan yahay si imtixaanno loo sameeyo; qolalka iyo darajaynta goor dambe ayay shaqeeyaan.	اكتمل {done} من {length}. أنواع الامتحانات وفتراتها مطلوبة لإنشاء الامتحانات؛ والقاعات والتقديرات تُستخدم لاحقًا.
+ (done)	 (la dhammeeyay)	 (مكتمل)
+ (to do)	 (la sameeyo)	 (للتنفيذ)
+Set up	Diyaari	إعداد
+Steps of an examination	Tallaabooyinka imtixaanka	خطوات الامتحان
+Every examination goes through these steps.	Imtixaan kastaa wuxuu maraa tallaabooyinkan.	يمر كل امتحان بهذه الخطوات.
+Not passed	Ma gudbin	غير ناجح
+Correct Published Results	Sax Natiijooyinka la Daabacay	تصحيح النتائج المنشورة
+The results go back to pending: reopen the marks that need correcting, approve them, then approve and publish the results again. The published version stays in the history.	Natiijooyinku waxay ku noqonayaan sugitaan: dib u fur dhibcaha u baahan sixitaan, ansixi, kadibna mar kale ansixi oo daabac natiijooyinka. Nuqulka la daabacay wuxuu ku sii jiraa taariikhda.	تعود النتائج إلى الانتظار: أعد فتح الدرجات التي تحتاج تصحيحًا واعتمدها، ثم اعتمد النتائج وانشرها مرة أخرى. تبقى النسخة المنشورة في السجل.
+Reopen for Correction	Dib u fur si loo saxo	إعادة الفتح للتصحيح
+Results could not be loaded	Natiijooyinka lama soo rari karin	تعذّر تحميل النتائج
+Loading results…	Natiijooyinka ayaa la soo rarayaa…	جارٍ تحميل النتائج…
+All classes	Dhammaan fasallada	كل الصفوف
+Calculated from the marks: {approved} of {total} papers approved.	Waxaa laga xisaabiyay dhibcaha: {approved} ka mid ah {total} waraaqood ayaa la ansixiyay.	محسوبة من الدرجات: {approved} من {total} أوراق معتمدة.
+Published{v1} by {publishedBy}; corrections until {correctUntil}.	Waxaa daabacay{v1} {publishedBy}; sixitaanno ilaa {correctUntil}.	نُشرت{v1} بواسطة {publishedBy}؛ التصحيحات حتى {correctUntil}.
+Approved by {approvedBy}; waiting for publication.	Waxaa ansixiyay {approvedBy}; sugaya daabacaad.	اعتمدها {approvedBy}؛ بانتظار النشر.
+ Grades: {scale}.	 Darajooyinka: {scale}.	 التقديرات: {scale}.
+ No grading scale: grades are not shown.	 Miisaan darajo ma jiro: darajooyinka lama muujiyo.	 لا يوجد سلّم تقديرات: لا تُعرض التقديرات.
+Report Cards PDF	Shahaadooyinka PDF	الشهادات PDF
+Correct	Sax	تصحيح
+Approve Results	Ansixi Natiijooyinka	اعتماد النتائج
+Publish Results	Daabac Natiijooyinka	نشر النتائج
+Results are approved once every paper’s marks of this class are approved (Marks Entry).	Natiijooyinka waa la ansixiyaa marka dhibcaha waraaq kasta oo fasalkan ah la ansixiyo (Gelinta Dhibcaha).	تُعتمد النتائج بعد اعتماد درجات كل أوراق هذا الصف (إدخال الدرجات).
+Being corrected	Waa la saxayaa	قيد التصحيح
+Class figures	Tirooyinka fasalka	أرقام الصف
+Highest · lowest	Ugu sarreeya · ugu hooseeya	الأعلى · الأدنى
+Results of {name}	Natiijooyinka {name}	نتائج {name}
+Rank	Kaalinta	الترتيب
+Result	Natiijo	النتيجة
+AB	MQ	غ
+EX	FS	ع
+Revision history	Taariikhda dib u eegista	سجل المراجعات
+Not published yet.	Weli lama daabicin.	لم تُنشر بعد.
+Publications of these results	Daabacaadaha natiijooyinkan	منشورات هذه النتائج
+Revision	Dib u eegis	المراجعة
+First	Koowaad	الأولى
+Correction {v1}	Sixitaanka {v1}	التصحيح {v1}
+Results reopened for a correction.	Natiijooyinka dib ayaa loo furay si loo saxo.	أُعيد فتح النتائج للتصحيح.
+Replace results already recorded	Beddel natiijooyinka horey loo diiwaangeliyay	استبدال النتائج المسجّلة سابقًا
+Handed to Promotion: {set} set, {kept} kept (already recorded), {none} without a result.	Loo gudbiyay Dallacaadda: {set} la dejiyay, {kept} la hayay (horey loo diiwaangeliyay), {none} natiijo la'aan.	سُلّمت للترفيع: {set} محدّدة، {kept} محفوظة (مسجّلة سابقًا)، {none} دون نتيجة.
+Hand to Promotion	U gudbi Dallacaadda	تسليم للترفيع
+calculated {v1}	la xisaabiyay {v1}	محسوبة {v1}
+no result calculation set (the average is used)	xisaabin natiijo lama dejin (celceliska ayaa la isticmaalaa)	لم يُضبط احتساب النتيجة (يُستخدم المتوسط)
+of {length} published examination	ka mid ah {length} imtixaan oo la daabacay	من {length} امتحان منشور
+; passed from {passPercent}%. Promotion uses the year-end result.	; gudbitaanku waa {passPercent}%. Dallacaaddu waxay isticmaashaa natiijada dhammaadka sanadka.	؛ النجاح من {passPercent}%. يستخدم الترفيع نتيجة نهاية العام.
+Loading final results…	Natiijooyinka kama dambaysta ah ayaa la soo rarayaa…	جارٍ تحميل النتائج النهائية…
+Final results of the year	Natiijooyinka kama dambaysta ah ee sanadka	النتائج النهائية للعام

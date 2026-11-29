@@ -8,11 +8,12 @@ import { ExamPage, useExamRole } from '../components/ExamGate.jsx';
 import { ScaleModal } from '../components/ExamModals.jsx';
 import { loadExamSettings, loadFormula, loadScales, saveExamSettings, saveFormula, setScaleActive } from '../data/examApi.js';
 import { bandRange, checkWeights, SETTING_GROUPS } from '../utils/examRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const METHODS = [
-  { value: 'WEIGHTED', label: 'Weighted by examination type', help: 'Each type counts for a share, e.g. Mid-Term 40%, Final 60%.' },
-  { value: 'AVERAGE', label: 'Average of the year’s examinations', help: 'Every examination of the year counts the same.' },
-  { value: 'LAST', label: 'The year’s last examination', help: 'Only the last examination of the year counts.' },
+  { value: 'WEIGHTED', label: tr('Weighted by examination type'), help: tr('Each type counts for a share, e.g. Mid-Term 40%, Final 60%.') },
+  { value: 'AVERAGE', label: tr('Average of the year’s examinations'), help: tr('Every examination of the year counts the same.') },
+  { value: 'LAST', label: tr('The year’s last examination'), help: tr('Only the last examination of the year counts.') },
 ];
 
 /** Grading scales of the school (School Owner manages; Managers read). */
@@ -30,33 +31,33 @@ function ScalesCard({ role, onNotice }) {
   return (
     <Card as="section" aria-labelledby="scales-title" className="overflow-hidden">
       <CardHeader
-        title={<span id="scales-title">Grading scales</span>}
-        description="How a percentage becomes a grade. The default scale is used by examination types without their own."
-        action={owner && <Button size="sm" leftIcon={Plus} onClick={() => setDialog({ type: 'form' })}>Add Scale</Button>}
+        title={<span id="scales-title">{tr('Grading scales')}</span>}
+        description={tr('How a percentage becomes a grade. The default scale is used by examination types without their own.')}
+        action={owner && <Button size="sm" leftIcon={Plus} onClick={() => setDialog({ type: 'form' })}>{tr('Add Scale')}</Button>}
       />
       {list.status === 'error' && !list.data ? (
-        <ErrorState title="Grading scales could not be loaded" description="Check your connection and try again." onRetry={list.retry} />
+        <ErrorState title={tr('Grading scales could not be loaded')} description={tr('Check your connection and try again.')} onRetry={list.retry} />
       ) : (
-        <div role="region" aria-label="Grading scales" tabIndex={0} className="mt-4 overflow-x-auto">
-          <Table caption="Grading scales, the default first">
+        <div role="region" aria-label={tr('Grading scales')} tabIndex={0} className="mt-4 overflow-x-auto">
+          <Table caption={tr('Grading scales, the default first')}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>Scale</TableHeaderCell>
-                <TableHeaderCell>Grades</TableHeaderCell>
-                <TableHeaderCell>Used by</TableHeaderCell>
-                <TableHeaderCell>Status</TableHeaderCell>
-                <TableHeaderCell align="right">{owner ? 'Actions' : ''}</TableHeaderCell>
+                <TableHeaderCell>{tr('Scale')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Grades')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Used by')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Status')}</TableHeaderCell>
+                <TableHeaderCell align="right">{owner ? tr('Actions') : ''}</TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {!list.data && <TableLoading columns={5} />}
-              {list.data && !items.length && <TableEmpty columns={5} icon={Award} title="No grading scale yet" description={owner ? 'Add your school’s grading scale. A letter scale (A–F) is filled in to start from.' : 'Your School Owner has not added a grading scale yet.'} />}
+              {list.data && !items.length && <TableEmpty columns={5} icon={Award} title={tr('No grading scale yet')} description={owner ? tr('Add your school’s grading scale. A letter scale (A–F) is filled in to start from.') : tr('Your School Owner has not added a grading scale yet.')} />}
               {items.map((s) => (
                 <TableRow key={s.id}>
                   <TableCell className="font-medium">
                     <span className="flex flex-wrap items-center gap-2">
                       {s.name}
-                      {s.isDefault && <Badge variant="info">Default</Badge>}
+                      {s.isDefault && <Badge variant="info">{tr('Default')}</Badge>}
                     </span>
                   </TableCell>
                   <TableCell>
@@ -68,13 +69,13 @@ function ScalesCard({ role, onNotice }) {
                       ))}
                     </span>
                   </TableCell>
-                  <TableCell className="tabular-nums">{s.usedByTypes ? `${s.usedByTypes} type${s.usedByTypes === 1 ? '' : 's'}` : '—'}</TableCell>
+                  <TableCell className="tabular-nums">{s.usedByTypes ? tr('{usedByTypes} type{v2}', { usedByTypes: s.usedByTypes, v2: s.usedByTypes === 1 ? '' : 's' }) : '—'}</TableCell>
                   <TableCell><StatusBadge status={s.status} /></TableCell>
                   <TableCell align="right">
                     {owner && (
                       <TableActions>
-                        <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'form', scale: s })}>Edit</Button>
-                        {!s.isDefault && <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'status', scale: s })}>{s.status === 'active' ? 'Deactivate' : 'Reactivate'}</Button>}
+                        <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'form', scale: s })}>{tr('Edit')}</Button>
+                        {!s.isDefault && <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'status', scale: s })}>{s.status === 'active' ? tr('Deactivate') : tr('Reactivate')}</Button>}
                       </TableActions>
                     )}
                   </TableCell>
@@ -91,8 +92,8 @@ function ScalesCard({ role, onNotice }) {
             open={dialog?.type === 'status'}
             onClose={() => setDialog(null)}
             title={`${dialog?.scale?.status === 'active' ? 'Deactivate' : 'Reactivate'} ${dialog?.scale?.name ?? ''}?`}
-            description={dialog?.scale?.status === 'active' ? 'It can no longer be chosen for examination types. Results already graded keep their grades.' : 'It can be chosen for examination types again.'}
-            confirmLabel={dialog?.scale?.status === 'active' ? 'Deactivate' : 'Reactivate'}
+            description={dialog?.scale?.status === 'active' ? tr('It can no longer be chosen for examination types. Results already graded keep their grades.') : tr('It can be chosen for examination types again.')}
+            confirmLabel={dialog?.scale?.status === 'active' ? tr('Deactivate') : tr('Reactivate')}
             variant={dialog?.scale?.status === 'active' ? 'danger' : 'secondary'}
             run={() => setScaleActive(role, dialog.scale.id, dialog.scale.status !== 'active')}
             onDone={done((s) => `${s.name} is now ${s.status}.`)}
@@ -123,18 +124,18 @@ function FormulaCard({ role, onNotice }) {
     setError('');
   }, [data.data]);
 
-  if (data.status === 'error' && !data.data) return <ErrorState title="The final result calculation could not be loaded" onRetry={data.retry} />;
+  if (data.status === 'error' && !data.data) return <ErrorState title={tr('The final result calculation could not be loaded')} onRetry={data.retry} />;
   const year = data.data?.academicYear;
   const types = form && checkWeights(form.types, 'examTypeId');
   const periods = form && checkWeights(form.periods, 'periodId');
   const save = async () => {
     setError('');
-    if (form.method === 'WEIGHTED' && (types.error || !types.weights.length)) return setError(types.error ?? 'Give each examination type its weight.');
+    if (form.method === 'WEIGHTED' && (types.error || !types.weights.length)) return setError(types.error ?? tr('Give each examination type its weight.'));
     if (periods.error) return setError(`Periods: ${periods.error}`);
     setSaving(true);
     try {
       await saveFormula(role, 'current', { method: form.method, typeWeights: form.method === 'WEIGHTED' ? types.weights : [], periodWeights: periods.weights });
-      onNotice(`The final result calculation for ${year.name} was saved.`);
+      onNotice(tr('The final result calculation for {name} was saved.', { name: year.name }));
       setVersion((n) => n + 1);
     } catch (failed) {
       setError(requestFailure(failed));
@@ -148,43 +149,43 @@ function FormulaCard({ role, onNotice }) {
   return (
     <Card as="section" aria-labelledby="formula-title">
       <CardHeader
-        title={<span id="formula-title">Final result calculation</span>}
-        description={year ? `How each student’s final result for ${year.name} is calculated from its examinations. Promotion uses this result.` : 'Start an academic year first.'}
-        action={data.data?.formula?.updatedBy && <span className="text-caption text-fg-muted">Last changed by {data.data.formula.updatedBy}</span>}
+        title={<span id="formula-title">{tr('Final result calculation')}</span>}
+        description={year ? tr('How each student’s final result for {name} is calculated from its examinations. Promotion uses this result.', { name: year.name }) : tr('Start an academic year first.')}
+        action={data.data?.formula?.updatedBy && <span className="text-caption text-fg-muted">{tr('Last changed by')} {data.data.formula.updatedBy}</span>}
       />
       {!form ? (
         <LoadingState />
       ) : !year ? null : (
         <div className="flex flex-col gap-4 p-5">
           {error && <Alert variant="error">{error}</Alert>}
-          <Select label="Method" options={METHODS} value={form.method} onChange={(e) => setForm((f) => ({ ...f, method: e.target.value }))} hint={method?.help} disabled={!owner} fieldClassName="sm:w-1/2" />
+          <Select label={tr('Method')} options={METHODS} value={form.method} onChange={(e) => setForm((f) => ({ ...f, method: e.target.value }))} hint={method?.help} disabled={!owner} fieldClassName="sm:w-1/2" />
           {form.method === 'WEIGHTED' && (
             <fieldset className="flex flex-col gap-2">
-              <legend className="mb-2 text-body font-medium text-fg">Weight of each examination type (%)</legend>
-              {!form.types.length && <p className="text-small text-fg-muted">Add examination types first (Types &amp; Periods).</p>}
+              <legend className="mb-2 text-body font-medium text-fg">{tr('Weight of each examination type (%)')}</legend>
+              {!form.types.length && <p className="text-small text-fg-muted">{tr('Add examination types first (Types & Periods).')}</p>}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {form.types.map((t, i) => (
                   <Input key={t.id} label={t.name} inputMode="numeric" placeholder="0" value={t.weight} onChange={(e) => setRow('types', i, e.target.value)} disabled={!owner} />
                 ))}
               </div>
-              {form.types.length > 0 && <p className={`text-small ${types.total === 100 ? 'text-success-fg' : 'text-fg-muted'}`}>Total {types.total ?? 0}% of 100%.</p>}
+              {form.types.length > 0 && <p className={`text-small ${types.total === 100 ? 'text-success-fg' : 'text-fg-muted'}`}>{tr('Total')} {types.total ?? 0}{tr('% of 100%.')}</p>}
             </fieldset>
           )}
           {form.periods.length > 1 && (
             <fieldset className="flex flex-col gap-2">
-              <legend className="mb-2 text-body font-medium text-fg">Weight of each period (%) <span className="font-normal text-fg-muted">— optional; empty means every period counts the same</span></legend>
+              <legend className="mb-2 text-body font-medium text-fg">{tr('Weight of each period (%)')} <span className="font-normal text-fg-muted">{tr('— optional; empty means every period counts the same')}</span></legend>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {form.periods.map((p, i) => (
                   <Input key={p.id} label={p.name} inputMode="numeric" placeholder="—" value={p.weight} onChange={(e) => setRow('periods', i, e.target.value)} disabled={!owner} />
                 ))}
               </div>
-              {periods.weights?.length > 0 && <p className={`text-small ${periods.total === 100 ? 'text-success-fg' : 'text-fg-muted'}`}>Total {periods.total}% of 100%.</p>}
+              {periods.weights?.length > 0 && <p className={`text-small ${periods.total === 100 ? 'text-success-fg' : 'text-fg-muted'}`}>{tr('Total {total}% of 100%.', { total: periods.total })}</p>}
             </fieldset>
           )}
           {owner && (
             <div>
               <Button onClick={save} loading={saving}>
-                Save Calculation
+               {tr('Save Calculation')}
               </Button>
             </div>
           )}
@@ -217,7 +218,7 @@ function SettingsCard({ role, onNotice }) {
     setOverridable(data.data.branchOverridable);
     setErrors({});
   }, [data.data, owner]);
-  if (data.status === 'error' && !data.data) return <ErrorState title="Settings could not be loaded" onRetry={data.retry} />;
+  if (data.status === 'error' && !data.data) return <ErrorState title={tr('Settings could not be loaded')} onRetry={data.retry} />;
   if (!data.data) return <LoadingState />;
   const s = data.data;
   const before = owner ? s.school.effective : s.branch.effective;
@@ -233,7 +234,7 @@ function SettingsCard({ role, onNotice }) {
       if (f.kind === 'int') {
         const n = Number(String(v).trim());
         if (!Number.isInteger(n) || n < f.min || n > f.max) {
-          problems[f.key] = `A whole number from ${f.min} to ${f.max}.`;
+          problems[f.key] = tr('A whole number from {min} to {max}.', { min: f.min, max: f.max });
           continue;
         }
         v = n;
@@ -241,13 +242,13 @@ function SettingsCard({ role, onNotice }) {
       if (v !== before[f.key]) change[f.key] = v;
     }
     setErrors(problems);
-    if (Object.keys(problems).length) return setError('Check the highlighted settings.');
+    if (Object.keys(problems).length) return setError(tr('Check the highlighted settings.'));
     const sameOverridable = JSON.stringify([...overridable].sort()) === JSON.stringify([...s.branchOverridable].sort());
-    if (!Object.keys(change).length && (sameOverridable || !owner)) return onNotice('Nothing changed.');
+    if (!Object.keys(change).length && (sameOverridable || !owner)) return onNotice(tr('Nothing changed.'));
     setSaving(true);
     try {
       await saveExamSettings(role, { ...(Object.keys(change).length && { values: change }), ...(owner && !sameOverridable && { branchOverridable: overridable }) });
-      onNotice('Examination settings were saved.');
+      onNotice(tr('Examination settings were saved.'));
       setVersion((n) => n + 1);
     } catch (failed) {
       if (failed.details) setErrors(failed.details);
@@ -260,8 +261,8 @@ function SettingsCard({ role, onNotice }) {
   return (
     <Card as="section" aria-labelledby="exam-settings-title">
       <CardHeader
-        title={<span id="exam-settings-title">{owner ? 'School settings' : `Settings of ${s.branch?.name ?? 'your branch'}`}</span>}
-        description={owner ? 'Tick “Branches may set” to let each branch’s Manager choose that setting for their branch.' : s.branchOverridable.length ? 'You can set the settings your School Owner allows; the others come from the school.' : 'All settings come from your school. Your School Owner has not let branches set any.'}
+        title={<span id="exam-settings-title">{owner ? tr('School settings') : tr('Settings of {v1}', { v1: s.branch?.name ?? 'your branch' })}</span>}
+        description={owner ? tr('Tick “Branches may set” to let each branch’s Manager choose that setting for their branch.') : s.branchOverridable.length ? tr('You can set the settings your School Owner allows; the others come from the school.') : tr('All settings come from your school. Your School Owner has not let branches set any.')}
       />
       <div className="flex flex-col gap-6 p-5">
         {error && <Alert variant="error">{error}</Alert>}
@@ -278,13 +279,13 @@ function SettingsCard({ role, onNotice }) {
                     {errors[f.key] && <span className="text-small text-error-fg">{errors[f.key]}</span>}
                     {owner && f.branchable && (
                       <Checkbox
-                        label="Branches may set"
+                        label={tr('Branches may set')}
                         checked={overridable.includes(f.key)}
                         onChange={(e) => setOverridable((cur) => (e.target.checked ? [...cur, f.key] : cur.filter((k) => k !== f.key)))}
                       />
                     )}
                     {!owner && (
-                      <span className="text-caption text-fg-muted">{s.branch.sources[f.key] === 'branch' ? 'Set for your branch' : editable(f) ? 'From the school (you may change it)' : 'From the school'}</span>
+                      <span className="text-caption text-fg-muted">{s.branch.sources[f.key] === 'branch' ? tr('Set for your branch') : editable(f) ? tr('From the school (you may change it)') : tr('From the school')}</span>
                     )}
                   </div>
                 ))}
@@ -295,7 +296,7 @@ function SettingsCard({ role, onNotice }) {
         {(owner || s.branchOverridable.length > 0) && (
           <div>
             <Button onClick={save} loading={saving}>
-              Save Settings
+             {tr('Save Settings')}
             </Button>
           </div>
         )}
@@ -309,7 +310,7 @@ export default function ExamSettingsPage() {
   const role = useExamRole();
   const [notice, setNotice] = useState('');
   return (
-    <ExamPage title="Examination Settings" description={role === 'OWNER' ? 'Grading, the final result, and how examinations are run.' : 'How examinations are run in your branch.'}>
+    <ExamPage title={tr('Examination Settings')} description={role === 'OWNER' ? tr('Grading, the final result, and how examinations are run.') : tr('How examinations are run in your branch.')}>
       {() => (
         <>
           {notice && (

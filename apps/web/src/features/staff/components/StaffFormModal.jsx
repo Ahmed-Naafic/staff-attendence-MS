@@ -4,11 +4,12 @@ import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { PASSWORD_MIN, passwordProblem } from '../../auth/passwordRules.js';
 import { createStaff, updateStaff } from '../data/staffApi.js';
 import { cleanStaffValues, JOB_TITLES, jobTitleFields, jobTitleFrom, OTHER_JOB_TITLE, validateStaff } from '../utils/staffRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const DETAILS = ['name', 'phone', 'jobTitle', 'email'];
 const EMPTY = { name: '', phone: '', jobTitleChoice: '', jobTitleOther: '', email: '', password: '' };
 const fromStaff = (s) => ({ name: s.name, phone: s.phone, ...jobTitleFields(s.jobTitle), email: s.email, password: '' });
-const JOB_TITLE_OPTIONS = [...JOB_TITLES.map((t) => ({ value: t, label: t })), { value: OTHER_JOB_TITLE, label: 'Other' }];
+const JOB_TITLE_OPTIONS = [...JOB_TITLES.map((t) => ({ value: t, label: t })), { value: OTHER_JOB_TITLE, label: tr('Other') }];
 
 /**
  * Add a staff member (mode "create": details and a temporary password; the account is active at
@@ -51,7 +52,7 @@ export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, 
     setFormError('');
     const cleaned = cleanStaffValues({ ...values, jobTitle: jobTitleFrom(values) }, DETAILS);
     const problems = validateStaff(cleaned, DETAILS);
-    if (problems.jobTitle && !cleaned.jobTitle) problems.jobTitle = isOther ? 'Enter the job title.' : 'Choose a job title.';
+    if (problems.jobTitle && !cleaned.jobTitle) problems.jobTitle = isOther ? tr('Enter the job title.') : tr('Choose a job title.');
     if (isCreate) {
       const problem = passwordProblem(values.password, { label: 'a temporary password' });
       if (problem) problems.password = problem;
@@ -73,9 +74,9 @@ export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, 
       if (error.details) {
         setErrors(error.details);
         focusFirst(error.details);
-      } else if (error.status === 404) setFormError('This staff member no longer exists in your branch.');
+      } else if (error.status === 404) setFormError(tr('This staff member no longer exists in your branch.'));
       else if (error.code === 'BRANCH_NOT_OPERATING' || error.status === 0) setFormError(error.message);
-      else setFormError('The staff member could not be saved. Try again.');
+      else setFormError(tr('The staff member could not be saved. Try again.'));
     }
   }
 
@@ -86,18 +87,18 @@ export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, 
       open={open}
       onClose={onClose}
       size="lg"
-      title={title ?? (isCreate ? 'Add Staff' : 'Edit Staff')}
-      description={description ?? (isCreate ? 'The account is active at once. Its Staff ID is generated automatically.' : `Staff ID ${staff?.staffId ?? ''} cannot be changed.`)}
+      title={title ?? (isCreate ? tr('Add Staff') : tr('Edit Staff'))}
+      description={description ?? (isCreate ? tr('The account is active at once. Its Staff ID is generated automatically.') : tr('Staff ID {v1} cannot be changed.', { v1: staff?.staffId ?? '' }))}
       loading={saving}
-      loadingLabel={isCreate ? 'Adding…' : 'Saving…'}
+      loadingLabel={isCreate ? tr('Adding…') : tr('Saving…')}
       error={formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+           {tr('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={saving}>
-            {submitLabel ?? (isCreate ? 'Add Staff' : 'Save Changes')}
+            {submitLabel ?? (isCreate ? tr('Add Staff') : tr('Save Changes'))}
           </Button>
         </>
       }
@@ -111,18 +112,18 @@ export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, 
           return saveOnce(save);
         }}
       >
-        <Input label="Full name" required autoComplete="off" {...field('name')} fieldClassName="sm:col-span-2" />
-        <Input label="Phone" type="tel" required autoComplete="off" placeholder="+252 61 2345678" hint="Staff sign in with this number; it must be unique." {...field('phone')} />
-        <Select label="Job title" required placeholder="Choose a job title" options={JOB_TITLE_OPTIONS} {...field('jobTitleChoice', { error: isOther ? undefined : errors.jobTitle })} />
-        {isOther && <Input label="Other job title" required autoComplete="off" placeholder="e.g. Guard" {...field('jobTitleOther')} fieldClassName="sm:col-span-2" />}
-        <Input label="Email" type="email" autoComplete="off" hint="Optional." {...field('email')} fieldClassName="sm:col-span-2" />
+        <Input label={tr('Full name')} required autoComplete="off" {...field('name')} fieldClassName="sm:col-span-2" />
+        <Input label={tr('Phone')} type="tel" required autoComplete="off" placeholder="+252 61 2345678" hint={tr('Staff sign in with this number; it must be unique.')} {...field('phone')} />
+        <Select label={tr('Job title')} required placeholder={tr('Choose a job title')} options={JOB_TITLE_OPTIONS} {...field('jobTitleChoice', { error: isOther ? undefined : errors.jobTitle })} />
+        {isOther && <Input label={tr('Other job title')} required autoComplete="off" placeholder={tr('e.g. Guard')} {...field('jobTitleOther')} fieldClassName="sm:col-span-2" />}
+        <Input label={tr('Email')} type="email" autoComplete="off" hint={tr('Optional.')} {...field('email')} fieldClassName="sm:col-span-2" />
         {isCreate && (
           <Input
-            label="Temporary password"
+            label={tr('Temporary password')}
             type="password"
             required
             autoComplete="new-password"
-            hint={`At least ${PASSWORD_MIN} characters. Give it to the staff member yourself; it is not shown again. They must change it at first sign-in.`}
+            hint={tr('At least {PASSWORD_MIN} characters. Give it to the staff member yourself; it is not shown again. They must change it at first sign-in.', { PASSWORD_MIN })}
             {...field('password')}
             fieldClassName="sm:col-span-2"
           />

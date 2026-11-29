@@ -5,6 +5,7 @@ import { Alert } from './Alert.jsx';
 import { Spinner } from './Spinner.jsx';
 import { useDialog } from './useDialog.js';
 
+import { t } from '../../i18n/index.js';
 const sizes = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-5xl' };
 
 /**
@@ -58,8 +59,8 @@ export function Modal({
           type="button"
           onClick={onClose}
           disabled={loading}
-          aria-label="Close"
-          className="-mr-2 grid size-8 shrink-0 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg disabled:opacity-50"
+          aria-label={t('Close')}
+          className="-me-2 grid size-8 shrink-0 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg disabled:opacity-50"
         >
           <X aria-hidden="true" className="size-[1.125rem]" />
         </button>

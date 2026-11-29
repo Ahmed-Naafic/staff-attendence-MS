@@ -35,7 +35,8 @@ import {
   sessionState,
   timetableFilterOptions,
 } from '../utils/examRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** Prints a PDF (a blob) through the browser's print dialog; opens it in a new tab where printing a frame is not allowed. */
@@ -97,40 +98,40 @@ function SessionCard({ session: s, canEdit, onView, onEdit, menu }) {
   return (
     <li aria-label={label} className="rounded-lg border border-border bg-surface shadow-subtle transition-shadow hover:shadow-medium">
       <div className="flex flex-col divide-y divide-border-subtle lg:flex-row lg:items-stretch lg:divide-x lg:divide-y-0">
-        <Section icon={Clock} label="Time" className="lg:w-52 lg:shrink-0">
+        <Section icon={Clock} label={tr('Time')} className="lg:w-52 lg:shrink-0">
           <span className="text-body font-semibold tabular-nums text-fg">{s.start}–{s.end}</span>
           <span className="flex flex-wrap items-center gap-1.5">
             <Badge variant="info">{s.shiftName}</Badge>
-            <span className="text-caption text-fg-muted">Session {s.sequence}</span>
+            <span className="text-caption text-fg-muted">{tr('Session')} {s.sequence}</span>
           </span>
         </Section>
-        <Section icon={FileText} label="Examination papers" className="lg:flex-1">
+        <Section icon={FileText} label={tr('Examination papers')} className="lg:flex-1">
           <span className="text-caption text-fg-muted">
-            {s.shown.length === s.papers.length ? plural(s.papers.length, 'paper') : `${s.shown.length} of ${plural(s.papers.length, 'paper')}`}
+            {s.shown.length === s.papers.length ? plural(s.papers.length, 'paper') : tr('{length} of {plural}', { length: s.shown.length, plural: plural(s.papers.length, 'paper') })}
           </span>
           <PaperGroups papers={s.shown} compact />
         </Section>
-        <Section icon={Users} label="Allocation" className="lg:w-48 lg:shrink-0">
+        <Section icon={Users} label={tr('Allocation')} className="lg:w-48 lg:shrink-0">
           <span className="flex items-center gap-1.5 text-small text-fg">
             <Users aria-hidden="true" className="size-3.5 text-fg-muted" />
-            <span className="font-semibold tabular-nums">{s.students}</span> {s.students === 1 ? 'student' : 'students'}
+            <span className="font-semibold tabular-nums">{s.students}</span> {s.students === 1 ? tr('student') : tr('students')}
           </span>
           <span className="flex items-center gap-1.5 text-small text-fg">
             <DoorOpen aria-hidden="true" className="size-3.5 text-fg-muted" />
-            <span className="font-semibold tabular-nums">{s.rooms.length}</span> {s.rooms.length === 1 ? 'room' : 'rooms'}
+            <span className="font-semibold tabular-nums">{s.rooms.length}</span> {s.rooms.length === 1 ? tr('room') : tr('rooms')}
           </span>
-          {short > 0 && <span className="text-caption text-error-fg">{plural(short, 'room')} short of invigilators</span>}
+          {short > 0 && <span className="text-caption text-error-fg">{plural(short, 'room')} {tr('short of invigilators')}</span>}
         </Section>
         <div className="flex items-center justify-end gap-2 px-4 py-3 lg:w-auto lg:shrink-0">
-          <Button size="sm" variant="ghost" leftIcon={Eye} onClick={onView} aria-label={`View ${label}`}>
-            View
+          <Button size="sm" variant="ghost" leftIcon={Eye} onClick={onView} aria-label={tr('View {label}', { label })}>
+           {tr('View')}
           </Button>
           {canEdit && (
-            <Button size="sm" variant="outline" leftIcon={Pencil} onClick={onEdit} aria-label={`Edit ${label}`} unavailableReason={s.past ? 'This session was sat on a day before today.' : undefined}>
-              Edit
+            <Button size="sm" variant="outline" leftIcon={Pencil} onClick={onEdit} aria-label={tr('Edit {label}', { label })} unavailableReason={s.past ? 'This session was sat on a day before today.' : undefined}>
+             {tr('Edit')}
             </Button>
           )}
-          <DropdownMenu label={`More actions for ${label}`} items={menu} />
+          <DropdownMenu label={tr('More actions for {label}', { label })} items={menu} />
         </div>
       </div>
     </li>
@@ -149,7 +150,7 @@ function SessionDrawer({ session: s, timetable: t, canEdit, onClose, onEdit }) {
       open={open}
       onClose={onClose}
       size="lg"
-      title={s ? `Session ${s.sequence} · ${s.start}–${s.end}` : ''}
+      title={s ? tr('Session {sequence} · {start}–{end}', { sequence: s.sequence, start: s.start, end: s.end }) : ''}
       description={s ? longDate(s.date) : undefined}
       header={
         s && (
@@ -157,9 +158,9 @@ function SessionDrawer({ session: s, timetable: t, canEdit, onClose, onEdit }) {
             <Badge variant="info">{s.shiftName}</Badge>
             <Badge variant={state.variant} dot>{state.label}</Badge>
             {t.timetable?.publishedAt ? (
-              <Badge variant={t.timetable.changedSincePublish ? 'warning' : 'success'}>{t.timetable.changedSincePublish ? 'Changed since published' : 'Published'}</Badge>
+              <Badge variant={t.timetable.changedSincePublish ? 'warning' : 'success'}>{t.timetable.changedSincePublish ? tr('Changed since published') : tr('Published')}</Badge>
             ) : (
-              <Badge variant="warning">Not published</Badge>
+              <Badge variant="warning">{tr('Not published')}</Badge>
             )}
           </>
         )
@@ -167,10 +168,10 @@ function SessionDrawer({ session: s, timetable: t, canEdit, onClose, onEdit }) {
       footer={
         s && (
           <>
-            <Button variant="outline" onClick={onClose}>Close</Button>
+            <Button variant="outline" onClick={onClose}>{tr('Close')}</Button>
             {canEdit && (
               <Button leftIcon={Pencil} onClick={onEdit} unavailableReason={s.past ? 'This session was sat on a day before today.' : undefined}>
-                Edit Session
+               {tr('Edit Session')}
               </Button>
             )}
           </>
@@ -189,21 +190,21 @@ function SessionDrawer({ session: s, timetable: t, canEdit, onClose, onEdit }) {
               ['Invigilators', `${invigilators} of ${needed} needed`],
             ].map(([k, v]) => (
               <div key={k} className="flex flex-col gap-0.5">
-                <dt className="text-caption text-fg-muted">{k}</dt>
+                <dt className="text-caption text-fg-muted">{tr(k)}</dt>
                 <dd className={cn('text-body font-medium tabular-nums', k === 'Invigilators' && invigilators < needed ? 'text-error-fg' : 'text-fg')}>{v}</dd>
               </div>
             ))}
           </dl>
 
           <section aria-labelledby="session-papers" className="flex flex-col gap-2">
-            <h3 id="session-papers" className="text-card-title text-fg">Examination papers ({s.papers.length})</h3>
-            <p className="text-small text-fg-muted">Grades: {grades.map((g) => g.name).join(', ') || 'None'}</p>
+            <h3 id="session-papers" className="text-card-title text-fg">{tr('Examination papers ({length})', { length: s.papers.length })}</h3>
+            <p className="text-small text-fg-muted">{tr('Grades:')} {grades.map((g) => g.name).join(', ') || tr('None')}</p>
             <ul className="flex flex-col divide-y divide-border-subtle rounded-md border border-border">
               {s.papers.map((p) => (
                 <li key={p.sittingId} className="flex items-center justify-between gap-3 px-3 py-2">
                   <span className="min-w-0">
                     <span className="block truncate text-small font-medium text-fg">{p.subject.name}</span>
-                    <span className="text-caption text-fg-muted">{p.class.name} · {p.durationMinutes} min</span>
+                    <span className="text-caption text-fg-muted">{p.class.name} {tr('· {durationMinutes} min', { durationMinutes: p.durationMinutes })}</span>
                   </span>
                   <span className="shrink-0 text-caption text-fg-secondary tabular-nums">{plural(p.students, 'student')}</span>
                 </li>
@@ -212,9 +213,9 @@ function SessionDrawer({ session: s, timetable: t, canEdit, onClose, onEdit }) {
           </section>
 
           <section aria-labelledby="session-rooms" className="flex flex-col gap-2">
-            <h3 id="session-rooms" className="text-card-title text-fg">Rooms and invigilators ({s.rooms.length})</h3>
+            <h3 id="session-rooms" className="text-card-title text-fg">{tr('Rooms and invigilators ({length})', { length: s.rooms.length })}</h3>
             {!s.rooms.length ? (
-              <p className="text-small text-fg-muted">Nobody is seated in this session.</p>
+              <p className="text-small text-fg-muted">{tr('Nobody is seated in this session.')}</p>
             ) : (
               <ul className="flex flex-col gap-2">
                 {s.rooms.map((r) => (
@@ -229,7 +230,7 @@ function SessionDrawer({ session: s, timetable: t, canEdit, onClose, onEdit }) {
                     {r.sections.length > 0 && <span className="text-caption text-fg-muted">{sectionsText(r.sections)}</span>}
                     <span className={cn('flex items-center gap-1.5 text-small', r.invigilators.length < r.need ? 'text-error-fg' : 'text-fg-secondary')}>
                       <UserCheck aria-hidden="true" className="size-3.5" />
-                      {r.invigilators.map((x) => x.name).join(', ') || 'No invigilator'} ({r.invigilators.length}/{r.need})
+                      {r.invigilators.map((x) => x.name).join(', ') || tr('No invigilator')} ({r.invigilators.length}/{r.need})
                     </span>
                   </li>
                 ))}
@@ -246,7 +247,7 @@ function SessionDrawer({ session: s, timetable: t, canEdit, onClose, onEdit }) {
 export function TimetableSkeleton() {
   return (
     <div aria-busy="true" className="flex flex-col gap-4">
-      <span className="sr-only">Loading the timetable…</span>
+      <span className="sr-only">{tr('Loading the timetable…')}</span>
       <Card className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3 lg:grid-cols-6">
         {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-10" />)}
       </Card>
@@ -300,14 +301,14 @@ export function TimetableSessionsPanel({ role, examId, branch, timetable: t, onA
   };
   const save = (key, kind, query) => run(key, () => downloadExamDocument(role, examId, kind, query), ({ blob, filename }) => saveFile(blob, filename));
   const menuFor = (s) => [
-    { type: 'label', label: 'Documents' },
-    { label: 'Seating Lists PDF', icon: FileDown, onSelect: () => save(`seating-${s.id}`, 'seating', { session: s.id }) },
-    { label: 'Attendance Registers PDF', icon: FileDown, onSelect: () => save(`register-${s.id}`, 'register', { session: s.id }) },
+    { type: 'label', label: tr('Documents') },
+    { label: tr('Seating Lists PDF'), icon: FileDown, onSelect: () => save(`seating-${s.id}`, 'seating', { session: s.id }) },
+    { label: tr('Attendance Registers PDF'), icon: FileDown, onSelect: () => save(`register-${s.id}`, 'register', { session: s.id }) },
     { type: 'separator' },
-    { type: 'label', label: 'Open' },
-    { label: 'Room Allocation', icon: DoorOpen, onSelect: () => onOpenTab('rooms') },
-    { label: 'Invigilators', icon: UserCheck, onSelect: () => onOpenTab('invigilators') },
-    { label: 'Students & Attendance', icon: ClipboardList, onSelect: () => onOpenTab('students', s.id) },
+    { type: 'label', label: tr('Open') },
+    { label: tr('Room Allocation'), icon: DoorOpen, onSelect: () => onOpenTab('rooms') },
+    { label: tr('Invigilators'), icon: UserCheck, onSelect: () => onOpenTab('invigilators') },
+    { label: tr('Students & Attendance'), icon: ClipboardList, onSelect: () => onOpenTab('students', s.id) },
   ];
 
   const filterPanelId = 'timetable-filters';
@@ -315,61 +316,61 @@ export function TimetableSessionsPanel({ role, examId, branch, timetable: t, onA
     <div className="flex flex-col gap-4 bg-page p-4 sm:p-5">
       <header className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="text-section-title text-fg">Examination Timetable</h2>
-          <p className="text-small text-fg-muted">View and manage examination sessions, papers, students and room allocation.</p>
+          <h2 className="text-section-title text-fg">{tr('Examination Timetable')}</h2>
+          <p className="text-small text-fg-muted">{tr('View and manage examination sessions, papers, students and room allocation.')}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <DropdownMenu
-            label="Export"
+            label={tr('Export')}
             items={[
-              { label: 'Timetable PDF', icon: FileDown, onSelect: () => save('timetable', 'timetable', { branch }) },
-              { label: 'Invigilation Duties PDF', icon: FileDown, onSelect: () => save('duties', 'duties', { branch }) },
+              { label: tr('Timetable PDF'), icon: FileDown, onSelect: () => save('timetable', 'timetable', { branch }) },
+              { label: tr('Invigilation Duties PDF'), icon: FileDown, onSelect: () => save('duties', 'duties', { branch }) },
             ]}
             renderTrigger={(props) => (
               <Button {...props} variant="outline" leftIcon={Download} rightIcon={ChevronDown} loading={busy === 'timetable' || busy === 'duties'}>
-                Export
+               {tr('Export')}
               </Button>
             )}
           />
           <Button variant="outline" leftIcon={Printer} loading={busy === 'print'} onClick={() => run('print', () => downloadExamDocument(role, examId, 'timetable', { branch }), ({ blob }) => printPdf(blob))}>
-            Print
+           {tr('Print')}
           </Button>
           {canEdit && (
             <Button leftIcon={Plus} onClick={onAdd} unavailableReason={!open.length ? 'Every session was sat on a day before today.' : undefined}>
-              Add Session
+             {tr('Add Session')}
             </Button>
           )}
         </div>
       </header>
 
-      <Card as="section" aria-label="Filter the sessions" className="flex flex-col gap-3 p-4">
+      <Card as="section" aria-label={tr('Filter the sessions')} className="flex flex-col gap-3 p-4">
         <div className="flex items-center justify-between gap-2 sm:hidden">
           <Button size="sm" variant="outline" leftIcon={SlidersHorizontal} aria-expanded={showFilters} aria-controls={filterPanelId} onClick={() => setShowFilters((v) => !v)}>
-            Filters{filterCount ? ` (${filterCount})` : ''}
+           {tr('Filters')}{filterCount ? ` (${filterCount})` : ''}
           </Button>
-          {filterCount > 0 && <Button size="sm" variant="ghost" leftIcon={RotateCcw} onClick={() => setFilters(EMPTY_TIMETABLE_FILTERS)}>Clear</Button>}
+          {filterCount > 0 && <Button size="sm" variant="ghost" leftIcon={RotateCcw} onClick={() => setFilters(EMPTY_TIMETABLE_FILTERS)}>{tr('Clear')}</Button>}
         </div>
         <div id={filterPanelId} className={cn('grid-cols-1 gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6', showFilters ? 'grid' : 'hidden')}>
-          <Input type="date" label="From" value={filters.from} min={t.examination.startDate} max={filters.to || t.examination.endDate} onChange={setFilter('from')} />
-          <Input type="date" label="To" value={filters.to} min={filters.from || t.examination.startDate} max={t.examination.endDate} onChange={setFilter('to')} />
-          <Select label="Shift" placeholder="All shifts" options={options.shifts.map((x) => ({ value: x, label: x }))} value={filters.shift} onChange={setFilter('shift')} />
-          <Select label="Grade" placeholder="All grades" options={options.grades.map((x) => ({ value: x.id, label: x.name }))} value={filters.grade} onChange={setFilter('grade')} />
-          <Select label="Subject / Paper" placeholder="All subjects" options={options.subjects.map((x) => ({ value: x.id, label: x.name }))} value={filters.subject} onChange={setFilter('subject')} />
-          <Input label="Search papers" type="search" leftIcon={Search} placeholder="Subject or grade" value={filters.q} onChange={setFilter('q')} />
+          <Input type="date" label={tr('From')} value={filters.from} min={t.examination.startDate} max={filters.to || t.examination.endDate} onChange={setFilter('from')} />
+          <Input type="date" label={tr('To')} value={filters.to} min={filters.from || t.examination.startDate} max={t.examination.endDate} onChange={setFilter('to')} />
+          <Select label={tr('Shift')} placeholder={tr('All shifts')} options={options.shifts.map((x) => ({ value: x, label: x }))} value={filters.shift} onChange={setFilter('shift')} />
+          <Select label={tr('Grade')} placeholder={tr('All grades')} options={options.grades.map((x) => ({ value: x.id, label: x.name }))} value={filters.grade} onChange={setFilter('grade')} />
+          <Select label={tr('Subject / Paper')} placeholder={tr('All subjects')} options={options.subjects.map((x) => ({ value: x.id, label: x.name }))} value={filters.subject} onChange={setFilter('subject')} />
+          <Input label={tr('Search papers')} type="search" leftIcon={Search} placeholder={tr('Subject or grade')} value={filters.q} onChange={setFilter('q')} />
         </div>
         <div className={cn('flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-3 sm:flex', showFilters || filterCount ? 'flex' : 'hidden')}>
           <p className="text-small text-fg-muted" aria-live="polite">
-            {plural(shown.length, 'session')} on {plural(groups.length, 'day')}
-            {filterCount ? ` (of ${t.sessions.length})` : ''}
+            {plural(shown.length, 'session')} {tr('on')} {plural(groups.length, 'day')}
+            {filterCount ? tr(' (of {length})', { length: t.sessions.length }) : ''}
           </p>
           <div className="flex items-center gap-2">
             {groups.length > 1 && (
               <Button size="sm" variant="ghost" onClick={() => setCollapsed(allCollapsed ? new Set() : new Set(groups.map((g) => g.date)))}>
-                {allCollapsed ? 'Expand all' : 'Collapse all'}
+                {allCollapsed ? tr('Expand all') : tr('Collapse all')}
               </Button>
             )}
             <Button size="sm" variant="ghost" leftIcon={RotateCcw} disabled={!filterCount} onClick={() => setFilters(EMPTY_TIMETABLE_FILTERS)}>
-              Clear filters
+             {tr('Clear filters')}
             </Button>
           </div>
         </div>
@@ -377,15 +378,15 @@ export function TimetableSessionsPanel({ role, examId, branch, timetable: t, onA
 
       {!t.sessions.length ? (
         <Card className="p-2">
-          <EmptyState icon={CalendarDays} title="No sessions" description="No paper could be timetabled. Check the papers and generate the timetable again." />
+          <EmptyState icon={CalendarDays} title={tr('No sessions')} description={tr('No paper could be timetabled. Check the papers and generate the timetable again.')} />
         </Card>
       ) : !groups.length ? (
         <Card className="p-2">
           <EmptyState
             icon={Search}
-            title="No session matches these filters"
-            description="Change or clear the filters to see more sessions."
-            action={<Button variant="outline" leftIcon={RotateCcw} onClick={() => setFilters(EMPTY_TIMETABLE_FILTERS)}>Clear filters</Button>}
+            title={tr('No session matches these filters')}
+            description={tr('Change or clear the filters to see more sessions.')}
+            action={<Button variant="outline" leftIcon={RotateCcw} onClick={() => setFilters(EMPTY_TIMETABLE_FILTERS)}>{tr('Clear filters')}</Button>}
           />
         </Card>
       ) : (
@@ -402,7 +403,7 @@ export function TimetableSessionsPanel({ role, examId, branch, timetable: t, onA
                     aria-expanded={isOpen}
                     aria-controls={bodyId}
                     onClick={() => toggle(g.date)}
-                    className="flex w-full items-center gap-3 rounded-md py-1 text-left hover:text-interactive"
+                    className="flex w-full items-center gap-3 rounded-md py-1 text-start hover:text-interactive"
                   >
                     <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-md bg-accent-soft text-accent-fg">
                       <CalendarDays className="size-4" />
@@ -413,7 +414,7 @@ export function TimetableSessionsPanel({ role, examId, branch, timetable: t, onA
                         {plural(g.sessions.length, 'session')} · {plural(g.sessions.reduce((n, s) => n + s.shown.length, 0), 'paper')}
                       </span>
                     </span>
-                    {state.label !== 'Upcoming' && <Badge variant={state.variant}>{state.label}</Badge>}
+                    {state.label !== tr('Upcoming') && <Badge variant={state.variant}>{state.label}</Badge>}
                     <ChevronDown aria-hidden="true" className={cn('size-5 shrink-0 text-fg-muted transition-transform', isOpen && 'rotate-180')} />
                   </button>
                 </h3>

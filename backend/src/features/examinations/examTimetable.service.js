@@ -601,7 +601,10 @@ export async function publishTimetable(scope, examId, { branch: branchId }, user
       select: { id: true, date: true, startMinute: true, endMinute: true, seats: { select: { roomId: true }, distinct: ['roomId'] }, invigilations: { select: { roomId: true, staffId: true, room: { select: { name: true } } } } },
     });
     const bare = sessions.flatMap((s) => s.seats.filter((x) => !s.invigilations.some((i) => i.roomId === x.roomId)).map(() => s));
-    if (bare.length) throw conflict('ROOMS_WITHOUT_INVIGILATOR', `${bare.length} room${bare.length === 1 ? ' has' : 's have'} no invigilator yet.`);
+    if (bare.length) {
+      const rooms = bare.length;
+      throw conflict('ROOMS_WITHOUT_INVIGILATOR', rooms === 1 ? '1 room has no invigilator yet.' : `${rooms} rooms have no invigilator yet.`);
+    }
     const settings = await effectiveExamSettings(scope.school.id, branch.id, tx);
     const now = new Date();
     const updated = await tx.examTimetable.update({ where: { id: timetable.id }, data: { publishedAt: now, updatedAt: now, publications: { increment: 1 } } });

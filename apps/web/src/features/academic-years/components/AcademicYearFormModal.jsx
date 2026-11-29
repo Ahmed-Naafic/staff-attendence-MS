@@ -3,7 +3,8 @@ import { Button, Input, Modal } from '../../../components/ui';
 import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { createAcademicYear, updateAcademicYear } from '../data/academicYears.js';
 import { cleanName, daysBetween, suggestName, validateAcademicYear } from '../utils/academicYearRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const FIELDS = ['name', 'startDate', 'endDate'];
 const EMPTY = { name: '', startDate: '', endDate: '' };
 const MESSAGE_CODES = ['DATES_OVERLAP', 'NAME_TAKEN', 'SCHOOL_SUSPENDED', 'YEAR_CLOSED'];
@@ -82,8 +83,8 @@ export function AcademicYearFormModal({ mode, year, open, onClose, onSaved }) {
         focusFirst(error.details);
       }
       if (MESSAGE_CODES.includes(error.code)) setFormError(error.message);
-      else if (error.status === 404) setFormError('This academic year no longer exists.');
-      else if (!fieldDetails) setFormError(error.status === 0 ? error.message : 'The academic year could not be saved. Try again.');
+      else if (error.status === 404) setFormError(t('This academic year no longer exists.'));
+      else if (!fieldDetails) setFormError(error.status === 0 ? error.message : t('The academic year could not be saved. Try again.'));
     }
   }
 
@@ -91,40 +92,40 @@ export function AcademicYearFormModal({ mode, year, open, onClose, onSaved }) {
   const rangeValid = values.startDate && values.endDate && !validateAcademicYear({ ...values, name: 'x' }).endDate;
   const length = rangeValid ? daysBetween(values.startDate, values.endDate) : null;
   const description = isCreate
-    ? 'The year applies to every branch of your school. It stays planned until you start it.'
+    ? t('The year applies to every branch of your school. It stays planned until you start it.')
     : year?.status === 'current'
-      ? 'This is your school’s current year. Changes apply to every branch at once.'
-      : 'Change the name or dates before the year starts.';
+      ? t('This is your school’s current year. Changes apply to every branch at once.')
+      : t('Change the name or dates before the year starts.');
 
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title={isCreate ? 'Plan Academic Year' : 'Edit Academic Year'}
+      title={isCreate ? t('Plan Academic Year') : t('Edit Academic Year')}
       description={description}
       loading={saving}
-      loadingLabel={isCreate ? 'Planning…' : 'Saving…'}
+      loadingLabel={isCreate ? t('Planning…') : t('Saving…')}
       error={formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={saving}>
-            {isCreate ? 'Plan Year' : 'Save Changes'}
+            {isCreate ? t('Plan Year') : t('Save Changes')}
           </Button>
         </>
       }
     >
       <form id={formId} onSubmit={submit} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Input label="Start date" type="date" required {...field('startDate')} />
-        <Input label="End date" type="date" required min={values.startDate || undefined} {...field('endDate')} />
+        <Input label={t('Start date')} type="date" required {...field('startDate')} />
+        <Input label={t('End date')} type="date" required min={values.startDate || undefined} {...field('endDate')} />
         <Input
-          label="Name"
+          label={t('Name')}
           required
           autoComplete="off"
           placeholder="2026/2027"
-          hint={length ? `${length} days, both dates included. Unique in your school.` : 'Filled in from the dates; you can change it. Unique in your school.'}
+          hint={length ? t('{length} days, both dates included. Unique in your school.', { length }) : t('Filled in from the dates; you can change it. Unique in your school.')}
           {...field('name')}
           fieldClassName="sm:col-span-2"
         />

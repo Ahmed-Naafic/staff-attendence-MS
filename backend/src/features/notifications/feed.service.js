@@ -20,17 +20,20 @@ import { render } from './templates.js';
  */
 
 /** The viewer from the session and the database (re-read on every request): { userId, role, schoolId, branchId }. */
+/** The reader's language for notification texts: their account language, else Somali (the original default). */
+export const readerLanguage = (user) => (user?.language ? user.language.toLowerCase() : null);
+
 export async function notificationViewer(user) {
   const prisma = getPrisma();
   await settleIfDue();
   if (user.role === 'OWNER') {
     const school = await prisma.school.findUnique({ where: { ownerId: user.id }, select: { id: true } });
     if (!school) throw forbidden('No school is linked to your account.');
-    return { userId: user.id, role: 'OWNER', schoolId: school.id, branchId: null };
+    return { userId: user.id, role: 'OWNER', schoolId: school.id, branchId: null, language: readerLanguage(user) };
   }
   const row = await prisma.user.findUnique({ where: { id: user.id }, select: { branchId: true, branch: { select: { schoolId: true } } } });
   if (!row?.branchId) throw forbidden('No branch is assigned to your account.');
-  return { userId: user.id, role: user.role, schoolId: row.branch.schoolId, branchId: row.branchId };
+  return { userId: user.id, role: user.role, schoolId: row.branch.schoolId, branchId: row.branchId, language: readerLanguage(user) };
 }
 
 /** SQL condition: personal notifications this viewer may see now. */
@@ -75,8 +78,9 @@ function linkFor(n) {
   return null;
 }
 
-export function toItem(n) {
-  const { title, body } = render(n.type, n.params, n.language);
+/** A notification for its reader, in `language` (the reader's) or else the language it was stored with. */
+export function toItem(n, language = null) {
+  const { title, body } = render(n.type, n.params, language ?? n.language);
   return {
     source: 'notification',
     id: n.id,
@@ -156,7 +160,7 @@ export async function listNotifications(viewer, { unread = false, category, grou
   const aMap = new Map(announcements.map((a) => [a.id, a]));
   const readMap = new Map(reads.map((r) => [r.announcementId, r.readAt]));
   const items = rows
-    .map((r) => (r.source === 'notification' ? nMap.get(r.id) && toItem(nMap.get(r.id)) : aMap.get(r.id) && toAnnouncementItem(aMap.get(r.id), readMap.get(r.id))))
+    .map((r) => (r.source === 'notification' ? nMap.get(r.id) && toItem(nMap.get(r.id), viewer.language) : aMap.get(r.id) && toAnnouncementItem(aMap.get(r.id), readMap.get(r.id))))
     .filter(Boolean);
   return { items, ...meta, unreadCount: await unreadCount(viewer, now) };
 }
@@ -181,7 +185,7 @@ export async function getNotification(viewer, source, id, now = new Date()) {
   if (source === 'notification') {
     const n = await prisma.notification.findFirst({ where: personalWhere(viewer, now, id) });
     if (!n) throw notFound('Notification not found.');
-    return toItem(n);
+    return toItem(n, viewer.language);
   }
   const a = await prisma.announcement.findFirst({ where: announcementWhere(viewer, now, id) });
   if (!a) throw notFound('Notification not found.');

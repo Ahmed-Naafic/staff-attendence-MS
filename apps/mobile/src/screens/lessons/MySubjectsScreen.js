@@ -16,7 +16,8 @@ import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { inBranch } from '../../workspace/workspaces';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
-
+
+import { t } from '../../i18n/index.js';
 /** Subject assignments grouped by subject: [{ key, name, classes: [displayName] }], by name. */
 export function subjectGroups(items = []) {
   const groups = new Map();
@@ -68,12 +69,12 @@ export default function MySubjectsScreen({ navigation }) {
     }, [load]),
   );
 
-  if (!data && loading) return <LoadingView label="Loading your subjects…" />;
+  if (!data && loading) return <LoadingView label={t('Loading your subjects…')} />;
   const items = (data?.items ?? []).filter((i) => branches.length < 2 || inBranch(i, branchId));
   const groups = subjectGroups(items);
   return (
     <Screen>
-      <ScreenHeader title="My Subjects" subtitle={groups.length ? `${groups.length} subject${groups.length === 1 ? '' : 's'}` : undefined} onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('My Subjects')} subtitle={groups.length ? t('{length} subject{v2}', { length: groups.length, v2: groups.length === 1 ? '' : 's' }) : undefined} onBack={() => navigation.goBack()} />
       <FlatList
         testID="subjects-list"
         data={groups}
@@ -82,11 +83,11 @@ export default function MySubjectsScreen({ navigation }) {
         contentContainerStyle={{ padding: space(5), paddingTop: 0, flexGrow: 1, gap: space(2) }}
         ListHeaderComponent={
           <View style={{ gap: space(3), marginBottom: space(2) }}>
-            {!data && error ? <Notice title="Your subjects could not be loaded" message={userMessage(error)} onRetry={load} /> : null}
-            {offlineCopy ? <Notice tone="warning" icon="wifi" title={online ? 'Showing your saved subjects' : 'You’re offline'} message="Pull down to update when you’re back online." /> : null}
+            {!data && error ? <Notice title={t('Your subjects could not be loaded')} message={userMessage(error)} onRetry={load} /> : null}
+            {offlineCopy ? <Notice tone="warning" icon="wifi" title={online ? t('Showing your saved subjects') : t('You’re offline')} message={t('Pull down to update when you’re back online.')} /> : null}
           </View>
         }
-        ListEmptyComponent={data ? <EmptyState icon="library-outline" title="No subjects yet" message="Your Manager assigns the subjects you teach. They appear here." /> : null}
+        ListEmptyComponent={data ? <EmptyState icon="library-outline" title={t('No subjects yet')} message={t('Your Manager assigns the subjects you teach. They appear here.')} /> : null}
         renderItem={({ item }) => (
           <Card>
             <AppText variant="cardTitle">{item.name}</AppText>

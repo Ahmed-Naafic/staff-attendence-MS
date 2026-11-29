@@ -1,3 +1,4 @@
+import { getLanguage, t } from '../i18n/index.js';
 /*
  * The EduTrack API client: JSON requests with the session as `Authorization: Bearer <token>`
  * (docs/architecture.md → Mobile sessions), a timeout, and one error type for every failure.
@@ -33,7 +34,7 @@ export class ApiError extends Error {
  */
 export function createApiClient({ baseUrl, getToken, onUnauthorized, onPasswordChangeRequired, fetchImpl = fetch, timeoutMs = 15000 }) {
   async function request(path, { method = 'GET', body, auth = true, signal } = {}) {
-    if (!baseUrl) throw new ApiError({ kind: 'config', message: 'The app has no server address. Set EXPO_PUBLIC_API_URL and restart it.' });
+    if (!baseUrl) throw new ApiError({ kind: 'config', message: t('The app has no server address. Set EXPO_PUBLIC_API_URL and restart it.') });
     const controller = new AbortController();
     let timedOut = false;
     const timer = setTimeout(() => {
@@ -43,7 +44,8 @@ export function createApiClient({ baseUrl, getToken, onUnauthorized, onPasswordC
     const abortFromCaller = () => controller.abort();
     signal?.addEventListener?.('abort', abortFromCaller);
 
-    const headers = { accept: 'application/json' };
+    // The app's language: the server's messages are translated here (src/i18n), never their codes.
+    const headers = { accept: 'application/json', 'accept-language': getLanguage() };
     if (body !== undefined) headers['content-type'] = 'application/json';
     const token = auth ? await getToken() : null;
     if (token) headers.authorization = `Bearer ${token}`;
@@ -57,9 +59,9 @@ export function createApiClient({ baseUrl, getToken, onUnauthorized, onPasswordC
         signal: controller.signal,
       });
     } catch {
-      if (timedOut) throw new ApiError({ kind: 'timeout', message: 'The server took too long to answer.' });
-      if (signal?.aborted) throw new ApiError({ kind: 'network', code: 'ABORTED', message: 'The request was cancelled.' });
-      throw new ApiError({ kind: 'network', message: 'No connection to the server.' });
+      if (timedOut) throw new ApiError({ kind: 'timeout', message: t('The server took too long to answer.') });
+      if (signal?.aborted) throw new ApiError({ kind: 'network', code: 'ABORTED', message: t('The request was cancelled.') });
+      throw new ApiError({ kind: 'network', message: t('No connection to the server.') });
     } finally {
       clearTimeout(timer);
       signal?.removeEventListener?.('abort', abortFromCaller);
@@ -71,7 +73,7 @@ export function createApiClient({ baseUrl, getToken, onUnauthorized, onPasswordC
       try {
         data = JSON.parse(text);
       } catch {
-        if (response.ok) throw new ApiError({ kind: 'invalid_response', status: response.status, message: 'The server sent an answer the app cannot read.' });
+        if (response.ok) throw new ApiError({ kind: 'invalid_response', status: response.status, message: t('The server sent an answer the app cannot read.') });
       }
     }
 
@@ -80,8 +82,8 @@ export function createApiClient({ baseUrl, getToken, onUnauthorized, onPasswordC
         kind: 'http',
         status: response.status,
         code: typeof data?.code === 'string' ? data.code : null,
-        message: typeof data?.error === 'string' ? data.error : `The server answered with an error (${response.status}).`,
-        details: data?.details ?? null,
+        message: typeof data?.error === 'string' ? t(data.error) : t('The server answered with an error ({status}).', { status: response.status }),
+        details: data?.details && typeof data.details === 'object' && !Array.isArray(data.details) ? Object.fromEntries(Object.entries(data.details).map(([k, v]) => [k, typeof v === 'string' ? t(v) : v])) : (data?.details ?? null),
       });
       if (auth && response.status === 401) onUnauthorized?.(error);
       if (auth && response.status === 403 && error.code === 'PASSWORD_CHANGE_REQUIRED') onPasswordChangeRequired?.(error);

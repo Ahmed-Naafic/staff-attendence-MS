@@ -1,6 +1,7 @@
 import { Card, Skeleton } from '../../../components/ui';
 import { GeneralLayout } from './GeneralLayout.jsx';
 
+import { t } from '../../../i18n/index.js';
 function SkeletonCard({ fields = 4 }) {
   return (
     <Card className="gap-4 p-5">
@@ -20,7 +21,7 @@ function SkeletonCard({ fields = 4 }) {
 export function SettingsSkeleton() {
   return (
     <div role="status" aria-busy="true">
-      <span className="sr-only">Loading platform settings</span>
+      <span className="sr-only">{t('Loading platform settings')}</span>
       <GeneralLayout
         main={[<SkeletonCard key="a" fields={5} />, <SkeletonCard key="b" fields={2} />, <SkeletonCard key="c" />, <SkeletonCard key="d" fields={3} />]}
         rail={[<SkeletonCard key="e" fields={1} />, <SkeletonCard key="f" fields={3} />]}

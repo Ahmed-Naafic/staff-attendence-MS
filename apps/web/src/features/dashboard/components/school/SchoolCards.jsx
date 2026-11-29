@@ -31,14 +31,15 @@ import { formatDay, formatRelative } from '../../../../lib/format.js';
 import { money } from '../../../fees/utils/feeFormat.js';
 import { compactMoney, EXAM_STATE, percentText } from '../../utils/schoolDashboard.js';
 import { ViewAllLink } from '../ViewAllLink.jsx';
-
+
+import { t } from '../../../../i18n/index.js';
 /*
  * Cards shared by the School Owner's and the Managers' dashboards (navy, gold and steel). Each card
  * shows its own empty state; a module the school has not switched on says so instead of zeros.
  */
 
 export function ModuleOff({ name }) {
-  return <EmptyState compact icon={Info} title={`${name} is not switched on`} description={`Your school does not use ${name} yet. Contact EduTrack support to switch it on.`} />;
+  return <EmptyState compact icon={Info} title={t('{name} is not switched on', { name })} description={t('Your school does not use {name} yet. Contact EduTrack support to switch it on.', { name })} />;
 }
 
 // ---- Filters --------------------------------------------------------------------------------------------
@@ -51,7 +52,7 @@ export function DashboardFilters({ role, data, filters, onChange }) {
   return (
     <div className="flex flex-wrap items-end gap-2">
       {role === 'OWNER' ? (
-        <Select label="Branch" hideLabel size="sm" value={filters.branch} onChange={set('branch')} options={[{ value: '', label: 'All Branches' }, ...branches.map((b) => ({ value: b.id, label: b.status === 'active' ? b.name : `${b.name} (${b.status})` }))]} fieldClassName="w-44" />
+        <Select label={t('Branch')} hideLabel size="sm" value={filters.branch} onChange={set('branch')} options={[{ value: '', label: t('All Branches') }, ...branches.map((b) => ({ value: b.id, label: b.status === 'active' ? b.name : `${b.name} (${b.status})` }))]} fieldClassName="w-44" />
       ) : (
         data?.branch && (
           <span className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-medium text-fg">
@@ -60,12 +61,12 @@ export function DashboardFilters({ role, data, filters, onChange }) {
           </span>
         )
       )}
-      <Select label="Academic year" hideLabel size="sm" value={filters.academicYear} onChange={set('academicYear')} options={[{ value: '', label: 'Current year' }, ...years.map((y) => ({ value: y.id, label: `${y.name}${y.status === 'current' ? ' (current)' : ''}` }))]} fieldClassName="w-44" />
-      <Input label="From" hideLabel type="date" size="sm" value={filters.from} max={filters.to || undefined} onChange={set('from')} fieldClassName="w-38" aria-label="From date" />
-      <Input label="To" hideLabel type="date" size="sm" value={filters.to} min={filters.from || undefined} onChange={set('to')} fieldClassName="w-38" aria-label="To date" />
+      <Select label={t('Academic year')} hideLabel size="sm" value={filters.academicYear} onChange={set('academicYear')} options={[{ value: '', label: t('Current year') }, ...years.map((y) => ({ value: y.id, label: `${y.name}${y.status === 'current' ? ' (current)' : ''}` }))]} fieldClassName="w-44" />
+      <Input label={t('From')} hideLabel type="date" size="sm" value={filters.from} max={filters.to || undefined} onChange={set('from')} fieldClassName="w-38" aria-label={t('From date')} />
+      <Input label={t('To')} hideLabel type="date" size="sm" value={filters.to} min={filters.from || undefined} onChange={set('to')} fieldClassName="w-38" aria-label={t('To date')} />
       {(filters.from || filters.to) && (
         <button type="button" onClick={() => onChange({ ...filters, from: '', to: '' })} className="h-9 rounded-md px-2 text-small font-medium text-interactive hover:underline">
-          Clear dates
+         {t('Clear dates')}
         </button>
       )}
     </div>
@@ -80,20 +81,20 @@ export function KpiRow({ role, kpis, modules }) {
   const currency = fees?.currency ?? 'USD';
   const students = kpis.students;
   const cards = [
-    { key: 'students', label: 'Students', value: students.value, icon: Users, tone: 'navy', changePercent: students.changePercent ?? undefined, note: students.changePercent !== null && students.changePercent !== undefined ? 'vs last year' : undefined },
-    { key: 'staff', label: 'Staff', value: kpis.staff.value, icon: UserRound, tone: 'navy' },
-    { key: 'classes', label: 'Classes', value: kpis.classes.value, icon: GraduationCap, tone: 'steel' },
-    role === 'OWNER' ? { key: 'branches', label: 'Branches', value: kpis.branches?.value ?? 0, icon: Landmark, tone: 'gold' } : { key: 'sections', label: 'Sections', value: kpis.sections.value, icon: Layers, tone: 'gold' },
+    { key: 'students', label: t('Students'), value: students.value, icon: Users, tone: 'navy', changePercent: students.changePercent ?? undefined, note: students.changePercent !== null && students.changePercent !== undefined ? t('vs last year') : undefined },
+    { key: 'staff', label: t('Staff'), value: kpis.staff.value, icon: UserRound, tone: 'navy' },
+    { key: 'classes', label: t('Classes'), value: kpis.classes.value, icon: GraduationCap, tone: 'steel' },
+    role === 'OWNER' ? { key: 'branches', label: t('Branches'), value: kpis.branches?.value ?? 0, icon: Landmark, tone: 'gold' } : { key: 'sections', label: t('Sections'), value: kpis.sections.value, icon: Layers, tone: 'gold' },
   ];
   if (modules.fees) {
     cards.push(
-      { key: 'expected', label: 'Expected Fees', value: fees ? money(fees.expected, currency) : '—', icon: Receipt, tone: 'steel' },
-      { key: 'collected', label: `Collected${fees ? ` (${percentText(fees.rate)})` : ''}`, value: fees ? money(fees.collected, currency) : '—', icon: Wallet, tone: 'gold' },
-      { key: 'outstanding', label: `Outstanding${fees && fees.expected ? ` (${percentText(100 - fees.rate)})` : ''}`, value: fees ? money(fees.outstanding, currency) : '—', icon: AlertTriangle, tone: 'warning' },
+      { key: 'expected', label: t('Expected Fees'), value: fees ? money(fees.expected, currency) : '—', icon: Receipt, tone: 'steel' },
+      { key: 'collected', label: t('Collected{v1}', { v1: fees ? ` (${percentText(fees.rate)})` : '' }), value: fees ? money(fees.collected, currency) : '—', icon: Wallet, tone: 'gold' },
+      { key: 'outstanding', label: t('Outstanding{v1}', { v1: fees && fees.expected ? ` (${percentText(100 - fees.rate)})` : '' }), value: fees ? money(fees.outstanding, currency) : '—', icon: AlertTriangle, tone: 'warning' },
     );
   }
   return (
-    <ul aria-label="Key figures" className={cn('grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 md:grid-cols-4', modules.fees ? '2xl:grid-cols-7' : '')}>
+    <ul aria-label={t('Key figures')} className={cn('grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 md:grid-cols-4', modules.fees ? '2xl:grid-cols-7' : '')}>
       {cards.map(({ key, ...card }) => (
         <KpiCard key={key} {...card} />
       ))}
@@ -104,22 +105,22 @@ export function KpiRow({ role, kpis, modules }) {
 // ---- Charts -----------------------------------------------------------------------------------------------
 
 /** Expected and collected fees per month of the year (Fee Management's own figures). */
-export function FeeTrendCard({ title = 'Fee Collection Trend', trend, currency, feesEnabled }) {
+export function FeeTrendCard({ title = t('Fee Collection Trend'), trend, currency, feesEnabled }) {
   return (
     <Card className="h-full">
-      <CardHeader titleAs="h2" title={title} description="Expected and collected fees by month" action={feesEnabled && <ViewAllLink to="/fees/reports" context="fee reports">Reports</ViewAllLink>} />
+      <CardHeader titleAs="h2" title={title} description={t('Expected and collected fees by month')} action={feesEnabled && <ViewAllLink to="/fees/reports" context="fee reports">{t('Reports')}</ViewAllLink>} />
       <CardContent className="flex-1">
         {!feesEnabled ? (
           <ModuleOff name="Fee Management" />
         ) : !trend.some((m) => m.expected || m.collected) ? (
-          <EmptyState compact icon={ChartColumn} title="No fees charged yet" description="Monthly fees appear here once they are generated." />
+          <EmptyState compact icon={ChartColumn} title={t('No fees charged yet')} description={t('Monthly fees appear here once they are generated.')} />
         ) : (
           <MultiLineChart
-            label="Fee collection by month"
+            label={t('Fee collection by month')}
             labels={trend.map((m) => m.label)}
             series={[
-              { key: 'expected', label: 'Expected', values: trend.map((m) => m.expected), color: 'var(--color-brand-steel)', fill: false },
-              { key: 'collected', label: 'Collected', values: trend.map((m) => m.collected), color: 'var(--color-brand-gold)' },
+              { key: 'expected', label: t('Expected'), values: trend.map((m) => m.expected), color: 'var(--color-brand-steel)', fill: false },
+              { key: 'collected', label: t('Collected'), values: trend.map((m) => m.collected), color: 'var(--color-brand-gold)' },
             ]}
             formatValue={(v) => compactMoney(v, currency)}
             formatFull={(v) => money(v, currency)}
@@ -135,12 +136,12 @@ export function EnrollmentTrendCard({ trend }) {
   const joined = trend.reduce((n, m) => n + m.joined, 0);
   return (
     <Card className="h-full">
-      <CardHeader titleAs="h2" title="Student Enrollment Trend" description={`Students enrolled at each month’s end · ${joined.toLocaleString()} new this year`} action={<ViewAllLink to="/students" context="students">Students</ViewAllLink>} />
+      <CardHeader titleAs="h2" title={t('Student Enrollment Trend')} description={t('Students enrolled at each month’s end · {v1} new this year', { v1: joined.toLocaleString() })} action={<ViewAllLink to="/students" context="students">{t('Students')}</ViewAllLink>} />
       <CardContent className="flex-1">
         {trend.length === 0 ? (
-          <EmptyState compact icon={Backpack} title="No enrollments yet" description="Enrolled students appear here month by month." />
+          <EmptyState compact icon={Backpack} title={t('No enrollments yet')} description={t('Enrolled students appear here month by month.')} />
         ) : (
-          <LineChart label="Students enrolled by month" data={trend.map((m) => ({ label: m.label, value: m.enrolled }))} color="var(--color-brand-navy)" height="h-44" />
+          <LineChart label={t('Students enrolled by month')} data={trend.map((m) => ({ label: m.label, value: m.enrolled }))} color="var(--color-brand-navy)" height="h-44" />
         )}
       </CardContent>
     </Card>
@@ -164,7 +165,7 @@ export function DistributionCard({ title, description, total, centerLabel, items
                   <span aria-hidden="true" className="size-2.5 shrink-0 rounded-pill" style={{ backgroundColor: i.color }} />
                   <span className="min-w-0 flex-1 truncate text-fg-secondary">{i.label}</span>
                   <span className="font-semibold text-fg tabular-nums">{i.value.toLocaleString()}</span>
-                  <span className="w-12 text-right text-fg-muted tabular-nums">{percentText(i.percent)}</span>
+                  <span className="w-12 text-end text-fg-muted tabular-nums">{percentText(i.percent)}</span>
                 </li>
               ))}
             </ul>
@@ -185,35 +186,35 @@ const rateVariant = (rate) => (rate >= 75 ? 'success' : rate >= 50 ? 'warning' :
 export function BranchPerformanceCard({ performance, feesEnabled }) {
   return (
     <Card className="h-full">
-      <CardHeader titleAs="h2" title="Branch Performance" description="Fee collection by branch" action={feesEnabled && <ViewAllLink to="/fees/reports" context="branch comparison report" />} />
+      <CardHeader titleAs="h2" title={t('Branch Performance')} description={t('Fee collection by branch')} action={feesEnabled && <ViewAllLink to="/fees/reports" context="branch comparison report" />} />
       <CardContent className="flex-1">
         {!feesEnabled ? (
           <ModuleOff name="Fee Management" />
         ) : !performance?.rows.length ? (
-          <EmptyState compact icon={Building2} title="No branch figures yet" description="Branches appear here once fees are charged." />
+          <EmptyState compact icon={Building2} title={t('No branch figures yet')} description={t('Branches appear here once fees are charged.')} />
         ) : (
           <div className="-mx-5 overflow-x-auto px-5">
-            <table className="w-full min-w-[34rem] text-left text-small">
-              <caption className="sr-only">Fee collection by branch</caption>
+            <table className="w-full min-w-[34rem] text-start text-small">
+              <caption className="sr-only">{t('Fee collection by branch')}</caption>
               <thead>
                 <tr className="border-b border-border text-caption font-semibold text-fg-secondary">
-                  <th scope="col" className="py-2 pr-2">Branch</th>
-                  <th scope="col" className="py-2 px-2 text-right">Students</th>
-                  <th scope="col" className="py-2 px-2 text-right">Expected</th>
-                  <th scope="col" className="py-2 px-2 text-right">Collected</th>
-                  <th scope="col" className="py-2 px-2 text-right">Outstanding</th>
-                  <th scope="col" className="py-2 pl-2 text-right">Rate</th>
+                  <th scope="col" className="py-2 pe-2">{t('Branch')}</th>
+                  <th scope="col" className="py-2 px-2 text-end">{t('Students')}</th>
+                  <th scope="col" className="py-2 px-2 text-end">{t('Expected')}</th>
+                  <th scope="col" className="py-2 px-2 text-end">{t('Collected')}</th>
+                  <th scope="col" className="py-2 px-2 text-end">{t('Outstanding')}</th>
+                  <th scope="col" className="py-2 ps-2 text-end">{t('Rate')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-subtle">
                 {performance.rows.map((r) => (
                   <tr key={r.id ?? r.name} className={cn(r.selected && 'bg-tile-gold')}>
-                    <th scope="row" className="py-2.5 pr-2 font-medium text-fg">{r.name}</th>
-                    <td className="py-2.5 px-2 text-right tabular-nums">{r.students.toLocaleString()}</td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">{money(r.expected, performance.currency)}</td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">{money(r.collected, performance.currency)}</td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">{money(r.outstanding, performance.currency)}</td>
-                    <td className="py-2.5 pl-2 text-right">
+                    <th scope="row" className="py-2.5 pe-2 font-medium text-fg">{r.name}</th>
+                    <td className="py-2.5 px-2 text-end tabular-nums">{r.students.toLocaleString()}</td>
+                    <td className="py-2.5 px-2 text-end tabular-nums">{money(r.expected, performance.currency)}</td>
+                    <td className="py-2.5 px-2 text-end tabular-nums">{money(r.collected, performance.currency)}</td>
+                    <td className="py-2.5 px-2 text-end tabular-nums">{money(r.outstanding, performance.currency)}</td>
+                    <td className="py-2.5 ps-2 text-end">
                       <Badge variant={rateVariant(r.rate)}>{percentText(r.rate)}</Badge>
                     </td>
                   </tr>
@@ -222,12 +223,12 @@ export function BranchPerformanceCard({ performance, feesEnabled }) {
               {performance.totals && performance.rows.length > 1 && (
                 <tfoot>
                   <tr className="border-t border-border font-semibold text-fg">
-                    <th scope="row" className="py-2.5 pr-2">Total</th>
-                    <td className="py-2.5 px-2 text-right tabular-nums">{performance.totals.students.toLocaleString()}</td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">{money(performance.totals.expected, performance.currency)}</td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">{money(performance.totals.collected, performance.currency)}</td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">{money(performance.totals.outstanding, performance.currency)}</td>
-                    <td className="py-2.5 pl-2 text-right">{percentText(performance.totals.rate)}</td>
+                    <th scope="row" className="py-2.5 pe-2">{t('Total')}</th>
+                    <td className="py-2.5 px-2 text-end tabular-nums">{performance.totals.students.toLocaleString()}</td>
+                    <td className="py-2.5 px-2 text-end tabular-nums">{money(performance.totals.expected, performance.currency)}</td>
+                    <td className="py-2.5 px-2 text-end tabular-nums">{money(performance.totals.collected, performance.currency)}</td>
+                    <td className="py-2.5 px-2 text-end tabular-nums">{money(performance.totals.outstanding, performance.currency)}</td>
+                    <td className="py-2.5 ps-2 text-end">{percentText(performance.totals.rate)}</td>
                   </tr>
                 </tfoot>
               )}
@@ -253,10 +254,10 @@ const ACTIVITY = {
 export function RecentActivityCard({ items, currency }) {
   return (
     <Card className="h-full">
-      <CardHeader titleAs="h2" title="Recent Activities" />
+      <CardHeader titleAs="h2" title={t('Recent Activities')} />
       <CardContent className="flex-1">
         {items.length === 0 ? (
-          <EmptyState compact icon={Activity} title="No activity yet" description="Enrollments, payments, invoices and examinations appear here." />
+          <EmptyState compact icon={Activity} title={t('No activity yet')} description={t('Enrollments, payments, invoices and examinations appear here.')} />
         ) : (
           <ul className="flex flex-col divide-y divide-border-subtle">
             {items.map((item, index) => {
@@ -294,13 +295,13 @@ const ALERT_TONE = {
 };
 
 /** What needs attention, each with its count and the page that deals with it. */
-export function AlertsCard({ title = 'Alerts & Pending Tasks', alerts }) {
+export function AlertsCard({ title = t('Alerts & Pending Tasks'), alerts }) {
   return (
     <Card className="h-full">
       <CardHeader titleAs="h2" title={title} />
       <CardContent className="flex-1">
         {alerts.length === 0 ? (
-          <EmptyState compact icon={ShieldCheck} title="Nothing needs attention" description="Overdue fees, unclosed cash, pending marks and similar tasks appear here." />
+          <EmptyState compact icon={ShieldCheck} title={t('Nothing needs attention')} description={t('Overdue fees, unclosed cash, pending marks and similar tasks appear here.')} />
         ) : (
           <ul className="flex flex-col divide-y divide-border-subtle">
             {alerts.map((a) => {
@@ -329,7 +330,7 @@ const ACTION_ICONS = { building: Building2, student: UserPlus, exam: ClipboardLi
 export function QuickActionsCard({ actions }) {
   return (
     <Card className="h-full">
-      <CardHeader titleAs="h2" title="Quick Actions" />
+      <CardHeader titleAs="h2" title={t('Quick Actions')} />
       <CardContent className="flex-1">
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-2 2xl:grid-cols-3">
           {actions.map((a) => {
@@ -358,12 +359,12 @@ export function QuickActionsCard({ actions }) {
 export function ExaminationsCard({ exams, enabled }) {
   return (
     <Card className="h-full">
-      <CardHeader titleAs="h2" title="Examinations" action={enabled && <ViewAllLink to="/examinations/list" context="examinations" />} />
+      <CardHeader titleAs="h2" title={t('Examinations')} action={enabled && <ViewAllLink to="/examinations/list" context="examinations" />} />
       <CardContent className="flex flex-1 flex-col gap-4">
         {!enabled ? (
           <ModuleOff name="Examinations" />
         ) : !exams.items.length ? (
-          <EmptyState compact icon={NotebookPen} title="No examinations this year" description="Examinations appear here once they are created." />
+          <EmptyState compact icon={NotebookPen} title={t('No examinations this year')} description={t('Examinations appear here once they are created.')} />
         ) : (
           <ul className="flex flex-col gap-4">
             {exams.items.map((e) => {
@@ -378,17 +379,17 @@ export function ExaminationsCard({ exams, enabled }) {
                   </div>
                   <p className="text-caption text-fg-muted">
                     {formatDay(e.startDate)} – {formatDay(e.endDate)} · {e.type}
-                    {e.level === 'branch' ? ' · branch' : ''}
+                    {e.level === 'branch' ? t(' · branch') : ''}
                   </p>
                   {e.progress !== null && (
                     <div className="flex items-center gap-3">
                       <div className="h-2 flex-1 overflow-hidden rounded-pill bg-muted" role="progressbar" aria-valuenow={Math.round(e.progress)} aria-valuemin={0} aria-valuemax={100} aria-label={`${e.name}: ${e.progressLabel}`}>
                         <div className="h-full rounded-pill bg-brand-gold" style={{ width: `${Math.min(100, e.progress)}%` }} />
                       </div>
-                      <span className="w-12 text-right text-caption font-semibold text-fg tabular-nums">{percentText(e.progress)}</span>
+                      <span className="w-12 text-end text-caption font-semibold text-fg tabular-nums">{percentText(e.progress)}</span>
                     </div>
                   )}
-                  {e.progressLabel && <p className="text-caption text-fg-secondary">{e.progressLabel}{e.state === 'completed' && e.results.sections ? ` · results ${e.results.published}/${e.results.sections} published` : ''}</p>}
+                  {e.progressLabel && <p className="text-caption text-fg-secondary">{e.progressLabel}{e.state === 'completed' && e.results.sections ? t(' · results {published}/{sections} published', { published: e.results.published, sections: e.results.sections }) : ''}</p>}
                 </li>
               );
             })}
@@ -396,9 +397,9 @@ export function ExaminationsCard({ exams, enabled }) {
         )}
         {enabled && (exams.pending.marksToApprove > 0 || exams.pending.resultsToPublish > 0 || exams.setupMissing.length > 0) && (
           <ul className="mt-auto flex flex-wrap gap-2 border-t border-border-subtle pt-3">
-            {exams.pending.marksToApprove > 0 && <li><Badge variant="warning">{exams.pending.marksToApprove} mark sheets to approve</Badge></li>}
-            {exams.pending.resultsToPublish > 0 && <li><Badge variant="accent">{exams.pending.resultsToPublish} class results to publish</Badge></li>}
-            {exams.setupMissing.length > 0 && <li><Badge variant="warning">{exams.setupMissing.length} setup steps left</Badge></li>}
+            {exams.pending.marksToApprove > 0 && <li><Badge variant="warning">{exams.pending.marksToApprove} {t('mark sheets to approve')}</Badge></li>}
+            {exams.pending.resultsToPublish > 0 && <li><Badge variant="accent">{exams.pending.resultsToPublish} {t('class results to publish')}</Badge></li>}
+            {exams.setupMissing.length > 0 && <li><Badge variant="warning">{exams.setupMissing.length} {t('setup steps left')}</Badge></li>}
           </ul>
         )}
       </CardContent>
@@ -410,7 +411,7 @@ export function ExaminationsCard({ exams, enabled }) {
 
 export function SchoolDashboardSkeleton() {
   return (
-    <div role="status" aria-label="Loading the dashboard" className="flex flex-col gap-4">
+    <div role="status" aria-label={t('Loading the dashboard')} className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 2xl:grid-cols-7">
         {Array.from({ length: 7 }, (_, i) => (
           <Skeleton key={i} className="h-24" />

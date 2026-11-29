@@ -12,10 +12,11 @@ import { loadNotifications, loadPreferences, markAllNotificationsRead, markNotif
 import { announceNotificationsChanged } from '../hooks/useUnreadCount.js';
 import { allRead, categoryOptions, withRead } from '../utils/notificationRules.js';
 
+import { t } from '../../../i18n/index.js';
 const PAGE_SIZE = 20;
 const SHOW = [
-  { value: 'all', label: 'All' },
-  { value: 'unread', label: 'Unread' },
+  { value: 'all', label: t('All') },
+  { value: 'unread', label: t('Unread') },
 ];
 
 /**
@@ -30,9 +31,9 @@ export default function NotificationsPage() {
   const [params, setParams] = useSearchParams();
   const tab = ['inbox', 'preferences', 'reminders'].includes(params.get('tab')) ? params.get('tab') : 'inbox';
   const tabs = [
-    { value: 'inbox', label: 'Notifications' },
-    { value: 'preferences', label: 'Preferences' },
-    ...(user.role === 'MANAGER' ? [{ value: 'reminders', label: 'Staff reminders' }] : []),
+    { value: 'inbox', label: t('Notifications') },
+    { value: 'preferences', label: t('Preferences') },
+    ...(user.role === 'MANAGER' ? [{ value: 'reminders', label: t('Staff reminders') }] : []),
   ];
   const show = params.get('show') === 'unread' ? 'unread' : 'all';
   const category = params.get('category') ?? '';
@@ -108,7 +109,7 @@ export default function NotificationsPage() {
       await markAllNotificationsRead();
       setState((s) => ({ ...s, data: { ...s.data, items: allRead(s.data.items), unreadCount: 0 } }));
       announceNotificationsChanged();
-      setNotice({ variant: 'success', text: 'All notifications are marked as read.' });
+      setNotice({ variant: 'success', text: t('All notifications are marked as read.') });
     } catch (error) {
       if (error.status !== 401) setNotice({ variant: 'error', text: error.message });
     }
@@ -118,24 +119,24 @@ export default function NotificationsPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Notifications"
-        description="Your notifications of the last 90 days. Notification texts are in Somali."
+        title={t('Notifications')}
+        description={t('Your notifications of the last 90 days, in your language.')}
         primaryAction={
           tab === 'inbox' && (
             <Button variant="outline" leftIcon={CheckCheck} onClick={readAll} disabled={!data || data.unreadCount === 0}>
-              Mark all as read
+              {t('Mark all as read')}
             </Button>
           )
         }
       />
-      <Tabs id={tabsId} label="Notification sections" tabs={tabs} value={tab} onChange={(value) => setParams(value === 'inbox' ? {} : { tab: value })} />
+      <Tabs id={tabsId} label={t('Notification sections')} tabs={tabs} value={tab} onChange={(value) => setParams(value === 'inbox' ? {} : { tab: value })} />
       <TabPanel tabsId={tabsId} value={tab} className="flex flex-col gap-4">
         {tab === 'inbox' && (
           <>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-              <Select label="Show" options={SHOW} value={show} onChange={(e) => update({ show: e.target.value === 'all' ? '' : e.target.value })} fieldClassName="sm:w-40" />
-              <Select label="Category" options={categoryOptions(categories)} value={category} onChange={(e) => update({ category: e.target.value })} fieldClassName="sm:w-72" />
-              {data && <p className="text-small text-fg-muted sm:ml-auto sm:pb-2">{data.unreadCount} unread</p>}
+              <Select label={t('Show')} options={SHOW} value={show} onChange={(e) => update({ show: e.target.value === 'all' ? '' : e.target.value })} fieldClassName="sm:w-40" />
+              <Select label={t('Category')} options={categoryOptions(categories)} value={category} onChange={(e) => update({ category: e.target.value })} fieldClassName="sm:w-72" />
+              {data && <p className="text-small text-fg-muted sm:ms-auto sm:pb-2">{data.unreadCount} {t('unread')}</p>}
             </div>
             {notice && (
               <Alert variant={notice.variant} onDismiss={() => setNotice(null)}>
@@ -143,10 +144,10 @@ export default function NotificationsPage() {
               </Alert>
             )}
             <Card className="overflow-hidden p-0">
-              {state.status === 'loading' && !data && <LoadingState label="Loading notifications…" />}
-              {state.status === 'error' && <ErrorState title="Notifications could not be loaded" description="Check your connection and try again." onRetry={() => reload()} />}
+              {state.status === 'loading' && !data && <LoadingState label={t('Loading notifications…')} />}
+              {state.status === 'error' && <ErrorState title={t('Notifications could not be loaded')} description={t('Check your connection and try again.')} onRetry={() => reload()} />}
               {data && state.status !== 'error' && data.items.length === 0 && (
-                <EmptyState icon={Bell} title={show === 'unread' ? 'No unread notifications' : 'No notifications'} description="New notifications will appear here." />
+                <EmptyState icon={Bell} title={show === 'unread' ? t('No unread notifications') : t('No notifications')} description={t('New notifications will appear here.')} />
               )}
               {data && state.status !== 'error' && data.items.length > 0 && (
                 <>
@@ -157,7 +158,7 @@ export default function NotificationsPage() {
                       </li>
                     ))}
                   </ul>
-                  <Pagination page={data.page} pageSize={PAGE_SIZE} total={data.total} onPageChange={(p) => update({ page: p })} itemLabel="notifications" />
+                  <Pagination page={data.page} pageSize={PAGE_SIZE} total={data.total} onPageChange={(p) => update({ page: p })} itemLabel={t('notifications')} />
                 </>
               )}
             </Card>

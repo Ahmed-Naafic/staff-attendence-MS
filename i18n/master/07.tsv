@@ -1,0 +1,251 @@
+# English	Somali	Arabic — batch 07: audit, auth, branches, classes.
+Staff account created and activated.	Akoonka shaqaalaha waa la sameeyay waana la hawlgeliyay.	تم إنشاء حساب الموظف وتفعيله.
+Update Staff	Cusboonaysii Shaqaalaha	تحديث الموظف
+Staff details updated successfully.	Faahfaahinta shaqaalaha si guul leh ayaa loo cusboonaysiiyay.	تم تحديث بيانات الموظف بنجاح.
+Suspend Staff	Hakii Shaqaalaha	إيقاف الموظف
+Staff account suspended successfully.	Akoonka shaqaalaha si guul leh ayaa loo hakiyay.	تم إيقاف حساب الموظف بنجاح.
+Reactivate Staff	Dib u hawlgeli Shaqaalaha	إعادة تفعيل الموظف
+Staff account reactivated successfully.	Akoonka shaqaalaha si guul leh ayaa dib loogu hawlgeliyay.	تمت إعادة تفعيل حساب الموظف بنجاح.
+Reset Staff Password	Dib u deji Furaha Sirta Shaqaalaha	إعادة تعيين كلمة مرور الموظف
+New temporary password set for the staff member.	Furaha sirta ku meel gaarka ah oo cusub ayaa loo dejiyay shaqaalaha.	تم تعيين كلمة مرور مؤقتة جديدة للموظف.
+Change Shift Assignments	Beddel Qoondaynta Wareegyada	تغيير تعيينات النوبات
+Shift assignments changed successfully.	Qoondaynta wareegyada si guul leh ayaa loo beddelay.	تم تغيير تعيينات النوبات بنجاح.
+Cancel Shift Assignment Change	Jooji Beddelka Qoondaynta Wareegga	إلغاء تغيير تعيين النوبة
+Scheduled shift assignment change cancelled.	Beddelka qoondaynta wareegga ee la qorsheeyay waa la joojiyay.	تم إلغاء تغيير تعيين النوبة المجدول.
+Change Temporary Password	Beddel Furaha Sirta ku Meel Gaarka ah	تغيير كلمة المرور المؤقتة
+Temporary password replaced by the account holder.	Furaha sirta ku meel gaarka ah waxaa beddelay milkiilaha akoonka.	استبدل صاحب الحساب كلمة المرور المؤقتة.
+Update Branding	Cusboonaysii Astaanta	تحديث الهوية
+Platform name updated successfully.	Magaca madalka si guul leh ayaa loo cusboonaysiiyay.	تم تحديث اسم المنصة بنجاح.
+Update General Settings	Cusboonaysii Dejinta Guud	تحديث الإعدادات العامة
+General settings updated successfully.	Dejinta guud si guul leh ayaa loo cusboonaysiiyay.	تم تحديث الإعدادات العامة بنجاح.
+Update Authentication Settings	Cusboonaysii Dejinta Xaqiijinta	تحديث إعدادات المصادقة
+Authentication settings updated successfully.	Dejinta xaqiijinta si guul leh ayaa loo cusboonaysiiyay.	تم تحديث إعدادات المصادقة بنجاح.
+Update Scheduling Settings	Cusboonaysii Dejinta Jadwaleynta	تحديث إعدادات الجدولة
+Scheduling settings updated successfully.	Dejinta jadwaleynta si guul leh ayaa loo cusboonaysiiyay.	تم تحديث إعدادات الجدولة بنجاح.
+Schedule Staff Transfer	Qorshee Wareejinta Shaqaalaha	جدولة نقل موظف
+Staff transfer scheduled.	Wareejinta shaqaalaha waa la qorsheeyay.	تمت جدولة نقل الموظف.
+Cancel Staff Transfer	Jooji Wareejinta Shaqaalaha	إلغاء نقل الموظف
+Scheduled staff transfer cancelled.	Wareejinta shaqaalaha ee la qorsheeyay waa la joojiyay.	تم إلغاء نقل الموظف المجدول.
+Staff Transfer Took Effect	Wareejinta Shaqaalaha Way Dhaqan Gashay	دخل نقل الموظف حيز التنفيذ
+The staff member now works at the new branch.	Shaqaaluhu hadda wuxuu ka shaqeeyaa laanta cusub.	يعمل الموظف الآن في الفرع الجديد.
+Update Notification Settings	Cusboonaysii Dejinta Ogeysiisyada	تحديث إعدادات الإشعارات
+Notification settings updated successfully.	Dejinta ogeysiisyada si guul leh ayaa loo cusboonaysiiyay.	تم تحديث إعدادات الإشعارات بنجاح.
+Update Branch Reminder Settings	Cusboonaysii Dejinta Xasuusinta Laanta	تحديث إعدادات تذكيرات الفرع
+Branch reminder settings updated successfully.	Dejinta xasuusinta laanta si guul leh ayaa loo cusboonaysiiyay.	تم تحديث إعدادات تذكيرات الفرع بنجاح.
+Update Notification Preferences	Cusboonaysii Doorbidyada Ogeysiisyada	تحديث تفضيلات الإشعارات
+Notification preferences updated.	Doorbidyada ogeysiisyada waa la cusboonaysiiyay.	تم تحديث تفضيلات الإشعارات.
+Create Announcement	Samee Ogeysiis	إنشاء إعلان
+Announcement created.	Ogeysiiska waa la sameeyay.	تم إنشاء الإعلان.
+Edit Announcement	Wax ka beddel Ogeysiiska	تعديل الإعلان
+Announcement edited.	Ogeysiiska wax baa laga beddelay.	تم تعديل الإعلان.
+Publish Announcement	Daabac Ogeysiiska	نشر الإعلان
+Schedule Announcement	Qorshee Ogeysiiska	جدولة الإعلان
+Withdraw Announcement	Kala noqo Ogeysiiska	سحب الإعلان
+Announcement withdrawn.	Ogeysiiska waa la kala noqday.	تم سحب الإعلان.
+Create Backup	Samee Kayd	إنشاء نسخة احتياطية
+Backup started at Neon.	Kaydka waxaa lagu bilaabay Neon.	بدأ النسخ الاحتياطي في Neon.
+Backup failed.	Kaydku wuu fashilmay.	فشل النسخ الاحتياطي.
+Delete Backup	Tirtir Kaydka	حذف النسخة الاحتياطية
+Backup deleted.	Kaydka waa la tirtiray.	تم حذف النسخة الاحتياطية.
+Backup deletion failed.	Tirtiridda kaydka way fashilantay.	فشل حذف النسخة الاحتياطية.
+Change Backup Protection	Beddel Ilaalinta Kaydka	تغيير حماية النسخة الاحتياطية
+Backup protection changed.	Ilaalinta kaydka waa la beddelay.	تم تغيير حماية النسخة الاحتياطية.
+Verify Backup	Xaqiiji Kaydka	التحقق من النسخة الاحتياطية
+Backup checked: complete and available.	Kaydka waa la hubiyay: waa dhammaystiran yahay waana la heli karaa.	تم التحقق من النسخة الاحتياطية: مكتملة ومتاحة.
+Backup check failed.	Hubinta kaydku way fashilantay.	فشل التحقق من النسخة الاحتياطية.
+Update Backup Schedule	Cusboonaysii Jadwalka Kaydka	تحديث جدول النسخ الاحتياطي
+Backup schedule updated.	Jadwalka kaydka waa la cusboonaysiiyay.	تم تحديث جدول النسخ الاحتياطي.
+Update Backup Retention	Cusboonaysii Haynta Kaydka	تحديث مدة الاحتفاظ بالنسخ
+Backup retention updated.	Haynta kaydka waa la cusboonaysiiyay.	تم تحديث مدة الاحتفاظ بالنسخ.
+Stage Restore	Diyaari Soo Celinta	تجهيز الاستعادة
+Restore staged on a new branch; production unchanged.	Soo celinta waxaa lagu diyaariyay laan cusub; nidaamka shaqaynaya isma beddelin.	جُهّزت الاستعادة على فرع جديد؛ الإنتاج دون تغيير.
+Check Staged Restore	Hubi Soo Celinta la Diyaariyay	فحص الاستعادة المجهّزة
+Staged restore checked.	Soo celinta la diyaariyay waa la hubiyay.	تم فحص الاستعادة المجهّزة.
+Discard Staged Restore	Iska tuur Soo Celinta la Diyaariyay	تجاهل الاستعادة المجهّزة
+Staged restore discarded; production unchanged.	Soo celinta la diyaariyay waa la iska tuuray; nidaamka shaqaynaya isma beddelin.	تم تجاهل الاستعادة المجهّزة؛ الإنتاج دون تغيير.
+Start Production Restore	Bilow Soo Celinta Nidaamka	بدء استعادة الإنتاج
+Production restore started.	Soo celinta nidaamka shaqaynaya waa la bilaabay.	بدأت استعادة الإنتاج.
+Restore Production	Soo Celi Nidaamka	استعادة الإنتاج
+Production restored from a backup.	Nidaamka shaqaynaya waxaa laga soo celiyay kayd.	تمت استعادة الإنتاج من نسخة احتياطية.
+Restore Failed	Soo Celintu Way Fashilantay	فشلت الاستعادة
+Restore failed.	Soo celintu way fashilantay.	فشلت الاستعادة.
+Reset Super Admin Password	Dib u deji Furaha Sirta Maamulaha Sare	إعادة تعيين كلمة مرور المشرف العام
+Super Admin password reset from the command line.	Furaha sirta maamulaha sare waxaa dib loo dejiyay khadka amarrada.	أُعيد تعيين كلمة مرور المشرف العام من سطر الأوامر.
+Sign In	Soo Gal	تسجيل الدخول
+Signed in successfully.	Si guul leh ayaad u soo gashay.	تم تسجيل الدخول بنجاح.
+Sign-in attempt failed.	Isku daygii soo gelitaanka wuu fashilmay.	فشلت محاولة تسجيل الدخول.
+Sign Out	Ka Bax	تسجيل الخروج
+Signed out successfully.	Si guul leh ayaad uga baxday.	تم تسجيل الخروج بنجاح.
+Action completed.	Ficilka waa la dhammeeyay.	اكتمل الإجراء.
+Success	Guul	نجاح
+Failed	Fashil	فشل
+Academic Year	Sanad Dugsiyeed	العام الدراسي
+Section	Qayb	الشعبة
+System	Nidaam	النظام
+Announcement	Ogeysiis	إعلان
+Backup	Kayd	نسخة احتياطية
+Academic Period	Xilli Dugsiyeed	الفترة الدراسية
+Examination Type	Nooca Imtixaanka	نوع الامتحان
+Grading Scale	Miisaanka Darajooyinka	سلّم التقديرات
+Examination Room	Qolka Imtixaanka	قاعة الامتحان
+Any date	Taariikh kasta	أي تاريخ
+Last 7 days	7-dii maalmood ee u dambeeyay	آخر 7 أيام
+Last 30 days	30-ka maalmood ee u dambeeyay	آخر 30 يومًا
+Last 90 days	90-ka maalmood ee u dambeeyay	آخر 90 يومًا
+Custom range…	Muddo gaar ah…	نطاق مخصص…
+Change your password · {platformName}	Beddel furahaaga sirta · {platformName}	غيّر كلمة المرور · {platformName}
+Your password could not be changed. Try again.	Furahaaga sirta lama beddeli karin. Isku day mar kale.	تعذّر تغيير كلمة المرور. حاول مرة أخرى.
+Change your password	Beddel furahaaga sirta	غيّر كلمة المرور
+Welcome, {name}. You signed in with a temporary password. Choose your own password to continue.	Soo dhawoow, {name}. Waxaad ku soo gashay furaha sirta ku meel gaarka ah. Dooro furahaaga sirta si aad u sii wadato.	مرحبًا {name}. سجّلت الدخول بكلمة مرور مؤقتة. اختر كلمة مرورك للمتابعة.
+At least {PASSWORD_MIN} characters.	Ugu yaraan {PASSWORD_MIN} xaraf.	{PASSWORD_MIN} أحرف على الأقل.
+Change Password	Beddel Furaha Sirta	تغيير كلمة المرور
+This sign-in link is not complete. Sign in again.	Xiriirka soo gelitaanku ma dhammaystirna. Mar kale soo gal.	رابط تسجيل الدخول غير مكتمل. سجّل الدخول مرة أخرى.
+This sign-in link has expired or was already used. Sign in again.	Xiriirka soo gelitaanku wuu dhacay ama horey ayaa loo isticmaalay. Mar kale soo gal.	انتهت صلاحية رابط تسجيل الدخول أو استُخدم بالفعل. سجّل الدخول مرة أخرى.
+Signing you in…	Waa lagu soo gelinayaa…	جارٍ تسجيل دخولك…
+Checking your session…	Fadhigaaga ayaa la hubinayaa…	جارٍ التحقق من جلستك…
+EduTrack is not reachable	EduTrack lama gaari karo	تعذّر الوصول إلى EduTrack
+Your session could not be checked. Check your connection and try again.	Fadhigaaga lama hubin karin. Hubi xiriirkaaga kadibna isku day mar kale.	تعذّر التحقق من جلستك. تحقق من اتصالك وحاول مرة أخرى.
+Sign in · {name}	Soo gal · {name}	تسجيل الدخول · {name}
+Powered by {name}	Waxaa ku shaqeeya {name}	مدعوم من {name}
+Enter your email or phone number, and your password.	Geli iimaylkaaga ama lambarka taleefankaaga, iyo furahaaga sirta.	أدخل بريدك الإلكتروني أو رقم هاتفك، وكلمة المرور.
+Sign-in is unavailable right now. Check your connection and try again.	Soo gelitaanku hadda lama heli karo. Hubi xiriirkaaga kadibna isku day mar kale.	تسجيل الدخول غير متاح الآن. تحقق من اتصالك وحاول مرة أخرى.
+Your session ended. Sign in again to continue.	Fadhigaagii wuu dhammaaday. Mar kale soo gal si aad u sii wadato.	انتهت جلستك. سجّل الدخول مرة أخرى للمتابعة.
+Email or phone number	Iimayl ama lambarka taleefanka	البريد الإلكتروني أو رقم الهاتف
+Staff sign in with their phone number.	Shaqaaluhu waxay ku soo galaan lambarka taleefankooda.	يسجّل الموظفون الدخول برقم هواتفهم.
+Branch created	Laanta waa la sameeyay	تم إنشاء الفرع
+Details updated	Faahfaahinta waa la cusboonaysiiyay	تم تحديث التفاصيل
+Branch reactivated	Laanta dib ayaa loo hawlgeliyay	أُعيد تفعيل الفرع
+Location changed	Goobta waa la beddelay	تم تغيير الموقع
+Scheduled location change cancelled	Beddelka goobta ee la qorsheeyay waa la joojiyay	تم إلغاء تغيير الموقع المجدول
+Schedule changed (by the Manager)	Jadwalka waa la beddelay (maamulaha)	تم تغيير الجدول (بواسطة المدير)
+Scheduled schedule change cancelled (by the Manager)	Beddelka jadwalka ee la qorsheeyay waa la joojiyay (maamulaha)	تم إلغاء تغيير الجدول المجدول (بواسطة المدير)
+In force	Dhaqan gal	ساري
+Not provided	Lama bixin	غير مُقدّم
+Loading location history	Taariikhda goobta ayaa la soo rarayaa	جارٍ تحميل سجل الموقع
+Was scheduled for {formatUtc}; cancelled {formatUtc2}. Never applied.	Waxaa loo qorsheeyay {formatUtc}; waa la joojiyay {formatUtc2}. Weligeed lama dhaqan gelin.	كان مجدولًا في {formatUtc}؛ أُلغي {formatUtc2}. لم يُطبَّق قط.
+From {formatUtc}{v2}.	Laga bilaabo {formatUtc}{v2}.	من {formatUtc}{v2}.
+Loading history	Taariikhda ayaa la soo rarayaa	جارٍ تحميل السجل
+No recorded changes yet.	Weli isbeddel la diiwaangeliyay ma jiro.	لا توجد تغييرات مسجّلة بعد.
+Your school is suspended: branches cannot be changed until it is reactivated.	Dugsigaaga waa la hakiyay: laamaha lama beddeli karo ilaa dib loo hawlgeliyo.	مدرستك موقوفة: لا يمكن تغيير الفروع حتى إعادة تفعيلها.
+Branch code {code}	Koodka laanta {code}	رمز الفرع {code}
+Operating	Shaqaynaya	يعمل
+Not operating	Ma shaqaynayo	لا يعمل
+Edit Branch	Wax ka beddel Laanta	تعديل الفرع
+Change Location	Beddel Goobta	تغيير الموقع
+This branch is suspended	Laantan waa la hakiyay	هذا الفرع موقوف
+Since	Laga bilaabo	منذ
+Reason: {suspensionReason}. New check-ins are refused; records are kept.	Sababta: {suspensionReason}. Imaansho cusub waa la diidayaa; diiwaannada waa la hayaa.	السبب: {suspensionReason}. تُرفض تسجيلات الحضور الجديدة؛ وتُحفظ السجلات.
+No branch operates while the school is suspended. This branch keeps its own status.	Laan ma shaqayso inta dugsigu hakisan yahay. Laantani waxay haysataa xaaladdeeda.	لا يعمل أي فرع أثناء إيقاف المدرسة. يحتفظ هذا الفرع بحالته الخاصة.
+Branch name	Magaca laanta	اسم الفرع
+Branch code	Koodka laanta	رمز الفرع
+Phone	Taleefan	الهاتف
+Created	La sameeyay	تاريخ الإنشاء
+Address	Cinwaan	العنوان
+Check-ins must be within 100 m of the location in force at the time. Times are in UTC.	Imaanshuhu waa inuu ahaadaa 100 m gudahood ee goobta dhaqan galka ahayd waqtigaas. Waqtiyadu waa UTC.	يجب أن تكون تسجيلات الحضور ضمن 100 م من الموقع الساري وقتها. الأوقات بتوقيت UTC.
+Scheduled:	La qorsheeyay:	مجدول:
+Cancel Scheduled Change	Jooji Beddelka la Qorsheeyay	إلغاء التغيير المجدول
+History	Taariikh	السجل
+Branches of your school	Laamaha dugsigaaga	فروع مدرستك
+City	Magaalo	المدينة
+No branches found	Laan lama helin	لم يُعثر على فروع
+No branches match your search and filter.	Laamo ku habboon raadintaada iyo shaandhada ma jiraan.	لا توجد فروع تطابق بحثك ومرشحك.
+Clear search and filter	Nadiifi raadinta iyo shaandhada	مسح البحث والمرشح
+Add your school's first branch. You will need to be at the branch to capture its location.	Ku dar laanta koowaad ee dugsigaaga. Waxaad u baahan doontaa inaad laanta joogto si aad u qabato goobteeda.	أضف الفرع الأول لمدرستك. ستحتاج إلى التواجد في الفرع لالتقاط موقعه.
+Add Branch	Ku dar Laan	إضافة فرع
+Yes	Haa	نعم
+No	Maya	لا
+View {name}	Eeg {name}	عرض {name}
+branches	laamo	فروع
+Confirm that this is the branch location.	Xaqiiji in tani tahay goobta laanta.	أكّد أن هذا هو موقع الفرع.
+This branch no longer exists.	Laantani hadda ma jirto.	لم يعد هذا الفرع موجودًا.
+The branch could not be saved. Try again.	Laanta lama kaydin karin. Isku day mar kale.	تعذّر حفظ الفرع. حاول مرة أخرى.
+The branch is active once it is added. Its code is generated automatically.	Laantu way hawlgashaa isla marka lagu daro. Koodkeeda si toos ah ayaa loo sameeyaa.	يصبح الفرع نشطًا فور إضافته. يُنشأ رمزه تلقائيًا.
+Branch code {v1} cannot be changed.	Koodka laanta {v1} lama beddeli karo.	لا يمكن تغيير رمز الفرع {v1}.
+Adding…	Waa lagu darayaa…	جارٍ الإضافة…
+Unique in your school, whatever the capitalization.	Waa mid gaar ah dugsigaaga, iyadoon loo eegayn xarfaha waaweyn iyo yaryar.	فريد في مدرستك بغض النظر عن حالة الأحرف.
+Active	Firfircoon	نشط
+The branch could not be {verb}. Try again.	Laanta lama {verb} karin. Isku day mar kale.	تعذّر {verb} الفرع. حاول مرة أخرى.
+Suspending…	Waa la hakinayaa…	جارٍ الإيقاف…
+will become suspended: new check-ins will be refused there. Its records and attendance history are kept, its name and code stay reserved, and you can reactivate it later.	waa la hakin doonaa: imaansho cusub halkaas waa lagu diidi doonaa. Diiwaannadeeda iyo taariikhda imaanshaha waa la hayaa, magaceeda iyo koodkeeduna way xafidan yihiin, goor dambena dib ayaad u hawlgelin kartaa.	سيُوقف: ستُرفض تسجيلات الحضور الجديدة فيه. تُحفظ سجلاته وسجل الحضور، ويبقى اسمه ورمزه محجوزين، ويمكنك إعادة تفعيله لاحقًا.
+Reason for suspension	Sababta hakinta	سبب الإيقاف
+Recorded with the branch and in the audit log.	Waxaa lagu diiwaangeliyaa laanta iyo diiwaanka hubinta.	يُسجّل مع الفرع وفي سجل التدقيق.
+Reactivating…	Dib ayaa loo hawlgelinayaa…	جارٍ إعادة التفعيل…
+will become active again.	mar kale ayuu firfircoonaan doonaa.	سيصبح نشطًا مرة أخرى.
+Suspended because:	Waxaa loo hakiyay sababtoo ah:	أُوقف بسبب:
+Branch location	Goobta laanta	موقع الفرع
+(required)	(waa qasab)	(مطلوب)
+Attendance check-ins are accepted only within 100 m of this location. Stand at the branch and use your device's location services; your browser will ask for permission. The position is captured once, not tracked.	Imaanshaha waxaa la aqbalaa oo keliya 100 m gudahood ee goobtan. Istaag laanta oo isticmaal adeegga goobta qalabkaaga; biraawsarkaagu oggolaansho ayuu ku weydiin doonaa. Goobta hal mar ayaa la qabtaa, lama raadraaco.	تُقبل تسجيلات الحضور فقط ضمن 100 م من هذا الموقع. قف في الفرع واستخدم خدمات الموقع في جهازك؛ سيطلب متصفحك الإذن. يُلتقط الموقع مرة واحدة دون تتبّع.
+Capture Again	Mar kale qabo	التقاط مرة أخرى
+Use My Current Location	Isticmaal Goobtayda Hadda	استخدام موقعي الحالي
+No location captured	Goob lama qaban	لم يُلتقط أي موقع
+Position	Goob	الموقع
+(must be {ACCURACY_MAX} m or better)	(waa inay noqotaa {ACCURACY_MAX} m ama ka wanaagsan)	(يجب أن يكون {ACCURACY_MAX} م أو أفضل)
+Captured	La qabtay	تم الالتقاط
+I am at this branch, and this position is its location.	Waxaan joogaa laantan, goobtanina waa goobteeda.	أنا في هذا الفرع، وهذا الموقع هو موقعه.
+Check the position before confirming: a device position can be wrong, for example indoors.	Hubi goobta ka hor xaqiijinta: goobta qalabku way khaldami kartaa, tusaale ahaan gudaha.	تحقق من الموقع قبل التأكيد: قد يكون موقع الجهاز خاطئًا، داخل المباني مثلًا.
+Attendance from now on is checked against the new location.	Imaanshaha hadda wixii ka dambeeya waxaa lagu hubinayaa goobta cusub.	يُتحقق من الحضور من الآن فصاعدًا مقابل الموقع الجديد.
+From a later date and time	Taariikh iyo waqti dambe laga bilaabo	من تاريخ ووقت لاحقين
+The current location stays in force until then.	Goobta hadda way dhaqan gal ahaanaysaa ilaa intaas.	يبقى الموقع الحالي ساريًا حتى ذلك الحين.
+The location could not be saved. Try again.	Goobta lama kaydin karin. Isku day mar kale.	تعذّر حفظ الموقع. حاول مرة أخرى.
+Save Location	Kaydi Goobta	حفظ الموقع
+Current location:	Goobta hadda:	الموقع الحالي:
+, in force since	, dhaqan gal ah laga bilaabo	، ساري منذ
+. It is kept in the history.	. Waxaa lagu hayaa taariikhda.	. يُحفظ في السجل.
+A change to	Beddel loo sameeyay	تغيير إلى
+is scheduled for	waxaa loo qorsheeyay	مجدول في
+. Saving a new location replaces it.	. Kaydinta goob cusub ayaa beddelaysa.	. حفظ موقع جديد يستبدله.
+Takes effect	Dhaqan gal	يسري
+Effective from (UTC)	Dhaqan gal laga bilaabo (UTC)	ساري من (UTC)
+Times are in UTC. It is now {formatUtc}. At most one year ahead; earlier times cannot be chosen.	Waqtiyadu waa UTC. Hadda waa {formatUtc}. Ugu badnaan hal sano oo hore; waqtiyo hore lama dooran karo.	الأوقات بتوقيت UTC. الآن {formatUtc}. بحد أقصى عام واحد مقدمًا؛ لا يمكن اختيار أوقات سابقة.
+Cancel Scheduled Location Change	Jooji Beddelka Goobta ee la Qorsheeyay	إلغاء تغيير الموقع المجدول
+Cancelling…	Waa la joojinayaa…	جارٍ الإلغاء…
+Keep It	Hayso	الإبقاء عليه
+Cancel Change	Jooji Beddelka	إلغاء التغيير
+The change to	Beddelka loo sameeyay	التغيير إلى
+scheduled for	ee loo qorsheeyay	المجدول في
+will not take effect. It stays in the history as cancelled.	dhaqan geli maayo. Wuxuu ku sii jiraa taariikhda isagoo la joojiyay.	لن يسري. يبقى في السجل كملغى.
+Total Branches	Wadarta Laamaha	إجمالي الفروع
+Active Branches	Laamaha Firfircoon	الفروع النشطة
+Suspended Branches	Laamaha la Hakiyay	الفروع الموقوفة
+Branches of {name} ({code}).	Laamaha {name} ({code}).	فروع {name} ({code}).
+Branches of your school.	Laamaha dugsigaaga.	فروع مدرستك.
+You can view your branches, their locations and history, but not change them until the school is reactivated. No branch operates while the school is suspended; each branch keeps its own status.	Waad arki kartaa laamahaaga, goobahooda iyo taariikhdooda, laakiin ma beddeli kartid ilaa dugsiga dib loo hawlgeliyo. Laan ma shaqayso inta dugsigu hakisan yahay; laan kasta waxay haysataa xaaladdeeda.	يمكنك عرض فروعك ومواقعها وسجلها دون تغييرها حتى إعادة تفعيل المدرسة. لا يعمل أي فرع أثناء إيقاف المدرسة؛ ويحتفظ كل فرع بحالته.
+Branches could not be loaded	Laamaha lama soo rari karin	تعذّر تحميل الفروع
+The branch list is unavailable right now. Check your connection and try again.	Liiska laamaha hadda lama heli karo. Hubi xiriirkaaga kadibna isku day mar kale.	قائمة الفروع غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.
+Loading branches	Laamaha ayaa la soo rarayaa	جارٍ تحميل الفروع
+Branch not found	Laanta lama helin	لم يُعثر على الفرع
+That branch does not exist in your school.	Laantaasi kuma jirto dugsigaaga.	هذا الفرع غير موجود في مدرستك.
+Back to all branches	Ku noqo dhammaan laamaha	العودة إلى كل الفروع
+Branch could not be loaded	Laanta lama soo rari karin	تعذّر تحميل الفرع
+The branch details are unavailable right now.	Faahfaahinta laanta hadda lama heli karo.	تفاصيل الفرع غير متاحة الآن.
+Search and filter branches	Raadi oo shaandhee laamaha	البحث في الفروع وتصفيتها
+Search branches	Raadi laamaha	البحث في الفروع
+Search branches by name, code, or city…	Ku raadi laamaha magac, kood, ama magaalo…	ابحث في الفروع بالاسم أو الرمز أو المدينة…
+Enter a valid phone number, e.g. +252 61 2345678.	Geli lambar taleefan oo sax ah, tusaale +252 61 2345678.	أدخل رقم هاتف صالحًا، مثل +252 61 2345678.
+Enter the reason for suspending this branch.	Geli sababta hakinta laantan.	أدخل سبب إيقاف هذا الفرع.
+The reason must be 3–500 characters.	Sababtu waa inay noqotaa 3–500 xaraf.	يجب أن يكون السبب من 3 إلى 500 حرف.
+Capture the branch location.	Qabo goobta laanta.	التقط موقع الفرع.
+The captured position is incomplete. Capture it again.	Goobta la qabtay ma dhammaystirna. Mar kale qabo.	الموقع الملتقط غير مكتمل. التقطه مرة أخرى.
+The captured position is not valid. Capture it again.	Goobta la qabtay sax ma aha. Mar kale qabo.	الموقع الملتقط غير صالح. التقطه مرة أخرى.
+The position 0, 0 is not a real location. Capture it again.	Goobta 0, 0 ma aha goob dhab ah. Mar kale qabo.	الموقع 0، 0 ليس موقعًا حقيقيًا. التقطه مرة أخرى.
+The position is only accurate to {v1} m; it must be {ACCURACY_MAX} m or better. Move to an open spot, wait a moment and capture again.	Goobtu waa sax oo keliya ilaa {v1} m; waa inay noqotaa {ACCURACY_MAX} m ama ka wanaagsan. U dhaqaaq meel bannaan, wax yar sug oo mar kale qabo.	دقة الموقع {v1} م فقط؛ يجب أن تكون {ACCURACY_MAX} م أو أفضل. انتقل إلى مكان مفتوح وانتظر قليلًا والتقط مرة أخرى.
+This browser cannot share your location. Use a browser with location services (on a phone or laptop with GPS).	Biraawsarkani ma wadaagi karo goobtaada. Isticmaal biraawsar leh adeegga goobta (taleefan ama kombuyuutar leh GPS).	لا يمكن لهذا المتصفح مشاركة موقعك. استخدم متصفحًا يدعم خدمات الموقع (على هاتف أو حاسوب محمول بـ GPS).
+Location can only be shared on a secure (https) connection.	Goobta waxaa lagu wadaagi karaa oo keliya xiriir ammaan ah (https).	لا يمكن مشاركة الموقع إلا عبر اتصال آمن (https).
+Location permission was denied. Allow location for this site in your browser settings, then try again.	Oggolaanshaha goobta waa la diiday. U oggolow goobta boggan dejinta biraawsarkaaga, kadibna isku day mar kale.	تم رفض إذن الموقع. اسمح بالموقع لهذا الموقع في إعدادات متصفحك، ثم حاول مرة أخرى.
+Your location is not available. Turn on location services (GPS) on this device and try again.	Goobtaada lama heli karo. Ka shid adeegga goobta (GPS) qalabkan kadibna isku day mar kale.	موقعك غير متاح. شغّل خدمات الموقع (GPS) على هذا الجهاز وحاول مرة أخرى.
+Finding your location took too long. Move to an open spot and try again.	Helitaanka goobtaadu wuu raagay. U dhaqaaq meel bannaan kadibna isku day mar kale.	استغرق تحديد موقعك وقتًا طويلًا. انتقل إلى مكان مفتوح وحاول مرة أخرى.
+Your location could not be captured. Try again.	Goobtaada lama qaban karin. Isku day mar kale.	تعذّر التقاط موقعك. حاول مرة أخرى.
+Choose the date and time (UTC) the new location takes effect.	Dooro taariikhda iyo waqtiga (UTC) goobta cusub dhaqan galayso.	اختر التاريخ والوقت (UTC) لسريان الموقع الجديد.
+Choose a time in the future, or choose Now.	Dooro waqti mustaqbalka ah, ama dooro Hadda.	اختر وقتًا في المستقبل، أو اختر الآن.
+The effective time can be at most one year ahead.	Waqtiga dhaqan galku wuxuu noqon karaa ugu badnaan hal sano oo hore.	يمكن أن يكون وقت السريان بعد عام واحد على الأكثر.
+Platform name must be text.	Magaca madalku waa inuu noqdaa qoraal.	يجب أن يكون اسم المنصة نصًا.
+Platform name is required.	Magaca madalku waa qasab.	اسم المنصة مطلوب.
+Platform name must be at most {PLATFORM_NAME_MAX} characters.	Magaca madalku waa inuu noqdaa ugu badnaan {PLATFORM_NAME_MAX} xaraf.	يجب ألا يتجاوز اسم المنصة {PLATFORM_NAME_MAX} حرفًا.
+Platform name cannot contain line breaks, tabs or other control characters.	Magaca madalku ma yeelan karo jebinta xariiqda, tabs ama xarfo kale oo xakameyn ah.	لا يمكن أن يحتوي اسم المنصة على فواصل أسطر أو علامات جدولة أو أحرف تحكم أخرى.
+Inactive	Aan firfircoonayn	غير نشط
+Add Class	Ku dar Fasal	إضافة صف
+Edit Class	Wax ka beddel Fasalka	تعديل الصف
+Classes are created once and used every academic year.	Fasallada hal mar ayaa la sameeyaa waxaana la isticmaalaa sanad dugsiyeed kasta.	تُنشأ الصفوف مرة واحدة وتُستخدم في كل عام دراسي.
+Changes apply to every academic year and branch.	Isbeddelladu waxay khuseeyaan sanad dugsiyeed iyo laan kasta.	تُطبَّق التغييرات على كل عام دراسي وفرع.
+Class name	Magaca fasalka	اسم الصف
+Grade 7	Fasalka 7	الصف السابع

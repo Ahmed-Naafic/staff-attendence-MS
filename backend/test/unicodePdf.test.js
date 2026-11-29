@@ -54,7 +54,11 @@ test('text is written as glyphs with a ToUnicode map; missing characters are rep
   const arabic = new UnicodePdfDocument();
   arabic.addPage();
   arabic.text('علي', 40, 40);
-  assert.equal(arabic.missingCharacters, true);
+  assert.equal(arabic.missingCharacters, false, 'Arabic uses the embedded Arabic font');
+  const cjk = new UnicodePdfDocument();
+  cjk.addPage();
+  cjk.text('漢字', 40, 40);
+  assert.equal(cjk.missingCharacters, true);
 });
 
 test('wrapping and fitting', () => {

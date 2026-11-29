@@ -8,7 +8,8 @@ import { saveFile } from '../../attendance-reports/utils/exportRules.js';
 import { FeeFilters, FeePage, Stat, StatRow, useFeeRole } from '../components/FeeShell.jsx';
 import { downloadReport, loadReport } from '../data/feeApi.js';
 import { dayText, money, rate } from '../utils/feeFormat.js';
-
+
+import { t } from '../../../i18n/index.js';
 const cell = (col, value, currency) => {
   if (value === null || value === undefined || value === '') return '—';
   if (col.kind === 'money') return money(value, currency);
@@ -75,8 +76,8 @@ function Reports({ status }) {
   const sheet = name === 'sheet';
   return (
     <div className="flex flex-col gap-4">
-      <Tabs id="report-groups" label="Report groups" value={group} onChange={(g) => { setGroup(g); setName(reports.find((x) => x.group === g).key); }} tabs={[{ value: 'basic', label: 'Basic reports' }, { value: 'advanced', label: 'Advanced reports' }]} />
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Reports">
+      <Tabs id="report-groups" label={t('Report groups')} value={group} onChange={(g) => { setGroup(g); setName(reports.find((x) => x.group === g).key); }} tabs={[{ value: 'basic', label: t('Basic reports') }, { value: 'advanced', label: t('Advanced reports') }]} />
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label={t('Reports')}>
         {list.map((x) => (
           <button key={x.key} type="button" role="tab" aria-selected={name === x.key} onClick={() => setName(x.key)} className={`rounded-full border px-3 py-1.5 text-small font-medium ${name === x.key ? 'border-accent bg-accent-soft text-accent-fg' : 'border-border-subtle text-fg-secondary hover:bg-muted'}`}>
             {x.label}
@@ -86,23 +87,23 @@ function Reports({ status }) {
       <Card className="p-4">
         <FeeFilters status={status} value={filters} onChange={setFilters} show={['academicYear', 'branch', 'class', 'section', 'dates']}>
           {sheet ? null : paymentReport ? (
-            <Select label="Payment status" size="sm" value={filters.status} onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value }))} options={[{ value: 'all', label: 'All' }, { value: 'recorded', label: 'Recorded' }, { value: 'reversed', label: 'Reversed' }]} />
+            <Select label={t('Payment status')} size="sm" value={filters.status} onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value }))} options={[{ value: 'all', label: t('All') }, { value: 'recorded', label: t('Recorded') }, { value: 'reversed', label: t('Reversed') }]} />
           ) : (
-            <Select label="Fee kind" size="sm" value={filters.kind} onChange={(e) => setFilters((f) => ({ ...f, kind: e.target.value }))} options={[{ value: 'all', label: 'All fees' }, { value: 'monthly', label: 'Monthly fees' }, { value: 'exam', label: 'Examination fees' }, { value: 'other', label: 'Other charges' }]} />
+            <Select label={t('Fee kind')} size="sm" value={filters.kind} onChange={(e) => setFilters((f) => ({ ...f, kind: e.target.value }))} options={[{ value: 'all', label: t('All fees') }, { value: 'monthly', label: t('Monthly fees') }, { value: 'exam', label: t('Examination fees') }, { value: 'other', label: t('Other charges') }]} />
           )}
         </FeeFilters>
-        <p className="mt-2 text-caption text-fg-muted">{paymentReport ? 'Dates are the days payments were received.' : sheet ? 'Monthly fees only, one column per month. Dates filter by due date: choose the first and last day of the months you want, or leave them empty for the whole year.' : 'Dates filter fees by their due date.'}</p>
+        <p className="mt-2 text-caption text-fg-muted">{paymentReport ? t('Dates are the days payments were received.') : sheet ? t('Monthly fees only, one column per month. Dates filter by due date: choose the first and last day of the months you want, or leave them empty for the whole year.') : t('Dates filter fees by their due date.')}</p>
       </Card>
       {r?.summary && name === 'collection' && (
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_16rem]">
           <StatRow>
-            <Stat icon={CircleDollarSign} tone="accent" label="Total expected" value={money(r.summary.expected, currency)} />
-            <Stat icon={Wallet} tone="success" label="Collected" value={money(r.summary.collected, currency)} />
-            <Stat icon={Clock} tone="warning" label="Outstanding" value={money(r.summary.outstanding, currency)} note={`${money(r.summary.overdue, currency)} overdue`} />
-            <Stat icon={Percent} tone="info" label="Collection rate" value={rate(r.summary.rate)} />
+            <Stat icon={CircleDollarSign} tone="accent" label={t('Total expected')} value={money(r.summary.expected, currency)} />
+            <Stat icon={Wallet} tone="success" label={t('Collected')} value={money(r.summary.collected, currency)} />
+            <Stat icon={Clock} tone="warning" label={t('Outstanding')} value={money(r.summary.outstanding, currency)} note={t('{money} overdue', { money: money(r.summary.overdue, currency) })} />
+            <Stat icon={Percent} tone="info" label={t('Collection rate')} value={rate(r.summary.rate)} />
           </StatRow>
           <Card className="flex items-center justify-center p-4">
-            <DonutChart segments={[{ key: 'collected', value: r.summary.collected, color: 'var(--color-chart-2)' }, { key: 'outstanding', value: Math.max(0, r.summary.outstanding), color: 'var(--color-border)' }]} centerValue={rate(r.summary.rate)} centerLabel="Collected" />
+            <DonutChart segments={[{ key: 'collected', value: r.summary.collected, color: 'var(--color-chart-2)' }, { key: 'outstanding', value: Math.max(0, r.summary.outstanding), color: 'var(--color-border)' }]} centerValue={rate(r.summary.rate)} centerLabel={t('Collected')} />
           </Card>
         </div>
       )}
@@ -112,15 +113,15 @@ function Reports({ status }) {
           description={meta?.description}
           action={
             <div className="flex gap-2">
-              <Button size="sm" variant="outline" leftIcon={FileText} loading={busy === 'pdf'} onClick={() => exportAs('pdf')}>PDF</Button>
-              <Button size="sm" variant="outline" leftIcon={FileSpreadsheet} loading={busy === 'xlsx'} onClick={() => exportAs('xlsx')}>Excel</Button>
+              <Button size="sm" variant="outline" leftIcon={FileText} loading={busy === 'pdf'} onClick={() => exportAs('pdf')}>{t('PDF')}</Button>
+              <Button size="sm" variant="outline" leftIcon={FileSpreadsheet} loading={busy === 'xlsx'} onClick={() => exportAs('xlsx')}>{t('Excel')}</Button>
             </div>
           }
         />
         {error && <Alert variant="error" className="mx-5 mt-3">{error}</Alert>}
         {r?.chart && <div className="mt-4"><ReportChart chart={r.chart} currency={currency} /></div>}
         {data.status === 'error' && !r ? (
-          <ErrorState title="The report could not be loaded" description={data.error?.message} onRetry={data.retry} />
+          <ErrorState title={t('The report could not be loaded')} description={data.error?.message} onRetry={data.retry} />
         ) : (
           <div className="mt-2 overflow-x-auto" role="region" aria-label={meta?.label} tabIndex={0}>
             <Table caption={meta?.label}>
@@ -129,7 +130,7 @@ function Reports({ status }) {
               </TableHead>
               <TableBody>
                 {!r && <TableLoading columns={6} />}
-                {r && !r.rows.length && <TableEmpty columns={Math.max(1, r.columns.length)} icon={FileText} title={r.academicYear || paymentReport ? 'No records match these filters' : 'No current academic year'} />}
+                {r && !r.rows.length && <TableEmpty columns={Math.max(1, r.columns.length)} icon={FileText} title={r.academicYear || paymentReport ? t('No records match these filters') : t('No current academic year')} />}
                 {r?.rows.map((row, i) => (
                   <TableRow key={i} interactive={false}>
                     {r.columns.map((c) => <TableCell key={c.key} align={c.align} className={c.bold ? 'font-medium' : c.kind === 'money' || c.kind === 'int' || c.kind === 'percent' ? 'tabular-nums' : c.narrow ? `whitespace-nowrap ${sheetTone(row[c.key])}` : ''}>{cell(c, row[c.key], currency)}</TableCell>)}
@@ -144,7 +145,7 @@ function Reports({ status }) {
             </Table>
           </div>
         )}
-        {r && <p className="px-5 py-3 text-caption text-fg-muted">{r.academicYear?.name ?? ''} · generated {new Date(r.generatedAt).toLocaleString('en-GB')} · from payments, allocations, reversals, discounts and the amounts charged.</p>}
+        {r && <p className="px-5 py-3 text-caption text-fg-muted">{r.academicYear?.name ?? ''} {t('· generated')} {new Date(r.generatedAt).toLocaleString('en-GB')} {t('· from payments, allocations, reversals, discounts and the amounts charged.')}</p>}
       </Card>
     </div>
   );
@@ -152,7 +153,7 @@ function Reports({ status }) {
 
 export default function FeeReportsPage() {
   return (
-    <FeePage title="Reports" description="Fee collection, outstanding and overdue fees, payments and cash closing; trends, comparisons and discount analysis.">
+    <FeePage title={t('Reports')} description={t('Fee collection, outstanding and overdue fees, payments and cash closing; trends, comparisons and discount analysis.')}>
       {(status) => <Reports status={status} />}
     </FeePage>
   );

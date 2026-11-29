@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 /*
  * Attendance report rules for the web app (docs/reports/). Dates are branch-local work dates
  * ('YYYY-MM-DD'), inclusive at both ends, at most 62 days, never after today. "Today" always comes
@@ -16,15 +17,15 @@ export const daysInclusive = (from, to) => Math.round((parse(to) - parse(from)) 
 const isDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(parse(value)).toISOString().slice(0, 10) === value;
 
 export const RANGE_PRESETS = [
-  { value: 'today', label: 'Today' },
-  { value: 'yesterday', label: 'Yesterday' },
-  { value: 'week', label: 'This week' },
-  { value: 'month', label: 'This month' },
-  { value: 'custom', label: 'Custom dates' },
+  { value: 'today', label: t('Today') },
+  { value: 'yesterday', label: t('Yesterday') },
+  { value: 'week', label: t('This week') },
+  { value: 'month', label: t('This month') },
+  { value: 'custom', label: t('Custom dates') },
 ];
 
 /** The preset offered once an academic year is chosen: its latest days up to today. */
-export const YEAR_PRESET = { value: 'academicYear', label: 'Academic year (latest 62 days)' };
+export const YEAR_PRESET = { value: 'academicYear', label: t('Academic year (latest 62 days)') };
 
 /** { from, to } of the year preset: the year's latest MAX_DAYS days up to today; null when the year has not started. */
 export function yearWindow(year, today) {
@@ -45,38 +46,38 @@ export function presetRange(preset, today) {
 /** Field errors for a custom range: { from?, to? } (empty when valid). */
 export function validateRange(from, to, today) {
   const errors = {};
-  if (!isDate(from)) errors.from = 'Choose a start date.';
-  if (!isDate(to)) errors.to = 'Choose an end date.';
+  if (!isDate(from)) errors.from = t('Choose a start date.');
+  if (!isDate(to)) errors.to = t('Choose an end date.');
   if (errors.from || errors.to) return errors;
-  if (from > to) errors.from = 'The start date must be on or before the end date.';
-  else if (to > today) errors.to = `The end date cannot be after today (${today}).`;
-  else if (daysInclusive(from, to) > MAX_DAYS) errors.from = `Choose at most ${MAX_DAYS} days (from ${addDays(to, -(MAX_DAYS - 1))} for this end date).`;
+  if (from > to) errors.from = t('The start date must be on or before the end date.');
+  else if (to > today) errors.to = t('The end date cannot be after today ({today}).', { today });
+  else if (daysInclusive(from, to) > MAX_DAYS) errors.from = t('Choose at most {MAX_DAYS} days (from {addDays} for this end date).', { MAX_DAYS, addDays: addDays(to, -(MAX_DAYS - 1)) });
   return errors;
 }
 
 export const STATUS = {
-  PRESENT: { label: 'Present', variant: 'success' },
-  LATE: { label: 'Late', variant: 'warning' },
+  PRESENT: { label: t('Present'), variant: 'success' },
+  LATE: { label: t('Late'), variant: 'warning' },
 };
 
 /** Check-out states (D9): never an attendance status, never "absent". */
 export const CHECK_OUT = {
-  recorded: { label: 'Checked out', variant: 'success' },
-  open: { label: 'Not checked out yet', variant: 'info' },
-  missing: { label: 'No check-out', variant: 'neutral' },
-  not_required: { label: 'Check-out not required', variant: 'neutral' },
+  recorded: { label: t('Checked out'), variant: 'success' },
+  open: { label: t('Not checked out yet'), variant: 'info' },
+  missing: { label: t('No check-out'), variant: 'neutral' },
+  not_required: { label: t('Check-out not required'), variant: 'neutral' },
 };
 
 export const SORTS = [
-  { value: 'date:desc', label: 'Newest first' },
-  { value: 'date:asc', label: 'Oldest first' },
-  { value: 'staffName:asc', label: 'Staff name (A–Z)' },
-  { value: 'staffName:desc', label: 'Staff name (Z–A)' },
-  { value: 'staffId:asc', label: 'Staff ID' },
-  { value: 'branch:asc', label: 'Branch', ownerOnly: true },
-  { value: 'checkIn:desc', label: 'Latest check-in' },
-  { value: 'checkIn:asc', label: 'Earliest check-in' },
-  { value: 'status:asc', label: 'Status' },
+  { value: 'date:desc', label: t('Newest first') },
+  { value: 'date:asc', label: t('Oldest first') },
+  { value: 'staffName:asc', label: t('Staff name (A–Z)') },
+  { value: 'staffName:desc', label: t('Staff name (Z–A)') },
+  { value: 'staffId:asc', label: t('Staff ID') },
+  { value: 'branch:asc', label: t('Branch'), ownerOnly: true },
+  { value: 'checkIn:desc', label: t('Latest check-in') },
+  { value: 'checkIn:asc', label: t('Earliest check-in') },
+  { value: 'status:asc', label: t('Status') },
 ];
 
 /** '6 h 5 min', '45 min', '0 min' — a duration calculated from two recorded times. */
@@ -151,7 +152,7 @@ export function viewRange(view, today, year = null) {
   } else range = presetRange(view.range, today);
 
   if (year && (range.from < year.startDate || range.to > year.endDate)) {
-    const message = `Choose dates within ${year.name} (${year.startDate} to ${year.endDate}).`;
+    const message = t('Choose dates within {name} ({startDate} to {endDate}).', { name: year.name, startDate: year.startDate, endDate: year.endDate });
     if (view.range !== 'custom') return none({ range: message });
     return none({ ...(range.from < year.startDate && { from: message }), ...(range.to > year.endDate && { to: message }) });
   }

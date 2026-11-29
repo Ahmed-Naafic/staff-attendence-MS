@@ -20,7 +20,9 @@ export function Tabs({ id, tabs, value, onChange, label, className }) {
   function onKeyDown(event) {
     const enabled = tabs.filter((tab) => !tab.disabled);
     const index = enabled.findIndex((tab) => tab.value === value);
-    const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: enabled.length - 1 };
+    // Right to left (Arabic): the arrow keys follow the visual order.
+    const rtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+    const moves = { ArrowRight: rtl ? index - 1 : index + 1, ArrowLeft: rtl ? index + 1 : index - 1, Home: 0, End: enabled.length - 1 };
     if (!(event.key in moves)) return;
     event.preventDefault();
     const next = enabled[(moves[event.key] + enabled.length) % enabled.length];

@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 /*
  * Announcement form rules (pure; tested in announcementRules.test.js). The server applies the same
  * rules and decides; these give immediate feedback. Times are entered in the browser's time zone
@@ -10,35 +11,35 @@ export const MAX_DAYS = 90;
 const DAY = 24 * 60 * 60 * 1000;
 
 export const KINDS = [
-  { value: 'FEATURE', label: 'New feature' },
-  { value: 'SEASONAL', label: 'Greeting or seasonal message' },
-  { value: 'GUIDE', label: 'Guide or tutorial' },
-  { value: 'UPDATE', label: 'Platform update' },
-  { value: 'MAINTENANCE', label: 'Maintenance' },
+  { value: 'FEATURE', label: t('New feature') },
+  { value: 'SEASONAL', label: t('Greeting or seasonal message') },
+  { value: 'GUIDE', label: t('Guide or tutorial') },
+  { value: 'UPDATE', label: t('Platform update') },
+  { value: 'MAINTENANCE', label: t('Maintenance') },
 ];
 export const kindLabel = (kind) => KINDS.find((k) => k.value === kind)?.label ?? kind;
 
 export const ROLES = [
-  { value: 'OWNER', label: 'School Owners', description: 'In the web notification centre.' },
-  { value: 'MANAGER', label: 'Managers', description: 'In the web notification centre.' },
-  { value: 'STAFF', label: 'Staff', description: 'In the Staff app, with a push notification when enabled.' },
+  { value: 'OWNER', label: t('School Owners'), description: t('In the web notification centre.') },
+  { value: 'MANAGER', label: t('Managers'), description: t('In the web notification centre.') },
+  { value: 'STAFF', label: t('Staff'), description: t('In the Staff app, with a push notification when enabled.') },
 ];
 
 export const STATUS_FILTERS = [
-  { value: '', label: 'All' },
-  { value: 'draft', label: 'Drafts' },
-  { value: 'scheduled', label: 'Scheduled' },
-  { value: 'published', label: 'Published' },
-  { value: 'expired', label: 'Expired' },
-  { value: 'withdrawn', label: 'Withdrawn' },
+  { value: '', label: t('All') },
+  { value: 'draft', label: t('Drafts') },
+  { value: 'scheduled', label: t('Scheduled') },
+  { value: 'published', label: t('Published') },
+  { value: 'expired', label: t('Expired') },
+  { value: 'withdrawn', label: t('Withdrawn') },
 ];
 
 const STATUS_BADGES = {
-  draft: { label: 'Draft', variant: 'neutral' },
-  scheduled: { label: 'Scheduled', variant: 'info' },
-  published: { label: 'Published', variant: 'success' },
-  expired: { label: 'Expired', variant: 'warning' },
-  withdrawn: { label: 'Withdrawn', variant: 'error' },
+  draft: { label: t('Draft'), variant: 'neutral' },
+  scheduled: { label: t('Scheduled'), variant: 'info' },
+  published: { label: t('Published'), variant: 'success' },
+  expired: { label: t('Expired'), variant: 'warning' },
+  withdrawn: { label: t('Withdrawn'), variant: 'error' },
 };
 export const statusBadge = (status) => STATUS_BADGES[status] ?? { label: status, variant: 'neutral' };
 
@@ -88,7 +89,7 @@ function urlProblem(value) {
     if (url.protocol !== 'https:' || !url.hostname.includes('.')) throw new Error();
     return '';
   } catch {
-    return 'Enter a full https:// address, such as https://example.com/guide.';
+    return t('Enter a full https:// address, such as https://example.com/guide.');
   }
 }
 
@@ -100,12 +101,12 @@ export function validateAnnouncement(form, { now = new Date(), saved = null } = 
   const errors = {};
   const title = form.title.trim();
   const body = form.body.trim();
-  if (!title) errors.title = 'Enter a title.';
-  else if ([...title].length > TITLE_MAX) errors.title = `At most ${TITLE_MAX} characters.`;
-  if (!body) errors.body = 'Enter the message.';
-  else if ([...body].length > BODY_MAX) errors.body = `At most ${BODY_MAX} characters.`;
-  if (!form.roles.length) errors.roles = 'Choose at least one audience.';
-  if (!form.allSchools && !form.schools.length) errors.schoolIds = 'Choose at least one school.';
+  if (!title) errors.title = t('Enter a title.');
+  else if ([...title].length > TITLE_MAX) errors.title = t('At most {TITLE_MAX} characters.', { TITLE_MAX });
+  if (!body) errors.body = t('Enter the message.');
+  else if ([...body].length > BODY_MAX) errors.body = t('At most {BODY_MAX} characters.', { BODY_MAX });
+  if (!form.roles.length) errors.roles = t('Choose at least one audience.');
+  if (!form.allSchools && !form.schools.length) errors.schoolIds = t('Choose at least one school.');
   const image = urlProblem(form.imageUrl);
   if (image) errors.imageUrl = image;
   const link = urlProblem(form.linkUrl);
@@ -113,14 +114,14 @@ export function validateAnnouncement(form, { now = new Date(), saved = null } = 
 
   const publishAt = form.action === 'schedule' ? fromLocalInput(form.publishAt) : null;
   if (form.action === 'schedule') {
-    if (!publishAt || Number.isNaN(publishAt.getTime())) errors.publishAt = 'Choose when to publish.';
-    else if (publishAt < now) errors.publishAt = 'The publish time cannot be in the past.';
+    if (!publishAt || Number.isNaN(publishAt.getTime())) errors.publishAt = t('Choose when to publish.');
+    else if (publishAt < now) errors.publishAt = t('The publish time cannot be in the past.');
   }
   const expiresAt = fromLocalInput(form.expiresAt);
   const start = saved ? (saved.publishAt && saved.status !== 'draft' ? new Date(saved.publishAt) : now) : (publishAt ?? now);
-  if (!expiresAt || Number.isNaN(expiresAt.getTime())) errors.expiresAt = 'Choose when the announcement expires.';
-  else if (expiresAt <= start) errors.expiresAt = 'The expiry must be after the publish time.';
-  else if (expiresAt.getTime() - start.getTime() > MAX_DAYS * DAY) errors.expiresAt = `An announcement can be shown for at most ${MAX_DAYS} days.`;
+  if (!expiresAt || Number.isNaN(expiresAt.getTime())) errors.expiresAt = t('Choose when the announcement expires.');
+  else if (expiresAt <= start) errors.expiresAt = t('The expiry must be after the publish time.');
+  else if (expiresAt.getTime() - start.getTime() > MAX_DAYS * DAY) errors.expiresAt = t('An announcement can be shown for at most {MAX_DAYS} days.', { MAX_DAYS });
   return errors;
 }
 

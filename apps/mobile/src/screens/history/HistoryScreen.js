@@ -15,6 +15,7 @@ import { formatDay, formatTime } from '../../lib/format';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space } from '../../theme/tokens';
 
+import { t } from '../../i18n/index.js';
 /** Events (newest first) → one row per work date with its check-ins and check-outs in time order. */
 export function groupByDay(events) {
   const days = new Map();
@@ -61,13 +62,13 @@ export default function HistoryScreen({ navigation }) {
     <Screen>
       <View style={styles.header}>
         <AppText variant="section" accessibilityRole="header">
-          Attendance History
+          {t('Attendance History')}
         </AppText>
       </View>
       <View style={[styles.segment, { backgroundColor: colors.muted }]} accessibilityRole="tablist">
         {[
-          ['week', 'This Week'],
-          ['month', 'This Month'],
+          ['week', t('This Week')],
+          ['month', t('This Month')],
         ].map(([key, label]) => {
           const selected = tab === key;
           return (
@@ -81,14 +82,14 @@ export default function HistoryScreen({ navigation }) {
       </View>
       {pendingCount ? (
         <Pressable onPress={() => navigation.navigate('Sync')} accessibilityRole="button" style={{ marginHorizontal: space(5), marginBottom: space(2) }}>
-          <Notice tone="info" message={`${pendingCount} event${pendingCount > 1 ? 's are' : ' is'} waiting to upload and not listed yet. Tap to see sync status.`} />
+          <Notice tone="info" message={t('{pendingCount} event{v2} waiting to upload and not listed yet. Tap to see sync status.', { pendingCount, v2: pendingCount > 1 ? 's are' : ' is' })} />
         </Pressable>
       ) : null}
       {state.loading && !state.days.length ? (
-        <LoadingView label="Loading history…" />
+        <LoadingView label={t('Loading history…')} />
       ) : state.error ? (
         <View style={{ padding: space(5) }}>
-          <Notice tone="error" title="History couldn’t be loaded" message={state.error.message === 'no-day' ? 'Connect to the internet to load your history.' : userMessage(state.error)} onRetry={load} />
+          <Notice tone="error" title={t('History couldn’t be loaded')} message={state.error.message === 'no-day' ? t('Connect to the internet to load your history.') : userMessage(state.error)} onRetry={load} />
         </View>
       ) : (
         <FlatList
@@ -97,7 +98,7 @@ export default function HistoryScreen({ navigation }) {
           contentContainerStyle={{ padding: space(5), paddingTop: space(2), flexGrow: 1 }}
           refreshControl={<RefreshControl refreshing={state.loading} onRefresh={load} tintColor={colors.accent} colors={[colors.accent]} />}
           ItemSeparatorComponent={() => <View style={{ height: space(2) }} />}
-          ListEmptyComponent={<EmptyState title="No attendance recorded" message={tab === 'week' ? 'You have no check-ins this week.' : 'You have no check-ins this month.'} />}
+          ListEmptyComponent={<EmptyState title={t('No attendance recorded')} message={tab === 'week' ? t('You have no check-ins this week.') : t('You have no check-ins this month.')} />}
           renderItem={({ item }) => <DayRow day={item} zone={zone} />}
         />
       )}
@@ -117,16 +118,16 @@ function DayRow({ day, zone }) {
       <View style={{ flex: 1, marginLeft: space(3) }} accessible>
         <AppText variant="cardTitle">{formatDay(day.date)}</AppText>
         <AppText variant="small" color={colors.fgSecondary}>
-          {checkIn ? `Checked in ${formatTime(checkIn.occurredAt, zone)}` : 'No check-in'}
+          {checkIn ? t('Checked in {formatTime}', { formatTime: formatTime(checkIn.occurredAt, zone) }) : t('No check-in')}
         </AppText>
         {checkOut ? (
           <AppText variant="small" color={colors.fgSecondary}>
-            Checked out {formatTime(checkOut.occurredAt, zone)}
+            {t('Checked out')} {formatTime(checkOut.occurredAt, zone)}
           </AppText>
         ) : null}
         {day.events.filter((e) => e.type === 'CHECK_IN').length > 1 ? (
           <AppText variant="caption" color={colors.fgMuted}>
-            {day.events.filter((e) => e.type === 'CHECK_IN').length} shifts
+            {t('{length} shifts', { length: day.events.filter((e) => e.type === 'CHECK_IN').length })}
           </AppText>
         ) : null}
       </View>

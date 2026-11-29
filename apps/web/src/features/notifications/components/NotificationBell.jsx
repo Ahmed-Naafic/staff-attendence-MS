@@ -8,6 +8,7 @@ import { announceNotificationsChanged, useUnreadCount } from '../hooks/useUnread
 import { allRead, badgeText, bellLabel, linkTarget, withRead } from '../utils/notificationRules.js';
 import { NotificationRow } from './NotificationRow.jsx';
 
+import { t } from '../../../i18n/index.js';
 const LATEST = 6;
 
 /**
@@ -89,7 +90,7 @@ export function NotificationBell({ role }) {
       >
         <Bell aria-hidden="true" className="size-5" />
         {badge && (
-          <span aria-hidden="true" className="absolute top-1 right-1 grid h-4 min-w-4 place-items-center rounded-pill bg-error px-1 text-[10px] leading-none font-semibold text-fg-inverse">
+          <span aria-hidden="true" className="absolute top-1 end-1 grid h-4 min-w-4 place-items-center rounded-pill bg-error px-1 text-[10px] leading-none font-semibold text-fg-inverse">
             {badge}
           </span>
         )}
@@ -98,23 +99,23 @@ export function NotificationBell({ role }) {
         <div
           id={panelId}
           role="dialog"
-          aria-label="Latest notifications"
-          className={cn('absolute right-0 z-30 mt-2 flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-border bg-elevated shadow-large')}
+          aria-label={t('Latest notifications')}
+          className={cn('absolute end-0 z-30 mt-2 flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-border bg-elevated shadow-large')}
         >
           <div className="flex items-center justify-between gap-2 border-b border-border-subtle px-4 py-3">
-            <h2 className="text-card-title text-fg">Notifications</h2>
+            <h2 className="text-card-title text-fg">{t('Notifications')}</h2>
             <Button variant="ghost" size="sm" leftIcon={CheckCheck} onClick={readAll} disabled={count === 0}>
-              Mark all as read
+              {t('Mark all as read')}
             </Button>
           </div>
           <div className="max-h-[60vh] overflow-y-auto">
             {state.status === 'loading' && (
               <div className="grid place-items-center py-8">
-                <Spinner label="Loading notifications" />
+                <Spinner label={t('Loading notifications')} />
               </div>
             )}
-            {state.status === 'error' && <p className="px-4 py-6 text-small text-fg-muted">Notifications could not be loaded. Try again.</p>}
-            {state.status === 'ready' && state.items.length === 0 && <p className="px-4 py-6 text-small text-fg-muted">You have no notifications.</p>}
+            {state.status === 'error' && <p className="px-4 py-6 text-small text-fg-muted">{t('Notifications could not be loaded. Try again.')}</p>}
+            {state.status === 'ready' && state.items.length === 0 && <p className="px-4 py-6 text-small text-fg-muted">{t('You have no notifications.')}</p>}
             {state.status === 'ready' && state.items.length > 0 && (
               <ul className="divide-y divide-border-subtle">
                 {state.items.map((item) => (
@@ -126,7 +127,7 @@ export function NotificationBell({ role }) {
             )}
           </div>
           <Link to="/notifications" onClick={() => setOpen(false)} className="border-t border-border-subtle px-4 py-3 text-center text-small font-medium text-info-fg hover:bg-muted">
-            View all notifications
+            {t('View all notifications')}
           </Link>
         </div>
       )}

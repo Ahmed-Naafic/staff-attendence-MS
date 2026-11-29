@@ -15,7 +15,8 @@ import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space } from '../../theme/tokens';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
 import { useSignOut } from './useSignOut';
-
+
+import { t } from '../../i18n/index.js';
 export default function ProfileScreen({ navigation }) {
   const { colors } = useTheme();
   const { user } = useSession();
@@ -24,11 +25,11 @@ export default function ProfileScreen({ navigation }) {
   const name = profile?.name ?? user?.name ?? '';
   const staff = user?.role === 'STAFF';
   const { branch } = useWorkspace();
-  const roleLabel = { MANAGER: 'Manager', ACCOUNTANT: 'Accountant' }[user?.role];
+  const roleLabel = { MANAGER: t('Manager'), ACCOUNTANT: t('Accountant') }[user?.role];
 
   return (
     <Screen>
-      <ScreenHeader title="Profile" onBack={navigation.canGoBack() ? () => navigation.goBack() : undefined} />
+      <ScreenHeader title={t('Profile')} onBack={navigation.canGoBack() ? () => navigation.goBack() : undefined} />
       <ScrollView contentContainerStyle={styles.content}>
         <Card style={styles.identity}>
           <View style={[styles.avatar, { backgroundColor: colors.interactive }]} importantForAccessibility="no-hide-descendants">
@@ -53,34 +54,34 @@ export default function ProfileScreen({ navigation }) {
 
         {!profile && loadError ? (
           <View style={{ marginTop: space(3) }}>
-            <Notice tone="error" message={`Your profile couldn’t be loaded. ${userMessage(loadError)}`} onRetry={refresh} />
+            <Notice tone="error" message={t('Your profile couldn’t be loaded. {userMessage}', { userMessage: userMessage(loadError) })} onRetry={refresh} />
           </View>
         ) : null}
 
         {profile ? (
           <Card style={styles.list}>
-            <ListRow icon="call-outline" label="Phone number" value={profile.phone ?? '—'} />
+            <ListRow icon="call-outline" label={t('Phone number')} value={profile.phone ?? '—'} />
             <Divider />
-            <ListRow icon="id-card-outline" label="Staff ID" value={profile.staffId ?? '—'} />
+            <ListRow icon="id-card-outline" label={t('Staff ID')} value={profile.staffId ?? '—'} />
             <Divider />
-            <ListRow icon="office-building" family="mci" label="Branch" value={`${profile.branch.code} · ${profile.branch.name}`} />
+            <ListRow icon="office-building" family="mci" label={t('Branch')} value={`${profile.branch.code} · ${profile.branch.name}`} />
             {profile.upcomingTransfer ? (
               <>
                 <Divider />
                 <ListRow
                   testID="upcoming-transfer"
                   icon="swap-horizontal"
-                  label="Moving to"
+                  label={t('Moving to')}
                   value={`${profile.upcomingTransfer.branch.code} · ${profile.upcomingTransfer.branch.name} from ${profile.upcomingTransfer.effectiveFrom}${profile.upcomingTransfer.effectiveTime && profile.upcomingTransfer.effectiveTime !== '00:00' ? ` ${profile.upcomingTransfer.effectiveTime}` : ''}`}
                 />
               </>
             ) : null}
             <Divider />
-            <ListRow icon="school-outline" label="School" value={profile.school.name} />
+            <ListRow icon="school-outline" label={t('School')} value={profile.school.name} />
             {profile.email ? (
               <>
                 <Divider />
-                <ListRow icon="mail-outline" label="Email" value={profile.email} />
+                <ListRow icon="mail-outline" label={t('Email')} value={profile.email} />
               </>
             ) : null}
           </Card>
@@ -88,32 +89,32 @@ export default function ProfileScreen({ navigation }) {
 
         {staff ? (
         <Card style={styles.list}>
-          <ListRow testID="profile-teaching" icon="people-outline" label="My classes & subjects" onPress={() => navigation.navigate('Teaching')} />
+          <ListRow testID="profile-teaching" icon="people-outline" label={t('My classes & subjects')} onPress={() => navigation.navigate('Teaching')} />
           <Divider />
-          <ListRow testID="profile-timetable" icon="calendar-outline" label="My week" onPress={() => navigation.navigate('Timetable')} />
+          <ListRow testID="profile-timetable" icon="calendar-outline" label={t('My week')} onPress={() => navigation.navigate('Timetable')} />
           <Divider />
-          <ListRow testID="profile-exam-duties" icon="clipboard-outline" label="Examination duties" onPress={() => navigation.navigate('ExamDuties')} />
+          <ListRow testID="profile-exam-duties" icon="clipboard-outline" label={t('Examination duties')} onPress={() => navigation.navigate('ExamDuties')} />
           <Divider />
-          <ListRow testID="profile-exam-marks" icon="create-outline" label="Examination marks" onPress={() => navigation.navigate('ExamMarks')} />
+          <ListRow testID="profile-exam-marks" icon="create-outline" label={t('Examination marks')} onPress={() => navigation.navigate('ExamMarks')} />
         </Card>
         ) : null}
 
         <Card style={styles.list}>
           {staff ? (
             <>
-              <ListRow testID="open-sync" icon="sync" label="Sync status" value={pendingCount ? `${pendingCount} pending` : 'All uploaded'} onPress={() => navigation.navigate('Sync')} />
+              <ListRow testID="open-sync" icon="sync" label={t('Sync status')} value={pendingCount ? `${pendingCount} pending` : 'All uploaded'} onPress={() => navigation.navigate('Sync')} />
               <Divider />
             </>
           ) : null}
-          <ListRow testID="open-devices" icon="phone-portrait-outline" label="My devices" onPress={() => navigation.navigate('Devices')} />
+          <ListRow testID="open-devices" icon="phone-portrait-outline" label={t('My devices')} onPress={() => navigation.navigate('Devices')} />
           <Divider />
-          <ListRow testID="open-settings" icon="settings-outline" label="Settings" onPress={() => navigation.navigate('Settings')} />
+          <ListRow testID="open-settings" icon="settings-outline" label={t('Settings')} onPress={() => navigation.navigate('Settings')} />
           <Divider />
-          <ListRow icon="information-circle-outline" label="About EduTrack" value={`v${APP_VERSION}`} onPress={() => navigation.navigate('About')} />
+          <ListRow icon="information-circle-outline" label={t('About EduTrack')} value={`v${APP_VERSION}`} onPress={() => navigation.navigate('About')} />
         </Card>
 
         <Card style={styles.list}>
-          <ListRow testID="sign-out" icon="log-out-outline" label="Sign out" tone="danger" onPress={requestSignOut} />
+          <ListRow testID="sign-out" icon="log-out-outline" label={t('Sign out')} tone="danger" onPress={requestSignOut} />
         </Card>
       </ScrollView>
       {dialog}

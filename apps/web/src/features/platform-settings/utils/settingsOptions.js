@@ -11,23 +11,24 @@ import {
   UserPlus,
 } from 'lucide-react';
 
+import { t } from '../../../i18n/index.js';
 export const UNAVAILABLE = {
-  rules: 'Not available yet: waiting for approved business rules.',
-  persistence: 'Not available yet: platform settings persistence is not implemented.',
-  operations: 'Not available yet: platform operations are not implemented.',
+  rules: t('Not available yet: waiting for approved business rules.'),
+  persistence: t('Not available yet: platform settings persistence is not implemented.'),
+  operations: t('Not available yet: platform operations are not implemented.'),
 };
 
 /** Settings sections from the reference. General, Branding, Authentication and Registration (read only) have approved content so far. */
 export const settingsTabs = [
-  { value: 'general', label: 'General', icon: Settings },
-  { value: 'branding', label: 'Branding', icon: Palette },
-  { value: 'authentication', label: 'Authentication', icon: KeyRound },
-  { value: 'registration', label: 'Registration', icon: UserPlus },
-  { value: 'scheduling', label: 'Scheduling & Assignments', icon: CalendarClock },
-  { value: 'notifications', label: 'Notifications', icon: Bell },
-  { value: 'system', label: 'System', icon: Server },
-  { value: 'integrations', label: 'Integrations', icon: Blocks },
-  { value: 'data-backup', label: 'Data & Backup', icon: DatabaseBackup },
+  { value: 'general', label: t('General'), icon: Settings },
+  { value: 'branding', label: t('Branding'), icon: Palette },
+  { value: 'authentication', label: t('Authentication'), icon: KeyRound },
+  { value: 'registration', label: t('Registration'), icon: UserPlus },
+  { value: 'scheduling', label: t('Scheduling & Assignments'), icon: CalendarClock },
+  { value: 'notifications', label: t('Notifications'), icon: Bell },
+  { value: 'system', label: t('System'), icon: Server },
+  { value: 'integrations', label: t('Integrations'), icon: Blocks },
+  { value: 'data-backup', label: t('Data & Backup'), icon: DatabaseBackup },
 ];
 
 const offsetName = (timeZone, now) => {
@@ -51,11 +52,11 @@ export function timezoneOptions(now = new Date()) {
   }
   return ['UTC', ...zones.filter((z) => z !== 'UTC')].map((value) => {
     const offset = offsetName(value, now);
-    return { value, label: offset && offset !== 'GMT' ? `${value} (${offset})` : `${value} (GMT+00:00)` };
+    return { value, label: offset && offset !== 'GMT' ? `${value} (${offset})` : t('{value} (GMT+00:00)', { value }) };
   });
 }
 
-export const languageOptions = [{ value: 'en', label: 'English' }];
+export const languageOptions = [{ value: 'en', label: t('English') }];
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -65,9 +66,9 @@ export function dateFormatOptions(now = new Date()) {
   const m = pad(now.getMonth() + 1);
   const y = now.getFullYear();
   return [
-    { value: 'YYYY-MM-DD', label: `${y}-${m}-${d} (YYYY-MM-DD)` },
-    { value: 'DD/MM/YYYY', label: `${d}/${m}/${y} (DD/MM/YYYY)` },
-    { value: 'MM/DD/YYYY', label: `${m}/${d}/${y} (MM/DD/YYYY)` },
+    { value: 'YYYY-MM-DD', label: t('{y}-{m}-{d} (YYYY-MM-DD)', { y, m, d }) },
+    { value: 'DD/MM/YYYY', label: t('{d}/{m}/{y} (DD/MM/YYYY)', { d, m, y }) },
+    { value: 'MM/DD/YYYY', label: t('{m}/{d}/{y} (MM/DD/YYYY)', { m, d, y }) },
   ];
 }
 
@@ -77,16 +78,16 @@ export const timeFormatOptions = [
 ];
 
 export const firstDayOptions = [
-  { value: 'monday', label: 'Monday' },
-  { value: 'sunday', label: 'Sunday' },
+  { value: 'monday', label: t('Monday') },
+  { value: 'sunday', label: t('Sunday') },
 ];
 
 /** Platform Configuration switches, in reference order. */
 export const configurationItems = [
-  { key: 'allowSchoolRegistration', label: 'Allow new school registrations', description: 'Allow new schools to register on the platform.' },
-  { key: 'allowOwnerCreation', label: 'Enable school owner creation', description: 'Allow creation of school owner accounts.' },
-  { key: 'auditLogging', label: 'Enable audit logging', description: 'Log important platform actions.' },
-  { key: 'emailNotifications', label: 'Enable email notifications', description: 'Send email notifications for important events.' },
-  { key: 'smsNotifications', label: 'Enable SMS notifications', description: 'Send SMS notifications (requires configuration).' },
-  { key: 'maintenanceMode', label: 'Enable maintenance mode', description: 'Put the platform in maintenance mode.' },
+  { key: 'allowSchoolRegistration', label: t('Allow new school registrations'), description: t('Allow new schools to register on the platform.') },
+  { key: 'allowOwnerCreation', label: t('Enable school owner creation'), description: t('Allow creation of school owner accounts.') },
+  { key: 'auditLogging', label: t('Enable audit logging'), description: t('Log important platform actions.') },
+  { key: 'emailNotifications', label: t('Enable email notifications'), description: t('Send email notifications for important events.') },
+  { key: 'smsNotifications', label: t('Enable SMS notifications'), description: t('Send SMS notifications (requires configuration).') },
+  { key: 'maintenanceMode', label: t('Enable maintenance mode'), description: t('Put the platform in maintenance mode.') },
 ];

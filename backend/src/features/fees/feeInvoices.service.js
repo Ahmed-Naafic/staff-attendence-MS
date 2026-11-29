@@ -8,7 +8,7 @@ import { calendarToday } from '../academic-calendar/calendar.service.js';
 import { actorOf, lockOperating, studentScope, TX, yearOf } from './feeAccess.js';
 import { fullName } from './feeAccounts.service.js';
 import { nextNumber } from './feePayments.service.js';
-import { currentBranding, feeSettingsOf, toBranding } from './feeSettings.js';
+import { documentIdentity, currentBranding, feeSettingsOf, toBranding } from './feeSettings.js';
 import { formatMoney, fromDbDate, invoiceStatus, monthLabel, monthOf } from './feeRules.js';
 
 /*
@@ -84,14 +84,15 @@ async function invoiceObligations(tx, studentId, yearId, { from, to, includeEarl
   });
 }
 
-async function createOne(tx, scope, student, enrollment, values, { user, settings, branding, school, today, batchId }) {
+async function createOne(tx, scope, student, enrollment, values, { user, settings, branding, identity, school, today, batchId }) {
   const year = enrollment?.academicYear ?? null;
   const obligations = await invoiceObligations(tx, student.id, year?.id ?? null, values);
   if (!obligations.length) return null;
   const branch = await tx.branch.findUnique({ where: { id: student.branchId } });
   const number = values.issue ? await nextNumber(tx, scope.school.id, 'invoice', settings.invoiceNumberFormat, today, branch.number) : null;
   const content = {
-    school: { ...toBranding(branding, school), logo: undefined },
+    school: { ...toBranding(branding, school), logo: undefined, schoolName: identity.name, names: identity.names ?? undefined },
+    brand: identity.colors ? { primary: identity.colors.primary, accent: identity.colors.accent } : null,
     branch: { name: branch.name },
     student: { name: fullName(student), studentNumber: student.studentNumber, class: enrollment ? `${enrollment.section.class.name}${enrollment.section.name}` : null, guardianName: student.guardianName, guardianPhone: student.guardianPhone },
     academicYear: year?.name ?? null,
@@ -111,6 +112,7 @@ async function createOne(tx, scope, student, enrollment, values, { user, setting
       periodTo: values.to ? new Date(`${values.to}T00:00:00Z`) : null,
       note: values.note,
       brandingId: branding?.id ?? null,
+      schoolBrandingVersionId: identity.versionId,
       content,
       batchId,
       issuedAt: values.issue ? new Date() : null,
@@ -129,7 +131,8 @@ async function createOne(tx, scope, student, enrollment, values, { user, setting
 
 async function contextOf(tx, scope) {
   const [settings, branding, school, today] = await Promise.all([feeSettingsOf(scope.school.id, tx), currentBranding(scope.school.id, tx), tx.school.findUnique({ where: { id: scope.school.id } }), calendarToday()]);
-  return { settings, branding, school, today };
+  const identity = await documentIdentity(scope.school.id, tx, branding);
+  return { settings, branding, identity, school, today };
 }
 
 const enrollmentInclude = { section: { include: { class: true } }, academicYear: true };
@@ -191,7 +194,7 @@ export async function createBulkInvoices(scope, values, user, req) {
 
 async function findScopedInvoice(client, scope, id) {
   if (!isUuid(id)) throw notFound('Invoice not found.');
-  const inv = await client.feeInvoice.findFirst({ where: { id, schoolId: scope.school.id, ...(scope.branch && { OR: [{ branchId: scope.branch.id }, { student: { branchId: scope.branch.id } }] }) }, include: { lines: { include: { obligation: { include: { allocations: { include: { payment: { select: { status: true, receivedAt: true, receipt: { select: { number: true } } } } } } } } }, orderBy: { sortOrder: 'asc' } }, branding: true, student: true } });
+  const inv = await client.feeInvoice.findFirst({ where: { id, schoolId: scope.school.id, ...(scope.branch && { OR: [{ branchId: scope.branch.id }, { student: { branchId: scope.branch.id } }] }) }, include: { lines: { include: { obligation: { include: { allocations: { include: { payment: { select: { status: true, receivedAt: true, receipt: { select: { number: true } } } } } } } } }, orderBy: { sortOrder: 'asc' } }, branding: true, schoolBrandingVersion: { select: { id: true, version: true, pdfLogo: true, config: true } }, student: true } });
   if (!inv) throw notFound('Invoice not found.');
   return inv;
 }
@@ -277,7 +280,7 @@ export async function listInvoices(scope, f) {
   const [counts, total, items, settings] = await Promise.all([
     prisma.feeInvoice.groupBy({ by: ['status'], where: base, _count: { _all: true } }),
     prisma.feeInvoice.count({ where }),
-    prisma.feeInvoice.findMany({ where, include: { lines: { include: { obligation: { include: { allocations: { include: { payment: { select: { status: true, receivedAt: true, receipt: { select: { number: true } } } } } } } } }, orderBy: { sortOrder: 'asc' } }, branding: true, student: { include: { enrollments: { where: { status: 'ACTIVE' }, include: { section: { include: { class: true } } }, take: 1 } } } }, orderBy: [{ createdAt: 'desc' }], skip: (f.page - 1) * f.pageSize, take: f.pageSize }),
+    prisma.feeInvoice.findMany({ where, include: { lines: { include: { obligation: { include: { allocations: { include: { payment: { select: { status: true, receivedAt: true, receipt: { select: { number: true } } } } } } } } }, orderBy: { sortOrder: 'asc' } }, branding: true, schoolBrandingVersion: { select: { id: true, version: true, pdfLogo: true, config: true } }, student: { include: { enrollments: { where: { status: 'ACTIVE' }, include: { section: { include: { class: true } } }, take: 1 } } } }, orderBy: [{ createdAt: 'desc' }], skip: (f.page - 1) * f.pageSize, take: f.pageSize }),
     feeSettingsOf(scope.school.id),
   ]);
   const count = (s) => counts.find((c) => c.status === s)?._count._all ?? 0;
@@ -304,7 +307,7 @@ export async function issueInvoice(scope, id, user, req) {
     const ctx = await contextOf(tx, scope);
     const branch = await tx.branch.findUnique({ where: { id: inv.branchId } });
     const number = await nextNumber(tx, scope.school.id, 'invoice', ctx.settings.invoiceNumberFormat, ctx.today, branch.number);
-    await tx.feeInvoice.update({ where: { id: inv.id }, data: { number, status: invoiceStatus('ISSUED', inv.lines), issuedAt: new Date(), brandingId: ctx.branding?.id ?? inv.brandingId, content: { ...inv.content, school: { ...toBranding(ctx.branding, ctx.school), logo: undefined } } } });
+    await tx.feeInvoice.update({ where: { id: inv.id }, data: { number, status: invoiceStatus('ISSUED', inv.lines), issuedAt: new Date(), brandingId: ctx.branding?.id ?? inv.brandingId, schoolBrandingVersionId: ctx.identity.versionId, content: { ...inv.content, brand: ctx.identity.colors ? { primary: ctx.identity.colors.primary, accent: ctx.identity.colors.accent } : null, school: { ...toBranding(ctx.branding, ctx.school), logo: undefined, schoolName: ctx.identity.name, names: ctx.identity.names ?? undefined } } } });
     await recordAuditEvent({ client: tx, action: AUDIT_ACTIONS.FEE_INVOICE_ISSUED, actor: actorOf(user), target: { type: 'student', id: inv.studentId, name: inv.content?.student?.name ?? fullName(inv.student) }, schoolId: scope.school.id, description: `Invoice ${number} issued.`, req });
   }, TX);
   return getInvoice(scope, id);
@@ -326,7 +329,7 @@ export async function cancelInvoice(scope, id, { reason }, user, req) {
 export async function invoicesForPdf(scope, { batch, ids }) {
   const prisma = getPrisma();
   const where = { schoolId: scope.school.id, ...(scope.branch && { branchId: scope.branch.id }), ...(batch ? { batchId: batch } : { id: { in: ids } }) };
-  const list = await prisma.feeInvoice.findMany({ where, include: { lines: { include: { obligation: { include: { allocations: { include: { payment: { select: { status: true, receivedAt: true, receipt: { select: { number: true } } } } } } } } }, orderBy: { sortOrder: 'asc' } }, branding: true, student: true }, orderBy: { createdAt: 'asc' }, take: 500 });
+  const list = await prisma.feeInvoice.findMany({ where, include: { lines: { include: { obligation: { include: { allocations: { include: { payment: { select: { status: true, receivedAt: true, receipt: { select: { number: true } } } } } } } } }, orderBy: { sortOrder: 'asc' } }, branding: true, schoolBrandingVersion: { select: { id: true, version: true, pdfLogo: true, config: true } }, student: true }, orderBy: { createdAt: 'asc' }, take: 500 });
   if (!list.length) throw notFound('No invoices found.');
   return list;
 }

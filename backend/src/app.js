@@ -5,6 +5,7 @@ import { notFound } from './middleware/notFound.js';
 import { sameOrigin } from './middleware/sameOrigin.js';
 import { env } from './config/env.js';
 import { getBrandingImage, getPublicBranding } from './features/platform-settings/settings.service.js';
+import { assertHost, publicBrandingForHost, servePublishedAsset } from './features/school-branding/branding.routes.js';
 import { platformRouter } from './platform/platform.routes.js';
 import { attendanceRouter } from './attendance/attendance.routes.js';
 import { teacherRouter } from './teacher/teacher.routes.js';
@@ -47,9 +48,13 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-// Public (no sign-in): the platform name and logo/favicon links for the sign-in page and the app shell. No other setting.
+// Public (no sign-in): the platform name and logo/favicon links for the sign-in page and the app shell,
+// and — for ?host= — the public display branding of the school owning that host (docs/branding/).
+// Display only: a host never grants access to anything. No other setting.
 app.get('/api/branding', async (req, res) => {
-  res.json(await getPublicBranding());
+  assertHost(req.query.host);
+  const [platform, school] = await Promise.all([getPublicBranding(), publicBrandingForHost(req.query.host)]);
+  res.json({ ...platform, school });
 });
 // Public (no sign-in): the platform logo and favicon images. A versioned link (?v=, from
 // /api/branding) never changes content, so browsers may keep it; an unversioned one is rechecked.
@@ -66,6 +71,8 @@ for (const kind of ['logo', 'favicon']) {
     res.send(image.bytes);
   });
 }
+// Published branding images (content-addressed; long-lived public cache).
+app.get('/api/branding/assets/:assetId/:file', servePublishedAsset);
 
 app.use('/api/auth', authRouter);
 app.use('/api/platform', platformRouter);

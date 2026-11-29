@@ -10,13 +10,14 @@ import { branchStatuses } from '../components/BranchStatusBadge.jsx';
 import { ReactivateBranchModal, SuspendBranchModal } from '../components/BranchStatusModals.jsx';
 import { CancelScheduledLocationModal, ChangeLocationModal } from '../components/LocationModals.jsx';
 import { useBranchDetails, useBranchFilters, useBranches, useOwnerSchool } from '../hooks/useBranches.js';
-
+
+import { t } from '../../../i18n/index.js';
 const SUMMARY = [
-  { key: 'total', label: 'Total Branches', icon: Building2, tone: 'info' },
-  { key: 'active', label: 'Active Branches', icon: Power, tone: 'success' },
-  { key: 'suspended', label: 'Suspended Branches', icon: CircleOff, tone: 'error' },
+  { key: 'total', label: t('Total Branches'), icon: Building2, tone: 'info' },
+  { key: 'active', label: t('Active Branches'), icon: Power, tone: 'success' },
+  { key: 'suspended', label: t('Suspended Branches'), icon: CircleOff, tone: 'error' },
 ];
-const STATUS_OPTIONS = [{ value: '', label: 'All statuses' }, ...Object.entries(branchStatuses).map(([value, s]) => ({ value, label: s.label }))];
+const STATUS_OPTIONS = [{ value: '', label: t('All statuses') }, ...Object.entries(branchStatuses).map(([value, s]) => ({ value, label: s.label }))];
 
 /**
  * School Owner Branches: the branches of the owner's own school (the server decides which school),
@@ -58,23 +59,22 @@ export default function BranchesPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Branches"
-        description={school.data ? `Branches of ${school.data.name} (${school.data.code}).` : 'Branches of your school.'}
+        title={t('Branches')}
+        description={school.data ? t('Branches of {name} ({code}).', { name: school.data.name, code: school.data.code }) : t('Branches of your school.')}
         primaryAction={
           <Button
             leftIcon={Plus}
             onClick={() => open('create')()}
             unavailableReason={readOnly ? 'Your school is suspended: branches cannot be added until it is reactivated.' : undefined}
           >
-            Add Branch
+           {t('Add Branch')}
           </Button>
         }
       />
 
       {readOnly && (
-        <Alert variant="warning" title="Your school is suspended">
-          You can view your branches, their locations and history, but not change them until the school is reactivated. No branch operates while the
-          school is suspended; each branch keeps its own status.
+        <Alert variant="warning" title={t('Your school is suspended')}>
+         {t('You can view your branches, their locations and history, but not change them until the school is reactivated. No branch operates while the school is suspended; each branch keeps its own status.')}
         </Alert>
       )}
       {notice && (
@@ -85,12 +85,12 @@ export default function BranchesPage() {
 
       {status === 'error' && (
         <Card>
-          <ErrorState title="Branches could not be loaded" description="The branch list is unavailable right now. Check your connection and try again." onRetry={retry} />
+          <ErrorState title={t('Branches could not be loaded')} description={t('The branch list is unavailable right now. Check your connection and try again.')} onRetry={retry} />
         </Card>
       )}
 
       {status === 'loading' && !data && (
-        <div className="flex flex-col gap-4" aria-busy="true" aria-label="Loading branches">
+        <div className="flex flex-col gap-4" aria-busy="true" aria-label={t('Loading branches')}>
           <Skeleton className="h-24" />
           <Skeleton className="h-64" />
         </div>
@@ -99,22 +99,22 @@ export default function BranchesPage() {
       {data && status !== 'error' && (
         <>
           {details.notFound && (
-            <Alert variant="warning" title="Branch not found">
-              That branch does not exist in your school.{' '}
+            <Alert variant="warning" title={t('Branch not found')}>
+             {t('That branch does not exist in your school.')}{' '}
               <Link to={{ pathname: '/branches', search }} className="font-medium underline">
-                Back to all branches
+               {t('Back to all branches')}
               </Link>
             </Alert>
           )}
           {details.error && (
-            <Alert variant="error" title="Branch could not be loaded" action={<Button size="sm" variant="outline" onClick={details.retry}>Try again</Button>}>
-              The branch details are unavailable right now.
+            <Alert variant="error" title={t('Branch could not be loaded')} action={<Button size="sm" variant="outline" onClick={details.retry}>{t('Try again')}</Button>}>
+             {t('The branch details are unavailable right now.')}
             </Alert>
           )}
 
           <section aria-labelledby="branches-summary">
             <h2 id="branches-summary" className="sr-only">
-              Summary
+             {t('Summary')}
             </h2>
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {SUMMARY.map((card) => (
@@ -123,25 +123,25 @@ export default function BranchesPage() {
             </ul>
           </section>
 
-          <Card as="section" aria-label="Search and filter branches" className="p-4">
+          <Card as="section" aria-label={t('Search and filter branches')} className="p-4">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]">
               <Input
                 type="search"
-                label="Search branches"
+                label={t('Search branches')}
                 hideLabel
-                placeholder="Search branches by name, code, or city…"
+                placeholder={t('Search branches by name, code, or city…')}
                 value={filters.query}
                 onChange={(event) => setFilter('query', event.target.value)}
               />
-              <Select label="Status" hideLabel options={STATUS_OPTIONS} value={filters.status} onChange={(event) => setFilter('status', event.target.value)} />
+              <Select label={t('Status')} hideLabel options={STATUS_OPTIONS} value={filters.status} onChange={(event) => setFilter('status', event.target.value)} />
               <Button variant="outline" onClick={reset} disabled={!isFiltered}>
-                Reset
+               {t('Reset')}
               </Button>
             </div>
           </Card>
 
           <p aria-live="polite" className="sr-only">
-            {isFiltered && status === 'success' ? `${data.total} ${data.total === 1 ? 'branch' : 'branches'} found` : ''}
+            {isFiltered && status === 'success' ? t('{total} {v2} found', { total: data.total, v2: data.total === 1 ? 'branch' : 'branches' }) : ''}
           </p>
 
           <BranchesTable

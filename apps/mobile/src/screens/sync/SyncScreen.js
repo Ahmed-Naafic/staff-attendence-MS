@@ -22,7 +22,8 @@ import { useNow } from '../../lib/useNow';
 import { dismissRecord, KEEP_DAYS, syncHistory } from '../../sync/history';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space } from '../../theme/tokens';
-
+
+import { t } from '../../i18n/index.js';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TABS = [
   ['waiting', 'Waiting'],
@@ -30,11 +31,11 @@ const TABS = [
   ['rejected', 'Rejected'],
 ];
 const STATUS = {
-  pending: { label: 'Waiting to upload', tone: 'info', icon: 'cloud-upload-outline' },
-  syncing: { label: 'Syncing…', tone: 'info', icon: 'sync-outline' },
-  failed: { label: 'Not sent yet, will retry', tone: 'warning', icon: 'alert-circle-outline' },
-  synced: { label: 'Synced', tone: 'success', icon: 'checkmark-circle-outline' },
-  rejected: { label: 'Not accepted', tone: 'error', icon: 'close-circle' },
+  pending: { label: t('Waiting to upload'), tone: 'info', icon: 'cloud-upload-outline' },
+  syncing: { label: t('Syncing…'), tone: 'info', icon: 'sync-outline' },
+  failed: { label: t('Not sent yet, will retry'), tone: 'warning', icon: 'alert-circle-outline' },
+  synced: { label: t('Synced'), tone: 'success', icon: 'checkmark-circle-outline' },
+  rejected: { label: t('Not accepted'), tone: 'error', icon: 'close-circle' },
 };
 const inTab = (tab, status) => (tab === 'waiting' ? ['pending', 'syncing', 'failed'].includes(status) : tab === status);
 
@@ -66,7 +67,7 @@ export default function SyncScreen({ navigation }) {
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <ScreenHeader title="Sync status" onBack={navigation.canGoBack() ? () => navigation.goBack() : undefined} />
+      <ScreenHeader title={t('Sync status')} onBack={navigation.canGoBack() ? () => navigation.goBack() : undefined} />
       <View style={styles.tabs} accessibilityRole="tablist">
         {TABS.map(([key, label]) => {
           const selected = tab === key;
@@ -93,23 +94,23 @@ export default function SyncScreen({ navigation }) {
         ItemSeparatorComponent={() => <View style={{ height: space(2) }} />}
         ListHeaderComponent={
           <View style={{ gap: space(3), marginBottom: space(4) }}>
-            {!online ? <Notice tone="warning" icon="wifi" title="You’re offline" message="Records are saved on this phone and uploaded when you’re back online." /> : null}
+            {!online ? <Notice tone="warning" icon="wifi" title={t('You’re offline')} message={t('Records are saved on this phone and uploaded when you’re back online.')} /> : null}
             {clockProblem ? (
-              <Notice tone="error" title="Check your phone’s clock" message="Your phone’s time differs from the server by more than 5 minutes. Set the date and time to automatic, then tap Sync now." />
+              <Notice tone="error" title={t('Check your phone’s clock')} message={t('Your phone’s time differs from the server by more than 5 minutes. Set the date and time to automatic, then tap Sync now.')} />
             ) : null}
-            {lastSync?.stopped && online && !clockProblem && tab === 'waiting' ? <Notice tone="warning" message={`Last upload stopped: ${lastSync.stopped}`} /> : null}
+            {lastSync?.stopped && online && !clockProblem && tab === 'waiting' ? <Notice tone="warning" message={t('Last upload stopped: {stopped}', { stopped: lastSync.stopped })} /> : null}
             {tab !== 'waiting' ? (
               <AppText variant="caption" color={colors.fgMuted}>
-                {`Kept on this phone for ${KEEP_DAYS} days.`}
+                {t('Kept on this phone for {KEEP_DAYS} days.', { KEEP_DAYS })}
               </AppText>
             ) : null}
           </View>
         }
         ListEmptyComponent={
           tab === 'waiting' ? (
-            <EmptyState icon="cloud-done-outline" title="Everything is uploaded" message="Nothing is waiting on this phone." />
+            <EmptyState icon="cloud-done-outline" title={t('Everything is uploaded')} message={t('Nothing is waiting on this phone.')} />
           ) : (
-            <EmptyState icon="file-tray-outline" title={tab === 'synced' ? 'Nothing synced yet' : 'Nothing refused'} message={`Records of the last ${KEEP_DAYS} days appear here.`} />
+            <EmptyState icon="file-tray-outline" title={tab === 'synced' ? t('Nothing synced yet') : t('Nothing refused')} message={t('Records of the last {KEEP_DAYS} days appear here.', { KEEP_DAYS })} />
           )
         }
         renderItem={({ item }) => (
@@ -125,14 +126,14 @@ export default function SyncScreen({ navigation }) {
           />
         )}
         ListFooterComponent={
-          waiting && tab === 'waiting' ? <Button testID="sync-now" title="Sync now" icon="sync" variant="secondary" onPress={() => syncNow()} loading={syncing} disabled={!online} style={{ marginTop: space(5) }} /> : null
+          waiting && tab === 'waiting' ? <Button testID="sync-now" title={t('Sync now')} icon="sync" variant="secondary" onPress={() => syncNow()} loading={syncing} disabled={!online} style={{ marginTop: space(5) }} /> : null
         }
       />
       <ConfirmDialog
         visible={Boolean(dismissing)}
-        title="Dismiss this record?"
-        message="The server did not accept it, so it is not recorded. Dismissing only removes it from this list; it stays saved on this phone until the 90-day clean-up."
-        confirmLabel="Dismiss"
+        title={t('Dismiss this record?')}
+        message={t('The server did not accept it, so it is not recorded. Dismissing only removes it from this list; it stays saved on this phone until the 90-day clean-up.')}
+        confirmLabel={t('Dismiss')}
         destructive
         onConfirm={async () => {
           const item = dismissing;
@@ -166,28 +167,28 @@ function HistoryRow({ item, zone, onDismiss, onCorrect }) {
         </AppText>
         {item.branch ? (
           <AppText variant="caption" color={colors.fgMuted}>
-            {`Branch: ${item.branch}`}
+            {t('Branch: {branch}', { branch: item.branch })}
           </AppText>
         ) : null}
         {item.status !== 'synced' && item.status !== 'rejected' && left !== null ? (
           <AppText variant="small" color={colors.warningFg}>
-            {left > 0 ? `Waiting to upload… ${formatDuration(left)} left` : 'More than 24 hours old: the server will refuse it.'}
+            {left > 0 ? t('Waiting to upload… {formatDuration} left', { formatDuration: formatDuration(left) }) : t('More than 24 hours old: the server will refuse it.')}
           </AppText>
         ) : null}
         {item.status === 'failed' && item.reason ? (
           <AppText variant="caption" color={colors.fgMuted}>
-            {`Last attempt: ${item.reason}`}
+            {t('Last attempt: {reason}', { reason: item.reason })}
           </AppText>
         ) : null}
         {item.status === 'rejected' ? (
           <AppText variant="small" color={colors.errorFg}>
-            {`${refusalTitle(item.code)}: ${item.reason ?? 'Not accepted.'}`}
+            {`${refusalTitle(item.code)}: ${item.reason ?? t('Not accepted.')}`}
           </AppText>
         ) : null}
         {item.status === 'rejected' ? (
           <View style={{ flexDirection: 'row', gap: space(4) }}>
-            {onCorrect ? <Button title="Correct and resend" variant="ghost" onPress={onCorrect} style={styles.inline} /> : null}
-            <Button title="Dismiss" variant="ghost" onPress={onDismiss} style={styles.inline} />
+            {onCorrect ? <Button title={t('Correct and resend')} variant="ghost" onPress={onCorrect} style={styles.inline} /> : null}
+            <Button title={t('Dismiss')} variant="ghost" onPress={onDismiss} style={styles.inline} />
           </View>
         ) : null}
       </View>

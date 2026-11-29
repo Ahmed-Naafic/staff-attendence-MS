@@ -261,7 +261,7 @@ export async function assignDiscount(scope, values, user, req) {
     if (policy.status !== 'ACTIVE') throw conflict('POLICY_INACTIVE', `${policy.name} is not active.`);
     if (scope.role === 'MANAGER' && !policy.managersAssign) throw forbidden(`Only the School Owner gives ${policy.name}.`);
     const enrollment = await tx.enrollment.findFirst({ where: { studentId: student.id, status: 'ACTIVE' }, include: { section: { include: { class: true } } } });
-    if (policy.classIds.length && (!enrollment || !policy.classIds.includes(enrollment.section.classId))) throw conflict('NOT_ELIGIBLE', `${policy.name} is not for ${enrollment ? enrollment.section.class.name : 'students without a class'}.`);
+    if (policy.classIds.length && (!enrollment || !policy.classIds.includes(enrollment.section.classId))) throw conflict('NOT_ELIGIBLE', enrollment ? `${policy.name} is not for ${enrollment.section.class.name}.` : `${policy.name} is not for students without a class.`);
     if (policy.branchIds.length && !policy.branchIds.includes(student.branchId)) throw conflict('NOT_ELIGIBLE', `${policy.name} is not for this branch.`);
     if (policy.startDate && values.startMonth < monthOf(fromDbDate(policy.startDate))) throw conflict('OUTSIDE_POLICY', `${policy.name} starts in ${monthLabel(monthOf(fromDbDate(policy.startDate)))}.`);
     if (policy.endDate && (values.startMonth > fromDbDate(policy.endDate) || (values.endMonth && values.endMonth > fromDbDate(policy.endDate)))) throw conflict('OUTSIDE_POLICY', `${policy.name} ends on ${fromDbDate(policy.endDate)}.`);

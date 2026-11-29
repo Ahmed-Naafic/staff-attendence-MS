@@ -4,6 +4,7 @@ import { Alert, Button, Card, CardContent, CardHeader, ErrorState, Input, Loadin
 import { apiRequest } from '../../../lib/api.js';
 import { changedSettings, settingsForm, settingsProblems } from '../utils/notificationSettingsRules.js';
 
+import { t } from '../../../i18n/index.js';
 const load = (signal) => apiRequest('/platform/settings/notifications', { signal });
 const save = (values) => apiRequest('/platform/settings/notifications', { method: 'PUT', body: values });
 
@@ -36,11 +37,11 @@ export function NotificationSettingsCard() {
     return () => controller.abort();
   }, [attempt]);
 
-  if (state.status === 'loading') return <LoadingState label="Loading notification settings…" />;
+  if (state.status === 'loading') return <LoadingState label={t('Loading notification settings…')} />;
   if (state.status === 'error') {
     return (
       <Card>
-        <ErrorState title="Notification settings could not be loaded" description="Check your connection and try again." onRetry={() => setAttempt((a) => a + 1)} />
+        <ErrorState title={t('Notification settings could not be loaded')} description={t('Check your connection and try again.')} onRetry={() => setAttempt((a) => a + 1)} />
       </Card>
     );
   }
@@ -57,13 +58,13 @@ export function NotificationSettingsCard() {
     const found = settingsProblems(form, limits);
     setErrors(found);
     if (Object.keys(found).length) return;
-    if (!dirty) return setNotice({ variant: 'info', text: 'No changes to save.' });
+    if (!dirty) return setNotice({ variant: 'info', text: t('No changes to save.') });
     setSaving(true);
     try {
       const data = await save(changes);
       setState({ status: 'ready', data });
       setForm(settingsForm(data.notifications));
-      setNotice({ variant: 'success', text: 'Notification settings saved.' });
+      setNotice({ variant: 'success', text: t('Notification settings saved.') });
     } catch (error) {
       if (error.details) setErrors(error.details);
       if (error.status !== 401) setNotice({ variant: 'error', text: error.message });
@@ -76,29 +77,29 @@ export function NotificationSettingsCard() {
   return (
     <form noValidate onSubmit={submit} className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
       <Card as="section" aria-labelledby="notif-channels">
-        <CardHeader title={<span id="notif-channels">Channels and digests</span>} description="In-app notifications are always on. Email and SMS are not available." />
+        <CardHeader title={<span id="notif-channels">{t('Channels and digests')}</span>} description={t('In-app notifications are always on. Email and SMS are not available.')} />
         <CardContent className="flex flex-col gap-5">
-          <Switch label="Push notifications (Staff app)" description="A generic lock-screen message; the details are read in the app." checked={form.pushEnabled} onChange={(v) => set('pushEnabled', v)} disabled={saving} />
-          <NumberField name="digestHour" label="Daily digest hour" hint={`${limits.digestHour.min}–${limits.digestHour.max}, in the platform time zone. The previous day's digest is created from this hour.`} {...field} />
+          <Switch label={t('Push notifications (Staff app)')} description={t('A generic lock-screen message; the details are read in the app.')} checked={form.pushEnabled} onChange={(v) => set('pushEnabled', v)} disabled={saving} />
+          <NumberField name="digestHour" label={t('Daily digest hour')} hint={t('{min}–{max}, in the platform time zone. The previous day\'s digest is created from this hour.', { min: limits.digestHour.min, max: limits.digestHour.max })} {...field} />
         </CardContent>
       </Card>
       <Card as="section" aria-labelledby="notif-reminders">
-        <CardHeader title={<span id="notif-reminders">Phone reminders</span>} description="Defaults and limits for branches and staff. A reminder never records attendance." />
+        <CardHeader title={<span id="notif-reminders">{t('Phone reminders')}</span>} description={t('Defaults and limits for branches and staff. A reminder never records attendance.')} />
         <CardContent className="flex flex-col gap-5">
-          <Switch label="Check-in reminders" description="When a staff member arrives at their branch (OS geofence, with consent) and has not checked in. At most one per shift per day." checked={form.checkInReminderEnabled} onChange={(v) => set('checkInReminderEnabled', v)} disabled={saving} />
+          <Switch label={t('Check-in reminders')} description={t('When a staff member arrives at their branch (OS geofence, with consent) and has not checked in. At most one per shift per day.')} checked={form.checkInReminderEnabled} onChange={(v) => set('checkInReminderEnabled', v)} disabled={saving} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <NumberField name="checkInLeadDefault" label="Default (min before start)" hint={`${limits.checkInLead.min}–${limits.checkInLead.max}`} {...field} />
-            <NumberField name="checkInLeadMin" label="Minimum" {...field} />
-            <NumberField name="checkInLeadMax" label="Maximum" {...field} />
+            <NumberField name="checkInLeadDefault" label={t('Default (min before start)')} hint={`${limits.checkInLead.min}–${limits.checkInLead.max}`} {...field} />
+            <NumberField name="checkInLeadMin" label={t('Minimum')} {...field} />
+            <NumberField name="checkInLeadMax" label={t('Maximum')} {...field} />
           </div>
-          <Switch label="Check-out reminders" description="Before the shift ends, after a recorded check-in, on days when check-out is used." checked={form.checkOutReminderEnabled} onChange={(v) => set('checkOutReminderEnabled', v)} disabled={saving} />
+          <Switch label={t('Check-out reminders')} description={t('Before the shift ends, after a recorded check-in, on days when check-out is used.')} checked={form.checkOutReminderEnabled} onChange={(v) => set('checkOutReminderEnabled', v)} disabled={saving} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <NumberField name="checkOutLeadDefault" label="Default (min before end)" hint={`${limits.checkOutLead.min}–${limits.checkOutLead.max}`} {...field} />
-            <NumberField name="checkOutLeadMin" label="Minimum" {...field} />
-            <NumberField name="checkOutLeadMax" label="Maximum" {...field} />
+            <NumberField name="checkOutLeadDefault" label={t('Default (min before end)')} hint={`${limits.checkOutLead.min}–${limits.checkOutLead.max}`} {...field} />
+            <NumberField name="checkOutLeadMin" label={t('Minimum')} {...field} />
+            <NumberField name="checkOutLeadMax" label={t('Maximum')} {...field} />
           </div>
-          <Switch label="Upload reminders" description="When an event saved offline is close to the 24-hour upload limit." checked={form.uploadReminderEnabled} onChange={(v) => set('uploadReminderEnabled', v)} disabled={saving} />
-          <Switch label="Staff can adjust their reminder timing" description="Within the limits above." checked={form.staffCanAdjustTiming} onChange={(v) => set('staffCanAdjustTiming', v)} disabled={saving} />
+          <Switch label={t('Upload reminders')} description={t('When an event saved offline is close to the 24-hour upload limit.')} checked={form.uploadReminderEnabled} onChange={(v) => set('uploadReminderEnabled', v)} disabled={saving} />
+          <Switch label={t('Staff can adjust their reminder timing')} description={t('Within the limits above.')} checked={form.staffCanAdjustTiming} onChange={(v) => set('staffCanAdjustTiming', v)} disabled={saving} />
         </CardContent>
       </Card>
       <div className="flex flex-col gap-3 xl:col-span-2">
@@ -109,10 +110,10 @@ export function NotificationSettingsCard() {
         )}
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="outline" disabled={!dirty || saving} onClick={() => (setForm(settingsForm(saved)), setErrors({}))}>
-            Discard Changes
+            {t('Discard Changes')}
           </Button>
           <Button type="submit" leftIcon={Save} loading={saving}>
-            Save Notification Settings
+            {t('Save Notification Settings')}
           </Button>
         </div>
       </div>

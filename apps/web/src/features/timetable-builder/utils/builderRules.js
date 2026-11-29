@@ -1,21 +1,22 @@
+import { t as tr } from '../../../i18n/index.js';
 // Pure helpers of the timetable builder and views (grids, readiness links, teacher limits).
 
-export const DAY_SHORT = { MON: 'Mon', TUE: 'Tue', WED: 'Wed', THU: 'Thu', FRI: 'Fri', SAT: 'Sat', SUN: 'Sun' };
-export const DAY_NAMES = { MON: 'Monday', TUE: 'Tuesday', WED: 'Wednesday', THU: 'Thursday', FRI: 'Friday', SAT: 'Saturday', SUN: 'Sunday' };
+export const DAY_SHORT = { MON: tr('Mon'), TUE: tr('Tue'), WED: tr('Wed'), THU: tr('Thu'), FRI: tr('Fri'), SAT: tr('Sat'), SUN: tr('Sun') };
+export const DAY_NAMES = { MON: tr('Monday'), TUE: tr('Tuesday'), WED: tr('Wednesday'), THU: tr('Thursday'), FRI: tr('Friday'), SAT: tr('Saturday'), SUN: tr('Sunday') };
 export const WEEKDAY_ORDER = ['SAT', 'SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI'];
 
 /** Where each readiness problem is fixed: a page, or a tab of the builder. */
 export const FIX_LINKS = {
-  subjects: { to: '/subjects', label: 'Open Subjects' },
-  teaching: { to: '/teaching', label: 'Open Teaching' },
-  'bell-schedules': { to: '/bell-schedules', label: 'Open Bell Schedules' },
-  'academic-calendar': { to: '/academic-calendar', label: 'Open Academic Calendar' },
-  'academic-years': { to: '/academic-years', label: 'Open Academic Years' },
-  classes: { to: '/classes', label: 'Open Classes' },
-  timetables: { to: '/timetables', label: 'Open Timetables' },
-  setup: { tab: 'rules', label: 'Open Rules' },
-  teachers: { tab: 'teachers', label: 'Open Teachers' },
-  fixed: { tab: 'fixed', label: 'Open Fixed lessons' },
+  subjects: { to: '/subjects', label: tr('Open Subjects') },
+  teaching: { to: '/teaching', label: tr('Open Teaching') },
+  'bell-schedules': { to: '/bell-schedules', label: tr('Open Bell Schedules') },
+  'academic-calendar': { to: '/academic-calendar', label: tr('Open Academic Calendar') },
+  'academic-years': { to: '/academic-years', label: tr('Open Academic Years') },
+  classes: { to: '/classes', label: tr('Open Classes') },
+  timetables: { to: '/timetables', label: tr('Open Timetables') },
+  setup: { tab: 'rules', label: tr('Open Rules') },
+  teachers: { tab: 'teachers', label: tr('Open Teachers') },
+  fixed: { tab: 'fixed', label: tr('Open Fixed lessons') },
 };
 
 /**
@@ -28,9 +29,9 @@ export const FIX_LINKS = {
 export function fixLinks(item, role) {
   if (item.fix === 'class-subjects' && item.classId) {
     const name = item.className ?? 'the class';
-    const links = [{ to: `/classes/${item.classId}?subjects=edit`, label: `Edit ${name}’s lessons per week` }];
-    if (item.code === 'SECTION_OVERLOAD') links.push({ to: '/academic-calendar', label: 'Add school days' }, { to: '/bell-schedules', label: 'Add bell periods' });
-    if (item.code === 'SECTION_UNDERFILLED') links.push({ to: '/bell-schedules', label: 'Shorten the bell schedule' });
+    const links = [{ to: `/classes/${item.classId}?subjects=edit`, label: tr('Edit {name}’s lessons per week', { name }) }];
+    if (item.code === 'SECTION_OVERLOAD') links.push({ to: '/academic-calendar', label: tr('Add school days') }, { to: '/bell-schedules', label: tr('Add bell periods') });
+    if (item.code === 'SECTION_UNDERFILLED') links.push({ to: '/bell-schedules', label: tr('Shorten the bell schedule') });
     return links;
   }
   return FIX_LINKS[item.fix] ? [FIX_LINKS[item.fix]] : [];
@@ -87,9 +88,9 @@ const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 export function checkUnavailable(rows) {
   const errors = {};
   rows.forEach((r, i) => {
-    if (!r.weekday) errors[i] = 'Choose a day.';
-    else if (!TIME.test(r.start ?? '') || !TIME.test(r.end ?? '')) errors[i] = 'Times like 08:00.';
-    else if (r.end <= r.start) errors[i] = 'The end must be after the start.';
+    if (!r.weekday) errors[i] = tr('Choose a day.');
+    else if (!TIME.test(r.start ?? '') || !TIME.test(r.end ?? '')) errors[i] = tr('Times like 08:00.');
+    else if (r.end <= r.start) errors[i] = tr('The end must be after the start.');
   });
   return { errors, rows: rows.map((r) => ({ weekday: r.weekday, start: r.start, end: r.end })) };
 }
@@ -206,7 +207,7 @@ export function lessonsRowItems(cells, listed) {
       continue;
     }
     const n = /^\d+$/.test(text) ? Number(text) : NaN;
-    if (!(n >= 1 && n <= 40)) return { error: 'Lessons per week: a whole number from 1 to 40.' };
+    if (!(n >= 1 && n <= 40)) return { error: tr('Lessons per week: a whole number from 1 to 40.') };
     items.push({ subject, weeklyLessons: n });
   }
   return items;

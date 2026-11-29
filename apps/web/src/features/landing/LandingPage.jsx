@@ -12,6 +12,7 @@ import { landingConfig } from './landingConfig.js';
 import { useActiveSection, useReveal, useScrolled } from './useLandingMotion.js';
 import './landing.css';
 
+import { t as tr } from '../../i18n/index.js';
 /*
  * The public landing page ("/" when signed out). Sections: header, hero, key features (the real EduTrack
  * modules), how EduTrack works (the four roles, the staff check-in app), facts, the call to action and the
@@ -21,28 +22,28 @@ import './landing.css';
  */
 
 const NAV = [
-  { id: 'home', label: 'Home' },
-  { id: 'features', label: 'Features' },
-  { id: 'how-it-works', label: 'How It Works' },
-  { id: 'get-started', label: 'Pricing' },
-  { id: 'about', label: 'About' },
+  { id: 'home', label: tr('Home') },
+  { id: 'features', label: tr('Features') },
+  { id: 'how-it-works', label: tr('How It Works') },
+  { id: 'get-started', label: tr('Pricing') },
+  { id: 'about', label: tr('About') },
 ];
 
 const FEATURES = [
-  { icon: Users, title: 'Students', text: 'Manage student records and enrollments', accent: '#4aa3ff' },
-  { icon: UserRound, title: 'Staff', text: 'Staff profiles, roles and permissions', accent: '#5fb7ff' },
-  { icon: CalendarCheck, title: 'Attendance', text: 'Student and staff attendance tracking', accent: '#f5b82e' },
-  { icon: FileText, title: 'Examinations', text: 'Create exams, enter marks and results', accent: '#a58bff' },
-  { icon: Coins, title: 'Fee Management', text: 'Fees, invoices, payments and reports', accent: '#f5b82e' },
-  { icon: CalendarDays, title: 'Timetable', text: 'Class schedules and teaching plans', accent: '#a58bff' },
-  { icon: ChartColumnIncreasing, title: 'Reports', text: 'Academic, financial and operational reports', accent: '#2fd98f' },
+  { icon: Users, title: tr('Students'), text: tr('Manage student records and enrollments'), accent: '#4aa3ff' },
+  { icon: UserRound, title: tr('Staff'), text: tr('Staff profiles, roles and permissions'), accent: '#5fb7ff' },
+  { icon: CalendarCheck, title: tr('Attendance'), text: tr('Student and staff attendance tracking'), accent: '#f5b82e' },
+  { icon: FileText, title: tr('Examinations'), text: tr('Create exams, enter marks and results'), accent: '#a58bff' },
+  { icon: Coins, title: tr('Fee Management'), text: tr('Fees, invoices, payments and reports'), accent: '#f5b82e' },
+  { icon: CalendarDays, title: tr('Timetable'), text: tr('Class schedules and teaching plans'), accent: '#a58bff' },
+  { icon: ChartColumnIncreasing, title: tr('Reports'), text: tr('Academic, financial and operational reports'), accent: '#2fd98f' },
 ];
 
 const ROLES = [
-  { icon: Crown, title: 'Owner', text: 'Set up the school and overall policies', c1: '#c98a12', c2: '#ffd36b' },
-  { icon: Settings, title: 'Manager', text: 'Manage branches, classes and operations', c1: '#1f6fd6', c2: '#5fb0ff' },
-  { icon: GraduationCap, title: 'Teacher', text: 'Take attendance, manage classes and enter marks', c1: '#6a4fd8', c2: '#a58bff' },
-  { icon: Coins, title: 'Accountant', text: 'Handle fees, payments and cash closing', c1: '#13a06a', c2: '#3ee0a0' },
+  { icon: Crown, title: tr('Owner'), text: tr('Set up the school and overall policies'), c1: '#c98a12', c2: '#ffd36b' },
+  { icon: Settings, title: tr('Manager'), text: tr('Manage branches, classes and operations'), c1: '#1f6fd6', c2: '#5fb0ff' },
+  { icon: GraduationCap, title: tr('Teacher'), text: tr('Take attendance, manage classes and enter marks'), c1: '#6a4fd8', c2: '#a58bff' },
+  { icon: Coins, title: tr('Accountant'), text: tr('Handle fees, payments and cash closing'), c1: '#13a06a', c2: '#3ee0a0' },
 ];
 
 const STAT_ICONS = { schools: Users, students: Users, staff: GraduationCap, uptime: ShieldCheck };
@@ -65,7 +66,7 @@ export default function LandingPage({ signIn = false, next = null }) {
   useReveal(rootRef);
 
   useEffect(() => {
-    document.title = signInOpen ? `Sign in · ${name}` : `${name} · School Management System`;
+    document.title = signInOpen ? tr('Sign in · {name}', { name }) : `${name} · School Management System`;
   }, [name, signInOpen]);
 
   useEffect(() => {
@@ -107,11 +108,11 @@ function Header({ name, logoUrl, onSignIn }) {
   return (
     <header className={`lp-header${scrolled || open ? ' is-scrolled' : ''}`}>
       <div className="lp-container lp-header__bar">
-        <a href="#home" className="lp-logo" aria-label={`${name} home`}>
+        <a href="#home" className="lp-logo" aria-label={tr('{name} home', { name })}>
           <BrandMark logoUrl={logoUrl} />
           <span>{name}</span>
         </a>
-        <nav className="lp-nav" aria-label="Sections">
+        <nav className="lp-nav" aria-label={tr('Sections')}>
           {NAV.map((n) => (
             <a key={n.label} href={`#${n.id}`} aria-current={active === n.id ? 'true' : undefined}>
               {n.label}
@@ -121,22 +122,22 @@ function Header({ name, logoUrl, onSignIn }) {
         <div className="lp-header__actions">
           <ThemeButton />
           <button type="button" className="lp-btn lp-btn--ghost" onClick={onSignIn}>
-            Sign In
+           {tr('Sign In')}
           </button>
           <a href="#get-started" className="lp-btn lp-btn--gold">
-            Get Started
+           {tr('Get Started')}
           </a>
         </div>
         <span className="lp-theme-mobile">
           <ThemeButton />
         </span>
-        <button type="button" className="lp-menu-btn" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="lp-mobile-nav" onClick={() => setOpen((v) => !v)}>
+        <button type="button" className="lp-menu-btn" aria-label={open ? tr('Close menu') : tr('Open menu')} aria-expanded={open} aria-controls="lp-mobile-nav" onClick={() => setOpen((v) => !v)}>
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </div>
       <div id="lp-mobile-nav" className={`lp-mobile-nav${open ? ' is-open' : ''}`} inert={!open}>
         <div>
-          <nav className="lp-container" aria-label="Sections">
+          <nav className="lp-container" aria-label={tr('Sections')}>
             {NAV.map((n) => (
               <a key={n.label} href={`#${n.id}`} className="lp-mobile-link" onClick={() => setOpen(false)}>
                 {n.label}
@@ -151,10 +152,10 @@ function Header({ name, logoUrl, onSignIn }) {
                   onSignIn();
                 }}
               >
-                Sign In
+               {tr('Sign In')}
               </button>
               <a href="#get-started" className="lp-btn lp-btn--gold" onClick={() => setOpen(false)}>
-                Get Started
+               {tr('Get Started')}
               </a>
             </div>
           </nav>
@@ -171,28 +172,28 @@ function Hero() {
         <div>
           <span className="lp-badge" data-reveal style={{ '--d': '0.05s' }}>
             <BadgeCheck aria-hidden="true" />
-            School Management System
+           {tr('School Management System')}
           </span>
           <h1 id="lp-hero-title" data-reveal style={{ '--d': '0.12s' }}>
-            One Platform.
+           {tr('One Platform.')}
             <br />
-            Complete School <span className="lp-gold-text">Management.</span>
+           {tr('Complete School')} <span className="lp-gold-text">{tr('Management.')}</span>
           </h1>
           <p className="lp-hero__lead" data-reveal style={{ '--d': '0.2s' }}>
-            A modern and integrated system to manage students, staff, attendance, examinations, fees and school operations for schools of any size.
+           {tr('A modern and integrated system to manage students, staff, attendance, examinations, fees and school operations for schools of any size.')}
           </p>
           <div className="lp-hero__ctas" data-reveal style={{ '--d': '0.28s' }}>
             <a href="#get-started" className="lp-btn lp-btn--gold lp-btn--lg">
-              Get Started Free
-              <ChevronRight aria-hidden="true" />
+             {tr('Get Started Free')}
+              <ChevronRight className="rtl:-scale-x-100" aria-hidden="true" />
             </a>
             <a href="#how-it-works" className="lp-btn lp-btn--ghost lp-btn--lg">
               <Play aria-hidden="true" />
-              See How It Works
+             {tr('See How It Works')}
             </a>
           </div>
           <ul className="lp-trust" data-reveal style={{ '--d': '0.36s' }}>
-            {['All-in-One', 'Secure & Reliable', 'Multi-Branch'].map((t) => (
+            {['All-in-One', tr('Secure & Reliable'), 'Multi-Branch'].map((t) => (
               <li key={t}>
                 <span className="lp-check">
                   <CheckMark />
@@ -215,13 +216,13 @@ function Features() {
     <section id="features" className="lp-section" aria-labelledby="lp-features-title">
       <div className="lp-container">
         <p className="lp-eyebrow" data-reveal>
-          Key Features
+         {tr('Key Features')}
         </p>
         <h2 id="lp-features-title" className="lp-h2" data-reveal style={{ '--d': '0.05s' }}>
-          Powerful Modules for Modern Schools
+         {tr('Powerful Modules for Modern Schools')}
         </h2>
         <p className="lp-sub" data-reveal style={{ '--d': '0.1s' }}>
-          Everything your school needs, in one connected platform.
+         {tr('Everything your school needs, in one connected platform.')}
         </p>
         <ul className="lp-features">
           {FEATURES.map((f, i) => (
@@ -248,10 +249,10 @@ function HowItWorks() {
         </div>
         <div>
           <h2 id="lp-works-title" className="lp-h2" data-reveal>
-            How EduTrack Works
+           {tr('How EduTrack Works')}
           </h2>
           <p className="lp-sub" data-reveal style={{ '--d': '0.05s' }}>
-            A connected platform for everyone in your school.
+           {tr('A connected platform for everyone in your school.')}
           </p>
           <ol className="lp-roles">
             {ROLES.map((r, i) => (
@@ -277,7 +278,7 @@ function HowItWorks() {
 function Stats() {
   return (
     <div className="lp-card lp-stats" data-reveal="zoom" style={{ '--d': '0.1s' }}>
-      <h3 className="sr-only">{landingConfig.verifiedStats ? 'EduTrack in numbers' : 'EduTrack at a glance'}</h3>
+      <h3 className="sr-only">{landingConfig.verifiedStats ? tr('EduTrack in numbers') : tr('EduTrack at a glance')}</h3>
       {landingConfig.stats.map((s) => {
         const Icon = STAT_ICONS[s.icon] ?? Users;
         return (
@@ -309,19 +310,19 @@ function FinalCta({ onSignIn }) {
             </div>
           </div>
           <div>
-            <h2 id="lp-cta-title">Ready to Digitize Your School?</h2>
-            <p>Join schools that trust EduTrack to simplify management, improve efficiency and drive better learning outcomes.</p>
-            {!contact && <p className="lp-cta__note">EduTrack sets up each school&rsquo;s account. Already set up? Sign in with the details you were given.</p>}
+            <h2 id="lp-cta-title">{tr('Ready to Digitize Your School?')}</h2>
+            <p>{tr('Join schools that trust EduTrack to simplify management, improve efficiency and drive better learning outcomes.')}</p>
+            {!contact && <p className="lp-cta__note">{tr('EduTrack sets up each school’s account. Already set up? Sign in with the details you were given.')}</p>}
           </div>
           {contact ? (
             <a href={contact} className="lp-btn lp-btn--gold lp-btn--lg">
-              Get Started Today
-              <ChevronRight aria-hidden="true" />
+             {tr('Get Started Today')}
+              <ChevronRight className="rtl:-scale-x-100" aria-hidden="true" />
             </a>
           ) : (
             <button type="button" className="lp-btn lp-btn--gold lp-btn--lg" onClick={onSignIn}>
-              Get Started Today
-              <ChevronRight aria-hidden="true" />
+             {tr('Get Started Today')}
+              <ChevronRight className="rtl:-scale-x-100" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -341,36 +342,36 @@ function Footer({ name, logoUrl, onSignIn }) {
               <BrandMark logoUrl={logoUrl} />
               <span>
                 {name}
-                <small>School Management System</small>
+                <small>{tr('School Management System')}</small>
               </span>
             </a>
             <p className="lp-footer__about">
-              {name} brings a school&rsquo;s students, staff, attendance, examinations, timetables and fees into one platform, with a web workspace for the office and a mobile app for staff.
+             {tr('{name} brings a school’s students, staff, attendance, examinations, timetables and fees into one platform, with a web workspace for the office and a mobile app for staff.', { name })}
             </p>
           </div>
           <div>
-            <h3>Product</h3>
+            <h3>{tr('Product')}</h3>
             <ul>
-              <li><a href="#features">Features</a></li>
-              <li><a href="#how-it-works">How It Works</a></li>
-              <li><a href="#get-started">Pricing</a></li>
+              <li><a href="#features">{tr('Features')}</a></li>
+              <li><a href="#how-it-works">{tr('How It Works')}</a></li>
+              <li><a href="#get-started">{tr('Pricing')}</a></li>
             </ul>
           </div>
           <div>
-            <h3>Company</h3>
+            <h3>{tr('Company')}</h3>
             <ul>
-              <li><a href="#about">About</a></li>
-              {contactHref && <li><a href={contactHref}>Contact</a></li>}
-              {contactHref && <li><a href={contactHref}>Support</a></li>}
+              <li><a href="#about">{tr('About')}</a></li>
+              {contactHref && <li><a href={contactHref}>{tr('Contact')}</a></li>}
+              {contactHref && <li><a href={contactHref}>{tr('Support')}</a></li>}
               <li>
                 <button type="button" className="lp-link-btn" onClick={onSignIn}>
-                  Sign In
+                 {tr('Sign In')}
                 </button>
               </li>
             </ul>
           </div>
           {socials.length > 0 && (
-            <ul className="lp-socials" aria-label="EduTrack on social media">
+            <ul className="lp-socials" aria-label={tr('EduTrack on social media')}>
               {socials.map((s) => (
                 <li key={s.key}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
@@ -382,7 +383,7 @@ function Footer({ name, logoUrl, onSignIn }) {
           )}
         </div>
         <p className="lp-copy">
-          © {new Date().getFullYear()} {name}. All rights reserved.
+          © {new Date().getFullYear()} {tr('{name}. All rights reserved.', { name })}
         </p>
       </div>
     </footer>
@@ -392,7 +393,7 @@ function Footer({ name, logoUrl, onSignIn }) {
 /** Switches the light and dark theme (the same setting as in the app). */
 function ThemeButton() {
   const { theme, toggleTheme } = useTheme();
-  const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+  const label = theme === 'dark' ? tr('Switch to light theme') : tr('Switch to dark theme');
   return (
     <button type="button" className="lp-theme-btn" onClick={toggleTheme} aria-label={label} title={label}>
       {theme === 'dark' ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
@@ -411,9 +412,9 @@ function CheckMark() {
 /** Small brand marks for configured social accounts (decorative; the link has the name). */
 function SocialIcon({ name }) {
   const paths = {
-    youtube: 'M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3Z',
-    linkedin: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3Zm6.5 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v6.45h-4V15.6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.25h-4Z',
-    x: 'M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9Zm-1.1 16.2h1.7L7.5 4.7H5.7Z',
+    youtube: tr('M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3Z'),
+    linkedin: tr('M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3Zm6.5 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v6.45h-4V15.6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.25h-4Z'),
+    x: tr('M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9Zm-1.1 16.2h1.7L7.5 4.7H5.7Z'),
     facebook: 'M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21Z',
   };
   return (

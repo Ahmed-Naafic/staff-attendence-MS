@@ -10,20 +10,21 @@ import { useTheme } from '../theme/ThemeProvider';
 import { radius, space } from '../theme/tokens';
 import { AppText, Card, Icon, ValueRow } from './ui';
 
+import { t } from '../i18n/index.js';
 /** Today's shift: times, name, the staff member's job title and the branch (code, school and branch name). */
 export function ShiftCard({ shift, profile, jobTitle, status }) {
   const { colors } = useTheme();
   return (
     <Card tone="success" style={{ padding: space(5) }}>
-      <AppText variant="cardTitle">Today’s shift</AppText>
+      <AppText variant="cardTitle">{t('Today’s shift')}</AppText>
       <View style={[styles.row, { marginTop: space(3) }]}>
         <Icon name="time-outline" size={30} color={colors.accent} />
         <View style={{ marginLeft: space(3), flex: 1 }}>
-          <AppText variant="title" accessibilityLabel={shift ? `${shift.start} to ${shift.end}` : 'No shift'}>
-            {shift ? `${shift.start} – ${shift.end}` : 'No shift'}
+          <AppText variant="title" accessibilityLabel={shift ? t('{start} to {end}', { start: shift.start, end: shift.end }) : t('No shift')}>
+            {shift ? `${shift.start} – ${shift.end}` : t('No shift')}
           </AppText>
           <AppText variant="small" color={colors.fgSecondary}>
-            {shift ? shift.name : 'You have no assigned shift today.'}
+            {shift ? shift.name : t('You have no assigned shift today.')}
           </AppText>
           {jobTitle ? (
             <AppText variant="small" color={colors.fgSecondary}>
@@ -72,7 +73,7 @@ export function GeofenceDiagram({ position, branch, distance, size = 220 }) {
     <View
       style={[styles.map, { height: size, backgroundColor: colors.mapBackground }]}
       accessible
-      accessibilityLabel={distance !== null && distance !== undefined ? `You are ${Math.round(distance)} metres from your branch. The allowed radius is 100 metres.` : 'Location diagram'}
+      accessibilityLabel={distance !== null && distance !== undefined ? t('You are {v1} metres from your branch. The allowed radius is 100 metres.', { v1: Math.round(distance) }) : t('Location diagram')}
     >
       {lines.map((f) => (
         <View key={`h${f}`} style={[styles.road, { top: size * f, left: 0, right: 0, height: 6, backgroundColor: colors.mapLine }]} />
@@ -97,7 +98,7 @@ export function LocationCard({ position, distance, ok, message }) {
       <View style={styles.row}>
         <Icon name={ok ? 'checkmark-circle' : 'alert-circle'} size={22} color={ok ? colors.success : colors.error} />
         <AppText variant="cardTitle" style={{ marginLeft: space(2) }}>
-          {ok ? 'Your location' : 'Location not accepted'}
+          {ok ? t('Your location') : t('Location not accepted')}
         </AppText>
       </View>
       {!ok && message ? (
@@ -106,9 +107,9 @@ export function LocationCard({ position, distance, ok, message }) {
         </AppText>
       ) : null}
       <View style={{ marginTop: space(2) }}>
-        <ValueRow label="Distance to branch" value={formatMeters(distance)} />
-        <ValueRow label="Location accuracy" value={position?.accuracy ? formatMeters(position.accuracy) : '—'} />
-        <ValueRow label="Coordinates" value={formatCoordinates(position)} />
+        <ValueRow label={t('Distance to branch')} value={formatMeters(distance)} />
+        <ValueRow label={t('Location accuracy')} value={position?.accuracy ? formatMeters(position.accuracy) : '—'} />
+        <ValueRow label={t('Coordinates')} value={formatCoordinates(position)} />
       </View>
     </Card>
   );
@@ -119,16 +120,16 @@ export function SyncBanner({ online, pendingCount, rejectedCount = 0, onPress })
   const { colors } = useTheme();
   if (online && !pendingCount && !rejectedCount) return null;
   const tone = !online ? 'warning' : rejectedCount ? 'error' : 'info';
-  const title = !online ? 'You’re offline' : rejectedCount ? `${rejectedCount} event${rejectedCount > 1 ? 's' : ''} not accepted` : `${pendingCount} waiting to upload`;
+  const title = !online ? t('You’re offline') : rejectedCount ? `${rejectedCount} event${rejectedCount > 1 ? 's' : ''} not accepted` : `${pendingCount} waiting to upload`;
   const message = !online
     ? pendingCount
       ? `${pendingCount} event${pendingCount > 1 ? 's' : ''} saved on this phone; they upload when you’re back online.`
-      : 'Attendance is saved on this phone and uploaded when you’re back online.'
+      : t('Attendance is saved on this phone and uploaded when you’re back online.')
     : rejectedCount
-      ? 'Open sync status to see why.'
+      ? t('Open sync status to see why.')
       : 'Uploading…';
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`${title}. ${message} Open sync status.`} onPress={onPress} style={[styles.banner, { backgroundColor: colors[`${tone}Soft`] }]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={t('{title}. {message} Open sync status.', { title, message })} onPress={onPress} style={[styles.banner, { backgroundColor: colors[`${tone}Soft`] }]}>
       <Icon name={!online ? 'cloud-offline-outline' : rejectedCount ? 'alert-circle-outline' : 'cloud-upload-outline'} size={24} color={colors[tone]} />
       <View style={{ flex: 1, marginLeft: space(3) }}>
         <AppText variant="cardTitle" color={colors[`${tone}Fg`]}>
@@ -144,7 +145,7 @@ export function SyncBanner({ online, pendingCount, rejectedCount = 0, onPress })
 }
 
 export const STATUS_TONE = { PRESENT: 'success', LATE: 'warning' };
-export const STATUS_LABEL = { PRESENT: 'Present', LATE: 'Late' };
+export const STATUS_LABEL = { PRESENT: t('Present'), LATE: t('Late') };
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },

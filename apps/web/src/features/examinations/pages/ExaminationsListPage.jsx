@@ -27,7 +27,8 @@ import { ExamPage, ExamStateBadge, useExamRole } from '../components/ExamGate.js
 import { ExaminationModal, ExamStopModal } from '../components/ExaminationModals.jsx';
 import { loadExaminationOptions, loadExaminations, scheduleExamination, unscheduleExamination } from '../data/examApi.js';
 import { EXAM_SCOPE_OPTIONS, EXAM_STATE_OPTIONS, examScopeText } from '../utils/examRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 /** Examinations → Examinations: every examination of a year, filtered, with what can be done to each. */
 export default function ExaminationsListPage() {
   const role = useExamRole();
@@ -64,22 +65,22 @@ export default function ExaminationsListPage() {
 
   const menu = (exam) => {
     const a = exam.actions;
-    const entries = [{ label: 'View', onSelect: () => navigate(`/examinations/list/${exam.id}`) }];
-    if (a.edit) entries.push({ label: 'Edit', onSelect: () => setDialog({ type: 'edit', exam }) });
-    if (a.schedule) entries.push({ label: 'Schedule', onSelect: () => setDialog({ type: 'schedule', exam }) });
-    if (a.unschedule) entries.push({ label: 'Back to draft', onSelect: () => setDialog({ type: 'unschedule', exam }) });
-    if (a.cancel) entries.push({ type: 'separator' }, { label: a.cancel === 'end' ? 'End early' : 'Cancel', destructive: true, onSelect: () => setDialog({ type: 'stop', exam, mode: a.cancel }) });
+    const entries = [{ label: t('View'), onSelect: () => navigate(`/examinations/list/${exam.id}`) }];
+    if (a.edit) entries.push({ label: t('Edit'), onSelect: () => setDialog({ type: 'edit', exam }) });
+    if (a.schedule) entries.push({ label: t('Schedule'), onSelect: () => setDialog({ type: 'schedule', exam }) });
+    if (a.unschedule) entries.push({ label: t('Back to draft'), onSelect: () => setDialog({ type: 'unschedule', exam }) });
+    if (a.cancel) entries.push({ type: 'separator' }, { label: a.cancel === 'end' ? t('End early') : t('Cancel'), destructive: true, onSelect: () => setDialog({ type: 'stop', exam, mode: a.cancel }) });
     return entries;
   };
 
   return (
     <ExamPage
-      title="Examinations"
-      description={owner ? 'Create, schedule and follow your school’s examinations.' : 'Your school’s examinations and your branch’s own.'}
+      title={t('Examinations')}
+      description={owner ? t('Create, schedule and follow your school’s examinations.') : t('Your school’s examinations and your branch’s own.')}
       primaryAction={
         canCreate && (
           <Button leftIcon={Plus} onClick={() => setDialog({ type: 'create' })}>
-            New Examination
+           {t('New Examination')}
           </Button>
         )
       }
@@ -92,66 +93,66 @@ export default function ExaminationsListPage() {
             </Alert>
           )}
           {list.data && !list.data.canCreate && !closed && !owner && (
-            <Alert variant="info">Your School Owner manages examinations. You can see them and your branch’s own.</Alert>
+            <Alert variant="info">{t('Your School Owner manages examinations. You can see them and your branch’s own.')}</Alert>
           )}
           {counts && (
-            <ul className="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label="Examinations by status">
-              <li><KpiCard label="Active" value={counts.active} icon={CalendarCheck} tone="success" note="Being held now" /></li>
-              <li><KpiCard label="Planned" value={counts.planned} icon={CalendarClock} tone="info" note="Scheduled, not started" /></li>
-              <li><KpiCard label="Drafts" value={counts.draft} icon={FilePen} tone="warning" note="Not on the calendar yet" /></li>
-              <li><KpiCard label="Completed" value={counts.completed} icon={ClipboardList} note={`${counts.cancelled} cancelled`} /></li>
+            <ul className="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label={t('Examinations by status')}>
+              <li><KpiCard label={t('Active')} value={counts.active} icon={CalendarCheck} tone="success" note={t('Being held now')} /></li>
+              <li><KpiCard label={t('Planned')} value={counts.planned} icon={CalendarClock} tone="info" note={t('Scheduled, not started')} /></li>
+              <li><KpiCard label={t('Drafts')} value={counts.draft} icon={FilePen} tone="warning" note={t('Not on the calendar yet')} /></li>
+              <li><KpiCard label={t('Completed')} value={counts.completed} icon={ClipboardList} note={t('{cancelled} cancelled', { cancelled: counts.cancelled })} /></li>
             </ul>
           )}
-          <Card as="section" aria-label="Examinations" className="overflow-hidden">
+          <Card as="section" aria-label={t('Examinations')} className="overflow-hidden">
             <div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 lg:grid-cols-6">
               <Input
-                label="Search"
+                label={t('Search')}
                 hideLabel
                 type="search"
                 leftIcon={Search}
-                placeholder="Search examinations…"
+                placeholder={t('Search examinations…')}
                 value={filters.q}
                 onChange={setFilter('q')}
                 fieldClassName="sm:col-span-2 lg:col-span-6"
               />
               <Select
-                label="Academic year"
+                label={t('Academic year')}
                 options={(years.data?.items ?? []).map((y) => ({ value: y.id, label: `${y.name}${y.status === 'current' ? ' (current)' : y.status === 'closed' ? ' (closed)' : ''}` }))}
                 value={year}
                 onChange={setFilter('yearId')}
                 disabled={!years.data?.items?.length}
               />
-              <Select label="Period" options={[{ value: '', label: 'All periods' }, ...(options.data?.periods ?? []).map((p) => ({ value: p.id, label: p.name }))]} value={filters.period} onChange={setFilter('period')} />
-              <Select label="Scope" options={EXAM_SCOPE_OPTIONS} value={filters.scope} onChange={setFilter('scope')} />
-              {owner && <Select label="Branch" options={[{ value: '', label: 'All branches' }, ...(options.data?.branches ?? []).map((b) => ({ value: b.id, label: b.name }))]} value={filters.branch} onChange={setFilter('branch')} />}
-              <Select label="Status" options={EXAM_STATE_OPTIONS} value={filters.state} onChange={setFilter('state')} />
+              <Select label={t('Period')} options={[{ value: '', label: t('All periods') }, ...(options.data?.periods ?? []).map((p) => ({ value: p.id, label: p.name }))]} value={filters.period} onChange={setFilter('period')} />
+              <Select label={t('Scope')} options={EXAM_SCOPE_OPTIONS} value={filters.scope} onChange={setFilter('scope')} />
+              {owner && <Select label={t('Branch')} options={[{ value: '', label: t('All branches') }, ...(options.data?.branches ?? []).map((b) => ({ value: b.id, label: b.name }))]} value={filters.branch} onChange={setFilter('branch')} />}
+              <Select label={t('Status')} options={EXAM_STATE_OPTIONS} value={filters.state} onChange={setFilter('state')} />
             </div>
             {list.status === 'error' && !list.data ? (
-              <ErrorState title="Examinations could not be loaded" description="Check your connection and try again." onRetry={list.retry} />
+              <ErrorState title={t('Examinations could not be loaded')} description={t('Check your connection and try again.')} onRetry={list.retry} />
             ) : (
-              <div role="region" aria-label="Examinations table" tabIndex={0} className="overflow-x-auto">
-                <Table caption="Examinations of the year by first day">
+              <div role="region" aria-label={t('Examinations table')} tabIndex={0} className="overflow-x-auto">
+                <Table caption={t('Examinations of the year by first day')}>
                   <TableHead>
                     <TableRow interactive={false}>
                       <TableHeaderCell>#</TableHeaderCell>
-                      <TableHeaderCell>Examination</TableHeaderCell>
-                      <TableHeaderCell>Period</TableHeaderCell>
-                      <TableHeaderCell>Scope</TableHeaderCell>
-                      <TableHeaderCell>First Day</TableHeaderCell>
-                      <TableHeaderCell>Last Day</TableHeaderCell>
-                      <TableHeaderCell>Status</TableHeaderCell>
-                      <TableHeaderCell align="right">Actions</TableHeaderCell>
+                      <TableHeaderCell>{t('Examination')}</TableHeaderCell>
+                      <TableHeaderCell>{t('Period')}</TableHeaderCell>
+                      <TableHeaderCell>{t('Scope')}</TableHeaderCell>
+                      <TableHeaderCell>{t('First Day')}</TableHeaderCell>
+                      <TableHeaderCell>{t('Last Day')}</TableHeaderCell>
+                      <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                      <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     {year && !list.data && <TableLoading columns={8} />}
-                    {years.data && !years.data.items.length && <TableEmpty columns={8} icon={ClipboardList} title="No academic years yet" description="Add an academic year under School Schedule first." />}
+                    {years.data && !years.data.items.length && <TableEmpty columns={8} icon={ClipboardList} title={t('No academic years yet')} description={t('Add an academic year under School Schedule first.')} />}
                     {list.data && !items.length && (
                       <TableEmpty
                         columns={8}
                         icon={ClipboardList}
-                        title={filters.q || filters.state !== 'all' || filters.period || filters.scope !== 'all' || filters.branch ? 'No examinations match' : 'No examinations yet'}
-                        description={list.data.canCreate ? 'Create one with New Examination: it starts as a draft and goes on the calendar when you schedule it.' : 'Examinations of this year appear here.'}
+                        title={filters.q || filters.state !== 'all' || filters.period || filters.scope !== 'all' || filters.branch ? t('No examinations match') : t('No examinations yet')}
+                        description={list.data.canCreate ? t('Create one with New Examination: it starts as a draft and goes on the calendar when you schedule it.') : t('Examinations of this year appear here.')}
                       />
                     )}
                     {items.map((exam, i) => (
@@ -162,18 +163,18 @@ export default function ExaminationsListPage() {
                             {exam.name}
                           </Link>
                           <span className="block text-caption text-fg-muted">
-                            {exam.examType.name} · {exam.classes.length} class{exam.classes.length === 1 ? '' : 'es'} · {exam.papers} paper{exam.papers === 1 ? '' : 's'}
-                            {!exam.stopsLessons && ' · lessons go on'}
+                           {t('{name} · {length} class', { name: exam.examType.name, length: exam.classes.length })}{exam.classes.length === 1 ? '' : t('es')} {t('· {papers} paper', { papers: exam.papers })}{exam.papers === 1 ? '' : 's'}
+                            {!exam.stopsLessons && t(' · lessons go on')}
                           </span>
                         </TableCell>
-                        <TableCell>{exam.period?.name ?? <span className="text-fg-muted">Whole year</span>}</TableCell>
+                        <TableCell>{exam.period?.name ?? <span className="text-fg-muted">{t('Whole year')}</span>}</TableCell>
                         <TableCell>{examScopeText(exam)}</TableCell>
                         <TableCell className="tabular-nums">{exam.startDate}</TableCell>
                         <TableCell className="tabular-nums">{exam.endDate}</TableCell>
                         <TableCell><ExamStateBadge state={exam.state} /></TableCell>
                         <TableCell align="right">
                           <TableActions>
-                            <DropdownMenu label={`Actions for ${exam.name}`} items={menu(exam)} />
+                            <DropdownMenu label={t('Actions for {name}', { name: exam.name })} items={menu(exam)} />
                           </TableActions>
                         </TableCell>
                       </TableRow>
@@ -198,13 +199,13 @@ export default function ExaminationsListPage() {
           <ConfirmModal
             open={dialog?.type === 'schedule'}
             onClose={() => setDialog(null)}
-            title={`Schedule ${dialog?.exam?.name ?? ''}`}
+            title={t('Schedule {v1}', { v1: dialog?.exam?.name ?? '' })}
             description={
               dialog?.exam?.stopsLessons
-                ? `It goes on the academic calendar. From ${dialog?.exam?.startDate} to ${dialog?.exam?.endDate} its classes have no normal lessons in ${dialog?.exam ? examScopeText(dialog.exam).replace('School-wide', 'every branch') : ''}.`
-                : 'It goes on the academic calendar. Its classes keep their normal lessons.'
+                ? t('It goes on the academic calendar. From {v1} to {v2} its classes have no normal lessons in {v3}.', { v1: dialog?.exam?.startDate, v2: dialog?.exam?.endDate, v3: dialog?.exam ? examScopeText(dialog.exam).replace('School-wide', 'every branch') : '' })
+                : t('It goes on the academic calendar. Its classes keep their normal lessons.')
             }
-            confirmLabel="Schedule"
+            confirmLabel={t('Schedule')}
             variant="primary"
             run={() => scheduleExamination(role, dialog.exam.id)}
             onDone={(r) => refresh(`${r.examination.name} is scheduled.`)}
@@ -212,9 +213,9 @@ export default function ExaminationsListPage() {
           <ConfirmModal
             open={dialog?.type === 'unschedule'}
             onClose={() => setDialog(null)}
-            title={`Return ${dialog?.exam?.name ?? ''} to Draft`}
-            description="It comes off the calendar and its classes keep their normal lessons until you schedule it again."
-            confirmLabel="Back to Draft"
+            title={t('Return {v1} to Draft', { v1: dialog?.exam?.name ?? '' })}
+            description={t('It comes off the calendar and its classes keep their normal lessons until you schedule it again.')}
+            confirmLabel={t('Back to Draft')}
             variant="primary"
             run={() => unscheduleExamination(role, dialog.exam.id)}
             onDone={(r) => refresh(`${r.examination.name} is a draft again.`)}

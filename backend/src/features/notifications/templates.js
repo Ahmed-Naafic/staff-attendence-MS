@@ -1,7 +1,10 @@
 import { DEFAULT_LANGUAGE } from './notificationTypes.js';
+import { AR, EN, PUSH_I18N } from './templates.i18n.js';
 
 /*
- * Notification texts (N24: Somali is the only approved language). A notification stores its type,
+ * Notification texts: Somali here, English and Arabic in templates.i18n.js (docs/i18n.md). A
+ * notification is rendered in its reader's language (their account language; Somali, the original
+ * default, when they have none). A notification stores its type,
  * its language and template values (params); the title and body are rendered here when it is read,
  * so a wording fix applies to history and nothing beyond the params can leak into a text.
  *
@@ -204,7 +207,7 @@ SO.DEVICE_APPROVAL_NEEDED = (p) => ({
   body: [`Telefoonka cusub: ${p.device}`, 'Akoonkan wuxuu horey u isticmaalayaa 3 telefoon. Ogolow ama diid: Staff → Devices.'].join('\n'),
 });
 
-const TEMPLATES = { so: SO };
+const TEMPLATES = { so: SO, en: EN, ar: AR };
 
 /** Generic push texts (N21): never a name, time, status, branch or reason on the lock screen. */
 export const PUSH_TEXTS = {
@@ -214,6 +217,7 @@ export const PUSH_TEXTS = {
     announcement: 'Waxaad leedahay ogeysiis cusub oo EduTrack ah.',
     examination: 'Waxaad leedahay ogeysiis cusub oo imtixaan ah.',
   },
+  ...PUSH_I18N,
 };
 
 /** { title, body } of a notification. Throws for an unknown type or language (no fallback language). */

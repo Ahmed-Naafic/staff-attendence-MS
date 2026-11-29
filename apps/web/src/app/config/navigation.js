@@ -1,5 +1,6 @@
 import { Banknote, FileText, Lock, Percent, Receipt, ShieldCheck, Wallet, Award, ChartColumnBig, ClipboardList, DoorOpen, Grid3x3, LayoutDashboard, NotebookPen, PenLine, SlidersHorizontal, Tags, ArrowRightLeft, CalendarCog, ListOrdered, Table2, LayoutGrid, Backpack, BellRing, BookOpen, Building2, CalendarClock, CalendarDays, CalendarRange, GraduationCap, ChartColumn, ClipboardCheck, Clock, FileCheck, FileChartColumn, UserCheck, House, Megaphone, Presentation, School, ScrollText, Settings, Smartphone, UserCog, UserRound, Users } from 'lucide-react';
-
+
+import { t } from '../../i18n/index.js';
 /*
  * Role-aware navigation. Each role gets its own identity and sidebar sections;
  * roles never share or mix navigation.
@@ -11,23 +12,23 @@ import { Banknote, FileText, Lock, Percent, Receipt, ShieldCheck, Wallet, Award,
 /** How the shell presents each role. `home` is where "/" redirects. */
 export const roleProfiles = {
   SUPER_ADMIN: {
-    label: 'Super Admin',
-    subtitle: 'Platform Administrator',
+    label: t('Super Admin'),
+    subtitle: t('Platform Administrator'),
     home: '/dashboard',
   },
   OWNER: {
-    label: 'School Owner',
-    subtitle: 'School Administration',
+    label: t('School Owner'),
+    subtitle: t('School Administration'),
     home: '/dashboard',
   },
   MANAGER: {
-    label: 'Manager',
-    subtitle: 'Branch Management',
+    label: t('Manager'),
+    subtitle: t('Branch Management'),
     home: '/dashboard',
   },
   ACCOUNTANT: {
-    label: 'Accountant',
-    subtitle: 'Fee Management',
+    label: t('Accountant'),
+    subtitle: t('Fee Management'),
     home: '/fees',
   },
 };
@@ -39,19 +40,19 @@ export const roleProfiles = {
  */
 const feeGroup = {
   id: 'fees',
-  label: 'Fees',
+  label: t('Fees'),
   icon: Wallet,
   children: [
-    { to: '/fees', label: 'Overview', icon: LayoutDashboard },
-    { to: '/fees/structures', label: 'Fee Structures', icon: Receipt },
-    { to: '/fees/students', label: 'Student Fees', icon: Users },
-    { to: '/fees/invoices', label: 'Invoices', icon: FileText },
-    { to: '/fees/payments', label: 'Payments', icon: Banknote },
-    { to: '/fees/discounts', label: 'Discounts & Scholarships', icon: Percent },
-    { to: '/fees/clearance', label: 'Fee Clearance', icon: ShieldCheck },
-    { to: '/fees/cash-closing', label: 'Cash Closing', icon: Lock },
-    { to: '/fees/reports', label: 'Reports', icon: ChartColumn },
-    { to: '/fees/settings', label: 'Settings', icon: SlidersHorizontal },
+    { to: '/fees', label: t('Overview'), icon: LayoutDashboard },
+    { to: '/fees/structures', label: t('Fee Structures'), icon: Receipt },
+    { to: '/fees/students', label: t('Student Fees'), icon: Users },
+    { to: '/fees/invoices', label: t('Invoices'), icon: FileText },
+    { to: '/fees/payments', label: t('Payments'), icon: Banknote },
+    { to: '/fees/discounts', label: t('Discounts & Scholarships'), icon: Percent },
+    { to: '/fees/clearance', label: t('Fee Clearance'), icon: ShieldCheck },
+    { to: '/fees/cash-closing', label: t('Cash Closing'), icon: Lock },
+    { to: '/fees/reports', label: t('Reports'), icon: ChartColumn },
+    { to: '/fees/settings', label: t('Settings'), icon: SlidersHorizontal },
   ],
 };
 
@@ -62,15 +63,15 @@ const feeGroup = {
  */
 const scheduleGroup = {
   id: 'school-schedule',
-  label: 'School Schedule',
+  label: t('School Schedule'),
   icon: Table2,
   children: [
-    { to: '/academic-years', label: 'Academic Years', icon: CalendarRange },
-    { to: '/academic-calendar', label: 'Academic Calendar', icon: CalendarDays },
-    { to: '/bell-schedules', label: 'Bell Schedules', icon: BellRing },
-    { to: '/timetable-builder', label: 'Timetable Builder', icon: CalendarCog },
-    { to: '/timetable-views', label: 'Timetable Views', icon: LayoutGrid },
-    { to: '/timetables', label: 'Class Timetables', icon: Clock },
+    { to: '/academic-years', label: t('Academic Years'), icon: CalendarRange },
+    { to: '/academic-calendar', label: t('Academic Calendar'), icon: CalendarDays },
+    { to: '/bell-schedules', label: t('Bell Schedules'), icon: BellRing },
+    { to: '/timetable-builder', label: t('Timetable Builder'), icon: CalendarCog },
+    { to: '/timetable-views', label: t('Timetable Views'), icon: LayoutGrid },
+    { to: '/timetables', label: t('Class Timetables'), icon: Clock },
   ],
 };
 
@@ -80,14 +81,14 @@ const scheduleGroup = {
  */
 const staffGroup = (role) => ({
   id: 'staff',
-  label: 'Staff',
+  label: t('Staff'),
   icon: Users,
   children: [
-    { to: '/staff', label: 'Staff List', icon: UserRound },
-    ...(role === 'MANAGER' ? [{ to: '/schedule', label: 'Staff Schedule', icon: CalendarClock }] : []),
-    { to: '/attendance', label: 'Staff Attendance', icon: ClipboardCheck },
+    { to: '/staff', label: t('Staff List'), icon: UserRound },
+    ...(role === 'MANAGER' ? [{ to: '/schedule', label: t('Staff Schedule'), icon: CalendarClock }] : []),
+    { to: '/attendance', label: t('Staff Attendance'), icon: ClipboardCheck },
     // Phones of the mobile app (at most three per person; revoke, lost or stolen with remote wipe).
-    { to: '/staff-devices', label: 'Staff Devices', icon: Smartphone },
+    { to: '/staff-devices', label: t('Staff Devices'), icon: Smartphone },
   ],
 });
 
@@ -97,14 +98,14 @@ const staffGroup = (role) => ({
  */
 const studentGroup = {
   id: 'students',
-  label: 'Students',
+  label: t('Students'),
   icon: Backpack,
   children: [
-    { to: '/students', label: 'Student List', icon: UserRound },
-    { to: '/promotions', label: 'Promotion', icon: ArrowRightLeft },
-    { to: '/student-attendance', label: 'Student Attendance', icon: UserCheck },
-    { to: '/student-excuses', label: 'Student Excuses', icon: FileCheck },
-    { to: '/student-attendance/reports', label: 'Student Reports', icon: FileChartColumn },
+    { to: '/students', label: t('Student List'), icon: UserRound },
+    { to: '/promotions', label: t('Promotion'), icon: ArrowRightLeft },
+    { to: '/student-attendance', label: t('Student Attendance'), icon: UserCheck },
+    { to: '/student-excuses', label: t('Student Excuses'), icon: FileCheck },
+    { to: '/student-attendance/reports', label: t('Student Reports'), icon: FileChartColumn },
   ],
 };
 
@@ -115,18 +116,18 @@ const studentGroup = {
  */
 const examGroup = {
   id: 'examinations',
-  label: 'Examinations',
+  label: t('Examinations'),
   icon: NotebookPen,
   children: [
-    { to: '/examinations', label: 'Overview', icon: LayoutDashboard },
-    { to: '/examinations/list', label: 'Examinations', icon: ClipboardList },
-    { to: '/examinations/setup', label: 'Types & Periods', icon: Tags },
-    { to: '/examinations/rooms', label: 'Rooms', icon: DoorOpen },
-    { to: '/examinations/timetable', label: 'Timetable & Allocation', icon: Grid3x3 },
-    { to: '/examinations/marks', label: 'Marks Entry', icon: PenLine },
-    { to: '/examinations/results', label: 'Results & Report Cards', icon: Award },
-    { to: '/examinations/analytics', label: 'Analytics', icon: ChartColumnBig },
-    { to: '/examinations/settings', label: 'Settings', icon: SlidersHorizontal },
+    { to: '/examinations', label: t('Overview'), icon: LayoutDashboard },
+    { to: '/examinations/list', label: t('Examinations'), icon: ClipboardList },
+    { to: '/examinations/setup', label: t('Types & Periods'), icon: Tags },
+    { to: '/examinations/rooms', label: t('Rooms'), icon: DoorOpen },
+    { to: '/examinations/timetable', label: t('Timetable & Allocation'), icon: Grid3x3 },
+    { to: '/examinations/marks', label: t('Marks Entry'), icon: PenLine },
+    { to: '/examinations/results', label: t('Results & Report Cards'), icon: Award },
+    { to: '/examinations/analytics', label: t('Analytics'), icon: ChartColumnBig },
+    { to: '/examinations/settings', label: t('Settings'), icon: SlidersHorizontal },
   ],
 };
 
@@ -140,17 +141,17 @@ export const navigationByRole = {
   SUPER_ADMIN: [
     {
       items: [
-        { to: '/dashboard', label: 'Dashboard', icon: House },
-        { to: '/schools', label: 'Schools', icon: School },
-        { to: '/school-owners', label: 'School Owners', icon: Users },
+        { to: '/dashboard', label: t('Dashboard'), icon: House },
+        { to: '/schools', label: t('Schools'), icon: School },
+        { to: '/school-owners', label: t('School Owners'), icon: Users },
       ],
     },
     {
       items: [
-        { to: '/platform-reports', label: 'Platform Reports', icon: ChartColumn },
-        { to: '/announcements', label: 'Announcements', icon: Megaphone },
-        { to: '/audit-logs', label: 'Audit Logs', icon: ScrollText },
-        { to: '/platform-settings', label: 'Platform Settings', icon: Settings },
+        { to: '/platform-reports', label: t('Platform Reports'), icon: ChartColumn },
+        { to: '/announcements', label: t('Announcements'), icon: Megaphone },
+        { to: '/audit-logs', label: t('Audit Logs'), icon: ScrollText },
+        { to: '/platform-settings', label: t('Platform Settings'), icon: Settings },
       ],
     },
   ],
@@ -159,16 +160,16 @@ export const navigationByRole = {
     {
       items: [
         // School-wide overview (every branch, or one): figures, trends, alerts and shortcuts.
-        { to: '/dashboard', label: 'Dashboard', icon: House },
-        { to: '/branches', label: 'Branches', icon: Building2 },
-        { to: '/managers', label: 'Managers', icon: UserCog },
+        { to: '/dashboard', label: t('Dashboard'), icon: House },
+        { to: '/branches', label: t('Branches'), icon: Building2 },
+        { to: '/managers', label: t('Managers'), icon: UserCog },
         staffGroup('OWNER'),
         scheduleGroup,
         // Every page needed to build a timetable, as steps in tabs (its own menu item).
-        { to: '/timetable', label: 'Timetable', icon: ListOrdered },
-        { to: '/classes', label: 'Classes', icon: GraduationCap },
-        { to: '/subjects', label: 'Subjects', icon: BookOpen },
-        { to: '/teaching', label: 'Teaching', icon: Presentation },
+        { to: '/timetable', label: t('Timetable'), icon: ListOrdered },
+        { to: '/classes', label: t('Classes'), icon: GraduationCap },
+        { to: '/subjects', label: t('Subjects'), icon: BookOpen },
+        { to: '/teaching', label: t('Teaching'), icon: Presentation },
         studentGroup,
         examGroup,
         feeGroup,
@@ -180,15 +181,15 @@ export const navigationByRole = {
     {
       items: [
         // The branch's overview and the day's operations.
-        { to: '/dashboard', label: 'Dashboard', icon: House },
-        { to: '/my-branch', label: 'My Branch', icon: Building2 },
+        { to: '/dashboard', label: t('Dashboard'), icon: House },
+        { to: '/my-branch', label: t('My Branch'), icon: Building2 },
         staffGroup('MANAGER'),
         scheduleGroup,
         // Every page needed to build a timetable, as steps in tabs (its own menu item).
-        { to: '/timetable', label: 'Timetable', icon: ListOrdered },
-        { to: '/classes', label: 'Classes', icon: GraduationCap },
-        { to: '/subjects', label: 'Subjects', icon: BookOpen },
-        { to: '/teaching', label: 'Teaching', icon: Presentation },
+        { to: '/timetable', label: t('Timetable'), icon: ListOrdered },
+        { to: '/classes', label: t('Classes'), icon: GraduationCap },
+        { to: '/subjects', label: t('Subjects'), icon: BookOpen },
+        { to: '/teaching', label: t('Teaching'), icon: Presentation },
         studentGroup,
         examGroup,
         feeGroup,
@@ -198,7 +199,7 @@ export const navigationByRole = {
   // Branch scope, Fee Management only (payments, receipts, invoices, cash closing, reports).
   // Fee Management is the Accountant's whole workspace: its pages directly, not inside a group. What
   // each page lets them do is decided by the API (permissions in /fees/status; every change re-checked).
-  ACCOUNTANT: [{ label: 'Fee Management', items: feeGroup.children }],
+  ACCOUNTANT: [{ label: t('Fee Management'), items: feeGroup.children }],
 };
 
 export function getNavigationForRole(role) {

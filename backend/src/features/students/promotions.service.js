@@ -348,7 +348,13 @@ export async function confirmPromotion(scope, id, user, req) {
       if (batch.toYear.status === 'CLOSED') throw conflict('YEAR_CLOSED', `${batch.toYear.name} is closed. Students cannot be enrolled in it.`);
       const missing = await tx.promotionItem.count({ where: { batchId: batch.id, decision: { in: ['PROMOTE', 'REPEAT'] }, targetSectionId: null } });
       if (missing) {
-        throw conflict('MISSING_TARGETS', `${missing} student${missing === 1 ? ' has' : 's have'} no destination section. Choose one, create the section, or change the decision.`, { missing });
+        throw conflict(
+          'MISSING_TARGETS',
+          missing === 1
+            ? '1 student has no destination section. Choose one, create the section, or change the decision.'
+            : `${missing} students have no destination section. Choose one, create the section, or change the decision.`,
+          { missing },
+        );
       }
       const counts = await tx.promotionItem.groupBy({ by: ['decision'], where: { batchId: batch.id }, _count: { _all: true } });
       const total = counts.reduce((n, c) => n + c._count._all, 0);

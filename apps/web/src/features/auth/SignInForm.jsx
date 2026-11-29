@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router';
 import { Alert, Button, Input } from '../../components/ui';
 import { getRoleProfile } from '../../app/config/navigation.js';
 import { useSession } from './SessionProvider.jsx';
-
+
+import { t } from '../../i18n/index.js';
 // Only same-app paths are followed after sign-in (no "//host" or absolute URLs).
 export const safeNext = (value) => (value && value.startsWith('/') && !value.startsWith('//') && !value.startsWith('/login') ? value : null);
 
@@ -24,7 +25,7 @@ export function SignInForm({ next, autoFocus = true }) {
     event.preventDefault();
     setError('');
     if (!email.trim() || !password) {
-      setError('Enter your email or phone number, and your password.');
+      setError(t('Enter your email or phone number, and your password.'));
       return;
     }
     setSubmitting(true);
@@ -33,29 +34,29 @@ export function SignInForm({ next, autoFocus = true }) {
       navigate(safeNext(next) ?? getRoleProfile(signedIn.role)?.home ?? '/', { replace: true });
     } catch (failure) {
       setPassword('');
-      setError(failure.status === 401 || failure.status === 429 ? failure.message : 'Sign-in is unavailable right now. Check your connection and try again.');
+      setError(failure.status === 401 || failure.status === 429 ? failure.message : t('Sign-in is unavailable right now. Check your connection and try again.'));
       setSubmitting(false);
     }
   }
 
   return (
     <div className="flex flex-col gap-4">
-      {ended && !error && <Alert variant="info">Your session ended. Sign in again to continue.</Alert>}
+      {ended && !error && <Alert variant="info">{t('Your session ended. Sign in again to continue.')}</Alert>}
       {error && <Alert variant="error">{error}</Alert>}
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <Input
-          label="Email or phone number"
+          label={t('Email or phone number')}
           type="text"
           inputMode="email"
           autoComplete="username"
-          hint="Staff sign in with their phone number."
+          hint={t('Staff sign in with their phone number.')}
           autoFocus={autoFocus}
           value={email}
           onChange={(event) => setEmail(event.target.value)}
         />
-        <Input label="Password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} />
+        <Input label={t('Password')} type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} />
         <Button type="submit" loading={submitting} className="mt-2 w-full">
-          Sign in
+         {t('Sign in')}
         </Button>
       </form>
     </div>

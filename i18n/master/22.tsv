@@ -1,0 +1,269 @@
+# English	Somali	Arabic — batch 22: server messages (discounts, invoices, payments, managers, announcements, notifications, schedules, branding, staff, student attendance, promotion).
+Unknown result.	Natiijo aan la aqoon.	نتيجة غير معروفة.
+Discount policy not found.	Siyaasadda dhimista lama helin.	لم يُعثر على سياسة الخصم.
+At most 100%.	Ugu badnaan 100%.	100% على الأكثر.
+Only the School Owner or a Manager gives discounts.	Milkiilaha dugsiga ama maamule oo keliya ayaa bixiya dhimisyada.	يمنح مالك المدرسة أو المدير فقط الخصومات.
+Only the School Owner gives {name}.	Milkiilaha dugsiga oo keliya ayaa bixiya {name}.	يمنح مالك المدرسة فقط {name}.
+Discount not found.	Dhimista lama helin.	لم يُعثر على الخصم.
+Only the School Owner or a Manager revokes discounts.	Milkiilaha dugsiga ama maamule oo keliya ayaa ka noqda dhimisyada.	يلغي مالك المدرسة أو المدير فقط الخصومات.
+Only the School Owner revokes {name}.	Milkiilaha dugsiga oo keliya ayaa ka noqda {name}.	يلغي مالك المدرسة فقط {name}.
+A discount policy with this name already exists.	Siyaasad dhimis oo magacan leh ayaa horey u jirtay.	توجد سياسة خصم بهذا الاسم بالفعل.
+{name} is not active.	{name} ma firfircoona.	{name} غير نشط.
+{name} is not for this branch.	{name} looguma talagalin laantan.	{name} ليس لهذا الفرع.
+{name} is limited to {maxStudents} students and all places are taken.	{name} waxaa loo xaddiday {maxStudents} arday, dhammaan kaalmahana waa la qaatay.	{name} محدود بـ {maxStudents} طالب وكل الأماكن مشغولة.
+This discount is already revoked.	Dhimistan horey ayaa looga noqday.	هذا الخصم ملغى بالفعل.
+Text only.	Qoraal oo keliya.	نص فقط.
+Required.	Waa qasab.	مطلوب.
+Discount or scholarship.	Dhimis ama deeq waxbarasho.	خصم أو منحة.
+Percentage or fixed amount.	Boqolley ama qadar go'an.	نسبة مئوية أو مبلغ ثابت.
+Enter a value above 0.	Geli qiime ka badan 0.	أدخل قيمة أكبر من 0.
+The end comes after the start.	Dhammaadku wuxuu yimaadaa bilowga kadib.	تأتي النهاية بعد البداية.
+A whole number above 0, or empty for no limit.	Tiro dhan oo ka badan 0, ama bannaan haddii aan xad la rabin.	عدد صحيح أكبر من 0، أو فارغ بلا حد.
+Give a reason (e.g. the eligibility it meets).	Sheeg sabab (tusaale xaq u lahaanshaha uu buuxiyo).	اذكر سببًا (مثل الأهلية التي يستوفيها).
+Only the School Owner changes this.	Milkiilaha dugsiga oo keliya ayaa beddela tan.	يغيّر مالك المدرسة فقط هذا.
+Fees of a future month are generated on its first day.	Lacagaha bil mustaqbal ah waxaa la sameeyaa maalinteeda koowaad.	تُنشأ رسوم الشهر المستقبلي في يومه الأول.
+Invoice not found.	Qaansheegga lama helin.	لم يُعثر على الفاتورة.
+No invoices found.	Qaansheeg lama helin.	لم يُعثر على فواتير.
+No enrolled students match.	Arday la qoray oo ku habboon ma jiro.	لا يوجد طلاب مقيدون مطابقون.
+Only a draft invoice is issued.	Qaansheeg qabyo ah oo keliya ayaa la soo saaraa.	تُصدر الفاتورة المسودة فقط.
+This invoice is already cancelled.	Qaansheeggan horey ayaa loo joojiyay.	هذه الفاتورة ملغاة بالفعل.
+Choose students.	Dooro arday.	اختر طلابًا.
+Choose a class, a section or students.	Dooro fasal, qayb ama arday.	اختر صفًا أو شعبة أو طلابًا.
+Choose how it was sent.	Dooro sida loo diray.	اختر طريقة الإرسال.
+Check the payment.	Hubi lacag-bixinta.	تحقق من الدفعة.
+Payment not found.	Lacag-bixinta lama helin.	لم يُعثر على الدفعة.
+Your school does not let your role reverse payments.	Dugsigaagu uma oggolaado doorkaaga inuu celiyo lacag-bixinnada.	لا تسمح مدرستك لدورك باسترداد المدفوعات.
+Payments are reversed in the branch that received them.	Lacag-bixinnada waxaa lagu celiyaa laantii qaadatay.	تُسترد المدفوعات في الفرع الذي استلمها.
+Receipt not found.	Rasiidhka lama helin.	لم يُعثر على الإيصال.
+This account changed while the payment was being recorded. Open it again and retry.	Akoonkan wuu isbeddelay inta lacag-bixinta la diiwaangelinayay. Mar kale fur oo isku day.	تغيّر هذا الحساب أثناء تسجيل الدفعة. افتحه مرة أخرى وأعد المحاولة.
+This payment request was already used for a different payment. Start a new payment.	Codsigan lacag-bixinta horey ayaa loogu isticmaalay lacag-bixin kale. Bilow lacag-bixin cusub.	استُخدم طلب الدفع هذا لدفعة أخرى بالفعل. ابدأ دفعة جديدة.
+This payment is already reversed.	Lacag-bixintan horey ayaa loo celiyay.	هذه الدفعة مستردّة بالفعل.
+Only cash payments are recorded in this version.	Lacag-bixinnada caddaanka ah oo keliya ayaa lagu diiwaangeliyaa noocan.	تُسجَّل المدفوعات النقدية فقط في هذا الإصدار.
+Each fee chosen needs its amount.	Lacag kasta oo la doortay waxay u baahan tahay qadarkeeda.	يحتاج كل رسم مختار إلى مبلغه.
+Invalid request.	Codsigu sax ma aha.	طلب غير صالح.
+Unknown report.	Warbixin aan la aqoon.	تقرير غير معروف.
+Branch comparison is for the School Owner.	Isbarbardhigga laamaha waxaa iska leh milkiilaha dugsiga.	مقارنة الفروع لمالك المدرسة.
+Unknown fee kind.	Nooc lacag oo aan la aqoon.	نوع رسوم غير معروف.
+Only the School Owner changes school fee policies.	Milkiilaha dugsiga oo keliya ayaa beddela siyaasadaha lacagaha dugsiga.	يغيّر مالك المدرسة فقط سياسات رسوم المدرسة.
+Choose the invoices.	Dooro qaansheegyada.	اختر الفواتير.
+Only the School Owner manages Accountant accounts.	Milkiilaha dugsiga oo keliya ayaa maareeya akoonnada xisaabiyeyaasha.	يدير مالك المدرسة فقط حسابات المحاسبين.
+Only the School Owner gives Fee Management access.	Milkiilaha dugsiga oo keliya ayaa bixiya gelitaanka Maaraynta Lacagaha.	يمنح مالك المدرسة فقط صلاحية إدارة الرسوم.
+Only the School Owner changes fee policies.	Milkiilaha dugsiga oo keliya ayaa beddela siyaasadaha lacagaha.	يغيّر مالك المدرسة فقط سياسات الرسوم.
+Only the School Owner changes receipts and invoices.	Milkiilaha dugsiga oo keliya ayaa beddela rasiidhada iyo qaansheegyada.	يغيّر مالك المدرسة فقط الإيصالات والفواتير.
+The school name and logo on receipts and invoices come from the school branding, managed by EduTrack.	Magaca iyo astaanta dugsiga ee rasiidhada iyo qaansheegyada waxay ka yimaadaan astaanta dugsiga, oo EduTrack maareeyo.	يأتي اسم المدرسة وشعارها في الإيصالات والفواتير من هوية المدرسة التي يديرها EduTrack.
+Fee structure not found.	Qaab-dhismeedka lacagta lama helin.	لم يُعثر على هيكل الرسوم.
+Check the examination fees.	Hubi lacagaha imtixaanka.	تحقق من رسوم الامتحانات.
+A class or examination type was not found.	Fasal ama nooc imtixaan lama helin.	لم يُعثر على صف أو نوع امتحان.
+Start an academic year first: fee structures belong to a year.	Marka hore bilow sanad dugsiyeed: qaab-dhismeedyada lacagaha waxay ka tirsan yihiin sanad.	ابدأ عامًا دراسيًا أولًا: تنتمي هياكل الرسوم إلى عام.
+{name} already has a fee structure for {name}. Edit it instead.	{name} horey ayuu u lahaa qaab-dhismeed lacag {name}. Halkii wax ka beddel.	لـ {name} هيكل رسوم لـ {name} بالفعل. عدّله بدلًا من ذلك.
+{name} is closed: its fees are kept as they are.	{name} waa xiran yahay: lacagihiisa sidooda ayaa loo hayaa.	{name} مغلق: تُحفظ رسومه كما هي.
+Months already charged cannot be added to or removed from the months without fees.	Bilaha horey loo dalacay laguma dari karo lagamana saari karo bilaha aan lacagta lahayn.	لا يمكن إضافة الأشهر المفروضة سابقًا إلى الأشهر بلا رسوم أو إزالتها منها.
+{label}: this fee is already charged. Set it to 0 to stop charging it.	{label}: lacagtan horey ayaa loo dalacay. U deji 0 si aad u joojiso dalacaadda.	{label}: هذا الرسم مفروض بالفعل. اضبطه على 0 لإيقاف فرضه.
+Enter an amount of 0 or more.	Geli qadar 0 ah ama ka badan.	أدخل مبلغًا 0 أو أكثر.
+Choose the month it starts.	Dooro bisha uu bilaabmayo.	اختر شهر البدء.
+Choose months.	Dooro bilo.	اختر أشهرًا.
+Active or inactive.	Firfircoon ama aan firfircoonayn.	نشط أو غير نشط.
+Send the examination fees.	Dir lacagaha imtixaanka.	أرسل رسوم الامتحانات.
+Each fee names a class and an examination type.	Lacag kastaa waxay magacawdaa fasal iyo nooc imtixaan.	يحدد كل رسم صفًا ونوع امتحان.
+Enter amounts of 0 or more (empty: no fee).	Geli qadarro 0 ah ama ka badan (bannaan: lacag ma jirto).	أدخل مبالغ 0 أو أكثر (فارغ: بلا رسوم).
+A reason is required to suspend a Manager.	Sabab ayaa loo baahan yahay si maamule loo hakiyo.	السبب مطلوب لتعليق مدير.
+{label} must be at least {min} characters.	{label} waa inuu ahaadaa ugu yaraan {min} xaraf.	يجب أن يتكون {label} من {min} أحرف على الأقل.
+Choose a branch from the list.	Ka dooro laan liiska.	اختر فرعًا من القائمة.
+Manager not found.	Maamulaha lama helin.	لم يُعثر على المدير.
+Announcement not found.	Ogeysiiska lama helin.	لم يُعثر على الإعلان.
+Send only publishAt.	Dir publishAt oo keliya.	أرسل publishAt فقط.
+A withdrawn announcement cannot be edited.	Ogeysiis la laabtay wax lagama beddeli karo.	لا يمكن تعديل إعلان مسحوب.
+Only a draft can be published or scheduled.	Qabyo oo keliya ayaa la daabici karaa ama la qorsheyn karaa.	يمكن نشر المسودة أو جدولتها فقط.
+This announcement is already withdrawn.	Ogeysiiskan horey ayaa loo laabtay.	هذا الإعلان مسحوب بالفعل.
+Enter an https:// address of at most {URL_MAX} characters.	Geli cinwaan https:// ah oo ugu badnaan {URL_MAX} xaraf.	أدخل عنوان https:// من {URL_MAX} حرفًا على الأكثر.
+Enter text.	Geli qoraal.	أدخل نصًا.
+This field is required.	Goobtan waa qasab.	هذا الحقل مطلوب.
+Enter a date and time.	Geli taariikh iyo waqti.	أدخل تاريخًا ووقتًا.
+Choose the announcement type.	Dooro nooca ogeysiiska.	اختر نوع الإعلان.
+Choose at least one audience: School Owners, Managers or Staff.	Dooro ugu yaraan hal dhegeyste: milkiilayaasha dugsiyada, maamulayaasha ama shaqaalaha.	اختر جمهورًا واحدًا على الأقل: مالكو المدارس أو المديرون أو الموظفون.
+Choose all schools or selected schools.	Dooro dhammaan dugsiyada ama dugsiyo la doortay.	اختر كل المدارس أو مدارس محددة.
+Choose schools from the list.	Ka dooro dugsiyo liiska.	اختر مدارس من القائمة.
+Choose at most {SCHOOLS_MAX} schools, or all schools.	Dooro ugu badnaan {SCHOOLS_MAX} dugsi, ama dhammaan dugsiyada.	اختر {SCHOOLS_MAX} مدرسة على الأكثر، أو كل المدارس.
+Choose to save a draft, publish now or schedule.	Dooro inaad kaydiso qabyo, hadda daabacdo ama qorsheyso.	اختر حفظ مسودة أو النشر الآن أو الجدولة.
+Schedule at most one year ahead.	Qorshee ugu badnaan hal sano ka hor.	جدول لسنة واحدة مقدمًا على الأكثر.
+An announcement can be shown for at most {RETENTION_DAYS} days.	Ogeysiis waxaa la muujin karaa ugu badnaan {RETENTION_DAYS} maalmood.	يمكن عرض الإعلان {RETENTION_DAYS} يومًا على الأكثر.
+No school is linked to your account.	Dugsi laguma xirin akoonkaaga.	لا توجد مدرسة مرتبطة بحسابك.
+Notification not found.	Ogeysiiska lama helin.	لم يُعثر على الإشعار.
+Push notifications are available in the Staff app only.	Ogeysiisyada riixista waxaa laga heli karaa app-ka shaqaalaha oo keliya.	الإشعارات الفورية متاحة في تطبيق الموظفين فقط.
+The notification job is not configured (CRON_SECRET).	Hawsha ogeysiisyada lama habayn (CRON_SECRET).	مهمة الإشعارات غير مُعدّة (CRON_SECRET).
+Not allowed.	Lama oggola.	غير مسموح.
+Send at least one preference.	Dir ugu yaraan hal doorbid.	أرسل تفضيلًا واحدًا على الأقل.
+Your branch or school is suspended. Its reminder settings can be viewed but not changed until it is reactivated.	Laantaada ama dugsigaaga waa la hakiyay. Dejinta xasuusintiisa waa la arki karaa laakiin lama beddeli karo ilaa dib loo hawlgeliyo.	فرعك أو مدرستك معلّق. يمكن عرض إعدادات التذكير دون تغييرها حتى إعادة التفعيل.
+Choose on or off.	Dooro shidan ama dansan.	اختر تشغيل أو إيقاف.
+Send a list of categories.	Dir liis qaybo ah.	أرسل قائمة بالفئات.
+One of these categories is not one of your notifications.	Mid ka mid ah qaybahan kama mid aha ogeysiisyadaada.	إحدى هذه الفئات ليست من إشعاراتك.
+Mandatory notifications (suspensions, reactivations, transfers and announcements) cannot be turned off.	Ogeysiisyada qasabka ah (hakinta, dib u hawlgelinta, wareejinta iyo ogeysiisyada guud) lama demin karo.	لا يمكن إيقاف الإشعارات الإلزامية (التعليق وإعادة التفعيل والنقل والإعلانات).
+Reminder timing is set by your branch.	Waqtiga xasuusinta waxaa dejiya laantaada.	يحدد فرعك توقيت التذكير.
+Choose yes or no.	Dooro haa ama maya.	اختر نعم أو لا.
+Send only token and platform.	Dir token iyo platform oo keliya.	أرسل token وplatform فقط.
+Send sessionLifetimeHours or inactivityTimeoutMinutes.	Dir sessionLifetimeHours ama inactivityTimeoutMinutes.	أرسل sessionLifetimeHours أو inactivityTimeoutMinutes.
+Send effectiveDelayDays, immediateFirstSchedule, immediateFirstAssignment, timedChanges or schoolDaysFollowDelay.	Dir effectiveDelayDays, immediateFirstSchedule, immediateFirstAssignment, timedChanges ama schoolDaysFollowDelay.	أرسل effectiveDelayDays أو immediateFirstSchedule أو immediateFirstAssignment أو timedChanges أو schoolDaysFollowDelay.
+Changes take effect at 00:00 of their date. A time can be chosen only when Platform Settings allow changes at their scheduled time.	Isbeddelladu waxay dhaqan galaan 00:00 taariikhdooda. Waqti waa la dooran karaa oo keliya marka Dejinta Madashu oggolaato isbeddellada waqtigooda la qorsheeyay.	تسري التغييرات الساعة 00:00 من تاريخها. يمكن اختيار وقت فقط عندما تسمح إعدادات المنصة بالتغييرات في وقتها المجدول.
+{noun} can start at most one year ahead ({latest}).	{noun} wuxuu bilaaban karaa ugu badnaan hal sano ka hor ({latest}).	يمكن أن يبدأ {noun} بعد سنة على الأكثر ({latest}).
+Choose today ({today}) or a later date. Changes cannot start in the past.	Dooro maanta ({today}) ama taariikh dambe. Isbeddelladu kama bilaaban karaan wakhti hore.	اختر اليوم ({today}) أو تاريخًا لاحقًا. لا يمكن أن تبدأ التغييرات في الماضي.
+A transfer can start {when} at the earliest, so a work day is never split between branches.	Wareejintu waxay bilaaban kartaa {when} ugu horrayn, si maalin shaqo aan weligeed loogu kala qaybin laamaha.	يمكن أن يبدأ النقل {when} على أقرب تقدير، حتى لا يُقسم يوم العمل بين فرعين أبدًا.
+Each shift must be an object.	Wareeg kastaa waa inuu noqdaa shay.	يجب أن تكون كل نوبة كائنًا.
+Unknown shift.	Wareeg aan la aqoon.	نوبة غير معروفة.
+Enter a shift name.	Geli magaca wareegga.	أدخل اسم النوبة.
+The shift name must be at most {NAME_MAX} characters.	Magaca wareeggu waa inuu ahaadaa ugu badnaan {NAME_MAX} xaraf.	يجب ألا يتجاوز اسم النوبة {NAME_MAX} حرفًا.
+Working days must be MON, TUE, WED, THU, FRI, SAT or SUN.	Maalmaha shaqadu waa inay noqdaan MON, TUE, WED, THU, FRI, SAT ama SUN.	يجب أن تكون أيام العمل MON أو TUE أو WED أو THU أو FRI أو SAT أو SUN.
+Each working day can be chosen once.	Maalin shaqo kasta hal mar ayaa la dooran karaa.	يمكن اختيار كل يوم عمل مرة واحدة.
+Enter the start time as HH:MM (24-hour).	Geli waqtiga bilowga sida HH:MM (24 saacadood).	أدخل وقت البدء بصيغة HH:MM (24 ساعة).
+Enter the end time as HH:MM (24-hour).	Geli waqtiga dhammaadka sida HH:MM (24 saacadood).	أدخل وقت الانتهاء بصيغة HH:MM (24 ساعة).
+Enter the grace period in whole minutes (0 or more).	Geli muddada naxariista daqiiqado dhan (0 ama ka badan).	أدخل مهلة السماح بدقائق كاملة (0 أو أكثر).
+The grace period cannot be longer than the shift ({length} minutes).	Muddada naxariistu kama dheeraan karto wareegga ({length} daqiiqo).	لا يمكن أن تكون مهلة السماح أطول من النوبة ({length} دقيقة).
+Enter the absence cutoff in whole minutes after the start.	Geli xadka maqnaanshaha daqiiqado dhan bilowga kadib.	أدخل حد الغياب بدقائق كاملة بعد البدء.
+The absence cutoff cannot be earlier than the end of the grace period.	Xadka maqnaanshuhu kama horrayn karo dhammaadka muddada naxariista.	لا يمكن أن يكون حد الغياب قبل نهاية مهلة السماح.
+The absence cutoff must be within the shift (at most {length} minutes).	Xadka maqnaanshuhu waa inuu ku jiraa wareegga (ugu badnaan {length} daqiiqo).	يجب أن يكون حد الغياب ضمن النوبة ({length} دقيقة على الأكثر).
+Choose the date the schedule takes effect (YYYY-MM-DD).	Dooro taariikhda jadwalku dhaqan galayo (YYYY-MM-DD).	اختر تاريخ سريان الجدول (YYYY-MM-DD).
+Choose whether check-out is on or off.	Dooro in bixitaanku shidan yahay ama dansan yahay.	اختر ما إذا كان الانصراف مفعّلًا أو متوقفًا.
+This shift is listed twice.	Wareeggan laba jeer ayaa la liis gareeyay.	هذه النوبة مدرجة مرتين.
+Another shift is already called "{name}".	Wareeg kale ayaa horey loogu magacaabay "{name}".	توجد نوبة أخرى باسم «{name}».
+Enter the time as HH:MM (24-hour).	Geli waqtiga sida HH:MM (24 saacadood).	أدخل الوقت بصيغة HH:MM (24 ساعة).
+There is no scheduled schedule change.	Isbeddel jadwal oo la qorsheeyay ma jiro.	لا يوجد تغيير جدول مجدول.
+School not found.	Dugsiga lama helin.	لم يُعثر على المدرسة.
+Version not found.	Nooca lama helin.	لم يُعثر على الإصدار.
+Domain not found.	Domain-ka lama helin.	لم يُعثر على النطاق.
+"host" must be a host name.	"host" waa inuu noqdaa magac host.	يجب أن يكون «host» اسم مضيف.
+The logo for documents is not a JPEG image. Upload the light mode logo again.	Astaanta dukumentiyadu ma aha sawir JPEG. Mar kale soo geli astaanta habka iftiinka.	شعار المستندات ليس صورة JPEG. ارفع شعار الوضع الفاتح مرة أخرى.
+The branding is not complete.	Astaantu ma dhammaystirna.	الهوية غير مكتملة.
+The palettes are not complete. Restore the generated palette and try again.	Midabadu ma dhammaystirna. Soo celi midabada la sameeyay oo isku day mar kale.	اللوحات غير مكتملة. استعد اللوحة المُنشأة وحاول مرة أخرى.
+The branding was changed since you loaded it. Reload it and try again.	Astaanta waa la beddelay tan iyo markii aad soo rartay. Dib u soo rar oo isku day mar kale.	تغيّرت الهوية منذ تحميلها. أعد تحميلها وحاول مرة أخرى.
+The draft changed after you previewed it. Preview it again before publishing.	Qabyadu way isbeddeshay kadib markii aad hordhac u samaysay. Mar kale hordhac u samee ka hor daabacaadda.	تغيّرت المسودة بعد معاينتها. عاينها مرة أخرى قبل النشر.
+Version {version} is already the published branding.	Nooca {version} horey ayuu u ahaa astaanta la daabacay.	الإصدار {version} هو الهوية المنشورة بالفعل.
+Publish the branding before enabling it.	Daabac astaanta ka hor intaadan shidin.	انشر الهوية قبل تفعيلها.
+The file has not arrived yet. Upload it again.	Faylku weli ma soo gaarin. Mar kale soo geli.	لم يصل الملف بعد. ارفعه مرة أخرى.
+File not found. Upload it again.	Faylka lama helin. Mar kale soo geli.	لم يُعثر على الملف. ارفعه مرة أخرى.
+The upload is not confirmed.	Soo gelinta lama xaqiijin.	لم يُؤكَّد الرفع.
+This file was uploaded for another purpose.	Faylkan waxaa loo soo geliyay ujeeddo kale.	رُفع هذا الملف لغرض آخر.
+First published branding.	Astaantii ugu horreysay ee la daabacay.	أول هوية منشورة.
+The image could not be read.	Sawirka lama akhrin karin.	تعذّرت قراءة الصورة.
+It must be exactly {exact} × {exact} pixels (it is {width} × {height}).	Waa inuu ahaadaa si sax ah {exact} × {exact} pixel (waa {width} × {height}).	يجب أن تكون {exact} × {exact} بكسل بالضبط (هي {width} × {height}).
+It must be square (it is {width} × {height}).	Waa inuu noqdaa afar gees siman (waa {width} × {height}).	يجب أن تكون مربعة (هي {width} × {height}).
+It must be at least {min} pixels on each side (it is {width} × {height}).	Waa inuu ahaadaa ugu yaraan {min} pixel dhinac kasta (waa {width} × {height}).	يجب ألا تقل عن {min} بكسل في كل جانب (هي {width} × {height}).
+It must be at most {max} pixels on each side (it is {width} × {height}).	Waa inuu ahaadaa ugu badnaan {max} pixel dhinac kasta (waa {width} × {height}).	يجب ألا تزيد عن {max} بكسل في كل جانب (هي {width} × {height}).
+Reload the branding and try again.	Dib u soo rar astaanta oo isku day mar kale.	أعد تحميل الهوية وحاول مرة أخرى.
+Send the draft.	Dir qabyada.	أرسل المسودة.
+Choose what the file is.	Dooro waxa faylku yahay.	اختر نوع الملف.
+Save the draft and preview it before publishing.	Kaydi qabyada oo hordhac u samee ka hor daabacaadda.	احفظ المسودة وعاينها قبل النشر.
+Enable or disable the branding.	Shid ama dami astaanta.	فعّل الهوية أو عطّلها.
+Names and taglines in Somali, Arabic and English.	Magacyada iyo hal-ku-dhegyada Soomaali, Carabi iyo Ingiriisi.	الأسماء والشعارات النصية بالصومالية والعربية والإنجليزية.
+One text per language (so, ar, en).	Hal qoraal luqad kasta (so, ar, en).	نص واحد لكل لغة (so وar وen).
+No line breaks, tabs or other control characters.	Jebin xariiq, tab ama xarfo kontorool kale ma jiraan.	بلا فواصل أسطر أو علامات جدولة أو أحرف تحكم أخرى.
+Choose one of the approved fonts.	Dooro mid ka mid ah farta la ansixiyay.	اختر أحد الخطوط المعتمدة.
+Primary, secondary and accent colours.	Midabada koowaad, labaad iyo muuqda.	الألوان الأساسية والثانوية والمميزة.
+A colour like #1a2b3c.	Midab sida #1a2b3c.	لون مثل #1a2b3c.
+Light and dark palettes.	Midabada iftiinka iyo mugdiga.	لوحتا الوضع الفاتح والداكن.
+Asset ids by slot.	Aqoonsiyada faylasha meel kasta.	معرّفات الأصول حسب الموضع.
+Upload the file again.	Mar kale soo geli faylka.	ارفع الملف مرة أخرى.
+Enter the display name in English (it is used when a translation is missing).	Geli magaca muuqda ee Ingiriisiga (waxaa la isticmaalaa marka turjumaad maqan tahay).	أدخل اسم العرض بالإنجليزية (يُستخدم عند غياب الترجمة).
+The logo for documents is missing. Upload the light mode logo again.	Astaanta dukumentiyadu way maqan tahay. Mar kale soo geli astaanta habka iftiinka.	شعار المستندات مفقود. ارفع شعار الوضع الفاتح مرة أخرى.
+Choose a version.	Dooro nooc.	اختر إصدارًا.
+Give a reason (at most 300 characters).	Sheeg sabab (ugu badnaan 300 xaraf).	اذكر سببًا (300 حرف على الأكثر).
+"{slug}" is used by another school. Choose another.	"{slug}" waxaa isticmaala dugsi kale. Dooro mid kale.	«{slug}» تستخدمه مدرسة أخرى. اختر غيره.
+This domain is EduTrack's own. Use the school's subdomain instead.	Domain-kani waa ka EduTrack. Halkii isticmaal subdomain-ka dugsiga.	هذا النطاق خاص بـ EduTrack. استخدم النطاق الفرعي للمدرسة بدلًا منه.
+{name} already has the custom domain {hostname}. Remove it first.	{name} horey ayuu u lahaa domain-ka gaarka ah {hostname}. Marka hore ka saar.	لـ {name} النطاق المخصص {hostname} بالفعل. أزله أولًا.
+This domain is used by another school.	Domain-kan waxaa isticmaala dugsi kale.	تستخدم مدرسة أخرى هذا النطاق.
+Verify the DNS records first.	Marka hore xaqiiji diiwaannada DNS.	تحقق من سجلات DNS أولًا.
+The hosting provider did not answer. Try again in a moment.	Bixiyaha martigelinta ma jawaabin. Isku day mar kale wax yar kadib.	لم يستجب مزوّد الاستضافة. حاول مرة أخرى بعد لحظة.
+Custom domains cannot be activated yet: the hosting connection (VERCEL_API_TOKEN and VERCEL_WEB_PROJECT_ID) is not configured on the server.	Domain-yada gaarka ah weli lama hawlgelin karo: xiriirka martigelinta (VERCEL_API_TOKEN iyo VERCEL_WEB_PROJECT_ID) laguma habayn server-ka.	لا يمكن تفعيل النطاقات المخصصة بعد: اتصال الاستضافة (VERCEL_API_TOKEN وVERCEL_WEB_PROJECT_ID) غير مُعدّ على الخادم.
+A reason is required to suspend an owner.	Sabab ayaa loo baahan yahay si milkiile loo hakiyo.	السبب مطلوب لتعليق مالك.
+Choose a school from the list.	Ka dooro dugsi liiska.	اختر مدرسة من القائمة.
+School owner not found.	Milkiilaha dugsiga lama helin.	لم يُعثر على مالك المدرسة.
+This school already has an owner. An owner cannot be replaced here.	Dugsigan horey ayuu u lahaa milkiile. Milkiile halkan laguma beddeli karo.	لهذه المدرسة مالك بالفعل. لا يمكن استبدال المالك هنا.
+The School Code cannot be changed.	Koodhka dugsiga lama beddeli karo.	لا يمكن تغيير رمز المدرسة.
+Send studentAttendance, examinations or fees.	Dir studentAttendance, examinations ama fees.	أرسل studentAttendance أو examinations أو fees.
+A reason is required to suspend a school.	Sabab ayaa loo baahan yahay si dugsi loo hakiyo.	السبب مطلوب لتعليق مدرسة.
+This School Code is already in use. Choose another code.	Koodhkan dugsiga horey ayaa loo isticmaalayay. Dooro koodh kale.	رمز المدرسة هذا مستخدم بالفعل. اختر رمزًا آخر.
+Only an active school can be suspended. This school is already suspended.	Dugsi firfircoon oo keliya ayaa la hakin karaa. Dugsigan horey ayaa loo hakiyay.	يمكن تعليق المدرسة النشطة فقط. هذه المدرسة معلّقة بالفعل.
+Only a suspended school can be reactivated. This school is already active.	Dugsi la hakiyay oo keliya ayaa dib loo hawlgelin karaa. Dugsigani horey ayuu u firfircoonaa.	يمكن إعادة تفعيل المدرسة المعلّقة فقط. هذه المدرسة نشطة بالفعل.
+Sample staff can only be added on a test system.	Shaqaalaha tusaalaha ah waxaa lagu dari karaa oo keliya nidaam tijaabo ah.	يمكن إضافة موظفين نموذجيين على نظام اختباري فقط.
+There is no scheduled assignment change.	Isbeddel qoondayn oo la qorsheeyay ma jiro.	لا يوجد تغيير تعيين مجدول.
+A staff account with this phone number already exists.	Akoon shaqaale oo lambarkan taleefanka leh ayaa horey u jiray.	يوجد حساب موظف بهذا الرقم بالفعل.
+This shift is not in {whose}'s schedule on {effectiveFrom}.	Wareeggani kuma jiro jadwalka {whose} {effectiveFrom}.	هذه النوبة ليست في جدول {whose} في {effectiveFrom}.
+A reason is required to suspend a staff member.	Sabab ayaa loo baahan yahay si shaqaale loo hakiyo.	السبب مطلوب لتعليق موظف.
+Choose the date the assignments take effect (YYYY-MM-DD).	Dooro taariikhda qoondayntu dhaqan galayso (YYYY-MM-DD).	اختر تاريخ سريان التعيينات (YYYY-MM-DD).
+Send the list of assigned shifts (it may be empty).	Dir liiska wareegyada la qoondeeyay (wuu bannaanaan karaa).	أرسل قائمة النوبات المعيّنة (قد تكون فارغة).
+At most 20 assigned shifts.	Ugu badnaan 20 wareeg oo la qoondeeyay.	20 نوبة معيّنة على الأكثر.
+Each assigned shift must be an object.	Wareeg kasta oo la qoondeeyay waa inuu noqdaa shay.	يجب أن تكون كل نوبة معيّنة كائنًا.
+Choose a shift.	Dooro wareeg.	اختر نوبة.
+This shift is listed twice; choose its days once.	Wareeggan laba jeer ayaa la liis gareeyay; hal mar dooro maalmihiisa.	هذه النوبة مدرجة مرتين؛ اختر أيامها مرة واحدة.
+Choose at least one day.	Dooro ugu yaraan hal maalin.	اختر يومًا واحدًا على الأقل.
+Days must be MON–SUN, each once.	Maalmuhu waa inay noqdaan MON–SUN, mid kastaa hal mar.	يجب أن تكون الأيام من MON إلى SUN، كل منها مرة واحدة.
+Choose "all" or 1 to 500 staff members.	Dooro "all" ama 1 ilaa 500 shaqaale.	اختر «all» أو من 1 إلى 500 موظف.
+Send true or false.	Dir true ama false.	أرسل true أو false.
+There is no scheduled transfer for this staff member.	Wareejin la qorsheeyay uma jirto shaqaalahan.	لا يوجد نقل مجدول لهذا الموظف.
+A transfer is already scheduled for this staff member. Cancel it first to choose another.	Wareejin ayaa horey loogu qorsheeyay shaqaalahan. Marka hore jooji si aad mid kale u doorato.	هناك نقل مجدول لهذا الموظف بالفعل. ألغِه أولًا لاختيار آخر.
+This transfer has already taken effect and can no longer be cancelled.	Wareejintani horey ayay u dhaqan gashay mar dambena lama joojin karo.	سرى هذا النقل بالفعل ولم يعد يمكن إلغاؤه.
+Choose a branch of your school.	Dooro laan ka mid ah dugsigaaga.	اختر فرعًا من مدرستك.
+This staff member already works at this branch. Choose another branch.	Shaqaalahani horey ayuu uga shaqeynayay laantan. Dooro laan kale.	يعمل هذا الموظف في هذا الفرع بالفعل. اختر فرعًا آخر.
+This branch is suspended and cannot receive staff. Choose an active branch.	Laantan waa la hakiyay mana qaadan karto shaqaale. Dooro laan firfircoon.	هذا الفرع معلّق ولا يمكنه استقبال موظفين. اختر فرعًا نشطًا.
+Ask for at most {MAX_COMPLETION_DAYS} days at a time.	Weydii ugu badnaan {MAX_COMPLETION_DAYS} maalmood hal mar.	اطلب {MAX_COMPLETION_DAYS} يومًا على الأكثر في المرة.
+Your branch is decided by your account.	Laantaada waxaa go'aamiya akoonkaaga.	يُحدَّد فرعك بحسابك.
+Managers record excuses for students of their branch. You can view them here.	Maamulayaashu waxay diiwaangeliyaan fasaxyada ardayda laantooda. Halkan ayaad ka arki kartaa.	يسجّل المديرون أعذار طلاب فرعهم. يمكنك عرضها هنا.
+Excuse not found.	Fasaxa lama helin.	لم يُعثر على العذر.
+Excuses can start on {earliest} at the earliest ({managerEditDays} days back).	Fasaxyadu waxay bilaaban karaan {earliest} ugu horrayn ({managerEditDays} maalmood dib).	يمكن أن تبدأ الأعذار في {earliest} على أقرب تقدير ({managerEditDays} يومًا للخلف).
+This excuse is already cancelled.	Fasaxan horey ayaa loo joojiyay.	هذا العذر ملغى بالفعل.
+Managers take student attendance for their branch. You can view it here.	Maamulayaashu waxay qaadaan imaanshaha ardayda laantooda. Halkan ayaad ka arki kartaa.	يسجّل المديرون حضور طلاب فرعهم. يمكنك عرضه هنا.
+Attendance session not found.	Fadhiga imaanshaha lama helin.	لم يُعثر على جلسة الحضور.
+Check the highlighted marks.	Hubi calaamadaha la iftiimiyay.	تحقق من العلامات المميزة.
+{name} is closed. Its attendance is kept as it is.	{name} waa xiran yahay. Imaanshihiisa sidiisa ayaa loo hayaa.	{name} مغلق. يُحتفظ بحضوره كما هو.
+{date} is outside {name}.	{date} waa ka baxsan {name}.	{date} خارج {name}.
+Attendance for {date} can no longer be taken or corrected ({managerEditDays} days after the date).	Imaanshaha {date} mar dambe lama qaadi karo lamana sixi karo ({managerEditDays} maalmood taariikhda kadib).	لم يعد يمكن تسجيل الحضور لـ {date} أو تصحيحه ({managerEditDays} يومًا بعد التاريخ).
+The branch was suspended at that time, so there is no attendance to take.	Laanta waa la hakiyay waqtigaas, sidaas darteed imaansho la qaado ma jiro.	كان الفرع معلّقًا في ذلك الوقت، لذا لا يوجد حضور لتسجيله.
+Someone else changed some of these marks meanwhile. Reload to see them, then try again.	Qof kale ayaa beddelay calaamadahan qaarkood inta u dhaxaysa. Dib u soo rar si aad u aragto, kadib isku day mar kale.	غيّر شخص آخر بعض هذه العلامات في الأثناء. أعد التحميل لرؤيتها ثم حاول مرة أخرى.
+This student is not on the class list of this session.	Ardaygani kuma jiro liiska fasalka ee fadhigan.	هذا الطالب ليس في قائمة صف هذه الجلسة.
+Give the reason for changing this mark after it was due.	Sheeg sababta loo beddelayo calaamaddan kadib markii waqtigeedii dhaafay.	اذكر سبب تغيير هذه العلامة بعد موعدها.
+This is not one of your lessons on that day.	Kani kama mid aha casharradaada maalintaas.	هذه ليست من حصصك في ذلك اليوم.
+These marks arrived too late to count. Ask your Manager to record this lesson’s attendance.	Calaamadahan aad bay u soo daaheen in la tiriyo. Weydii maamulahaaga inuu diiwaangeliyo imaanshaha casharkan.	وصلت هذه العلامات متأخرة جدًا لاحتسابها. اطلب من مديرك تسجيل حضور هذه الحصة.
+Your device clock differs from the server by more than 5 minutes. Set the date and time automatically; the marks are kept and sent again.	Saacadda qalabkaagu waxay kaga duwan tahay server-ka in ka badan 5 daqiiqo. Si toos ah u deji taariikhda iyo waqtiga; calaamadaha waa la hayaa oo mar kale ayaa la dirayaa.	تختلف ساعة جهازك عن الخادم بأكثر من 5 دقائق. اضبط التاريخ والوقت تلقائيًا؛ تُحفظ العلامات وتُرسل مرة أخرى.
+Ask for at most {MAX_REPORT_DAYS} days at a time.	Weydii ugu badnaan {MAX_REPORT_DAYS} maalmood hal mar.	اطلب {MAX_REPORT_DAYS} يومًا على الأكثر في المرة.
+Choose a {label}.	Dooro {label}.	اختر {label}.
+Subjects apply to lesson attendance.	Maaddooyinku waxay khuseeyaan imaanshaha casharka.	تنطبق المواد على حضور الحصص.
+Enter a percentage from 1 to 100.	Geli boqolley u dhaxaysa 1 ilaa 100.	أدخل نسبة من 1 إلى 100.
+Invalid page.	Boggu sax ma aha.	صفحة غير صالحة.
+Page size must be 1–200.	Cabbirka boggu waa inuu ahaadaa 1–200.	يجب أن يكون حجم الصفحة من 1 إلى 200.
+Choose a range of at most {MAX_REPORT_DAYS} days.	Dooro muddo ugu badnaan {MAX_REPORT_DAYS} maalmood ah.	اختر نطاقًا من {MAX_REPORT_DAYS} يومًا على الأكثر.
+The school is decided by your account and cannot be set.	Dugsiga waxaa go'aamiya akoonkaaga lamana dejin karo.	تُحدَّد المدرسة بحسابك ولا يمكن ضبطها.
+Your School Owner decides which settings branches may change.	Milkiilaha dugsigaaga ayaa go'aamiya dejinta laamuhu beddeli karaan.	يقرر مالك مدرستك الإعدادات التي يمكن للفروع تغييرها.
+Choose settings from the list.	Ka dooro dejin liiska.	اختر إعدادات من القائمة.
+Choose a date (YYYY-MM-DD).	Dooro taariikh (YYYY-MM-DD).	اختر تاريخًا (YYYY-MM-DD).
+Choose a half of the day or a lesson, not both.	Dooro badh maalin ama cashar, ha dooran labadaba.	اختر نصف يوم أو حصة، لا كليهما.
+Choose a period from 1 to {MAX_PERIOD_NUMBER}.	Dooro xiisad u dhaxaysa 1 ilaa {MAX_PERIOD_NUMBER}.	اختر فترة من 1 إلى {MAX_PERIOD_NUMBER}.
+Each mark must be an object.	Calaamad kastaa waa inay noqotaa shay.	يجب أن تكون كل علامة كائنًا.
+This student is marked twice.	Ardaygan laba jeer ayaa la calaamadeeyay.	هذا الطالب مسجّل مرتين.
+Invalid version.	Noocu sax ma aha.	إصدار غير صالح.
+Choose the first day (YYYY-MM-DD).	Dooro maalinta koowaad (YYYY-MM-DD).	اختر اليوم الأول (YYYY-MM-DD).
+Choose the last day (YYYY-MM-DD).	Dooro maalinta ugu dambeysa (YYYY-MM-DD).	اختر اليوم الأخير (YYYY-MM-DD).
+An excuse covers at most {MAX_EXCUSE_DAYS} days.	Fasaxu wuxuu daboolaa ugu badnaan {MAX_EXCUSE_DAYS} maalmood.	يغطي العذر {MAX_EXCUSE_DAYS} يومًا على الأكثر.
+Leave empty for whole days, or choose {BEFORE} or {AFTER}.	Bannaan uga tag maalmo dhan, ama dooro {BEFORE} ama {AFTER}.	اتركه فارغًا لأيام كاملة، أو اختر {BEFORE} أو {AFTER}.
+Choose lesson periods from 1 to {MAX_PERIOD_NUMBER}.	Dooro xiisadaha casharka u dhaxeeya 1 ilaa {MAX_PERIOD_NUMBER}.	اختر فترات الحصص من 1 إلى {MAX_PERIOD_NUMBER}.
+The reason must be at least 2 characters.	Sababtu waa inay ahaataa ugu yaraan 2 xaraf.	يجب أن يتكون السبب من حرفين على الأقل.
+Choose active, cancelled or all.	Dooro firfircoon, la joojiyay ama dhammaan.	اختر نشط أو ملغى أو الكل.
+Page size must be 1–100.	Cabbirka boggu waa inuu ahaadaa 1–100.	يجب أن يكون حجم الصفحة من 1 إلى 100.
+Send the device time at sending as an ISO time with a time zone.	Dir waqtiga qalabka marka la dirayo oo ah waqti ISO leh aagga waqtiga.	أرسل وقت الجهاز عند الإرسال بصيغة ISO مع المنطقة الزمنية.
+Mark at least one student.	Calaamadee ugu yaraan hal arday.	سجّل طالبًا واحدًا على الأقل.
+Send at most {MAX_MARKS} marks at a time.	Dir ugu badnaan {MAX_MARKS} calaamadood hal mar.	أرسل {MAX_MARKS} علامة على الأكثر في المرة.
+Teachers mark present or absent; Managers record late and excused.	Macallimiintu waxay calaamadeeyaan xadirey ama maqan; maamulayaashu waxay diiwaangeliyaan daahay iyo fasax.	يسجّل المعلمون حاضر أو غائب؛ ويسجّل المديرون متأخر ومعذور.
+Send the time of the mark as an ISO time with a time zone.	Dir waqtiga calaamadda oo ah waqti ISO leh aagga waqtiga.	أرسل وقت العلامة بصيغة ISO مع المنطقة الزمنية.
+Promotion not found.	Dallacaadda lama helin.	لم يُعثر على الترفيع.
+{label} not found.	{label} lama helin.	لم يُعثر على {label}.
+Some students are not part of this promotion.	Ardayda qaarkood kama mid aha dallacaaddan.	بعض الطلاب ليسوا جزءًا من هذا الترفيع.
+{name} must start after {name}.	{name} waa inuu bilaabmaa {name} kadib.	يجب أن يبدأ {name} بعد {name}.
+{name} is closed. Students cannot be enrolled in it.	{name} waa xiran yahay. Arday laguma qori karo.	{name} مغلق. لا يمكن قيد طلاب فيه.
+This promotion has been confirmed; it can no longer be changed.	Dallacaaddan waa la xaqiijiyay; mar dambe lama beddeli karo.	تم تأكيد هذا الترفيع؛ لم يعد يمكن تغييره.
+This promotion has been confirmed; decisions can no longer be changed.	Dallacaaddan waa la xaqiijiyay; go'aannada mar dambe lama beddeli karo.	تم تأكيد هذا الترفيع؛ لم يعد يمكن تغيير القرارات.
+The destination section must be an active section of {name} in this branch.	Qaybta loo socdo waa inay noqotaa qayb firfircoon oo {name} ah laantan.	يجب أن تكون الشعبة الوجهة شعبة نشطة من {name} في هذا الفرع.
+A promoted student goes to a later class than {name}.	Arday la dallacsiiyay wuxuu u gudbaa fasal ka dambeeya {name}.	ينتقل الطالب المُرفَّع إلى صف بعد {name}.
+A repeating student stays in {name}.	Arday ku celinaya wuxuu ku sii jiraa {name}.	يبقى الطالب المعيد في {name}.
+This promotion has already been confirmed.	Dallacaaddan horey ayaa loo xaqiijiyay.	تم تأكيد هذا الترفيع بالفعل.
+There are no students to process.	Arday la fuliyo ma jiro.	لا يوجد طلاب للمعالجة.
+Confirm the promotion before processing it.	Xaqiiji dallacaadda ka hor intaadan fulin.	أكّد الترفيع قبل معالجته.
+No students failed processing.	Arday fulintu ku fashilantay ma jiro.	لم يفشل أي طالب في المعالجة.
+Send sectionId or result.	Dir sectionId ama result.	أرسل sectionId أو result.
+Your students are in your own branch; "branch" cannot be chosen.	Ardaydaadu waxay ku jiraan laantaada; "branch" lama dooran karo.	طلابك في فرعك؛ لا يمكن اختيار «branch».

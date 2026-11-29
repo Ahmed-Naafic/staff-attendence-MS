@@ -27,14 +27,15 @@ import { useSession } from '../../auth';
 import { ClassFormModal, SectionFormModal, StatusBadge, StatusModal } from '../components/ClassModals.jsx';
 import { loadClass, loadOwnerBranches } from '../data/classesApi.js';
 import { pickYear } from '../utils/classRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const YEAR_SUFFIX = { current: ' (current)', planned: ' (planned)', closed: ' (closed)' };
 
 function Detail({ label, children }) {
   return (
     <div className="flex flex-col gap-0.5">
       <dt className="text-caption text-fg-muted">{label}</dt>
-      <dd className="text-body text-fg">{children || <span className="text-fg-muted">Not set</span>}</dd>
+      <dd className="text-body text-fg">{children || <span className="text-fg-muted">{t('Not set')}</span>}</dd>
     </div>
   );
 }
@@ -86,11 +87,11 @@ export default function ClassDetailsPage() {
   const yearClosed = year?.status === 'closed';
   const hasWritableYear = yearList.some((y) => y.status !== 'closed');
   const addReason = schoolSuspended
-    ? 'Your school is suspended.'
+    ? t('Your school is suspended.')
     : cls?.status === 'inactive'
       ? `${cls.name} is inactive. Reactivate it to add sections.`
       : !hasWritableYear
-        ? 'Plan an academic year first: sections belong to a planned or current year.'
+        ? t('Plan an academic year first: sections belong to a planned or current year.')
         : undefined;
   const open = (type, section) => {
     setNotice('');
@@ -108,11 +109,11 @@ export default function ClassDetailsPage() {
     const missing = details.error?.status === 404;
     return (
       <PageContainer>
-        <PageHeader title="Class" breadcrumbs={[{ label: 'Classes', to: `/classes?${back}` }, { label: 'Class' }]} />
+        <PageHeader title={t('Class')} breadcrumbs={[{ label: t('Classes'), to: `/classes?${back}` }, { label: t('Class') }]} />
         <Card>
           <ErrorState
-            title={missing ? 'Class not found' : 'The class could not be loaded'}
-            description={missing ? 'This class does not exist or is not part of your school.' : 'Check your connection and try again.'}
+            title={missing ? t('Class not found') : t('The class could not be loaded')}
+            description={missing ? t('This class does not exist or is not part of your school.') : t('Check your connection and try again.')}
             onRetry={missing ? undefined : details.retry}
           />
         </Card>
@@ -123,21 +124,21 @@ export default function ClassDetailsPage() {
   return (
     <PageContainer>
       <PageHeader
-        title={cls?.name ?? 'Class'}
-        breadcrumbs={[{ label: 'Classes', to: `/classes?${back}` }, { label: cls?.name ?? 'Class' }]}
+        title={cls?.name ?? t('Class')}
+        breadcrumbs={[{ label: t('Classes'), to: `/classes?${back}` }, { label: cls?.name ?? 'Class' }]}
         description={
           cls &&
-          `Order ${cls.sequence}${cls.description ? ` · ${cls.description}` : ''}. ${owner ? 'Sections of every branch of your school.' : 'Sections of your branch.'}`
+          t('Order {sequence}{v2}. {v3}', { sequence: cls.sequence, v2: cls.description ? ` · ${cls.description}` : '', v3: owner ? 'Sections of every branch of your school.' : 'Sections of your branch.' })
         }
         secondaryActions={
           owner &&
           cls && (
             <>
               <Button variant="outline" onClick={() => open('edit-class')} unavailableReason={schoolSuspended ? 'Your school is suspended.' : undefined}>
-                Edit Class
+               {t('Edit Class')}
               </Button>
               <Button variant={cls.status === 'active' ? 'ghost' : 'outline'} onClick={() => open('class-status')} unavailableReason={schoolSuspended ? 'Your school is suspended.' : undefined}>
-                {cls.status === 'active' ? 'Deactivate' : 'Reactivate'}
+                {cls.status === 'active' ? t('Deactivate') : t('Reactivate')}
               </Button>
             </>
           )
@@ -145,7 +146,7 @@ export default function ClassDetailsPage() {
         primaryAction={
           cls && (
             <Button leftIcon={Plus} onClick={() => open('add-section')} unavailableReason={addReason}>
-              Add Section
+             {t('Add Section')}
             </Button>
           )
         }
@@ -157,13 +158,13 @@ export default function ClassDetailsPage() {
         </Alert>
       )}
       {cls?.status === 'inactive' && (
-        <Alert variant="warning" title={`${cls.name} is inactive`}>
-          Its sections and history are kept, but no sections can be added or reactivated until the class is reactivated.
+        <Alert variant="warning" title={t('{name} is inactive', { name: cls.name })}>
+         {t('Its sections and history are kept, but no sections can be added or reactivated until the class is reactivated.')}
         </Alert>
       )}
       {yearClosed && (
-        <Alert variant="info" title={`${year.name} is closed`}>
-          Its sections are kept as they were and cannot be changed. Choose a planned or current year to manage sections.
+        <Alert variant="info" title={t('{name} is closed', { name: year.name })}>
+         {t('Its sections are kept as they were and cannot be changed. Choose a planned or current year to manage sections.')}
         </Alert>
       )}
 
@@ -171,18 +172,18 @@ export default function ClassDetailsPage() {
         <ClassSubjectsCard role={role} classId={cls.id} readOnlyReason={schoolSuspended ? 'Your school is suspended.' : undefined} onSaved={setNotice} focus={params.get('subjects')} />
       )}
 
-      <Card as="section" aria-label="Section filters" className="p-4">
+      <Card as="section" aria-label={t('Section filters')} className="p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Select
-            label="Academic year"
-            options={yearList.length ? yearList.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: 'No academic years yet' }]}
+            label={t('Academic year')}
+            options={yearList.length ? yearList.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: t('No academic years yet') }]}
             value={year?.id ?? ''}
             onChange={(event) => set('year', event.target.value)}
           />
           {owner && (
             <Select
-              label="Branch"
-              options={[{ value: '', label: 'All branches' }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+              label={t('Branch')}
+              options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
               value={branchFilter}
               onChange={(event) => set('branch', event.target.value)}
             />
@@ -191,22 +192,22 @@ export default function ClassDetailsPage() {
       </Card>
 
       {!details.data ? (
-        <div aria-busy="true" aria-label="Loading sections">
+        <div aria-busy="true" aria-label={t('Loading sections')}>
           <Skeleton className="h-64" />
         </div>
       ) : (
         <Card className="overflow-hidden">
-          <div role="region" aria-label="Sections" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-            <Table caption={`Sections of ${cls.name}${year ? ` in ${year.name}` : ''}`}>
+          <div role="region" aria-label={t('Sections')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+            <Table caption={t('Sections of {name}{v2}', { name: cls.name, v2: year ? ` in ${year.name}` : '' })}>
               <TableHead>
                 <TableRow interactive={false}>
-                  <TableHeaderCell>Section</TableHeaderCell>
-                  {owner && <TableHeaderCell>Branch</TableHeaderCell>}
-                  <TableHeaderCell>Students</TableHeaderCell>
-                  <TableHeaderCell>Capacity</TableHeaderCell>
-                  <TableHeaderCell>Room</TableHeaderCell>
-                  <TableHeaderCell>Status</TableHeaderCell>
-                  <TableHeaderCell align="right">Actions</TableHeaderCell>
+                  <TableHeaderCell>{t('Section')}</TableHeaderCell>
+                  {owner && <TableHeaderCell>{t('Branch')}</TableHeaderCell>}
+                  <TableHeaderCell>{t('Students')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Capacity')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Room')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                  <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -214,13 +215,13 @@ export default function ClassDetailsPage() {
                   <TableEmpty
                     columns={owner ? 7 : 6}
                     icon={Layers}
-                    title={year ? `No sections in ${year.name}` : 'No academic year yet'}
-                    description={year ? `Add ${cls.name}’s sections for ${year.name}, e.g. A, B and C.` : 'Sections belong to an academic year.'}
+                    title={year ? t('No sections in {name}', { name: year.name }) : t('No academic year yet')}
+                    description={year ? t('Add {name}’s sections for {name2}, e.g. A, B and C.', { name: cls.name, name2: year.name }) : t('Sections belong to an academic year.')}
                     action={
                       !addReason &&
                       !yearClosed && (
                         <Button size="sm" onClick={() => open('add-section')}>
-                          Add Section
+                         {t('Add Section')}
                         </Button>
                       )
                     }
@@ -228,7 +229,7 @@ export default function ClassDetailsPage() {
                 )}
                 {sections.map((s) => {
                   const locked = s.readOnly || schoolSuspended;
-                  const why = s.readOnly ? `${s.academicYear.name} is closed.` : schoolSuspended ? 'Your school is suspended.' : undefined;
+                  const why = s.readOnly ? `${s.academicYear.name} is closed.` : schoolSuspended ? t('Your school is suspended.') : undefined;
                   return (
                     <TableRow key={s.id} selected={selected?.id === s.id}>
                       <TableCell className="font-medium whitespace-nowrap">{s.displayName}</TableCell>
@@ -241,11 +242,11 @@ export default function ClassDetailsPage() {
                       </TableCell>
                       <TableCell align="right">
                         <TableActions>
-                          <Button size="sm" variant="ghost" onClick={() => setSelected(s)} aria-label={`View ${s.displayName}`}>
-                            View
+                          <Button size="sm" variant="ghost" onClick={() => setSelected(s)} aria-label={t('View {displayName}', { displayName: s.displayName })}>
+                           {t('View')}
                           </Button>
-                          <Button size="sm" variant="outline" onClick={() => open('edit-section', s)} unavailableReason={locked ? why : undefined} aria-label={`Edit ${s.displayName}`}>
-                            Edit
+                          <Button size="sm" variant="outline" onClick={() => open('edit-section', s)} unavailableReason={locked ? why : undefined} aria-label={t('Edit {displayName}', { displayName: s.displayName })}>
+                           {t('Edit')}
                           </Button>
                           <Button
                             size="sm"
@@ -254,7 +255,7 @@ export default function ClassDetailsPage() {
                             unavailableReason={locked ? why : undefined}
                             aria-label={`${s.status === 'active' ? 'Deactivate' : 'Reactivate'} ${s.displayName}`}
                           >
-                            {s.status === 'active' ? 'Deactivate' : 'Reactivate'}
+                            {s.status === 'active' ? t('Deactivate') : t('Reactivate')}
                           </Button>
                         </TableActions>
                       </TableCell>
@@ -270,17 +271,17 @@ export default function ClassDetailsPage() {
       <Drawer open={Boolean(selected)} onClose={() => setSelected(null)} title={selected?.displayName ?? ''} description={selected && `${selected.academicYear.name} · ${selected.branch.name}`}>
         {selected && (
           <dl className="grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
-            <Detail label="Class">{selected.class.name}</Detail>
-            <Detail label="Section name">{selected.name}</Detail>
-            <Detail label="Academic year">{`${selected.academicYear.name} (${selected.academicYear.startDate} to ${selected.academicYear.endDate})`}</Detail>
-            <Detail label="Branch">{`${selected.branch.name} (${selected.branch.code})`}</Detail>
-            <Detail label="Students">{String(selected.students ?? 0)}</Detail>
-            <Detail label="Capacity">{selected.capacity ? String(selected.capacity) : ''}</Detail>
-            <Detail label="Room">{selected.room}</Detail>
-            <Detail label="Status">
+            <Detail label={t('Class')}>{selected.class.name}</Detail>
+            <Detail label={t('Section name')}>{selected.name}</Detail>
+            <Detail label={t('Academic year')}>{t('{name} ({startDate} to {endDate})', { name: selected.academicYear.name, startDate: selected.academicYear.startDate, endDate: selected.academicYear.endDate })}</Detail>
+            <Detail label={t('Branch')}>{`${selected.branch.name} (${selected.branch.code})`}</Detail>
+            <Detail label={t('Students')}>{String(selected.students ?? 0)}</Detail>
+            <Detail label={t('Capacity')}>{selected.capacity ? String(selected.capacity) : ''}</Detail>
+            <Detail label={t('Room')}>{selected.room}</Detail>
+            <Detail label={t('Status')}>
               <StatusBadge status={selected.status} />
             </Detail>
-            <Detail label="Created">{formatDateTime(selected.createdAt)}</Detail>
+            <Detail label={t('Created')}>{formatDateTime(selected.createdAt)}</Detail>
           </dl>
         )}
       </Drawer>

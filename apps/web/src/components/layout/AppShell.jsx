@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 
+import { t } from '../../i18n/index.js';
 const AppShellContext = createContext(null);
 
 /**
@@ -30,9 +31,9 @@ export function AppShell({ sidebar, topbar, children }) {
     <AppShellContext.Provider value={value}>
       <a
         href="#main-content"
-        className="sr-only z-50 rounded-md bg-accent px-4 py-2 text-button text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 rounded-md bg-accent px-4 py-2 text-button text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:start-3"
       >
-        Skip to main content
+        {t('Skip to main content')}
       </a>
       <div className="flex min-h-dvh bg-page">
         {sidebar}

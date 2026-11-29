@@ -1,35 +1,36 @@
+import { t as tr } from '../../../i18n/index.js';
 // Student rules in the web app (immediate feedback; the API checks again).
 // Rules: docs/business-rules.md → Students; Student enrollment; Academic year promotion.
 
 export const STUDENT_STATUS = {
-  pending_enrollment: { label: 'Pending enrollment', variant: 'warning' },
-  enrolled: { label: 'Enrolled', variant: 'success' },
-  transferred_out: { label: 'Transferred out', variant: 'neutral' },
-  graduated: { label: 'Graduated', variant: 'info' },
+  pending_enrollment: { label: tr('Pending enrollment'), variant: 'warning' },
+  enrolled: { label: tr('Enrolled'), variant: 'success' },
+  transferred_out: { label: tr('Transferred out'), variant: 'neutral' },
+  graduated: { label: tr('Graduated'), variant: 'info' },
 };
 
 export const ENROLLMENT_STATUS = {
-  active: { label: 'Active', variant: 'success' },
-  completed: { label: 'Completed', variant: 'neutral' },
-  transferred_out: { label: 'Transferred out', variant: 'neutral' },
-  graduated: { label: 'Graduated', variant: 'info' },
+  active: { label: tr('Active'), variant: 'success' },
+  completed: { label: tr('Completed'), variant: 'neutral' },
+  transferred_out: { label: tr('Transferred out'), variant: 'neutral' },
+  graduated: { label: tr('Graduated'), variant: 'info' },
 };
-export const ENTRY = { new: 'New enrollment', promoted: 'Promoted', repeated: 'Repeating' };
-export const RESULT = { passed: 'Passed', failed: 'Failed' };
+export const ENTRY = { new: tr('New enrollment'), promoted: tr('Promoted'), repeated: tr('Repeating') };
+export const RESULT = { passed: tr('Passed'), failed: tr('Failed') };
 
 export const DECISION = {
-  PROMOTE: { label: 'Promote', variant: 'success' },
-  REPEAT: { label: 'Repeat', variant: 'warning' },
-  TRANSFER_OUT: { label: 'Transfer out', variant: 'neutral' },
-  GRADUATE: { label: 'Graduate', variant: 'info' },
-  PENDING: { label: 'Pending review', variant: 'error' },
+  PROMOTE: { label: tr('Promote'), variant: 'success' },
+  REPEAT: { label: tr('Repeat'), variant: 'warning' },
+  TRANSFER_OUT: { label: tr('Transfer out'), variant: 'neutral' },
+  GRADUATE: { label: tr('Graduate'), variant: 'info' },
+  PENDING: { label: tr('Pending review'), variant: 'error' },
 };
 export const ITEM_STATUS = {
-  draft: { label: 'Not confirmed', variant: 'neutral' },
-  waiting: { label: 'Waiting', variant: 'info' },
-  done: { label: 'Done', variant: 'success' },
-  failed: { label: 'Failed', variant: 'error' },
-  excluded: { label: 'Excluded (review)', variant: 'warning' },
+  draft: { label: tr('Not confirmed'), variant: 'neutral' },
+  waiting: { label: tr('Waiting'), variant: 'info' },
+  done: { label: tr('Done'), variant: 'success' },
+  failed: { label: tr('Failed'), variant: 'error' },
+  excluded: { label: tr('Excluded (review)'), variant: 'warning' },
 };
 
 const PHONE = /^\+?\d[\d -]{5,20}\d$/;
@@ -72,16 +73,16 @@ export function cleanProfile(values) {
 export function validateProfile(values, { now = today() } = {}) {
   const v = cleanProfile(values);
   const problems = {};
-  const required = { firstName: 'First name', lastName: 'Last name', guardianName: 'Guardian name', guardianPhone: 'Guardian phone' };
+  const required = { firstName: 'First name', lastName: 'Last name', guardianName: 'Guardian name', guardianPhone: tr('Guardian phone') };
   for (const [field, label] of Object.entries(required)) if (!v[field]) problems[field] = `${label} is required.`;
   for (const [field, max] of Object.entries({ firstName: 60, middleName: 60, lastName: 60, address: 200, guardianName: 120, guardianRelationship: 40, emergencyContactName: 120 })) {
-    if (v[field] && v[field].length > max) problems[field] = `At most ${max} characters.`;
+    if (v[field] && v[field].length > max) problems[field] = tr('At most {max} characters.', { max });
   }
-  if (!['MALE', 'FEMALE'].includes(v.gender)) problems.gender = 'Choose Male or Female.';
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(v.dateOfBirth ?? '')) problems.dateOfBirth = 'Date of birth is required.';
-  else if (v.dateOfBirth > now) problems.dateOfBirth = 'Date of birth cannot be in the future.';
+  if (!['MALE', 'FEMALE'].includes(v.gender)) problems.gender = tr('Choose Male or Female.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v.dateOfBirth ?? '')) problems.dateOfBirth = tr('Date of birth is required.');
+  else if (v.dateOfBirth > now) problems.dateOfBirth = tr('Date of birth cannot be in the future.');
   for (const field of ['phone', 'guardianPhone', 'emergencyContactPhone']) {
-    if (v[field] && (!PHONE.test(v[field]) || digits(v[field]) < 7 || digits(v[field]) > 15)) problems[field] = 'Enter a valid phone number, e.g. +252 61 2345678.';
+    if (v[field] && (!PHONE.test(v[field]) || digits(v[field]) < 7 || digits(v[field]) > 15)) problems[field] = tr('Enter a valid phone number, e.g. +252 61 2345678.');
   }
   return problems;
 }

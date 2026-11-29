@@ -35,7 +35,8 @@ test('zonedInstant gives the instant of a local time', () => {
 test('arriving within the reminder window: notify for the next shift not checked in', () => {
   const d = arrivalDecision(base());
   expect(d).toMatchObject({ action: 'notify', key: `checkin:${DATE}:am` });
-  expect(TEXTS.checkIn(d.shift).title).toMatch(/Xasuusin/);
+  // The app's language (English by default; Somali in src/i18n/__tests__/i18n.test.js).
+  expect(TEXTS.checkIn(d.shift).title).toBe('Reminder: record your check-in');
   expect(TEXTS.checkIn(d.shift).body).toMatch(/Subax.*08:00/);
 });
 

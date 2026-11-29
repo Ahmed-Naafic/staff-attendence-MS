@@ -5,6 +5,7 @@ import { useApiData } from '../../../hooks/useApiData.js';
 import { addOwner, loadSchoolsWithoutOwner, updateOwner } from '../data/ownerActions.js';
 import { cleanOwnerValues, MIN_PASSWORD_LENGTH, validateOwner } from '../utils/ownerValidation.js';
 
+import { t } from '../../../i18n/index.js';
 const CREATE_FIELDS = ['name', 'email', 'phone', 'schoolId', 'password'];
 const EDIT_FIELDS = ['name', 'email', 'phone'];
 const EMPTY = { name: '', email: '', phone: '', schoolId: '', password: '' };
@@ -15,9 +16,9 @@ function SchoolChoice({ id, value, onChange, error, choices }) {
   if (choices.status === 'error') {
     return (
       <div className="flex flex-col gap-2 sm:col-span-2">
-        <Select id={id} label="School" required disabled options={[]} placeholder="Schools could not be loaded" error={error} />
+        <Select id={id} label={t('School')} required disabled options={[]} placeholder={t('Schools could not be loaded')} error={error} />
         <Button variant="outline" size="sm" className="self-start" onClick={choices.retry}>
-          Load schools again
+          {t('Load schools again')}
         </Button>
       </div>
     );
@@ -29,18 +30,18 @@ function SchoolChoice({ id, value, onChange, error, choices }) {
   return (
     <Select
       id={id}
-      label="School"
+      label={t('School')}
       required
       disabled={loading || none}
-      placeholder={loading ? 'Loading schools…' : none ? 'Every school already has an owner' : 'Choose a school'}
+      placeholder={loading ? t('Loading schools…') : none ? t('Every school already has an owner') : t('Choose a school')}
       options={schools.map((s) => ({ value: s.id, label: `${s.name} (${s.code}) · ${s.location}` }))}
       value={value}
       onChange={onChange}
       error={error}
       hint={
         none
-          ? 'Register a school first: each school can have one owner.'
-          : `Only schools without an owner are listed. The school cannot be changed later.${more > 0 ? ` Showing ${schools.length} of ${schools.length + more}.` : ''}`
+          ? t('Register a school first: each school can have one owner.')
+          : t('Only schools without an owner are listed. The school cannot be changed later.{v1}', { v1: more > 0 ? ` Showing ${schools.length} of ${schools.length + more}.` : '' })
       }
       fieldClassName="sm:col-span-2"
     />
@@ -120,9 +121,9 @@ export function OwnerFormModal({ mode, owner, open, onClose, onSaved }) {
           setAttempt((n) => n + 1);
         }
       } else if (error.status === 404) {
-        setFormError('This school owner no longer exists.');
+        setFormError(t('This school owner no longer exists.'));
       } else {
-        setFormError(error.status === 0 ? error.message : 'The school owner could not be saved. Try again.');
+        setFormError(error.status === 0 ? error.message : t('The school owner could not be saved. Try again.'));
       }
     }
   }
@@ -140,30 +141,30 @@ export function OwnerFormModal({ mode, owner, open, onClose, onSaved }) {
       open={open}
       onClose={onClose}
       size="lg"
-      title={isCreate ? 'Add School Owner' : 'Edit Owner'}
+      title={isCreate ? t('Add School Owner') : t('Edit Owner')}
       description={
         isCreate
-          ? 'The owner account is active once it is added, and the owner signs in with the initial password.'
-          : `Owner of ${owner?.school ? `${owner.school.name} (${owner.school.code})` : 'no school'}. The school cannot be changed.`
+          ? t('The owner account is active once it is added, and the owner signs in with the initial password.')
+          : t('Owner of {v1}. The school cannot be changed.', { v1: owner?.school ? `${owner.school.name} (${owner.school.code})` : 'no school' })
       }
       loading={saving}
-      loadingLabel={isCreate ? 'Adding owner…' : 'Saving…'}
+      loadingLabel={isCreate ? t('Adding owner…') : t('Saving…')}
       error={formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={saving}>
-            {isCreate ? 'Add Owner' : 'Save Changes'}
+            {isCreate ? t('Add Owner') : t('Save Changes')}
           </Button>
         </>
       }
     >
       <form id={formId} onSubmit={submit} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Input label="Full name" required autoComplete="off" {...field('name')} fieldClassName="sm:col-span-2" />
-        <Input label="Email" type="email" required autoComplete="off" hint="The owner signs in with this email." {...field('email')} />
-        <Input label="Phone" type="tel" required autoComplete="off" placeholder="+252 61 2345678" {...field('phone')} />
+        <Input label={t('Full name')} required autoComplete="off" {...field('name')} fieldClassName="sm:col-span-2" />
+        <Input label={t('Email')} type="email" required autoComplete="off" hint={t('The owner signs in with this email.')} {...field('email')} />
+        <Input label={t('Phone')} type="tel" required autoComplete="off" placeholder="+252 61 2345678" {...field('phone')} />
         {isCreate && (
           <>
             <SchoolChoice
@@ -174,11 +175,11 @@ export function OwnerFormModal({ mode, owner, open, onClose, onSaved }) {
               choices={{ ...choices, retry: () => setAttempt((n) => n + 1) }}
             />
             <Input
-              label="Initial password"
+              label={t('Initial password')}
               type="password"
               required
               autoComplete="new-password"
-              hint={`At least ${MIN_PASSWORD_LENGTH} characters. Give it to the owner securely; it is not shown again.`}
+              hint={t('At least {MIN_PASSWORD_LENGTH} characters. Give it to the owner securely; it is not shown again.', { MIN_PASSWORD_LENGTH })}
               {...field('password')}
               fieldClassName="sm:col-span-2"
             />

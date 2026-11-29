@@ -80,7 +80,7 @@ after(async () => {
 });
 
 describe('public branding endpoint', () => {
-  test('returns only { platformName }, without sign-in', async () => {
+  test('returns only { platformName, logoUrl, faviconUrl, school } (school is null on the central address), without sign-in', async () => {
     await prisma.platformSettings.upsert({
       where: { id: 'platform' },
       create: { id: 'platform', platformName: `Public ${tag}`, supportEmail: `hidden-${tag}@example.com`, description: `Hidden ${tag}` },
@@ -88,14 +88,15 @@ describe('public branding endpoint', () => {
     });
     const res = await call('/api/branding');
     assert.equal(res.status, 200);
-    assert.deepEqual(res.body, { platformName: `Public ${tag}` });
+    assert.deepEqual(Object.keys(res.body), ['platformName', 'logoUrl', 'faviconUrl', 'school']);
+    assert.deepEqual((({ platformName, school }) => ({ platformName, school }))(res.body), { platformName: `Public ${tag}`, school: null });
     assert.ok(!res.text.includes(`hidden-${tag}`) && !res.text.includes(`Hidden ${tag}`), 'no other settings');
   });
 
   test('returns null when the name is not set or does not meet the rules', async () => {
     for (const stored of [null, '', '   ', `Line\nbreak ${tag}`, 'x'.repeat(61)]) {
       await prisma.platformSettings.update({ where: { id: 'platform' }, data: { platformName: stored } });
-      assert.deepEqual((await call('/api/branding')).body, { platformName: null }, JSON.stringify(stored));
+      assert.deepEqual((({ platformName, school }) => ({ platformName, school }))((await call('/api/branding')).body), { platformName: null, school: null }, JSON.stringify(stored));
     }
   });
 
@@ -205,7 +206,7 @@ describe('saving and auditing', () => {
     assert.ok(event.occurredAt >= start && event.occurredAt <= end, 'server timestamp');
 
     // The saved name is what every reader sees.
-    assert.deepEqual((await call('/api/branding')).body, { platformName: `After ${tag}` });
+    assert.deepEqual((({ platformName, school }) => ({ platformName, school }))((await call('/api/branding')).body), { platformName: `After ${tag}`, school: null });
     assert.equal((await call('/api/platform/settings', { cookie: cookies.SUPER_ADMIN })).body.settings.information.platformName, `After ${tag}`);
   });
 
@@ -264,7 +265,7 @@ describe('saving and auditing', () => {
     const saved = await prisma.platformSettings.findUnique({ where: { id: 'platform' } });
     await prisma.platformSettings.delete({ where: { id: 'platform' } });
     try {
-      assert.deepEqual((await call('/api/branding')).body, { platformName: null });
+      assert.deepEqual((({ platformName, school }) => ({ platformName, school }))((await call('/api/branding')).body), { platformName: null, school: null });
       const res = await save(`Fresh ${tag}`);
       assert.equal(res.status, 200);
       const row = await prisma.platformSettings.findUnique({ where: { id: 'platform' } });

@@ -57,7 +57,7 @@ const SAMPLE = {
   EXAM_DUTIES: { examination: 'Imtixaanka Badhtamaha', branch: 'Hodan', duties: [{ date: '2026-12-01', start: '08:00', end: '10:00', room: 'R1' }, { date: '2026-12-02', start: '10:30', end: '12:00', room: 'R2' }] },
 };
 
-test('every notification type has a Somali template; no English fallback and no other language', () => {
+test('every notification type has a Somali template; English and Arabic exist; no fallback for another language', () => {
   assert.deepEqual(templateTypes('so').sort(), Object.keys(NOTIFICATION_TYPES).sort());
   for (const type of Object.keys(NOTIFICATION_TYPES)) {
     const { title, body } = render(type, SAMPLE[type], 'so');
@@ -65,7 +65,9 @@ test('every notification type has a Somali template; no English fallback and no 
     // Approved Somali wording, not English labels.
     assert.doesNotMatch(`${title} ${body}`, /\b(Late|Present|Check-in|Check-out|Branch|School|Shift|Notification|Suspended)\b/, type);
   }
-  assert.throws(() => render('LATE_CHECK_IN', SAMPLE.LATE_CHECK_IN, 'en'), /No notification templates for language "en"/);
+  assert.deepEqual(templateTypes('en').sort(), Object.keys(NOTIFICATION_TYPES).sort());
+  assert.deepEqual(templateTypes('ar').sort(), Object.keys(NOTIFICATION_TYPES).sort());
+  assert.throws(() => render('LATE_CHECK_IN', SAMPLE.LATE_CHECK_IN, 'fr'), /No notification templates for language "fr"/);
   assert.throws(() => render('UNKNOWN', {}, 'so'), /No "so" template/);
 });
 

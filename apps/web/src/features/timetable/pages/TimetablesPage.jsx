@@ -11,7 +11,8 @@ import { loadOwnerBranches } from '../../classes/data/classesApi.js';
 import { pickYear } from '../../classes/utils/classRules.js';
 import { TimetableEditor } from '../components/TimetableEditor.jsx';
 import { loadTimetables } from '../data/timetableApi.js';
-
+
+import { t } from '../../../i18n/index.js';
 const YEAR_SUFFIX = { current: ' (current)', planned: ' (planned)', closed: ' (closed)' };
 
 /**
@@ -50,15 +51,15 @@ export default function TimetablesPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Timetables"
+        title={t('Timetables')}
         description={
           owner
-            ? 'Each section’s bell schedule and weekly lessons. Lesson attendance, the halves of the day and reports follow them.'
-            : 'Your sections’ bell schedules and weekly lessons. Lesson attendance, the halves of the day and reports follow them.'
+            ? t('Each section’s bell schedule and weekly lessons. Lesson attendance, the halves of the day and reports follow them.')
+            : t('Your sections’ bell schedules and weekly lessons. Lesson attendance, the halves of the day and reports follow them.')
         }
-        primaryAction={<LinkButton to="/bell-schedules" variant="outline">Bell Schedules</LinkButton>}
+        primaryAction={<LinkButton to="/bell-schedules" variant="outline">{t('Bell Schedules')}</LinkButton>}
       />
-      {school.data === 'suspended' && <Alert variant="warning" title="Your school is suspended">You can view timetables but not change them until the school is reactivated.</Alert>}
+      {school.data === 'suspended' && <Alert variant="warning" title={t('Your school is suspended')}>{t('You can view timetables but not change them until the school is reactivated.')}</Alert>}
       {notice && (
         <Alert variant="success" onDismiss={() => setNotice('')}>
           {notice}
@@ -69,51 +70,51 @@ export default function TimetablesPage() {
         <>
           <div>
             <Button variant="outline" size="sm" onClick={() => set('section', '')}>
-              All sections
+             {t('All sections')}
             </Button>
           </div>
           <TimetableEditor role={role} sectionId={sectionId} writable={writable} onNotice={setNotice} />
         </>
       ) : (
         <>
-          <Card as="section" aria-label="Timetable filters" className="p-4">
+          <Card as="section" aria-label={t('Timetable filters')} className="p-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Select
-                label="Academic year"
-                options={(years.data?.items ?? []).length ? years.data.items.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: 'No academic years yet' }]}
+                label={t('Academic year')}
+                options={(years.data?.items ?? []).length ? years.data.items.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: t('No academic years yet') }]}
                 value={year?.id ?? ''}
                 onChange={(e) => set('year', e.target.value)}
               />
               {owner && (
                 <Select
-                  label="Branch"
-                  options={[{ value: '', label: 'All branches' }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+                  label={t('Branch')}
+                  options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
                   value={branch}
                   onChange={(e) => set('branch', e.target.value)}
                 />
               )}
             </div>
           </Card>
-          {years.data && !year && <Alert variant="info" title="No academic year yet">Timetables belong to the sections of an academic year.</Alert>}
-          {missing > 0 && <Alert variant="info">{missing} active section{missing === 1 ? ' has' : 's have'} no timetable yet: no lessons or halves of the day for attendance until one is set.</Alert>}
+          {years.data && !year && <Alert variant="info" title={t('No academic year yet')}>{t('Timetables belong to the sections of an academic year.')}</Alert>}
+          {missing > 0 && <Alert variant="info">{missing} {t('active section')}{missing === 1 ? t(' has') : t('s have')} {t('no timetable yet: no lessons or halves of the day for attendance until one is set.')}</Alert>}
           {year && (
             <Card className="overflow-hidden">
               {list.status === 'error' && !list.data ? (
-                <ErrorState title="Timetables could not be loaded" description="Check your connection and try again." onRetry={list.retry} />
+                <ErrorState title={t('Timetables could not be loaded')} description={t('Check your connection and try again.')} onRetry={list.retry} />
               ) : (
-                <div role="region" aria-label="Timetables" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-                  <Table caption={`Timetables in ${year.name}`}>
+                <div role="region" aria-label={t('Timetables')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+                  <Table caption={t('Timetables in {name}', { name: year.name })}>
                     <TableHead>
                       <TableRow interactive={false}>
-                        <TableHeaderCell>Section</TableHeaderCell>
-                        <TableHeaderCell>Bell schedule</TableHeaderCell>
-                        <TableHeaderCell>Lessons a week</TableHeaderCell>
-                        <TableHeaderCell>Status</TableHeaderCell>
+                        <TableHeaderCell>{t('Section')}</TableHeaderCell>
+                        <TableHeaderCell>{t('Bell schedule')}</TableHeaderCell>
+                        <TableHeaderCell>{t('Lessons a week')}</TableHeaderCell>
+                        <TableHeaderCell>{t('Status')}</TableHeaderCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
                       {!list.data && <TableLoading columns={4} />}
-                      {list.data && !items.length && <TableEmpty columns={4} icon={CalendarClock} title="No sections" description="Sections of this year appear here." />}
+                      {list.data && !items.length && <TableEmpty columns={4} icon={CalendarClock} title={t('No sections')} description={t('Sections of this year appear here.')} />}
                       {items.map((i) => (
                         <TableRow key={i.section.id}>
                           <TableCell className="whitespace-nowrap">
@@ -126,11 +127,11 @@ export default function TimetablesPage() {
                           <TableCell className="tabular-nums text-fg-secondary">{i.timetable ? i.timetable.lessons : '—'}</TableCell>
                           <TableCell>
                             {!i.timetable ? (
-                              <Badge variant={i.section.status === 'active' ? 'warning' : 'neutral'}>{i.section.status === 'active' ? 'Not set' : 'Inactive section'}</Badge>
+                              <Badge variant={i.section.status === 'active' ? 'warning' : 'neutral'}>{i.section.status === 'active' ? t('Not set') : t('Inactive section')}</Badge>
                             ) : i.timetable.state === 'scheduled' ? (
-                              <Badge variant="info">From {formatFullDay(i.timetable.effectiveFrom)}</Badge>
+                              <Badge variant="info">{t('From')} {formatFullDay(i.timetable.effectiveFrom)}</Badge>
                             ) : (
-                              <Badge variant="success">{i.nextChange ? `Changes ${formatFullDay(i.nextChange)}` : 'Set'}</Badge>
+                              <Badge variant="success">{i.nextChange ? t('Changes {formatFullDay}', { formatFullDay: formatFullDay(i.nextChange) }) : t('Set')}</Badge>
                             )}
                           </TableCell>
                         </TableRow>

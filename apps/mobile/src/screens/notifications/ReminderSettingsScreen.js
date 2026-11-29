@@ -20,15 +20,16 @@ import { enablePush } from '../../notifications/push';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space, TOUCH } from '../../theme/tokens';
 
+import { t } from '../../i18n/index.js';
 const CATEGORY_LABELS = {
-  MISSING_CHECK_OUT: 'Missing check-outs',
-  ASSIGNMENT: 'Shift assignment changes',
-  SCHEDULE: 'Branch schedule changes',
-  STATUS: 'School and branch suspensions',
-  ANNOUNCEMENT: 'EduTrack announcements',
-  TRANSFER: 'Branch transfers',
-  STUDENT_ATTENDANCE: 'Lesson attendance reminders',
-  EXAMINATION: 'Examination invigilation duties',
+  MISSING_CHECK_OUT: t('Missing check-outs'),
+  ASSIGNMENT: t('Shift assignment changes'),
+  SCHEDULE: t('Branch schedule changes'),
+  STATUS: t('School and branch suspensions'),
+  ANNOUNCEMENT: t('EduTrack announcements'),
+  TRANSFER: t('Branch transfers'),
+  STUDENT_ATTENDANCE: t('Lesson attendance reminders'),
+  EXAMINATION: t('Examination invigilation duties'),
 };
 
 function Row({ label, description, value, onChange, disabled, testID }) {
@@ -56,13 +57,13 @@ function Minutes({ label, value, min, max, onChange, disabled }) {
       <AppText variant="body" style={{ flex: 1 }}>
         {label}
       </AppText>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${label}: fewer minutes`} disabled={disabled || value <= min} onPress={() => step(-5)} style={styles.stepper}>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('{label}: fewer minutes', { label })} disabled={disabled || value <= min} onPress={() => step(-5)} style={styles.stepper}>
         <Icon name="remove" color={disabled || value <= min ? colors.fgDisabled : colors.fg} />
       </Pressable>
-      <AppText variant="body" accessibilityLabel={`${value} minutes`} style={{ minWidth: 64, textAlign: 'center' }}>
-        {value} min
+      <AppText variant="body" accessibilityLabel={t('{value} minutes', { value })} style={{ minWidth: 64, textAlign: 'center' }}>
+       {t('{value} min', { value })}
       </AppText>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${label}: more minutes`} disabled={disabled || value >= max} onPress={() => step(5)} style={styles.stepper}>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('{label}: more minutes', { label })} disabled={disabled || value >= max} onPress={() => step(5)} style={styles.stepper}>
         <Icon name="add" color={disabled || value >= max ? colors.fgDisabled : colors.fg} />
       </Pressable>
     </View>
@@ -78,7 +79,7 @@ export default function ReminderSettingsScreen({ navigation }) {
   const [notice, setNotice] = useState(null);
   const [consentAsk, setConsentAsk] = useState(false);
 
-  if (!preferences) return <LoadingView label="Loading settings…" />;
+  if (!preferences) return <LoadingView label={t('Loading settings…')} />;
   const r = preferences.reminders;
 
   async function save(values, after) {
@@ -96,7 +97,7 @@ export default function ReminderSettingsScreen({ navigation }) {
 
   async function needNotifications() {
     const status = await notificationPermission({ ask: true }).catch(() => 'denied');
-    if (status !== 'granted') setNotice('Notifications are turned off for EduTrack on this phone. Turn them on in the phone settings to receive reminders.');
+    if (status !== 'granted') setNotice(t('Notifications are turned off for EduTrack on this phone. Turn them on in the phone settings to receive reminders.'));
     return status === 'granted';
   }
 
@@ -110,8 +111,8 @@ export default function ReminderSettingsScreen({ navigation }) {
     if (status.background !== 'granted') {
       setNotice(
         status.canAskAgain
-          ? 'Check-in reminders need location access set to “Allow all the time”. Without it the reminder cannot work; your check-ins are not affected.'
-          : 'Location access “Allow all the time” is turned off or restricted for EduTrack. Open the phone settings to allow it, or keep check-in reminders off.',
+          ? t('Check-in reminders need location access set to “Allow all the time”. Without it the reminder cannot work; your check-ins are not affected.')
+          : t('Location access “Allow all the time” is turned off or restricted for EduTrack. Open the phone settings to allow it, or keep check-in reminders off.'),
       );
     }
   }
@@ -124,7 +125,7 @@ export default function ReminderSettingsScreen({ navigation }) {
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <ScreenHeader title="Notifications and reminders" onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('Notifications and reminders')} onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={styles.content}>
         {error ? <Notice tone="error" message={error} /> : null}
         {notice ? (
@@ -134,13 +135,13 @@ export default function ReminderSettingsScreen({ navigation }) {
         {preferences.push.available ? (
           <>
             <AppText variant="label" color={colors.fgSecondary} style={styles.groupLabel}>
-              Push notifications
+             {t('Push notifications')}
             </AppText>
             <Card style={styles.card}>
               <Row
                 testID="push-switch"
-                label="Notify me on this phone"
-                description="Shows “You have a new notification” on the lock screen. Details are only shown inside EduTrack."
+                label={t('Notify me on this phone')}
+                description={t('Shows “You have a new notification” on the lock screen. Details are only shown inside EduTrack.')}
                 value={preferences.push.enabled}
                 disabled={saving}
                 onChange={(on) => save({ pushEnabled: on }, async () => on && (await needNotifications()) && setPushState(await enablePush(api, { ask: true })))}
@@ -150,43 +151,43 @@ export default function ReminderSettingsScreen({ navigation }) {
         ) : null}
 
         <AppText variant="label" color={colors.fgSecondary} style={styles.groupLabel}>
-          Reminders
+         {t('Reminders')}
         </AppText>
         <Card style={styles.card}>
-          {!preferences.branchOperating ? <Notice tone="info" message="Your branch or school is suspended, so there are no check-in reminders." /> : null}
+          {!preferences.branchOperating ? <Notice tone="info" message={t('Your branch or school is suspended, so there are no check-in reminders.')} /> : null}
           <Row
             testID="checkin-switch"
-            label="Check-in reminder when I arrive"
-            description={r.checkIn.available ? 'Uses your phone’s location only to notice you arrived at your branch. No location history is kept. A reminder does not check you in.' : 'Turned off by your platform or branch.'}
+            label={t('Check-in reminder when I arrive')}
+            description={r.checkIn.available ? t('Uses your phone’s location only to notice you arrived at your branch. No location history is kept. A reminder does not check you in.') : t('Turned off by your platform or branch.')}
             value={r.checkIn.enabled && r.checkIn.consented}
             disabled={saving || !r.checkIn.available}
             onChange={(on) => (on ? setConsentAsk(true) : save({ checkInReminder: false, locationConsent: false }))}
           />
           {r.checkIn.enabled && r.checkIn.consented && !backgroundGranted ? (
             <AppText variant="small" color={colors.warningFg} style={{ paddingHorizontal: space(4), paddingBottom: space(3) }}>
-              Location “Allow all the time” is not on, so this reminder is not active.
+             {t('Location “Allow all the time” is not on, so this reminder is not active.')}
             </AppText>
           ) : null}
           {r.checkIn.adjustable && r.checkIn.enabled ? (
-            <Minutes label="From (minutes before start)" value={r.checkIn.leadMinutes} min={r.checkIn.min} max={r.checkIn.max} disabled={saving} onChange={(m) => save({ checkInLeadMinutes: m })} />
+            <Minutes label={t('From (minutes before start)')} value={r.checkIn.leadMinutes} min={r.checkIn.min} max={r.checkIn.max} disabled={saving} onChange={(m) => save({ checkInLeadMinutes: m })} />
           ) : null}
           <Divider />
           <Row
             testID="checkout-switch"
-            label="Check-out reminder"
-            description={r.checkOut.available ? 'Before your shift ends, after you checked in, on days your branch uses check-out.' : 'Turned off by your platform or branch.'}
+            label={t('Check-out reminder')}
+            description={r.checkOut.available ? t('Before your shift ends, after you checked in, on days your branch uses check-out.') : t('Turned off by your platform or branch.')}
             value={r.checkOut.enabled}
             disabled={saving || !r.checkOut.available}
             onChange={(on) => save({ checkOutReminder: on }, () => on && needNotifications())}
           />
           {r.checkOut.adjustable && r.checkOut.enabled ? (
-            <Minutes label="Minutes before the end" value={r.checkOut.leadMinutes} min={r.checkOut.min} max={r.checkOut.max} disabled={saving} onChange={(m) => save({ checkOutLeadMinutes: m })} />
+            <Minutes label={t('Minutes before the end')} value={r.checkOut.leadMinutes} min={r.checkOut.min} max={r.checkOut.max} disabled={saving} onChange={(m) => save({ checkOutLeadMinutes: m })} />
           ) : null}
           <Divider />
           <Row
             testID="upload-switch"
-            label="Upload reminder"
-            description="When an event saved without internet is close to the 24-hour upload limit."
+            label={t('Upload reminder')}
+            description={t('When an event saved without internet is close to the 24-hour upload limit.')}
             value={r.upload.enabled}
             disabled={saving || !r.upload.available}
             onChange={(on) => save({ uploadReminder: on }, () => on && needNotifications())}
@@ -194,7 +195,7 @@ export default function ReminderSettingsScreen({ navigation }) {
         </Card>
 
         <AppText variant="label" color={colors.fgSecondary} style={styles.groupLabel}>
-          Notifications in the app
+         {t('Notifications in the app')}
         </AppText>
         <Card style={styles.card}>
           {categories.map((c, i) => (
@@ -203,7 +204,7 @@ export default function ReminderSettingsScreen({ navigation }) {
               <Row
                 testID={`category-${c.key}`}
                 label={CATEGORY_LABELS[c.key]}
-                description={c.mandatory ? 'Always on.' : null}
+                description={c.mandatory ? t('Always on.') : null}
                 value={c.enabled}
                 disabled={saving || c.mandatory}
                 onChange={(on) => save({ disabledCategories: disabled(c.key, on) })}
@@ -212,14 +213,14 @@ export default function ReminderSettingsScreen({ navigation }) {
           ))}
         </Card>
         <AppText variant="small" color={colors.fgMuted} style={{ marginTop: space(3) }}>
-          Notifications are in Somali and kept for 90 days.
+         {t('Notifications follow your language and are kept for 90 days.')}
         </AppText>
       </ScrollView>
       <ConfirmDialog
         visible={consentAsk}
-        title="Turn on check-in reminders?"
-        message="Your phone will tell EduTrack when you arrive at your branch, so it can remind you to check in. Your location is not tracked or saved, and nothing is sent to the server. A reminder never checks you in. Next, allow location “All the time” for EduTrack."
-        confirmLabel="Agree and continue"
+        title={t('Turn on check-in reminders?')}
+        message={t('Your phone will tell EduTrack when you arrive at your branch, so it can remind you to check in. Your location is not tracked or saved, and nothing is sent to the server. A reminder never checks you in. Next, allow location “All the time” for EduTrack.')}
+        confirmLabel={t('Agree and continue')}
         onConfirm={agreeToLocation}
         onCancel={() => setConsentAsk(false)}
       />

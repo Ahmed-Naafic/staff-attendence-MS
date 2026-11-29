@@ -5,7 +5,8 @@ import { effectiveDateHint, effectiveTimeHint, effectiveTimeProblem, nextQuarter
 import { saveAssignments } from '../data/staffApi.js';
 import { shiftsOn, toRequestAssignments, validateAssignments } from '../utils/staffRules.js';
 import { ShiftDaysPicker } from './ShiftDaysPicker.jsx';
-
+
+import { t } from '../../../i18n/index.js';
 /**
  * Change a staff member's shift assignments: a complete new set from a date. Lists the branch
  * shifts of the schedule in effect on that date; ticking a shift's days assigns it. Starts from the
@@ -57,7 +58,7 @@ export function AssignmentEditorModal({ staff, open, onClose, onSaved }) {
       if (error.details && error.code === 'VALIDATION_ERROR') {
         setErrors(error.details);
         setFormError(Object.values(error.details)[0]);
-      } else setFormError(error.code === 'BRANCH_NOT_OPERATING' || error.status === 0 ? error.message : 'The assignments could not be saved. Try again.');
+      } else setFormError(error.code === 'BRANCH_NOT_OPERATING' || error.status === 0 ? error.message : t('The assignments could not be saved. Try again.'));
     }
   }
 
@@ -66,18 +67,18 @@ export function AssignmentEditorModal({ staff, open, onClose, onSaved }) {
       open={open}
       onClose={onClose}
       size="lg"
-      title="Change Shift Assignments"
-      description={staff && `${staff.name} · ${staff.staffId}. Times are in ${info.timeZone}.`}
+      title={t('Change Shift Assignments')}
+      description={staff && t('{name} · {staffId}. Times are in {timeZone}.', { name: staff.name, staffId: staff.staffId, timeZone: info.timeZone })}
       loading={saving}
-      loadingLabel="Saving…"
+      loadingLabel={t('Saving…')}
       error={formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={saving}>
-            Save Assignments
+           {t('Save Assignments')}
           </Button>
         </>
       }
@@ -94,7 +95,7 @@ export function AssignmentEditorModal({ staff, open, onClose, onSaved }) {
         >
           <Input
             id={`${formId}-date`}
-            label="Effective from"
+            label={t('Effective from')}
             type="date"
             required
             min={info.earliestEffectiveDate}
@@ -117,7 +118,7 @@ export function AssignmentEditorModal({ staff, open, onClose, onSaved }) {
           {info.timedChanges && (
             <Input
               id={`${formId}-time`}
-              label="Effective time"
+              label={t('Effective time')}
               type="time"
               required
               value={effectiveTime}
@@ -131,7 +132,7 @@ export function AssignmentEditorModal({ staff, open, onClose, onSaved }) {
           )}
           {info.scheduled && (
             <p className="rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-small text-warning-fg">
-              A change is already scheduled from {whenText(info.scheduled)}. Saving replaces it (it is kept in the history as cancelled).
+             {t('A change is already scheduled from')} {whenText(info.scheduled)}{t('. Saving replaces it (it is kept in the history as cancelled).')}
             </p>
           )}
           <ShiftDaysPicker

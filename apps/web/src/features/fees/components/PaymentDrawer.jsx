@@ -7,32 +7,33 @@ import { saveFile } from '../../attendance-reports/utils/exportRules.js';
 import { downloadReceipt, loadPayable, markReceiptPrinted, recordPayment, searchPayers } from '../data/feeApi.js';
 import { checkPayment, dayText, fromCents, money, toCents } from '../utils/feeFormat.js';
 import { printBlob } from './FeeShell.jsx';
-
+
+import { t } from '../../../i18n/index.js';
 /** Search students by name or Student ID (the role's scope), showing class and balance. */
 export function StudentPicker({ role, currency, onPick, autoFocus = true }) {
   const [text, setText] = useState('');
   const results = useApiData(() => (text.trim().length >= 2 ? searchPayers(role, text) : Promise.resolve({ items: [] })), `payers|${role}|${text}`, { delayMs: 250 });
   return (
     <div className="flex flex-col gap-2">
-      <Input label="Student" type="search" placeholder="Search by name or Student ID…" value={text} onChange={(e) => setText(e.target.value)} autoFocus={autoFocus} />
+      <Input label={t('Student')} type="search" placeholder={t('Search by name or Student ID…')} value={text} onChange={(e) => setText(e.target.value)} autoFocus={autoFocus} />
       {text.trim().length >= 2 && (
-        <ul className="max-h-64 overflow-y-auto rounded-md border border-border-subtle" aria-label="Matching students">
+        <ul className="max-h-64 overflow-y-auto rounded-md border border-border-subtle" aria-label={t('Matching students')}>
           {results.status === 'loading' && !results.data && (
             <li className="flex items-center gap-2 p-3 text-small text-fg-muted">
-              <Spinner size="sm" /> Searching…
+              <Spinner size="sm" /> {t('Searching…')}
             </li>
           )}
-          {results.data?.items.length === 0 && <li className="p-3 text-small text-fg-muted">No student matches.</li>}
+          {results.data?.items.length === 0 && <li className="p-3 text-small text-fg-muted">{t('No student matches.')}</li>}
           {results.data?.items.map((s) => (
             <li key={s.id}>
-              <button type="button" onClick={() => onPick(s)} className="flex w-full items-center gap-3 border-b border-border-subtle px-3 py-2 text-left last:border-0 hover:bg-muted focus-visible:bg-muted focus-visible:outline-none">
+              <button type="button" onClick={() => onPick(s)} className="flex w-full items-center gap-3 border-b border-border-subtle px-3 py-2 text-start last:border-0 hover:bg-muted focus-visible:bg-muted focus-visible:outline-none">
                 <span className="grid size-8 place-items-center rounded-full bg-accent-soft text-accent-fg">
                   <UserRound className="size-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium text-fg">{s.name}</span>
                   <span className="block truncate text-caption text-fg-muted">
-                    {s.studentNumber} · {s.class ?? 'Not enrolled'}
+                    {s.studentNumber} · {s.class ?? t('Not enrolled')}
                     {s.branch ? ` · ${s.branch.name}` : ''}
                   </span>
                 </span>
@@ -84,7 +85,7 @@ export function PaymentDrawer({ role, currency, open, onClose, student: preset, 
 
   const submit = async () => {
     setError('');
-    if (amount === null || amount <= 0) return setError('Enter the amount received.');
+    if (amount === null || amount <= 0) return setError(t('Enter the amount received.'));
     if (check.problems.length) return setError(check.problems[0]);
     setSaving(true);
     try {
@@ -104,12 +105,12 @@ export function PaymentDrawer({ role, currency, open, onClose, student: preset, 
         open={open && !receipt}
         onClose={onClose}
         size="lg"
-        title="Record Payment"
-        description="Cash only. Choose exactly which fees this payment covers."
+        title={t('Record Payment')}
+        description={t('Cash only. Choose exactly which fees this payment covers.')}
         footer={
           <div className="flex justify-end gap-2">
-            <Button variant="ghost" onClick={onClose}>Cancel</Button>
-            <Button leftIcon={Banknote} loading={saving} disabled={!student || !lines.length} onClick={submit}>Record Payment</Button>
+            <Button variant="ghost" onClick={onClose}>{t('Cancel')}</Button>
+            <Button leftIcon={Banknote} loading={saving} disabled={!student || !lines.length} onClick={submit}>{t('Record Payment')}</Button>
           </div>
         }
       >
@@ -126,8 +127,8 @@ export function PaymentDrawer({ role, currency, open, onClose, student: preset, 
                 <p className="truncate text-caption text-fg-muted">{student.studentNumber}{student.class ? ` · ${student.class}` : ''}</p>
               </div>
               {!preset && (
-                <Button size="sm" variant="ghost" leftIcon={X} onClick={() => setStudent(null)} aria-label="Choose another student">
-                  Change
+                <Button size="sm" variant="ghost" leftIcon={X} onClick={() => setStudent(null)} aria-label={t('Choose another student')}>
+                 {t('Change')}
                 </Button>
               )}
             </div>
@@ -136,51 +137,51 @@ export function PaymentDrawer({ role, currency, open, onClose, student: preset, 
           {student && payable.data && (
             <>
               <div className="grid grid-cols-3 gap-2 rounded-md bg-muted p-3 text-small">
-                <div><p className="text-fg-muted">Outstanding</p><p className="font-semibold tabular-nums">{money(payable.data.totals.outstanding, currency)}</p></div>
-                <div><p className="text-fg-muted">Overdue</p><p className="font-semibold tabular-nums text-error-fg">{money(payable.data.totals.overdue, currency)}</p></div>
-                <div><p className="text-fg-muted">Partly paid</p><p className="font-semibold tabular-nums">{payable.data.totals.partlyPaid}</p></div>
+                <div><p className="text-fg-muted">{t('Outstanding')}</p><p className="font-semibold tabular-nums">{money(payable.data.totals.outstanding, currency)}</p></div>
+                <div><p className="text-fg-muted">{t('Overdue')}</p><p className="font-semibold tabular-nums text-error-fg">{money(payable.data.totals.overdue, currency)}</p></div>
+                <div><p className="text-fg-muted">{t('Partly paid')}</p><p className="font-semibold tabular-nums">{payable.data.totals.partlyPaid}</p></div>
               </div>
               {!lines.length ? (
-                <Alert variant="success" title="Nothing to pay">{student.name} has no unpaid fees.</Alert>
+                <Alert variant="success" title={t('Nothing to pay')}>{student.name} {t('has no unpaid fees.')}</Alert>
               ) : (
                 <fieldset className="flex flex-col gap-1">
-                  <legend className="mb-2 text-small font-semibold text-fg">Select items to pay</legend>
+                  <legend className="mb-2 text-small font-semibold text-fg">{t('Select items to pay')}</legend>
                   {lines.map((l, i) => (
                     <div key={l.id} className={`grid grid-cols-[auto_1fr_7rem] items-center gap-3 rounded-md border px-3 py-2 ${l.selected ? 'border-accent bg-accent-soft/40' : 'border-border-subtle'}`}>
-                      <Checkbox label={<span className="sr-only">Pay {l.period}</span>} checked={l.selected} onChange={(e) => toggle(i, e.target.checked)} />
+                      <Checkbox label={<span className="sr-only">{t('Pay')} {l.period}</span>} checked={l.selected} onChange={(e) => toggle(i, e.target.checked)} />
                       <div className="min-w-0">
                         <p className="truncate text-small font-medium text-fg">
-                          {l.kind === 'monthly' ? `Monthly fee · ${l.period}` : l.title}
-                          {l.overdue && <Badge variant="error" className="ml-2">Overdue</Badge>}
-                          {l.paidAmount > 0 && <Badge variant="warning" className="ml-2">Partly paid</Badge>}
+                          {l.kind === 'monthly' ? t('Monthly fee · {period}', { period: l.period }) : l.title}
+                          {l.overdue && <Badge variant="error" className="ms-2">{t('Overdue')}</Badge>}
+                          {l.paidAmount > 0 && <Badge variant="warning" className="ms-2">{t('Partly paid')}</Badge>}
                         </p>
-                        <p className="text-caption text-fg-muted">Due {dayText(l.dueDate)} · Fee {money(l.netAmount, currency)} · Balance {money(l.balance, currency)}</p>
+                        <p className="text-caption text-fg-muted">{t('Due')} {dayText(l.dueDate)} {t('· Fee')} {money(l.netAmount, currency)} {t('· Balance')} {money(l.balance, currency)}</p>
                       </div>
-                      <Input label={`Amount for ${l.period}`} hideLabel size="sm" inputMode="decimal" value={l.amount} disabled={!l.selected} onChange={(e) => setAmount(i, e.target.value)} />
+                      <Input label={t('Amount for {period}', { period: l.period })} hideLabel size="sm" inputMode="decimal" value={l.amount} disabled={!l.selected} onChange={(e) => setAmount(i, e.target.value)} />
                     </div>
                   ))}
                 </fieldset>
               )}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="flex flex-col gap-1">
-                  <Input label="Amount received (cash)" inputMode="decimal" value={received} onChange={(e) => setReceived(e.target.value)} required />
+                  <Input label={t('Amount received (cash)')} inputMode="decimal" value={received} onChange={(e) => setReceived(e.target.value)} required />
                   {check.total > 0 && toCents(received) !== check.total && (
                     <button type="button" className="self-start text-caption font-medium text-accent-fg underline" onClick={useSelectedTotal}>
-                      Use the total chosen ({money(check.total, currency)})
+                     {t('Use the total chosen (')}{money(check.total, currency)})
                     </button>
                   )}
                 </div>
                 <div className="rounded-md bg-muted p-3 text-small">
-                  <p className="flex justify-between"><span className="text-fg-muted">Chosen</span><span className="tabular-nums">{money(check.total, currency)}</span></p>
-                  <p className="flex justify-between"><span className="text-fg-muted">Payment method</span><span>Cash</span></p>
-                  <p className="mt-1 text-caption text-fg-muted">{payable.data.policy.allowPartial ? 'Part payments are accepted.' : 'Each chosen fee is paid in full.'}</p>
+                  <p className="flex justify-between"><span className="text-fg-muted">{t('Chosen')}</span><span className="tabular-nums">{money(check.total, currency)}</span></p>
+                  <p className="flex justify-between"><span className="text-fg-muted">{t('Payment method')}</span><span>{t('Cash')}</span></p>
+                  <p className="mt-1 text-caption text-fg-muted">{payable.data.policy.allowPartial ? t('Part payments are accepted.') : t('Each chosen fee is paid in full.')}</p>
                 </div>
               </div>
-              <Textarea label="Note (optional)" rows={2} value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} />
+              <Textarea label={t('Note (optional)')} rows={2} value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} />
               {(error || (amount && check.problems.length > 0)) && <Alert variant="error">{error || check.problems[0]}</Alert>}
             </>
           )}
-          {student && payable.status === 'loading' && !payable.data && <Spinner label="Loading fees…" />}
+          {student && payable.status === 'loading' && !payable.data && <Spinner label={t('Loading fees…')} />}
         </div>
       </Drawer>
       <ReceiptDialog role={role} currency={currency} payment={receipt} onClose={() => { setReceipt(null); onClose(); }} />
@@ -211,13 +212,13 @@ export function ReceiptDialog({ role, currency, payment, onClose }) {
     <Modal
       open={Boolean(payment)}
       onClose={onClose}
-      title="Payment recorded"
-      description={receipt ? `Receipt ${receipt.number} was issued.` : undefined}
+      title={t('Payment recorded')}
+      description={receipt ? t('Receipt {number} was issued.', { number: receipt.number }) : undefined}
       footer={
         <div className="flex flex-wrap justify-end gap-2">
-          <Button variant="ghost" onClick={onClose}>Skip printing</Button>
-          <Button variant="outline" leftIcon={Download} loading={busy === 'download'} onClick={() => run('download')}>Download</Button>
-          <Button leftIcon={Printer} loading={busy === 'print'} onClick={() => run('print')}>Print receipt</Button>
+          <Button variant="ghost" onClick={onClose}>{t('Skip printing')}</Button>
+          <Button variant="outline" leftIcon={Download} loading={busy === 'download'} onClick={() => run('download')}>{t('Download')}</Button>
+          <Button leftIcon={Printer} loading={busy === 'print'} onClick={() => run('print')}>{t('Print receipt')}</Button>
         </div>
       }
     >
@@ -226,7 +227,7 @@ export function ReceiptDialog({ role, currency, payment, onClose }) {
           <CheckCircle2 className="size-10 text-success" aria-hidden="true" />
           <p className="text-section-title tabular-nums">{money(payment.amount, currency)}</p>
           <p className="text-small text-fg-muted">{payment.allocations.map((a) => (a.obligation.month ? a.obligation.title.replace('Monthly fee · ', '') : a.obligation.title)).join(', ')}</p>
-          <p className="text-caption text-fg-muted">The receipt can be printed or downloaded again later from the payment.</p>
+          <p className="text-caption text-fg-muted">{t('The receipt can be printed or downloaded again later from the payment.')}</p>
           {error && <Alert variant="error">{error}</Alert>}
         </div>
       )}

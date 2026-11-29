@@ -20,17 +20,18 @@ import { useSettingsForm } from '../hooks/useSettingsForm.js';
 import { useSettingsTab } from '../hooks/useSettingsTab.js';
 import { settingsTabs } from '../utils/settingsOptions.js';
 
+import { t as tr } from '../../../i18n/index.js';
 // Field names for the saved-value warning.
 const FIELD_LABELS = {
-  description: 'Platform description',
-  supportEmail: 'Support email',
-  supportPhone: 'Support phone',
+  description: tr('Platform description'),
+  supportEmail: tr('Support email'),
+  supportPhone: tr('Support phone'),
   websiteUrl: 'Website URL',
-  timezone: 'Default timezone',
-  language: 'Default language',
-  dateFormat: 'Date format',
-  timeFormat: 'Time format',
-  firstDayOfWeek: 'First day of week',
+  timezone: tr('Default timezone'),
+  language: tr('Default language'),
+  dateFormat: tr('Date format'),
+  timeFormat: tr('Time format'),
+  firstDayOfWeek: tr('First day of week'),
 };
 
 /**
@@ -103,27 +104,27 @@ export default function PlatformSettingsPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Platform Settings"
-        description="Configure platform-wide settings for all schools."
+        title={tr('Platform Settings')}
+        description={tr('Configure platform-wide settings for all schools.')}
         secondaryActions={
           data?.isDemo && (
             <Badge variant="warning" dot>
-              Demo data<span className="sr-only">: sample settings, nothing is saved yet</span>
+             {tr('Demo data')}<span className="sr-only">{tr(': sample settings, nothing is saved yet')}</span>
             </Badge>
           )
         }
       />
 
       <div ref={tabsRef}>
-        <Tabs id={tabsId} label="Settings sections" tabs={settingsTabs} value={tab} onChange={setTab} />
+        <Tabs id={tabsId} label={tr('Settings sections')} tabs={settingsTabs} value={tab} onChange={setTab} />
       </div>
 
       <TabPanel tabsId={tabsId} value={tab} className="flex flex-col gap-6">
         {status === 'error' && (
           <Card>
             <ErrorState
-              title="Platform settings could not be loaded"
-              description="Settings are unavailable right now. Check your connection and try again."
+              title={tr('Platform settings could not be loaded')}
+              description={tr('Settings are unavailable right now. Check your connection and try again.')}
               onRetry={retry}
             />
           </Card>
@@ -134,8 +135,8 @@ export default function PlatformSettingsPage() {
         {data && general && form.draft && status !== 'error' && tab === 'general' && (
           <>
             {conflictFields.length > 0 && (
-              <Alert variant="warning" title="Some saved values do not meet the current rules">
-                {conflictFields.join(', ')}. They are kept as saved until you change them; each field explains what is needed.
+              <Alert variant="warning" title={tr('Some saved values do not meet the current rules')}>
+                {conflictFields.join(', ')}{tr('. They are kept as saved until you change them; each field explains what is needed.')}
               </Alert>
             )}
             <form
@@ -210,11 +211,11 @@ export default function PlatformSettingsPage() {
         {data && status !== 'error' && tab === 'data-backup' && <DataBackupPanel timeZone={data.settings.localization?.timezone ?? 'UTC'} />}
 
         {data && status !== 'error' && !['general', 'branding', 'authentication', 'registration', 'notifications', 'scheduling', 'data-backup'].includes(tab) && (
-          <Card as="section" aria-label={`${current.label} settings`}>
+          <Card as="section" aria-label={tr('{label} settings', { label: current.label })}>
             <EmptyState
               icon={current.icon}
-              title={`${current.label} settings are not available yet`}
-              description="This section is waiting for approved business rules. Its settings will appear here once they are defined."
+              title={tr('{label} settings are not available yet', { label: current.label })}
+              description={tr('This section is waiting for approved business rules. Its settings will appear here once they are defined.')}
             />
           </Card>
         )}

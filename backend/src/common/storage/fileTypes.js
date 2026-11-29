@@ -17,6 +17,7 @@ export const FILE_TYPES = {
   docx: { ext: 'docx', mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', label: 'Word (.docx)' },
   png: { ext: 'png', mime: 'image/png', label: 'PNG image' },
   jpg: { ext: 'jpg', mime: 'image/jpeg', label: 'JPEG image' },
+  webp: { ext: 'webp', mime: 'image/webp', label: 'WebP image' },
 };
 const EXTENSION_ALIASES = { jpeg: 'jpg' };
 // Types browsers send when they do not know better; they say nothing about the file.
@@ -43,6 +44,8 @@ const SIGNATURES = {
  * executables, scripts, HTML and the like.
  */
 export function sniffType(bytes, ext) {
+  // WebP: a RIFF container whose form type (bytes 8–11) is WEBP.
+  if (ext === 'webp') return Boolean(bytes && bytes.length >= 12 && startsWith(Uint8Array.from(bytes), [0x52, 0x49, 0x46, 0x46]) && String.fromCharCode(...Uint8Array.from(bytes).subarray(8, 12)) === 'WEBP');
   const signature = SIGNATURES[ext];
   return Boolean(signature && bytes && startsWith(Uint8Array.from(bytes), signature));
 }

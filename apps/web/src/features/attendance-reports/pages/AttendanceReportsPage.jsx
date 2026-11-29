@@ -11,16 +11,17 @@ import { ReportFilterBar } from '../components/ReportFilterBar.jsx';
 import { loadOptions, loadRecords, loadSummary } from '../data/attendanceApi.js';
 import { useReportView } from '../hooks/useReportView.js';
 import { viewRange } from '../utils/reportRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const TABS = {
   OWNER: [
-    { value: 'overview', label: 'Overview' },
-    { value: 'records', label: 'Records' },
-    { value: 'branches', label: 'Branches' },
+    { value: 'overview', label: t('Overview') },
+    { value: 'records', label: t('Records') },
+    { value: 'branches', label: t('Branches') },
   ],
   MANAGER: [
-    { value: 'overview', label: 'Overview' },
-    { value: 'records', label: 'Records' },
+    { value: 'overview', label: t('Overview') },
+    { value: 'records', label: t('Records') },
   ],
 };
 
@@ -30,21 +31,21 @@ const skip = () => Promise.resolve(null);
 function LoadProblem({ error, retry, onClear }) {
   if (error?.status === 400) {
     return (
-      <Alert variant="warning" title="Check the filters">
+      <Alert variant="warning" title={t('Check the filters')}>
         {Object.values(error.details ?? {})[0] ?? error.message}
       </Alert>
     );
   }
   if (error?.status === 404) {
     return (
-      <Alert variant="warning" title="Not available" action={<Button size="sm" variant="outline" onClick={onClear}>Clear filters</Button>}>
-        The selected academic year, branch or staff member is not part of your reports.
+      <Alert variant="warning" title={t('Not available')} action={<Button size="sm" variant="outline" onClick={onClear}>{t('Clear filters')}</Button>}>
+       {t('The selected academic year, branch or staff member is not part of your reports.')}
       </Alert>
     );
   }
   return (
     <Card>
-      <ErrorState title="The report could not be loaded" description="Attendance figures are unavailable right now. Check your connection and try again." onRetry={retry} />
+      <ErrorState title={t('The report could not be loaded')} description={t('Attendance figures are unavailable right now. Check your connection and try again.')} onRetry={retry} />
     </Card>
   );
 }
@@ -98,8 +99,8 @@ export default function AttendanceReportsPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Attendance"
-        description={`${role === 'OWNER' ? 'Recorded attendance for the branches of your school.' : 'Recorded attendance for your branch.'} Absence is not calculated yet.`}
+        title={t('Attendance')}
+        description={t('{v1} Absence is not calculated yet.', { v1: role === 'OWNER' ? 'Recorded attendance for the branches of your school.' : 'Recorded attendance for your branch.' })}
       />
 
       <ReportFilterBar
@@ -119,21 +120,21 @@ export default function AttendanceReportsPage() {
       {ready && (
         <p className="text-small text-fg-muted">
           {year && `${year.name} · `}
-          {range.from === range.to ? `Work date ${range.from}` : `Work dates ${range.from} to ${range.to} (both included)`}
-          {zones.length > 0 && ` · Times in ${zones.join(', ')} (branch time)`}
+          {range.from === range.to ? t('Work date {from}', { from: range.from }) : t('Work dates {from} to {to} (both included)', { from: range.from, to: range.to })}
+          {zones.length > 0 && t(' · Times in {v1} (branch time)', { v1: zones.join(', ') })}
         </p>
       )}
 
-      <Tabs id={tabsId} label="Attendance report sections" tabs={TABS[role]} value={view.tab} onChange={(tab) => update({ tab: tab === 'overview' ? '' : tab })} />
+      <Tabs id={tabsId} label={t('Attendance report sections')} tabs={TABS[role]} value={view.tab} onChange={(tab) => update({ tab: tab === 'overview' ? '' : tab })} />
       <TabPanel tabsId={tabsId} value={view.tab} className="flex flex-col gap-4">
         <p aria-live="polite" className="sr-only">
-          {current.status === 'success' && current.data ? 'Report updated.' : ''}
+          {current.status === 'success' && current.data ? t('Report updated.') : ''}
         </p>
         {day.status === 'error' && <LoadProblem error={day.error} retry={day.retry} onClear={clearScope} />}
         {options.status === 'error' && ready && <LoadProblem error={options.error} retry={options.retry} onClear={clearScope} />}
         {current.status === 'error' && <LoadProblem error={current.error} retry={current.retry} onClear={clearScope} />}
         {current.status !== 'error' && !current.data && Object.keys(range.errors).length === 0 && day.status !== 'error' && (
-          <div className="flex flex-col gap-4" aria-busy="true" aria-label="Loading the report">
+          <div className="flex flex-col gap-4" aria-busy="true" aria-label={t('Loading the report')}>
             <Skeleton className="h-24" />
             <Skeleton className="h-64" />
           </div>

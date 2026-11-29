@@ -25,11 +25,12 @@ import { formatDateTime } from '../../../lib/format.js';
 import { loadAcademicYears } from '../../academic-years';
 import { useSession } from '../../auth';
 import { loadPromotions, startPromotion } from '../data/studentsApi.js';
-
+
+import { t } from '../../../i18n/index.js';
 export const BATCH_STATUS = {
-  draft: { label: 'Draft — not confirmed', variant: 'warning' },
-  processing: { label: 'Processing', variant: 'info' },
-  completed: { label: 'Completed', variant: 'success' },
+  draft: { label: t('Draft — not confirmed'), variant: 'warning' },
+  processing: { label: t('Processing'), variant: 'info' },
+  completed: { label: t('Completed'), variant: 'success' },
 };
 
 /**
@@ -57,13 +58,13 @@ export default function PromotionsPage() {
 
   async function start() {
     setError('');
-    if (!from || !to) return setError('Choose the previous academic year and a later planned or current year.');
+    if (!from || !to) return setError(t('Choose the previous academic year and a later planned or current year.'));
     setStarting(true);
     try {
       const result = await startPromotion(from, to);
       navigate(`/promotions/${result.batch.id}`);
     } catch (failed) {
-      setError(failed.status === 0 || failed.status === 409 || failed.status === 400 ? failed.message : 'The promotion could not be prepared. Try again.');
+      setError(failed.status === 0 || failed.status === 409 || failed.status === 400 ? failed.message : t('The promotion could not be prepared. Try again.'));
       setStarting(false);
     }
   }
@@ -71,54 +72,54 @@ export default function PromotionsPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Academic Year Promotion"
+        title={t('Academic Year Promotion')}
         description={
           manager
-            ? 'Prepare your branch’s students for a new academic year: review every recommendation, choose destinations, then confirm. Nothing happens until you confirm.'
-            : 'Promotions prepared by your branches’ Managers (read only).'
+            ? t('Prepare your branch’s students for a new academic year: review every recommendation, choose destinations, then confirm. Nothing happens until you confirm.')
+            : t('Promotions prepared by your branches’ Managers (read only).')
         }
       />
 
       {manager && (
         <Card as="section" aria-labelledby="new-promotion" className="flex flex-col gap-4 p-5">
           <h2 id="new-promotion" className="text-card-title text-fg">
-            Step 1 · Choose the academic years
+           {t('Step 1 · Choose the academic years')}
           </h2>
           {error && <Alert variant="error">{error}</Alert>}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <Select label="Previous academic year" options={[{ value: '', label: 'Choose' }, ...yearList.map((y) => ({ value: y.id, label: `${y.name} (${y.status})` }))]} value={from} onChange={(e) => setFrom(e.target.value)} />
+            <Select label={t('Previous academic year')} options={[{ value: '', label: t('Choose') }, ...yearList.map((y) => ({ value: y.id, label: `${y.name} (${y.status})` }))]} value={from} onChange={(e) => setFrom(e.target.value)} />
             <Select
-              label="New academic year"
-              options={laterYears.length ? laterYears.map((y) => ({ value: y.id, label: `${y.name} (${y.status})` })) : [{ value: '', label: 'Plan the new year first' }]}
+              label={t('New academic year')}
+              options={laterYears.length ? laterYears.map((y) => ({ value: y.id, label: `${y.name} (${y.status})` })) : [{ value: '', label: t('Plan the new year first') }]}
               value={to}
-              hint="A later planned or current year."
+              hint={t('A later planned or current year.')}
               onChange={(e) => setTo(e.target.value)}
             />
             <Button className="self-end" leftIcon={ArrowRightLeft} loading={starting} onClick={start} disabled={!from || !to}>
-              Load Students
+             {t('Load Students')}
             </Button>
           </div>
-          <p className="text-small text-fg-muted">Your branch’s students enrolled in the previous year are loaded with recommendations. If a promotion for these years already exists, it is reopened.</p>
+          <p className="text-small text-fg-muted">{t('Your branch’s students enrolled in the previous year are loaded with recommendations. If a promotion for these years already exists, it is reopened.')}</p>
         </Card>
       )}
 
       <Card className="overflow-hidden">
-        <div role="region" aria-label="Promotions" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-          <Table caption="Promotions, newest first">
+        <div role="region" aria-label={t('Promotions')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+          <Table caption={t('Promotions, newest first')}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>From → To</TableHeaderCell>
-                {!manager && <TableHeaderCell>Branch</TableHeaderCell>}
-                <TableHeaderCell>Students</TableHeaderCell>
-                <TableHeaderCell>Status</TableHeaderCell>
-                <TableHeaderCell>Confirmed</TableHeaderCell>
-                <TableHeaderCell align="right">Actions</TableHeaderCell>
+                <TableHeaderCell>{t('From → To')}</TableHeaderCell>
+                {!manager && <TableHeaderCell>{t('Branch')}</TableHeaderCell>}
+                <TableHeaderCell>{t('Students')}</TableHeaderCell>
+                <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                <TableHeaderCell>{t('Confirmed')}</TableHeaderCell>
+                <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {list.status === 'error' && <TableError columns={6} title="Promotions could not be loaded" onRetry={list.retry} />}
+              {list.status === 'error' && <TableError columns={6} title={t('Promotions could not be loaded')} onRetry={list.retry} />}
               {!list.data && list.status !== 'error' && <TableLoading columns={6} rows={3} />}
-              {list.data?.items.length === 0 && <TableEmpty columns={6} icon={ArrowRightLeft} title="No promotions yet" description={manager ? 'Choose the academic years above to start one.' : 'Managers prepare promotions for their branches.'} />}
+              {list.data?.items.length === 0 && <TableEmpty columns={6} icon={ArrowRightLeft} title={t('No promotions yet')} description={manager ? t('Choose the academic years above to start one.') : t('Managers prepare promotions for their branches.')} />}
               {list.data?.items.map((b) => (
                 <TableRow key={b.id}>
                   <TableCell className="font-medium whitespace-nowrap">{`${b.fromYear.name} → ${b.toYear.name}`}</TableCell>
@@ -131,7 +132,7 @@ export default function PromotionsPage() {
                   <TableCell align="right">
                     <TableActions>
                       <LinkButton to={`/promotions/${b.id}`} size="sm" variant="outline">
-                        {manager && b.status !== 'completed' ? 'Continue' : 'View'}
+                        {manager && b.status !== 'completed' ? t('Continue') : t('View')}
                       </LinkButton>
                     </TableActions>
                   </TableCell>

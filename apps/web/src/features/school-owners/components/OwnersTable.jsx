@@ -19,6 +19,7 @@ import { formatDate } from '../../../lib/format.js';
 import { PAGE_SIZE } from '../utils/filterOwners.js';
 import { OwnerStatusBadge } from './OwnerStatusBadge.jsx';
 
+import { t } from '../../../i18n/index.js';
 const COLUMNS = 9;
 
 /**
@@ -31,20 +32,20 @@ export function OwnersTable({ rows, total, page, offset, onPageChange, selectedI
 
   return (
     <Card className="overflow-hidden">
-      <div role="region" aria-label="School owners" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-        <Table caption="School owners on the platform">
+      <div role="region" aria-label={t('School owners')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+        <Table caption={t('School owners on the platform')}>
           <TableHead>
             <TableRow interactive={false}>
               <TableHeaderCell className="w-12">#</TableHeaderCell>
-              <TableHeaderCell>Owner name</TableHeaderCell>
-              <TableHeaderCell>Email</TableHeaderCell>
+              <TableHeaderCell>{t('Owner name')}</TableHeaderCell>
+              <TableHeaderCell>{t('Email')}</TableHeaderCell>
               {/* Phone shows from 1536px so the table fits common laptop widths; it is always in the panel. */}
-              <TableHeaderCell className="hidden 2xl:table-cell">Phone</TableHeaderCell>
-              <TableHeaderCell>School</TableHeaderCell>
-              <TableHeaderCell>Location</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell>Registered</TableHeaderCell>
-              <TableHeaderCell align="right">Actions</TableHeaderCell>
+              <TableHeaderCell className="hidden 2xl:table-cell">{t('Phone')}</TableHeaderCell>
+              <TableHeaderCell>{t('School')}</TableHeaderCell>
+              <TableHeaderCell>{t('Location')}</TableHeaderCell>
+              <TableHeaderCell>{t('Status')}</TableHeaderCell>
+              <TableHeaderCell>{t('Registered')}</TableHeaderCell>
+              <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -53,11 +54,11 @@ export function OwnersTable({ rows, total, page, offset, onPageChange, selectedI
                 <TableEmpty
                   columns={COLUMNS}
                   icon={SearchX}
-                  title="No school owners found"
-                  description="No school owners match your search and filters."
+                  title={t('No school owners found')}
+                  description={t('No school owners match your search and filters.')}
                   action={
                     <Button variant="outline" size="sm" onClick={onReset}>
-                      Clear search and filters
+                      {t('Clear search and filters')}
                     </Button>
                   }
                 />
@@ -65,8 +66,8 @@ export function OwnersTable({ rows, total, page, offset, onPageChange, selectedI
                 <TableEmpty
                   columns={COLUMNS}
                   icon={Users}
-                  title="No school owners yet"
-                  description="Add a school owner to give a school its owner account."
+                  title={t('No school owners yet')}
+                  description={t('Add a school owner to give a school its owner account.')}
                 />
               ))}
             {rows.map((owner, index) => {
@@ -91,23 +92,23 @@ export function OwnersTable({ rows, total, page, offset, onPageChange, selectedI
                         to={detailsLink(owner.id)}
                         size="sm"
                         variant="outline"
-                        aria-label={`View ${owner.name}`}
+                        aria-label={t('View {name}', { name: owner.name })}
                         className="min-w-[4.5rem]"
                       >
-                        View
+                        {t('View')}
                       </LinkButton>
                       <DropdownMenu
-                        label={`More actions for ${owner.name}`}
+                        label={t('More actions for {name}', { name: owner.name })}
                         items={[
-                          { label: 'View details', icon: Eye, onSelect: () => navigate(detailsLink(owner.id)) },
+                          { label: t('View details'), icon: Eye, onSelect: () => navigate(detailsLink(owner.id)) },
                           ...(owner.school
-                            ? [{ label: 'View school', icon: Landmark, onSelect: () => navigate(`/schools/${owner.school.id}`) }]
+                            ? [{ label: t('View school'), icon: Landmark, onSelect: () => navigate(`/schools/${owner.school.id}`) }]
                             : []),
-                          { label: 'Edit owner', icon: Pencil, onSelect: () => onEdit(owner) },
+                          { label: t('Edit owner'), icon: Pencil, onSelect: () => onEdit(owner) },
                           { type: 'separator' },
                           suspended
-                            ? { label: 'Reactivate owner', icon: CircleCheck, onSelect: () => onReactivate(owner) }
-                            : { label: 'Suspend owner', icon: CircleOff, destructive: true, onSelect: () => onSuspend(owner) },
+                            ? { label: t('Reactivate owner'), icon: CircleCheck, onSelect: () => onReactivate(owner) }
+                            : { label: t('Suspend owner'), icon: CircleOff, destructive: true, onSelect: () => onSuspend(owner) },
                         ]}
                       />
                     </TableActions>
@@ -118,7 +119,7 @@ export function OwnersTable({ rows, total, page, offset, onPageChange, selectedI
           </TableBody>
         </Table>
       </div>
-      {total > 0 && <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={onPageChange} itemLabel="owners" />}
+      {total > 0 && <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={onPageChange} itemLabel={t('owners')} />}
     </Card>
   );
 }

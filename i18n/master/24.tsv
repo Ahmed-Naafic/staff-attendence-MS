@@ -1,0 +1,48 @@
+# English	Somali	Arabic — batch 24: server messages rewritten as whole sentences, and the last ones.
+Overlaps another entry.	Wuxuu dul galayaa gelin kale.	يتداخل مع إدخال آخر.
+Overlaps another academic year.	Wuxuu dul galayaa sanad dugsiyeed kale.	يتداخل مع عام دراسي آخر.
+{name} has 1 section. A year with sections is kept; it cannot be deleted.	{name} wuxuu leeyahay 1 qayb. Sanad qaybo leh waa la hayaa; lama tirtiri karo.	لـ {name} شعبة واحدة. يُحتفظ بالعام الذي له شعب؛ لا يمكن حذفه.
+{name} has {sections} sections. A year with sections is kept; it cannot be deleted.	{name} wuxuu leeyahay {sections} qaybood. Sanad qaybo leh waa la hayaa; lama tirtiri karo.	لـ {name} {sections} شعب. يُحتفظ بالعام الذي له شعب؛ لا يمكن حذفه.
+These filters match {total} records; an export can contain at most {EXPORT_MAX_ROWS}. Narrow the dates or filters and export again.	Shaandhooyinkan waxay ku habboon yihiin {total} diiwaan; dhoofintu waxay qaadi kartaa ugu badnaan {EXPORT_MAX_ROWS}. Yaree taariikhaha ama shaandhooyinka oo mar kale dhoofi.	تطابق هذه المرشحات {total} سجل؛ يمكن أن يحتوي التصدير على {EXPORT_MAX_ROWS} على الأكثر. ضيّق التواريخ أو المرشحات وصدّر مرة أخرى.
+{name} has 1 active section in a planned or current academic year. Deactivate it first.	{name} wuxuu leeyahay 1 qayb oo firfircoon sanad dugsiyeed la qorsheeyay ama socda. Marka hore jooji.	لـ {name} شعبة نشطة واحدة في عام دراسي مخطط أو حالي. ألغِ تنشيطها أولًا.
+{name} has {inUse} active sections in a planned or current academic year. Deactivate them first.	{name} wuxuu leeyahay {inUse} qaybood oo firfircoon sanad dugsiyeed la qorsheeyay ama socda. Marka hore jooji.	لـ {name} {inUse} شعب نشطة في عام دراسي مخطط أو حالي. ألغِ تنشيطها أولًا.
+This phone is already reported lost.	Taleefankan horey ayaa loo sheegay inuu lumay.	تم الإبلاغ عن فقدان هذا الهاتف بالفعل.
+This phone is already revoked.	Taleefankan horey ayaa loo joojiyay.	هذا الهاتف ملغى بالفعل.
+Every student must be seated in this room.	Arday kasta waa in lagu fariisiyaa qolkan.	يجب إجلاس كل طالب في هذه القاعة.
+Every student must be seated in this session.	Arday kasta waa in lagu fariisiyaa fadhigan.	يجب إجلاس كل طالب في هذه الجلسة.
+This examination was cancelled.	Imtixaankan waa la joojiyay.	أُلغي هذا الامتحان.
+{name} has started. End it early instead.	{name} wuu bilaabmay. Halkii hore u dhammee.	بدأ {name}. أنهِه مبكرًا بدلًا من ذلك.
+{name} is over and is kept as it is.	{name} wuu dhammaaday waana la hayaa sidiisa.	انتهى {name} ويُحتفظ به كما هو.
+{name} has not started. Cancel it instead.	{name} ma bilaabmin. Halkii jooji.	لم يبدأ {name}. ألغِه بدلًا من ذلك.
+{name} is over.	{name} wuu dhammaaday.	انتهى {name}.
+These marks are approved already.	Dhibcahan horey ayaa loo ansixiyay.	هذه الدرجات معتمدة بالفعل.
+1 room has no invigilator yet.	1 qol weli ma laha ilaaliye.	قاعة واحدة ليس لها مراقب بعد.
+{rooms} rooms have no invigilator yet.	{rooms} qol weli ma laha ilaaliye.	{rooms} قاعات ليس لها مراقب بعد.
+{student} is not enrolled in {name}.	{student} laguma qorin {name}.	{student} غير مقيد في {name}.
+The expected cash is now {expected} (payments changed). Count again and close.	Lacagta la filayo hadda waa {expected} (lacag-bixinnadu way isbeddeleen). Mar kale tiri oo xir.	النقد المتوقع الآن {expected} (تغيّرت المدفوعات). عُدّ مرة أخرى وأقفل.
+Explain the difference.	Sharax faraqa.	اشرح الفرق.
+Explain the shortage.	Sharax yaraanta.	اشرح العجز.
+Explain the surplus.	Sharax dheeraadka.	اشرح الزيادة.
+Explain the shortage of {amount}.	Sharax yaraanta {amount}.	اشرح العجز البالغ {amount}.
+Explain the surplus of {amount}.	Sharax dheeraadka {amount}.	اشرح الزيادة البالغة {amount}.
+{name} starts in {startDate}.	{name} wuxuu bilaabmayaa {startDate}.	يبدأ {name} في {startDate}.
+{student} already has {name}.	{student} horey ayuu u haystay {name}.	لدى {student} {name} بالفعل.
+{name} is not for {name2}.	{name} looguma talagalin {name2}.	{name} ليس لـ {name2}.
+{name} is not for students without a class.	{name} looguma talagalin ardayda aan fasal lahayn.	{name} ليس للطلاب الذين بلا صف.
+{target} is before the first month your school charges fees in EduTrack.	{target} wuxuu ka horreeyaa bisha koowaad ee dugsigaagu lacagaha ku dalaco EduTrack.	{target} قبل أول شهر تفرض فيه مدرستك الرسوم في EduTrack.
+{student} has no fees in this period.	{student} ma laha lacago xilligan.	ليس على {student} رسوم في هذه الفترة.
+{effective} is after {name}.	{effective} wuxuu ka dambeeyaa {name}.	{effective} بعد {name}.
+The hosting provider did not remove the domain. Try again.	Bixiyaha martigelinta ma saarin domain-ka. Isku day mar kale.	لم يُزل مزوّد الاستضافة النطاق. حاول مرة أخرى.
+This attendance can be taken from {timeZone}.	Imaanshahan waxaa la qaadi karaa laga bilaabo {timeZone}.	يمكن تسجيل هذا الحضور من {timeZone}.
+1 student has no destination section. Choose one, create the section, or change the decision.	1 arday ma laha qayb loo socdo. Mid dooro, samee qaybta, ama beddel go'aanka.	طالب واحد ليس له شعبة وجهة. اختر واحدة، أو أنشئ الشعبة، أو غيّر القرار.
+{missing} students have no destination section. Choose one, create the section, or change the decision.	{missing} arday ma laha qayb loo socdo. Mid dooro, samee qaybta, ama beddel go'aanka.	{missing} طالب ليس لهم شعبة وجهة. اختر واحدة، أو أنشئ الشعبة، أو غيّر القرار.
+Item {i} must be an object.	Shayga {i} waa inuu noqdaa object.	يجب أن يكون العنصر {i} كائنًا.
+This student is already enrolled in {name}. A student has one enrollment per academic year.	Ardaygan horey ayaa loogu qoray {name}. Ardaygu wuxuu leeyahay hal qoritaan sanad dugsiyeed kasta.	هذا الطالب مقيد بالفعل في {name}. للطالب قيد واحد لكل عام دراسي.
+{name} is inactive and cannot take students.	{name} ma firfircoona mana qaadan karo arday.	{name} غير نشط ولا يمكنه استقبال طلاب.
+{student} has graduated and cannot be enrolled again.	{student} wuu qalinjabiyay mar kalena lama qori karo.	تخرّج {student} ولا يمكن قيده مرة أخرى.
+{student} has no active enrollment.	{student} ma laha qoritaan firfircoon.	ليس لـ {student} قيد نشط.
+{name} already teaches {name2} in {name3} from {startDate}{until}.	{name} horey ayuu u dhigayay {name2} gudaha {name3} laga bilaabo {startDate}{until}.	يدرّس {name} بالفعل {name2} في {name3} من {startDate}{until}.
+{name} already has a bell schedule named {name2}.	{name} horey ayuu u lahaa jadwal gambaleel oo la yiraahdo {name2}.	لـ {name} جدول جرس باسم {name2} بالفعل.
+You do not have Fee Management access. Ask your School Owner.	Ma lihid gelitaanka Maaraynta Lacagaha. Weydii milkiilaha dugsigaaga.	ليست لديك صلاحية إدارة الرسوم. اسأل مالك مدرستك.
+{name} is graduated and cannot be transferred out.	{name} wuu qalinjabiyay lamana wareejin karo dibadda.	تخرّج {name} ولا يمكن نقله للخارج.
+{name} has already been transferred out.	{name} horey ayaa dibadda loogu wareejiyay.	نُقل {name} للخارج بالفعل.

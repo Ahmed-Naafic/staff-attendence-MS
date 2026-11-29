@@ -96,9 +96,15 @@ export async function closeCash(scope, values, user, req) {
     await lockOperating(tx, scope);
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`cash-closing:${user.id}`}))`;
     const period = await openPeriod(tx, scope, user.id);
-    if (values.expected !== undefined && values.expected !== period.expected) throw conflict('EXPECTED_CHANGED', `The expected cash is now ${formatMoney(period.expected, settings.currency)} (payments changed). Count again and close.`);
+    if (values.expected !== undefined && values.expected !== period.expected) {
+      const expected = formatMoney(period.expected, settings.currency);
+      throw conflict('EXPECTED_CHANGED', `The expected cash is now ${expected} (payments changed). Count again and close.`);
+    }
     const difference = values.counted - period.expected;
-    if (difference !== 0 && !values.explanation) throw badRequest(`Explain the ${difference < 0 ? 'shortage' : 'surplus'} of ${formatMoney(Math.abs(difference), settings.currency)}.`, { explanation: 'Explain the difference.' });
+    if (difference !== 0 && !values.explanation) {
+      const amount = formatMoney(Math.abs(difference), settings.currency);
+      throw badRequest(difference < 0 ? `Explain the shortage of ${amount}.` : `Explain the surplus of ${amount}.`, { explanation: 'Explain the difference.' });
+    }
     const c = await tx.cashClosing.create({
       data: {
         schoolId: scope.school.id,
@@ -156,7 +162,7 @@ export async function correctClosing(scope, id, values, user, req) {
     if (c.userId !== user.id && scope.role !== 'OWNER') throw forbidden('Only the person who closed, or the School Owner, corrects a closing.');
     const difference = values.counted - c.expectedAmount;
     const explanation = values.explanation ?? (difference === 0 ? null : c.explanation);
-    if (difference !== 0 && !explanation) throw badRequest(`Explain the ${difference < 0 ? 'shortage' : 'surplus'}.`, { explanation: 'Explain the difference.' });
+    if (difference !== 0 && !explanation) throw badRequest(difference < 0 ? 'Explain the shortage.' : 'Explain the surplus.', { explanation: 'Explain the difference.' });
     await tx.cashClosing.update({ where: { id: c.id }, data: { countedAmount: values.counted, difference, explanation, correctedAt: new Date() } });
     await tx.cashClosingRevision.create({ data: { closingId: c.id, countedAmount: values.counted, difference, explanation, reason: values.reason, actorName: user.name, actorRole: user.role } });
     await recordAuditEvent({

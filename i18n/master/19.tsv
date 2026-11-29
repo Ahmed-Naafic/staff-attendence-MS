@@ -1,0 +1,301 @@
+# English	Somali	Arabic — batch 19: teaching, timetable, timetable builder.
+You can view subjects but not change them until the school is reactivated.	Waad arki kartaa maaddooyinka laakiin ma beddeli kartid ilaa dugsiga dib loo hawlgeliyo.	يمكنك عرض المواد دون تغييرها حتى إعادة تفعيل المدرسة.
+Subject filters	Shaandhooyinka maaddooyinka	مرشحات المواد
+Search subjects	Raadi maaddooyinka	البحث في المواد
+Name or code…	Magac ama koodh…	الاسم أو الرمز…
+Subjects of your school by name	Maaddooyinka dugsigaaga magac ahaan	مواد مدرستك حسب الاسم
+Teaching now	Hadda la dhigo	يُدرَّس الآن
+No subjects found	Maaddo lama helin	لم يُعثر على مواد
+Add the subjects your school teaches, e.g. Mathematics, English, Science.	Ku dar maaddooyinka dugsigaagu dhigo, tusaale Xisaab, Ingiriisi, Saynis.	أضف المواد التي تدرّسها مدرستك، مثل الرياضيات والإنجليزية والعلوم.
+Your School Owner has not added subjects yet.	Milkiilaha dugsigaagu weli ma darin maaddooyin.	لم يضف مالك مدرستك مواد بعد.
+Deactivate {v1}?	Ma joojinaysaa {v1}?	إلغاء تنشيط {v1}؟
+Reactivate {v1}?	Ma dib u hawlgelinaysaa {v1}?	إعادة تنشيط {v1}؟
+It can no longer be given to teachers or added to classes. Not possible while it is still taught.	Hadda lama siin karo macallimiinta lamana dari karo fasallada. Suurtagal ma aha inta weli la dhigo.	لم يعد ممكنًا منحها للمعلمين أو إضافتها إلى الصفوف. غير ممكن ما دامت تُدرَّس.
+It can be given to teachers and added to classes again.	Mar kale ayaa la siin karaa macallimiinta oo lagu dari karaa fasallada.	يمكن منحها للمعلمين وإضافتها إلى الصفوف مرة أخرى.
+ · home branch {name}	 · laanta asalka {name}	 · الفرع الأصلي {name}
+Managed by your School Owner	Waxaa maareeya milkiilaha dugsigaaga	يديره مالك مدرستك
+Teachers	Macallimiinta	المعلمون
+Staff whose job title is a teaching one. A teacher registered here is also a staff member under Staff, where job titles are changed.	Shaqaalaha magaca shaqadoodu yahay mid waxbarid. Macallin halkan lagu diiwaangeliyay sidoo kale waa shaqaale ku jira Shaqaalaha, halkaas oo magacyada shaqada lagu beddelo.	الموظفون ذوو المسمى التدريسي. المعلم المسجّل هنا موظف أيضًا في الموظفين، حيث تُغيَّر المسميات الوظيفية.
+Teachers could not be loaded	Macallimiinta lama soo rari karin	تعذّر تحميل المعلمين
+Teachers, with their teaching in {name}	Macallimiinta, iyo waxbaridooda {name}	المعلمون وتدريسهم في {name}
+Teaching in	Wuxuu dhigaa	يدرّس في
+No teacher matches	Macallin ku habboon ma jiro	لا يوجد معلم مطابق
+No teachers yet	Weli macallin ma jiro	لا يوجد معلمون بعد
+Branch Managers register teachers, or give staff a teaching job title under Staff.	Maamulayaasha laamuhu waxay diiwaangeliyaan macallimiinta, ama shaqaalaha ku siiyaan magac shaqo waxbarid Shaqaalaha.	يسجّل مديرو الفروع المعلمين، أو يمنحون الموظفين مسمى تدريسيًا في الموظفين.
+Register a teacher, or give a staff member a teaching job title under Staff.	Diiwaangeli macallin, ama shaqaale ku sii magac shaqo waxbarid Shaqaalaha.	سجّل معلمًا، أو امنح موظفًا مسمى تدريسيًا في الموظفين.
+{liveAssignments} assignment{v2}	{liveAssignments} qoondayn{v2}	{liveAssignments} تعيين{v2}
+None yet	Weli midna	لا شيء بعد
+View teaching	Eeg waxbaridda	عرض التدريس
+Showing {length} of {total}. Search to find others.	Waxaa la muujinayaa {length} ka mid ah {total}. Raadi si aad u hesho kuwo kale.	يُعرض {length} من {total}. ابحث للعثور على غيرهم.
+Who teaches each subject in each section, and each section’s class teacher. Any staff member of your school can teach in any branch; their home branch does not change.	Cidda dhigta maaddo kasta qayb kasta, iyo macallinka fasalka ee qayb kasta. Shaqaale kasta oo dugsigaaga ah wuxuu wax ka dhigi karaa laan kasta; laantiisa asalka ahi isma beddesho.	من يدرّس كل مادة في كل شعبة، ومعلم الصف لكل شعبة. يمكن لأي موظف في مدرستك التدريس في أي فرع؛ ولا يتغير فرعه الأصلي.
+Who teaches in your branch’s sections. You assign your own staff; teachers from other branches are assigned by your School Owner.	Cidda wax ka dhigta qaybaha laantaada. Adigu waxaad qoondaysaa shaqaalahaaga; macallimiinta laamaha kale waxaa qoondeeya milkiilaha dugsigaaga.	من يدرّس في شعب فرعك. تعيّن موظفيك؛ ويعيّن مالك مدرستك المعلمين من الفروع الأخرى.
+Register Teacher	Diiwaangeli Macallin	تسجيل معلم
+You can view teaching but not change it until the school is reactivated.	Waad arki kartaa waxbaridda laakiin ma beddeli kartid ilaa dugsiga dib loo hawlgeliyo.	يمكنك عرض التدريس دون تغييره حتى إعادة تفعيل المدرسة.
+Its teaching is kept as it was.	Waxbaridiisa sidii ayaa loo hayaa.	يُحتفظ بتدريسه كما كان.
+Teaching filters	Shaandhooyinka waxbaridda	مرشحات التدريس
+Teaching now and scheduled	Waxbaridda hadda iyo tan la qorsheeyay	التدريس الحالي والمجدول
+Everything	Wax kasta	الكل
+Teaching belongs to an academic year and its sections.	Waxbariddu waxay ka tirsan tahay sanad dugsiyeed iyo qaybihiisa.	ينتمي التدريس إلى عام دراسي وشعبه.
+The section could not be loaded	Qaybta lama soo rari karin	تعذّر تحميل الشعبة
+Class teacher of {displayName}	Macallinka fasalka {displayName}	معلم صف {displayName}
+Assign Class Teacher	Qoondee Macallinka Fasalka	تعيين معلم الصف
+No class teacher yet. A class teacher is responsible for the section as a whole; it does not by itself allow taking any lesson’s attendance.	Weli macallin fasal ma jiro. Macallinka fasalku wuxuu mas'uul ka yahay qaybta oo dhan; kaligiis uma oggolaanayo qaadashada imaanshaha cashar kasta.	لا يوجد معلم صف بعد. معلم الصف مسؤول عن الشعبة ككل؛ ولا يتيح بمفرده تسجيل حضور أي حصة.
+Subjects and teachers	Maaddooyinka iyo macallimiinta	المواد والمعلمون
+The subjects of {name}.	Maaddooyinka {name}.	مواد {name}.
+{name} has no subject list: every active subject is shown. Your School Owner can choose them on the class page.	{name} ma laha liis maaddooyin: maaddo kasta oo firfircoon ayaa la muujinayaa. Milkiilaha dugsigaagu wuu ka dooran karaa bogga fasalka.	ليس لـ {name} قائمة مواد: تُعرض كل مادة نشطة. يمكن لمالك مدرستك اختيارها في صفحة الصف.
+Teaching in {displayName}	Waxbaridda {displayName}	التدريس في {displayName}
+No subjects	Maaddo ma jirto	لا توجد مواد
+Your school has no active subjects yet.	Dugsigaagu weli ma laha maaddooyin firfircoon.	لا توجد مواد نشطة لمدرستك بعد.
+No longer on the class’s list	Hadda kuma jiro liiska fasalka	لم تعد في قائمة الصف
+No teacher	Macallin ma jiro	لا معلم
+Teaching views	Muuqaallada waxbaridda	عروض التدريس
+Assignments	Qoondaynta	التعيينات
+Timetable Limits	Xadka Jadwalka	حدود الجدول
+Timetable limits (most lessons a day or week, times a teacher cannot teach) are shown per branch, for the teachers of its classes. Choose a branch above.	Xadka jadwalka (casharrada ugu badan maalintii ama toddobaadkii, waqtiyada macallin aanu wax dhigi karin) waxaa loo muujiyaa laan kasta, macallimiinta fasalladeeda. Dooro laan kor ku taal.	تُعرض حدود الجدول (أقصى حصص يوميًا أو أسبوعيًا، وأوقات لا يستطيع المعلم التدريس فيها) لكل فرع، لمعلمي صفوفه. اختر فرعًا أعلاه.
+Teaching of {name}	Waxbaridda {name}	تدريس {name}
+Only this teacher’s assignments are shown. Close this to see everyone’s.	Qoondaynta macallinkan oo keliya ayaa la muujinayaa. Xir si aad u aragto qof kasta.	تُعرض تعيينات هذا المعلم فقط. أغلق هذا لرؤية تعيينات الجميع.
+Teaching could not be loaded	Waxbaridda lama soo rari karin	تعذّر تحميل التدريس
+Teaching assignments	Qoondaynta waxbaridda	تعيينات التدريس
+Teaching in {name}, by class and section	Waxbaridda {name}, fasal iyo qayb kasta	التدريس في {name}، حسب الصف والشعبة
+Teaches	Wuxuu dhigaa	يدرّس
+No teaching yet	Weli waxbarid ma jirto	لا يوجد تدريس بعد
+Choose a section to assign subject teachers and its class teacher.	Dooro qayb si aad u qoondayso macallimiinta maaddooyinka iyo macallinka fasalkeeda.	اختر شعبة لتعيين معلمي المواد ومعلم الصف.
+A new staff member of your branch with the job title Teacher. They are also listed under Staff, where you give them their work shifts. Their Staff ID is generated automatically.	Shaqaale cusub oo laantaada ah oo magaca shaqadiisu yahay Macallin. Sidoo kale waxaa lagu liis gareeyay Shaqaalaha, halkaas oo aad ku siiso wareegyadiisa shaqada. Aqoonsiga shaqaalihiisa si toos ah ayaa loo sameeyaa.	موظف جديد في فرعك بمسمى معلم. يُدرج أيضًا في الموظفين حيث تمنحه نوبات عمله. يُنشأ رقم الموظف تلقائيًا.
+Cancel this assignment?	Ma joojinaysaa qoondayntan?	إلغاء هذا التعيين؟
+{name}: {v2} in {displayName} ({periodText}). It is kept as cancelled.	{name}: {v2} gudaha {displayName} ({periodText}). Waxaa lagu hayaa la joojiyay.	{name}: {v2} في {displayName} ({periodText}). يُحتفظ به ملغى.
+Cancel assignment	Jooji qoondaynta	إلغاء التعيين
+Subject name is required, e.g. Mathematics.	Magaca maaddadu waa qasab, tusaale Xisaab.	اسم المادة مطلوب، مثل الرياضيات.
+Subject name must be at most {SUBJECT_NAME_MAX} characters.	Magaca maaddadu waa inuu ahaadaa ugu badnaan {SUBJECT_NAME_MAX} xaraf.	يجب ألا يتجاوز اسم المادة {SUBJECT_NAME_MAX} حرفًا.
+Code must be at most {SUBJECT_CODE_MAX} characters.	Koodhku waa inuu ahaadaa ugu badnaan {SUBJECT_CODE_MAX} xaraf.	يجب ألا يتجاوز الرمز {SUBJECT_CODE_MAX} حرفًا.
+Use letters and digits, e.g. MATH or ENG-1.	Isticmaal xarfo iyo lambarro, tusaale MATH ama ENG-1.	استخدم أحرفًا وأرقامًا، مثل MATH أو ENG-1.
+Choose a teacher.	Dooro macallin.	اختر معلمًا.
+Choose a subject.	Dooro maaddo.	اختر مادة.
+Teaching starts on {earliest} at the earliest.	Waxbariddu waxay bilaabataa {earliest} ugu horrayn.	يبدأ التدريس في {earliest} على أقرب تقدير.
+Choose a date in the year (up to {yearEnd}).	Dooro taariikh sanadka gudihiisa (ilaa {yearEnd}).	اختر تاريخًا ضمن العام (حتى {yearEnd}).
+Name is required, e.g. Primary – full day.	Magacu waa qasab, tusaale Hoose – maalin buuxda.	الاسم مطلوب، مثل الابتدائي – يوم كامل.
+At most {BELL_NAME_MAX} characters.	Ugu badnaan {BELL_NAME_MAX} xaraf.	{BELL_NAME_MAX} حرفًا على الأكثر.
+Edit Bell Schedule	Wax ka beddel Jadwalka Gambaleelka	تعديل جدول الجرس
+Add Bell Schedule	Ku dar Jadwalka Gambaleelka	إضافة جدول جرس
+The lesson and break times of a school day. Classes follow it through their timetable. Staff working hours are set separately, in Staff Schedule.	Waqtiyada casharrada iyo nasashada maalin dugsi. Fasalladu waxay raacaan jadwalkooda casharrada. Saacadaha shaqada shaqaalaha si gooni ah ayaa loo dejiyaa, Jadwalka Shaqaalaha.	أوقات الحصص والاستراحات في اليوم الدراسي. تتبعها الصفوف عبر جداولها. تُضبط ساعات عمل الموظفين بشكل منفصل في جدول الموظفين.
+Primary – full day	Hoose – maalin buuxda	الابتدائي – يوم كامل
+The lesson times of a school day, e.g. by level or by half day.	Waqtiyada casharrada maalin dugsi, tusaale heer kasta ama badh maalin kasta.	أوقات الحصص في اليوم الدراسي، مثلًا حسب المرحلة أو نصف اليوم.
+The whole school (every branch can use it)	Dugsiga oo dhan (laan kastaa way isticmaali kartaa)	المدرسة كاملة (يمكن لكل فرع استخدامه)
+{name} only	{name} oo keliya	{name} فقط
+A branch’s own schedule can also be managed by its Manager.	Jadwalka gaarka ah ee laanta sidoo kale waxaa maarayn kara maamulaheeda.	يمكن لمدير الفرع أيضًا إدارة جدول فرعه الخاص.
+Start from a staff shift	Ka bilow wareeg shaqaale	البدء من نوبة موظفين
+No, I will set the times myself	Maya, waqtiyada anigaa dejin doona	لا، سأضبط الأوقات بنفسي
+Optional. Fills in lessons that fit in the shift on its school days; you can change them before saving. Later shift changes do not change the bell schedule.	Ikhtiyaari. Wuxuu buuxiyaa casharrada ku habboon wareegga maalmihiisa dugsiga; waad beddeli kartaa ka hor kaydinta. Isbeddellada wareegga ee dambe ma beddelaan jadwalka gambaleelka.	اختياري. يملأ الحصص التي تناسب النوبة في أيام دراستها؛ يمكنك تغييرها قبل الحفظ. لا تغيّر تغييرات النوبة اللاحقة جدول الجرس.
+Quick fill	Buuxin degdeg ah	ملء سريع
+First lesson	Casharka koowaad	الحصة الأولى
+Lesson (min)	Cashar (daq)	الحصة (د)
+Break after	Nasasho kadib	استراحة بعد
+0: none	0: midna	0: لا شيء
+Break (min)	Nasasho (daq)	استراحة (د)
+Fill	Buuxi	ملء
+Choose the date the times apply from.	Dooro taariikhda waqtiyadu ka dhaqan galayaan.	اختر التاريخ الذي تسري منه الأوقات.
+Times of {v1}	Waqtiyada {v1}	أوقات {v1}
+Applies from the date you choose until the next change. Days before {formatFullDay} keep their times.	Wuxuu dhaqan galayaa taariikhda aad doorato ilaa isbeddelka xiga. Maalmaha ka horreeya {formatFullDay} waxay haysanayaan waqtiyadooda.	يسري من التاريخ الذي تختاره حتى التغيير التالي. تحتفظ الأيام قبل {formatFullDay} بأوقاتها.
+Save Times	Kaydi Waqtiyada	حفظ الأوقات
+Applies from	Dhaqan gal laga bilaabo	يسري من
+Started from the {name} shift ({start}–{end})	Laga bilaabay wareegga {name} ({start}–{end})	بدأ من نوبة {name} ({start}–{end})
+{lessons} lessons of {lessonMinutes} minutes fit in it. Change anything before saving; the shift itself is not changed.	{lessons} cashar oo {lessonMinutes} daqiiqo ah ayaa ku filan. Beddel wax kasta ka hor kaydinta; wareegga laftiisa lama beddelo.	تتسع لـ {lessons} حصص مدة كل منها {lessonMinutes} دقيقة. غيّر ما تشاء قبل الحفظ؛ لا تتغير النوبة نفسها.
+No lesson fits in it; set the times yourself.	Cashar kuma filna; waqtiyada adigu deji.	لا تتسع لأي حصة؛ اضبط الأوقات بنفسك.
+New rows use the school days of the Academic Calendar:	Safafka cusubi waxay isticmaalaan maalmaha dugsiga ee Jadwalka Sanad Dugsiyeedka:	تستخدم الصفوف الجديدة أيام الدراسة من التقويم الدراسي:
+Lessons and breaks	Casharrada iyo nasashada	الحصص والاستراحات
+Main break	Nasashada weyn	الاستراحة الرئيسية
+Row {v1} type	Nooca safka {v1}	نوع الصف {v1}
+Lesson	Cashar	حصة
+Break	Nasasho	استراحة
+Row {v1} period number	Lambarka xiisadda safka {v1}	رقم الحصة للصف {v1}
+Row {v1} name	Magaca safka {v1}	اسم الصف {v1}
+Optional	Ikhtiyaari	اختياري
+Row {v1} days	Maalmaha safka {v1}	أيام الصف {v1}
+Row {v1} start	Bilowga safka {v1}	بداية الصف {v1}
+Row {v1} end	Dhammaadka safka {v1}	نهاية الصف {v1}
+Remove row {v1}	Ka saar safka {v1}	إزالة الصف {v1}
+Check against the school week	Ku hubi toddobaadka dugsiga	التحقق مقابل أسبوع الدراسة
+You can still save.	Weli waad kaydin kartaa.	ما زال بإمكانك الحفظ.
+Some rows need attention	Safafka qaarkood waxay u baahan yihiin feejignaan	بعض الصفوف تحتاج انتباهًا
+Row {v1}: {rowError}	Safka {v1}: {rowError}	الصف {v1}: {rowError}
+Add Lesson	Ku dar Cashar	إضافة حصة
+Add Break	Ku dar Nasasho	إضافة استراحة
+Mark one break per day as the main break to split the day into two halves (Managers then take attendance before and after it). Lessons on different days can have different times: add a row for those days.	Calaamadee hal nasasho maalintii inay tahay nasashada weyn si maalinta loogu kala qaybiyo laba badh (maamulayaashu markaas waxay qaadaan imaanshaha ka hor iyo kadib). Casharrada maalmo kala duwan waxay yeelan karaan waqtiyo kala duwan: ku dar saf maalmahaas.	حدّد استراحة واحدة يوميًا كاستراحة رئيسية لتقسيم اليوم إلى نصفين (يسجّل المديرون الحضور قبلها وبعدها). يمكن أن تكون لحصص الأيام المختلفة أوقات مختلفة: أضف صفًا لتلك الأيام.
+Holiday	Fasax	عطلة
+Outside the year	Sanadka dibaddiisa	خارج العام
+This week could not be loaded	Toddobaadkan lama soo rari karin	تعذّر تحميل هذا الأسبوع
+Halves	Badhadhka	النصفان
+Choose the date the timetable applies from.	Dooro taariikhda jadwalku ka dhaqan galayo.	اختر التاريخ الذي يسري منه الجدول.
+Choose a bell schedule.	Dooro jadwal gambaleel.	اختر جدول جرس.
+This bell schedule has no times on that date. Set its times first.	Jadwalkan gambaleelku ma laha waqtiyo taariikhdaas. Marka hore deji waqtiyadiisa.	ليس لجدول الجرس هذا أوقات في ذلك التاريخ. اضبط أوقاته أولًا.
+Timetable of {displayName} saved from {formatFullDay}.	Jadwalka {displayName} waa la kaydiyay laga bilaabo {formatFullDay}.	تم حفظ جدول {displayName} من {formatFullDay}.
+Timetable of {displayName}	Jadwalka {displayName}	جدول {displayName}
+No timetable yet. Choose a bell schedule and fill in the lessons below.	Weli jadwal ma jiro. Dooro jadwal gambaleel oo buuxi casharrada hoose.	لا يوجد جدول بعد. اختر جدول جرس واملأ الحصص أدناه.
+{name} · {lessons} lessons a week	{name} · {lessons} cashar toddobaadkii	{name} · {lessons} حصة أسبوعيًا
+(shown below)	(hoos lagu muujiyay)	(معروض أدناه)
+Lessons (read only)	Casharrada (akhris oo keliya)	الحصص (للقراءة فقط)
+Saving makes a new timetable from the date chosen; days before {formatFullDay} keep theirs. A lesson without a teacher can be taken by any of the section’s teachers of that subject.	Kaydintu waxay samaysaa jadwal cusub laga bilaabo taariikhda la doortay; maalmaha ka horreeya {formatFullDay} waxay haysanayaan kuwooda. Cashar aan macallin lahayn waxaa qaadi kara macallin kasta oo qaybta ah oo maaddadaas dhiga.	ينشئ الحفظ جدولًا جديدًا من التاريخ المختار؛ وتحتفظ الأيام قبل {formatFullDay} بجداولها. يمكن لأي من معلمي تلك المادة في الشعبة تولّي الحصة التي بلا معلم.
+The year is closed: its timetables are kept as they were.	Sanadku waa xiran yahay: jadwalladiisa sidoodii ayaa loo hayaa.	العام مغلق: تُحفظ جداوله كما كانت.
+The timetable cannot be changed now.	Jadwalka hadda lama beddeli karo.	لا يمكن تغيير الجدول الآن.
+Bell schedule	Jadwalka gambaleelka	جدول الجرس
+Choose a bell schedule	Dooro jadwal gambaleel	اختر جدول جرس
+No active bell schedule yet	Weli jadwal gambaleel oo firfircoon ma jiro	لا يوجد جدول جرس نشط بعد
+Its times on each date decide when the lessons are.	Waqtiyadiisa taariikh kasta ayaa go'aamiya goorta casharradu yihiin.	تحدد أوقاته في كل تاريخ مواعيد الحصص.
+This bell schedule has no times on	Jadwalkan gambaleelku ma laha waqtiyo	ليس لجدول الجرس هذا أوقات في
+. Set its times on the Bell Schedules page first.	. Marka hore ku deji waqtiyadiisa bogga Jadwallada Gambaleelka.	. اضبط أوقاته أولًا في صفحة جداول الجرس.
+{v1} period {number} subject	Maaddada {v1} xiisadda {number}	مادة {v1} الحصة {number}
+No lesson	Cashar ma jiro	لا حصة
+(subject no longer available)	(maaddada hadda lama heli karo)	(المادة لم تعد متاحة)
+{v1} period {number} teacher	Macallinka {v1} xiisadda {number}	معلم {v1} الحصة {number}
+Any of its teachers	Mid kasta oo macallimiinteeda ah	أي من معلميها
+No teacher assigned	Macallin looma qoondeyn	لم يُعيَّن معلم
+(no longer teaches it)	(hadda ma dhigo)	(لم يعد يدرّسها)
+Some lessons need attention (marked in red).	Casharrada qaarkood waxay u baahan yihiin feejignaan (casaan lagu calaamadiyay).	بعض الحصص تحتاج انتباهًا (معلّمة بالأحمر).
+Lessons per subject	Casharrada maaddo kasta	الحصص لكل مادة
+ of {weeklyLessons}	 ka mid ah {weeklyLessons}	 من {weeklyLessons}
+a week	toddobaadkii	أسبوعيًا
+Save Timetable	Kaydi Jadwalka	حفظ الجدول
+As student attendance will see it: the academic calendar, the bell times and the timetable of each day.	Sida imaanshaha ardaydu u arki doono: jadwalka sanad dugsiyeedka, waqtiyada gambaleelka iyo jadwalka maalin kasta.	كما سيراه حضور الطلاب: التقويم الدراسي وأوقات الجرس وجدول كل يوم.
+Cancel this timetable change?	Ma joojinaysaa isbeddelkan jadwalka?	إلغاء تغيير الجدول هذا؟
+The timetable from {formatFullDay} is cancelled; the one before it continues. It is kept as cancelled.	Jadwalka laga bilaabo {formatFullDay} waa la joojiyay; kii ka horreeyay wuu sii socdaa. Waxaa lagu hayaa la joojiyay.	أُلغي الجدول من {formatFullDay}؛ ويستمر الذي قبله. يُحتفظ به ملغى.
+Times by weekday	Waqtiyada maalin toddobaad kasta	الأوقات حسب أيام الأسبوع
+ · main	 · weyn	 · رئيسية
+The times of the school day: lessons, breaks and the main break that splits the day into two halves. School-wide schedules can be used by every branch; a branch can also have its own.	Waqtiyada maalinta dugsiga: casharrada, nasashada iyo nasashada weyn ee maalinta u kala qaybisa laba badh. Jadwallada dugsiga oo dhan laan kastaa way isticmaali kartaa; laantu sidoo kale waxay yeelan kartaa mid u gaar ah.	أوقات اليوم الدراسي: الحصص والاستراحات والاستراحة الرئيسية التي تقسم اليوم إلى نصفين. يمكن لكل فرع استخدام جداول المدرسة العامة؛ ويمكن أيضًا أن يكون للفرع جدوله الخاص.
+The times of the school day. Your School Owner’s school-wide schedules can be used by your sections; you can also make your branch’s own.	Waqtiyada maalinta dugsiga. Jadwallada dugsiga oo dhan ee milkiilaha dugsigaaga qaybahaagu way isticmaali karaan; sidoo kale waad samayn kartaa mid laantaada u gaar ah.	أوقات اليوم الدراسي. يمكن لشعبك استخدام جداول المدرسة العامة لمالك مدرستك؛ ويمكنك أيضًا إنشاء جدول خاص بفرعك.
+Some lessons will not take place	Casharrada qaarkood ma dhici doonaan	لن تُعقد بعض الحصص
+Schedules	Jadwallada	الجداول
+Bell schedules could not be loaded	Jadwallada gambaleelka lama soo rari karin	تعذّر تحميل جداول الجرس
+Bell schedules	Jadwallada gambaleelka	جداول الجرس
+Times now	Waqtiyada hadda	الأوقات الحالية
+No bell schedules yet	Weli jadwal gambaleel ma jiro	لا توجد جداول جرس بعد
+Add one, then set its lessons and breaks.	Mid ku dar, kadib deji casharradiisa iyo nasashadiisa.	أضف واحدًا، ثم اضبط حصصه واستراحاته.
+Whole school	Dugsiga oo dhan	المدرسة كاملة
+No times yet	Weli waqtiyo ma jiraan	لا توجد أوقات بعد
+A change is scheduled	Isbeddel ayaa la qorsheeyay	هناك تغيير مجدول
+The bell schedule could not be loaded	Jadwalka gambaleelka lama soo rari karin	تعذّر تحميل جدول الجرس
+It may not exist, or not be part of your school.	Waxaa laga yaabaa inuusan jirin, ama uusan ka mid ahayn dugsigaaga.	قد لا يكون موجودًا، أو ليس جزءًا من مدرستك.
+{name}’s own schedule.	Jadwalka gaarka ah ee {name}.	الجدول الخاص بـ {name}.
+School-wide: every branch can use it.	Dugsiga oo dhan: laan kastaa way isticmaali kartaa.	على مستوى المدرسة: يمكن لكل فرع استخدامه.
+Change Times	Beddel Waqtiyada	تغيير الأوقات
+Set Times	Deji Waqtiyada	ضبط الأوقات
+No times yet. Set the lessons and breaks before sections use this schedule.	Weli waqtiyo ma jiraan. Deji casharrada iyo nasashada ka hor inta qaybuhu isticmaalin jadwalkan.	لا توجد أوقات بعد. اضبط الحصص والاستراحات قبل أن تستخدم الشعب هذا الجدول.
+These times do not fit the school week	Waqtiyadani kuma habboona toddobaadka dugsiga	لا تناسب هذه الأوقات أسبوع الدراسة
+Changes of times	Isbeddellada waqtiyada	تغييرات الأوقات
+Changes of {name}'s times	Isbeddellada waqtiyada {name}	تغييرات أوقات {name}
+Times	Waqtiyada	الأوقات
+It can then not be chosen for timetables. A schedule still used by a section’s timetable cannot be deactivated.	Markaas looma dooran karo jadwallada. Jadwal weli ay isticmaasho jadwalka qayb lama joojin karo.	لن يمكن اختياره للجداول بعدها. لا يمكن إلغاء تنشيط جدول ما زال يستخدمه جدول شعبة.
+It can then be chosen for timetables again.	Markaas mar kale ayaa loo dooran karaa jadwallada.	يمكن اختياره للجداول مرة أخرى بعدها.
+Cancel this change of times?	Ma joojinaysaa isbeddelkan waqtiyada?	إلغاء تغيير الأوقات هذا؟
+The times from {formatFullDay} are cancelled; the times before them continue. It is kept as cancelled.	Waqtiyada laga bilaabo {formatFullDay} waa la joojiyay; waqtiyadii ka horreeyay way sii socdaan. Waxaa lagu hayaa la joojiyay.	أُلغيت الأوقات من {formatFullDay}؛ وتستمر الأوقات التي قبلها. يُحتفظ بها ملغاة.
+Each section’s bell schedule and weekly lessons. Lesson attendance, the halves of the day and reports follow them.	Jadwalka gambaleelka iyo casharrada toddobaadlaha ee qayb kasta. Imaanshaha casharka, badhadhka maalinta iyo warbixinnadu way raacaan.	جدول الجرس والحصص الأسبوعية لكل شعبة. يتبعها حضور الحصص ونصفا اليوم والتقارير.
+Your sections’ bell schedules and weekly lessons. Lesson attendance, the halves of the day and reports follow them.	Jadwallada gambaleelka iyo casharrada toddobaadlaha ee qaybahaaga. Imaanshaha casharka, badhadhka maalinta iyo warbixinnadu way raacaan.	جداول الجرس والحصص الأسبوعية لشعبك. يتبعها حضور الحصص ونصفا اليوم والتقارير.
+You can view timetables but not change them until the school is reactivated.	Waad arki kartaa jadwallada laakiin ma beddeli kartid ilaa dugsiga dib loo hawlgeliyo.	يمكنك عرض الجداول دون تغييرها حتى إعادة تفعيل المدرسة.
+Timetable filters	Shaandhooyinka jadwalka	مرشحات الجدول
+Timetables belong to the sections of an academic year.	Jadwalladu waxay ka tirsan yihiin qaybaha sanad dugsiyeed.	تنتمي الجداول إلى شعب عام دراسي.
+active section	qayb firfircoon	شعبة نشطة
+ has	 weli ma laha	 ليس لها
+s have	 weli ma laha	 ليس لها
+no timetable yet: no lessons or halves of the day for attendance until one is set.	jadwal: casharro ama badhadh maalin oo imaansho ah ma jiraan ilaa mid la dejiyo.	جدول بعد: لا حصص أو أنصاف يوم للحضور حتى يُضبط واحد.
+Timetables could not be loaded	Jadwallada lama soo rari karin	تعذّر تحميل الجداول
+Timetables in {name}	Jadwallada {name}	الجداول في {name}
+Lessons a week	Casharrada toddobaadkii	الحصص أسبوعيًا
+No sections	Qaybo ma jiraan	لا توجد شعب
+Sections of this year appear here.	Qaybaha sanadkan halkan ayay ka muuqdaan.	تظهر شعب هذا العام هنا.
+Inactive section	Qayb aan firfircoonayn	شعبة غير نشطة
+Changes {formatFullDay}	Isbeddel {formatFullDay}	يتغير {formatFullDay}
+Set	Deji	ضبط
+Add the lessons and breaks of the day.	Ku dar casharrada iyo nasashada maalinta.	أضف حصص اليوم واستراحاته.
+Add at least one lesson period.	Ku dar ugu yaraan hal xiisad cashar.	أضف حصة واحدة على الأقل.
+Give the lesson a period number (1–{MAX_PERIOD_NUMBER}).	Sii casharka lambar xiisad (1–{MAX_PERIOD_NUMBER}).	أعطِ الحصة رقمًا (1–{MAX_PERIOD_NUMBER}).
+Choose its days.	Dooro maalmihiisa.	اختر أيامها.
+Enter the start and end times.	Geli waqtiyada bilowga iyo dhammaadka.	أدخل وقتي البدء والانتهاء.
+The end must be after the start.	Dhammaadku waa inuu ka dambeeyaa bilowga.	يجب أن تكون النهاية بعد البداية.
+Number the periods in time order ({v1}).	Lambaree xiisadaha sida waqtigu u kala horreeyo ({v1}).	رقّم الحصص بترتيب الوقت ({v1}).
+Only one main break per day ({v1}).	Hal nasasho weyn oo keliya maalintii ({v1}).	استراحة رئيسية واحدة فقط يوميًا ({v1}).
+The main break needs lessons before and after it ({v1}).	Nasashada weyn waxay u baahan tahay casharro ka hor iyo kadib ({v1}).	تحتاج الاستراحة الرئيسية إلى حصص قبلها وبعدها ({v1}).
+No lessons	Casharro ma jiraan	لا حصص
+Lessons are set on {v1}, which {v2} not a school day in the Academic Calendar; they will not take place.	Casharrada waxaa loo dejiyay {v1}, oo {v2} maalin dugsi Jadwalka Sanad Dugsiyeedka; ma dhici doonaan.	ضُبطت حصص في {v1}، و{v2} يوم دراسة في التقويم الدراسي؛ لن تُعقد.
+The teaching could not be loaded	Waxbaridda lama soo rari karin	تعذّر تحميل التدريس
+No sections yet	Weli qayb ma jirto	لا توجد شعب بعد
+Add sections in the step Classes & Sections first.	Marka hore qaybo ku dar tallaabada Fasallada & Qaybaha.	أضف الشعب أولًا في خطوة الصفوف والشعب.
+Choose a teacher for {name} in {displayName}.	Dooro macallin {name} gudaha {displayName}.	اختر معلمًا لـ {name} في {displayName}.
+{missing} subject{v2} without a teacher	{missing} maaddo{v2} oo aan macallin lahayn	{missing} مادة{v2} بلا معلم
+Every subject has a teacher or None	Maaddo kastaa waxay leedahay macallin ama Midna	لكل مادة معلم أو «لا أحد»
+Every subject of every section has a teacher	Maaddo kasta oo qayb kasta ah waxay leedahay macallin	لكل مادة في كل شعبة معلم
+Choose a teacher in each empty cell, or None to leave a subject without a teacher (its lessons are placed with no teacher). The list shows staff with a teacher job title	Dooro macallin unug kasta oo bannaan, ama Midna si aad maaddo uga tagto macallin la'aan (casharradeeda waxaa la dhigayaa macallin la'aan). Liisku wuxuu muujinayaa shaqaalaha leh magaca shaqada macallin	اختر معلمًا في كل خلية فارغة، أو «لا أحد» لترك مادة بلا معلم (تُوضع حصصها بلا معلم). تعرض القائمة الموظفين ذوي المسمى التدريسي
+ (your branch’s staff; teachers from other branches are assigned by your School Owner)	 (shaqaalaha laantaada; macallimiinta laamaha kale waxaa qoondeeya milkiilaha dugsigaaga)	 (موظفو فرعك؛ ويعيّن مالك مدرستك المعلمين من الفروع الأخرى)
+. To end or change an assignment, use Teaching.	. Si aad u dhammayso ama u beddesho qoondayn, isticmaal Waxbaridda.	. لإنهاء تعيين أو تغييره، استخدم التدريس.
+No subjects yet: set them in Lessons per Week.	Weli maaddo ma jirto: ku deji Casharrada Toddobaadkii.	لا توجد مواد بعد: اضبطها في الحصص الأسبوعية.
+Teachers of {v1}	Macallimiinta {v1}	معلمو {v1}
+Choose a teacher for {name} in {displayName}	Dooro macallin {name} gudaha {displayName}	اختر معلمًا لـ {name} في {displayName}
+Teacher of {name} in {displayName}	Macallinka {name} gudaha {displayName}	معلم {name} في {displayName}
+Choose a teacher	Dooro macallin	اختر معلمًا
+None (no teacher)	Midna (macallin la'aan)	لا أحد (بلا معلم)
+The checks could not be loaded	Hubinta lama soo rari karin	تعذّر تحميل الفحوصات
+Ready to generate	Diyaar u ah in la sameeyo	جاهز للإنشاء
+Everything the generator needs is in place for {classes} class	Wax kasta oo sameeyuhu u baahan yahay waa diyaar {classes} fasal	كل ما يحتاجه المُنشئ جاهز لـ {classes} صف
+: {lessons} lessons a week in {lessonPeriods} lesson periods, {teachers} teachers	: {lessons} cashar toddobaadkii {lessonPeriods} xiisadood, {teachers} macallin	: {lessons} حصة أسبوعيًا في {lessonPeriods} فترة، {teachers} معلم
+, {fixedLessons} fixed lessons	, {fixedLessons} cashar go'an	، {fixedLessons} حصة ثابتة
+. Open Draft & publish to generate.	. Fur Qabyo & daabac si aad u samayso.	. افتح «المسودة والنشر» للإنشاء.
+{length} thing{v2} to fix before generating	{length} wax{v2} oo la hagaajinayo ka hor samaynta	{length} أمر{v2} يجب إصلاحه قبل الإنشاء
+Fix each item below with its buttons; the checks update as soon as a fix is saved.	Ku hagaaji shay kasta oo hoose badhamadiisa; hubintu way cusboonaysiinaysaa isla marka sixitaan la kaydiyo.	أصلح كل بند أدناه بأزراره؛ تتحدّث الفحوصات فور حفظ الإصلاح.
+To fix	La hagaajinayo	للإصلاح
+Good to know	Waa wanaagsan tahay in la ogaado	من المفيد معرفته
+Teachers’ load	Culayska macallimiinta	عبء المعلمين
+Lessons a week here against the periods each teacher can teach (their free periods, limits and lessons elsewhere).	Casharrada toddobaadkii halkan marka loo eego xiisadaha macallin kastaa dhigi karo (xiisadahooda bannaan, xadka iyo casharrada meelo kale).	الحصص الأسبوعية هنا مقابل الفترات التي يستطيع كل معلم تدريسها (فتراته الحرة وحدوده وحصصه في أماكن أخرى).
+Lessons / can teach	Casharro / dhigi kara	الحصص / يمكنه التدريس
+Limits	Xadka	الحدود
+Elsewhere	Meelo kale	في أماكن أخرى
+Teachers come from the Teaching page.	Macallimiintu waxay ka yimaadaan bogga Waxbaridda.	يأتي المعلمون من صفحة التدريس.
+{busy} lesson{v2}	{busy} cashar{v2}	{busy} حصة{v2}
+Rules	Xeerarka	القواعد
+Most lessons of a subject a day	Casharrada ugu badan ee maaddo maalintii	أقصى حصص مادة في اليوم
+Most lessons a teacher teaches a day	Casharrada ugu badan ee macallin dhigo maalintii	أقصى حصص يدرّسها معلم في اليوم
+A teacher’s own limit (Teachers tab) wins.	Xadka gaarka ah ee macallinka (tab-ka Macallimiinta) ayaa guulaysta.	يغلب الحد الخاص بالمعلم (تبويب المعلمين).
+No limit	Xad ma jiro	بلا حد
+Search time	Waqtiga raadinta	وقت البحث
+Longer can find a better timetable.	Waqti dheer wuxuu heli karaa jadwal ka wanaagsan.	قد يجد وقت أطول جدولًا أفضل.
+{n} seconds	{n} ilbiriqsi	{n} ثانية
+Every period has a lesson	Xiisad kastaa waxay leedahay cashar	لكل فترة حصة
+Each class’s lessons a week must equal its lesson periods, so no class ever has an empty period (teachers can still have free periods). Turn off only if classes may leave early on some days.	Casharrada toddobaadkii ee fasal kastaa waa inay la mid noqdaan xiisadihiisa, si aanu fasal weligii u yeelan xiisad bannaan (macallimiintu weli way yeelan karaan xiisado bannaan). Dami oo keliya haddii fasalladu maalmaha qaar hore u bixi karaan.	يجب أن تساوي الحصص الأسبوعية لكل صف فتراته، فلا يكون لأي صف فترة فارغة أبدًا (ما زال بإمكان المعلمين الحصول على فترات حرة). أوقفه فقط إذا كان يمكن للصفوف المغادرة مبكرًا في بعض الأيام.
+Double lessons	Casharro labanlaab ah	حصص مزدوجة
+Two lessons of a subject may follow each other.	Laba cashar oo maaddo ah way isku xigi karaan.	يمكن أن تتتالى حصتان من المادة نفسها.
+Spread subjects	Kala fidi maaddooyinka	توزيع المواد
+Each subject on as many days as it has lessons.	Maaddo kasta maalmo intii casharro ay leedahay.	كل مادة على عدد أيام يساوي عدد حصصها.
+Few free periods for teachers	Xiisado bannaan oo yar macallimiinta	فترات حرة قليلة للمعلمين
+Keep a teacher’s lessons of a day together.	Isku hay casharrada macallinka ee maalinta.	إبقاء حصص المعلم في اليوم متقاربة.
+Morning subjects (before the main break where possible)	Maaddooyinka subaxa (ka hor nasashada weyn haddii ay suurtagal tahay)	مواد الصباح (قبل الاستراحة الرئيسية قدر الإمكان)
+Classes and bell schedules	Fasallada iyo jadwallada gambaleelka	الصفوف وجداول الجرس
+Automatic: the class’s current timetable’s bell schedule, else the default, else the branch’s only one.	Toos: jadwalka gambaleelka ee jadwalka hadda ee fasalka, haddii kale kan caadiga ah, haddii kale kan keliya ee laanta.	تلقائي: جدول الجرس لجدول الصف الحالي، وإلا الافتراضي، وإلا الوحيد في الفرع.
+Default bell schedule	Jadwalka gambaleelka caadiga ah	جدول الجرس الافتراضي
+Lessons / periods	Casharro / xiisado	الحصص / الفترات
+Create the branch’s classes for this year first.	Marka hore samee fasallada laanta sanadkan.	أنشئ صفوف الفرع لهذا العام أولًا.
+Bell schedule of {displayName}	Jadwalka gambaleelka {displayName}	جدول جرس {displayName}
+Automatic{v1}	Toos{v1}	تلقائي{v1}
+Include	Ku dar	تضمين
+Save Rules	Kaydi Xeerarka	حفظ القواعد
+A whole number from 1 to 20, or empty.	Tiro dhan oo u dhaxaysa 1 ilaa 20, ama bannaan.	عدد صحيح من 1 إلى 20، أو فارغ.
+A whole number from 1 to 140, or empty.	Tiro dhan oo u dhaxaysa 1 ilaa 140, ama bannaan.	عدد صحيح من 1 إلى 140، أو فارغ.
+Limits of {v1}	Xadka {v1}	حدود {v1}
+For this academic year, in every branch they teach. Unavailable times are clock times, so they apply to any bell schedule.	Sanad dugsiyeedkan, laan kasta oo ay wax ka dhigaan. Waqtiyada aan la heli karin waa waqtiyo saacadeed, sidaas darteed waxay khuseeyaan jadwal gambaleel kasta.	لهذا العام الدراسي، في كل فرع يدرّسون فيه. الأوقات غير المتاحة أوقات ساعة، لذا تنطبق على أي جدول جرس.
+Save Limits	Kaydi Xadka	حفظ الحدود
+Most lessons a day	Casharrada ugu badan maalintii	أقصى حصص في اليوم
+Empty: the branch’s rule.	Bannaan: xeerka laanta.	فارغ: قاعدة الفرع.
+Most lessons a week	Casharrada ugu badan toddobaadkii	أقصى حصص في الأسبوع
+Empty: no limit.	Bannaan: xad ma jiro.	فارغ: بلا حد.
+Cannot teach	Ma dhigi karo	لا يستطيع التدريس
+Available at every lesson time.	Waa la heli karaa waqti cashar kasta.	متاح في كل أوقات الحصص.
+From {v1}	Laga bilaabo {v1}	من {v1}
+Until {v1}	Ilaa {v1}	حتى {v1}
+Remove time {v1}	Ka saar waqtiga {v1}	إزالة الوقت {v1}
+Add a time	Ku dar waqti	إضافة وقت
+Everyone teaching this branch’s classes. Their lessons in other classes and branches are kept free automatically.	Qof kasta oo dhiga fasallada laantan. Casharradooda fasallada iyo laamaha kale si toos ah ayaa loo bannaanaynayaa.	كل من يدرّس صفوف هذا الفرع. تُترك حصصهم في الصفوف والفروع الأخرى خالية تلقائيًا.
+You set limits for your own staff; teachers from other branches are set by your School Owner.	Adigu waxaad xad u dejisaa shaqaalahaaga; macallimiinta laamaha kale waxaa u dejiya milkiilaha dugsigaaga.	تحدد الحدود لموظفيك؛ ويحددها مالك مدرستك للمعلمين من الفروع الأخرى.
+Teachers and their limits	Macallimiinta iyo xadkooda	المعلمون وحدودهم
+Most a day / week	Ugu badnaan maalin / toddobaad	الأقصى يوميًا / أسبوعيًا
+Assign teaching on the Teaching page first.	Marka hore ku qoondee waxbaridda bogga Waxbaridda.	عيّن التدريس أولًا في صفحة التدريس.
+{defaultMaxPerDay} (rule)	{defaultMaxPerDay} (xeer)	{defaultMaxPerDay} (قاعدة)
+Another branch	Laan kale	فرع آخر
+Choose a day.	Dooro maalin.	اختر يومًا.
+Choose a period.	Dooro xiisad.	اختر فترة.
+The generator places this lesson exactly here and never moves it. It counts as one of the subject’s lessons a week.	Sameeyuhu wuxuu casharkan dhigayaa halkan si sax ah weligiisna ma dhaqaajiyo. Waxaa loo tiriyaa mid ka mid ah casharrada toddobaadlaha ee maaddada.	يضع المُنشئ هذه الحصة هنا بالضبط ولا ينقلها أبدًا. تُحتسب إحدى الحصص الأسبوعية للمادة.
+Choose a day	Dooro maalin	اختر يومًا

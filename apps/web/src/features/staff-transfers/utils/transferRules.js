@@ -1,12 +1,13 @@
+import { t as tr } from '../../../i18n/index.js';
 /*
  * Transfer form rules for the School Owner (pure; tested in transferRules.test.js). The server
  * applies the same rules and decides (docs/business-rules.md → Staff transfers).
  */
 
 export const TRANSFER_STATES = {
-  scheduled: { label: 'Scheduled', variant: 'warning' },
-  completed: { label: 'Completed', variant: 'success' },
-  cancelled: { label: 'Cancelled', variant: 'neutral' },
+  scheduled: { label: tr('Scheduled'), variant: 'warning' },
+  completed: { label: tr('Completed'), variant: 'success' },
+  cancelled: { label: tr('Cancelled'), variant: 'neutral' },
 };
 
 const DAY_ORDER = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
@@ -40,10 +41,10 @@ export function toggleDay(shifts, key, day, on) {
 /** Field errors ({} when valid). `delayDays`: the platform's effective delay (1 when not sent). */
 export function validateTransfer(form, { earliest, latest, delayDays = 1 }) {
   const errors = {};
-  if (!form.branchId) errors.branchId = 'Choose the destination branch.';
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(form.effectiveFrom ?? '')) errors.effectiveFrom = 'Choose the date the transfer takes effect.';
-  else if (form.effectiveFrom < earliest) errors.effectiveFrom = `A transfer can start ${delayDays === 1 ? `tomorrow (${earliest})` : `on ${earliest} (${delayDays} days from today)`} at the earliest.`;
-  else if (form.effectiveFrom > latest) errors.effectiveFrom = `A transfer can start at most one year ahead (${latest}).`;
+  if (!form.branchId) errors.branchId = tr('Choose the destination branch.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(form.effectiveFrom ?? '')) errors.effectiveFrom = tr('Choose the date the transfer takes effect.');
+  else if (form.effectiveFrom < earliest) errors.effectiveFrom = tr('A transfer can start {v1} at the earliest.', { v1: delayDays === 1 ? `tomorrow (${earliest})` : `on ${earliest} (${delayDays} days from today)` });
+  else if (form.effectiveFrom > latest) errors.effectiveFrom = tr('A transfer can start at most one year ahead ({latest}).', { latest });
   return errors;
 }
 

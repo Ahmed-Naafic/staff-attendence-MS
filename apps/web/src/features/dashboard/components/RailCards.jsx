@@ -20,18 +20,19 @@ import { cn } from '../../../lib/cn.js';
 import { formatRelative } from '../../../lib/format.js';
 import { ViewAllLink } from './ViewAllLink.jsx';
 
+import { t } from '../../../i18n/index.js';
 // Presentation for platform activity types (the events come from audit data later).
 const activityTypes = {
-  SCHOOL_CREATED: { label: 'School registered', icon: SquarePlus, tile: 'bg-success-soft text-success-fg' },
-  SCHOOL_REACTIVATED: { label: 'School reactivated', icon: CircleCheck, tile: 'bg-success-soft text-success-fg' },
-  OWNER_CREATED: { label: 'Owner account created', icon: UserRoundPlus, tile: 'bg-warning-soft text-warning-fg' },
-  OWNER_UPDATED: { label: 'Owner details updated', icon: UserRoundPen, tile: 'bg-info-soft text-info-fg' },
-  OWNER_SUSPENDED: { label: 'Owner suspended', icon: UserRoundX, tile: 'bg-error-soft text-error-fg' },
-  OWNER_REACTIVATED: { label: 'Owner reactivated', icon: UserRoundCheck, tile: 'bg-success-soft text-success-fg' },
-  SCHOOL_SUSPENDED: { label: 'School suspended', icon: CircleOff, tile: 'bg-error-soft text-error-fg' },
-  SCHOOL_UPDATED: { label: 'School profile updated', icon: PenLine, tile: 'bg-info-soft text-info-fg' },
-  BRANDING_UPDATED: { label: 'Platform name changed', icon: Palette, tile: 'bg-info-soft text-info-fg' },
-  GENERAL_SETTINGS_UPDATED: { label: 'General settings changed', icon: Settings, tile: 'bg-info-soft text-info-fg' },
+  SCHOOL_CREATED: { label: t('School registered'), icon: SquarePlus, tile: 'bg-success-soft text-success-fg' },
+  SCHOOL_REACTIVATED: { label: t('School reactivated'), icon: CircleCheck, tile: 'bg-success-soft text-success-fg' },
+  OWNER_CREATED: { label: t('Owner account created'), icon: UserRoundPlus, tile: 'bg-warning-soft text-warning-fg' },
+  OWNER_UPDATED: { label: t('Owner details updated'), icon: UserRoundPen, tile: 'bg-info-soft text-info-fg' },
+  OWNER_SUSPENDED: { label: t('Owner suspended'), icon: UserRoundX, tile: 'bg-error-soft text-error-fg' },
+  OWNER_REACTIVATED: { label: t('Owner reactivated'), icon: UserRoundCheck, tile: 'bg-success-soft text-success-fg' },
+  SCHOOL_SUSPENDED: { label: t('School suspended'), icon: CircleOff, tile: 'bg-error-soft text-error-fg' },
+  SCHOOL_UPDATED: { label: t('School profile updated'), icon: PenLine, tile: 'bg-info-soft text-info-fg' },
+  BRANDING_UPDATED: { label: t('Platform name changed'), icon: Palette, tile: 'bg-info-soft text-info-fg' },
+  GENERAL_SETTINGS_UPDATED: { label: t('General settings changed'), icon: Settings, tile: 'bg-info-soft text-info-fg' },
 };
 
 export function RecentActivityCard({ activity }) {
@@ -39,12 +40,12 @@ export function RecentActivityCard({ activity }) {
     <Card className="h-full">
       <CardHeader
         titleAs="h2"
-        title="Recent Platform Activity"
+        title={t('Recent Platform Activity')}
         action={<ViewAllLink to="/audit-logs" context="platform activity in the audit logs" />}
       />
       <CardContent>
         {activity.length === 0 ? (
-          <EmptyState compact icon={Activity} title="No activity yet" description="Platform actions will appear here." />
+          <EmptyState compact icon={Activity} title={t('No activity yet')} description={t('Platform actions will appear here.')} />
         ) : (
           <ul className="flex flex-col divide-y divide-border-subtle">
             {activity.map((item) => {
@@ -75,13 +76,13 @@ export function RecentActivityCard({ activity }) {
 /** Shortcuts into approved Super Admin areas only (no branch, manager, staff or attendance actions). */
 export function QuickActionsCard() {
   const actions = [
-    { to: '/schools', label: 'Register New School', icon: Plus, variant: 'primary' },
-    { to: '/school-owners', label: 'Manage School Owners', icon: Users },
-    { to: '/platform-reports', label: 'View Platform Reports', icon: ChartColumn },
+    { to: '/schools', label: t('Register New School'), icon: Plus, variant: 'primary' },
+    { to: '/school-owners', label: t('Manage School Owners'), icon: Users },
+    { to: '/platform-reports', label: t('View Platform Reports'), icon: ChartColumn },
   ];
   return (
     <Card className="h-full">
-      <CardHeader titleAs="h2" title="Quick Actions" />
+      <CardHeader titleAs="h2" title={t('Quick Actions')} />
       <CardContent>
         <ul className="flex flex-col gap-2.5">
           {actions.map((action) => (
@@ -107,10 +108,10 @@ export function SchoolsByLocationCard({ locations }) {
   const max = Math.max(1, ...locations.map((l) => l.count));
   return (
     <Card className="h-full">
-      <CardHeader titleAs="h2" title="Schools by Location" />
+      <CardHeader titleAs="h2" title={t('Schools by Location')} />
       <CardContent>
         {locations.length === 0 ? (
-          <EmptyState compact icon={MapPin} title="No locations yet" description="Locations appear once schools join." />
+          <EmptyState compact icon={MapPin} title={t('No locations yet')} description={t('Locations appear once schools join.')} />
         ) : (
           <ol className="flex flex-col gap-3">
             {locations.map((location, index) => (
@@ -122,7 +123,7 @@ export function SchoolsByLocationCard({ locations }) {
                   </span>
                   <span className="font-semibold text-fg tabular-nums">
                     {location.count}
-                    <span className="sr-only"> {location.count === 1 ? 'school' : 'schools'}</span>
+                    <span className="sr-only"> {location.count === 1 ? t('school') : t('schools')}</span>
                   </span>
                 </div>
                 <span aria-hidden="true" className="h-1.5 overflow-hidden rounded-pill bg-muted">

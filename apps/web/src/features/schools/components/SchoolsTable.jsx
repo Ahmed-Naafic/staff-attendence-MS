@@ -19,6 +19,7 @@ import { formatDate } from '../../../lib/format.js';
 import { PAGE_SIZE } from '../utils/filterSchools.js';
 import { SchoolStatusBadge } from './SchoolStatusBadge.jsx';
 
+import { t } from '../../../i18n/index.js';
 const COLUMNS = 7;
 
 /**
@@ -31,17 +32,17 @@ export function SchoolsTable({ rows, total, page, offset, onPageChange, selected
 
   return (
     <Card className="overflow-hidden">
-      <div role="region" aria-label="Schools" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-        <Table caption="Schools on the platform">
+      <div role="region" aria-label={t('Schools')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+        <Table caption={t('Schools on the platform')}>
           <TableHead>
             <TableRow interactive={false}>
               <TableHeaderCell className="w-12">#</TableHeaderCell>
-              <TableHeaderCell>School name</TableHeaderCell>
-              <TableHeaderCell>Owner</TableHeaderCell>
-              <TableHeaderCell>Location</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell>Registered</TableHeaderCell>
-              <TableHeaderCell align="right">Actions</TableHeaderCell>
+              <TableHeaderCell>{t('School name')}</TableHeaderCell>
+              <TableHeaderCell>{t('Owner')}</TableHeaderCell>
+              <TableHeaderCell>{t('Location')}</TableHeaderCell>
+              <TableHeaderCell>{t('Status')}</TableHeaderCell>
+              <TableHeaderCell>{t('Registered')}</TableHeaderCell>
+              <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -50,16 +51,16 @@ export function SchoolsTable({ rows, total, page, offset, onPageChange, selected
                 <TableEmpty
                   columns={COLUMNS}
                   icon={SearchX}
-                  title="No schools found"
-                  description="No schools match your search and filters."
+                  title={t('No schools found')}
+                  description={t('No schools match your search and filters.')}
                   action={
                     <Button variant="outline" size="sm" onClick={onReset}>
-                      Clear search and filters
+                      {t('Clear search and filters')}
                     </Button>
                   }
                 />
               ) : (
-                <TableEmpty columns={COLUMNS} icon={School} title="No schools yet" description="Schools will appear here once they are registered." />
+                <TableEmpty columns={COLUMNS} icon={School} title={t('No schools yet')} description={t('Schools will appear here once they are registered.')} />
               ))}
             {rows.map((school, index) => {
               const suspended = school.status === 'suspended';
@@ -71,7 +72,7 @@ export function SchoolsTable({ rows, total, page, offset, onPageChange, selected
                     {school.ownerName ?? (
                       <span className="text-fg-muted">
                         <span aria-hidden="true">—</span>
-                        <span className="sr-only">No owner linked</span>
+                        <span className="sr-only">{t('No owner linked')}</span>
                       </span>
                     )}
                   </TableCell>
@@ -88,20 +89,20 @@ export function SchoolsTable({ rows, total, page, offset, onPageChange, selected
                         to={detailsLink(school.id)}
                         size="sm"
                         variant="outline"
-                        aria-label={`View ${school.name}`}
+                        aria-label={t('View {name}', { name: school.name })}
                         className="min-w-[4.5rem]"
                       >
-                        View
+                        {t('View')}
                       </LinkButton>
                       <DropdownMenu
-                        label={`More actions for ${school.name}`}
+                        label={t('More actions for {name}', { name: school.name })}
                         items={[
-                          { label: 'View details', icon: Eye, onSelect: () => navigate(detailsLink(school.id)) },
-                          { label: 'Edit school', icon: Pencil, onSelect: () => onEdit(school) },
+                          { label: t('View details'), icon: Eye, onSelect: () => navigate(detailsLink(school.id)) },
+                          { label: t('Edit school'), icon: Pencil, onSelect: () => onEdit(school) },
                           { type: 'separator' },
                           suspended
-                            ? { label: 'Reactivate school', icon: RotateCcw, onSelect: () => onReactivate(school) }
-                            : { label: 'Suspend school', icon: CircleOff, destructive: true, onSelect: () => onSuspend(school) },
+                            ? { label: t('Reactivate school'), icon: RotateCcw, onSelect: () => onReactivate(school) }
+                            : { label: t('Suspend school'), icon: CircleOff, destructive: true, onSelect: () => onSuspend(school) },
                         ]}
                       />
                     </TableActions>
@@ -112,7 +113,7 @@ export function SchoolsTable({ rows, total, page, offset, onPageChange, selected
           </TableBody>
         </Table>
       </div>
-      {total > 0 && <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={onPageChange} itemLabel="schools" />}
+      {total > 0 && <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={onPageChange} itemLabel={t('schools')} />}
     </Card>
   );
 }

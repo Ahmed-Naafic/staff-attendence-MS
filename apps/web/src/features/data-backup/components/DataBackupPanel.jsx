@@ -7,13 +7,14 @@ import { BackupHistory } from './BackupHistory.jsx';
 import { BackupOverview } from './BackupOverview.jsx';
 import { RestoreManagement } from './RestoreManagement.jsx';
 import { StorageConfiguration } from './StorageConfiguration.jsx';
-
+
+import { t } from '../../../i18n/index.js';
 const SECTIONS = [
-  { value: 'overview', label: 'Overview', icon: Activity },
-  { value: 'configuration', label: 'Backup Configuration', icon: SlidersHorizontal },
-  { value: 'history', label: 'Backup History', icon: History },
-  { value: 'restore', label: 'Restore Management', icon: ArchiveRestore },
-  { value: 'storage', label: 'Storage Configuration', icon: HardDrive },
+  { value: 'overview', label: t('Overview'), icon: Activity },
+  { value: 'configuration', label: t('Backup Configuration'), icon: SlidersHorizontal },
+  { value: 'history', label: t('Backup History'), icon: History },
+  { value: 'restore', label: t('Restore Management'), icon: ArchiveRestore },
+  { value: 'storage', label: t('Storage Configuration'), icon: HardDrive },
 ];
 
 /**
@@ -30,14 +31,14 @@ export function DataBackupPanel({ timeZone }) {
   if (data.status === 'loading') {
     return (
       <Card>
-        <LoadingState label="Loading backups…" />
+        <LoadingState label={t('Loading backups…')} />
       </Card>
     );
   }
   if (data.status === 'error') {
     return (
       <Card>
-        <ErrorState title="Data & Backup could not be loaded" description={data.error?.status === 403 ? 'Only a Super Admin can manage backups.' : 'Check your connection and try again.'} onRetry={data.reload} />
+        <ErrorState title={t('Data & Backup could not be loaded')} description={data.error?.status === 403 ? t('Only a Super Admin can manage backups.') : t('Check your connection and try again.')} onRetry={data.reload} />
       </Card>
     );
   }
@@ -49,7 +50,7 @@ export function DataBackupPanel({ timeZone }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <Tabs id={tabsId} label="Data & Backup sections" tabs={SECTIONS} value={section} onChange={setSection} />
+      <Tabs id={tabsId} label={t('Data & Backup sections')} tabs={SECTIONS} value={section} onChange={setSection} />
       <TabPanel tabsId={tabsId} value={section} className="flex flex-col gap-6">
         {section === 'overview' && <BackupOverview overview={data.overview} onChanged={data.reload} onOpen={setSection} />}
         {section === 'configuration' && <BackupConfiguration configuration={data.configuration} timeZone={timeZone} onSaved={data.reload} />}

@@ -377,7 +377,11 @@ export async function transferOutStudent(scope, id, { reason }, user, req) {
     await lockBranchForStudents(tx, scope, scope.branch.id);
     const student = await findStudent(tx, scope, id);
     if (!['ENROLLED', 'PENDING_ENROLLMENT'].includes(student.status)) {
-      throw conflict('INVALID_STATUS', `${fullName(student)} is ${STATUS_LABELS[student.status].toLowerCase()} and cannot be transferred out.`);
+      const name = fullName(student);
+      throw conflict(
+        'INVALID_STATUS',
+        student.status === 'GRADUATED' ? `${name} is graduated and cannot be transferred out.` : `${name} has already been transferred out.`,
+      );
     }
     const now = new Date();
     const ended = await tx.enrollment.updateMany({ where: { studentId: student.id, status: 'ACTIVE' }, data: { status: 'TRANSFERRED_OUT', endedAt: now } });

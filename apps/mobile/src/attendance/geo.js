@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.js';
 /*
  * On-device location check before an event is saved (docs/business-rules.md → Staff mobile app →
  * Location check on the device). It uses the same limits and distance formula as the server
@@ -56,9 +57,9 @@ export function checkPosition(position, branchLocation) {
 }
 
 export const POSITION_MESSAGES = {
-  no_position: 'Your location is needed. Turn on location services and try again.',
-  invalid_position: 'Your location could not be read. Try again.',
-  accuracy_too_low: 'Your location is not accurate enough (it must be 50 m or better). Move to an open spot and try again.',
-  no_branch_location: 'Your branch location is not available on this phone. Connect to the internet and refresh, then try again.',
-  outside_geofence: 'You are more than 100 m from your branch. Move closer and try again.',
+  no_position: t('Your location is needed. Turn on location services and try again.'),
+  invalid_position: t('Your location could not be read. Try again.'),
+  accuracy_too_low: t('Your location is not accurate enough (it must be 50 m or better). Move to an open spot and try again.'),
+  no_branch_location: t('Your branch location is not available on this phone. Connect to the internet and refresh, then try again.'),
+  outside_geofence: t('You are more than 100 m from your branch. Move closer and try again.'),
 };

@@ -4,9 +4,10 @@ import { Alert, Badge, Card, ErrorState, Skeleton } from '../../../components/ui
 import { useApiData } from '../../../hooks/useApiData.js';
 import { loadMyBranch } from '../data/loadMyBranch.js';
 
+import { t } from '../../../i18n/index.js';
 const NOT_OPERATING = {
-  branch_suspended: 'Your branch is suspended by the School Owner.',
-  school_suspended: 'Your school is suspended.',
+  branch_suspended: t('Your branch is suspended by the School Owner.'),
+  school_suspended: t('Your school is suspended.'),
 };
 
 function Detail({ icon: Icon, label, children }) {
@@ -15,7 +16,7 @@ function Detail({ icon: Icon, label, children }) {
       <Icon aria-hidden="true" className="mt-0.5 size-[1.125rem] shrink-0 text-fg-muted" />
       <div className="flex min-w-0 flex-col">
         <dt className="text-caption text-fg-muted">{label}</dt>
-        <dd className="text-body break-words text-fg">{children || <span className="text-fg-muted">Not provided</span>}</dd>
+        <dd className="text-body break-words text-fg">{children || <span className="text-fg-muted">{t('Not provided')}</span>}</dd>
       </div>
     </div>
   );
@@ -30,15 +31,15 @@ export default function MyBranchPage() {
 
   return (
     <PageContainer>
-      <PageHeader title="My Branch" description="The branch you manage. Its details and location are managed by your School Owner." />
+      <PageHeader title={t('My Branch')} description={t('The branch you manage. Its details and location are managed by your School Owner.')} />
 
       {status === 'error' && (
         <Card>
-          <ErrorState title="Your branch could not be loaded" description="Check your connection and try again." onRetry={retry} />
+          <ErrorState title={t('Your branch could not be loaded')} description={t('Check your connection and try again.')} onRetry={retry} />
         </Card>
       )}
       {!data && status !== 'error' && (
-        <div aria-busy="true" aria-label="Loading your branch">
+        <div aria-busy="true" aria-label={t('Loading your branch')}>
           <Skeleton className="h-48" />
         </div>
       )}
@@ -46,7 +47,7 @@ export default function MyBranchPage() {
       {data && (
         <>
           {!data.branch.operating && (
-            <Alert variant="warning" title="Your branch is not operating">
+            <Alert variant="warning" title={t('Your branch is not operating')}>
               {data.branch.notOperatingReasons.map((reason) => NOT_OPERATING[reason] ?? reason).join(' ')}
             </Alert>
           )}
@@ -55,27 +56,27 @@ export default function MyBranchPage() {
               <h2 id="my-branch-overview" className="text-card-title text-fg">
                 {data.branch.name}
               </h2>
-              <Badge variant={data.branch.status === 'active' ? 'success' : 'error'}>{data.branch.status === 'active' ? 'Active' : 'Suspended'}</Badge>
-              <Badge variant={data.branch.operating ? 'success' : 'neutral'}>{data.branch.operating ? 'Operating' : 'Not operating'}</Badge>
+              <Badge variant={data.branch.status === 'active' ? 'success' : 'error'}>{data.branch.status === 'active' ? t('Active') : t('Suspended')}</Badge>
+              <Badge variant={data.branch.operating ? 'success' : 'neutral'}>{data.branch.operating ? t('Operating') : t('Not operating')}</Badge>
             </div>
             <dl className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
-              <Detail icon={Hash} label="Branch code">
+              <Detail icon={Hash} label={t('Branch code')}>
                 <span className="tabular-nums">{data.branch.code}</span>
               </Detail>
-              <Detail icon={School} label="School">
+              <Detail icon={School} label={t('School')}>
                 {`${data.school.name} (${data.school.code})`}
               </Detail>
-              <Detail icon={MapPin} label="Address">
+              <Detail icon={MapPin} label={t('Address')}>
                 {`${data.branch.address}, ${data.branch.city}`}
               </Detail>
-              <Detail icon={Phone} label="Phone">
+              <Detail icon={Phone} label={t('Phone')}>
                 {data.branch.phone && <span className="tabular-nums">{data.branch.phone}</span>}
               </Detail>
             </dl>
           </Card>
           <p className="flex items-center gap-2 text-small text-fg-muted">
             <Building2 aria-hidden="true" className="size-4" />
-            Shifts and check-out are set under Schedule, and staff under Staff. Attendance will follow in a later version.
+            {t('Shifts and check-out are set under Schedule, and staff under Staff. Attendance will follow in a later version.')}
           </p>
         </>
       )}

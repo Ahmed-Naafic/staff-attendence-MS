@@ -1,3 +1,4 @@
+import { t } from '../../i18n/index.js';
 // Branding rules, mirroring the API's (backend/src/features/platform-settings/brandingInput.js)
 // so problems show immediately. The API validates again and has the final say.
 
@@ -11,11 +12,11 @@ export const nameLength = (value) => [...value.trim()].length;
 
 /** Problem with a platform name, or null when it is valid: trimmed, 1–60 characters, no control characters. */
 export function platformNameProblem(value) {
-  if (typeof value !== 'string') return 'Platform name must be text.';
+  if (typeof value !== 'string') return t('Platform name must be text.');
   const name = value.trim();
-  if (!name) return 'Platform name is required.';
-  if (nameLength(name) > PLATFORM_NAME_MAX) return `Platform name must be at most ${PLATFORM_NAME_MAX} characters.`;
-  if (CONTROL.test(name)) return 'Platform name cannot contain line breaks, tabs or other control characters.';
+  if (!name) return t('Platform name is required.');
+  if (nameLength(name) > PLATFORM_NAME_MAX) return t('Platform name must be at most {PLATFORM_NAME_MAX} characters.', { PLATFORM_NAME_MAX });
+  if (CONTROL.test(name)) return t('Platform name cannot contain line breaks, tabs or other control characters.');
   return null;
 }
 

@@ -6,7 +6,7 @@ import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { calendarToday } from '../academic-calendar/calendar.service.js';
 import { actorOf, findScopedStudent, lockOperating, lockStudentAccount, permissions, studentScope, TX } from './feeAccess.js';
 import { fullName, paymentInclude, refreshInvoicesOf, toPayment } from './feeAccounts.service.js';
-import { currentBranding, feeSettingsOf } from './feeSettings.js';
+import { documentIdentity, currentBranding, feeSettingsOf } from './feeSettings.js';
 import { checkAllocations, counterKey, formatMoney, formatNumber, fromDbDate, monthLabel, statusAfterPayment } from './feeRules.js';
 
 /*
@@ -53,11 +53,13 @@ export function readPayment(body) {
 }
 
 /** What a receipt prints, as issued (kept unchanged afterwards). */
-function receiptContent({ number, school, branding, branch, student, enrollment, payment, lines, currency, receivedBy, balanceAfter }) {
+function receiptContent({ number, school, branding, identity, branch, student, enrollment, payment, lines, currency, receivedBy, balanceAfter }) {
   return {
     number,
     currency,
-    school: { name: branding?.schoolName ?? school.name, address: branding?.address ?? school.address, phone: branding?.phone ?? school.phone, email: branding?.email ?? school.email, website: branding?.website ?? school.website, footer: branding?.footer ?? null, showSignature: branding?.showSignature ?? true, signatureLabel: branding?.signatureLabel ?? 'Received by' },
+    // The visual identity at issue time (school branding or the earlier receipt design); kept unchanged.
+    brand: identity.colors ? { primary: identity.colors.primary, accent: identity.colors.accent } : null,
+    school: { names: identity.names ?? undefined, name: identity.name, address: branding?.address ?? school.address, phone: branding?.phone ?? school.phone, email: branding?.email ?? school.email, website: branding?.website ?? school.website, footer: branding?.footer ?? null, showSignature: branding?.showSignature ?? true, signatureLabel: branding?.signatureLabel ?? 'Received by' },
     branch: { name: branch.name, code: branch.code },
     student: { name: fullName(student), studentNumber: student.studentNumber, class: enrollment ? `${enrollment.section.class.name}${enrollment.section.name}` : null, guardianName: student.guardianName },
     payment: { amount: payment.amount, method: 'Cash', receivedAt: payment.receivedAt.toISOString(), note: payment.note },
@@ -113,8 +115,9 @@ export async function recordPayment(scope, values, user, req) {
         const o = map.get(a.obligationId);
         return { title: o.title, kind: o.kind.toLowerCase(), period: o.billingMonth ? monthLabel(fromDbDate(o.billingMonth)) : o.title, due: o.netAmount, paid: a.amount, balance: o.netAmount - o.paidAmount - a.amount };
       });
-      const content = receiptContent({ number, school, branding, branch, student, enrollment, payment: created, lines, currency: settings.currency, receivedBy: { name: user.name, role: user.role }, balanceAfter: remaining.reduce((n, o) => n + o.netAmount - o.paidAmount, 0) });
-      await tx.feeReceipt.create({ data: { schoolId: scope.school.id, branchId, paymentId: created.id, number, brandingId: branding?.id ?? null, content } });
+      const identity = await documentIdentity(scope.school.id, tx, branding);
+      const content = receiptContent({ number, school, branding, identity, branch, student, enrollment, payment: created, lines, currency: settings.currency, receivedBy: { name: user.name, role: user.role }, balanceAfter: remaining.reduce((n, o) => n + o.netAmount - o.paidAmount, 0) });
+      await tx.feeReceipt.create({ data: { schoolId: scope.school.id, branchId, paymentId: created.id, number, brandingId: branding?.id ?? null, schoolBrandingVersionId: identity.versionId, content } });
       await refreshInvoicesOf(tx, values.allocations.map((a) => a.obligationId));
       await recordAuditEvent({
         client: tx,
@@ -323,7 +326,7 @@ export async function findScopedReceipt(scope, id) {
   if (!isUuid(id)) throw notFound('Receipt not found.');
   const r = await getPrisma().feeReceipt.findFirst({
     where: { id, schoolId: scope.school.id, ...(scope.branch && { OR: [{ branchId: scope.branch.id }, { payment: { student: { branchId: scope.branch.id } } }] }) },
-    include: { branding: true, payment: { select: { status: true, reversalReason: true, reversedAt: true } } },
+    include: { branding: true, schoolBrandingVersion: { select: { id: true, version: true, pdfLogo: true, config: true } }, payment: { select: { status: true, reversalReason: true, reversedAt: true } } },
   });
   if (!r) throw notFound('Receipt not found.');
   return r;

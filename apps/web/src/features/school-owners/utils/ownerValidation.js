@@ -5,7 +5,8 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^\+?\d(?:[ -]?\d)+$/;
 import { PASSWORD_MIN } from '../../auth/passwordRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 /** The shortest password: the one rule in auth/passwordRules.js. */
 export const MIN_PASSWORD_LENGTH = PASSWORD_MIN;
 const MAX_PASSWORD_LENGTH = 128;
@@ -14,21 +15,21 @@ const LABELS = { name: 'Full name', email: 'Email', phone: 'Phone' };
 const MAX = { name: 120, email: 254, phone: 24 };
 
 function problem(field, value) {
-  if (field === 'schoolId') return value ? null : 'Choose a school.';
+  if (field === 'schoolId') return value ? null : t('Choose a school.');
   if (field === 'password') {
-    if (!value) return 'Enter an initial password.';
-    if (!value.trim()) return 'The password cannot be only spaces.';
-    if (value.length < MIN_PASSWORD_LENGTH) return `Use at least ${MIN_PASSWORD_LENGTH} characters.`;
-    if (value.length > MAX_PASSWORD_LENGTH) return `Use at most ${MAX_PASSWORD_LENGTH} characters.`;
+    if (!value) return t('Enter an initial password.');
+    if (!value.trim()) return t('The password cannot be only spaces.');
+    if (value.length < MIN_PASSWORD_LENGTH) return t('Use at least {MIN_PASSWORD_LENGTH} characters.', { MIN_PASSWORD_LENGTH });
+    if (value.length > MAX_PASSWORD_LENGTH) return t('Use at most {MAX_PASSWORD_LENGTH} characters.', { MAX_PASSWORD_LENGTH });
     return null;
   }
   if (!value) return `${LABELS[field]} is required.`;
   if (value.length > MAX[field]) return `${LABELS[field]} must be at most ${MAX[field]} characters.`;
-  if (field === 'name' && value.length < 2) return 'Full name must be at least 2 characters.';
-  if (field === 'email' && !EMAIL_PATTERN.test(value)) return 'Enter a valid email address.';
+  if (field === 'name' && value.length < 2) return t('Full name must be at least 2 characters.');
+  if (field === 'email' && !EMAIL_PATTERN.test(value)) return t('Enter a valid email address.');
   if (field === 'phone') {
     const digits = value.replace(/\D/g, '').length;
-    if (!PHONE_PATTERN.test(value) || digits < 7 || digits > 15) return 'Enter a valid phone number, e.g. +252 61 2345678.';
+    if (!PHONE_PATTERN.test(value) || digits < 7 || digits > 15) return t('Enter a valid phone number, e.g. +252 61 2345678.');
   }
   return null;
 }
@@ -48,7 +49,7 @@ export function validateOwner(values, fields) {
 /** Suspension reason: required, 3–500 characters. */
 export function validateOwnerReason(reason) {
   const value = reason.trim();
-  if (!value) return 'Enter the reason for suspending this owner.';
-  if (value.length < 3 || value.length > 500) return 'The reason must be 3–500 characters.';
+  if (!value) return t('Enter the reason for suspending this owner.');
+  if (value.length < 3 || value.length > 500) return t('The reason must be 3–500 characters.');
   return null;
 }

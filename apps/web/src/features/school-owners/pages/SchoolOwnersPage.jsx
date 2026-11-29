@@ -14,6 +14,7 @@ import { useOwnerFilters } from '../hooks/useOwnerFilters.js';
 import { useOwnerDetails, useOwners } from '../hooks/useOwners.js';
 import { PAGE_SIZE } from '../utils/filterOwners.js';
 
+import { t } from '../../../i18n/index.js';
 /**
  * Super Admin School Owners: platform-wide list with search, filters and pagination, a details
  * panel (/school-owners/:ownerId), and Owner Management — add (to a school without an owner),
@@ -52,18 +53,18 @@ export default function SchoolOwnersPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="School Owners"
-        description="Manage school owners on the platform."
+        title={t('School Owners')}
+        description={t('Manage school owners on the platform.')}
         secondaryActions={
           data?.isDemo && (
             <Badge variant="warning" dot>
-              Demo data<span className="sr-only">: sample school owners, not connected to platform data yet</span>
+              {t('Demo data')}<span className="sr-only">{t(': sample school owners, not connected to platform data yet')}</span>
             </Badge>
           )
         }
         primaryAction={
           <Button leftIcon={Plus} onClick={() => open('create')()}>
-            Add School Owner
+            {t('Add School Owner')}
           </Button>
         }
       />
@@ -77,8 +78,8 @@ export default function SchoolOwnersPage() {
       {status === 'error' && (
         <Card>
           <ErrorState
-            title="School owners could not be loaded"
-            description="The owner list is unavailable right now. Check your connection and try again."
+            title={t('School owners could not be loaded')}
+            description={t('The owner list is unavailable right now. Check your connection and try again.')}
             onRetry={retry}
           />
         </Card>
@@ -89,10 +90,10 @@ export default function SchoolOwnersPage() {
       {data && status !== 'error' && (
         <>
           {notFound && (
-            <Alert variant="warning" title="School owner not found">
-              That school owner does not exist or is no longer available.{' '}
+            <Alert variant="warning" title={t('School owner not found')}>
+              {t('That school owner does not exist or is no longer available.')}{' '}
               <Link to={{ pathname: '/school-owners', search }} className="font-medium underline">
-                Back to all school owners
+                {t('Back to all school owners')}
               </Link>
             </Alert>
           )}
@@ -109,7 +110,7 @@ export default function SchoolOwnersPage() {
 
           {/* Announces the result count after searching or filtering. */}
           <p aria-live="polite" className="sr-only">
-            {isFiltered && status === 'success' ? `${data.total} ${data.total === 1 ? 'school owner' : 'school owners'} found` : ''}
+            {isFiltered && status === 'success' ? t('{total} {v2} found', { total: data.total, v2: data.total === 1 ? 'school owner' : 'school owners' }) : ''}
           </p>
 
           <OwnersTable

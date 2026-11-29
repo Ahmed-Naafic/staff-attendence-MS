@@ -120,7 +120,7 @@ describe('who may read and change General settings', () => {
 
   test('the public branding endpoint exposes no General setting', async () => {
     const res = await call('/api/branding');
-    assert.deepEqual(Object.keys(res.body), ['platformName']);
+    assert.deepEqual(Object.keys(res.body), ['platformName', 'logoUrl', 'faviconUrl', 'school']);
     assert.ok(!res.text.includes(tag));
   });
 });

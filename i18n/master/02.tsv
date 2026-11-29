@@ -1,0 +1,251 @@
+# English	Somali	Arabic — batch 02: mobile screens.
+Registered {formatDayTime} · last active {formatDayTime2}	La diiwaangeliyay {formatDayTime} · markii ugu dambeysay {formatDayTime2}	سُجّل {formatDayTime} · آخر نشاط {formatDayTime2}
+{name} is blocked. Its EduTrack data is deleted when it next connects. Your Manager and School Owner were told.	{name} waa la xiray. Xogtiisa EduTrack waa la tirtiri doonaa marka uu mar kale xirmo. Maamulahaaga iyo milkiilaha dugsiga waa la ogeysiiyay.	تم حظر {name}. ستُحذف بيانات EduTrack منه عند اتصاله التالي. تم إبلاغ مديرك ومالك المدرسة.
+My devices	Qalabkayga	أجهزتي
+At most {max} phones	Ugu badnaan {max} taleefan	{max} هواتف كحد أقصى
+Your devices could not be loaded	Qalabkaaga lama soo rari karin	تعذّر تحميل أجهزتك
+This phone signed in before phones were registered. Sign out and in again to register it.	Taleefankan wuxuu soo galay ka hor intaan taleefannada la diiwaangelin. Ka bax oo mar kale soo gal si aad u diiwaangeliso.	سجّل هذا الهاتف الدخول قبل بدء تسجيل الهواتف. سجّل الخروج ثم الدخول مرة أخرى لتسجيله.
+Report lost or stolen	Sheeg in uu lumay ama la xaday	الإبلاغ عن فقدان أو سرقة
+Request: {name}	Codsi: {name}	طلب: {name}
+Waiting for your Manager or School Owner	Sugaya maamulahaaga ama milkiilaha dugsiga	بانتظار مديرك أو مالك المدرسة
+Approved: sign in on that phone	La oggolaaday: ka soo gal taleefankaas	تمت الموافقة: سجّل الدخول على ذلك الهاتف
+Refused	La diiday	مرفوض
+Report {v1} lost or stolen?	Ma sheegaysaa in {v1} uu lumay ama la xaday?	الإبلاغ عن فقدان {v1} أو سرقته؟
+It is signed out and blocked now, and everything EduTrack keeps on it (including records not uploaded) is deleted when it next connects. This cannot be undone; if you find it, sign in again to register it as a new phone.	Hadda waa laga saarayaa waana la xirayaa, wax kasta oo EduTrack ku hayo (oo ay ku jiraan diiwaannada aan la dirin) waa la tirtiri doonaa marka uu mar kale xirmo. Tan dib looma celin karo; haddii aad hesho, mar kale soo gal si aad ugu diiwaangeliso taleefan cusub.	سيُسجَّل خروجه ويُحظر الآن، وسيُحذف كل ما يحفظه EduTrack عليه (بما في ذلك السجلات غير المرفوعة) عند اتصاله التالي. لا يمكن التراجع عن ذلك؛ إذا وجدته، سجّل الدخول مرة أخرى لتسجيله كهاتف جديد.
+Report and wipe	Sheeg oo tirtir	الإبلاغ والمسح
+Staff devices	Qalabka shaqaalaha	أجهزة الموظفين
+At most {max} phones per person	Ugu badnaan {max} taleefan qofkiiba	{max} هواتف كحد أقصى لكل شخص
+Devices could not be loaded	Qalabka lama soo rari karin	تعذّر تحميل الأجهزة
+Requests for another phone	Codsiyada taleefan kale	طلبات هاتف إضافي
+Approve	Oggolow	موافقة
+Refuse	Diid	رفض
+Revoke	Ka noqo	إلغاء
+Revoke {v1}?	Ka noqo {v1}?	إلغاء {v1}؟
+It is signed out and blocked now, and all EduTrack data on it, including records not uploaded, is deleted when it next connects. This cannot be cancelled.	Hadda waa laga saarayaa waana la xirayaa, dhammaan xogta EduTrack ee ku jirta, oo ay ku jiraan diiwaannada aan la dirin, waa la tirtiri doonaa marka uu mar kale xirmo. Tan lama joojin karo.	سيُسجَّل خروجه ويُحظر الآن، وستُحذف جميع بيانات EduTrack عليه، بما في ذلك السجلات غير المرفوعة، عند اتصاله التالي. لا يمكن إلغاء ذلك.
+It is signed out now and cannot be used with this registration again.	Hadda waa laga saarayaa mana isticmaali karo diiwaangelintan mar kale.	سيُسجَّل خروجه الآن ولا يمكن استخدامه بهذا التسجيل مرة أخرى.
+Reason	Sababta	السبب
+Loading your duties…	Hawlahaaga ayaa la soo rarayaa…	جارٍ تحميل مهامك…
+Examination duties	Ilaalinta imtixaanka	مهام مراقبة الامتحانات
+Rooms you invigilate	Qolalka aad ilaalinayso	القاعات التي تراقبها
+Showing your saved duties	Waxaa la muujinayaa hawlahaaga kaydsan	عرض مهامك المحفوظة
+Saved on this phone. Room attendance needs a connection; pull down to update.	Waxaa lagu kaydiyay taleefankan. Imaanshaha qolka wuxuu u baahan yahay internet; hoos u jiid si aad u cusboonaysiiso.	محفوظ على هذا الهاتف. يتطلب حضور القاعة اتصالًا؛ اسحب للأسفل للتحديث.
+Your duties could not be loaded	Hawlahaaga lama soo rari karin	تعذّر تحميل مهامك
+No duties	Hawl ma jirto	لا توجد مهام
+Rooms you invigilate in the next two weeks appear here.	Qolalka aad ilaalin doonto labada toddobaad ee soo socda halkan ayay ka muuqdaan.	تظهر هنا القاعات التي ستراقبها خلال الأسبوعين القادمين.
+Today	Maanta	اليوم
+{students} students	{students} arday	{students} طالب
+ · {v1} marked	 · {v1} la calaamadiyay	 · {v1} مسجّل
+Marks	Dhibcaha	الدرجات
+These marks could not be loaded	Dhibcahan lama soo rari karin	تعذّر تحميل هذه الدرجات
+Loading marks…	Dhibcaha ayaa la soo rarayaa…	جارٍ تحميل الدرجات…
+Correction saved.	Sixitaanka waa la kaydiyay.	تم حفظ التصحيح.
+Marks saved.	Dhibcaha waa la kaydiyay.	تم حفظ الدرجات.
+The server did not accept these marks.	Server-ku ma aqbalin dhibcahan.	لم يقبل الخادم هذه الدرجات.
+Saved on this phone. The marks upload when you’re back online; check them in Sync status.	Waxaa lagu kaydiyay taleefankan. Dhibcaha waa la diri doonaa marka aad internetka ku soo laabato; ka eeg xaaladda isku-xidhka.	محفوظ على هذا الهاتف. تُرفع الدرجات عند عودتك للاتصال؛ تحقق منها في حالة المزامنة.
+Out of {max} · due {deadline}	Ka mid ah {max} · waqtiga {deadline}	من {max} · الموعد {deadline}
+/{students} entered	/{students} la geliyay	/{students} مُدخلة
+Returned to you	Dib laguugu soo celiyay	أُعيدت إليك
+Submitted for approval. Your Manager returns it if something needs correcting.	Waxaa loo gudbiyay ansixin. Maamulahaagu dib ayuu kuu soo celin doonaa haddii wax sixitaan u baahan yihiin.	أُرسلت للاعتماد. يعيدها مديرك إذا احتاج شيء إلى تصحيح.
+Approved.	La ansixiyay.	معتمدة.
+The deadline ({deadline}) has passed. Your Manager enters these marks now.	Waqtigii ({deadline}) wuu dhaafay. Maamulahaaga ayaa hadda gelinaya dhibcahan.	انقضى الموعد النهائي ({deadline}). يُدخل مديرك هذه الدرجات الآن.
+Saved copy of this sheet	Nuqul kaydsan oo xaashidan ah	نسخة محفوظة من هذا الكشف
+You’re working offline. Saved marks upload when you’re back online.	Waxaad ku shaqaynaysaa internet la'aan. Dhibcaha kaydsan waa la diri doonaa marka aad ku soo laabato.	أنت تعمل دون اتصال. تُرفع الدرجات المحفوظة عند عودتك للاتصال.
+Correcting refused marks	Sixidda dhibcaha la diiday	تصحيح الدرجات المرفوضة
+Your correction is a new upload; the refused one stays in Sync status.	Sixitaankaagu waa dir cusub; kii la diiday wuxuu ku sii jiraa xaaladda isku-xidhka.	تصحيحك رفع جديد؛ ويبقى المرفوض في حالة المزامنة.
+{waitingDrafts} saved change{v2} waiting to upload. Submit once {v3} uploaded.	{waitingDrafts} isbeddel{v2} kaydsan ayaa sugaya in la diro. Gudbi marka {v3} la diro.	{waitingDrafts} تغيير{v2} محفوظ بانتظار الرفع. أرسل بعد رفع {v3}.
+Marks of {name}	Dhibcaha {name}	درجات {name}
+{name} absent	{name} maqan	{name} غائب
+Save {length}	Kaydi {length}	حفظ {length}
+Save marks	Kaydi dhibcaha	حفظ الدرجات
+Submit for approval	U gudbi ansixin	إرسال للاعتماد
+Loading your marks…	Dhibcahaaga ayaa la soo rarayaa…	جارٍ تحميل درجاتك…
+Examination marks	Dhibcaha imtixaanka	درجات الامتحان
+Your papers	Waraaqahaaga	أوراقك
+Your marks could not be loaded	Dhibcahaaga lama soo rari karin	تعذّر تحميل درجاتك
+No papers to mark	Waraaqo la sixo ma jiraan	لا توجد أوراق للتصحيح
+Papers of your subjects in your classes appear here.	Waraaqaha maaddooyinkaaga ee fasalladaada halkan ayay ka muuqdaan.	تظهر هنا أوراق موادك في صفوفك.
+Not sat yet	Weli lama gelin	لم يُجرَ بعد
+· out of	· ka mid ah	· من
+{entered}/{students} entered · due {deadline}	{entered}/{students} la geliyay · waqtiga {deadline}	{entered}/{students} مُدخلة · الموعد {deadline}
+Examination room	Qolka imtixaanka	قاعة الامتحان
+This room could not be loaded	Qolkan lama soo rari karin	تعذّر تحميل هذه القاعة
+Loading the room…	Qolka ayaa la soo rarayaa…	جارٍ تحميل القاعة…
+Attendance saved.	Imaanshaha waa la kaydiyay.	تم حفظ الحضور.
+Attendance is taken on the day of the paper ({date}). Your Manager corrects it afterwards.	Imaanshaha waxaa la qaadaa maalinta waraaqda ({date}). Maamulahaagu ayaa sixi doona kadib.	يُسجَّل الحضور في يوم الورقة ({date}). يصححه مديرك بعد ذلك.
+Rest present	Inta kale waa xadirey	الباقون حاضرون
+Not taken	Lama qaadin	لم يُسجَّل
+Attendance of {name}	Imaanshaha {name}	حضور {name}
+Save attendance	Kaydi imaanshaha	حفظ الحضور
+Cash closed. The server recorded your closing.	Lacagta waa la xiray. Server-ku wuu diiwaangeliyay xiritaankaaga.	تم إقفال الصندوق. سجّل الخادم إقفالك.
+Cash Closing	Xiritaanka Lacagta	إقفال الصندوق
+Could not load your cash	Lacagtaada lama soo rari karin	تعذّر تحميل صندوقك
+Expected cash	Lacagta la filayo	النقد المتوقع
+{paymentsCount} payment{v2}{v3}{v4}	{paymentsCount} lacag-bixin{v2}{v3}{v4}	{paymentsCount} دفعة{v2}{v3}{v4}
+You have already closed your cash today. Closing again starts a new period.	Maanta horey ayaad u xirtay lacagtaada. Mar kale xiridda waxay bilaabaysaa xilli cusub.	لقد أقفلت صندوقك اليوم بالفعل. الإقفال مرة أخرى يبدأ فترة جديدة.
+Cash counted	Lacagta la tiriyay	النقد المعدود
+Enter the amount, e.g. 120.00	Geli qadarka, tusaale 120.00	أدخل المبلغ، مثل 120.00
+{v1} of {formatMoney}. Explain the difference.	{v1} oo ah {formatMoney}. Sharax faraqa.	{v1} بقيمة {formatMoney}. اشرح الفرق.
+Explanation	Sharraxaad	التوضيح
+Close cash	Xir lacagta	إقفال الصندوق
+Cash closing needs a connection and is never saved on this phone to send later.	Xiritaanka lacagtu wuxuu u baahan yahay internet weligiisna laguma kaydiyo taleefankan si dambe loo diro.	يتطلب إقفال الصندوق اتصالًا ولا يُحفظ أبدًا على هذا الهاتف لإرساله لاحقًا.
+Recent closings	Xiritaannadii u dambeeyay	آخر عمليات الإقفال
+{formatMoney} counted	{formatMoney} la tiriyay	{formatMoney} معدود
+{v1} · expected {formatMoney}	{v1} · la filayay {formatMoney}	{v1} · المتوقع {formatMoney}
+You’re offline. Payments and cash closing need a connection; nothing was recorded.	Internet kuma xirnid. Lacag-bixinnada iyo xiritaanka lacagtu waxay u baahan yihiin internet; waxba lama diiwaangelin.	أنت غير متصل. تتطلب المدفوعات وإقفال الصندوق اتصالًا؛ لم يُسجَّل شيء.
+Your account could not be confirmed with the server. Nothing was recorded; try again when you’re connected.	Akoonkaaga lama xaqiijin karin server-ka. Waxba lama diiwaangelin; isku day mar kale marka aad xiran tahay.	تعذّر تأكيد حسابك مع الخادم. لم يُسجَّل شيء؛ حاول مرة أخرى عند اتصالك.
+Could not load from the server	Lagama soo rari karin server-ka	تعذّر التحميل من الخادم
+{userMessage} Fee information is not kept on this phone.	{userMessage} Macluumaadka lacagaha laguma hayo taleefankan.	{userMessage} لا تُحفظ معلومات الرسوم على هذا الهاتف.
+Show more	Muuji wax badan	عرض المزيد
+Payment	Lacag-bixin	دفعة
+Reversed	La celiyay	مُستردّة
+Received {formatDayTime} by {v2}	La helay {formatDayTime} waxaa qaatay {v2}	استُلمت {formatDayTime} بواسطة {v2}
+Receipt {v1}{v2}	Rasiidh {v1}{v2}	إيصال {v1}{v2}
+Reversal: {reversalReason}	Celin: {reversalReason}	الاسترداد: {reversalReason}
+Invoices	Qaansheegyada	الفواتير
+No invoices	Qaansheeg ma jiro	لا توجد فواتير
+Draft	Qabyo	مسودة
+Total {formatMoney} · balance {formatMoney2}	Wadarta {formatMoney} · hadhaaga {formatMoney2}	الإجمالي {formatMoney} · الرصيد {formatMoney2}
+Invoice	Qaansheeg	فاتورة
+Total {formatMoney} · paid {formatMoney2}	Wadarta {formatMoney} · la bixiyay {formatMoney2}	الإجمالي {formatMoney} · المدفوع {formatMoney2}
+Balance {formatMoney}	Hadhaaga {formatMoney}	الرصيد {formatMoney}
+Fee	Lacag	الرسوم
+Fee Structures	Qaab-dhismeedka Lacagaha	هياكل الرسوم
+Monthly {formatMoney}{v2}	Bishii {formatMoney}{v2}	شهريًا {formatMoney}{v2}
+No fee structures for this year yet. The School Owner sets them in the web app.	Sanadkan weli qaab-dhismeed lacageed ma jiro. Milkiilaha dugsiga ayaa ka dejiya app-ka shabakadda.	لا توجد هياكل رسوم لهذا العام بعد. يضبطها مالك المدرسة في تطبيق الويب.
+Discounts & Scholarships	Dhimis & Deeqo waxbarasho	الخصومات والمنح الدراسية
+Policies	Siyaasadaha	السياسات
+Reports	Warbixinnada	التقارير
+Live from the server	Si toos ah server-ka	مباشر من الخادم
+The first 200 rows are shown. Download the full report in the web app.	200-ka saf ee ugu horreeya ayaa la muujiyay. Ka soo deji warbixinta oo dhan app-ka shabakadda.	تُعرض أول 200 صف. نزّل التقرير الكامل من تطبيق الويب.
+Nothing to report for this period.	Xilligan wax la soo sheego ma jiro.	لا شيء للإبلاغ عنه في هذه الفترة.
+Cash to close	Lacagta la xirayo	النقد المطلوب إقفاله
+Received today ({paymentsToday})	La helay maanta ({paymentsToday})	المستلم اليوم ({paymentsToday})
+Collected · {formatRate}	La ururiyay · {formatRate}	المحصّل · {formatRate}
+Outstanding	La sugayo	المستحق
+Overdue	Dib u dhacay	متأخر
+Record payment	Diiwaangeli lacag-bixin	تسجيل دفعة
+Fee Management	Maaraynta Lacagaha	إدارة الرسوم
+Fee figures could not be loaded	Tirooyinka lacagaha lama soo rari karin	تعذّر تحميل أرقام الرسوم
+Most overdue	Kuwa ugu dib u dhacsan	الأكثر تأخرًا
+No academic year is current, so there are no fees to show yet.	Sanad dugsiyeed socda ma jiro, sidaas darteed weli lacago la muujiyo ma jiraan.	لا توجد سنة دراسية حالية، لذا لا توجد رسوم لعرضها بعد.
+Student	Arday	الطالب
+Overdue {formatMoney}	Dib u dhacay {formatMoney}	متأخر {formatMoney}
+Nothing is owed.	Wax lagu leeyahay ma jiraan.	لا يوجد مبلغ مستحق.
+Open fees	Lacagaha furan	الرسوم المفتوحة
+Due {dueDate} · {formatMoney} · paid {formatMoney3}	Waqtiga {dueDate} · {formatMoney} · la bixiyay {formatMoney3}	الاستحقاق {dueDate} · {formatMoney} · المدفوع {formatMoney3}
+Recent payments	Lacag-bixinnadii u dambeeyay	آخر المدفوعات
+Cleared	La bixiyay	مُسدّد
+Partly paid	Qayb ahaan la bixiyay	مدفوع جزئيًا
+No fees	Lacag ma jirto	لا توجد رسوم
+No students found	Arday lama helin	لم يُعثر على طلاب
+Balance {formatMoney}{v2}	Hadhaaga {formatMoney}{v2}	الرصيد {formatMoney}{v2}
+No receipts	Rasiidh ma jiro	لا توجد إيصالات
+No payments	Lacag-bixin ma jirto	لا توجد مدفوعات
+Void	Buray	ملغى
+Payment recorded	Lacag-bixinta waa la diiwaangeliyay	تم تسجيل الدفعة
+Receipt {v1}	Rasiidh {v1}	إيصال {v1}
+{formatMoney} recorded by the server for {name}.	{formatMoney} waxaa diiwaangeliyay server-ka {name} darteed.	سجّل الخادم {formatMoney} لـ {name}.
+Done	Dhammaatay	تم
+Could not load the open fees	Lacagaha furan lama soo rari karin	تعذّر تحميل الرسوم المفتوحة
+Cash received	Lacagta caddaanka ah ee la helay	النقد المستلم
+Enter an amount, e.g. 25.00	Geli qadar, tusaale 25.00	أدخل مبلغًا، مثل 25.00
+More than the outstanding fees.	Ka badan lacagaha la sugayo.	أكثر من الرسوم المستحقة.
+Note (optional)	Qoraal (ikhtiyaari)	ملاحظة (اختياري)
+Pays	Wuxuu bixiyaa	يسدّد
+Not recorded	Lama diiwaangelin	غير مسجّل
+Payments are recorded only with a connection and are never saved on this phone to send later.	Lacag-bixinnada waxaa la diiwaangeliyaa oo keliya marka internet jiro weligoodna laguma kaydiyo taleefankan si dambe loo diro.	تُسجَّل المدفوعات فقط عند وجود اتصال ولا تُحفظ أبدًا على هذا الهاتف لإرسالها لاحقًا.
+Attendance History	Taariikhda Imaanshaha	سجل الحضور
+This Week	Toddobaadkan	هذا الأسبوع
+This Month	Bishan	هذا الشهر
+{pendingCount} event{v2} waiting to upload and not listed yet. Tap to see sync status.	{pendingCount} dhacdo{v2} ayaa sugaya in la diro weli lama liis gareyn. Riix si aad u aragto xaaladda isku-xidhka.	{pendingCount} حدث{v2} بانتظار الرفع ولم يُدرج بعد. اضغط لعرض حالة المزامنة.
+Loading history…	Taariikhda ayaa la soo rarayaa…	جارٍ تحميل السجل…
+History couldn’t be loaded	Taariikhda lama soo rari karin	تعذّر تحميل السجل
+Connect to the internet to load your history.	Ku xir internetka si aad u soo rarto taariikhdaada.	اتصل بالإنترنت لتحميل سجلك.
+No attendance recorded	Imaansho lama diiwaangelin	لم يُسجَّل حضور
+You have no check-ins this week.	Toddobaadkan imaansho ma lihid.	ليس لديك تسجيلات حضور هذا الأسبوع.
+You have no check-ins this month.	Bishan imaansho ma lihid.	ليس لديك تسجيلات حضور هذا الشهر.
+Checked in {formatTime}	Wuxuu yimid {formatTime}	سجّل الحضور {formatTime}
+No check-in	Imaansho ma jiro	لا يوجد تسجيل حضور
+{length} shifts	{length} wareeg	{length} نوبات
+Loading today’s shift…	Wareegga maanta ayaa la soo rarayaa…	جارٍ تحميل نوبة اليوم…
+Today’s shift couldn’t be loaded	Wareegga maanta lama soo rari karin	تعذّر تحميل نوبة اليوم
+Showing the last loaded details. {userMessage}	Waxaa la muujinayaa faahfaahintii ugu dambeysay ee la soo raray. {userMessage}	عرض آخر التفاصيل المحمّلة. {userMessage}
+Today’s details are not loaded yet. Connect to the internet and pull down to refresh.	Faahfaahinta maanta weli lama soo rarin. Ku xir internetka oo hoos u jiid si aad u cusboonaysiiso.	لم تُحمّل تفاصيل اليوم بعد. اتصل بالإنترنت واسحب للأسفل للتحديث.
+Current time {v1}	Waqtiga hadda {v1}	الوقت الحالي {v1}
+Check In	Imaansho	تسجيل الحضور
+Check in. Verifies your location, then records your check-in.	Imaansho. Wuxuu xaqiijinayaa goobtaada, kadibna wuxuu diiwaangelinayaa imaanshahaaga.	تسجيل الحضور. يتحقق من موقعك ثم يسجّل حضورك.
+Check in, not available. {v1}	Imaansho, lama heli karo. {v1}	تسجيل الحضور غير متاح. {v1}
+Tap to check in	Riix si aad u diiwaangeliso imaanshaha	اضغط لتسجيل الحضور
+Make sure you are at the school.	Hubi inaad dugsiga joogto.	تأكد من وجودك في المدرسة.
+Checked In	Imaanshuhu waa la diiwaangeliyay	تم تسجيل الحضور
+Checked Out	Bixitaanku waa la diiwaangeliyay	تم تسجيل الانصراف
+{v1} at {time}. Recorded by the server.	{v1} saacadda {time}. Waxaa diiwaangeliyay server-ka.	{v1} في {time}. سجّله الخادم.
+Your {what} at {time} is saved on this phone and waiting to upload. It is not recorded yet.	{what}-gaaga saacadda {time} waxaa lagu kaydiyay taleefankan wuxuuna sugayaa in la diro. Weli lama diiwaangelin.	{what} في {time} محفوظ على هذا الهاتف وبانتظار الرفع. لم يُسجَّل بعد.
+You are checked in	Imaanshahaaga waa la diiwaangeliyay	تم تسجيل حضورك
+You are checked out	Bixitaankaaga waa la diiwaangeliyay	تم تسجيل انصرافك
+Recorded at {time}{v2}. Have a great day!	Waxaa la diiwaangeliyay {time}{v2}. Maalin wanaagsan!	سُجّل في {time}{v2}. يومًا سعيدًا!
+Recorded at {time}.	Waxaa la diiwaangeliyay {time}.	سُجّل في {time}.
+Your {what} at {time} is saved on this phone. It counts once the server records it.	{what}-gaaga saacadda {time} waxaa lagu kaydiyay taleefankan. Waxay xisaabtamaysaa marka server-ku diiwaangeliyo.	{what} في {time} محفوظ على هذا الهاتف. يُحتسب عندما يسجّله الخادم.
+{refused} mark{v2} not accepted. See the students marked below.	{refused} calaamad{v2} lama aqbalin. Eeg ardayda hoos lagu calaamadiyay.	{refused} تسجيل{v2} غير مقبول. راجع الطلاب المحددين أدناه.
+Saved on this phone. {waiting} mark{v2} will upload when you’re back online.	Waxaa lagu kaydiyay taleefankan. {waiting} calaamad{v2} ayaa la diri doonaa marka aad ku soo laabato internetka.	محفوظ على هذا الهاتف. سيُرفع {waiting} تسجيل{v2} عند عودتك للاتصال.
+The marks could not be saved on this phone. Try again.	Calaamadaha laguma kaydin karin taleefankan. Isku day mar kale.	تعذّر حفظ التسجيلات على هذا الهاتف. حاول مرة أخرى.
+{start}–{end} · Period {period}	{start}–{end} · Xiisadda {period}	{start}–{end} · الحصة {period}
+Marks are saved on this phone with the time you take them, and uploaded later.	Calaamadaha waxaa lagu kaydiyaa taleefankan iyagoo leh waqtiga aad qaadato, waxaana la diraa kadib.	تُحفظ التسجيلات على هذا الهاتف مع وقت أخذها، وتُرفع لاحقًا.
+Attendance for this lesson is not open yet.	Imaanshaha casharkan weli ma furna.	لم يُفتح حضور هذه الحصة بعد.
+This lesson’s attendance is closed. Ask your Manager to correct it.	Imaanshaha casharkan waa xiran yahay. Weydii maamulahaaga inuu saxo.	حضور هذه الحصة مغلق. اطلب من مديرك تصحيحه.
+All present	Dhammaan waa xadirey	الجميع حاضرون
+Not accepted:	Lama aqbalin:	غير مقبول:
+Set by	Waxaa dejiyay	حدّده
+a Manager	maamule	مدير
+Excused:	Fasax:	بعذر:
+Save {length} mark{v2}	Kaydi {length} calaamad{v2}	حفظ {length} تسجيل{v2}
+Student attendance is not on	Imaanshaha ardaydu ma shidna	حضور الطلاب غير مفعّل
+Your school has not switched on student attendance yet. Your week and your classes are above.	Dugsigaagu weli ma shidin imaanshaha ardayda. Toddobaadkaaga iyo fasalladaadu kor ayay ku yaallaan.	لم تفعّل مدرستك حضور الطلاب بعد. أسبوعك وصفوفك أعلاه.
+Loading your lessons…	Casharradaada ayaa la soo rarayaa…	جارٍ تحميل حصصك…
+Lessons could not be loaded	Casharrada lama soo rari karin	تعذّر تحميل الحصص
+Showing saved lessons	Waxaa la muujinayaa casharro kaydsan	عرض الحصص المحفوظة
+Marks you take are saved on this phone and uploaded when you’re back online.	Calaamadaha aad qaadato waxaa lagu kaydiyaa taleefankan waxaana la diraa marka aad ku soo laabato internetka.	تُحفظ التسجيلات التي تأخذها على هذا الهاتف وتُرفع عند عودتك للاتصال.
+{lessonPendingCount} lesson mark{v2} waiting to upload.	{lessonPendingCount} calaamad cashar{v2} ayaa sugaya in la diro.	{lessonPendingCount} تسجيل حصة{v2} بانتظار الرفع.
+No lessons today	Maanta cashar ma jiro	لا توجد حصص اليوم
+Lessons from your timetable appear here.	Casharrada jadwalkaaga halkan ayay ka muuqdaan.	تظهر هنا الحصص من جدولك.
+Taken	La qaaday	مُسجّل
+My lessons	Casharradayda	حصصي
+My classes	Fasalladayda	صفوفي
+My week	Toddobaadkayga	أسبوعي
+Loading your subjects…	Maaddooyinkaaga ayaa la soo rarayaa…	جارٍ تحميل موادك…
+My Subjects	Maaddooyinkayga	موادي
+{length} subject{v2}	{length} maaddo{v2}	{length} مادة{v2}
+Your subjects could not be loaded	Maaddooyinkaaga lama soo rari karin	تعذّر تحميل موادك
+Showing your saved subjects	Waxaa la muujinayaa maaddooyinkaaga kaydsan	عرض موادك المحفوظة
+Pull down to update when you’re back online.	Hoos u jiid si aad u cusboonaysiiso marka aad ku soo laabato internetka.	اسحب للأسفل للتحديث عند عودتك للاتصال.
+No subjects yet	Weli maaddo ma jirto	لا توجد مواد بعد
+Your Manager assigns the subjects you teach. They appear here.	Maamulahaaga ayaa kuu qoondeeya maaddooyinka aad dhigto. Halkan ayay ka muuqdaan.	يحدد مديرك المواد التي تدرّسها. تظهر هنا.
+My classes & subjects	Fasalladayda & maaddooyinkayga	صفوفي وموادي
+Loading your classes…	Fasalladaada ayaa la soo rarayaa…	جارٍ تحميل صفوفك…
+Your classes could not be loaded	Fasalladaada lama soo rari karin	تعذّر تحميل صفوفك
+Showing your saved classes	Waxaa la muujinayaa fasalladaada kaydsan	عرض صفوفك المحفوظة
+No classes yet	Weli fasal ma jiro	لا توجد صفوف بعد
+Your Manager assigns your classes and subjects. They appear here.	Maamulahaaga ayaa kuu qoondeeya fasallada iyo maaddooyinka. Halkan ayay ka muuqdaan.	يحدد مديرك صفوفك وموادك. تظهر هنا.
+Starts later	Wuxuu bilaabmayaa goor dambe	يبدأ لاحقًا
+Loading your week…	Toddobaadkaaga ayaa la soo rarayaa…	جارٍ تحميل أسبوعك…
+Your week could not be loaded	Toddobaadkaaga lama soo rari karin	تعذّر تحميل أسبوعك
+Showing your saved week	Waxaa la muujinayaa toddobaadkaaga kaydsan	عرض أسبوعك المحفوظ
+No lessons this week	Toddobaadkan cashar ma jiro	لا توجد حصص هذا الأسبوع
+Lessons from your school’s timetables appear here.	Casharrada jadwallada dugsigaaga halkan ayay ka muuqdaan.	تظهر هنا الحصص من جداول مدرستك.
+{length} lesson{v2}	{length} cashar{v2}	{length} حصة{v2}
+Free	Bannaan	فراغ
+Room {room}	Qolka {room}	القاعة {room}
+Attendance	Imaansho	الحضور
+Staff	Shaqaale	الموظفون
+Classes · {v1} sections	Fasallada · {v1} qaybood	الصفوف · {v1} شعب
+Attendance taken{v1}	Imaanshaha waa la qaaday{v1}	تم تسجيل الحضور{v1}
+Fees overdue	Lacago dib u dhacay	رسوم متأخرة
+Staff attendance	Imaanshaha shaqaalaha	حضور الموظفين
+Student attendance	Imaanshaha ardayda	حضور الطلاب
+Branch dashboard	Shaxda laanta	لوحة الفرع
+The dashboard could not be loaded	Shaxda lama soo rari karin	تعذّر تحميل اللوحة
+Needs attention	Wuxuu u baahan yahay fiiro gaar ah	يحتاج إلى اهتمام
+Search by name or student number	Ku raadi magac ama lambarka ardayga	ابحث بالاسم أو رقم الطالب
+Students of your branch appear here.	Ardayda laantaada halkan ayay ka muuqdaan.	يظهر هنا طلاب فرعك.
+Date of birth	Taariikhda dhalashada	تاريخ الميلاد
+Guardian phone	Taleefanka waalidka	هاتف ولي الأمر

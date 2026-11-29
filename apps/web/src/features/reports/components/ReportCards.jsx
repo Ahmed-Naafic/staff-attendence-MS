@@ -3,9 +3,10 @@ import { BarChart, DonutChart } from '../../../components/charts';
 import { Card, CardContent, CardHeader, EmptyState, KpiCard } from '../../../components/ui';
 import { formatDay, formatFullDay, formatMonth, formatMonthYear } from '../../../lib/format.js';
 
+import { t } from '../../../i18n/index.js';
 // Colors per status (ACTIVE and SUSPENDED only).
 const statusColors = { active: 'var(--color-interactive)', suspended: 'var(--color-error)' };
-const statusLabels = { active: 'Active', suspended: 'Suspended' };
+const statusLabels = { active: t('Active'), suspended: t('Suspended') };
 
 export const UNKNOWN_CITY = 'Unknown';
 
@@ -13,21 +14,21 @@ const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`
 
 const summaryCards = {
   schools: [
-    { key: 'total', label: 'Total Schools', icon: Landmark, tone: 'info' },
-    { key: 'active', label: 'Active Schools', icon: Building2, tone: 'success' },
-    { key: 'suspended', label: 'Suspended Schools', icon: CircleOff, tone: 'error' },
+    { key: 'total', label: t('Total Schools'), icon: Landmark, tone: 'info' },
+    { key: 'active', label: t('Active Schools'), icon: Building2, tone: 'success' },
+    { key: 'suspended', label: t('Suspended Schools'), icon: CircleOff, tone: 'error' },
   ],
   owners: [
-    { key: 'total', label: 'Total Owners', icon: Users, tone: 'info' },
-    { key: 'active', label: 'Active Owners', icon: UserCheck, tone: 'success' },
-    { key: 'suspended', label: 'Suspended Owners', icon: UserX, tone: 'error' },
+    { key: 'total', label: t('Total Owners'), icon: Users, tone: 'info' },
+    { key: 'active', label: t('Active Owners'), icon: UserCheck, tone: 'success' },
+    { key: 'suspended', label: t('Suspended Owners'), icon: UserX, tone: 'error' },
   ],
 };
 
 /** Total / Active / Suspended for schools or owners. Current counts (not limited to the trend period). */
 export function SummaryCards({ kind, summary }) {
   return (
-    <ul aria-label={kind === 'schools' ? 'School summary' : 'Owner summary'} className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <ul aria-label={kind === 'schools' ? t('School summary') : t('Owner summary')} className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       {summaryCards[kind].map((card) => (
         <KpiCard key={card.key} label={card.label} icon={card.icon} tone={card.tone} value={summary[card.key]} />
       ))}
@@ -42,11 +43,11 @@ export function StatusDistributionCard({ title, summary, unit, emptyTitle, empty
 
   return (
     <Card className="h-full">
-      <CardHeader title={title} description="Current status" />
+      <CardHeader title={title} description={t('Current status')} />
       <CardContent className="pt-5">
         {total > 0 ? (
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-            <DonutChart segments={rows} centerValue={total} centerLabel={`Total ${unit}`} size={124} thickness={18} />
+            <DonutChart segments={rows} centerValue={total} centerLabel={t('Total {unit}', { unit })} size={124} thickness={18} />
             <ul aria-label={`${title}: ${plural(total, unit.replace(/s$/, ''), unit)}`} className="flex min-w-36 flex-1 flex-col gap-2.5">
               {rows.map((row) => (
                 <li key={row.key} className="flex items-center gap-2.5 text-small">
@@ -73,17 +74,17 @@ export function SchoolsByCityCard({ cities, isFiltered }) {
   const max = Math.max(1, ...cities.map((c) => c.count));
   return (
     <Card className="h-full">
-      <CardHeader title="Schools by City" description="Current, most schools first" />
+      <CardHeader title={t('Schools by City')} description={t('Current, most schools first')} />
       <CardContent>
         {cities.length === 0 ? (
           <EmptyState
             compact
             icon={MapPin}
-            title={isFiltered ? 'No schools match these filters' : 'No schools yet'}
-            description={isFiltered ? 'Try another status or city.' : 'Cities appear once schools are registered.'}
+            title={isFiltered ? t('No schools match these filters') : t('No schools yet')}
+            description={isFiltered ? t('Try another status or city.') : t('Cities appear once schools are registered.')}
           />
         ) : (
-          <ol aria-label="Schools by city" className="flex flex-col gap-3">
+          <ol aria-label={t('Schools by city')} className="flex flex-col gap-3">
             {cities.map((row, index) => (
               <li key={row.city ?? UNKNOWN_CITY} className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between gap-3 text-small">
@@ -93,7 +94,7 @@ export function SchoolsByCityCard({ cities, isFiltered }) {
                   </span>
                   <span className="font-semibold text-fg tabular-nums">
                     {row.count.toLocaleString()}
-                    <span className="sr-only"> {row.count === 1 ? 'school' : 'schools'}</span>
+                    <span className="sr-only"> {row.count === 1 ? t('school') : t('schools')}</span>
                   </span>
                 </div>
                 <span aria-hidden="true" className="h-1.5 overflow-hidden rounded-pill bg-muted">
@@ -126,11 +127,11 @@ export function CreationTrendCard({ title, trend, unit, noun, emptyTitle, color 
 
   return (
     <Card className="h-full">
-      <CardHeader title={title} description={`${noun} created per ${per}, ${range}`} />
+      <CardHeader title={title} description={t('{noun} created per {per}, {range}', { noun, per, range })} />
       <CardContent className="pt-5">
         {trend.some((p) => p.count > 0) ? (
           <BarChart
-            label={`${noun} created per ${per}, ${range}`}
+            label={t('{noun} created per {per}, {range}', { noun, per, range })}
             data={data}
             color={color}
             // Whole-number ticks for small counts (e.g. 1 → 0, 1 rather than 0, 0.25 … rounded).
@@ -138,7 +139,7 @@ export function CreationTrendCard({ title, trend, unit, noun, emptyTitle, color 
             labelEvery={trend.length > 12 ? 7 : 1}
           />
         ) : (
-          <EmptyState compact icon={ChartColumn} title={emptyTitle} description={`Nothing was created between ${range}.`} />
+          <EmptyState compact icon={ChartColumn} title={emptyTitle} description={t('Nothing was created between {range}.', { range })} />
         )}
       </CardContent>
     </Card>

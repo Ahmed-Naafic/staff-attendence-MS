@@ -12,6 +12,7 @@ import { getNavigationForRole, getRoleProfile } from '../config/navigation.js';
 import { DisplaySettingsProvider } from '../providers/DisplaySettingsProvider.jsx';
 import NotFoundPage from '../router/NotFoundPage.jsx';
 
+import { t } from '../../i18n/index.js';
 /**
  * The web application shell for the signed-in role: sidebar (role identity + navigation),
  * topbar (page context, theme toggle, user menu) and the routed page in the content area.
@@ -19,7 +20,8 @@ import NotFoundPage from '../router/NotFoundPage.jsx';
  */
 export default function RoleLayout() {
   const { user, signOut } = useSession();
-  const { platformName, logoUrl, loaded } = useBranding();
+  // The school's display name and logo (its published branding), else the platform name; the Super Admin keeps EduTrack's.
+  const { displayName: platformName, loaded, logo } = useBranding();
   const navigate = useNavigate();
   const profile = getRoleProfile(user.role);
   const handleSignOut = async () => {
@@ -32,7 +34,7 @@ export default function RoleLayout() {
   const branchName = useAccountantBranchName(user);
   const allowed = useRouteAllowed(user.role);
   const pageTitle = usePageTitle();
-  const title = allowed ? pageTitle : 'Page not found';
+  const title = allowed ? pageTitle : t('Page not found');
   useRouteAnnouncements(title, loaded ? platformName : null);
 
   if (!profile) {
@@ -40,15 +42,15 @@ export default function RoleLayout() {
     return (
       <main className="grid min-h-dvh place-items-center bg-page p-6">
         <EmptyState
-          title={user.role === 'STAFF' ? 'Staff use the EduTrack mobile app' : 'No web workspace for this role yet'}
+          title={user.role === 'STAFF' ? t('Staff use the EduTrack mobile app') : t('No web workspace for this role yet')}
           description={
             user.role === 'STAFF'
-              ? 'Check in and see your attendance in the mobile app. If you take fees for your branch, ask your School Owner to give you Fee Management access, then sign in here again.'
-              : "This account's role does not have web navigation in this version."
+              ? t('Check in and see your attendance in the mobile app. If you take fees for your branch, ask your School Owner to give you Fee Management access, then sign in here again.')
+              : t('This account\'s role does not have web navigation in this version.')
           }
           action={
             <Button variant="outline" onClick={handleSignOut}>
-              Sign out
+             {t('Sign out')}
             </Button>
           }
         />
@@ -61,7 +63,7 @@ export default function RoleLayout() {
       sidebar={
         <Sidebar
           // The saved platform name (EduTrack when unavailable); a blank line for the moment it loads.
-          brand={{ name: loaded ? platformName : ' ', logoUrl, subtitle: branchName ? `${branchName} branch · ${profile.subtitle}` : profile.subtitle }}
+          brand={{ name: loaded ? platformName : ' ', logoUrl: logo, subtitle: branchName ? t('{branchName} branch · {subtitle}', { branchName, subtitle: profile.subtitle }) : profile.subtitle }}
           roleLabel={profile.label}
           sections={getNavigationForRole(user.role)}
         />
@@ -79,9 +81,9 @@ export default function RoleLayout() {
               roleLabel={branchName ? `${profile.label} · ${branchName}` : profile.label}
               items={[
                 // Profile is not available yet (no approved profile features).
-                { label: 'Profile', icon: UserRound, disabled: true },
+                { label: t('Profile'), icon: UserRound, disabled: true },
                 { type: 'separator' },
-                { label: 'Sign out', icon: LogOut, onSelect: handleSignOut },
+                { label: t('Sign out'), icon: LogOut, onSelect: handleSignOut },
               ]}
             />
           }

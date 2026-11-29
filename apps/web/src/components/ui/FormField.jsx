@@ -25,7 +25,7 @@ export function FormField({ label, hint, error, required, id: idProp, className,
         <label htmlFor={id} className="text-label text-fg">
           {label}
           {required && (
-            <span aria-hidden="true" className="ml-0.5 text-error-fg">
+            <span aria-hidden="true" className="ms-0.5 text-error-fg">
               *
             </span>
           )}

@@ -4,9 +4,10 @@ import { formatDate, formatRelative } from '../../../lib/format.js';
 import { SchoolStatusBadge } from '../../schools';
 import { OwnerStatusBadge } from './OwnerStatusBadge.jsx';
 
+import { t } from '../../../i18n/index.js';
 const statusText = {
-  active: 'The account is active: the owner can sign in.',
-  suspended: 'The account is suspended: the owner cannot sign in until it is reactivated.',
+  active: t('The account is active: the owner can sign in.'),
+  suspended: t('The account is suspended: the owner cannot sign in until it is reactivated.'),
 };
 
 function Section({ id, title, action, children }) {
@@ -47,7 +48,7 @@ export function OwnerDrawer({ owner, open, onClose, onEdit, onSuspend, onReactiv
       open={open}
       onClose={onClose}
       title={owner.name}
-      description="School Owner"
+      description={t('School Owner')}
       header={
         <div className="flex items-center gap-3">
           <Avatar name={owner.name} size="lg" decorative />
@@ -56,10 +57,10 @@ export function OwnerDrawer({ owner, open, onClose, onEdit, onSuspend, onReactiv
             <span className="text-caption text-fg-muted">
               {owner.lastSignInAt ? (
                 <>
-                  Last sign-in: <time dateTime={owner.lastSignInAt}>{formatRelative(owner.lastSignInAt)}</time>
+                  {t('Last sign-in:')} <time dateTime={owner.lastSignInAt}>{formatRelative(owner.lastSignInAt)}</time>
                 </>
               ) : (
-                'Not signed in yet'
+                t('Not signed in yet')
               )}
             </span>
           </div>
@@ -68,15 +69,15 @@ export function OwnerDrawer({ owner, open, onClose, onEdit, onSuspend, onReactiv
       footer={
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="outline" onClick={() => onEdit(owner)}>
-            Edit Owner
+            {t('Edit Owner')}
           </Button>
           {suspended ? (
             <Button variant="secondary" onClick={() => onReactivate(owner)}>
-              Reactivate Owner
+              {t('Reactivate Owner')}
             </Button>
           ) : (
             <Button variant="danger" onClick={() => onSuspend(owner)}>
-              Suspend Owner
+              {t('Suspend Owner')}
             </Button>
           )}
         </div>
@@ -85,78 +86,78 @@ export function OwnerDrawer({ owner, open, onClose, onEdit, onSuspend, onReactiv
       <div className="flex flex-col gap-5">
         <Section
           id="owner-personal"
-          title="Personal Information"
+          title={t('Personal Information')}
           action={
-            <Button variant="outline" size="sm" onClick={() => onEdit(owner)} aria-label="Edit personal information">
-              Edit
+            <Button variant="outline" size="sm" onClick={() => onEdit(owner)} aria-label={t('Edit personal information')}>
+              {t('Edit')}
             </Button>
           }
         >
           <dl className="flex flex-col gap-3">
-            <Detail icon={UserRound} label="Full name">
+            <Detail icon={UserRound} label={t('Full name')}>
               {owner.name}
             </Detail>
-            <Detail icon={Mail} label="Email">
+            <Detail icon={Mail} label={t('Email')}>
               {owner.email}
             </Detail>
-            <Detail icon={Phone} label="Phone">
-              {owner.phone ? <span className="tabular-nums">{owner.phone}</span> : <span className="text-fg-muted">Not provided</span>}
+            <Detail icon={Phone} label={t('Phone')}>
+              {owner.phone ? <span className="tabular-nums">{owner.phone}</span> : <span className="text-fg-muted">{t('Not provided')}</span>}
             </Detail>
           </dl>
         </Section>
 
         <Section
           id="owner-school"
-          title="School Information"
+          title={t('School Information')}
           action={
             owner.school && (
-              <LinkButton to={`/schools/${owner.school.id}`} size="sm" variant="outline" aria-label={`View school ${owner.school.name}`}>
-                View School
+              <LinkButton to={`/schools/${owner.school.id}`} size="sm" variant="outline" aria-label={t('View school {name}', { name: owner.school.name })}>
+                {t('View School')}
               </LinkButton>
             )
           }
         >
           {owner.school ? (
             <dl className="flex flex-col gap-3">
-              <Detail icon={Landmark} label="School name">
+              <Detail icon={Landmark} label={t('School name')}>
                 {owner.school.name}
               </Detail>
-              <Detail icon={Hash} label="School code">
+              <Detail icon={Hash} label={t('School code')}>
                 {owner.school.code}
               </Detail>
-              <Detail icon={MapPin} label="Location">
-                {owner.school.location}, Somalia
+              <Detail icon={MapPin} label={t('Location')}>
+                {t('{location}, Somalia', { location: owner.school.location })}
               </Detail>
-              <Detail icon={Landmark} label="School status">
+              <Detail icon={Landmark} label={t('School status')}>
                 <SchoolStatusBadge status={owner.school.status} />
               </Detail>
             </dl>
           ) : (
-            <p className="text-small text-fg-muted">No school is linked to this account.</p>
+            <p className="text-small text-fg-muted">{t('No school is linked to this account.')}</p>
           )}
         </Section>
 
-        <Section id="owner-status" title="Account Status" action={<OwnerStatusBadge status={owner.status} />}>
+        <Section id="owner-status" title={t('Account Status')} action={<OwnerStatusBadge status={owner.status} />}>
           <p className="text-small text-fg-secondary">{statusText[owner.status] ?? ''}</p>
           {suspended && (
             <div className="rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-small text-warning-fg">
-              <p className="font-semibold">This owner is suspended</p>
+              <p className="font-semibold">{t('This owner is suspended')}</p>
               <p>
                 {owner.suspendedAt && (
                   <>
-                    Since <time dateTime={owner.suspendedAt}>{formatDate(owner.suspendedAt)}</time>.{' '}
+                    {t('Since')} <time dateTime={owner.suspendedAt}>{formatDate(owner.suspendedAt)}</time>.{' '}
                   </>
                 )}
-                Reason: {owner.suspensionReason}
+                {t('Reason: {suspensionReason}', { suspensionReason: owner.suspensionReason })}
               </p>
             </div>
           )}
           <dl className="flex flex-col gap-3">
-            <Detail icon={CalendarDays} label="Account created">
+            <Detail icon={CalendarDays} label={t('Account created')}>
               <time dateTime={owner.registeredAt}>{formatDate(owner.registeredAt)}</time>
             </Detail>
-            <Detail icon={LogIn} label="Last sign-in">
-              {owner.lastSignInAt ? <time dateTime={owner.lastSignInAt}>{formatDate(owner.lastSignInAt)}</time> : 'Not signed in yet'}
+            <Detail icon={LogIn} label={t('Last sign-in')}>
+              {owner.lastSignInAt ? <time dateTime={owner.lastSignInAt}>{formatDate(owner.lastSignInAt)}</time> : t('Not signed in yet')}
             </Detail>
           </dl>
         </Section>

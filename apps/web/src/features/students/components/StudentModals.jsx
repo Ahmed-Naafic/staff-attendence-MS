@@ -6,7 +6,8 @@ import { loadAcademicYears } from '../../academic-years';
 import { enrollStudent, registerStudent, transferOut, updateEnrollment, updateStudent } from '../data/studentsApi.js';
 import { cleanProfile, EMPTY_PROFILE, PROFILE_FIELDS, validateProfile } from '../utils/studentRules.js';
 import { apiRequest } from '../../../lib/api.js';
-
+
+import { t } from '../../../i18n/index.js';
 const KNOWN = [
   'POSSIBLE_DUPLICATE',
   'ALREADY_ENROLLED',
@@ -50,7 +51,7 @@ function Footer({ onClose, saving, formId, label, variant = 'primary', onClick }
   return (
     <>
       <Button variant="outline" onClick={onClose} disabled={saving}>
-        Cancel
+       {t('Cancel')}
       </Button>
       <Button type={formId ? 'submit' : 'button'} form={formId} variant={variant} loading={saving} onClick={onClick}>
         {label}
@@ -91,7 +92,7 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
   function submit(event, confirmDuplicate = false) {
     event?.preventDefault();
     const problems = validateProfile(values);
-    if (isCreate && owner && !branchId) problems.branchId = 'Choose a branch.';
+    if (isCreate && owner && !branchId) problems.branchId = t('Choose a branch.');
     setErrors(problems);
     const first = [...PROFILE_FIELDS, 'branchId'].find((f) => problems[f]);
     if (first) return document.getElementById(`${formId}-${first}`)?.focus();
@@ -121,28 +122,28 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
       open={open}
       onClose={onClose}
       size="lg"
-      title={isCreate ? 'Register Student' : 'Edit Student'}
-      description={isCreate ? 'A student is registered once. Enroll them in a section afterwards, for each academic year.' : `Student ID ${student?.studentNumber ?? ''} cannot be changed.`}
+      title={isCreate ? t('Register Student') : t('Edit Student')}
+      description={isCreate ? t('A student is registered once. Enroll them in a section afterwards, for each academic year.') : t('Student ID {v1} cannot be changed.', { v1: student?.studentNumber ?? '' })}
       loading={save.saving}
-      loadingLabel="Saving…"
+      loadingLabel={t('Saving…')}
       error={save.error}
       footer={
         duplicate ? (
           <>
             <Button variant="outline" onClick={() => setDuplicate(null)} disabled={save.saving}>
-              Go back
+             {t('Go back')}
             </Button>
             <Button variant="secondary" loading={save.saving} onClick={() => submit(null, true)}>
-              Register anyway
+             {t('Register anyway')}
             </Button>
           </>
         ) : (
-          <Footer onClose={onClose} saving={save.saving} formId={formId} label={isCreate ? 'Register Student' : 'Save Changes'} />
+          <Footer onClose={onClose} saving={save.saving} formId={formId} label={isCreate ? t('Register Student') : t('Save Changes')} />
         )
       }
     >
       {duplicate && (
-        <Alert variant="warning" title="This may be a duplicate">
+        <Alert variant="warning" title={t('This may be a duplicate')}>
           {duplicate}
         </Alert>
       )}
@@ -150,36 +151,36 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
         {isCreate && owner && (
           <Select
             id={`${formId}-branchId`}
-            label="Branch"
+            label={t('Branch')}
             required
-            options={[{ value: '', label: 'Choose a branch' }, ...(branches ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+            options={[{ value: '', label: t('Choose a branch') }, ...(branches ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
             value={branchId}
             error={errors.branchId}
             onChange={(event) => setBranchId(event.target.value)}
             fieldClassName="sm:col-span-3"
           />
         )}
-        <Input label="First name" required autoComplete="off" {...field('firstName')} />
-        <Input label="Middle name" autoComplete="off" hint="Optional." {...field('middleName')} />
-        <Input label="Last name" required autoComplete="off" {...field('lastName')} />
+        <Input label={t('First name')} required autoComplete="off" {...field('firstName')} />
+        <Input label={t('Middle name')} autoComplete="off" hint={t('Optional.')} {...field('middleName')} />
+        <Input label={t('Last name')} required autoComplete="off" {...field('lastName')} />
         <Select
-          label="Gender"
+          label={t('Gender')}
           required
           options={[
-            { value: '', label: 'Choose' },
-            { value: 'male', label: 'Male' },
-            { value: 'female', label: 'Female' },
+            { value: '', label: t('Choose') },
+            { value: 'male', label: t('Male') },
+            { value: 'female', label: t('Female') },
           ]}
           {...field('gender', { value: values.gender?.toLowerCase() ?? '' })}
         />
-        <Input label="Date of birth" type="date" required {...field('dateOfBirth')} />
-        <Input label="Phone" type="tel" hint="Optional." {...field('phone')} />
-        <Input label="Address" autoComplete="off" hint="Optional." {...field('address')} fieldClassName="sm:col-span-3" />
-        <Input label="Guardian name" required autoComplete="off" {...field('guardianName')} />
-        <Input label="Guardian phone" type="tel" required placeholder="+252 61 2345678" {...field('guardianPhone')} />
-        <Input label="Relationship" autoComplete="off" placeholder="Mother" hint="Optional." {...field('guardianRelationship')} />
-        <Input label="Emergency contact" autoComplete="off" hint="Optional." {...field('emergencyContactName')} fieldClassName="sm:col-span-2" />
-        <Input label="Emergency phone" type="tel" hint="Optional." {...field('emergencyContactPhone')} />
+        <Input label={t('Date of birth')} type="date" required {...field('dateOfBirth')} />
+        <Input label={t('Phone')} type="tel" hint={t('Optional.')} {...field('phone')} />
+        <Input label={t('Address')} autoComplete="off" hint={t('Optional.')} {...field('address')} fieldClassName="sm:col-span-3" />
+        <Input label={t('Guardian name')} required autoComplete="off" {...field('guardianName')} />
+        <Input label={t('Guardian phone')} type="tel" required placeholder="+252 61 2345678" {...field('guardianPhone')} />
+        <Input label={t('Relationship')} autoComplete="off" placeholder={t('Mother')} hint={t('Optional.')} {...field('guardianRelationship')} />
+        <Input label={t('Emergency contact')} autoComplete="off" hint={t('Optional.')} {...field('emergencyContactName')} fieldClassName="sm:col-span-2" />
+        <Input label={t('Emergency phone')} type="tel" hint={t('Optional.')} {...field('emergencyContactPhone')} />
       </form>
     </Modal>
   );
@@ -212,7 +213,7 @@ export function EnrollModal({ student, open, onClose, onDone }) {
 
   const submit = (event) => {
     event.preventDefault();
-    if (!sectionId) return setProblem('Choose a section.');
+    if (!sectionId) return setProblem(t('Choose a section.'));
     return save.run(async () => onDone(await enrollStudent(student.id, sectionId)), 'enrollment');
   };
 
@@ -220,17 +221,17 @@ export function EnrollModal({ student, open, onClose, onDone }) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Enroll Student"
+      title={t('Enroll Student')}
       description={student && `${student.fullName} · ${student.studentNumber}`}
       loading={save.saving}
-      loadingLabel="Enrolling…"
+      loadingLabel={t('Enrolling…')}
       error={save.error}
-      footer={<Footer onClose={onClose} saving={save.saving} formId={formId} label="Enroll" />}
+      footer={<Footer onClose={onClose} saving={save.saving} formId={formId} label={t('Enroll')} />}
     >
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
         <Select
-          label="Academic year"
-          options={writable.length ? writable.map((y) => ({ value: y.id, label: `${y.name}${y.status === 'current' ? ' (current)' : ' (planned)'}${taken.has(y.id) ? ' — already enrolled' : ''}` })) : [{ value: '', label: 'No planned or current year' }]}
+          label={t('Academic year')}
+          options={writable.length ? writable.map((y) => ({ value: y.id, label: `${y.name}${y.status === 'current' ? ' (current)' : ' (planned)'}${taken.has(y.id) ? ' — already enrolled' : ''}` })) : [{ value: '', label: t('No planned or current year') }]}
           value={chosenYear}
           onChange={(event) => {
             setYearId(event.target.value);
@@ -238,12 +239,12 @@ export function EnrollModal({ student, open, onClose, onDone }) {
           }}
         />
         <Select
-          label="Section"
+          label={t('Section')}
           required
-          options={[{ value: '', label: sections.data?.items?.length ? 'Choose a section' : 'No active sections in this year' }, ...(sections.data?.items ?? []).map((s) => ({ value: s.id, label: `${s.displayName}${s.capacity ? ` (${s.students}/${s.capacity})` : ''}` }))]}
+          options={[{ value: '', label: sections.data?.items?.length ? t('Choose a section') : t('No active sections in this year') }, ...(sections.data?.items ?? []).map((s) => ({ value: s.id, label: `${s.displayName}${s.capacity ? ` (${s.students}/${s.capacity})` : ''}` }))]}
           value={sectionId}
           error={problem}
-          hint="The class follows from the section."
+          hint={t('The class follows from the section.')}
           onChange={(event) => {
             setSectionId(event.target.value);
             setProblem('');
@@ -286,31 +287,31 @@ export function EnrollmentModal({ enrollment, open, onClose, onDone }) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Update Enrollment"
+      title={t('Update Enrollment')}
       description={enrollment && `${enrollment.academicYear.name} · ${enrollment.section.displayName}`}
       loading={save.saving}
-      loadingLabel="Saving…"
+      loadingLabel={t('Saving…')}
       error={save.error}
-      footer={<Footer onClose={onClose} saving={save.saving} formId={formId} label="Save Changes" />}
+      footer={<Footer onClose={onClose} saving={save.saving} formId={formId} label={t('Save Changes')} />}
     >
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
         <Select
-          label="Section"
+          label={t('Section')}
           options={options}
           value={sectionId}
           disabled={closed}
-          hint={closed ? 'The year is closed: the section stays as it is.' : 'A correction within the same academic year.'}
+          hint={closed ? t('The year is closed: the section stays as it is.') : t('A correction within the same academic year.')}
           onChange={(event) => setSectionId(event.target.value)}
         />
         <Select
-          label="Year-end result"
+          label={t('Year-end result')}
           options={[
-            { value: '', label: 'Not recorded' },
-            { value: 'passed', label: 'Passed' },
-            { value: 'failed', label: 'Failed' },
+            { value: '', label: t('Not recorded') },
+            { value: 'passed', label: t('Passed') },
+            { value: 'failed', label: t('Failed') },
           ]}
           value={result}
-          hint="Promotion recommends: passed → next class, failed → repeat, not recorded → review."
+          hint={t('Promotion recommends: passed → next class, failed → repeat, not recorded → review.')}
           onChange={(event) => setResult(event.target.value)}
         />
       </form>
@@ -331,25 +332,25 @@ export function TransferOutModal({ student, open, onClose, onDone }) {
   }, [open]);
   const submit = (event) => {
     event.preventDefault();
-    if (reason.trim().length < 3) return setProblem('Give a reason (at least 3 characters).');
+    if (reason.trim().length < 3) return setProblem(t('Give a reason (at least 3 characters).'));
     return save.run(async () => onDone(await transferOut(student.id, reason.trim())), 'student');
   };
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title="Transfer Student Out"
+      title={t('Transfer Student Out')}
       description={student && `${student.fullName} · ${student.studentNumber}`}
       loading={save.saving}
-      loadingLabel="Transferring…"
+      loadingLabel={t('Transferring…')}
       error={save.error}
-      footer={<Footer onClose={onClose} saving={save.saving} formId={formId} label="Transfer Out" variant="danger" />}
+      footer={<Footer onClose={onClose} saving={save.saving} formId={formId} label={t('Transfer Out')} variant="danger" />}
     >
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
         <p className="rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-small text-warning-fg">
-          The student leaves the school: their current enrollment ends as transferred out and they leave promotion lists. Their profile and history are kept.
+         {t('The student leaves the school: their current enrollment ends as transferred out and they leave promotion lists. Their profile and history are kept.')}
         </p>
-        <Textarea label="Reason" required rows={3} value={reason} error={problem} onChange={(event) => setReason(event.target.value)} />
+        <Textarea label={t('Reason')} required rows={3} value={reason} error={problem} onChange={(event) => setReason(event.target.value)} />
       </form>
     </Modal>
   );

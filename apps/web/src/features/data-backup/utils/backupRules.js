@@ -1,35 +1,36 @@
+import { t } from '../../../i18n/index.js';
 // Display and form rules for Data & Backup (the API checks everything again).
 
 export const BACKUP_STATUS = {
-  COMPLETED: { label: 'Completed', variant: 'success' },
-  RUNNING: { label: 'Running', variant: 'info' },
-  SCHEDULED: { label: 'Scheduled', variant: 'neutral' },
-  RESTORING: { label: 'Restoring', variant: 'warning' },
-  FAILED: { label: 'Failed', variant: 'error' },
-  EXPIRED: { label: 'Expired', variant: 'neutral' },
-  DELETED: { label: 'Deleted', variant: 'neutral' },
+  COMPLETED: { label: t('Completed'), variant: 'success' },
+  RUNNING: { label: t('Running'), variant: 'info' },
+  SCHEDULED: { label: t('Scheduled'), variant: 'neutral' },
+  RESTORING: { label: t('Restoring'), variant: 'warning' },
+  FAILED: { label: t('Failed'), variant: 'error' },
+  EXPIRED: { label: t('Expired'), variant: 'neutral' },
+  DELETED: { label: t('Deleted'), variant: 'neutral' },
 };
 export const statusOf = (code) => BACKUP_STATUS[code] ?? { label: code, variant: 'neutral' };
 
 export const RESTORE_STATUS = {
-  RUNNING: { label: 'Restoring (staged)', variant: 'warning' },
-  VERIFIED: { label: 'Checked, awaiting decision', variant: 'info' },
-  COMPLETED: { label: 'Production restored', variant: 'success' },
-  FAILED: { label: 'Failed', variant: 'error' },
-  DISCARDED: { label: 'Discarded', variant: 'neutral' },
+  RUNNING: { label: t('Restoring (staged)'), variant: 'warning' },
+  VERIFIED: { label: t('Checked, awaiting decision'), variant: 'info' },
+  COMPLETED: { label: t('Production restored'), variant: 'success' },
+  FAILED: { label: t('Failed'), variant: 'error' },
+  DISCARDED: { label: t('Discarded'), variant: 'neutral' },
 };
 export const restoreStatusOf = (code) => RESTORE_STATUS[code] ?? { label: code, variant: 'neutral' };
 
-export const KIND_LABELS = { MANUAL: 'Manual', SCHEDULED: 'Scheduled', PRE_RESTORE: 'Before restore' };
+export const KIND_LABELS = { MANUAL: t('Manual'), SCHEDULED: t('Scheduled'), PRE_RESTORE: t('Before restore') };
 
 export const STATUS_FILTERS = [
-  { value: '', label: 'All statuses' },
+  { value: '', label: t('All statuses') },
   ...['COMPLETED', 'RUNNING', 'RESTORING', 'FAILED', 'EXPIRED', 'DELETED'].map((value) => ({ value, label: statusOf(value).label })),
 ];
 export const KIND_FILTERS = [
-  { value: '', label: 'All types' },
-  { value: 'MANUAL', label: 'Manual' },
-  { value: 'SCHEDULED', label: 'Scheduled' },
+  { value: '', label: t('All types') },
+  { value: 'MANUAL', label: t('Manual') },
+  { value: 'SCHEDULED', label: t('Scheduled') },
 ];
 
 /** The phrase typed to confirm a production restore (the API requires the same). */
@@ -38,7 +39,7 @@ export const confirmationOk = (text) => text === PRODUCTION_CONFIRMATION;
 
 /** 1536 → "1.5 KB"; null → "Not reported". */
 export function formatBytes(bytes) {
-  if (bytes == null) return 'Not reported';
+  if (bytes == null) return t('Not reported');
   const units = ['B', 'KB', 'MB', 'GB', 'TB'];
   let value = Number(bytes);
   let unit = 0;
@@ -51,12 +52,12 @@ export function formatBytes(bytes) {
 
 export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 export const FREQUENCY_OPTIONS = [
-  { value: 'daily', label: 'Daily' },
-  { value: 'weekly', label: 'Weekly' },
-  { value: 'monthly', label: 'Monthly' },
+  { value: 'daily', label: t('Daily') },
+  { value: 'weekly', label: t('Weekly') },
+  { value: 'monthly', label: t('Monthly') },
 ];
 export const weekdayOptions = WEEKDAYS.map((label, i) => ({ value: String(i + 1), label }));
-export const monthDayOptions = Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: `Day ${i + 1}` }));
+export const monthDayOptions = Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: t('Day {v1}', { v1: i + 1 }) }));
 
 const localHour = (hour, timeZone, now) => {
   try {
@@ -90,8 +91,8 @@ const whole = (text, min, max) => /^\d+$/.test(String(text).trim()) && Number(te
 /** Field problems of a draft, as the API would report them. */
 export function configProblems(draft) {
   const errors = {};
-  if (!whole(draft.retentionDays, 1, 35)) errors.retentionDays = 'Enter 1 to 35 days (Neon keeps scheduled backups at most 35 days).';
-  if (!whole(draft.manualRetentionDays, 1, 365)) errors.manualRetentionDays = 'Enter 1 to 365 days.';
+  if (!whole(draft.retentionDays, 1, 35)) errors.retentionDays = t('Enter 1 to 35 days (Neon keeps scheduled backups at most 35 days).');
+  if (!whole(draft.manualRetentionDays, 1, 365)) errors.manualRetentionDays = t('Enter 1 to 365 days.');
   return errors;
 }
 
@@ -121,13 +122,13 @@ export function retentionConsequences(saved, draft) {
   const notes = [];
   const before = configDraft(saved);
   if (saved.schedule && Number(draft.retentionDays) < Number(before.retentionDays)) {
-    notes.push(`Scheduled backups will be kept ${draft.retentionDays} days instead of ${before.retentionDays}: Neon may remove scheduled backups older than that, and you can restore less far back.`);
+    notes.push(t('Scheduled backups will be kept {retentionDays} days instead of {retentionDays2}: Neon may remove scheduled backups older than that, and you can restore less far back.', { retentionDays: draft.retentionDays, retentionDays2: before.retentionDays }));
   }
   if (Number(draft.manualRetentionDays) < Number(before.manualRetentionDays)) {
-    notes.push(`New manual backups will expire after ${draft.manualRetentionDays} days. Existing manual backups keep the expiry they were created with.`);
+    notes.push(t('New manual backups will expire after {manualRetentionDays} days. Existing manual backups keep the expiry they were created with.', { manualRetentionDays: draft.manualRetentionDays }));
   }
   if (Number(draft.retentionDays) > Number(before.retentionDays) || Number(draft.manualRetentionDays) > Number(before.manualRetentionDays)) {
-    notes.push('Keeping backups longer uses more Neon storage, which Neon bills.');
+    notes.push(t('Keeping backups longer uses more Neon storage, which Neon bills.'));
   }
   return notes;
 }

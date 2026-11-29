@@ -1,4 +1,4 @@
-import { PdfDocument, wrapText } from '../../common/pdf.js';
+import { UnicodePdfDocument as PdfDocument, wrapText } from '../../common/unicodePdf.js';
 import { colName, createStyles, rowXml, sheetXml, workbookBuffer } from '../../common/xlsx.js';
 
 /*
@@ -167,7 +167,7 @@ function drawTable(doc, table, { title, sub, note }) {
 export function sendTimetablePdf(res, view, generated = new Date()) {
   const { title, sub } = titleOf(view);
   const note = sourceText(view);
-  const doc = new PdfDocument({ title, created: generated });
+  const doc = new PdfDocument({ title, created: generated, width: 842, height: 595 });
   if (view.kind === 'master') {
     const tables = masterTables(view);
     for (const t of tables) drawTable(doc, t, { title: `${title} — ${DAY_NAMES[t.day]}`, sub, note });

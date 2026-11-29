@@ -23,12 +23,13 @@ import { useSession } from '../../auth';
 import { EnrollModal, EnrollmentModal, StudentFormModal, TransferOutModal } from '../components/StudentModals.jsx';
 import { loadStudent } from '../data/studentsApi.js';
 import { DECISION, ENROLLMENT_STATUS, ENTRY, RESULT, STUDENT_STATUS } from '../utils/studentRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 function Detail({ label, children }) {
   return (
     <div className="flex flex-col gap-0.5">
       <dt className="text-caption text-fg-muted">{label}</dt>
-      <dd className="text-body break-words text-fg">{children || <span className="text-fg-muted">Not provided</span>}</dd>
+      <dd className="text-body break-words text-fg">{children || <span className="text-fg-muted">{t('Not provided')}</span>}</dd>
     </div>
   );
 }
@@ -57,11 +58,11 @@ export default function StudentProfilePage() {
     const missing = error?.status === 404;
     return (
       <PageContainer>
-        <PageHeader title="Student" breadcrumbs={[{ label: 'Students', to: '/students' }, { label: 'Student' }]} />
+        <PageHeader title={t('Student')} breadcrumbs={[{ label: t('Students'), to: '/students' }, { label: t('Student') }]} />
         <Card>
           <ErrorState
-            title={missing ? 'Student not found' : 'The student could not be loaded'}
-            description={missing ? 'This student does not exist or is not part of your scope.' : 'Check your connection and try again.'}
+            title={missing ? t('Student not found') : t('The student could not be loaded')}
+            description={missing ? t('This student does not exist or is not part of your scope.') : t('Check your connection and try again.')}
             onRetry={missing ? undefined : retry}
           />
         </Card>
@@ -86,21 +87,21 @@ export default function StudentProfilePage() {
     <PageContainer>
       <PageHeader
         title={student.fullName}
-        breadcrumbs={[{ label: 'Students', to: '/students' }, { label: student.fullName }]}
-        description={`Student ID ${student.studentNumber} · ${student.branch?.name ?? ''} · registered ${formatDate(student.registeredAt)}`}
+        breadcrumbs={[{ label: t('Students'), to: '/students' }, { label: student.fullName }]}
+        description={t('Student ID {studentNumber} · {v2} · registered {formatDate}', { studentNumber: student.studentNumber, v2: student.branch?.name ?? '', formatDate: formatDate(student.registeredAt) })}
         secondaryActions={
           <>
             <Button variant="outline" onClick={() => setDialog({ type: 'edit' })}>
-              Edit Profile
+             {t('Edit Profile')}
             </Button>
             {canTransfer && (
               <Button variant="ghost" onClick={() => setDialog({ type: 'transfer' })}>
-                Transfer Out
+               {t('Transfer Out')}
               </Button>
             )}
           </>
         }
-        primaryAction={canEnroll && <Button onClick={() => setDialog({ type: 'enroll' })}>Enroll</Button>}
+        primaryAction={canEnroll && <Button onClick={() => setDialog({ type: 'enroll' })}>{t('Enroll')}</Button>}
       />
 
       {notice && (
@@ -117,38 +118,38 @@ export default function StudentProfilePage() {
       <Card as="section" aria-labelledby="student-profile" className="p-6">
         <div className="mb-5 flex flex-wrap items-center gap-3">
           <h2 id="student-profile" className="text-card-title text-fg">
-            Profile
+           {t('Profile')}
           </h2>
           <Badge variant={statusInfo?.variant ?? 'neutral'}>{statusInfo?.label ?? student.status}</Badge>
           {active && <Badge variant="accent">{`${active.section.displayName} · ${active.academicYear.name}`}</Badge>}
         </div>
         <dl className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-          <Detail label="Gender">{student.gender === 'male' ? 'Male' : 'Female'}</Detail>
-          <Detail label="Date of birth">{student.dateOfBirth}</Detail>
-          <Detail label="Phone">{student.phone}</Detail>
-          <Detail label="Address">{student.address}</Detail>
-          <Detail label="Guardian">{`${student.guardianName}${student.guardianRelationship ? ` (${student.guardianRelationship})` : ''}`}</Detail>
-          <Detail label="Guardian phone">{student.guardianPhone}</Detail>
-          <Detail label="Emergency contact">{[student.emergencyContactName, student.emergencyContactPhone].filter(Boolean).join(' · ')}</Detail>
+          <Detail label={t('Gender')}>{student.gender === 'male' ? t('Male') : t('Female')}</Detail>
+          <Detail label={t('Date of birth')}>{student.dateOfBirth}</Detail>
+          <Detail label={t('Phone')}>{student.phone}</Detail>
+          <Detail label={t('Address')}>{student.address}</Detail>
+          <Detail label={t('Guardian')}>{`${student.guardianName}${student.guardianRelationship ? ` (${student.guardianRelationship})` : ''}`}</Detail>
+          <Detail label={t('Guardian phone')}>{student.guardianPhone}</Detail>
+          <Detail label={t('Emergency contact')}>{[student.emergencyContactName, student.emergencyContactPhone].filter(Boolean).join(' · ')}</Detail>
         </dl>
       </Card>
 
       <Card className="overflow-hidden">
         <div className="flex items-center justify-between gap-3 px-6 pt-5">
-          <h2 className="text-card-title text-fg">Enrollment history</h2>
+          <h2 className="text-card-title text-fg">{t('Enrollment history')}</h2>
         </div>
-        <div role="region" aria-label="Enrollment history" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-          <Table caption="Enrollment history, oldest academic year first">
+        <div role="region" aria-label={t('Enrollment history')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+          <Table caption={t('Enrollment history, oldest academic year first')}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>Academic year</TableHeaderCell>
-                <TableHeaderCell>Class</TableHeaderCell>
-                <TableHeaderCell>Section</TableHeaderCell>
-                <TableHeaderCell>Entry</TableHeaderCell>
-                <TableHeaderCell>Result</TableHeaderCell>
-                <TableHeaderCell>Status</TableHeaderCell>
-                <TableHeaderCell>Year-end decision</TableHeaderCell>
-                {manager && <TableHeaderCell align="right">Actions</TableHeaderCell>}
+                <TableHeaderCell>{t('Academic year')}</TableHeaderCell>
+                <TableHeaderCell>{t('Class')}</TableHeaderCell>
+                <TableHeaderCell>{t('Section')}</TableHeaderCell>
+                <TableHeaderCell>{t('Entry')}</TableHeaderCell>
+                <TableHeaderCell>{t('Result')}</TableHeaderCell>
+                <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                <TableHeaderCell>{t('Year-end decision')}</TableHeaderCell>
+                {manager && <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -156,8 +157,8 @@ export default function StudentProfilePage() {
                 <TableEmpty
                   columns={manager ? 8 : 7}
                   icon={History}
-                  title="Not enrolled yet"
-                  description={canEnroll ? 'Enroll the student in a section of a planned or current academic year.' : 'The branch’s Manager enrolls students.'}
+                  title={t('Not enrolled yet')}
+                  description={canEnroll ? t('Enroll the student in a section of a planned or current academic year.') : t('The branch’s Manager enrolls students.')}
                 />
               )}
               {student.enrollments.map((e) => (
@@ -177,7 +178,7 @@ export default function StudentProfilePage() {
                     <TableCell align="right">
                       {e.status === 'active' && (
                         <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'enrollment', enrollment: e })}>
-                          Update
+                         {t('Update')}
                         </Button>
                       )}
                     </TableCell>

@@ -2,6 +2,7 @@ import { cn } from '../../lib/cn.js';
 import { Skeleton } from './Skeleton.jsx';
 import { EmptyState, ErrorState } from './States.jsx';
 
+import { t } from '../../i18n/index.js';
 /*
  * Table primitives. Compose them; features own their columns and data.
  *
@@ -27,7 +28,7 @@ export function TableContainer({ label, className, children }) {
 
 export function Table({ caption, className, children }) {
   return (
-    <table className={cn('w-full min-w-[40rem] border-collapse text-left text-table text-fg', className)}>
+    <table className={cn('w-full min-w-[40rem] border-collapse text-start text-table text-fg', className)}>
       {caption && <caption className="sr-only">{caption}</caption>}
       {children}
     </table>
@@ -66,7 +67,7 @@ export function TableHeaderCell({ align = 'left', className, children, ...props 
       scope="col"
       className={cn(
         'h-10 px-4 text-caption font-semibold whitespace-nowrap text-fg-secondary',
-        align === 'right' && 'text-right',
+        align === 'right' && 'text-end',
         align === 'center' && 'text-center',
         className,
       )}
@@ -82,7 +83,7 @@ export function TableCell({ align = 'left', className, children, ...props }) {
     <td
       className={cn(
         'h-12 px-4 py-2 align-middle',
-        align === 'right' && 'text-right tabular-nums',
+        align === 'right' && 'text-end tabular-nums',
         align === 'center' && 'text-center',
         className,
       )}
@@ -99,7 +100,7 @@ export function TableActions({ children }) {
 }
 
 /** Skeleton rows shown while data loads. */
-export function TableLoading({ columns, rows = 5, label = 'Loading rows' }) {
+export function TableLoading({ columns, rows = 5, label = t('Loading rows') }) {
   return (
     <>
       {Array.from({ length: rows }, (_, row) => (

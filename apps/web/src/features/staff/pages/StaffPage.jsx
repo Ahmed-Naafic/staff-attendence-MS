@@ -14,14 +14,15 @@ import { StaffFormModal } from '../components/StaffFormModal.jsx';
 import { staffStatuses, StaffTable } from '../components/StaffTable.jsx';
 import { useStaffDetails, useStaffFilters, useStaffList } from '../hooks/useStaff.js';
 import { whenText } from '../../schedules/utils/scheduleRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const SUMMARY = [
-  { key: 'total', label: 'Total Staff', icon: Users, tone: 'info' },
-  { key: 'active', label: 'Active Staff', icon: Power, tone: 'success' },
-  { key: 'suspended', label: 'Suspended Staff', icon: CircleOff, tone: 'error' },
+  { key: 'total', label: t('Total Staff'), icon: Users, tone: 'info' },
+  { key: 'active', label: t('Active Staff'), icon: Power, tone: 'success' },
+  { key: 'suspended', label: t('Suspended Staff'), icon: CircleOff, tone: 'error' },
 ];
-const STATUS_OPTIONS = [{ value: '', label: 'All statuses' }, ...Object.entries(staffStatuses).map(([value, s]) => ({ value, label: s.label }))];
-const NOT_OPERATING = { branch_suspended: 'Your branch is suspended.', school_suspended: 'Your school is suspended.' };
+const STATUS_OPTIONS = [{ value: '', label: t('All statuses') }, ...Object.entries(staffStatuses).map(([value, s]) => ({ value, label: s.label }))];
+const NOT_OPERATING = { branch_suspended: t('Your branch is suspended.'), school_suspended: t('Your school is suspended.') };
 
 /**
  * Manager Staff: the staff of the Manager's own branch (decided by the server), with search, status
@@ -40,7 +41,7 @@ export default function StaffPage() {
   // Sample staff: offered only where the server allows sample data (test systems).
   const sample = useApiData(loadSampleStaffStatus, `sample|${version}`);
   const readOnly = branch.data ? !branch.data.branch.operating : false;
-  const blocked = readOnly ? 'Your branch or school is suspended: staff cannot be added until it is reactivated.' : undefined;
+  const blocked = readOnly ? t('Your branch or school is suspended: staff cannot be added until it is reactivated.') : undefined;
   const closeDetails = () => navigate({ pathname: '/staff', search });
 
   // { type: 'create' | 'edit' | 'assign' | 'password' | 'suspend' | 'reactivate', staff? }
@@ -64,31 +65,30 @@ export default function StaffPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Staff"
-        description={branch.data ? `Staff of ${branch.data.branch.name} (${branch.data.branch.code}).` : 'Staff of your branch.'}
+        title={t('Staff')}
+        description={branch.data ? t('Staff of {name} ({code}).', { name: branch.data.branch.name, code: branch.data.branch.code }) : t('Staff of your branch.')}
         secondaryActions={
           <>
             {sample.data?.enabled && (
               <Button variant="outline" leftIcon={FlaskConical} onClick={() => open('sample')()} unavailableReason={blocked}>
-                Add Sample Staff
+               {t('Add Sample Staff')}
               </Button>
             )}
             <Button variant="outline" leftIcon={CalendarClock} onClick={() => open('bulk')()} unavailableReason={blocked}>
-              Assign Shifts
+             {t('Assign Shifts')}
             </Button>
           </>
         }
         primaryAction={
           <Button leftIcon={Plus} onClick={() => open('create')()} unavailableReason={blocked}>
-            Add Staff
+           {t('Add Staff')}
           </Button>
         }
       />
 
       {readOnly && (
-        <Alert variant="warning" title="Read only">
-          {branch.data.branch.notOperatingReasons.map((r) => NOT_OPERATING[r] ?? r).join(' ')} You can view staff and their assignments, but not change them until
-          it is reactivated.
+        <Alert variant="warning" title={t('Read only')}>
+          {branch.data.branch.notOperatingReasons.map((r) => NOT_OPERATING[r] ?? r).join(' ')} {t('You can view staff and their assignments, but not change them until it is reactivated.')}
         </Alert>
       )}
       {notice && (
@@ -99,11 +99,11 @@ export default function StaffPage() {
 
       {status === 'error' && (
         <Card>
-          <ErrorState title="Staff could not be loaded" description="The staff list is unavailable right now. Check your connection and try again." onRetry={retry} />
+          <ErrorState title={t('Staff could not be loaded')} description={t('The staff list is unavailable right now. Check your connection and try again.')} onRetry={retry} />
         </Card>
       )}
       {status === 'loading' && !data && (
-        <div className="flex flex-col gap-4" aria-busy="true" aria-label="Loading staff">
+        <div className="flex flex-col gap-4" aria-busy="true" aria-label={t('Loading staff')}>
           <Skeleton className="h-24" />
           <Skeleton className="h-64" />
         </div>
@@ -112,22 +112,22 @@ export default function StaffPage() {
       {data && status !== 'error' && (
         <>
           {details.notFound && (
-            <Alert variant="warning" title="Staff member not found">
-              That staff member does not exist in your branch.{' '}
+            <Alert variant="warning" title={t('Staff member not found')}>
+             {t('That staff member does not exist in your branch.')}{' '}
               <Link to={{ pathname: '/staff', search }} className="font-medium underline">
-                Back to all staff
+               {t('Back to all staff')}
               </Link>
             </Alert>
           )}
           {details.error && (
-            <Alert variant="error" title="Staff member could not be loaded" action={<Button size="sm" variant="outline" onClick={details.retry}>Try again</Button>}>
-              The details are unavailable right now.
+            <Alert variant="error" title={t('Staff member could not be loaded')} action={<Button size="sm" variant="outline" onClick={details.retry}>{t('Try again')}</Button>}>
+             {t('The details are unavailable right now.')}
             </Alert>
           )}
 
           <section aria-labelledby="staff-summary">
             <h2 id="staff-summary" className="sr-only">
-              Summary
+             {t('Summary')}
             </h2>
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {SUMMARY.map((card) => (
@@ -136,25 +136,25 @@ export default function StaffPage() {
             </ul>
           </section>
 
-          <Card as="section" aria-label="Search and filter staff" className="p-4">
+          <Card as="section" aria-label={t('Search and filter staff')} className="p-4">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]">
               <Input
                 type="search"
-                label="Search staff"
+                label={t('Search staff')}
                 hideLabel
-                placeholder="Search by name, Staff ID, phone or job title…"
+                placeholder={t('Search by name, Staff ID, phone or job title…')}
                 value={filters.query}
                 onChange={(event) => setFilter('query', event.target.value)}
               />
-              <Select label="Status" hideLabel options={STATUS_OPTIONS} value={filters.status} onChange={(event) => setFilter('status', event.target.value)} />
+              <Select label={t('Status')} hideLabel options={STATUS_OPTIONS} value={filters.status} onChange={(event) => setFilter('status', event.target.value)} />
               <Button variant="outline" onClick={reset} disabled={!isFiltered}>
-                Reset
+               {t('Reset')}
               </Button>
             </div>
           </Card>
 
           <p aria-live="polite" className="sr-only">
-            {isFiltered && status === 'success' ? `${data.total} staff found` : ''}
+            {isFiltered && status === 'success' ? t('{total} staff found', { total: data.total }) : ''}
           </p>
 
           <StaffTable

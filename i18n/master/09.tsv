@@ -1,0 +1,251 @@
+# English	Somali	Arabic — batch 09: data backup, devices, examinations (start).
+Passed	Wuu gudbay	ناجح
+Warning	Digniin	تحذير
+Protection removed from {name}.	Ilaalinta waa laga qaaday {name}.	أُزيلت الحماية عن {name}.
+Backup {name} deleted.	Kaydka {name} waa la tirtiray.	تم حذف النسخة {name}.
+Verify integrity	Xaqiiji sugnaanta	التحقق من السلامة
+Remove protection	Ka qaad ilaalinta	إزالة الحماية
+Protect from deletion	Ka ilaali tirtiridda	الحماية من الحذف
+Restore…	Soo celi…	استعادة…
+Backup History	Taariikhda Kaydka	سجل النسخ الاحتياطي
+Backups are Neon snapshots. They cannot be downloaded; restore one to a separate branch to read it.	Kaydadku waa sawir-kaydad Neon. Lama soo dejin karo; mid ku soo celi laan gooni ah si aad u akhrido.	النسخ الاحتياطية لقطات Neon. لا يمكن تنزيلها؛ استعد واحدة إلى فرع منفصل لقراءتها.
+Neon could not be read:	Neon lama akhrin karin:	تعذّرت قراءة Neon:
+Backups	Kaydadka	النسخ الاحتياطية
+Size	Cabbir	الحجم
+Stored at	Waxaa lagu kaydiyay	مخزّنة في
+Created by	Waxaa sameeyay	أنشأها
+Backups could not be loaded	Kaydadka lama soo rari karin	تعذّر تحميل النسخ الاحتياطية
+No backups	Kayd ma jiro	لا توجد نسخ احتياطية
+No backup matches these filters.	Kayd ku habboon shaandhooyinkan ma jiro.	لا توجد نسخة تطابق هذه المرشحات.
+Create one with Create Backup Now, or set a schedule.	Mid ku samee Samee Kayd Hadda, ama deji jadwal.	أنشئ واحدة بـ «إنشاء نسخة الآن» أو اضبط جدولًا.
+changes only	isbeddellada oo keliya	التغييرات فقط
+Protected	La ilaaliyay	محمية
+Never (protected)	Weligiis (la ilaaliyay)	أبدًا (محمية)
+Actions for {name}	Ficillada {name}	إجراءات {name}
+backups	kaydad	نسخ احتياطية
+Backup details	Faahfaahinta kaydka	تفاصيل النسخة الاحتياطية
+Backup ID	Aqoonsiga kaydka	معرّف النسخة
+· full database snapshot	· sawir-kayd buuxa oo xogta	· لقطة كاملة لقاعدة البيانات
+Data as of	Xogta laga bilaabo	البيانات حتى
+ (changes since the previous snapshot)	 (isbeddellada tan iyo sawirkii hore)	 (التغييرات منذ اللقطة السابقة)
+(inside the Neon project)	(gudaha mashruuca Neon)	(داخل مشروع Neon)
+Deleted	La tirtiray	محذوفة
+{formatDateTime} by {v2}	{formatDateTime} waxaa sameeyay {v2}	{formatDateTime} بواسطة {v2}
+Error	Qalad	خطأ
+Download	Soo deji	تنزيل
+Not available: Neon snapshots cannot be exported as files.	Lama heli karo: sawir-kaydadka Neon looma dhoofin karo fayl ahaan.	غير متاح: لا يمكن تصدير لقطات Neon كملفات.
+Integrity check	Hubinta sugnaanta	فحص السلامة
+Last checked	Markii ugu dambeysay ee la hubiyay	آخر فحص
+This checks the backup at Neon. To check the data itself, stage a restore (Restore Management).	Tani waxay hubisaa kaydka Neon. Si aad u hubiso xogta lafteeda, diyaari soo celin (Maaraynta Soo Celinta).	يتحقق هذا من النسخة في Neon. للتحقق من البيانات نفسها، جهّز استعادة (إدارة الاستعادة).
+Delete this backup?	Ma tirtiraysaa kaydkan?	حذف هذه النسخة؟
+{name}, created {v2}	{name}, la sameeyay {v2}	{name}، أُنشئت {v2}
+Delete backup	Tirtir kaydka	حذف النسخة
+Neon deletes the snapshot permanently. You will not be able to restore the database to this point again.	Neon wuxuu si joogto ah u tirtirayaa sawirka. Ma awoodi doontid inaad xogta dib ugu celiso barkan mar kale.	تحذف Neon اللقطة نهائيًا. لن تتمكن من استعادة قاعدة البيانات إلى هذه النقطة مرة أخرى.
+Backups are not configured on the server (see Storage Configuration).	Kaydadka laguma dejin server-ka (eeg Dejinta Kaydinta).	النسخ الاحتياطي غير مُعدّ على الخادم (راجع إعدادات التخزين).
+A backup operation is already running.	Hawl kayd ah ayaa horey u socota.	عملية نسخ احتياطي قيد التشغيل بالفعل.
+Backup figures	Tirooyinka kaydka	أرقام النسخ الاحتياطي
+Available backups	Kaydadka la heli karo	النسخ المتاحة
+{expired} expired	{expired} dhacay	{expired} منتهية
+Successful	Guulaystay	ناجحة
+Manual backups started here	Kaydka gacmeed ee halkan laga bilaabay	النسخ اليدوية المبدوءة هنا
+Backup storage	Kaydinta kaydka	تخزين النسخ
+As reported by Neon	Sida uu Neon sheegay	حسب تقرير Neon
+Backup status	Xaaladda kaydka	حالة النسخ الاحتياطي
+Backups are Neon snapshots of the whole platform database.	Kaydadku waa sawir-kaydad Neon oo xogta madalka oo dhan ah.	النسخ الاحتياطية لقطات Neon لقاعدة بيانات المنصة كاملة.
+Latest backup status	Xaaladda kaydka ugu dambeeyay	حالة آخر نسخة
+No backup yet	Weli kayd ma jiro	لا توجد نسخة بعد
+Last successful backup	Kaydka ugu dambeeyay ee guulaystay	آخر نسخة ناجحة
+None	Midna	لا شيء
+Running now	Hadda socda	قيد التشغيل الآن
+Running	Socda	قيد التشغيل
+Nothing	Waxba	لا شيء
+Neon runs scheduled backups itself; no EduTrack job is involved.	Neon laftiisa ayaa wada kaydadka la qorsheeyay; hawl EduTrack ah kuma jirto.	تشغّل Neon النسخ المجدولة بنفسها؛ دون أي مهمة من EduTrack.
+Change	Beddel	تغيير
+Current schedule	Jadwalka hadda	الجدول الحالي
+{text}, kept {retentionDays} days	{text}, la hayaa {retentionDays} maalmood	{text}، تُحفظ {retentionDays} يومًا
+No schedule	Jadwal ma jiro	لا يوجد جدول
+Next scheduled backup	Kaydka xiga ee la qorsheeyay	النسخة المجدولة التالية
+Manual backups kept	Kaydka gacmeed ee la hayo	النسخ اليدوية المحفوظة
+days	maalmood	أيام
+Most recent restore	Soo celintii ugu dambeysay	أحدث استعادة
+Restore Management	Maaraynta Soo Celinta	إدارة الاستعادة
+Started	La bilaabay	بدأت
+{zoned} by {v2}	{zoned} waxaa sameeyay {v2}	{zoned} بواسطة {v2}
+No restore has been made. Rehearse one on a staged branch (Restore Management) so the procedure is known before it is needed.	Soo celin lama samayn. Ku tababar mid laan la diyaariyay (Maaraynta Soo Celinta) si habka loo ogaado ka hor inta aan loo baahan.	لم تُجرَ أي استعادة. تدرّب على واحدة في فرع مجهّز (إدارة الاستعادة) لمعرفة الإجراء قبل الحاجة إليه.
+Backup created.	Kaydka waa la sameeyay.	تم إنشاء النسخة.
+Backup started. Neon is creating the snapshot; its status updates here.	Kaydku wuu bilaabmay. Neon ayaa sameynaya sawirka; xaaladdiisu halkan ayay ku cusboonaysiinaysaa.	بدأ النسخ الاحتياطي. تنشئ Neon اللقطة؛ وتُحدَّث حالتها هنا.
+A backup operation is already running. Wait until it finishes.	Hawl kayd ah ayaa horey u socota. Sug ilaa ay dhammaato.	عملية نسخ احتياطي قيد التشغيل بالفعل. انتظر حتى تنتهي.
+Create Backup Now	Samee Kayd Hadda	إنشاء نسخة الآن
+Create a backup now?	Ma samaynaysaa kayd hadda?	إنشاء نسخة احتياطية الآن؟
+A Neon snapshot of the whole platform database is taken now.	Sawir-kayd Neon ah oo xogta madalka oo dhan ah ayaa hadda la qaadayaa.	تُلتقط الآن لقطة Neon لقاعدة بيانات المنصة كاملة.
+Starting backup…	Kaydka ayaa la bilaabayaa…	جارٍ بدء النسخ الاحتياطي…
+Create backup	Samee kayd	إنشاء نسخة
+Users can keep working: the snapshot does not stop or slow the platform noticeably.	Isticmaalayaashu way sii shaqayn karaan: sawirku ma joojiyo mana gaabiyo madalka si muuqata.	يمكن للمستخدمين مواصلة العمل: لا توقف اللقطة المنصة ولا تبطئها بشكل ملحوظ.
+It is kept {manualRetentionDays} days, then Neon deletes it, unless you protect it in Backup History.	Waxaa la hayaa {manualRetentionDays} maalmood, kadib Neon ayaa tirtiraya, haddii aadan ku ilaalin Taariikhda Kaydka.	تُحفظ {manualRetentionDays} يومًا، ثم تحذفها Neon، ما لم تحمها في سجل النسخ.
+It stays inside the Neon project (not an off-site copy) and cannot be downloaded.	Wuxuu ku jiraa gudaha mashruuca Neon (ma aha nuqul meel kale yaal) lamana soo dejin karo.	تبقى داخل مشروع Neon (ليست نسخة خارجية) ولا يمكن تنزيلها.
+Backup Configuration	Dejinta Kaydka	إعدادات النسخ الاحتياطي
+Storage Configuration	Dejinta Kaydinta	إعدادات التخزين
+Loading backups…	Kaydadka ayaa la soo rarayaa…	جارٍ تحميل النسخ الاحتياطية…
+Data & Backup could not be loaded	Xogta & Kaydka lama soo rari karin	تعذّر تحميل البيانات والنسخ الاحتياطي
+Only a Super Admin can manage backups.	Maamulaha sare oo keliya ayaa maarayn kara kaydadka.	يمكن للمشرف العام فقط إدارة النسخ الاحتياطية.
+Data & Backup sections	Qaybaha Xogta & Kaydka	أقسام البيانات والنسخ الاحتياطي
+Neon restores the backup onto a new, separate branch. Production is not touched.	Neon wuxuu kaydka ku soo celiyaa laan cusub oo gooni ah. Nidaamka shaqaynaya lama taabto.	تستعيد Neon النسخة إلى فرع جديد منفصل. لا يُمَس الإنتاج.
+EduTrack reads the staged database: it opens, has the application’s tables and migrations, and an active Super Admin. Row counts are shown next to production’s.	EduTrack wuxuu akhriyaa xogta la diyaariyay: way furantaa, waxay leedahay shaxaha iyo guuritaannada app-ka, iyo maamule sare oo firfircoon. Tirada safafka waxaa lagu muujiyaa kuwa nidaamka shaqaynaya agtooda.	يقرأ EduTrack قاعدة البيانات المجهّزة: تُفتح، وتحتوي جداول التطبيق وترحيلاته، ومشرفًا عامًا نشطًا. تُعرض أعداد الصفوف بجانب أعداد الإنتاج.
+Discard the staged branch, or replace production with it after typing a confirmation. The current database is kept as a Neon branch (recovery point) so the switch can be undone.	Iska tuur laanta la diyaariyay, ama ku beddel nidaamka shaqaynaya kadib markaad qorto xaqiijin. Xogta hadda waxaa loo hayaa laan Neon ah (barta soo kabashada) si beddelka dib loogu celin karo.	تجاهل الفرع المجهّز، أو استبدل به الإنتاج بعد كتابة تأكيد. تُحفظ قاعدة البيانات الحالية كفرع Neon (نقطة استرداد) ليمكن التراجع عن التبديل.
+Row counts	Tirada safafka	أعداد الصفوف
+Table	Shax	الجدول
+In the backup	Kaydka gudihiisa	في النسخة
+In production now	Nidaamka shaqaynaya hadda	في الإنتاج الآن
+Restore staged on a separate branch. Production is unchanged. The check runs next; this page updates by itself.	Soo celinta waxaa lagu diyaariyay laan gooni ah. Nidaamka shaqaynaya isma beddelin. Hubintu way xigtaa; boggani si toos ah ayuu isu cusboonaysiinayaa.	جُهّزت الاستعادة على فرع منفصل. الإنتاج دون تغيير. يجري الفحص تاليًا؛ وتتحدث هذه الصفحة تلقائيًا.
+A restore is already in progress. Finish or discard it first.	Soo celin ayaa horey u socota. Marka hore dhammee ama iska tuur.	استعادة قيد التنفيذ بالفعل. أنهِها أو تجاهلها أولًا.
+Staged restore discarded. The staged branch was deleted; production was not changed.	Soo celinta la diyaariyay waa la iska tuuray. Laanta la diyaariyay waa la tirtiray; nidaamka shaqaynaya lama beddelin.	تم تجاهل الاستعادة المجهّزة. حُذف الفرع المجهّز؛ ولم يتغير الإنتاج.
+Production was restored. The previous database is kept as the Neon branch {recoveryPoint}.{v2} You may be signed out if your session is newer than the backup.	Nidaamka shaqaynaya waa la soo celiyay. Xogtii hore waxaa loo hayaa laanta Neon {recoveryPoint}.{v2} Waa lagaa saari karaa haddii fadhigaagu ka cusub yahay kaydka.	تمت استعادة الإنتاج. تُحفظ قاعدة البيانات السابقة كفرع Neon {recoveryPoint}.{v2} قد يُسجَّل خروجك إذا كانت جلستك أحدث من النسخة.
+The restore did not complete: {v1}.	Soo celintu ma dhammaystirmin: {v1}.	لم تكتمل الاستعادة: {v1}.
+How a restore works	Sida soo celintu u shaqayso	كيف تعمل الاستعادة
+Production is never overwritten without a separate check and an explicit confirmation.	Nidaamka shaqaynaya weligiis lama beddelo hubin gooni ah iyo xaqiijin cad la'aantood.	لا يُستبدل الإنتاج أبدًا دون فحص منفصل وتأكيد صريح.
+Restore in progress	Soo celin socota	استعادة قيد التنفيذ
+Backup {snapshotId} · staged branch {v2} · started {formatDateTime} by {v4}	Kaydka {snapshotId} · laanta la diyaariyay {v2} · la bilaabay {formatDateTime} waxaa bilaabay {v4}	النسخة {snapshotId} · الفرع المجهّز {v2} · بدأت {formatDateTime} بواسطة {v4}
+Step:	Tallaabo:	الخطوة:
+staging	diyaarinta	التجهيز
+The backup is older than the application's database schema	Kaydku wuu ka da' weyn yahay qaabka xogta app-ka	النسخة أقدم من مخطط قاعدة بيانات التطبيق
+{length} migration(s) are missing in the backup (	{length} guurid ayaa ka maqan kaydka (	{length} ترحيل(ات) مفقودة في النسخة (
+). After a production restore they must be applied at once (prisma migrate deploy), or the application will fail.	). Kadib soo celinta nidaamka shaqaynaya waa in isla markiiba la fuliyaa (prisma migrate deploy), haddii kale app-ku wuu fashilmayaa.	). بعد استعادة الإنتاج يجب تطبيقها فورًا (prisma migrate deploy)، وإلا فسيفشل التطبيق.
+Discard staged restore	Iska tuur soo celinta la diyaariyay	تجاهل الاستعادة المجهّزة
+Restore production…	Soo celi nidaamka shaqaynaya…	استعادة الإنتاج…
+Stage a restore	Diyaari soo celin	تجهيز استعادة
+The backup is restored onto a separate branch first. Production is not changed in this step.	Kaydka marka hore waxaa lagu soo celiyaa laan gooni ah. Nidaamka shaqaynaya laguma beddelo tallaabadan.	تُستعاد النسخة إلى فرع منفصل أولًا. لا يتغير الإنتاج في هذه الخطوة.
+Backup date	Taariikhda kaydka	تاريخ النسخة
+· full database	· xogta oo dhan	· قاعدة البيانات كاملة
+What staging does	Waxa diyaarintu samayso	ما الذي يفعله التجهيز
+Neon creates a new branch with the data as it was at that time, and EduTrack checks it. It uses Neon resources (a branch and briefly a compute) until you discard it or restore production from it.	Neon wuxuu sameeyaa laan cusub oo xogtu sidii ay ahayd waqtigaas tahay, EduTrack-na wuu hubiyaa. Wuxuu isticmaalaa kheyraadka Neon (laan iyo xisaabin gaaban) ilaa aad iska tuurto ama ka soo celiso nidaamka shaqaynaya.	تنشئ Neon فرعًا جديدًا بالبيانات كما كانت في ذلك الوقت، ويتحقق منه EduTrack. يستخدم موارد Neon (فرعًا وحوسبة لفترة وجيزة) حتى تتجاهله أو تستعيد الإنتاج منه.
+I understand that staging does not change production, and that restoring production later replaces all data with this backup's.	Waan fahmay in diyaarintu aysan beddelin nidaamka shaqaynaya, iyo in soo celinta nidaamka shaqaynaya goor dambe ay xogta oo dhan ku beddesho tan kaydkan.	أفهم أن التجهيز لا يغيّر الإنتاج، وأن استعادة الإنتاج لاحقًا تستبدل كل البيانات ببيانات هذه النسخة.
+Stage restore	Diyaari soo celinta	تجهيز الاستعادة
+No restore is in progress. To restore, open Backup History and choose Restore in a backup’s actions menu.	Soo celin ma socoto. Si aad u soo celiso, fur Taariikhda Kaydka oo dooro Soo celi liiska ficillada kayd.	لا توجد استعادة قيد التنفيذ. للاستعادة، افتح سجل النسخ واختر «استعادة» من قائمة إجراءات النسخة.
+Open Backup History	Fur Taariikhda Kaydka	فتح سجل النسخ الاحتياطي
+Recent restores	Soo celintii dhowaan	الاستعادات الأخيرة
+By	Waxaa sameeyay	بواسطة
+Recovery point / error	Barta soo kabashada / qalad	نقطة الاسترداد / الخطأ
+No restores yet.	Weli soo celin ma jirto.	لا توجد استعادات بعد.
+Discard the staged restore?	Ma iska tuuraysaa soo celinta la diyaariyay?	تجاهل الاستعادة المجهّزة؟
+The staged branch is deleted. Production is not changed.	Laanta la diyaariyay waa la tirtirayaa. Nidaamka shaqaynaya lama beddelo.	يُحذف الفرع المجهّز. لا يتغير الإنتاج.
+Discarding…	Waa la iska tuurayaa…	جارٍ التجاهل…
+Keep it	Hayso	الإبقاء عليها
+Discard	Iska tuur	تجاهل
+You can stage the same backup again later.	Goor dambe mar kale ayaad diyaarin kartaa kaydka isku midka ah.	يمكنك تجهيز النسخة نفسها مرة أخرى لاحقًا.
+Replace production with this backup?	Ma ku beddelaysaa nidaamka shaqaynaya kaydkan?	استبدال الإنتاج بهذه النسخة؟
+Backup {snapshotId}	Kaydka {snapshotId}	النسخة {snapshotId}
+Restoring production… this can take up to two minutes	Nidaamka shaqaynaya ayaa la soo celinayaa… tani waxay qaadan kartaa ilaa laba daqiiqo	جارٍ استعادة الإنتاج… قد يستغرق ذلك حتى دقيقتين
+Restore production	Soo celi nidaamka shaqaynaya	استعادة الإنتاج
+This replaces all production data	Tani waxay beddelaysaa dhammaan xogta nidaamka shaqaynaya	سيستبدل هذا كل بيانات الإنتاج
+Every school, account, schedule, attendance record and setting returns to the backup's state. Everything recorded after the backup disappears from production.	Dugsi kasta, akoon, jadwal, diiwaan imaansho iyo dejin waxay ku noqonayaan xaaladda kaydka. Wax kasta oo la diiwaangeliyay kaydka kadib waa ka baaba'ayaan nidaamka shaqaynaya.	تعود كل مدرسة وحساب وجدول وسجل حضور وإعداد إلى حالة النسخة. يختفي من الإنتاج كل ما سُجّل بعد النسخة.
+Users and devices signed in after the backup are signed out; the Staff app uploads its waiting attendance again.	Isticmaalayaasha iyo qalabka soo galay kaydka kadib waa laga saarayaa; app-ka shaqaalaha wuxuu mar kale dirayaa imaanshihiisa sugaya.	يُسجَّل خروج المستخدمين والأجهزة التي سجّلت الدخول بعد النسخة؛ ويعيد تطبيق الموظفين رفع الحضور المنتظر.
+The platform is unavailable for a few seconds while Neon switches the database.	Madalku dhowr ilbiriqsi lama heli karo inta Neon beddelayo xogta.	تكون المنصة غير متاحة لبضع ثوانٍ أثناء تبديل Neon لقاعدة البيانات.
+The current database is kept as a Neon branch (recovery point) so this can be undone with the recovery procedure.	Xogta hadda waxaa loo hayaa laan Neon ah (barta soo kabashada) si tan dib loogu celin karo habka soo kabashada.	تُحفظ قاعدة البيانات الحالية كفرع Neon (نقطة استرداد) ليمكن التراجع عن ذلك بإجراء الاسترداد.
+I will apply the {length} missing migration(s) immediately after the restore.	Waxaan isla markiiba fulin doonaa {length}-ka guurid ee maqan soo celinta kadib.	سأطبّق الترحيلات المفقودة ({length}) فور الاستعادة.
+Type {PRODUCTION_CONFIRMATION} to confirm	Qor {PRODUCTION_CONFIRMATION} si aad u xaqiijiso	اكتب {PRODUCTION_CONFIRMATION} للتأكيد
+Backup provider	Bixiyaha kaydka	مزوّد النسخ الاحتياطي
+Backups are Neon snapshots of the platform database branch.	Kaydadku waa sawir-kaydad Neon ah oo laanta xogta madalka ah.	النسخ الاحتياطية لقطات Neon لفرع قاعدة بيانات المنصة.
+Provider	Bixiye	المزوّد
+Neon (managed PostgreSQL)	Neon (PostgreSQL la maareeyo)	Neon (PostgreSQL مُدار)
+Configured	La dejiyay	مُعدّ
+Not configured	Lama dejin	غير مُعدّ
+Neon project	Mashruuca Neon	مشروع Neon
+Not set (NEON_PROJECT_ID)	Lama dejin (NEON_PROJECT_ID)	غير مضبوط (NEON_PROJECT_ID)
+Database branch	Laanta xogta	فرع قاعدة البيانات
+NEON_BRANCH_ID (out of date)	NEON_BRANCH_ID (wuu duugoobay)	NEON_BRANCH_ID (قديم)
+API key	Furaha API	مفتاح API
+Set on the server (hidden)	Waxaa lagu dejiyay server-ka (qarsoon)	مضبوط على الخادم (مخفي)
+Not set (NEON_API_KEY)	Lama dejin (NEON_API_KEY)	غير مضبوط (NEON_API_KEY)
+Where backups are stored	Halka kaydadka lagu kaydiyo	مكان تخزين النسخ
+Inside the Neon project, in the same region (encrypted at rest by Neon)	Gudaha mashruuca Neon, isla gobolka (Neon ayaa sir ku qariya marka la kaydiyo)	داخل مشروع Neon، في المنطقة نفسها (مشفّرة أثناء التخزين بواسطة Neon)
+Not available: snapshots cannot be exported as files	Lama heli karo: sawir-kaydadka looma dhoofin karo fayl ahaan	غير متاح: لا يمكن تصدير اللقطات كملفات
+To configure	Si loo dejiyo	للإعداد
+In the Neon console: Project settings → API keys → create a project-scoped API key.	Console-ka Neon: Dejinta mashruuca → Furayaasha API → samee furaha API ee mashruuca.	في لوحة Neon: إعدادات المشروع ← مفاتيح API ← أنشئ مفتاح API خاصًا بالمشروع.
+Copy the project id (Settings → General) and the production branch id (Branches → production → id, br-…).	Koobiyee aqoonsiga mashruuca (Dejinta → Guud) iyo aqoonsiga laanta nidaamka shaqaynaya (Laamaha → production → id, br-…).	انسخ معرّف المشروع (الإعدادات ← عام) ومعرّف فرع الإنتاج (الفروع ← production ← id، br-…).
+In Vercel (API project) → Settings → Environment Variables, add NEON_API_KEY and NEON_PROJECT_ID (and NEON_BRANCH_ID, which is checked) for Production, then redeploy.	Vercel (mashruuca API) → Dejinta → Doorsoomayaasha Deegaanka, ku dar NEON_API_KEY iyo NEON_PROJECT_ID (iyo NEON_BRANCH_ID, oo la hubiyo) Production-ka, kadibna dib u daabac.	في Vercel (مشروع API) ← الإعدادات ← متغيرات البيئة، أضف NEON_API_KEY وNEON_PROJECT_ID (وNEON_BRANCH_ID الذي يُتحقق منه) للإنتاج، ثم أعد النشر.
+Never paste the key into chat, Git or this page. Full steps: docs/data-backup/environment-configuration.md.	Weligaa furaha ha ku dhejin wadahadal, Git ama boggan. Tallaabooyinka oo dhan: docs/data-backup/environment-configuration.md.	لا تلصق المفتاح أبدًا في محادثة أو Git أو هذه الصفحة. الخطوات الكاملة: docs/data-backup/environment-configuration.md.
+What backups cover	Waxa kaydadku daboolaan	ما تغطيه النسخ الاحتياطية
+A database backup is not a complete platform recovery.	Kaydka xogtu ma aha soo kabasho dhammaystiran oo madalka ah.	النسخة الاحتياطية لقاعدة البيانات ليست استردادًا كاملًا للمنصة.
+Covered	La daboolay	مشمول
+Not covered	Lama daboolin	غير مشمول
+Off-site copies	Nuqullo meel kale yaal	نسخ خارجية
+Snapshots protect against mistakes and data damage, not against losing the Neon project or account. An encrypted off-site export (pg_dump from a scheduled runner to separate storage) is the recommended next step; see docs/data-backup/backup-architecture.md.	Sawir-kaydadku waxay ka ilaaliyaan khaladaadka iyo burburka xogta, ma aha luminta mashruuca ama akoonka Neon. Dhoofin sir ah oo meel kale yaal (pg_dump oo laga wado jadwal ilaa kayd gooni ah) waa tallaabada xigta ee lagu taliyay; eeg docs/data-backup/backup-architecture.md.	تحمي اللقطات من الأخطاء وتلف البيانات، لا من فقدان مشروع Neon أو الحساب. التصدير الخارجي المشفّر (pg_dump من مشغّل مجدول إلى تخزين منفصل) هو الخطوة التالية الموصى بها؛ راجع docs/data-backup/backup-architecture.md.
+Restoring	Waa la soo celinayaa	جارٍ الاستعادة
+Restoring (staged)	Waa la soo celinayaa (la diyaariyay)	جارٍ الاستعادة (مجهّزة)
+Checked, awaiting decision	La hubiyay, sugaya go'aan	تم الفحص، بانتظار القرار
+Production restored	Nidaamka shaqaynaya waa la soo celiyay	تمت استعادة الإنتاج
+Discarded	La iska tuuray	مُتجاهلة
+Manual	Gacmeed	يدوية
+Before restore	Ka hor soo celinta	قبل الاستعادة
+All types	Dhammaan noocyada	كل الأنواع
+Not reported	Lama sheegin	لم يُبلَّغ عنه
+Daily	Maalin kasta	يوميًا
+Weekly	Toddobaad kasta	أسبوعيًا
+Monthly	Bil kasta	شهريًا
+Day {v1}	Maalinta {v1}	اليوم {v1}
+Enter 1 to 35 days (Neon keeps scheduled backups at most 35 days).	Geli 1 ilaa 35 maalmood (Neon wuxuu hayaa kaydadka la qorsheeyay ugu badnaan 35 maalmood).	أدخل من 1 إلى 35 يومًا (تحتفظ Neon بالنسخ المجدولة 35 يومًا على الأكثر).
+Enter 1 to 365 days.	Geli 1 ilaa 365 maalmood.	أدخل من 1 إلى 365 يومًا.
+Scheduled backups will be kept {retentionDays} days instead of {retentionDays2}: Neon may remove scheduled backups older than that, and you can restore less far back.	Kaydadka la qorsheeyay waxaa la hayn doonaa {retentionDays} maalmood halkii {retentionDays2}: Neon wuxuu tirtiri karaa kaydadka ka da'da weyn, waxaadna dib ugu noqon kartaa wakhti ka yar.	ستُحفظ النسخ المجدولة {retentionDays} يومًا بدلًا من {retentionDays2}: قد تحذف Neon النسخ الأقدم من ذلك، وستتمكن من الاستعادة لفترة أقصر.
+New manual backups will expire after {manualRetentionDays} days. Existing manual backups keep the expiry they were created with.	Kaydadka gacmeed ee cusub waxay dhacayaan {manualRetentionDays} maalmood kadib. Kaydadka gacmeed ee jira waxay haysanayaan dhicitaankii lagu sameeyay.	ستنتهي النسخ اليدوية الجديدة بعد {manualRetentionDays} يومًا. تحتفظ النسخ اليدوية الحالية بتاريخ انتهائها الأصلي.
+Keeping backups longer uses more Neon storage, which Neon bills.	Haynta kaydadka muddo dheer waxay isticmaashaa kayd badan oo Neon ah, oo Neon lacag ku qaato.	الاحتفاظ بالنسخ لفترة أطول يستهلك مساحة أكبر في Neon، وتفرض Neon رسومًا عليها.
+Phones used for the EduTrack mobile app: at most {v1} per person. {v2}	Taleefannada loo isticmaalo app-ka taleefanka EduTrack: ugu badnaan {v1} qofkiiba. {v2}	الهواتف المستخدمة لتطبيق EduTrack للهاتف: {v1} كحد أقصى لكل شخص. {v2}
+These accounts already use three phones and asked to use one more.	Akoonnadani horey ayay u isticmaalaan saddex taleefan waxayna codsadeen mid kale.	تستخدم هذه الحسابات ثلاثة هواتف بالفعل وطلبت استخدام هاتف إضافي.
+Person	Qof	الشخص
+Asked	La codsaday	تاريخ الطلب
+Registered phones	Taleefannada la diiwaangeliyay	الهواتف المسجّلة
+A phone is registered the first time someone signs in on it with the mobile app.	Taleefan waxaa la diiwaangeliyaa marka ugu horreysa ee qof ku soo galo app-ka taleefanka.	يُسجَّل الهاتف أول مرة يسجّل فيها شخص الدخول عليه بتطبيق الهاتف.
+Last active	Markii ugu dambeysay ee la isticmaalay	آخر نشاط
+No registered phones	Taleefan la diiwaangeliyay ma jiro	لا توجد هواتف مسجّلة
+Phones appear after their first sign-in in the mobile app.	Taleefannada waxay muuqdaan kadib soo gelitaankooda koowaad ee app-ka taleefanka.	تظهر الهواتف بعد أول تسجيل دخول في تطبيق الهاتف.
+Approve another phone for {v1}?	Ma u oggolaanaysaa taleefan kale {v1}?	الموافقة على هاتف إضافي لـ {v1}؟
+Refuse this phone for {v1}?	Ma diidaysaa taleefankan {v1}?	رفض هذا الهاتف لـ {v1}؟
+The phone is registered the next time they sign in on it.	Taleefanka waxaa la diiwaangelinayaa marka xigta ee ay ku soo galaan.	يُسجَّل الهاتف في المرة التالية التي يسجّلون فيها الدخول عليه.
+They keep using their registered phones.	Waxay sii isticmaalayaan taleefannadooda la diiwaangeliyay.	يواصلون استخدام هواتفهم المسجّلة.
+The phone is signed out and blocked now. Everything EduTrack keeps on it, including records not yet uploaded, is deleted when it next connects. This cannot be cancelled.	Taleefanka hadda waa laga saarayaa waana la xirayaa. Wax kasta oo EduTrack ku hayo, oo ay ku jiraan diiwaannada aan weli la dirin, waa la tirtirayaa marka uu mar kale xirmo. Tan lama joojin karo.	يُسجَّل خروج الهاتف ويُحظر الآن. يُحذف كل ما يحفظه EduTrack عليه، بما في ذلك السجلات غير المرفوعة، عند اتصاله التالي. لا يمكن إلغاء ذلك.
+The phone is signed out now and cannot be used with this registration again.	Taleefanka hadda waa laga saarayaa mana isticmaali karo diiwaangelintan mar kale.	يُسجَّل خروج الهاتف الآن ولا يمكن استخدامه بهذا التسجيل مرة أخرى.
+Security history · {v1}	Taariikhda amniga · {v1}	سجل الأمان · {v1}
+No events recorded.	Dhacdo lama diiwaangelin.	لم تُسجَّل أحداث.
+Attendance of {name} saved.	Imaanshaha {name} waa la kaydiyay.	تم حفظ حضور {name}.
+Attendance in {name}	Imaanshaha {name}	الحضور في {name}
+{present} present · {late} late · {absent} absent · {excused} excused · {notTaken} not taken	{present} xadirey · {late} daahay · {absent} maqan · {excused} fasax · {notTaken} lama qaadin	{present} حاضر · {late} متأخر · {absent} غائب · {excused} بعذر · {notTaken} غير مسجّل
+Rest Present	Inta Kale Waa Xadirey	الباقون حاضرون
+Save	Kaydi	حفظ
+Seats and attendance in {name}	Kuraasta iyo imaanshaha {name}	المقاعد والحضور في {name}
+Seat	Kursi	المقعد
+Class · Paper	Fasal · Waraaq	الصف · الورقة
+by	waxaa sameeyay	بواسطة
+Attendance could not be loaded	Imaanshaha lama soo rari karin	تعذّر تحميل الحضور
+Loading seats…	Kuraasta ayaa la soo rarayaa…	جارٍ تحميل المقاعد…
+No seats	Kursi ma jiro	لا توجد مقاعد
+Nobody is seated in this session.	Cidna laguma fariisin fadhigan.	لم يُجلَس أحد في هذه الجلسة.
+Attendance is taken from the day of the session ({date}), by the room’s invigilators in the Staff app or here.	Imaanshaha waxaa la qaadaa laga bilaabo maalinta fadhiga ({date}), waxaana qaada ilaaliyayaasha qolka app-ka shaqaalaha ama halkan.	يُسجَّل الحضور ابتداءً من يوم الجلسة ({date})، بواسطة مراقبي القاعة في تطبيق الموظفين أو هنا.
+Examinations could not be loaded	Imtixaannada lama soo rari karin	تعذّر تحميل الامتحانات
+Loading examinations…	Imtixaannada ayaa la soo rarayaa…	جارٍ تحميل الامتحانات…
+Examinations are not switched on for your school	Imtixaannada looma shidin dugsigaaga	الامتحانات غير مفعّلة لمدرستك
+Examination timetables, marks, results and report cards become available once EduTrack support switches them on for your school.	Jadwallada imtixaanka, dhibcaha, natiijooyinka iyo shahaadooyinku waxay diyaar noqonayaan marka taageerada EduTrack u shido dugsigaaga.	تصبح جداول الامتحانات والدرجات والنتائج والشهادات متاحة بعد أن يفعّلها دعم EduTrack لمدرستك.
+Edit Examination	Wax ka beddel Imtixaanka	تعديل الامتحان
+New Examination	Imtixaan Cusub	امتحان جديد
+{name}: {startDate} to {endDate}.	{name}: {startDate} ilaa {endDate}.	{name}: من {startDate} إلى {endDate}.
+Create Draft	Samee Qabyo	إنشاء مسودة
+This examination is over: only its name and description can change.	Imtixaankani wuu dhammaaday: kaliya magaciisa iyo sharraxaaddiisa ayaa la beddeli karaa.	انتهى هذا الامتحان: يمكن تغيير اسمه ووصفه فقط.
+This examination has started: its type, period, branches, classes, first day and lessons setting stay as they are. Its last day can be moved (yesterday at the earliest).	Imtixaankani wuu bilaabmay: noociisa, xilligiisa, laamihiisa, fasalladiisa, maalintiisa koowaad iyo dejinta casharrada sidooda ayay ahaanayaan. Maalintiisa ugu dambeysa waa la dhaqaajin karaa (shalay ugu horreyn).	بدأ هذا الامتحان: يبقى نوعه وفترته وفروعه وصفوفه ويومه الأول وإعداد الحصص كما هي. يمكن تحريك يومه الأخير (الأمس كأقرب موعد).
+Examination type	Nooca imtixaanka	نوع الامتحان
+Choose a type	Dooro nooc	اختر نوعًا
+Period	Xilli	الفترة
+The whole year	Sanadka oo dhan	العام كاملًا
+Mid-Term – Term 1	Bartamaha Xilliga – Xilliga 1	منتصف الفصل – الفصل الأول
+Leave empty to use the type and period.	Bannaan ka dhig si aad u isticmaasho nooca iyo xilliga.	اتركه فارغًا لاستخدام النوع والفترة.
+Held in	Lagu qabtay	يُعقد في
+Every branch (school-wide)	Laan kasta (dugsiga oo dhan)	كل الفروع (على مستوى المدرسة)
+A branch examination stops lessons only in that branch.	Imtixaanka laantu wuxuu joojiyaa casharrada oo keliya laantaas.	امتحان الفرع يوقف الحصص في ذلك الفرع فقط.
+Stops normal lessons	Wuxuu joojiyaa casharrada caadiga ah	يوقف الحصص العادية
+On its days, the classes sitting it have no normal lessons (and no lesson attendance) in the branches holding it. Daily attendance goes on.	Maalmihiisa, fasallada gelaya cashar caadi ah (iyo imaansho cashar) kuma yeeshaan laamaha lagu qabanayo. Imaanshaha maalinlaha ahi wuu socdaa.	في أيامه، لا تحصل الصفوف الخاضعة له على حصص عادية (ولا حضور حصص) في الفروع التي تعقده. يستمر الحضور اليومي.
+Classes sitting it	Fasallada gelaya	الصفوف الخاضعة له
+Your school has no active classes yet.	Dugsigaagu weli ma laha fasallo firfircoon.	لا توجد صفوف نشطة في مدرستك بعد.
+Select all classes ({picked} of {length})	Dooro dhammaan fasallada ({picked} ka mid ah {length})	اختيار كل الصفوف ({picked} من {length})
+{curriculumSubjects} subject{v2} in its curriculum	{curriculumSubjects} maaddo{v2} manhajkiisa	{curriculumSubjects} مادة{v2} في منهجه
+No curriculum: add papers yourself	Manhaj ma jiro: adigu ku dar waraaqaha	لا يوجد منهج: أضف الأوراق بنفسك
+Each class gets a paper for every subject of its curriculum. You can change the papers afterwards.	Fasal kastaa wuxuu helayaa waraaq maaddo kasta oo manhajkiisa ah. Waad beddeli kartaa waraaqaha kadib.	يحصل كل صف على ورقة لكل مادة في منهجه. يمكنك تغيير الأوراق لاحقًا.
+Choose the class.	Dooro fasalka.	اختر الصف.
+Choose the subject.	Dooro maaddada.	اختر المادة.
+A whole number from 1 to {maxMarks}.	Tiro dhan oo u dhaxaysa 1 ilaa {maxMarks}.	عدد صحيح من 1 إلى {maxMarks}.

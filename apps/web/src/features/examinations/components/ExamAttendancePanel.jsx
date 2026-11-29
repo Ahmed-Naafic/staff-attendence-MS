@@ -5,7 +5,8 @@ import { requestFailure } from '../../../hooks/useDialogForm.js';
 import { useApiData } from '../../../hooks/useApiData.js';
 import { saveSessionAttendance, loadSessionAttendance } from '../data/examApi.js';
 import { ATTENDANCE_OPTIONS } from '../utils/examRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const TONE = { present: 'success', late: 'warning', absent: 'error', excused: 'info' };
 
 /** One room: its seats with each student's attendance, editable from the day of the session. */
@@ -21,7 +22,7 @@ function RoomAttendance({ role, examId, sessionId, room, canEdit, onSaved }) {
     try {
       await saveSessionAttendance(role, examId, sessionId, { room: room.room.id, marks: dirty.map(([student, status]) => ({ student, status })) });
       setChanges({});
-      onSaved(`Attendance of ${room.room.name} saved.`);
+      onSaved(t('Attendance of {name} saved.', { name: room.room.name }));
     } catch (e) {
       setError(requestFailure(e));
     } finally {
@@ -30,35 +31,35 @@ function RoomAttendance({ role, examId, sessionId, room, canEdit, onSaved }) {
   };
   const s = room.summary;
   return (
-    <Card as="section" aria-label={`Attendance in ${room.room.name}`} className="overflow-hidden">
+    <Card as="section" aria-label={t('Attendance in {name}', { name: room.room.name })} className="overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div>
           <h3 className="text-card-title text-fg">{room.room.name}</h3>
           <p className="text-caption text-fg-muted">
-            {s.present} present · {s.late} late · {s.absent} absent · {s.excused} excused · {s.notTaken} not taken
+           {t('{present} present · {late} late · {absent} absent · {excused} excused · {notTaken} not taken', { present: s.present, late: s.late, absent: s.absent, excused: s.excused, notTaken: s.notTaken })}
             {room.invigilators.length ? ` · ${room.invigilators.map((i) => i.name).join(', ')}` : ''}
           </p>
         </div>
         {canEdit && (
           <div className="flex gap-2">
             <Button size="sm" variant="outline" onClick={() => setChanges(Object.fromEntries(room.seats.filter((x) => !x.attendance && !changes[x.student.id]).map((x) => [x.student.id, 'present']).concat(Object.entries(changes))))}>
-              Rest Present
+             {t('Rest Present')}
             </Button>
             <Button size="sm" loading={saving} disabled={!dirty.length} onClick={save}>
-              Save{dirty.length ? ` (${dirty.length})` : ''}
+             {t('Save')}{dirty.length ? ` (${dirty.length})` : ''}
             </Button>
           </div>
         )}
       </div>
       {error && <Alert variant="error" className="m-3">{error}</Alert>}
       <div className="overflow-x-auto">
-        <Table caption={`Seats and attendance in ${room.room.name}`}>
+        <Table caption={t('Seats and attendance in {name}', { name: room.room.name })}>
           <TableHead>
             <TableRow interactive={false}>
-              <TableHeaderCell>Seat</TableHeaderCell>
-              <TableHeaderCell>Student</TableHeaderCell>
-              <TableHeaderCell>Class · Paper</TableHeaderCell>
-              <TableHeaderCell>Attendance</TableHeaderCell>
+              <TableHeaderCell>{t('Seat')}</TableHeaderCell>
+              <TableHeaderCell>{t('Student')}</TableHeaderCell>
+              <TableHeaderCell>{t('Class · Paper')}</TableHeaderCell>
+              <TableHeaderCell>{t('Attendance')}</TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -76,7 +77,7 @@ function RoomAttendance({ role, examId, sessionId, room, canEdit, onSaved }) {
                 <TableCell>
                   {canEdit ? (
                     <Select
-                      label={`Attendance of ${seat.student.name}`}
+                      label={t('Attendance of {name}', { name: seat.student.name })}
                       hideLabel
                       size="sm"
                       options={ATTENDANCE_OPTIONS.filter((o) => o.value || !seat.attendance)}
@@ -86,9 +87,9 @@ function RoomAttendance({ role, examId, sessionId, room, canEdit, onSaved }) {
                   ) : seat.attendance ? (
                     <Badge variant={TONE[seat.attendance]}>{ATTENDANCE_OPTIONS.find((o) => o.value === seat.attendance)?.label}</Badge>
                   ) : (
-                    <span className="text-fg-muted">Not taken</span>
+                    <span className="text-fg-muted">{t('Not taken')}</span>
                   )}
-                  {seat.markedBy && <span className="block text-caption text-fg-muted">by {seat.markedBy}</span>}
+                  {seat.markedBy && <span className="block text-caption text-fg-muted">{t('by')} {seat.markedBy}</span>}
                 </TableCell>
               </TableRow>
             ))}
@@ -103,12 +104,12 @@ function RoomAttendance({ role, examId, sessionId, room, canEdit, onSaved }) {
 export function ExamAttendancePanel({ role, examId, sessionId, onNotice }) {
   const [version, setVersion] = useState(0);
   const data = useApiData(() => loadSessionAttendance(role, examId, sessionId), `exam-att|${examId}|${sessionId}|${version}`);
-  if (data.status === 'error' && !data.data) return <ErrorState title="Attendance could not be loaded" description="Check your connection and try again." onRetry={data.retry} />;
-  if (!data.data) return <LoadingState label="Loading seats…" />;
-  if (!data.data.rooms.length) return <EmptyState icon={DoorOpen} title="No seats" description="Nobody is seated in this session." />;
+  if (data.status === 'error' && !data.data) return <ErrorState title={t('Attendance could not be loaded')} description={t('Check your connection and try again.')} onRetry={data.retry} />;
+  if (!data.data) return <LoadingState label={t('Loading seats…')} />;
+  if (!data.data.rooms.length) return <EmptyState icon={DoorOpen} title={t('No seats')} description={t('Nobody is seated in this session.')} />;
   return (
     <div className="flex flex-col gap-4">
-      {!data.data.canEdit && <Alert variant="info">Attendance is taken from the day of the session ({data.data.session.date}), by the room’s invigilators in the Staff app or here.</Alert>}
+      {!data.data.canEdit && <Alert variant="info">{t('Attendance is taken from the day of the session ({date}), by the room’s invigilators in the Staff app or here.', { date: data.data.session.date })}</Alert>}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {data.data.rooms.map((room) => (
           <RoomAttendance

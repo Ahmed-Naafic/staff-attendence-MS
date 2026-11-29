@@ -1,0 +1,301 @@
+# English	Somali	Arabic — batch 18: student attendance, students, promotion, teaching.
+EduTrack default	Caadiga EduTrack	افتراضي EduTrack
+Settings saved. They apply to attendance opened from now on.	Dejinta waa la kaydiyay. Waxay khusaysaa imaanshaha hadda laga bilaabo la furo.	تم حفظ الإعدادات. تنطبق على الحضور الذي يُفتح من الآن.
+The settings could not be saved.	Dejinta lama kaydin karin.	تعذّر حفظ الإعدادات.
+School setting	Dejinta dugsiga	إعداد المدرسة
+Manager attendance	Imaanshaha maamulayaasha	حضور المديرين
+Taken by the branch Managers for each section.	Waxaa qaada maamulayaasha laanta qayb kasta.	يسجّله مديرو الفرع لكل شعبة.
+Teacher lesson attendance	Imaanshaha casharka macallimiinta	حضور الحصص للمعلمين
+Used when teachers take attendance in their lessons on the mobile app.	Waxaa la isticmaalaa marka macallimiintu imaanshaha ku qaadaan casharradooda app-ka mobilka.	يُستخدم عندما يسجّل المعلمون الحضور في حصصهم عبر تطبيق الجوال.
+Reminders when attendance is not taken. Each person can also turn student attendance notifications off for themselves.	Xasuusin marka imaanshaha la qaadin. Qof kastaa sidoo kale wuu iska demin karaa ogeysiisyada imaanshaha ardayda.	تذكيرات عند عدم تسجيل الحضور. يمكن لكل شخص أيضًا إيقاف إشعارات حضور الطلاب لنفسه.
+Your school’s student attendance rules, and which of them each branch’s Manager may change.	Xeerarka imaanshaha ardayda ee dugsigaaga, iyo kuwa maamulaha laan kastaa beddeli karo.	قواعد حضور الطلاب في مدرستك، وأيها يمكن لمدير كل فرع تغييره.
+Your branch’s student attendance rules. Your School Owner decides which ones you may change.	Xeerarka imaanshaha ardayda ee laantaada. Milkiilaha dugsigaaga ayaa go'aamiya kuwa aad beddeli karto.	قواعد حضور الطلاب في فرعك. يقرر مالك مدرستك أيها يمكنك تغييره.
+Your School Owner sets every rule for all branches. They are shown here for reference.	Milkiilaha dugsigaaga ayaa dejiya xeer kasta dhammaan laamaha. Halkan waxaa loogu muujiyay tixraac ahaan.	يحدد مالك مدرستك كل القواعد لجميع الفروع. تُعرض هنا للرجوع إليها.
+See what applies in a branch	Eeg waxa ka dhaqan gala laan	عرض ما ينطبق في فرع
+The school	Dugsiga	المدرسة
+Applies:	Wuxuu khuseeyaa:	ينطبق:
+Branch Managers may change this	Maamulayaasha laamuhu way beddeli karaan tan	يمكن لمديري الفروع تغيير هذا
+Use the {v1} ({showValue})	Isticmaal {v1} ({showValue})	استخدام {v1} ({showValue})
+Set by your School Owner.	Waxaa dejiyay milkiilaha dugsigaaga.	حدّده مالك مدرستك.
+Save settings	Kaydi dejinta	حفظ الإعدادات
+School settings last changed by {updatedBy}, {formatDateTime}. 	Dejinta dugsiga waxaa ugu dambeyntii beddelay {updatedBy}, {formatDateTime}. 	آخر تغيير لإعدادات المدرسة بواسطة {updatedBy}، {formatDateTime}.
+{name}: last changed by {updatedBy}, {formatDateTime}.	{name}: waxaa ugu dambeyntii beddelay {updatedBy}, {formatDateTime}.	{name}: آخر تغيير بواسطة {updatedBy}، {formatDateTime}.
+The attendance could not be opened. Try again.	Imaanshaha lama furi karin. Isku day mar kale.	تعذّر فتح الحضور. حاول مرة أخرى.
+Each section’s attendance by day, taken by the branch Managers before and after the main break (or once a day).	Imaanshaha qayb kasta maalin kasta, oo ay qaadaan maamulayaasha laantu ka hor iyo kadib nasashada weyn (ama maalintii hal mar).	حضور كل شعبة يوميًا، يسجّله مديرو الفرع قبل الاستراحة الرئيسية وبعدها (أو مرة يوميًا).
+Take each section’s attendance before and after the main break (or once a day). Unmarked students are never counted absent.	Qaado imaanshaha qayb kasta ka hor iyo kadib nasashada weyn (ama maalintii hal mar). Ardayda aan la calaamadin weligood maqan looma tiriyo.	سجّل حضور كل شعبة قبل الاستراحة الرئيسية وبعدها (أو مرة يوميًا). لا يُحتسب الطلاب غير المسجّلين غائبين أبدًا.
+Excuses	Fasaxyada	الأعذار
+Day and filters	Maalinta iyo shaandhooyinka	اليوم والمرشحات
+Previous day	Maalintii hore	اليوم السابق
+Next day	Maalinta xigta	اليوم التالي
+The day in numbers	Maalinta tirooyin ahaan	اليوم بالأرقام
+Complete	Dhammaystiran	مكتمل
+Missing (past due)	Maqan (waqtigii wuu dhaafay)	ناقص (متأخر)
+Student attendance on {formatFullDay}	Imaanshaha ardayda {formatFullDay}	حضور الطلاب في {formatFullDay}
+No sections on this day	Qayb ma jirto maalintan	لا توجد شعب في هذا اليوم
+Sections of the academic year covering this day appear here.	Qaybaha sanad dugsiyeedka ee daboola maalintan halkan ayay ka muuqdaan.	تظهر هنا شعب العام الدراسي الذي يشمل هذا اليوم.
+Extra school day:	Maalin dugsi oo dheeraad ah:	يوم دراسي إضافي:
+No school:	Dugsi ma jiro:	لا دراسة:
+Review	Dib u eeg	مراجعة
+Lessons: {length} of {length3} taken	Casharrada: {length} ka mid ah {length3} ayaa la qaaday	الحصص: سُجّل {length} من {length3}
+Subject teacher	Macallinka maaddada	معلم المادة
+Take	Qaado	تسجيل
+Daily attendance (Managers)	Imaanshaha maalinlaha ah (maamulayaasha)	الحضور اليومي (المديرون)
+Lesson attendance (teachers)	Imaanshaha casharka (macallimiinta)	حضور الحصص (المعلمون)
+The export failed. Try again.	Dhoofintu way fashilantay. Isku day mar kale.	فشل التصدير. حاول مرة أخرى.
+Attendance rate = (present + late) ÷ (present + late + absent). Excused and unmarked students are never counted as absent.	Heerka imaanshaha = (xadirey + daahay) ÷ (xadirey + daahay + maqan). Ardayda fasaxa leh iyo kuwa aan la calaamadin weligood maqan looma tiriyo.	نسبة الحضور = (حاضر + متأخر) ÷ (حاضر + متأخر + غائب). لا يُحتسب المعذورون وغير المسجّلين غائبين أبدًا.
+CSV	CSV	CSV
+At most 93 days.	Ugu badnaan 93 maalmood.	93 يومًا على الأكثر.
+All students	Dhammaan ardayda	كل الطلاب
+Below 90%	Ka hooseeya 90%	أقل من 90%
+Below 80%	Ka hooseeya 80%	أقل من 80%
+Below 70%	Ka hooseeya 70%	أقل من 70%
+The report	Warbixinta	التقرير
+Attendance rate	Heerka imaanshaha	نسبة الحضور
+Nothing counted	Waxba lama tirin	لم يُحتسب شيء
+{v1} of {v2}	{v1} ka mid ah {v2}	{v1} من {v2}
+Absent marks	Calaamadaha maqnaanshaha	علامات الغياب
+{excused} excused · {notMarked} not marked	{excused} fasax · {notMarked} aan la calaamadin	{excused} معذور · {notMarked} غير مسجّل
+Sessions taken	Fadhiyada la qaaday	الجلسات المسجّلة
+of {expected} expected	ka mid ah {expected} la filayay	من {expected} متوقعة
+No attendance in these dates	Imaansho ma jiro taariikhahan	لا يوجد حضور في هذه التواريخ
+Change the dates or filters.	Beddel taariikhaha ama shaandhooyinka.	غيّر التواريخ أو المرشحات.
+({missing} missing)	({missing} maqan)	({missing} ناقصة)
+Students, lowest attendance first	Ardayda, kuwa imaanshahoodu ugu hooseeyo marka hore	الطلاب، الأقل حضورًا أولًا
+No student is below {below}%.	Arday ka hooseeya {below}% ma jiro.	لا يوجد طالب أقل من {below}%.
+Students with attendance in these dates appear here.	Ardayda leh imaansho taariikhahan halkan ayay ka muuqdaan.	يظهر هنا الطلاب الذين لديهم حضور في هذه التواريخ.
+ · {from} to {to}	 · {from} ilaa {to}	 · {from} إلى {to}
+The attendance could not be loaded.	Imaanshaha lama soo rari karin.	تعذّر تحميل الحضور.
+Daily attendance	Imaanshaha maalinlaha ah	الحضور اليومي
+No attendance in these dates.	Imaansho ma jiro taariikhahan.	لا يوجد حضور في هذه التواريخ.
+Excused students count as excused when absent or not marked; a student marked present or late came anyway.	Ardayda fasaxa leh waxaa loo tiriyaa fasax marka ay maqan yihiin ama aan la calaamadin; arday loo calaamadiyay xadirey ama daahay wuu yimid si kastaba.	يُحتسب المعذورون معذورين عند الغياب أو عدم التسجيل؛ والطالب المسجّل حاضرًا أو متأخرًا قد حضر على أي حال.
+Excuse a student	Fasax sii arday	منح عذر لطالب
+Active excuses	Fasaxyada firfircoon	الأعذار النشطة
+Student excuses	Fasaxyada ardayda	أعذار الطلاب
+No excuses	Fasax ma jiro	لا توجد أعذار
+Excuses recorded by the Managers appear here.	Fasaxyada ay diiwaangeliyeen maamulayaashu halkan ayay ka muuqdaan.	تظهر هنا الأعذار التي سجّلها المديرون.
+Excuse a student for days, half days or lessons.	Fasax sii arday maalmo, badh maalmood ama casharro.	امنح طالبًا عذرًا لأيام أو أنصاف أيام أو حصص.
+excuses	fasaxyo	أعذار
+Cancel this excuse?	Ma joojinaysaa fasaxan?	إلغاء هذا العذر؟
+{name}, {covers}: “{reason}”. Attendance on these days will count as marked again.	{name}, {covers}: “{reason}”. Imaanshaha maalmahan mar kale waxaa loo tirinayaa sidii loo calaamadiyay.	{name}، {covers}: «{reason}». سيُحتسب الحضور في هذه الأيام كما سُجّل مرة أخرى.
+Cancel excuse	Jooji fasaxa	إلغاء العذر
+This student is not registered in your branch.	Ardaygan laguma diiwaangelin laantaada.	هذا الطالب غير مسجّل في فرعك.
+Choose a student.	Dooro arday.	اختر طالبًا.
+The last day cannot be before the first.	Maalinta ugu dambeysa kama horrayn karto tan koowaad.	لا يمكن أن يكون اليوم الأخير قبل الأول.
+Give the reason for the excuse.	Sheeg sababta fasaxa.	اذكر سبب العذر.
+Lesson periods are numbers from 1 to 20, e.g. 3, 4.	Xiisadaha casharku waa lambarro u dhaxeeya 1 ilaa 20, tusaale 3, 4.	أرقام الحصص من 1 إلى 20، مثل 3، 4.
+Choose a half of the day or some lessons, not both.	Dooro badh maalin ama casharro qaar, ha dooran labadaba.	اختر نصف يوم أو بعض الحصص، لا كليهما.
+For days already passed (within the correction period) or planned ahead, e.g. a medical leave.	Maalmaha horey u dhaafay (muddada sixitaanka gudaheeda) ama kuwa hore loo qorsheeyay, tusaale fasax caafimaad.	للأيام الماضية (ضمن فترة التصحيح) أو المخطط لها مسبقًا، مثل إجازة مرضية.
+Save excuse	Kaydi fasaxa	حفظ العذر
+Name or Student ID	Magac ama aqoonsiga ardayga	الاسم أو رقم الطالب
+No students found in your branch.	Arday laguma helin laantaada.	لم يُعثر على طلاب في فرعك.
+Empty: the first day only.	Bannaan: maalinta koowaad oo keliya.	فارغ: اليوم الأول فقط.
+Part of each day	Qayb maalin kasta	جزء من كل يوم
+Only these lessons (optional)	Casharradan oo keliya (ikhtiyaari)	هذه الحصص فقط (اختياري)
+Lesson periods, for teachers’ lesson attendance.	Xiisadaha casharka, imaanshaha casharka macallimiinta.	أرقام الحصص، لحضور حصص المعلمين.
+Past due	Waqtigii wuu dhaafay	متأخر
+Whole day	Maalinta oo dhan	اليوم كاملًا
+Before the break	Ka hor nasashada	قبل الاستراحة
+After the break	Nasashada kadib	بعد الاستراحة
+{notMarked} not marked	{notMarked} aan la calaamadin	{notMarked} غير مسجّل
+Not taken yet	Weli lama qaadin	لم يُسجَّل بعد
+Missing	Maqan	ناقص
+Missed	La dhaafay	فائت
+Give the reason for changing this mark.	Sheeg sababta loo beddelayo calaamaddan.	اذكر سبب تغيير هذه العلامة.
+Edit Student	Wax ka beddel Ardayga	تعديل الطالب
+A student is registered once. Enroll them in a section afterwards, for each academic year.	Arday hal mar ayaa la diiwaangeliyaa. Kadib ku qor qayb, sanad dugsiyeed kasta.	يُسجَّل الطالب مرة واحدة. ثم قيّده في شعبة لكل عام دراسي.
+Student ID {v1} cannot be changed.	Aqoonsiga ardayga {v1} lama beddeli karo.	لا يمكن تغيير رقم الطالب {v1}.
+Go back	Dib u noqo	رجوع
+Register anyway	Si kastaba diiwaangeli	التسجيل على أي حال
+This may be a duplicate	Tani waxay noqon kartaa mid labaad	قد يكون هذا مكررًا
+First name	Magaca koowaad	الاسم الأول
+Middle name	Magaca dhexe	الاسم الأوسط
+Last name	Magaca ugu dambeeya	اسم العائلة
+Gender	Jinsiga	الجنس
+Choose	Dooro	اختر
+Male	Lab	ذكر
+Female	Dhedig	أنثى
+Guardian name	Magaca waalidka	اسم ولي الأمر
+Relationship	Xiriirka	صلة القرابة
+Mother	Hooyo	الأم
+Emergency contact	Xiriirka degdegga ah	جهة اتصال الطوارئ
+Emergency phone	Taleefanka degdegga ah	هاتف الطوارئ
+Choose a section.	Dooro qayb.	اختر شعبة.
+Enrolling…	Waa la qorayaa…	جارٍ القيد…
+Enroll	Qor	قيد
+No active sections in this year	Qaybo firfircoon ma jiraan sanadkan	لا توجد شعب نشطة هذا العام
+The class follows from the section.	Fasalka waxaa laga gartaa qaybta.	يُستنتج الصف من الشعبة.
+The year is closed: the section stays as it is.	Sanadku waa xiran yahay: qaybtu sideeda ayay ahaanaysaa.	العام مغلق: تبقى الشعبة كما هي.
+A correction within the same academic year.	Sixitaan isla sanad dugsiyeedka gudihiisa.	تصحيح ضمن العام الدراسي نفسه.
+Year-end result	Natiijada dhammaadka sanadka	نتيجة نهاية العام
+Promotion recommends: passed → next class, failed → repeat, not recorded → review.	Dallacaaddu waxay ku talinaysaa: gudbay → fasalka xiga, dhacay → ku celin, lama diiwaangelin → dib u eegis.	يوصي الترفيع: ناجح ← الصف التالي، راسب ← إعادة، غير مسجّل ← مراجعة.
+Give a reason (at least 3 characters).	Sheeg sabab (ugu yaraan 3 xaraf).	اذكر سببًا (3 أحرف على الأقل).
+Transfer Out	U wareeji Dibadda	النقل خارج المدرسة
+The student leaves the school: their current enrollment ends as transferred out and they leave promotion lists. Their profile and history are kept.	Ardaygu wuu ka tagayaa dugsiga: qoritaankiisa hadda wuxuu ku dhammaanayaa wareejin dibadda ah wuxuuna ka baxayaa liisaska dallacaadda. Xogtiisa iyo taariikhdiisa waa la hayaa.	يغادر الطالب المدرسة: ينتهي قيده الحالي كمنقول للخارج ويخرج من قوائم الترفيع. يُحتفظ بملفه وسجله.
+Choose years	Dooro sannadaha	اختر الأعوام
+Load students	Soo rar ardayda	تحميل الطلاب
+Confirm & process	Xaqiiji & fuli	التأكيد والمعالجة
+Promotion steps	Tallaabooyinka dallacaadda	خطوات الترفيع
+Processing stopped. The students already processed are kept; continue to process the rest.	Fulintu way joogsatay. Ardayda horey loo fuliyay waa la hayaa; sii wad si aad u fuliso inta kale.	توقفت المعالجة. يُحتفظ بالطلاب الذين عولجوا؛ تابع لمعالجة الباقين.
+Promotions	Dallacaadda	الترفيعات
+Promotion not found	Dallacaadda lama helin	لم يُعثر على الترفيع
+The promotion could not be loaded	Dallacaadda lama soo rari karin	تعذّر تحميل الترفيع
+It does not exist or is not part of your scope.	Ma jirto ama kama mid aha baaxaddaada.	غير موجود أو ليس ضمن نطاقك.
+The decisions could not be saved. Try again.	Go'aannada lama kaydin karin. Isku day mar kale.	تعذّر حفظ القرارات. حاول مرة أخرى.
+Promotion {name} → {name2}	Dallacaadda {name} → {name2}	الترفيع {name} ← {name2}
+{name} ({code}) · prepared by {createdByName}{v4}	{name} ({code}) · waxaa diyaariyay {createdByName}{v4}	{name} ({code}) · أعدّه {createdByName}{v4}
+Reload Students	Dib u soo rar Ardayda	إعادة تحميل الطلاب
+Review & Confirm	Dib u eeg & Xaqiiji	المراجعة والتأكيد
+Promote	Dallacsii	ترفيع
+Repeat	Ku celi	إعادة
+Graduate	Qalinjabi	تخرّج
+Transfer out	U wareeji dibadda	نقل للخارج
+Pending review	Sugaya dib u eegis	بانتظار المراجعة
+No destination	Meel loo socdo ma jirto	لا وجهة
+Over capacity	Awoodda waa ka badan yahay	تجاوز السعة
+Processing	Waa la fulinayaa	قيد المعالجة
+Students processed	Ardayda la fuliyay	الطلاب المعالَجون
+{done} done · {failed} failed · {waiting} waiting · {excluded} excluded for review	{done} la dhammeeyay · {failed} fashilmay · {waiting} sugaya · {excluded} laga reebay dib u eegis	{done} مكتمل · {failed} فاشل · {waiting} بانتظار · {excluded} مستبعد للمراجعة
+{failed} student(s) were not processed	{failed} arday lama fulin	لم يُعالَج {failed} طالب
+Their errors are listed below (filter “Needs attention”). Fix the cause, then retry: students already processed are never processed twice.	Khaladaadkooda waxaa lagu liis gareeyay hoos (shaandhada “U baahan feejignaan”). Hagaaji sababta, kadib isku day mar kale: ardayda horey loo fuliyay weligood laba jeer lama fuliyo.	أخطاؤهم مدرجة أدناه (المرشح «يحتاج انتباهًا»). أصلح السبب ثم أعد المحاولة: لا يُعالَج الطلاب المعالَجون مرتين أبدًا.
+Retry Failed Students	Mar kale isku day Ardayda Fashilmay	إعادة محاولة الطلاب الفاشلين
+By previous section	Qaybtii hore	حسب الشعبة السابقة
+Students by previous section and decision	Ardayda qaybtii hore iyo go'aanka	الطلاب حسب الشعبة السابقة والقرار
+Previous section	Qaybtii hore	الشعبة السابقة
+Decisions	Go'aannada	القرارات
+Set the whole section to	U deji qaybta oo dhan	تعيين الشعبة كاملة إلى
+No students of this branch are enrolled in {name}.	Arday laantan ah laguma qorin {name}.	لا يوجد طلاب من هذا الفرع مقيدون في {name}.
+Set every student of {displayName} to	U deji arday kasta oo {displayName} ah	تعيين كل طلاب {displayName} إلى
+Choose…	Dooro…	اختر…
+Decision	Go'aan	القرار
+All decisions	Dhammaan go'aannada	كل القرارات
+Student decisions	Go'aannada ardayda	قرارات الطلاب
+Each student’s recommendation, decision and destination	Talada, go'aanka iyo meesha loo socdo ee arday kasta	توصية كل طالب وقراره ووجهته
+Recommendation	Talo	التوصية
+Destination	Meesha loo socdo	الوجهة
+No students match these filters.	Arday ku habboon shaandhooyinkan ma jiro.	لا يوجد طلاب يطابقون هذه المرشحات.
+No result	Natiijo ma jirto	لا نتيجة
+Decision for {fullName}	Go'aanka {fullName}	القرار لـ {fullName}
+Destination for {fullName}	Meesha loo socdo ee {fullName}	الوجهة لـ {fullName}
+No destination — choose	Meel loo socdo ma jirto — dooro	لا وجهة — اختر
+Choose a section, or create it and reload.	Dooro qayb, ama samee oo dib u soo rar.	اختر شعبة، أو أنشئها وأعد التحميل.
+Destination sections in	Qaybaha loo socdo ee	الشعب الوجهة في
+Destination sections with students already enrolled, incoming and capacity	Qaybaha loo socdo oo leh ardayda horey loo qoray, kuwa soo socda iyo awoodda	الشعب الوجهة مع الطلاب المقيدين والقادمين والسعة
+Already enrolled	Horey loo qoray	مقيدون بالفعل
+Incoming	Soo socda	قادمون
+Create the new year’s sections under Classes, then reload the students.	Samee qaybaha sanadka cusub Fasallada, kadib dib u soo rar ardayda.	أنشئ شعب العام الجديد في الصفوف، ثم أعد تحميل الطلاب.
+ · over capacity	 · awoodda waa ka badan yahay	 · تجاوز السعة
+Confirming…	Waa la xaqiijinayaa…	جارٍ التأكيد…
+Confirm and Process	Xaqiiji oo Fuli	التأكيد والمعالجة
+This is exactly what will happen:	Tani waa si sax ah waxa dhici doona:	هذا بالضبط ما سيحدث:
+promoted and {REPEAT} repeating: enrolled in their destination section for {name}.	la dallacsiiyay iyo {REPEAT} ku celinaya: waxaa lagu qorayaa qaybta loo socdo ee {name}.	مُرفَّعون و{REPEAT} معيدون: يُقيَّدون في شعبتهم الوجهة لـ {name}.
+graduated and {TRANSFER_OUT} transferred out: their {name} enrollment ends; they are not enrolled again.	qalinjabiyay iyo {TRANSFER_OUT} dibadda loo wareejiyay: qoritaankooda {name} wuu dhammaanayaa; mar kale lama qorayo.	متخرجون و{TRANSFER_OUT} منقولون للخارج: ينتهي قيدهم في {name}؛ ولا يُقيَّدون مرة أخرى.
+pending review: excluded — nothing happens to them; enroll them later from their profile.	sugaya dib u eegis: laga reebay — waxba kuma dhacaan; goor dambe ka qor xogtooda.	بانتظار المراجعة: مستبعدون — لا يحدث لهم شيء؛ قيّدهم لاحقًا من ملفاتهم.
+destination section(s) will be over capacity.	qayb(o) loo socdo ayaa awooddooda ka badnaan doonta.	شعبة (شعب) وجهة ستتجاوز سعتها.
+Every {name} enrollment is kept. After confirmation the decisions cannot be changed.	Qoritaan kasta oo {name} ah waa la hayaa. Xaqiijinta kadib go'aannada lama beddeli karo.	يُحتفظ بكل قيد في {name}. بعد التأكيد لا يمكن تغيير القرارات.
+Type PROCESS to confirm	Qor PROCESS si aad u xaqiijiso	اكتب PROCESS للتأكيد
+Draft — not confirmed	Qabyo — lama xaqiijin	مسودة — غير مؤكدة
+Choose the previous academic year and a later planned or current year.	Dooro sanad dugsiyeedkii hore iyo sanad dambe oo la qorsheeyay ama socda.	اختر العام الدراسي السابق وعامًا لاحقًا مخططًا أو حاليًا.
+The promotion could not be prepared. Try again.	Dallacaadda lama diyaarin karin. Isku day mar kale.	تعذّر إعداد الترفيع. حاول مرة أخرى.
+Academic Year Promotion	Dallacaadda Sanad Dugsiyeedka	ترفيع العام الدراسي
+Prepare your branch’s students for a new academic year: review every recommendation, choose destinations, then confirm. Nothing happens until you confirm.	U diyaari ardayda laantaada sanad dugsiyeed cusub: dib u eeg talo kasta, dooro meelaha loo socdo, kadib xaqiiji. Waxba ma dhacaan ilaa aad xaqiijiso.	جهّز طلاب فرعك لعام دراسي جديد: راجع كل توصية، واختر الوجهات، ثم أكّد. لا يحدث شيء حتى تؤكد.
+Promotions prepared by your branches’ Managers (read only).	Dallacaadda ay diyaariyeen maamulayaasha laamahaagu (akhris oo keliya).	ترفيعات أعدّها مديرو فروعك (للقراءة فقط).
+Step 1 · Choose the academic years	Tallaabada 1 · Dooro sannadaha dugsiyeed	الخطوة 1 · اختر الأعوام الدراسية
+Previous academic year	Sanad dugsiyeedkii hore	العام الدراسي السابق
+New academic year	Sanad dugsiyeed cusub	العام الدراسي الجديد
+Plan the new year first	Marka hore qorshee sanadka cusub	خطّط للعام الجديد أولًا
+A later planned or current year.	Sanad dambe oo la qorsheeyay ama socda.	عام لاحق مخطط أو حالي.
+Load Students	Soo rar Ardayda	تحميل الطلاب
+Your branch’s students enrolled in the previous year are loaded with recommendations. If a promotion for these years already exists, it is reopened.	Ardayda laantaada ee sanadkii hore la qoray waxaa lala soo rarayaa talooyin. Haddii dallacaad sannadahan horey u jirtay, dib ayaa loo furayaa.	يُحمَّل طلاب فرعك المقيدون في العام السابق مع التوصيات. إذا كان هناك ترفيع لهذه الأعوام بالفعل، يُعاد فتحه.
+Promotions, newest first	Dallacaadda, kuwa ugu cusub marka hore	الترفيعات، الأحدث أولًا
+From → To	Laga bilaabo → Ilaa	من ← إلى
+Confirmed	La xaqiijiyay	مؤكد
+Promotions could not be loaded	Dallacaadda lama soo rari karin	تعذّر تحميل الترفيعات
+No promotions yet	Weli dallacaad ma jirto	لا توجد ترفيعات بعد
+Choose the academic years above to start one.	Dooro sannadaha dugsiyeed ee kor si aad mid u bilowdo.	اختر الأعوام الدراسية أعلاه لبدء واحد.
+Managers prepare promotions for their branches.	Maamulayaashu waxay diyaariyaan dallacaadda laamahooda.	يعدّ المديرون الترفيعات لفروعهم.
+Student not found	Ardayga lama helin	لم يُعثر على الطالب
+The student could not be loaded	Ardayga lama soo rari karin	تعذّر تحميل الطالب
+This student does not exist or is not part of your scope.	Ardaygan ma jiro ama kama mid aha baaxaddaada.	هذا الطالب غير موجود أو ليس ضمن نطاقك.
+Student ID {studentNumber} · {v2} · registered {formatDate}	Aqoonsiga ardayga {studentNumber} · {v2} · la diiwaangeliyay {formatDate}	رقم الطالب {studentNumber} · {v2} · سُجّل في {formatDate}
+Edit Profile	Wax ka beddel Xogta	تعديل الملف
+Enrollment history	Taariikhda qoritaanka	سجل القيد
+Enrollment history, oldest academic year first	Taariikhda qoritaanka, sanad dugsiyeedka ugu da'da weyn marka hore	سجل القيد، الأقدم أولًا
+Entry	Gelitaan	الدخول
+Year-end decision	Go'aanka dhammaadka sanadka	قرار نهاية العام
+Not enrolled yet	Weli lama qorin	غير مقيد بعد
+Enroll the student in a section of a planned or current academic year.	Ku qor ardayga qayb ka mid ah sanad dugsiyeed la qorsheeyay ama socda.	قيّد الطالب في شعبة من عام دراسي مخطط أو حالي.
+The branch’s Manager enrolls students.	Maamulaha laanta ayaa qora ardayda.	يقيّد مدير الفرع الطلاب.
+Update	Cusboonaysii	تحديث
+Students of every branch of your school. Each student is registered once; enrollment is per academic year.	Ardayda laan kasta oo dugsigaaga ah. Arday kasta hal mar ayaa la diiwaangeliyaa; qoritaanku waa sanad dugsiyeed kasta.	طلاب كل فروع مدرستك. يُسجَّل كل طالب مرة واحدة؛ والقيد لكل عام دراسي.
+Students of your branch. Register a student once, then enroll them in a section for each academic year.	Ardayda laantaada. Arday hal mar diiwaangeli, kadib ku qor qayb sanad dugsiyeed kasta.	طلاب فرعك. سجّل الطالب مرة واحدة، ثم قيّده في شعبة لكل عام دراسي.
+Student filters	Shaandhooyinka ardayda	مرشحات الطلاب
+Enrollment	Qoritaanka	القيد
+Any ({name})	Mid kasta ({name})	أي ({name})
+Any	Mid kasta	أي
+Enrolled this year	Sanadkan la qoray	مقيد هذا العام
+Students{v1}	Ardayda{v1}	الطلاب{v1}
+Section ({name})	Qayb ({name})	الشعبة ({name})
+Students could not be loaded	Ardayda lama soo rari karin	تعذّر تحميل الطلاب
+No students match your search and filters.	Arday ku habboon raadintaada iyo shaandhooyinka ma jiro.	لا يوجد طلاب يطابقون بحثك ومرشحاتك.
+Register your first student. Enrollment in a section comes after registration.	Diiwaangeli ardaygaaga koowaad. Qoritaanka qaybta wuxuu yimaadaa diiwaangelinta kadib.	سجّل أول طالب. يأتي القيد في شعبة بعد التسجيل.
+View {fullName}	Eeg {fullName}	عرض {fullName}
+Pending enrollment	Qoritaan sugaya	قيد معلّق
+New enrollment	Qoritaan cusub	قيد جديد
+Promoted	La dallacsiiyay	مُرفَّع
+Repeating	Ku celinaya	معيد
+Not confirmed	Lama xaqiijin	غير مؤكد
+Waiting	Sugaya	بانتظار
+Excluded (review)	Laga reebay (dib u eegis)	مستبعد (مراجعة)
+At most {max} characters.	Ugu badnaan {max} xaraf.	{max} حرفًا على الأكثر.
+Choose Male or Female.	Dooro Lab ama Dhedig.	اختر ذكر أو أنثى.
+Date of birth is required.	Taariikhda dhalashadu waa qasab.	تاريخ الميلاد مطلوب.
+Date of birth cannot be in the future.	Taariikhda dhalashadu ma noqon karto mustaqbalka.	لا يمكن أن يكون تاريخ الميلاد في المستقبل.
+No list set: every active subject of the school can be taught in this class.	Liis lama dejin: maaddo kasta oo firfircoon oo dugsiga ah waa lagu dhigi karaa fasalkan.	لم تُحدد قائمة: يمكن تدريس كل مادة نشطة في المدرسة في هذا الصف.
+{length} subjects · {weeklyLessons} lessons per week planned. The same every year.	{length} maaddo · {weeklyLessons} cashar toddobaadkii ayaa la qorsheeyay. Isku mid sanad kasta.	{length} مادة · {weeklyLessons} حصة أسبوعيًا مخططة. نفسها كل عام.
+What this class studies.	Waxa fasalkani barto.	ما يدرسه هذا الصف.
+Choose Subjects	Dooro Maaddooyinka	اختيار المواد
+Subjects could not be loaded	Maaddooyinka lama soo rari karin	تعذّر تحميل المواد
+Try again.	Isku day mar kale.	حاول مرة أخرى.
+ · {weeklyLessons}/week	 · {weeklyLessons}/toddobaad	 · {weeklyLessons}/أسبوع
+ (inactive)	 (aan firfircoonayn)	 (غير نشط)
+Edit Subject	Wax ka beddel Maaddada	تعديل المادة
+Add Subject	Ku dar Maaddo	إضافة مادة
+Subjects are created once and used every academic year, in every branch.	Maaddooyinka hal mar ayaa la sameeyaa waxaana la isticmaalaa sanad dugsiyeed kasta, laan kasta.	تُنشأ المواد مرة واحدة وتُستخدم كل عام دراسي في كل فرع.
+Subject name	Magaca maaddada	اسم المادة
+Mathematics	Xisaab	الرياضيات
+Code	Koodh	الرمز
+MATH	MATH	MATH
+Optional, unique.	Ikhtiyaari, gaar ah.	اختياري، فريد.
+Lessons per week: a whole number from 1 to 40, or empty.	Casharrada toddobaadkii: tiro dhan oo u dhaxaysa 1 ilaa 40, ama bannaan.	الحصص الأسبوعية: عدد صحيح من 1 إلى 40، أو فارغ.
+Subjects of {v1}	Maaddooyinka {v1}	مواد {v1}
+Used every academic year{v1}. Leave everything unticked to allow every active subject.	Waxaa la isticmaalaa sanad dugsiyeed kasta{v1}. Wax kasta calaamad la'aan uga tag si aad u oggolaato maaddo kasta oo firfircoon.	تُستخدم كل عام دراسي{v1}. اترك كل شيء دون تحديد للسماح بكل مادة نشطة.
+Save Subjects	Kaydi Maaddooyinka	حفظ المواد
+Your school has no active subjects yet. Add them under Subjects.	Dugsigaagu weli ma laha maaddooyin firfircoon. Ku dar Maaddooyinka.	لا توجد مواد نشطة لمدرستك بعد. أضفها في المواد.
+Lessons per week, {name}	Casharrada toddobaadkii, {name}	الحصص الأسبوعية، {name}
+Lessons / week	Casharro / toddobaad	حصص / أسبوع
+{length} subject{v2}, {total} lesson{v4} per week planned.	{length} maaddo{v2}, {total} cashar{v4} toddobaadkii ayaa la qorsheeyay.	{length} مادة{v2}، {total} حصة{v4} أسبوعيًا مخططة.
+Open: every active subject can be taught.	Furan: maaddo kasta oo firfircoon waa la dhigi karaa.	مفتوح: يمكن تدريس كل مادة نشطة.
+Assign teaching in {displayName}	Qoondee waxbaridda {displayName}	تعيين التدريس في {displayName}
+{name} · {name2}. A job title grants nothing: teaching permissions come from this assignment.	{name} · {name2}. Magaca shaqadu waxba ma bixiyo: oggolaanshaha waxbaridda waxay ka yimaadaan qoondayntan.	{name} · {name2}. لا يمنح المسمى الوظيفي شيئًا: تأتي صلاحيات التدريس من هذا التعيين.
+Teaches one subject; takes its lesson attendance.	Wuxuu dhigaa hal maaddo; wuxuu qaadaa imaanshaha casharkeeda.	يدرّس مادة واحدة؛ ويسجّل حضور حصصها.
+Responsible for the section as a whole.	Wuxuu mas'uul ka yahay qaybta oo dhan.	مسؤول عن الشعبة ككل.
+Find a teacher	Raadi macallin	البحث عن معلم
+Name, Staff ID or phone	Magac, aqoonsiga shaqaalaha ama taleefan	الاسم أو رقم الموظف أو الهاتف
+{name} ({staffId}){v3}{v4} · {liveAssignments} assignment{v6}	{name} ({staffId}){v3}{v4} · {liveAssignments} qoondayn{v6}	{name} ({staffId}){v3}{v4} · {liveAssignments} تعيين{v6}
+Every active staff member	Shaqaale kasta oo firfircoon	كل موظف نشط
+Staff whose job title is a teaching one (Teacher, Head Teacher…)	Shaqaalaha magaca shaqadoodu yahay mid waxbarid (Macallin, Maamulaha Waxbarashada…)	الموظفون ذوو المسمى التدريسي (معلم، مدير مدرسة…)
+Include staff who are not teachers	Ku dar shaqaalaha aan macallimiinta ahayn	تضمين الموظفين غير المعلمين
+Register a new teacher	Diiwaangeli macallin cusub	تسجيل معلم جديد
+New teachers are registered by branch Managers under Staff.	Macallimiinta cusub waxaa diiwaangeliya maamulayaasha laamaha Shaqaalaha.	يسجّل مديرو الفروع المعلمين الجدد في الموظفين.
+Optional: empty means until the year ends.	Ikhtiyaari: bannaan waxay ka dhigan tahay ilaa sanadku dhammaado.	اختياري: الفراغ يعني حتى نهاية العام.
+Change the last day	Beddel maalinta ugu dambeysa	تغيير اليوم الأخير
+{name}: {v2} in {displayName}. Days that have passed stay as they were.	{name}: {v2} gudaha {displayName}. Maalmaha dhaafay sidoodii ayay ahaanayaan.	{name}: {v2} في {displayName}. تبقى الأيام الماضية كما كانت.
+Last day of teaching	Maalinta ugu dambeysa ee waxbaridda	آخر يوم تدريس
+{earliest} at the earliest. Choosing yesterday ends it today.	{earliest} ugu horrayn. Doorashada shalay waxay maanta dhammaynaysaa.	{earliest} على أقرب تقدير. اختيار الأمس ينهيه اليوم.
+Until the end of the year	Ilaa dhammaadka sanadka	حتى نهاية العام
+No teaching assigned.	Waxbarid looma qoondeyn.	لا يوجد تدريس معيّن.
+from {startDate}	laga bilaabo {startDate}	من {startDate}
+ (scheduled)	 (la qorsheeyay)	 (مجدول)
+Your school is suspended: subjects cannot be changed until it is reactivated.	Dugsigaaga waa la hakiyay: maaddooyinka lama beddeli karo ilaa dib loo hawlgeliyo.	مدرستك معلّقة: لا يمكن تغيير المواد حتى إعادة تفعيلها.
+Your school’s subjects, used every academic year in every branch. Choose each class’s subjects on its class page.	Maaddooyinka dugsigaaga, oo la isticmaalo sanad dugsiyeed kasta laan kasta. Ka dooro maaddooyinka fasal kasta boggiisa fasalka.	مواد مدرستك، تُستخدم كل عام دراسي في كل فرع. اختر مواد كل صف من صفحة الصف.
+Your school’s subjects. They are managed by your School Owner.	Maaddooyinka dugsigaaga. Waxaa maareeya milkiilaha dugsigaaga.	مواد مدرستك. يديرها مالك مدرستك.

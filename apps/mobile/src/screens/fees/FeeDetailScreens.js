@@ -16,7 +16,8 @@ import { formatDayTime } from '../../lib/format';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { ServerList, useFeeWorkspace } from './feeCommon';
-
+
+import { t } from '../../i18n/index.js';
 /** Loads one server answer for a detail screen (online only). */
 function useServer(loader, deps) {
   const { api } = useSession();
@@ -45,7 +46,7 @@ function DetailFrame({ title, subtitle, navigation, state, children }) {
       <ScreenHeader title={title} subtitle={subtitle} onBack={() => navigation.goBack()} />
       {!state.data && state.loading ? <LoadingView /> : null}
       <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }} refreshControl={<RefreshControl refreshing={state.loading && Boolean(state.data)} onRefresh={state.load} />}>
-        {state.error ? <Notice title="Could not load from the server" message={`${userMessage(state.error)} Fee information is not kept on this phone.`} onRetry={state.load} /> : null}
+        {state.error ? <Notice title={t('Could not load from the server')} message={t('{userMessage} Fee information is not kept on this phone.', { userMessage: userMessage(state.error) })} onRetry={state.load} /> : null}
         {state.data ? children(state.data) : null}
       </ScrollView>
     </Screen>
@@ -57,15 +58,15 @@ export function PaymentDetailScreen({ navigation, route }) {
   const state = useServer((api, ws) => loadPayment(api, ws, route.params.paymentId), [route.params.paymentId]);
   const p = state.data?.payment ?? state.data;
   return (
-    <DetailFrame title="Payment" subtitle={p?.receipt?.number} navigation={navigation} state={state}>
+    <DetailFrame title={t('Payment')} subtitle={p?.receipt?.number} navigation={navigation} state={state}>
       {() => (
         <Card style={{ gap: space(1) }}>
           <AppText variant="section">{formatMoney(p.amount, state.data.currency)}</AppText>
-          {p.status === 'reversed' ? <Badge label="Reversed" tone="error" /> : null}
+          {p.status === 'reversed' ? <Badge label={t('Reversed')} tone="error" /> : null}
           <AppText variant="small" color={colors.fgSecondary}>{`${p.student?.name ?? ''} ${p.student?.studentNumber ? `(${p.student.studentNumber})` : ''}`}</AppText>
-          <AppText variant="small" color={colors.fgSecondary}>{`Received ${formatDayTime(p.receivedAt, 'UTC')} by ${p.recordedBy?.name ?? '—'}`}</AppText>
-          <AppText variant="small" color={colors.fgSecondary}>{`Receipt ${p.receipt?.number ?? '—'}${p.receipt?.void ? ' (void)' : ''}`}</AppText>
-          {p.reversalReason ? <AppText variant="small" color={colors.errorFg}>{`Reversal: ${p.reversalReason}`}</AppText> : null}
+          <AppText variant="small" color={colors.fgSecondary}>{t('Received {formatDayTime} by {v2}', { formatDayTime: formatDayTime(p.receivedAt, 'UTC'), v2: p.recordedBy?.name ?? '—' })}</AppText>
+          <AppText variant="small" color={colors.fgSecondary}>{t('Receipt {v1}{v2}', { v1: p.receipt?.number ?? '—', v2: p.receipt?.void ? ' (void)' : '' })}</AppText>
+          {p.reversalReason ? <AppText variant="small" color={colors.errorFg}>{t('Reversal: {reversalReason}', { reversalReason: p.reversalReason })}</AppText> : null}
           {(p.allocations ?? []).map((a) => (
             <AppText key={a.id ?? a.obligationId} variant="small">{`${a.period ?? a.title ?? 'Fee'}: ${formatMoney(a.amount, state.data.currency)}`}</AppText>
           ))}
@@ -79,23 +80,23 @@ export function InvoicesScreen({ navigation }) {
   const { colors } = useTheme();
   return (
     <Screen>
-      <ScreenHeader title="Invoices" onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('Invoices')} onBack={() => navigation.goBack()} />
       <ServerList
         testID="fee-invoices"
         load={(api, ws, p) => loadInvoices(api, ws, p)}
         keyOf={(i) => i.id}
         search="Search by invoice number or student"
-        emptyTitle="No invoices"
+        emptyTitle={t('No invoices')}
         emptyMessage="Invoices made in the web app appear here."
         renderItem={({ item, meta }) => (
           <Pressable accessibilityRole="button" onPress={() => navigation.navigate('InvoiceDetail', { invoiceId: item.id })}>
             <Card>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                <AppText variant="cardTitle">{item.number ?? 'Draft'}</AppText>
+                <AppText variant="cardTitle">{item.number ?? t('Draft')}</AppText>
                 <Badge label={item.status.replace('_', ' ')} tone={item.status === 'paid' ? 'success' : item.status === 'cancelled' ? 'error' : 'info'} />
               </View>
               <AppText variant="small" color={colors.fgSecondary}>{`${item.student?.name ?? ''} · ${item.student?.class ?? ''}`}</AppText>
-              <AppText variant="small">{`Total ${formatMoney(item.totals?.total, meta?.currency)} · balance ${formatMoney(item.totals?.balance, meta?.currency)}`}</AppText>
+              <AppText variant="small">{t('Total {formatMoney} · balance {formatMoney2}', { formatMoney: formatMoney(item.totals?.total, meta?.currency), formatMoney2: formatMoney(item.totals?.balance, meta?.currency) })}</AppText>
             </Card>
           </Pressable>
         )}
@@ -109,17 +110,17 @@ export function InvoiceDetailScreen({ navigation, route }) {
   const state = useServer((api, ws) => loadInvoice(api, ws, route.params.invoiceId), [route.params.invoiceId]);
   const inv = state.data?.invoice ?? state.data;
   return (
-    <DetailFrame title={inv?.number ?? 'Invoice'} subtitle={inv?.student?.name} navigation={navigation} state={state}>
+    <DetailFrame title={inv?.number ?? t('Invoice')} subtitle={inv?.student?.name} navigation={navigation} state={state}>
       {() => (
         <>
           <Card style={{ gap: space(1) }}>
             <Badge label={inv.status.replace('_', ' ')} tone="info" />
-            <AppText variant="small" color={colors.fgSecondary}>{`Total ${formatMoney(inv.totals.total, inv.currency)} · paid ${formatMoney(inv.totals.paid, inv.currency)}`}</AppText>
-            <AppText variant="cardTitle">{`Balance ${formatMoney(inv.totals.balance, inv.currency)}`}</AppText>
+            <AppText variant="small" color={colors.fgSecondary}>{t('Total {formatMoney} · paid {formatMoney2}', { formatMoney: formatMoney(inv.totals.total, inv.currency), formatMoney2: formatMoney(inv.totals.paid, inv.currency) })}</AppText>
+            <AppText variant="cardTitle">{t('Balance {formatMoney}', { formatMoney: formatMoney(inv.totals.balance, inv.currency) })}</AppText>
           </Card>
           {(inv.lines ?? []).map((l, i) => (
             <Card key={l.id ?? i}>
-              <AppText variant="cardTitle">{l.title ?? l.period ?? 'Fee'}</AppText>
+              <AppText variant="cardTitle">{l.title ?? l.period ?? t('Fee')}</AppText>
               <AppText variant="small" color={colors.fgSecondary}>{formatMoney(l.currentAmount ?? l.amount, inv.currency)}</AppText>
             </Card>
           ))}
@@ -133,17 +134,17 @@ export function FeeStructuresScreen({ navigation }) {
   const { colors } = useTheme();
   const state = useServer((api, ws) => loadStructures(api, ws), []);
   return (
-    <DetailFrame title="Fee Structures" subtitle={state.data?.academicYear?.name} navigation={navigation} state={state}>
+    <DetailFrame title={t('Fee Structures')} subtitle={state.data?.academicYear?.name} navigation={navigation} state={state}>
       {(d) =>
         d.items.length ? (
           d.items.map((s) => (
             <Card key={s.id ?? s.class.id}>
               <AppText variant="cardTitle">{s.class.name}</AppText>
-              <AppText variant="small" color={colors.fgSecondary}>{`Monthly ${formatMoney(s.monthlyFee, d.currency)}${s.examFee ? ` · exam fee up to ${formatMoney(s.examFee, d.currency)}` : ''}`}</AppText>
+              <AppText variant="small" color={colors.fgSecondary}>{t('Monthly {formatMoney}{v2}', { formatMoney: formatMoney(s.monthlyFee, d.currency), v2: s.examFee ? ` · exam fee up to ${formatMoney(s.examFee, d.currency)}` : '' })}</AppText>
             </Card>
           ))
         ) : (
-          <Notice tone="info" message="No fee structures for this year yet. The School Owner sets them in the web app." />
+          <Notice tone="info" message={t('No fee structures for this year yet. The School Owner sets them in the web app.')} />
         )
       }
     </DetailFrame>
@@ -154,11 +155,11 @@ export function DiscountsScreen({ navigation }) {
   const { colors } = useTheme();
   const state = useServer(async (api, ws) => ({ policies: await loadPolicies(api, ws), students: await loadStudentDiscounts(api, ws, { pageSize: 50 }) }), []);
   return (
-    <DetailFrame title="Discounts & Scholarships" navigation={navigation} state={state}>
+    <DetailFrame title={t('Discounts & Scholarships')} navigation={navigation} state={state}>
       {(d) => (
         <>
           <AppText variant="label" color={colors.fgSecondary}>
-            Policies
+           {t('Policies')}
           </AppText>
           {d.policies.items.map((p) => (
             <Card key={p.id}>
@@ -172,7 +173,7 @@ export function DiscountsScreen({ navigation }) {
             </Card>
           ))}
           <AppText variant="label" color={colors.fgSecondary}>
-            Students
+           {t('Students')}
           </AppText>
           {d.students.items.map((s) => (
             <Card key={s.id}>
@@ -189,7 +190,7 @@ export function DiscountsScreen({ navigation }) {
 export function FeeReportsScreen({ navigation }) {
   return (
     <Screen>
-      <ScreenHeader title="Reports" onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('Reports')} onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0 }}>
         <Card style={{ padding: 0, overflow: 'hidden' }}>
           {REPORTS.map(([name, label], i) => (
@@ -208,7 +209,7 @@ export function FeeReportScreen({ navigation, route }) {
   const { colors } = useTheme();
   const state = useServer((api, ws) => loadReport(api, ws, route.params.name, {}), [route.params.name]);
   return (
-    <DetailFrame title={route.params.label} subtitle="Live from the server" navigation={navigation} state={state}>
+    <DetailFrame title={route.params.label} subtitle={t('Live from the server')} navigation={navigation} state={state}>
       {(r) => (
         <>
           {r.summary ? (
@@ -230,8 +231,8 @@ export function FeeReportScreen({ navigation, route }) {
               ))}
             </Card>
           ))}
-          {(r.rows ?? []).length > 200 ? <Notice tone="info" message="The first 200 rows are shown. Download the full report in the web app." /> : null}
-          {!(r.rows ?? []).length ? <Notice tone="info" message="Nothing to report for this period." /> : null}
+          {(r.rows ?? []).length > 200 ? <Notice tone="info" message={t('The first 200 rows are shown. Download the full report in the web app.')} /> : null}
+          {!(r.rows ?? []).length ? <Notice tone="info" message={t('Nothing to report for this period.')} /> : null}
         </>
       )}
     </DetailFrame>

@@ -32,7 +32,8 @@ import { branchWeekdaysAction, cancelEntryAction, cancelWeekdaysAction, EntryMod
 import { MonthView } from '../components/MonthView.jsx';
 import { loadCalendar } from '../data/calendarApi.js';
 import { addDays, canManageEntry, daysText, earliestWeekdaysDate, ENTRY_TYPES, entryActions, WEEKDAY_NAMES } from '../utils/calendarRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const YEAR_SUFFIX = { current: ' (current)', planned: ' (planned)', closed: ' (closed)' };
 const COLUMNS = 6;
 
@@ -45,13 +46,13 @@ function VersionList({ versions, onCancel, canChange }) {
       {shown.map((v) => (
         <li key={v.id} className="flex flex-wrap items-center gap-2">
           <Badge variant={v.state === 'current' ? 'success' : v.state === 'scheduled' ? 'info' : 'neutral'}>
-            {v.state === 'current' ? 'In effect' : v.state === 'scheduled' ? 'Scheduled' : 'Earlier'}
+            {v.state === 'current' ? t('In effect') : v.state === 'scheduled' ? t('Scheduled') : t('Earlier')}
           </Badge>
-          <span className="text-fg">{v.followsSchool ? 'Follows the school’s days' : daysText(v.days)}</span>
-          <span className="text-fg-muted">from {formatFullDay(v.effectiveFrom)}</span>
+          <span className="text-fg">{v.followsSchool ? t('Follows the school’s days') : daysText(v.days)}</span>
+          <span className="text-fg-muted">{t('from')} {formatFullDay(v.effectiveFrom)}</span>
           {v.state === 'scheduled' && canChange && (
             <Button variant="ghost" size="sm" onClick={() => onCancel(v)}>
-              Cancel change
+             {t('Cancel change')}
             </Button>
           )}
         </li>
@@ -70,16 +71,16 @@ function SchoolDaysCard({ role, cal, writable, onChange, onCancel, onPolicy }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h2 id="school-days" className="text-card-title text-fg">
-            School days
+           {t('School days')}
           </h2>
           <p className="text-body text-fg-secondary">
-            {school.days ? `The school: ${daysText(school.days)}.` : 'Not set yet: no day counts as a school day until they are.'}{' '}
-            <span className="text-fg-muted">Independent of staff shifts.</span>
+            {school.days ? t('The school: {daysText}.', { daysText: daysText(school.days) }) : t('Not set yet: no day counts as a school day until they are.')}{' '}
+            <span className="text-fg-muted">{t('Independent of staff shifts.')}</span>
           </p>
         </div>
         {owner && (
           <Button size="sm" variant="outline" onClick={() => onChange('school')} unavailableReason={writable ? undefined : 'This calendar cannot be changed now.'}>
-            Change school days
+           {t('Change school days')}
           </Button>
         )}
       </div>
@@ -88,8 +89,8 @@ function SchoolDaysCard({ role, cal, writable, onChange, onCancel, onPolicy }) {
       {owner ? (
         <div className="flex flex-col gap-3 border-t border-border pt-4">
           <Switch
-            label="Branches may set their own school days"
-            description="When on, each branch’s Manager may choose different days for their branch. Turning it off returns every branch to the school’s days from tomorrow."
+            label={t('Branches may set their own school days')}
+            description={t('When on, each branch’s Manager may choose different days for their branch. Turning it off returns every branch to the school’s days from tomorrow.')}
             checked={cal.branchWeekdaysAllowed}
             disabled={!writable}
             onChange={(next) => onPolicy(next)}
@@ -99,7 +100,7 @@ function SchoolDaysCard({ role, cal, writable, onChange, onCancel, onPolicy }) {
               {cal.weekdays.branches.map((b) => (
                 <li key={b.branch.id} className="flex flex-col gap-1.5">
                   <span className="text-small font-medium text-fg">
-                    {b.branch.name}: {b.source === 'branch' ? `own days (${daysText(b.days)})` : 'the school’s days'}
+                    {b.branch.name}: {b.source === 'branch' ? t('own days ({daysText})', { daysText: daysText(b.days) }) : t('the school’s days')}
                   </span>
                   <VersionList versions={b.versions} canChange={false} />
                 </li>
@@ -111,12 +112,12 @@ function SchoolDaysCard({ role, cal, writable, onChange, onCancel, onPolicy }) {
         <div className="flex flex-col gap-3 border-t border-border pt-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <p className="text-body text-fg-secondary">
-              Your branch: {own?.source === 'branch' ? `its own days (${daysText(own.days)})` : 'follows the school’s days'}.
-              {!cal.branchWeekdaysAllowed && ' Your School Owner has not allowed branches to set their own days.'}
+             {t('Your branch:')} {own?.source === 'branch' ? t('its own days ({daysText})', { daysText: daysText(own.days) }) : t('follows the school’s days')}.
+              {!cal.branchWeekdaysAllowed && t(' Your School Owner has not allowed branches to set their own days.')}
             </p>
             {cal.branchWeekdaysAllowed && (
               <Button size="sm" variant="outline" onClick={() => onChange('branch')} unavailableReason={writable ? undefined : 'This calendar cannot be changed now.'}>
-                Set branch school days
+               {t('Set branch school days')}
               </Button>
             )}
           </div>
@@ -194,29 +195,29 @@ export default function AcademicCalendarPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Academic Calendar"
+        title={t('Academic Calendar')}
         description={
           owner
-            ? 'When students have school: weekly school days for each academic year, school holidays, and branch closures. Student attendance follows this calendar.'
-            : 'When students have school at your branch: the school’s days and holidays, your branch’s closures and reopenings. Student attendance follows this calendar.'
+            ? t('When students have school: weekly school days for each academic year, school holidays, and branch closures. Student attendance follows this calendar.')
+            : t('When students have school at your branch: the school’s days and holidays, your branch’s closures and reopenings. Student attendance follows this calendar.')
         }
         primaryAction={
           data && (
             <Button leftIcon={Plus} onClick={() => setDialog({ type: 'entry' })} unavailableReason={writable ? undefined : 'This calendar cannot be changed now.'}>
-              Add to calendar
+             {t('Add to calendar')}
             </Button>
           )
         }
       />
 
       {suspended && (
-        <Alert variant="warning" title="Your school is suspended">
-          You can view the calendar but not change it until the school is reactivated.
+        <Alert variant="warning" title={t('Your school is suspended')}>
+         {t('You can view the calendar but not change it until the school is reactivated.')}
         </Alert>
       )}
       {data?.academicYear.status === 'closed' && (
-        <Alert variant="info" title={`${data.academicYear.name} is closed`}>
-          Its calendar is kept as it is and cannot be changed.
+        <Alert variant="info" title={t('{name} is closed', { name: data.academicYear.name })}>
+         {t('Its calendar is kept as it is and cannot be changed.')}
         </Alert>
       )}
       {notice && (
@@ -225,11 +226,11 @@ export default function AcademicCalendarPage() {
         </Alert>
       )}
 
-      <Card as="section" aria-label="Calendar filters" className="p-4">
+      <Card as="section" aria-label={t('Calendar filters')} className="p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Select
-            label="Academic year"
-            options={(years.data?.items ?? []).length ? years.data.items.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: 'No academic years yet' }]}
+            label={t('Academic year')}
+            options={(years.data?.items ?? []).length ? years.data.items.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: t('No academic years yet') }]}
             value={year?.id ?? ''}
             onChange={(event) => {
               set('year', event.target.value);
@@ -238,8 +239,8 @@ export default function AcademicCalendarPage() {
           />
           {owner && (
             <Select
-              label="Branch (month view)"
-              options={branchList.length ? branchList.map((b) => ({ value: b.id, label: `${b.name} (${b.code})` })) : [{ value: '', label: 'No branches yet' }]}
+              label={t('Branch (month view)')}
+              options={branchList.length ? branchList.map((b) => ({ value: b.id, label: `${b.name} (${b.code})` })) : [{ value: '', label: t('No branches yet') }]}
               value={viewBranch}
               onChange={(event) => set('branch', event.target.value)}
             />
@@ -248,17 +249,17 @@ export default function AcademicCalendarPage() {
       </Card>
 
       {years.data && !year && (
-        <Alert variant="info" title="No academic year yet">
-          The calendar belongs to an academic year. {owner ? 'Plan one under Academic Years first.' : 'Your School Owner has not planned an academic year yet.'}
+        <Alert variant="info" title={t('No academic year yet')}>
+         {t('The calendar belongs to an academic year.')} {owner ? t('Plan one under Academic Years first.') : t('Your School Owner has not planned an academic year yet.')}
         </Alert>
       )}
       {(cal.status === 'error' || years.status === 'error') && (
         <Card>
-          <ErrorState title="The calendar could not be loaded" description="Check your connection and try again." onRetry={cal.status === 'error' ? cal.retry : years.retry} />
+          <ErrorState title={t('The calendar could not be loaded')} description={t('Check your connection and try again.')} onRetry={cal.status === 'error' ? cal.retry : years.retry} />
         </Card>
       )}
       {year && !data && cal.status !== 'error' && (
-        <div aria-busy="true" aria-label="Loading the calendar" className="flex flex-col gap-4">
+        <div aria-busy="true" aria-label={t('Loading the calendar')} className="flex flex-col gap-4">
           <Skeleton className="h-40" />
           <Skeleton className="h-72" />
         </div>
@@ -278,19 +279,19 @@ export default function AcademicCalendarPage() {
 
           <Card className="overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
-              <h2 className="text-card-title text-fg">Holidays, closures, reopenings and extra school days</h2>
-              <Checkbox label="Show cancelled" checked={showCancelled} onChange={(event) => setShowCancelled(event.target.checked)} />
+              <h2 className="text-card-title text-fg">{t('Holidays, closures, reopenings and extra school days')}</h2>
+              <Checkbox label={t('Show cancelled')} checked={showCancelled} onChange={(event) => setShowCancelled(event.target.checked)} />
             </div>
-            <div role="region" aria-label="Calendar entries" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-              <Table caption={`Calendar entries of ${data.academicYear.name}, by first day`}>
+            <div role="region" aria-label={t('Calendar entries')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+              <Table caption={t('Calendar entries of {name}, by first day', { name: data.academicYear.name })}>
                 <TableHead>
                   <TableRow interactive={false}>
-                    <TableHeaderCell>Name</TableHeaderCell>
-                    <TableHeaderCell>Type</TableHeaderCell>
-                    <TableHeaderCell>Branch</TableHeaderCell>
-                    <TableHeaderCell>Dates</TableHeaderCell>
-                    <TableHeaderCell>Status</TableHeaderCell>
-                    <TableHeaderCell align="right">Actions</TableHeaderCell>
+                    <TableHeaderCell>{t('Name')}</TableHeaderCell>
+                    <TableHeaderCell>{t('Type')}</TableHeaderCell>
+                    <TableHeaderCell>{t('Branch')}</TableHeaderCell>
+                    <TableHeaderCell>{t('Dates')}</TableHeaderCell>
+                    <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                    <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -298,8 +299,8 @@ export default function AcademicCalendarPage() {
                     <TableEmpty
                       columns={COLUMNS}
                       icon={CalendarDays}
-                      title="Nothing on the calendar"
-                      description={owner ? 'Add school holidays, and closures of a branch.' : 'School holidays and your branch’s closures appear here.'}
+                      title={t('Nothing on the calendar')}
+                      description={owner ? t('Add school holidays, and closures of a branch.') : t('School holidays and your branch’s closures appear here.')}
                     />
                   )}
                   {entries.map((entry) => {
@@ -310,37 +311,37 @@ export default function AcademicCalendarPage() {
                           <span className="flex flex-col">
                             {entry.name}
                             {entry.note && <span className="text-caption font-normal text-fg-muted">{entry.note}</span>}
-                            {entry.holiday && <span className="text-caption font-normal text-fg-muted">Reopens {entry.holiday.name}</span>}
-                            {entry.type === 'holiday' && entry.allowBranchReopening && <span className="text-caption font-normal text-fg-muted">Branches may reopen</span>}
-                            {entry.timetableDay && <span className="text-caption font-normal text-fg-muted">Follows {WEEKDAY_NAMES[entry.timetableDay]}’s timetable</span>}
+                            {entry.holiday && <span className="text-caption font-normal text-fg-muted">{t('Reopens')} {entry.holiday.name}</span>}
+                            {entry.type === 'holiday' && entry.allowBranchReopening && <span className="text-caption font-normal text-fg-muted">{t('Branches may reopen')}</span>}
+                            {entry.timetableDay && <span className="text-caption font-normal text-fg-muted">{t('Follows {v1}’s timetable', { v1: WEEKDAY_NAMES[entry.timetableDay] })}</span>}
                           </span>
                         </TableCell>
                         <TableCell>
                           <Badge variant={ENTRY_TYPES[entry.type].tone}>{ENTRY_TYPES[entry.type].label}</Badge>
                         </TableCell>
-                        <TableCell className="whitespace-nowrap text-fg-secondary">{entry.branch ? entry.branch.name : 'All branches'}</TableCell>
+                        <TableCell className="whitespace-nowrap text-fg-secondary">{entry.branch ? entry.branch.name : t('All branches')}</TableCell>
                         <TableCell className="whitespace-nowrap text-fg-secondary">
                           {entry.startDate === entry.endDate ? formatFullDay(entry.startDate) : `${formatFullDay(entry.startDate)} – ${formatFullDay(entry.endDate)}`}
-                          <span className="text-fg-muted"> · {entry.days} day{entry.days === 1 ? '' : 's'}</span>
+                          <span className="text-fg-muted"> {t('· {days} day', { days: entry.days })}{entry.days === 1 ? '' : 's'}</span>
                         </TableCell>
                         <TableCell>
                           <Badge variant={entry.status === 'active' ? (entry.endDate < data.today ? 'neutral' : 'success') : 'neutral'}>
-                            {entry.status === 'cancelled' ? 'Cancelled' : entry.endDate < data.today ? 'Past' : entry.startDate <= data.today ? 'Now' : 'Upcoming'}
+                            {entry.status === 'cancelled' ? t('Cancelled') : entry.endDate < data.today ? t('Past') : entry.startDate <= data.today ? t('Now') : t('Upcoming')}
                           </Badge>
                         </TableCell>
                         <TableCell align="right">
                           <TableActions>
                             {actions.rename && (
                               <Button variant="ghost" size="sm" onClick={() => setDialog({ type: 'entry', entry })}>
-                                Edit
+                               {t('Edit')}
                               </Button>
                             )}
                             {actions.cancel && (
                               <Button variant="ghost" size="sm" onClick={() => setDialog({ type: 'cancel-entry', entry, mode: actions.cancel })}>
-                                {actions.cancel === 'end' ? 'End early' : 'Cancel'}
+                                {actions.cancel === 'end' ? t('End early') : t('Cancel')}
                               </Button>
                             )}
-                            {!actions.rename && !actions.cancel && <span className="text-small text-fg-muted">{canManageEntry(entry, role) ? 'Read only' : 'Set by your School Owner'}</span>}
+                            {!actions.rename && !actions.cancel && <span className="text-small text-fg-muted">{canManageEntry(entry, role) ? t('Read only') : t('Set by your School Owner')}</span>}
                           </TableActions>
                         </TableCell>
                       </TableRow>
@@ -354,18 +355,18 @@ export default function AcademicCalendarPage() {
           {data.examinations?.length > 0 && (
             <Card as="section" aria-labelledby="calendar-exams" className="overflow-hidden">
               <div className="flex flex-col gap-0.5 border-b border-border px-4 py-3">
-                <h2 id="calendar-exams" className="text-card-title text-fg">Examinations</h2>
-                <p className="text-small text-fg-muted">Scheduled examinations, managed in Examinations. Their days stay school days; the classes sitting one that stops lessons have no normal lessons.</p>
+                <h2 id="calendar-exams" className="text-card-title text-fg">{t('Examinations')}</h2>
+                <p className="text-small text-fg-muted">{t('Scheduled examinations, managed in Examinations. Their days stay school days; the classes sitting one that stops lessons have no normal lessons.')}</p>
               </div>
-              <div role="region" aria-label="Scheduled examinations" tabIndex={0} className="overflow-x-auto">
-                <Table caption={`Scheduled examinations of ${data.academicYear.name}, by first day`}>
+              <div role="region" aria-label={t('Scheduled examinations')} tabIndex={0} className="overflow-x-auto">
+                <Table caption={t('Scheduled examinations of {name}, by first day', { name: data.academicYear.name })}>
                   <TableHead>
                     <TableRow interactive={false}>
-                      <TableHeaderCell>Name</TableHeaderCell>
-                      <TableHeaderCell>Classes</TableHeaderCell>
-                      <TableHeaderCell>Branch</TableHeaderCell>
-                      <TableHeaderCell>Dates</TableHeaderCell>
-                      <TableHeaderCell>Lessons</TableHeaderCell>
+                      <TableHeaderCell>{t('Name')}</TableHeaderCell>
+                      <TableHeaderCell>{t('Classes')}</TableHeaderCell>
+                      <TableHeaderCell>{t('Branch')}</TableHeaderCell>
+                      <TableHeaderCell>{t('Dates')}</TableHeaderCell>
+                      <TableHeaderCell>{t('Lessons')}</TableHeaderCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -377,12 +378,12 @@ export default function AcademicCalendarPage() {
                           </Link>
                         </TableCell>
                         <TableCell className="max-w-64 truncate" title={exam.classes.join(', ')}>{exam.classes.join(', ')}</TableCell>
-                        <TableCell>{exam.branch?.name ?? 'Every branch'}</TableCell>
+                        <TableCell>{exam.branch?.name ?? t('Every branch')}</TableCell>
                         <TableCell className="tabular-nums">
-                          {exam.startDate === exam.endDate ? exam.startDate : `${exam.startDate} to ${exam.endDate}`}
-                          <span className="block text-caption text-fg-muted">{exam.days} day{exam.days === 1 ? '' : 's'}</span>
+                          {exam.startDate === exam.endDate ? exam.startDate : t('{startDate} to {endDate}', { startDate: exam.startDate, endDate: exam.endDate })}
+                          <span className="block text-caption text-fg-muted">{exam.days} {t('day')}{exam.days === 1 ? '' : 's'}</span>
                         </TableCell>
-                        <TableCell>{exam.stopsLessons ? <Badge variant="accent">Stopped for its classes</Badge> : <Badge variant="neutral">Go on</Badge>}</TableCell>
+                        <TableCell>{exam.stopsLessons ? <Badge variant="accent">{t('Stopped for its classes')}</Badge> : <Badge variant="neutral">{t('Go on')}</Badge>}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -416,37 +417,37 @@ export default function AcademicCalendarPage() {
           <ConfirmModal
             open={dialog?.type === 'cancel-entry'}
             onClose={() => setDialog(null)}
-            title={dialog?.mode === 'end' ? `End ${dialog?.entry?.name} early?` : `Cancel ${dialog?.entry?.name}?`}
+            title={dialog?.mode === 'end' ? t('End {v1} early?', { v1: dialog?.entry?.name }) : t('Cancel {v1}?', { v1: dialog?.entry?.name })}
             description={
               dialog?.mode === 'end'
-                ? `Its last day becomes ${formatFullDay(addDays(data.firstEditableDate, -1))}. Days that have passed stay as they were.`
-                : 'It is kept in the history as cancelled.'
+                ? t('Its last day becomes {formatFullDay}. Days that have passed stay as they were.', { formatFullDay: formatFullDay(addDays(data.firstEditableDate, -1)) })
+                : t('It is kept in the history as cancelled.')
             }
-            confirmLabel={dialog?.mode === 'end' ? 'End early' : 'Cancel entry'}
+            confirmLabel={dialog?.mode === 'end' ? t('End early') : t('Cancel entry')}
             run={dialog?.type === 'cancel-entry' ? cancelEntryAction(role, dialog.entry) : () => null}
             onDone={() => done(dialog?.mode === 'end' ? `${dialog.entry.name} now ends earlier.` : `${dialog.entry.name} was cancelled.`)}
           >
-            {dialog?.entry?.type === 'holiday' && <p className="text-body text-fg-secondary">Branch reopenings of this holiday lose the same days.</p>}
+            {dialog?.entry?.type === 'holiday' && <p className="text-body text-fg-secondary">{t('Branch reopenings of this holiday lose the same days.')}</p>}
           </ConfirmModal>
           <ConfirmModal
             open={dialog?.type === 'cancel-weekdays'}
             onClose={() => setDialog(null)}
-            title="Cancel this scheduled change?"
-            description={dialog?.version ? `${dialog.version.followsSchool ? 'Following the school’s days' : daysText(dialog.version.days)} from ${formatFullDay(dialog.version.effectiveFrom)} will not apply.` : ''}
-            confirmLabel="Cancel change"
+            title={t('Cancel this scheduled change?')}
+            description={dialog?.version ? t('{v1} from {formatFullDay} will not apply.', { v1: dialog.version.followsSchool ? 'Following the school’s days' : daysText(dialog.version.days), formatFullDay: formatFullDay(dialog.version.effectiveFrom) }) : ''}
+            confirmLabel={t('Cancel change')}
             run={dialog?.type === 'cancel-weekdays' ? cancelWeekdaysAction(role, data.academicYear.id, dialog.version) : () => null}
             onDone={() => done('The scheduled change was cancelled.')}
           />
           <ConfirmModal
             open={dialog?.type === 'policy'}
             onClose={() => setDialog(null)}
-            title={dialog?.allowed ? 'Let branches set their own school days?' : 'Stop branches setting their own school days?'}
+            title={dialog?.allowed ? t('Let branches set their own school days?') : t('Stop branches setting their own school days?')}
             description={
               dialog?.allowed
-                ? `Managers may then choose different school days for their branch in ${data.academicYear.name}.`
-                : 'Every branch with its own days follows the school’s days from tomorrow; their scheduled changes are cancelled. Days that have passed stay as they were.'
+                ? t('Managers may then choose different school days for their branch in {name}.', { name: data.academicYear.name })
+                : t('Every branch with its own days follows the school’s days from tomorrow; their scheduled changes are cancelled. Days that have passed stay as they were.')
             }
-            confirmLabel={dialog?.allowed ? 'Allow' : 'Stop'}
+            confirmLabel={dialog?.allowed ? t('Allow') : t('Stop')}
             variant={dialog?.allowed ? 'primary' : 'danger'}
             run={dialog?.type === 'policy' ? branchWeekdaysAction(data.academicYear.id, dialog.allowed) : () => null}
             onDone={() => done(dialog?.allowed ? 'Branches may now set their own school days.' : 'Every branch follows the school’s days from tomorrow.')}

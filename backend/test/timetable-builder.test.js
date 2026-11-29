@@ -314,6 +314,18 @@ describe('readiness', () => {
     assert.ok(r.body.blockers.some((b) => b.code === 'SUBJECT_NO_WEEKLY' && b.subjectId === subjects.Art.id));
     assert.ok(r.body.blockers.some((b) => b.code === 'SUBJECT_NO_TEACHER' && b.subjectId === subjects.Maths.id && b.sectionId === sections.G2A.id));
 
+    // None: Maths in Grade 2A may stay without a teacher; it is then a warning, not a blocker.
+    const noneKey = `${sections.G2A.id}|${subjects.Maths.id}`;
+    let saved = await manager1(`${M}/setup`, { method: 'PUT', body: { noTeacher: { [noneKey]: true } } });
+    assert.equal(saved.status, 200);
+    assert.deepEqual(saved.body.setup.noTeacher, [noneKey]);
+    r = await manager1(`${M}/readiness`);
+    assert.ok(!r.body.blockers.some((b) => b.code === 'SUBJECT_NO_TEACHER'));
+    assert.ok(r.body.warnings.some((w) => w.code === 'SUBJECT_WITHOUT_TEACHER' && w.message.includes('Maths in Grade 2A')));
+    assert.equal((await manager1(`${M}/setup`, { method: 'PUT', body: { noTeacher: { [`${sections.G2A.id}|nope`]: true } } })).status, 400);
+    saved = await manager1(`${M}/setup`, { method: 'PUT', body: { noTeacher: { [noneKey]: false } } });
+    assert.deepEqual(saved.body.setup.noTeacher, []);
+
     await prisma.classSubject.updateMany({ where: { classId: classes.G2.id, subjectId: subjects.Art.id }, data: { weeklyLessons: 2 } });
     await teach('T5', 'G2A', 'Maths');
     r = await manager1(`${M}/readiness`);

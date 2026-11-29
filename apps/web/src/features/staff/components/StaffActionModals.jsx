@@ -4,11 +4,12 @@ import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { PASSWORD_MIN, passwordProblem } from '../../auth/passwordRules.js';
 import { addSampleStaff, reactivateStaff, resetStaffPassword, suspendStaff } from '../data/staffApi.js';
 import { validateReason } from '../utils/staffRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const failure = (error, verb) =>
   ['INVALID_STATUS', 'BRANCH_NOT_OPERATING'].includes(error.code) || error.status === 404 || error.status === 0
     ? error.message
-    : `The staff member could not be ${verb}. Try again.`;
+    : t('The staff member could not be {verb}. Try again.', { verb });
 const subtitle = (staff) => staff && `${staff.name} · ${staff.staffId}`;
 
 /** Value, field error, form error and saving state for a one-field dialog; reset when it opens. */
@@ -52,18 +53,18 @@ export function SuspendStaffModal({ staff, open, onClose, onDone }) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Suspend Staff"
+      title={t('Suspend Staff')}
       description={subtitle(staff)}
       loading={state.saving}
-      loadingLabel="Suspending…"
+      loadingLabel={t('Suspending…')}
       error={state.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={state.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} variant="danger" loading={state.saving}>
-            Suspend Staff
+           {t('Suspend Staff')}
           </Button>
         </>
       }
@@ -78,11 +79,11 @@ export function SuspendStaffModal({ staff, open, onClose, onDone }) {
         }}
       >
         <p className="rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-small text-warning-fg">
-          <strong>{staff?.name}</strong> will be signed out at once and cannot sign in until reactivated. The account, Staff ID and assignments are kept.
+          <strong>{staff?.name}</strong> {t('will be signed out at once and cannot sign in until reactivated. The account, Staff ID and assignments are kept.')}
         </p>
         <Textarea
           id={`${formId}-reason`}
-          label="Reason for suspension"
+          label={t('Reason for suspension')}
           required
           rows={3}
           value={state.value}
@@ -91,7 +92,7 @@ export function SuspendStaffModal({ staff, open, onClose, onDone }) {
             if (state.error) state.setError('');
           }}
           error={state.error}
-          hint="Recorded with the account and in the audit log."
+          hint={t('Recorded with the account and in the audit log.')}
         />
       </form>
     </Modal>
@@ -118,26 +119,26 @@ export function ReactivateStaffModal({ staff, open, onClose, onDone }) {
       open={open}
       onClose={onClose}
       size="sm"
-      title="Reactivate Staff"
+      title={t('Reactivate Staff')}
       description={subtitle(staff)}
       loading={state.saving}
-      loadingLabel="Reactivating…"
+      loadingLabel={t('Reactivating…')}
       error={state.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={state.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button variant="secondary" onClick={() => state.saveOnce(run)} loading={state.saving}>
-            Reactivate Staff
+           {t('Reactivate Staff')}
           </Button>
         </>
       }
     >
       <p className="text-body text-fg-secondary">
-        <strong className="text-fg">{staff?.name}</strong> will be able to sign in again with their password.
+        <strong className="text-fg">{staff?.name}</strong> {t('will be able to sign in again with their password.')}
       </p>
-      {staff?.suspensionReason && <p className="mt-3 text-small text-fg-muted">Suspended because: {staff.suspensionReason}</p>}
+      {staff?.suspensionReason && <p className="mt-3 text-small text-fg-muted">{t('Suspended because:')} {staff.suspensionReason}</p>}
     </Modal>
   );
 }
@@ -167,18 +168,18 @@ export function ResetStaffPasswordModal({ staff, open, onClose, onDone }) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Reset Password"
+      title={t('Reset Password')}
       description={subtitle(staff)}
       loading={state.saving}
-      loadingLabel="Saving…"
+      loadingLabel={t('Saving…')}
       error={state.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={state.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={state.saving}>
-            Set Temporary Password
+           {t('Set Temporary Password')}
           </Button>
         </>
       }
@@ -193,11 +194,11 @@ export function ResetStaffPasswordModal({ staff, open, onClose, onDone }) {
         }}
       >
         <p className="text-body text-fg-secondary">
-          <strong className="text-fg">{staff?.name}</strong> will be signed out and must choose a new password at the next sign-in.
+          <strong className="text-fg">{staff?.name}</strong> {t('will be signed out and must choose a new password at the next sign-in.')}
         </p>
         <Input
           id={`${formId}-password`}
-          label="New temporary password"
+          label={t('New temporary password')}
           type="password"
           required
           autoComplete="new-password"
@@ -207,7 +208,7 @@ export function ResetStaffPasswordModal({ staff, open, onClose, onDone }) {
             if (state.error) state.setError('');
           }}
           error={state.error}
-          hint={`At least ${PASSWORD_MIN} characters. Give it to the staff member yourself; it is not shown again.`}
+          hint={t('At least {PASSWORD_MIN} characters. Give it to the staff member yourself; it is not shown again.', { PASSWORD_MIN })}
         />
       </form>
     </Modal>
@@ -236,25 +237,25 @@ export function SampleStaffModal({ sample, open, onClose, onDone }) {
     } catch (failed) {
       state.setSaving(false);
       if (failed.details?.password) state.setError(failed.details.password);
-      else state.setFormError(['BRANCH_NOT_OPERATING', 'FORBIDDEN'].includes(failed.code) || failed.status === 0 ? failed.message : 'The sample staff could not be added. Try again; staff already added are kept.');
+      else state.setFormError(['BRANCH_NOT_OPERATING', 'FORBIDDEN'].includes(failed.code) || failed.status === 0 ? failed.message : t('The sample staff could not be added. Try again; staff already added are kept.'));
     }
   }
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title="Add Sample Staff"
-      description="For trying the system on a test system."
+      title={t('Add Sample Staff')}
+      description={t('For trying the system on a test system.')}
       loading={state.saving}
-      loadingLabel="Adding staff… this can take a minute."
+      loadingLabel={t('Adding staff… this can take a minute.')}
       error={state.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={state.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={state.saving} disabled={!missing}>
-            {missing ? `Add ${missing} Staff` : 'All Added'}
+            {missing ? t('Add {missing} Staff', { missing }) : t('All Added')}
           </Button>
         </>
       }
@@ -269,16 +270,16 @@ export function SampleStaffModal({ sample, open, onClose, onDone }) {
         }}
       >
         <p className="text-body text-fg-secondary">
-          {sample?.total} staff members: <strong className="text-fg">{sample?.teachers} teachers</strong> and {sample ? sample.total - sample.teachers : 0} others (Accountant, Secretary, Librarian, Security Guard, Cleaner). Each gets the next Staff ID, is active at once and signs in with their phone number and the temporary password below.
+          {sample?.total} {t('staff members:')} <strong className="text-fg">{sample?.teachers} {t('teachers')}</strong> {t('and')} {sample ? sample.total - sample.teachers : 0} {t('others (Accountant, Secretary, Librarian, Security Guard, Cleaner). Each gets the next Staff ID, is active at once and signs in with their phone number and the temporary password below.')}
         </p>
         {sample?.existing > 0 && (
           <p className="text-small text-fg-muted">
-            {sample.existing} of them {sample.existing === 1 ? 'is' : 'are'} already here; {missing ? `only the other ${missing} will be added` : 'nothing is left to add'}.
+           {t('{existing} of them', { existing: sample.existing })} {sample.existing === 1 ? t('is') : t('are')} {t('already here;')} {missing ? t('only the other {missing} will be added', { missing }) : t('nothing is left to add')}.
           </p>
         )}
         <Input
           id={`${formId}-password`}
-          label="Temporary password for all of them"
+          label={t('Temporary password for all of them')}
           type="password"
           required
           autoComplete="new-password"
@@ -289,7 +290,7 @@ export function SampleStaffModal({ sample, open, onClose, onDone }) {
             state.setError('');
           }}
           error={state.error}
-          hint="They must choose their own password at the first sign-in."
+          hint={t('They must choose their own password at the first sign-in.')}
         />
       </form>
     </Modal>

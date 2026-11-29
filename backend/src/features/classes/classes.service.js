@@ -350,7 +350,9 @@ export async function deactivateClass(scope, id, user, req) {
     if (inUse) {
       throw conflict(
         'CLASS_IN_USE',
-        `${current.name} has ${inUse} active section${inUse === 1 ? '' : 's'} in a planned or current academic year. Deactivate ${inUse === 1 ? 'it' : 'them'} first.`,
+        inUse === 1
+          ? `${current.name} has 1 active section in a planned or current academic year. Deactivate it first.`
+          : `${current.name} has ${inUse} active sections in a planned or current academic year. Deactivate them first.`,
         { sections: inUse },
       );
     }

@@ -6,7 +6,8 @@ import { createSingleFlight } from '../../lib/singleFlight.js';
 import { useBranding } from '../branding';
 import { PASSWORD_MIN, validatePasswordChange } from './passwordRules.js';
 import { useSession } from './SessionProvider.jsx';
-
+
+import { t } from '../../i18n/index.js';
 const EMPTY = { currentPassword: '', newPassword: '', confirmPassword: '' };
 
 /**
@@ -24,7 +25,7 @@ export default function ChangePasswordPage() {
   const [saveOnce] = useState(createSingleFlight);
 
   useEffect(() => {
-    if (loaded) document.title = `Change your password · ${platformName}`;
+    if (loaded) document.title = t('Change your password · {platformName}', { platformName });
   }, [loaded, platformName]);
 
   const set = (field) => (event) => {
@@ -47,7 +48,7 @@ export default function ChangePasswordPage() {
     } catch (error) {
       setSaving(false);
       if (error.details) setErrors(error.details);
-      else setFormError(error.status === 429 || error.status === 0 ? error.message : 'Your password could not be changed. Try again.');
+      else setFormError(error.status === 429 || error.status === 0 ? error.message : t('Your password could not be changed. Try again.'));
     }
   }
 
@@ -65,9 +66,9 @@ export default function ChangePasswordPage() {
               <KeyRound aria-hidden="true" className="size-6" />
             </span>
             <div className="flex flex-col gap-1">
-              <h1 className="text-page-title text-fg">Change your password</h1>
+              <h1 className="text-page-title text-fg">{t('Change your password')}</h1>
               <p className="text-small text-fg-muted">
-                Welcome, {user.name}. You signed in with a temporary password. Choose your own password to continue.
+               {t('Welcome, {name}. You signed in with a temporary password. Choose your own password to continue.', { name: user.name })}
               </p>
             </div>
           </div>
@@ -82,14 +83,14 @@ export default function ChangePasswordPage() {
               return saveOnce(save);
             }}
           >
-            <Input label="Temporary password" type="password" autoComplete="current-password" required {...field('currentPassword')} />
-            <Input label="New password" type="password" autoComplete="new-password" required hint={`At least ${PASSWORD_MIN} characters.`} {...field('newPassword')} />
-            <Input label="Confirm new password" type="password" autoComplete="new-password" required {...field('confirmPassword')} />
+            <Input label={t('Temporary password')} type="password" autoComplete="current-password" required {...field('currentPassword')} />
+            <Input label={t('New password')} type="password" autoComplete="new-password" required hint={t('At least {PASSWORD_MIN} characters.', { PASSWORD_MIN })} {...field('newPassword')} />
+            <Input label={t('Confirm new password')} type="password" autoComplete="new-password" required {...field('confirmPassword')} />
             <Button type="submit" loading={saving} className="mt-2 w-full">
-              Change Password
+             {t('Change Password')}
             </Button>
             <Button variant="ghost" onClick={signOut} disabled={saving} className="w-full">
-              Sign out
+             {t('Sign out')}
             </Button>
           </form>
         </Card>

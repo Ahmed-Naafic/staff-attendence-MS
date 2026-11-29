@@ -1,6 +1,7 @@
 import { once } from 'node:events';
 import { csvLine, CSV_BOM } from '../../common/csv.js';
-import { PdfDocument, toWinAnsi, wrapText } from '../../common/pdf.js';
+// The Unicode writer: names print as written, Arabic included (shaped, right to left).
+import { UnicodePdfDocument as PdfDocument, wrapText } from '../../common/unicodePdf.js';
 import { colName, createStyles, rowXml, sheetXml, workbookBuffer } from '../../common/xlsx.js';
 import { platformTimeZone } from '../platform-settings/settings.service.js';
 import { EXPORT_MAX_ROWS, exportFilename, exportPreview, localParts, readExportBatches } from './attendanceReports.service.js';
@@ -380,9 +381,8 @@ export class AttendancePdf {
     this.#firstPage();
   }
 
-  /** wrapText, noting on the document when a character had to be replaced (the page then says so). */
+  /** wrapText (characters no bundled font has are noted by the document itself: missingCharacters). */
   #wrap(text, font, size, width) {
-    if (toWinAnsi(text).replaced) this.doc.replacedCharacters = true;
     return wrapText(text, font, size, width);
   }
 
@@ -507,8 +507,8 @@ export class AttendancePdf {
       doc.line(PAGE.margin, PAGE.height - 22, PAGE.width - PAGE.margin, PAGE.height - 22, 'D3DCE6', 0.5);
       doc.text(footer, PAGE.margin, PAGE.height - 12, { size: 7.5, color: '73819A' });
       doc.text(`Page ${page} of ${pages}`, PAGE.width - PAGE.margin - 120, PAGE.height - 12, { size: 7.5, color: '73819A', align: 'right', width: 120 });
-      if (doc.replacedCharacters && page === 1) {
-        doc.text('Some characters cannot be shown in this PDF (shown as ?); the Excel and CSV exports contain the exact text.', PAGE.margin, PAGE.height - 26, { size: 7, color: 'B42318' });
+      if (doc.missingCharacters && page === 1) {
+        doc.text('Some characters cannot be shown in this PDF; the Excel and CSV exports contain the exact text.', PAGE.margin, PAGE.height - 26, { size: 7, color: 'B42318' });
       }
     });
   }

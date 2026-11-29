@@ -1,6 +1,7 @@
 import { Button, Card, Input, Select } from '../../../components/ui';
 import { MAX_DAYS, RANGE_PRESETS, YEAR_PRESET } from '../utils/reportRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const YEAR_LABEL = { current: ' (current)', closed: ' (closed)', planned: ' (planned)' };
 
 const statusLabel = (status) => (status === 'suspended' ? ' (suspended)' : '');
@@ -27,18 +28,18 @@ export function ReportFilterBar({ role, view, update, reset, filtered, today, op
   return (
     <Card as="section" aria-labelledby="attendance-filters-title" className="p-4">
       <h2 id="attendance-filters-title" className="sr-only">
-        Report filters
+       {t('Report filters')}
       </h2>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Select
-          label="Academic year"
-          options={[{ value: '', label: 'Any academic year' }, ...years.map((y) => ({ value: y.id, label: `${y.name}${YEAR_LABEL[y.status] ?? ''}` }))]}
+          label={t('Academic year')}
+          options={[{ value: '', label: t('Any academic year') }, ...years.map((y) => ({ value: y.id, label: `${y.name}${YEAR_LABEL[y.status] ?? ''}` }))]}
           value={view.year}
-          hint={year ? `${year.startDate} to ${year.endDate}` : undefined}
+          hint={year ? t('{startDate} to {endDate}', { startDate: year.startDate, endDate: year.endDate }) : undefined}
           onChange={(event) => update({ year: event.target.value, range: event.target.value ? YEAR_PRESET.value : 'today' })}
         />
         <Select
-          label="Dates"
+          label={t('Dates')}
           options={presets}
           value={view.range}
           error={rangeErrors.range}
@@ -51,40 +52,40 @@ export function ReportFilterBar({ role, view, update, reset, filtered, today, op
         />
         {view.range === 'custom' && (
           <>
-            <Input type="date" label="From" value={view.from} min={minDay} max={maxDay} error={rangeErrors.from} onChange={(event) => update({ from: event.target.value })} />
-            <Input type="date" label="To" value={view.to} min={minDay} max={maxDay} error={rangeErrors.to} hint={`Both dates included, at most ${MAX_DAYS} days.`} onChange={(event) => update({ to: event.target.value })} />
+            <Input type="date" label={t('From')} value={view.from} min={minDay} max={maxDay} error={rangeErrors.from} onChange={(event) => update({ from: event.target.value })} />
+            <Input type="date" label={t('To')} value={view.to} min={minDay} max={maxDay} error={rangeErrors.to} hint={t('Both dates included, at most {MAX_DAYS} days.', { MAX_DAYS })} onChange={(event) => update({ to: event.target.value })} />
           </>
         )}
         {owner && (
           <Select
-            label="Branch"
-            options={[{ value: '', label: 'All branches' }, ...branches.map((b) => ({ value: b.id, label: `${b.name} (${b.code})${statusLabel(b.status)}` }))]}
+            label={t('Branch')}
+            options={[{ value: '', label: t('All branches') }, ...branches.map((b) => ({ value: b.id, label: `${b.name} (${b.code})${statusLabel(b.status)}` }))]}
             value={view.branch}
             onChange={(event) => update({ branch: event.target.value, staff: '' })}
           />
         )}
         <div className="flex flex-col gap-2">
-          <Input type="search" label="Find staff" placeholder="Name or Staff ID…" value={staffQuery} onChange={(event) => onStaffQuery(event.target.value)} />
+          <Input type="search" label={t('Find staff')} placeholder={t('Name or Staff ID…')} value={staffQuery} onChange={(event) => onStaffQuery(event.target.value)} />
           <Select
-            label="Staff member"
+            label={t('Staff member')}
             hideLabel
-            options={[{ value: '', label: 'All staff' }, ...staffChoices.map((s) => ({ value: s.id, label: `${s.name}${s.staffId ? ` · ${s.staffId}` : ''}${statusLabel(s.status)}` }))]}
+            options={[{ value: '', label: t('All staff') }, ...staffChoices.map((s) => ({ value: s.id, label: `${s.name}${s.staffId ? ` · ${s.staffId}` : ''}${statusLabel(s.status)}` }))]}
             value={view.staff}
             onChange={(event) => update({ staff: event.target.value })}
           />
         </div>
         {showShift ? (
           <Select
-            label="Shift"
-            options={[{ value: '', label: 'All shifts' }, ...shiftChoices.map((s) => ({ value: s.key, label: s.start ? `${s.name} (${s.start}–${s.end})` : s.name }))]}
+            label={t('Shift')}
+            options={[{ value: '', label: t('All shifts') }, ...shiftChoices.map((s) => ({ value: s.key, label: s.start ? `${s.name} (${s.start}–${s.end})` : s.name }))]}
             value={view.shift}
             onChange={(event) => update({ shift: event.target.value })}
           />
         ) : (
-          <p className="self-end pb-2 text-small text-fg-muted">Choose a branch to filter by shift.</p>
+          <p className="self-end pb-2 text-small text-fg-muted">{t('Choose a branch to filter by shift.')}</p>
         )}
         <Button variant="outline" onClick={reset} disabled={!filtered} className="self-end">
-          Reset
+         {t('Reset')}
         </Button>
       </div>
     </Card>

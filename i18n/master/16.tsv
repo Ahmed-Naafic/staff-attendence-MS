@@ -1,0 +1,298 @@
+# English	Somali	Arabic — batch 16: platform settings, reports, schedules, school branding, school owners.
+Effective delay must be a whole number of days from {EFFECTIVE_DELAY_MIN} to {EFFECTIVE_DELAY_MAX}.	Dib u dhigista dhaqan galku waa inay noqotaa maalmo dhan oo u dhaxeeya {EFFECTIVE_DELAY_MIN} ilaa {EFFECTIVE_DELAY_MAX}.	يجب أن يكون تأخير السريان عددًا صحيحًا من الأيام من {EFFECTIVE_DELAY_MIN} إلى {EFFECTIVE_DELAY_MAX}.
+Not available yet: waiting for approved business rules.	Weli lama heli karo: waxaa la sugayaa xeerar ganacsi oo la ansixiyay.	غير متاح بعد: بانتظار قواعد عمل معتمدة.
+Not available yet: platform settings persistence is not implemented.	Weli lama heli karo: kaydinta dejinta madasha lama dhisin.	غير متاح بعد: لم يُنفَّذ حفظ إعدادات المنصة.
+Not available yet: platform operations are not implemented.	Weli lama heli karo: hawlgallada madasha lama dhisin.	غير متاح بعد: لم تُنفَّذ عمليات المنصة.
+Branding	Astaanta	الهوية
+Authentication	Xaqiijinta	المصادقة
+Registration	Diiwaangelinta	التسجيل
+Integrations	Isku xirka	التكاملات
+Data & Backup	Xogta & Kaydka	البيانات والنسخ الاحتياطي
+{value} (GMT+00:00)	{value} (GMT+00:00)	{value} (GMT+00:00)
+English	Ingiriisi	الإنجليزية
+Allow new school registrations	U oggolow diiwaangelinta dugsiyo cusub	السماح بتسجيل مدارس جديدة
+Allow new schools to register on the platform.	U oggolow dugsiyo cusub inay iska diiwaangeliyaan madasha.	السماح للمدارس الجديدة بالتسجيل في المنصة.
+Enable school owner creation	Shid samaynta milkiilayaasha dugsiyada	تفعيل إنشاء مالكي المدارس
+Allow creation of school owner accounts.	U oggolow samaynta akoonnada milkiilayaasha dugsiyada.	السماح بإنشاء حسابات مالكي المدارس.
+Enable audit logging	Shid diiwaangelinta hubinta	تفعيل سجل التدقيق
+Log important platform actions.	Diiwaangeli ficillada muhiimka ah ee madasha.	تسجيل الإجراءات المهمة في المنصة.
+Enable email notifications	Shid ogeysiisyada iimaylka	تفعيل إشعارات البريد
+Send email notifications for important events.	Dir ogeysiisyo iimayl dhacdooyinka muhiimka ah.	إرسال إشعارات بالبريد للأحداث المهمة.
+Enable SMS notifications	Shid ogeysiisyada SMS	تفعيل الإشعارات النصية
+Send SMS notifications (requires configuration).	Dir ogeysiisyo SMS (waxay u baahan tahay habayn).	إرسال إشعارات نصية (يتطلب إعدادًا).
+Enable maintenance mode	Shid habka dayactirka	تفعيل وضع الصيانة
+Put the platform in maintenance mode.	Geli madasha habka dayactirka.	وضع المنصة في وضع الصيانة.
+Total Owners	Wadarta Milkiilayaasha	إجمالي المالكين
+Active Owners	Milkiilayaasha Firfircoon	المالكون النشطون
+Suspended Owners	Milkiilayaasha la Hakiyay	المالكون المعلّقون
+School summary	Soo koobidda dugsiyada	ملخص المدارس
+Owner summary	Soo koobidda milkiilayaasha	ملخص المالكين
+Current status	Xaaladda hadda	الحالة الحالية
+Total {unit}	Wadarta {unit}	إجمالي {unit}
+Schools by City	Dugsiyada Magaalo kasta	المدارس حسب المدينة
+Current, most schools first	Hadda, kuwa dugsiyada ugu badan leh marka hore	الحالي، الأكثر مدارس أولًا
+No schools match these filters	Dugsi ku habboon shaandhooyinkan ma jiro	لا توجد مدارس تطابق هذه المرشحات
+Try another status or city.	Isku day xaalad ama magaalo kale.	جرّب حالة أو مدينة أخرى.
+Cities appear once schools are registered.	Magaalooyinku waxay muuqdaan marka dugsiyo la diiwaangeliyo.	تظهر المدن بعد تسجيل المدارس.
+Schools by city	Dugsiyada magaalo kasta	المدارس حسب المدينة
+{noun} created per {per}, {range}	{noun} la sameeyay {per} kasta, {range}	{noun} المنشأة لكل {per}، {range}
+Nothing was created between {range}.	Waxba lama samayn inta u dhaxaysa {range}.	لم يُنشأ شيء بين {range}.
+Trend period	Muddada isbeddelka	فترة الاتجاه
+Both creation trends	Labada isbeddel ee samaynta	اتجاها الإنشاء كلاهما
+School status	Xaaladda dugsiga	حالة المدرسة
+School reports	Warbixinnada dugsiyada	تقارير المدارس
+All cities	Dhammaan magaalooyinka	كل المدن
+Loading report	Warbixinta ayaa la soo rarayaa	جارٍ تحميل التقرير
+Last 3 months	3-dii bilood ee la soo dhaafay	آخر 3 أشهر
+Detailed analysis of schools and school owners on the platform.	Falanqayn faahfaahsan oo ku saabsan dugsiyada iyo milkiilayaasha dugsiyada ee madasha.	تحليل مفصّل للمدارس ومالكيها على المنصة.
+Report figures are unavailable right now. Check your connection and try again.	Tirooyinka warbixinta hadda lama heli karo. Hubi xiriirkaaga oo isku day mar kale.	أرقام التقرير غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.
+Summaries, cities and statuses are current. Trends use calendar	Soo koobidda, magaalooyinka iyo xaaladuhu waa kuwa hadda. Isbeddelladu waxay isticmaalaan	الملخصات والمدن والحالات حالية. تستخدم الاتجاهات
+months	bilaha jadwalka	الأشهر التقويمية
+in your time zone ( {timeZone}). Generated	aaggaaga waqtiga ( {timeZone}). La sameeyay	بتوقيتك ( {timeZone}). أُنشئ
+Filtered:	La shaandheeyay:	مُرشّح:
+Statuses appear once schools are registered.	Xaaladuhu waxay muuqdaan marka dugsiyo la diiwaangeliyo.	تظهر الحالات بعد تسجيل المدارس.
+School Creation Trend	Isbeddelka Samaynta Dugsiyada	اتجاه إنشاء المدارس
+No matching schools created in this period	Dugsi ku habboon oo xilligan la sameeyay ma jiro	لم تُنشأ مدارس مطابقة في هذه الفترة
+No schools created in this period	Xilligan dugsi lama samayn	لم تُنشأ مدارس في هذه الفترة
+School filters do not apply to owners	Shaandhooyinka dugsiyadu ma khuseeyaan milkiilayaasha	لا تنطبق مرشحات المدارس على المالكين
+Owner Status Distribution	Qaybinta Xaaladda Milkiilayaasha	توزيع حالات المالكين
+No owners yet	Weli milkiile ma jiro	لا يوجد مالكون بعد
+Statuses appear once school owners are added.	Xaaladuhu waxay muuqdaan marka milkiilayaasha dugsiyada la daro.	تظهر الحالات بعد إضافة مالكي المدارس.
+Owner Creation Trend	Isbeddelka Samaynta Milkiilayaasha	اتجاه إنشاء المالكين
+Owners	Milkiilayaasha	المالكون
+No owners created in this period	Xilligan milkiile lama samayn	لم يُنشأ مالكون في هذه الفترة
+The schedule could not be saved. Try again.	Jadwalka lama kaydin karin. Isku day mar kale.	تعذّر حفظ الجدول. حاول مرة أخرى.
+Change Schedule	Beddel Jadwalka	تغيير الجدول
+Times are in {timeZone}. A change saves a complete new schedule from the date you choose.	Waqtiyadu waxay ku jiraan {timeZone}. Isbeddelku wuxuu kaydiyaa jadwal cusub oo dhammaystiran laga bilaabo taariikhda aad doorato.	الأوقات بتوقيت {timeZone}. يحفظ التغيير جدولًا جديدًا كاملًا من التاريخ الذي تختاره.
+Save Schedule	Kaydi Jadwalka	حفظ الجدول
+Effective from	Dhaqan gal laga bilaabo	ساري من
+Effective time	Waqtiga dhaqan galka	وقت السريان
+ON: staff check out; working hours are calculated.	SHIDAN: shaqaaluhu waxay sameeyaan bixitaan; saacadaha shaqada waa la xisaabiyaa.	مفعّل: يسجّل الموظفون الانصراف؛ وتُحتسب ساعات العمل.
+OFF: only check-in is recorded.	DANSAN: imaanshaha oo keliya ayaa la diiwaangeliyaa.	متوقف: يُسجَّل الحضور فقط.
+A change is already scheduled from	Isbeddel ayaa horey loo qorsheeyay laga bilaabo	هناك تغيير مجدول بالفعل من
+. Saving replaces it (it is kept in the history as cancelled).	. Kaydintu way beddeshaa (waxaa lagu hayaa taariikhda isagoo la joojiyay).	. يستبدله الحفظ (يُحفظ في السجل كملغى).
+Shifts	Wareegyada	النوبات
+(shifts on the same day cannot overlap; no overnight shifts)	(wareegyada isla maalinta isma dul geli karaan; wareegyo habeen ma jiraan)	(لا يمكن أن تتداخل النوبات في اليوم نفسه؛ لا نوبات ليلية)
+Choose a shift	Dooro wareeg	اختر نوبة
+Saved earlier under this name; choose one of the shifts to rename it.	Horey ayaa loogu kaydiyay magacan; dooro mid ka mid ah wareegyada si aad magaciisa u beddesho.	محفوظة سابقًا بهذا الاسم؛ اختر إحدى النوبات لإعادة تسميتها.
+Choosing a shift fills in its usual times; you can change them.	Doorashada wareeg waxay buuxisaa waqtiyadiisa caadiga ah; waad beddeli kartaa.	يملأ اختيار النوبة أوقاتها المعتادة؛ يمكنك تغييرها.
+Remove shift {v1}	Ka saar wareegga {v1}	إزالة النوبة {v1}
+Working days	Maalmaha shaqada	أيام العمل
+Grace (min)	Muddada naxariista (daq)	مهلة السماح (د)
+Late after {late}	Daahay kadib {late}	متأخر بعد {late}
+Minutes after the start	Daqiiqado bilowga kadib	دقائق بعد البدء
+Absent after (min)	Maqan kadib (daq)	غائب بعد (د)
+Absent if no check-in by {absent}	Maqan haddii aan imaansho la samayn ilaa {absent}	غائب إن لم يسجّل الحضور بحلول {absent}
+Late after	Daahay kadib	متأخر بعد
+· absent if no check-in by	· maqan haddii aan imaansho la samayn ilaa	· غائب إن لم يسجّل الحضور بحلول
+Your branch is suspended.	Laantaada waa la hakiyay.	فرعك معلّق.
+· Check-out	· Bixitaan	· الانصراف
+ON	SHIDAN	مفعّل
+OFF	DANSAN	متوقف
+Loading schedule history	Taariikhda jadwalka ayaa la soo rarayaa	جارٍ تحميل سجل الجدول
+Could not load the history.	Taariikhda lama soo rari karin.	تعذّر تحميل السجل.
+Was scheduled from {whenText}	Waxaa loo qorsheeyay laga bilaabo {whenText}	كان مجدولًا من {whenText}
+From {whenText}{v2}	Laga bilaabo {whenText}{v2}	من {whenText}{v2}
+shift	wareeg	نوبة
+shifts	wareegyo	نوبات
+) · Check-out	) · Bixitaan	) · الانصراف
+ · never applied	 · weligiis ma dhaqan galin	 · لم يُطبَّق أبدًا
+The change could not be cancelled. Try again.	Isbeddelka lama joojin karin. Isku day mar kale.	تعذّر إلغاء التغيير. حاول مرة أخرى.
+The schedule change from	Isbeddelka jadwalka laga bilaabo	تغيير الجدول من
+The schedule cannot be changed while your branch or school is suspended.	Jadwalka lama beddeli karo inta laantaada ama dugsigaaga la hakiyay.	لا يمكن تغيير الجدول أثناء تعليق فرعك أو مدرستك.
+Shifts and check-out for your branch. Times are in {timeZone}; today is {today}.	Wareegyada iyo bixitaanka laantaada. Waqtiyadu waxay ku jiraan {timeZone}; maanta waa {today}.	النوبات والانصراف لفرعك. الأوقات بتوقيت {timeZone}؛ اليوم {today}.
+Shifts and check-out for your branch.	Wareegyada iyo bixitaanka laantaada.	النوبات والانصراف لفرعك.
+Set Schedule	Deji Jadwalka	تعيين الجدول
+You can view the schedule and its history, but not change it until it is reactivated.	Waad arki kartaa jadwalka iyo taariikhdiisa, laakiin ma beddeli kartid ilaa dib loo hawlgeliyo.	يمكنك عرض الجدول وسجله، لكن لا يمكنك تغييره حتى إعادة التفعيل.
+The schedule could not be loaded	Jadwalka lama soo rari karin	تعذّر تحميل الجدول
+Loading the schedule	Jadwalka ayaa la soo rarayaa	جارٍ تحميل الجدول
+No schedule in effect	Jadwal dhaqan gal ah ma jiro	لا يوجد جدول ساري
+Your branch's first schedule starts on {whenText}. Until then it has no working days.	Jadwalka koowaad ee laantaadu wuxuu bilaabmayaa {whenText}. Ilaa markaas ma laha maalmo shaqo.	يبدأ الجدول الأول لفرعك في {whenText}. حتى ذلك الحين لا أيام عمل فيه.
+Set your branch’s shifts and check-out setting. Until a schedule starts, your branch has no working days.	Deji wareegyada laantaada iyo dejinta bixitaanka. Ilaa jadwal bilaabmo, laantaadu ma laha maalmo shaqo.	اضبط نوبات فرعك وإعداد الانصراف. حتى يبدأ جدول، لا أيام عمل لفرعك.
+Scheduled change	Isbeddel la qorsheeyay	تغيير مجدول
+Choose the date the schedule takes effect.	Dooro taariikhda jadwalku dhaqan galayo.	اختر تاريخ سريان الجدول.
+Add at least one shift.	Ku dar ugu yaraan hal wareeg.	أضف نوبة واحدة على الأقل.
+A schedule can have at most {MAX_SHIFTS} shifts.	Jadwalku wuxuu yeelan karaa ugu badnaan {MAX_SHIFTS} wareeg.	يمكن أن يحتوي الجدول على {MAX_SHIFTS} نوبات على الأكثر.
+Choose the shift.	Dooro wareegga.	اختر النوبة.
+The shift name must be at most 60 characters.	Magaca wareeggu waa inuu ahaadaa ugu badnaan 60 xaraf.	يجب ألا يتجاوز اسم النوبة 60 حرفًا.
+The shift name cannot contain control characters.	Magaca wareeggu ma yeelan karo xarfo kontorool.	لا يمكن أن يحتوي اسم النوبة على أحرف تحكم.
+Another shift is already called "{v1}".	Wareeg kale ayaa horey loogu magacaabay "{v1}".	توجد نوبة أخرى باسم «{v1}».
+Choose at least one working day.	Dooro ugu yaraan hal maalin shaqo.	اختر يوم عمل واحدًا على الأقل.
+Enter the start time.	Geli waqtiga bilowga.	أدخل وقت البدء.
+Enter the end time.	Geli waqtiga dhammaadka.	أدخل وقت الانتهاء.
+The shift must end after it starts, on the same day (no overnight shifts).	Wareeggu waa inuu dhammaadaa kadib bilowgiisa, isla maalinta (wareegyo habeen ma jiraan).	يجب أن تنتهي النوبة بعد بدئها في اليوم نفسه (لا نوبات ليلية).
+Enter whole minutes (0 or more).	Geli daqiiqado dhan (0 ama ka badan).	أدخل دقائق كاملة (0 أو أكثر).
+At most the shift length ({length} min).	Ugu badnaan dhererka wareegga ({length} daq).	بطول النوبة على الأكثر ({length} د).
+Enter whole minutes after the start.	Geli daqiiqado dhan bilowga kadib.	أدخل دقائق كاملة بعد البدء.
+Not earlier than the end of the grace period.	Kama horrayn karto dhammaadka muddada naxariista.	ليس قبل نهاية مهلة السماح.
+Within the shift (at most {length} min).	Wareegga gudihiisa (ugu badnaan {length} daq).	ضمن النوبة ({length} د على الأكثر).
+Your branch has no schedule in effect: it can start today ({today}).	Laantaadu ma laha jadwal dhaqan gal ah: maanta ayuu bilaaban karaa ({today}).	ليس لفرعك جدول ساري: يمكن أن يبدأ اليوم ({today}).
+No assignments in effect: they can start today ({today}).	Qoondayn dhaqan gal ah ma jirto: maanta ayay bilaaban karaan ({today}).	لا توجد تعيينات سارية: يمكن أن تبدأ اليوم ({today}).
+Choose the time it takes effect.	Dooro waqtiga uu dhaqan galayo.	اختر وقت السريان.
+Choose a time after now ({time}). Changes cannot start in the past.	Dooro waqti hadda ka dambeeya ({time}). Isbeddelladu kama bilaaban karaan wakhti hore.	اختر وقتًا بعد الآن ({time}). لا يمكن أن تبدأ التغييرات في الماضي.
+Takes effect at this time ({timeZone}). Until then the current {v2} in effect.	Wuxuu dhaqan galayaa waqtigan ({timeZone}). Ilaa markaas {v2} hadda ayaa dhaqan gal ah.	يسري في هذا الوقت ({timeZone}). حتى ذلك الحين يبقى {v2} الحالي ساريًا.
+All days	Dhammaan maalmaha	كل الأيام
+Full-time	Waqti buuxa	دوام كامل
+Part-time	Waqti dhiman	دوام جزئي
+Preview · {mode} · {language}	Hordhac · {mode} · {language}	معاينة · {mode} · {language}
+Dark mode	Habka mugdiga	الوضع الداكن
+Light mode	Habka iftiinka	الوضع الفاتح
+Sign-in page	Bogga soo gelitaanka	صفحة تسجيل الدخول
+Application	App-ka	التطبيق
+Present today	Maanta joogay	الحاضرون اليوم
+Fees collected	Lacagaha la ururiyay	الرسوم المحصّلة
+Accent label	Calaamad muuqata	تسمية مميزة
+Attendance not taken	Imaanshaha lama qaadin	لم يُسجَّل الحضور
+Grade 5A has no attendance for this morning.	Fasalka 5A ma laha imaansho saaka.	لا يوجد حضور للصف 5A هذا الصباح.
+Search students	Raadi ardayda	البحث عن الطلاب
+Name or student ID	Magac ama aqoonsiga ardayga	الاسم أو رقم الطالب
+Muted helper text under a field.	Qoraal caawimo ah oo daciif ah oo goob ka hooseeya.	نص مساعد خافت تحت حقل.
+Receipt No.	Lambarka rasiidhka	رقم الإيصال
+November	Noofembar	نوفمبر
+Student invoice	Qaansheegga ardayga	فاتورة الطالب
+September – November	Sebtembar – Noofembar	سبتمبر – نوفمبر
+Fee collection report	Warbixinta ururinta lacagaha	تقرير تحصيل الرسوم
+The domains could not be loaded	Domain-yada lama soo rari karin	تعذّر تحميل النطاقات
+Subdomain	Subdomain	النطاق الفرعي
+The school's own address under {base}. Reserved words (www, api, admin, login, app…) cannot be used.	Cinwaanka gaarka ah ee dugsiga ee hoos yimaada {base}. Erayada xifdisan (www, api, admin, login, app…) lama isticmaali karo.	العنوان الخاص بالمدرسة تحت {base}. لا يمكن استخدام الكلمات المحجوزة (www وapi وadmin وlogin وapp…).
+Subdomains are not configured on this server (BRAND_BASE_DOMAIN). The slug can be reserved now; it works once the base domain is set.	Subdomain-yada laguma habayn server-kan (BRAND_BASE_DOMAIN). Slug-ka hadda waa la xifdin karaa; wuxuu shaqeynayaa marka domain-ka saldhigga la dejiyo.	النطاقات الفرعية غير مُعدّة على هذا الخادم (BRAND_BASE_DOMAIN). يمكن حجز المعرّف الآن؛ ويعمل بعد ضبط النطاق الأساسي.
+Slug	Slug	المعرّف
+Subdomain saved.	Subdomain-ka waa la kaydiyay.	تم حفظ النطاق الفرعي.
+Subdomain removed.	Subdomain-ka waa la saaray.	تمت إزالة النطاق الفرعي.
+Users of this school work at: {origin}	Isticmaalayaasha dugsigan waxay ka shaqeeyaan: {origin}	يعمل مستخدمو هذه المدرسة على: {origin}
+Custom domain	Domain gaar ah	نطاق مخصص
+One domain per school, e.g. portal.yourschool.edu.so. It needs two DNS records at the school's DNS provider, then activation.	Hal domain dugsi kasta, tusaale portal.yourschool.edu.so. Wuxuu u baahan yahay laba diiwaan DNS bixiyaha DNS ee dugsiga, kadib hawlgelin.	نطاق واحد لكل مدرسة، مثل portal.yourschool.edu.so. يحتاج إلى سجلَّي DNS لدى مزوّد DNS للمدرسة، ثم التفعيل.
+The hosting connection is not configured (VERCEL_API_TOKEN, VERCEL_WEB_PROJECT_ID): domains can be added and verified, but not activated yet.	Xiriirka martigelinta lama habayn (VERCEL_API_TOKEN, VERCEL_WEB_PROJECT_ID): domain-yada waa la dari karaa oo la xaqiijin karaa, laakiin weli lama hawlgelin karo.	اتصال الاستضافة غير مُعدّ (VERCEL_API_TOKEN وVERCEL_WEB_PROJECT_ID): يمكن إضافة النطاقات والتحقق منها، لكن لا يمكن تفعيلها بعد.
+HTTPS by the host	HTTPS waxaa bixiya martigeliyaha	HTTPS من المضيف
+HTTPS waits for DNS	HTTPS wuxuu sugayaa DNS	HTTPS بانتظار DNS
+Copy	Koobi	نسخ
+For a domain without a subdomain (apex), use an A record to {address} instead of the CNAME.	Domain aan subdomain lahayn (apex), isticmaal diiwaan A oo loo jeedo {address} halkii CNAME.	لنطاق بلا نطاق فرعي (الجذر)، استخدم سجل A يشير إلى {address} بدلًا من CNAME.
+Added {when} by {who} · last checked {checked}	Waxaa ku daray {who} {when} · markii ugu dambeysay la hubiyay {checked}	أضافه {who} في {when} · آخر فحص {checked}
+Check again	Mar kale hubi	التحقق مرة أخرى
+Verify DNS records	Xaqiiji diiwaannada DNS	التحقق من سجلات DNS
+Domain activated. HTTPS is issued by the host once DNS has spread.	Domain-ka waa la hawlgeliyay. HTTPS waxaa bixiya martigeliyaha marka DNS-ku faafo.	تم تفعيل النطاق. يُصدر المضيف HTTPS بعد انتشار DNS.
+Activate	Hawlgeli	تفعيل
+Domain	Domain	النطاق
+Domain added. Create the two DNS records, then verify.	Domain-ka waa la daray. Samee labada diiwaan DNS, kadib xaqiiji.	تمت إضافة النطاق. أنشئ سجلَّي DNS ثم تحقق.
+Add domain	Ku dar domain	إضافة نطاق
+Removed domains ({count})	Domain-yada la saaray ({count})	النطاقات المُزالة ({count})
+Remove {host}?	Ma ka saaraysaa {host}?	إزالة {host}؟
+The domain stops working for the school at once. Its record is kept in the history.	Domain-ku isla markiiba wuu u joojinayaa shaqada dugsiga. Diiwaankiisa waxaa lagu hayaa taariikhda.	يتوقف النطاق عن العمل للمدرسة فورًا. يُحفظ سجله في السجل.
+Domain removed.	Domain-ka waa la saaray.	تمت إزالة النطاق.
+Branding · {school}	Astaanta · {school}	الهوية · {school}
+Draft saved. Preview it, then publish when it is ready.	Qabyada waa la kaydiyay. Hordhac u samee, kadib daabac marka uu diyaar noqdo.	تم حفظ المسودة. عاينها ثم انشرها عندما تكون جاهزة.
+{what} uploaded. Save the draft to keep it.	{what} waa la soo geliyay. Kaydi qabyada si aad u hayso.	تم رفع {what}. احفظ المسودة للاحتفاظ به.
+The branding could not be loaded	Astaanta lama soo rari karin	تعذّر تحميل الهوية
+{school} · how the school looks in the web app, the mobile app, sign-in pages, notifications and documents.	{school} · sida dugsigu ugu muuqdo app-ka shabakadda, app-ka mobilka, bogagga soo gelitaanka, ogeysiisyada iyo dukumentiyada.	{school} · كيف تظهر المدرسة في تطبيق الويب وتطبيق الجوال وصفحات الدخول والإشعارات والمستندات.
+Back to the school	Ku noqo dugsiga	العودة إلى المدرسة
+Save the draft first.	Marka hore kaydi qabyada.	احفظ المسودة أولًا.
+Fix the colour combinations that are not readable.	Hagaaji isku-darka midabada aan la akhrin karin.	أصلح تركيبات الألوان غير المقروءة.
+Enter the display name in English.	Geli magaca muuqda ee Ingiriisiga.	أدخل اسم العرض بالإنجليزية.
+Upload the light mode logo.	Soo geli astaanta habka iftiinka.	ارفع شعار الوضع الفاتح.
+{mode}: {label} — {ratio}:1, needs {required}:1	{mode}: {label} — {ratio}:1, waxay u baahan tahay {required}:1	{mode}: {label} — {ratio}:1، يحتاج {required}:1
+File storage is not set up on this server: images cannot be uploaded yet.	Kaydinta faylasha laguma dejin server-kan: sawirro weli lama soo gelin karo.	تخزين الملفات غير مُعدّ على هذا الخادم: لا يمكن رفع الصور بعد.
+You have unsaved changes. Save the draft before you publish.	Waxaad leedahay isbeddello aan la kaydin. Kaydi qabyada ka hor intaadan daabicin.	لديك تغييرات غير محفوظة. احفظ المسودة قبل النشر.
+Branding sections	Qaybaha astaanta	أقسام الهوية
+Identity	Aqoonsiga	الهوية
+Colours	Midabada	الألوان
+Version history	Taariikhda noocyada	سجل الإصدارات
+Domains	Domain-yada	النطاقات
+DEFAULT: EduTrack branding. ACTIVE: the school's branding. DISABLED: kept, but EduTrack's is shown.	CAADI: astaanta EduTrack. FIRFIRCOON: astaanta dugsiga. LA DAMIYAY: waa la hayaa, laakiin tan EduTrack ayaa la muujiyaa.	افتراضي: هوية EduTrack. نشط: هوية المدرسة. معطّل: محفوظة، لكن تظهر هوية EduTrack.
+Changed {when} by {who}	Waxaa beddelay {who} {when}	غيّرها {who} في {when}
+Disable branding	Dami astaanta	تعطيل الهوية
+Enable branding	Shid astaanta	تفعيل الهوية
+Publishing the first version turns the school's branding on.	Daabacaadda nooca koowaad waxay shiddaa astaanta dugsiga.	يُفعّل نشر الإصدار الأول هوية المدرسة.
+Published version	Nooca la daabacay	الإصدار المنشور
+Version {version} · published {when} by {who}	Nooca {version} · waxaa daabacay {who} {when}	الإصدار {version} · نشره {who} في {when}
+Nothing is published yet: the school shows EduTrack's branding.	Weli waxba lama daabicin: dugsigu wuxuu muujiyaa astaanta EduTrack.	لم يُنشر شيء بعد: تعرض المدرسة هوية EduTrack.
+Draft last saved {when} by {who}.	Qabyada waxaa ugu dambeyntii kaydiyay {who} {when}.	آخر حفظ للمسودة بواسطة {who} في {when}.
+Images	Sawirrada	الصور
+Images are checked from their contents (type, size, pixels). SVG files are not accepted.	Sawirrada waxaa laga hubiyaa waxa ku jira (nooca, cabbirka, pixel-yada). Faylasha SVG lama aqbalo.	تُفحص الصور من محتواها (النوع والحجم والبكسلات). لا تُقبل ملفات SVG.
+Replace	Beddel	استبدال
+Upload	Soo geli	رفع
+Remove from the draft	Ka saar qabyada	إزالة من المسودة
+Colours suggested from the logo	Midabada laga soo jeediyay astaanta	ألوان مقترحة من الشعار
+Use these colours	Isticmaal midabadan	استخدام هذه الألوان
+Names and tagline	Magacyada iyo hal-ku-dhegga	الأسماء والشعار النصي
+Each in Somali, Arabic and English. People see the one of their language; English when a translation is missing. The school's legal name (School profile) is not changed.	Mid kastaa Soomaali, Carabi iyo Ingiriisi. Dadku waxay arkaan kan luqaddooda; Ingiriisiga marka turjumaad maqan tahay. Magaca sharciga ah ee dugsiga (Xogta dugsiga) isma beddelo.	كل منها بالصومالية والعربية والإنجليزية. يرى الناس ما يوافق لغتهم؛ والإنجليزية عند غياب الترجمة. لا يتغير الاسم الرسمي للمدرسة (ملف المدرسة).
+Font	Farta	الخط
+Approved fonts that cover Somali, English and Arabic. Fonts cannot be uploaded.	Farta la ansixiyay ee dabooleysa Soomaali, Ingiriisi iyo Carabi. Far lama soo gelin karo.	خطوط معتمدة تغطي الصومالية والإنجليزية والعربية. لا يمكن رفع خطوط.
+Brand colours	Midabada astaanta	ألوان الهوية
+Suggested from the logo; change any of them. Light and dark palettes are generated from these three.	Waxaa laga soo jeediyay astaanta; beddel mid kasta. Midabada iftiinka iyo mugdiga waxaa laga sameeyaa saddexdan.	مقترحة من الشعار؛ غيّر أيًا منها. تُنشأ لوحتا الوضع الفاتح والداكن من هذه الثلاثة.
+Restore generated palette	Soo celi midabada la sameeyay	استعادة اللوحة المُنشأة
+Adjust the palettes by hand	Gacanta ku hagaaji midabada	ضبط اللوحات يدويًا
+The palettes are adjusted by hand: changing the brand colours no longer changes them. Restore the generated palette to follow the brand colours again.	Midabada gacanta ayaa lagu hagaajiyay: beddelidda midabada astaanta hadda ma beddesho. Soo celi midabada la sameeyay si ay mar kale u raacaan midabada astaanta.	اللوحات مضبوطة يدويًا: لم يعد تغيير ألوان الهوية يغيّرها. استعد اللوحة المُنشأة لتتبع ألوان الهوية مرة أخرى.
+The palettes follow the brand colours.	Midabadu waxay raacaan midabada astaanta.	تتبع اللوحات ألوان الهوية.
+Readability (WCAG AA)	Akhrisnaanta (WCAG AA)	قابلية القراءة (WCAG AA)
+Text needs 4.5:1 against its background; focus outlines and chart marks 3:1. A branding with an unreadable combination cannot be published.	Qoraalku wuxuu u baahan yahay 4.5:1 marka loo eego asalkiisa; xariiqyada diiradda iyo calaamadaha shaxda 3:1. Astaan leh isku-dar aan la akhrin karin lama daabici karo.	يحتاج النص إلى 4.5:1 مقابل خلفيته؛ وحدود التركيز وعلامات الرسوم 3:1. لا يمكن نشر هوية بها تركيبة غير مقروءة.
+Every essential combination is readable in both modes.	Isku-dar kasta oo muhiim ah waa la akhrin karaa labada habba.	كل تركيبة أساسية مقروءة في الوضعين.
+Dark mode palette	Midabada habka mugdiga	لوحة الوضع الداكن
+Light mode palette	Midabada habka iftiinka	لوحة الوضع الفاتح
+Mode	Habka	الوضع
+Showing your unsaved changes.	Waxaa la muujinayaa isbeddelladaada aan la kaydin.	تُعرض تغييراتك غير المحفوظة.
+Showing the saved draft (revision {revision}).	Waxaa la muujinayaa qabyada la kaydiyay (dib u eegista {revision}).	تُعرض المسودة المحفوظة (المراجعة {revision}).
+Published versions are never changed or deleted. Rolling back publishes a copy of an earlier version as a new version.	Noocyada la daabacay weligood lama beddelo lamana tirtiro. Dib u celintu waxay daabacdaa nuqul nooc hore ah oo nooc cusub ah.	لا تُغيَّر الإصدارات المنشورة ولا تُحذف أبدًا. يعيد التراجع نشر نسخة من إصدار سابق كإصدار جديد.
+Nothing is published yet.	Weli waxba lama daabicin.	لم يُنشر شيء بعد.
+Version {version}	Nooca {version}	الإصدار {version}
+Restored from {version}	Laga soo celiyay {version}	مستعاد من {version}
+Published {when} by {who}	Waxaa daabacay {who} {when}	نشره {who} في {when}
+Roll back to this version	Dib ugu celi noocan	التراجع إلى هذا الإصدار
+Publish this branding?	Ma daabacaysaa astaantan?	نشر هذه الهوية؟
+It becomes version {version} and {school} shows it at once (web, mobile app, sign-in pages, new receipts and invoices). Documents already issued keep their branding.	Waxay noqonaysaa nooca {version}, {school}-na isla markiiba wuu muujinayaa (shabakadda, app-ka mobilka, bogagga soo gelitaanka, rasiidhada iyo qaansheegyada cusub). Dukumentiyada horey loo soo saaray waxay haysanayaan astaantooda.	يصبح الإصدار {version} وتعرضه {school} فورًا (الويب وتطبيق الجوال وصفحات الدخول والإيصالات والفواتير الجديدة). تحتفظ المستندات الصادرة سابقًا بهويتها.
+Published. The school now shows this branding.	Waa la daabacay. Dugsigu hadda wuxuu muujinayaa astaantan.	تم النشر. تعرض المدرسة الآن هذه الهوية.
+Disable the school's branding?	Ma damisaa astaanta dugsiga?	تعطيل هوية المدرسة؟
+EduTrack's branding is shown instead. Nothing is deleted: enabling it again restores the latest published version.	Astaanta EduTrack ayaa la muujinayaa halkeeda. Waxba lama tirtirayo: mar kale shididdu waxay soo celinaysaa nooca ugu dambeeyay ee la daabacay.	تظهر هوية EduTrack بدلًا منها. لا يُحذف شيء: يعيد التفعيل آخر إصدار منشور.
+Branding disabled.	Astaanta waa la damiyay.	تم تعطيل الهوية.
+Enable the school's branding?	Ma shidaysaa astaanta dugsiga?	تفعيل هوية المدرسة؟
+The latest published version is shown again at once.	Nooca ugu dambeeyay ee la daabacay isla markiiba mar kale ayaa la muujinayaa.	يظهر آخر إصدار منشور مرة أخرى فورًا.
+Branding enabled.	Astaanta waa la shiday.	تم تفعيل الهوية.
+Restored as a new version.	Waxaa loo soo celiyay nooc cusub.	تمت الاستعادة كإصدار جديد.
+Roll back to version {version}?	Ma dib ugu celinaysaa nooca {version}?	التراجع إلى الإصدار {version}؟
+A copy of version {version} is published as a new version. The history is kept.	Nuqul nooca {version} ah ayaa loo daabacayaa nooc cusub. Taariikhda waa la hayaa.	تُنشر نسخة من الإصدار {version} كإصدار جديد. يُحتفظ بالسجل.
+Roll back	Dib u celi	تراجع
+{name} (hex)	{name} (hex)	{name} (hex)
+The account is active: the owner can sign in.	Akoonku waa firfircoon yahay: milkiiluhu wuu soo geli karaa.	الحساب نشط: يمكن للمالك تسجيل الدخول.
+The account is suspended: the owner cannot sign in until it is reactivated.	Akoonka waa la hakiyay: milkiiluhu ma soo geli karo ilaa dib loo hawlgeliyo.	الحساب معلّق: لا يمكن للمالك الدخول حتى إعادة تفعيله.
+Last sign-in:	Soo gelitaankii ugu dambeeyay:	آخر تسجيل دخول:
+Not signed in yet	Weli ma soo galin	لم يسجّل الدخول بعد
+Edit Owner	Wax ka beddel Milkiilaha	تعديل المالك
+Personal Information	Macluumaadka Shakhsiga ah	المعلومات الشخصية
+Edit personal information	Wax ka beddel macluumaadka shakhsiga ah	تعديل المعلومات الشخصية
+School Information	Macluumaadka Dugsiga	معلومات المدرسة
+View school {name}	Eeg dugsiga {name}	عرض المدرسة {name}
+View School	Eeg Dugsiga	عرض المدرسة
+{location}, Somalia	{location}, Soomaaliya	{location}، الصومال
+No school is linked to this account.	Dugsi laguma xirin akoonkan.	لا توجد مدرسة مرتبطة بهذا الحساب.
+Account Status	Xaaladda Akoonka	حالة الحساب
+This owner is suspended	Milkiilahan waa la hakiyay	هذا المالك معلّق
+Reason: {suspensionReason}	Sababta: {suspensionReason}	السبب: {suspensionReason}
+Account created	Akoonka waa la sameeyay	تم إنشاء الحساب
+Schools could not be loaded	Dugsiyada lama soo rari karin	تعذّر تحميل المدارس
+Load schools again	Mar kale soo rar dugsiyada	إعادة تحميل المدارس
+Loading schools…	Dugsiyada ayaa la soo rarayaa…	جارٍ تحميل المدارس…
+Every school already has an owner	Dugsi kastaa horey ayuu u lahaa milkiile	لكل مدرسة مالك بالفعل
+Choose a school	Dooro dugsi	اختر مدرسة
+Register a school first: each school can have one owner.	Marka hore diiwaangeli dugsi: dugsi kastaa wuxuu yeelan karaa hal milkiile.	سجّل مدرسة أولًا: يمكن أن يكون لكل مدرسة مالك واحد.
+Only schools without an owner are listed. The school cannot be changed later.{v1}	Dugsiyada aan milkiile lahayn oo keliya ayaa la liis gareeyay. Dugsiga goor dambe lama beddeli karo.{v1}	تُدرج المدارس التي ليس لها مالك فقط. لا يمكن تغيير المدرسة لاحقًا.{v1}
+This school owner no longer exists.	Milkiilahan dugsiga hadda ma jiro.	لم يعد مالك المدرسة هذا موجودًا.
+The school owner could not be saved. Try again.	Milkiilaha dugsiga lama kaydin karin. Isku day mar kale.	تعذّر حفظ مالك المدرسة. حاول مرة أخرى.
+Add School Owner	Ku dar Milkiilaha Dugsiga	إضافة مالك مدرسة
+The owner account is active once it is added, and the owner signs in with the initial password.	Akoonka milkiilaha waa firfircoon yahay marka la daro, milkiiluhuna wuxuu ku soo galaa furaha sirta bilowga ah.	يصبح حساب المالك نشطًا بمجرد إضافته، ويسجّل المالك الدخول بكلمة المرور الأولية.
+Owner of {v1}. The school cannot be changed.	Milkiilaha {v1}. Dugsiga lama beddeli karo.	مالك {v1}. لا يمكن تغيير المدرسة.
+Adding owner…	Milkiilaha ayaa la darayaa…	جارٍ إضافة المالك…
+Add Owner	Ku dar Milkiile	إضافة مالك
+The owner signs in with this email.	Milkiiluhu wuxuu ku soo galaa iimaylkan.	يسجّل المالك الدخول بهذا البريد.
+Initial password	Furaha sirta bilowga ah	كلمة المرور الأولية
+At least {MIN_PASSWORD_LENGTH} characters. Give it to the owner securely; it is not shown again.	Ugu yaraan {MIN_PASSWORD_LENGTH} xaraf. Si ammaan ah u sii milkiilaha; mar kale lama muujinayo.	{MIN_PASSWORD_LENGTH} أحرف على الأقل. أعطها للمالك بأمان؛ لن تُعرض مرة أخرى.
+Search and filter school owners	Raadi oo shaandhee milkiilayaasha dugsiyada	البحث في مالكي المدارس وتصفيتهم
+Search school owners	Raadi milkiilayaasha dugsiyada	البحث في مالكي المدارس
+Search owners by name, email, or school…	Ku raadi milkiilayaasha magac, iimayl, ama dugsi…	ابحث عن المالكين بالاسم أو البريد أو المدرسة…
+All locations	Dhammaan goobaha	كل المواقع
+Registration date	Taariikhda diiwaangelinta	تاريخ التسجيل
+Owner name	Magaca milkiilaha	اسم المالك
+Loading school owners	Milkiilayaasha dugsiyada ayaa la soo rarayaa	جارٍ تحميل مالكي المدارس
+School owners on the platform	Milkiilayaasha dugsiyada ee madasha	مالكو المدارس على المنصة
+No school owners found	Milkiile dugsi lama helin	لم يُعثر على مالكي مدارس
+No school owners match your search and filters.	Milkiile dugsi ku habboon raadintaada iyo shaandhooyinka ma jiro.	لا يوجد مالكو مدارس يطابقون بحثك ومرشحاتك.
+No school owners yet	Weli milkiile dugsi ma jiro	لا يوجد مالكو مدارس بعد
+Add a school owner to give a school its owner account.	Ku dar milkiile dugsi si aad dugsi u siiso akoonka milkiilihiisa.	أضف مالك مدرسة لمنح المدرسة حساب مالكها.

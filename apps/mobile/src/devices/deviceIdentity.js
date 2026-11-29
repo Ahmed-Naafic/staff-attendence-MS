@@ -16,7 +16,8 @@ import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 import { APP_VERSION } from '../config';
 import { wipeDatabase } from '../db/database';
-
+
+import { t } from '../i18n/index.js';
 const INSTALLATION = 'edutrack.device.installation';
 const SECRET = 'edutrack.device.secret';
 const OPTIONS = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
@@ -34,7 +35,7 @@ export async function installationId() {
 export async function deviceInfo() {
   return {
     installationId: await installationId(),
-    name: (Constants.deviceName || (Platform.OS === 'ios' ? 'iPhone' : 'Android phone')).slice(0, 80),
+    name: (Constants.deviceName || (Platform.OS === 'ios' ? 'iPhone' : t('Android phone'))).slice(0, 80),
     platform: Platform.OS === 'ios' || Platform.OS === 'android' ? Platform.OS : 'other',
     model: Platform.constants?.Model ?? null,
     appVersion: APP_VERSION,

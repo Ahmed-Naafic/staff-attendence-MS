@@ -1,9 +1,10 @@
+import { t } from '../i18n/index.js';
 /*
  * Lesson screen rules. The server decides; these keep the screens right while offline (the phone's
  * clock against the lesson's times) and show marks waiting on the phone over the server's list.
  */
 
-export const STATUS_LABELS = { present: 'Present', absent: 'Absent', late: 'Late', excused: 'Excused', not_marked: 'Not marked', pending: 'Not marked yet' };
+export const STATUS_LABELS = { present: t('Present'), absent: t('Absent'), late: t('Late'), excused: t('Excused'), not_marked: t('Not marked'), pending: t('Not marked yet') };
 export const STATUS_TONES = { present: 'success', absent: 'error', late: 'warning', excused: 'info', not_marked: 'neutral', pending: 'neutral' };
 
 /** 'upcoming' | 'open' | 'closed', from the lesson's opening and deadline and the phone's clock. */
@@ -13,7 +14,7 @@ export function lessonState(lesson, now = new Date()) {
   return 'closed';
 }
 
-export const STATE_LABELS = { upcoming: 'Not open yet', open: 'Open', closed: 'Closed' };
+export const STATE_LABELS = { upcoming: t('Not open yet'), open: t('Open'), closed: t('Closed') };
 
 /**
  * The class list as the teacher should see it: each student's server status, replaced by the latest
@@ -59,5 +60,5 @@ export function countText(students, draft = {}) {
     else if (status) other += 1;
     else open += 1;
   }
-  return [present && `${present} present`, absent && `${absent} absent`, other && `${other} other`, open && `${open} not marked`].filter(Boolean).join(' · ') || 'No students';
+  return [present && `${present} present`, absent && `${absent} absent`, other && `${other} other`, open && `${open} not marked`].filter(Boolean).join(' · ') || t('No students');
 }

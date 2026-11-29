@@ -1,0 +1,251 @@
+# English	Somali	Arabic — batch 04: academic calendar, academic years, announcements.
+Add to calendar	Ku dar jadwalka sanadka	إضافة إلى التقويم
+Edit {v1}	Wax ka beddel {v1}	تعديل {v1}
+{name}. Days before {formatFullDay} are fixed and cannot be changed.	{name}. Maalmaha ka horreeya {formatFullDay} waa go'an yihiin lamana beddeli karo.	{name}. الأيام قبل {formatFullDay} ثابتة ولا يمكن تغييرها.
+Add	Ku dar	إضافة
+Save changes	Kaydi isbeddellada	حفظ التغييرات
+Type	Nooca	النوع
+No school at any branch.	Dugsi kama jiro laan kasta.	لا دراسة في أي فرع.
+No school at one branch (e.g. flooding, security).	Dugsi kama jiro hal laan (tusaale daad, amni).	لا دراسة في فرع واحد (مثل الفيضانات أو الأمن).
+School on these days following one weekday’s timetable: a make-up day, or a timetable swap. Closures and holidays still win.	Dugsi maalmahan iyadoo la raacayo jadwalka hal maalin oo toddobaadka ah: maalin magdhow ah, ama isbeddel jadwal. Xiritaannada iyo fasaxyadu weli way ka horreeyaan.	دراسة في هذه الأيام وفق جدول أحد أيام الأسبوع: يوم تعويضي أو تبديل جدول. تبقى الإغلاقات والعطل لها الأولوية.
+School at one branch during part of a school holiday that allows it.	Dugsi hal laan inta lagu jiro qayb ka mid ah fasax dugsi oo oggolaanaya.	دراسة في فرع واحد خلال جزء من عطلة مدرسية تسمح بذلك.
+Whole school (every branch)	Dugsiga oo dhan (laan kasta)	المدرسة بأكملها (كل الفروع)
+Choose a branch	Dooro laan	اختر فرعًا
+Holiday to reopen	Fasaxa dib loo furayo	العطلة المراد إعادة الفتح فيها
+Choose a holiday	Dooro fasax	اختر عطلة
+No holiday allows reopening	Fasax oggolaanaya dib u furid ma jiro	لا توجد عطلة تسمح بإعادة الفتح
+{name} ({startDate} to {endDate})	{name} ({startDate} ilaa {endDate})	{name} (من {startDate} إلى {endDate})
+Only holidays that allow branches to reopen are listed.	Waxaa liiska ku jira oo keliya fasaxyada oggolaanaya in laamuhu dib u furmaan.	تُدرج فقط العطل التي تسمح للفروع بإعادة الفتح.
+Name	Magaca	الاسم
+Eid al-Fitr	Ciidul Fidri	عيد الفطر
+Closed: road flooding	Xiran: daad waddo	مغلق: فيضان الطريق
+Make-up day for the flood closure	Maalin magdhow ah xiritaankii daadka	يوم تعويضي لإغلاق الفيضان
+School open during {name}	Dugsigu wuu furan yahay inta lagu jiro {name}	المدرسة مفتوحة خلال {name}
+Optional: named after the holiday when left empty.	Ikhtiyaari: waxaa loogu magac daray fasaxa haddii la dhaafo.	اختياري: يُسمّى باسم العطلة إذا تُرك فارغًا.
+Follows the timetable of	Wuxuu raacaa jadwalka	يتبع جدول
+Choose a weekday	Dooro maalin toddobaadka ah	اختر يومًا من الأسبوع
+Started: fixed. End it and add a new one to change it.	Wuu bilaabmay: waa go'an yahay. Dhammee oo ku dar mid cusub si aad u beddesho.	بدأ: ثابت. أنهِه وأضف واحدًا جديدًا لتغييره.
+Its lessons and bell times are those of this weekday.	Casharradiisa iyo waqtiyada gambaleelku waa kuwa maalintan toddobaadka ah.	حصصه وأوقات أجراسه هي تلك الخاصة بهذا اليوم من الأسبوع.
+First day	Maalinta koowaad	اليوم الأول
+Already passed: fixed.	Wuu dhaafay: waa go'an yahay.	انقضى بالفعل: ثابت.
+Last day	Maalinta ugu dambeysa	اليوم الأخير
+Note	Qoraal	ملاحظة
+Optional.	Ikhtiyaari.	اختياري.
+Branches may reopen	Laamuhu dib way u furmi karaan	يمكن للفروع إعادة الفتح
+Managers may then open their branch on some of these days. Turning it off cancels the reopenings’ later days.	Maamulayaashu markaas waxay furi karaan laantooda qaar ka mid ah maalmahan. Damintiisu waxay joojisaa maalmaha dambe ee dib u furidda.	يمكن للمديرين حينها فتح فروعهم في بعض هذه الأيام. إيقافه يلغي الأيام اللاحقة لإعادة الفتح.
+Extra school day: {name} ({v2}'s timetable)	Maalin dugsi oo dheeraad ah: {name} (jadwalka {v2})	يوم دراسي إضافي: {name} (جدول {v2})
+School day (reopened: {name})	Maalin dugsi (dib loo furay: {name})	يوم دراسي (إعادة فتح: {name})
+School day	Maalin dugsi	يوم دراسي
+School holiday: {name}	Fasax dugsi: {name}	عطلة مدرسية: {name}
+Branch closed: {name}	Laanta waa xiran tahay: {name}	الفرع مغلق: {name}
+No school	Dugsi ma jiro	لا دراسة
+{name}: {schoolDays} school day{v3} this month.	{name}: {schoolDays} maalmood dugsi{v3} bishan.	{name}: {schoolDays} يوم دراسي{v3} هذا الشهر.
+School days of the branch.	Maalmaha dugsiga ee laanta.	أيام الدراسة في الفرع.
+Previous	Hore	السابق
+Next	Xiga	التالي
+Choose a branch to see its school days.	Dooro laan si aad u aragto maalmaheeda dugsiga.	اختر فرعًا لعرض أيام الدراسة فيه.
+School days could not be loaded	Maalmaha dugsiga lama soo rari karin	تعذّر تحميل أيام الدراسة
+Check your connection and try again.	Hubi xiriirkaaga kadibna isku day mar kale.	تحقق من اتصالك وحاول مرة أخرى.
+School days, {formatMonthYear}	Maalmaha dugsiga, {formatMonthYear}	أيام الدراسة، {formatMonthYear}
+Extra ({v1})	Dheeraad ({v1})	إضافي ({v1})
+Reopened	Dib loo furay	أُعيد الفتح
+Legend	Furaha sharraxa	المفتاح
+School holiday	Fasax dugsi	عطلة مدرسية
+Branch closed	Laanta waa xiran tahay	الفرع مغلق
+No school (weekend, outside the year, or days not set)	Dugsi ma jiro (dhammaadka toddobaadka, sanadka ka baxsan, ama maalmo aan la dejin)	لا دراسة (عطلة نهاية الأسبوع، خارج العام، أو أيام غير محددة)
+Examination (its classes have no normal lessons when it stops lessons)	Imtixaan (fasalladiisu cashar caadi ah ma lahan marka uu joojiyo casharrada)	امتحان (لا حصص عادية لصفوفه عندما يوقف الحصص)
+In effect	Dhaqan gal	ساري المفعول
+Scheduled	La qorsheeyay	مُجدول
+Earlier	Hore	سابق
+Follows the school’s days	Wuxuu raacaa maalmaha dugsiga	يتبع أيام المدرسة
+from	laga bilaabo	من
+Cancel change	Jooji isbeddelka	إلغاء التغيير
+The school: {daysText}.	Dugsiga: {daysText}.	المدرسة: {daysText}.
+Not set yet: no day counts as a school day until they are.	Weli lama dejin: maalinna looma tirinayo maalin dugsi ilaa la dejiyo.	لم تُضبط بعد: لا يُحتسب أي يوم كيوم دراسي حتى تُضبط.
+Independent of staff shifts.	Kama hoos yimaado wareegyada shaqaalaha.	مستقل عن نوبات الموظفين.
+Branches may set their own school days	Laamuhu waxay dejin karaan maalmahooda dugsiga	يمكن للفروع تحديد أيام دراستها الخاصة
+When on, each branch’s Manager may choose different days for their branch. Turning it off returns every branch to the school’s days from tomorrow.	Marka uu shidan yahay, maamulaha laan kasta wuxuu dooran karaa maalmo kala duwan laantiisa. Damintiisu waxay laan kasta ku celinaysaa maalmaha dugsiga laga bilaabo berri.	عند تفعيله، يمكن لمدير كل فرع اختيار أيام مختلفة لفرعه. إيقافه يعيد كل فرع إلى أيام المدرسة اعتبارًا من الغد.
+own days ({daysText})	maalmo u gaar ah ({daysText})	أيام خاصة ({daysText})
+the school’s days	maalmaha dugsiga	أيام المدرسة
+Your branch:	Laantaada:	فرعك:
+its own days ({daysText})	maalmaheeda u gaarka ah ({daysText})	أيامه الخاصة ({daysText})
+follows the school’s days	waxay raacdaa maalmaha dugsiga	يتبع أيام المدرسة
+ Your School Owner has not allowed branches to set their own days.	 Milkiilaha dugsigaagu uma oggolaan laamaha inay dejistaan maalmahooda.	 لم يسمح مالك مدرستك للفروع بتحديد أيامها الخاصة.
+Set branch school days	Deji maalmaha dugsiga ee laanta	تحديد أيام الدراسة للفرع
+When students have school: weekly school days for each academic year, school holidays, and branch closures. Student attendance follows this calendar.	Marka ardaydu dugsi leeyihiin: maalmaha dugsiga toddobaadlaha ah ee sanad dugsiyeed kasta, fasaxyada dugsiga, iyo xiritaannada laamaha. Imaanshaha ardaydu wuxuu raacaa jadwalkan.	متى يدرس الطلاب: أيام الدراسة الأسبوعية لكل عام دراسي، والعطل المدرسية، وإغلاقات الفروع. يتبع حضور الطلاب هذا التقويم.
+When students have school at your branch: the school’s days and holidays, your branch’s closures and reopenings. Student attendance follows this calendar.	Marka ardaydu dugsi ku leeyihiin laantaada: maalmaha iyo fasaxyada dugsiga, xiritaannada iyo dib u furidda laantaada. Imaanshaha ardaydu wuxuu raacaa jadwalkan.	متى يدرس الطلاب في فرعك: أيام المدرسة وعطلها، وإغلاقات فرعك وإعادة فتحه. يتبع حضور الطلاب هذا التقويم.
+Your school is suspended	Dugsigaaga waa la hakiyay	مدرستك موقوفة
+You can view the calendar but not change it until the school is reactivated.	Waad arki kartaa jadwalka laakiin ma beddeli kartid ilaa dugsiga dib loo hawlgeliyo.	يمكنك عرض التقويم دون تغييره حتى إعادة تفعيل المدرسة.
+{name} is closed	{name} waa xiran yahay	{name} مغلق
+Its calendar is kept as it is and cannot be changed.	Jadwalkiisa sidiisa ayaa loo hayaa lamana beddeli karo.	يُحتفظ بتقويمه كما هو ولا يمكن تغييره.
+Calendar filters	Shaandhaynta jadwalka	مرشحات التقويم
+Academic year	Sanad dugsiyeed	العام الدراسي
+No academic years yet	Weli sanad dugsiyeed ma jiro	لا توجد أعوام دراسية بعد
+Branch (month view)	Laan (muuqaal bil ah)	الفرع (عرض الشهر)
+No branches yet	Weli laan ma jirto	لا توجد فروع بعد
+No academic year yet	Weli sanad dugsiyeed ma jiro	لا يوجد عام دراسي بعد
+The calendar belongs to an academic year.	Jadwalku wuxuu ka tirsan yahay sanad dugsiyeed.	ينتمي التقويم إلى عام دراسي.
+Plan one under Academic Years first.	Marka hore mid ku qorshee Sannadaha Dugsiga.	خطّط لواحد أولًا في الأعوام الدراسية.
+Your School Owner has not planned an academic year yet.	Milkiilaha dugsigaagu weli ma qorsheyn sanad dugsiyeed.	لم يخطط مالك مدرستك لعام دراسي بعد.
+The calendar could not be loaded	Jadwalka lama soo rari karin	تعذّر تحميل التقويم
+Loading the calendar	Jadwalka ayaa la soo rarayaa	جارٍ تحميل التقويم
+Holidays, closures, reopenings and extra school days	Fasaxyo, xiritaanno, dib u furid iyo maalmo dugsi oo dheeraad ah	العطل والإغلاقات وإعادة الفتح والأيام الدراسية الإضافية
+Show cancelled	Muuji kuwa la joojiyay	عرض الملغاة
+Calendar entries	Gelinnada jadwalka	إدخالات التقويم
+Calendar entries of {name}, by first day	Gelinnada jadwalka {name}, maalinta koowaad	إدخالات تقويم {name}، حسب اليوم الأول
+Dates	Taariikhaha	التواريخ
+Status	Xaaladda	الحالة
+Actions	Ficillada	الإجراءات
+Nothing on the calendar	Jadwalka waxba kuma qorna	لا شيء في التقويم
+Add school holidays, and closures of a branch.	Ku dar fasaxyada dugsiga, iyo xiritaannada laanta.	أضف العطل المدرسية وإغلاقات الفروع.
+School holidays and your branch’s closures appear here.	Fasaxyada dugsiga iyo xiritaannada laantaada halkan ayay ka muuqdaan.	تظهر هنا العطل المدرسية وإغلاقات فرعك.
+Reopens	Dib u furmaya	يُعاد الفتح
+Follows {v1}’s timetable	Wuxuu raacaa jadwalka {v1}	يتبع جدول {v1}
+All branches	Dhammaan laamaha	كل الفروع
+· {days} day	· {days} maalin	· {days} يوم
+Cancelled	La joojiyay	ملغى
+Past	La dhaafay	سابق
+Now	Hadda	الآن
+Upcoming	Soo socda	قادم
+Edit	Wax ka beddel	تعديل
+End early	Hore u dhammee	إنهاء مبكر
+Read only	Akhris oo keliya	للقراءة فقط
+Set by your School Owner	Waxaa dejiyay milkiilaha dugsigaaga	حدده مالك مدرستك
+Scheduled examinations, managed in Examinations. Their days stay school days; the classes sitting one that stops lessons have no normal lessons.	Imtixaannada la qorsheeyay, waxaa lagu maareeyaa Imtixaannada. Maalmahoodu waxay ahaanayaan maalmo dugsi; fasallada gelaya mid joojiya casharrada cashar caadi ah ma yeeshaan.	الامتحانات المجدولة، تُدار في الامتحانات. تبقى أيامها أيامًا دراسية؛ والصفوف التي تخضع لامتحان يوقف الحصص لا تحصل على حصص عادية.
+Scheduled examinations	Imtixaannada la qorsheeyay	الامتحانات المجدولة
+Scheduled examinations of {name}, by first day	Imtixaannada la qorsheeyay ee {name}, maalinta koowaad	الامتحانات المجدولة لـ {name}، حسب اليوم الأول
+Lessons	Casharrada	الحصص
+Every branch	Laan kasta	كل فرع
+{startDate} to {endDate}	{startDate} ilaa {endDate}	من {startDate} إلى {endDate}
+day	maalin	يوم
+Stopped for its classes	Waa loo joojiyay fasalladiisa	متوقف لصفوفه
+Go on	Way socdaan	مستمرة
+End {v1} early?	Hore u dhammee {v1}?	إنهاء {v1} مبكرًا؟
+Cancel {v1}?	Jooji {v1}?	إلغاء {v1}؟
+Its last day becomes {formatFullDay}. Days that have passed stay as they were.	Maalintiisa ugu dambeysa waxay noqonaysaa {formatFullDay}. Maalmaha dhaafay sidoodii ayay ahaanayaan.	يصبح يومه الأخير {formatFullDay}. تبقى الأيام المنقضية كما كانت.
+It is kept in the history as cancelled.	Waxaa lagu hayaa taariikhda isagoo la joojiyay.	يُحتفظ به في السجل كملغى.
+Cancel entry	Jooji gelinta	إلغاء الإدخال
+Branch reopenings of this holiday lose the same days.	Dib u furidda laamaha ee fasaxan waxay waayayaan maalmaha isku midka ah.	تفقد عمليات إعادة فتح الفروع في هذه العطلة الأيام نفسها.
+Cancel this scheduled change?	Ma joojinaysaa isbeddelkan la qorsheeyay?	إلغاء هذا التغيير المجدول؟
+{v1} from {formatFullDay} will not apply.	{v1} laga bilaabo {formatFullDay} dhaqan geli maayo.	لن يُطبَّق {v1} اعتبارًا من {formatFullDay}.
+Let branches set their own school days?	Ma u oggolaanaysaa laamaha inay dejistaan maalmahooda dugsiga?	السماح للفروع بتحديد أيام دراستها؟
+Stop branches setting their own school days?	Ma joojinaysaa laamaha inay dejistaan maalmahooda dugsiga?	منع الفروع من تحديد أيام دراستها؟
+Managers may then choose different school days for their branch in {name}.	Maamulayaashu markaas waxay dooran karaan maalmo dugsi oo kala duwan laantooda {name}.	يمكن للمديرين حينها اختيار أيام دراسة مختلفة لفرعهم في {name}.
+Every branch with its own days follows the school’s days from tomorrow; their scheduled changes are cancelled. Days that have passed stay as they were.	Laan kasta oo maalmo u gaar ah leh waxay raaci doontaa maalmaha dugsiga laga bilaabo berri; isbeddelladooda la qorsheeyay waa la joojinayaa. Maalmaha dhaafay sidoodii ayay ahaanayaan.	يتبع كل فرع له أيام خاصة أيام المدرسة اعتبارًا من الغد؛ وتُلغى تغييراته المجدولة. تبقى الأيام المنقضية كما كانت.
+Allow	Oggolow	السماح
+Stop	Jooji	إيقاف
+Mon	Isn	الاثنين
+Tue	Tal	الثلاثاء
+Wed	Arb	الأربعاء
+Thu	Kha	الخميس
+Fri	Jim	الجمعة
+Sat	Sab	السبت
+Sun	Axd	الأحد
+Branch closure	Xiritaanka laanta	إغلاق الفرع
+Branch reopening	Dib u furidda laanta	إعادة فتح الفرع
+Extra school day	Maalin dugsi oo dheeraad ah	يوم دراسي إضافي
+Outside the academic year	Sanad dugsiyeedka ka baxsan	خارج العام الدراسي
+School days not set	Maalmaha dugsiga lama dejin	أيام الدراسة غير محددة
+Not a school day	Ma aha maalin dugsi	ليس يومًا دراسيًا
+Choose at least one school day.	Dooro ugu yaraan hal maalin dugsi.	اختر يومًا دراسيًا واحدًا على الأقل.
+Choose the date the days apply from.	Dooro taariikhda maalmuhu ka dhaqan galayaan.	اختر التاريخ الذي تُطبَّق منه الأيام.
+Choose a date within the year ({yearStart} to {yearEnd}).	Dooro taariikh sanadka gudihiisa ah ({yearStart} ilaa {yearEnd}).	اختر تاريخًا ضمن العام ({yearStart} إلى {yearEnd}).
+Name is required, e.g. Eid al-Fitr.	Magacu waa qasab, tusaale Ciidul Fidri.	الاسم مطلوب، مثل عيد الفطر.
+Name must be at most {ENTRY_NAME_MAX} characters.	Magacu waa inuu noqdaa ugu badnaan {ENTRY_NAME_MAX} xaraf.	يجب ألا يتجاوز الاسم {ENTRY_NAME_MAX} حرفًا.
+Note must be at most {NOTE_MAX} characters.	Qoraalku waa inuu noqdaa ugu badnaan {NOTE_MAX} xaraf.	يجب ألا تتجاوز الملاحظة {NOTE_MAX} حرفًا.
+Choose a branch.	Dooro laan.	اختر فرعًا.
+Choose the holiday to reopen.	Dooro fasaxa dib loo furayo.	اختر العطلة المراد إعادة الفتح فيها.
+Choose the weekday whose timetable the day follows.	Dooro maalinta toddobaadka ee maalintu raacayso jadwalkeeda.	اختر يوم الأسبوع الذي يتبع اليوم جدوله.
+Choose the first day.	Dooro maalinta koowaad.	اختر اليوم الأول.
+Choose the last day.	Dooro maalinta ugu dambeysa.	اختر اليوم الأخير.
+The last day cannot be before the first day.	Maalinta ugu dambeysa ma noqon karto ka hor maalinta koowaad.	لا يمكن أن يكون اليوم الأخير قبل اليوم الأول.
+Choose dates within the year ({yearStart} to {yearEnd}).	Dooro taariikho sanadka gudihiisa ah ({yearStart} ilaa {yearEnd}).	اختر تواريخ ضمن العام ({yearStart} إلى {yearEnd}).
+Days before {firstEditable} are fixed. Choose {firstEditable} or later.	Maalmaha ka horreeya {firstEditable} waa go'an yihiin. Dooro {firstEditable} ama ka dambe.	الأيام قبل {firstEditable} ثابتة. اختر {firstEditable} أو ما بعده.
+A reopening lies within its holiday ({start} to {end}).	Dib u furiddu waxay ku jirtaa fasaxeeda gudihiisa ({start} ilaa {end}).	تقع إعادة الفتح ضمن عطلتها ({start} إلى {end}).
+The academic year could not be {verb}. Try again.	Sanad dugsiyeedka lama {verb} karin. Isku day mar kale.	تعذّر {verb} العام الدراسي. حاول مرة أخرى.
+Start Academic Year	Bilow Sanad Dugsiyeed	بدء العام الدراسي
+Close {name} and Start	Xir {name} oo Bilow	إغلاق {name} والبدء
+Start Year	Bilow Sanadka	بدء العام
+Starting…	Waa la bilaabayaa…	جارٍ البدء…
+becomes your school’s current academic year for every branch. Branch Managers see it at once.	wuxuu noqonayaa sanad dugsiyeedka hadda ee dugsigaaga laan kasta. Maamulayaasha laamuhu isla markiiba way arkaan.	يصبح العام الدراسي الحالي لمدرستك في كل فرع. يراه مديرو الفروع فورًا.
+is the current year now. Starting	waa sanadka hadda socda. Bilaabidda	هو العام الحالي الآن. البدء
+closes it. A closed year is kept as it is and cannot be changed, restarted or deleted.	waa xiraysaa. Sanad la xiray sidiisa ayaa loo hayaa lamana beddeli karo, dib loo bilaabi karo ama la tirtiri karo.	يغلقه. يُحتفظ بالعام المغلق كما هو ولا يمكن تغييره أو إعادة بدئه أو حذفه.
+Close Academic Year	Xir Sanad Dugsiyeedka	إغلاق العام الدراسي
+Close Year	Xir Sanadka	إغلاق العام
+Closing…	Waa la xirayaa…	جارٍ الإغلاق…
+will be closed, and your school will have no current year until you start another. Closing cannot be undone.	waa la xiri doonaa, dugsigaaguna ma yeelan doono sanad socda ilaa aad mid kale bilowdo. Xiridda dib looma celin karo.	سيُغلق، ولن يكون لمدرستك عام حالي حتى تبدأ عامًا آخر. لا يمكن التراجع عن الإغلاق.
+Delete Planned Year	Tirtir Sanadka la Qorsheeyay	حذف العام المخطط
+Delete Year	Tirtir Sanadka	حذف العام
+Deleting…	Waa la tirtirayaa…	جارٍ الحذف…
+was never started, so it can be deleted. The audit log keeps a record of it.	weligiis lama bilaabin, sidaas darteed waa la tirtiri karaa. Diiwaanka hubintu wuu hayaa raadkiisa.	لم يبدأ قط، لذا يمكن حذفه. يحتفظ سجل التدقيق بسجل له.
+This academic year no longer exists.	Sanad dugsiyeedkani hadda ma jiro.	لم يعد هذا العام الدراسي موجودًا.
+The academic year could not be saved. Try again.	Sanad dugsiyeedka lama kaydin karin. Isku day mar kale.	تعذّر حفظ العام الدراسي. حاول مرة أخرى.
+The year applies to every branch of your school. It stays planned until you start it.	Sanadku wuxuu khuseeyaa laan kasta oo dugsigaaga ah. Wuxuu ahaanayaa mid la qorsheeyay ilaa aad bilowdo.	ينطبق العام على كل فروع مدرستك. يبقى مخططًا حتى تبدأه.
+This is your school’s current year. Changes apply to every branch at once.	Kani waa sanadka hadda ee dugsigaaga. Isbeddelladu isla markiiba waxay khuseeyaan laan kasta.	هذا هو العام الحالي لمدرستك. تُطبَّق التغييرات على كل الفروع فورًا.
+Change the name or dates before the year starts.	Beddel magaca ama taariikhaha ka hor inta uusan sanadku bilaabmin.	غيّر الاسم أو التواريخ قبل بدء العام.
+Plan Academic Year	Qorshee Sanad Dugsiyeed	تخطيط عام دراسي
+Edit Academic Year	Wax ka beddel Sanad Dugsiyeedka	تعديل العام الدراسي
+Planning…	Waa la qorsheynayaa…	جارٍ التخطيط…
+Saving…	Waa la kaydinayaa…	جارٍ الحفظ…
+Plan Year	Qorshee Sanadka	تخطيط العام
+Save Changes	Kaydi Isbeddellada	حفظ التغييرات
+Start date	Taariikhda bilowga	تاريخ البدء
+End date	Taariikhda dhammaadka	تاريخ الانتهاء
+{length} days, both dates included. Unique in your school.	{length} maalmood, labada taariikhba ku jiraan. Waa mid gaar ah dugsigaaga.	{length} يومًا، بما في ذلك التاريخان. فريد في مدرستك.
+Filled in from the dates; you can change it. Unique in your school.	Waxaa laga buuxiyay taariikhaha; waad beddeli kartaa. Waa mid gaar ah dugsigaaga.	مُعبّأ من التواريخ؛ يمكنك تغييره. فريد في مدرستك.
+Planned	La qorsheeyay	مخطط
+Current	Hadda	حالي
+No current academic year	Sanad dugsiyeed socda ma jiro	لا يوجد عام دراسي حالي
+Plan a year and start it to make it current for every branch.	Qorshee sanad oo bilow si aad uga dhigto mid socda laan kasta.	خطّط لعام وابدأه ليصبح حاليًا لكل الفروع.
+Your School Owner has not started an academic year yet.	Milkiilaha dugsigaagu weli ma bilaabin sanad dugsiyeed.	لم يبدأ مالك مدرستك عامًا دراسيًا بعد.
+Starts in {startsIn} day{v2}.	Wuxuu bilaabmayaa {startsIn} maalmood{v2} kadib.	يبدأ بعد {startsIn} يوم{v2}.
+The end date has passed. The year stays current until it is closed.	Taariikhda dhammaadku way dhaaftay. Sanadku wuxuu ahaanayaa mid socda ilaa la xiro.	انقضى تاريخ الانتهاء. يبقى العام حاليًا حتى يُغلق.
+· {days} days	· {days} maalmood	· {days} يومًا
+Progress through {name}	Horumarka {name}	التقدم في {name}
+{percent}% through the year. {note}	{percent}% sanadka ayaa la dhaafay. {note}	انقضى {percent}% من العام. {note}
+Your school is suspended: academic years cannot be changed until it is reactivated.	Dugsigaaga waa la hakiyay: sannadaha dugsiga lama beddeli karo ilaa dib loo hawlgeliyo.	مدرستك موقوفة: لا يمكن تغيير الأعوام الدراسية حتى إعادة تفعيلها.
+Your school’s academic years. They apply to every branch; Branch Managers can see them.	Sannadaha dugsiga ee dugsigaaga. Waxay khuseeyaan laan kasta; maamulayaasha laamuhu way arki karaan.	الأعوام الدراسية لمدرستك. تنطبق على كل الفروع؛ ويمكن لمديري الفروع رؤيتها.
+Your school’s academic years. They are managed by your School Owner and apply to every branch.	Sannadaha dugsiga ee dugsigaaga. Waxaa maareeya milkiilaha dugsigaaga waxayna khuseeyaan laan kasta.	الأعوام الدراسية لمدرستك. يديرها مالك مدرستك وتنطبق على كل الفروع.
+You can view your academic years but not change them until the school is reactivated.	Waad arki kartaa sannadahaaga dugsiga laakiin ma beddeli kartid ilaa dugsiga dib loo hawlgeliyo.	يمكنك عرض أعوامك الدراسية دون تغييرها حتى إعادة تفعيل المدرسة.
+Academic years could not be loaded	Sannadaha dugsiga lama soo rari karin	تعذّر تحميل الأعوام الدراسية
+Loading academic years	Sannadaha dugsiga ayaa la soo rarayaa	جارٍ تحميل الأعوام الدراسية
+Academic years	Sannadaha dugsiga	الأعوام الدراسية
+Academic years of your school, newest first	Sannadaha dugsiga ee dugsigaaga, kuwa ugu cusub marka hore	الأعوام الدراسية لمدرستك، الأحدث أولًا
+Days	Maalmo	الأيام
+Plan your school’s first academic year.	Qorshee sanad dugsiyeedka koowaad ee dugsigaaga.	خطّط للعام الدراسي الأول لمدرستك.
+Your School Owner has not planned any academic years yet.	Milkiilaha dugsigaagu weli ma qorsheyn wax sannado dugsi ah.	لم يخطط مالك مدرستك لأي أعوام دراسية بعد.
+Edit {name}	Wax ka beddel {name}	تعديل {name}
+Start {name}	Bilow {name}	بدء {name}
+Start	Bilow	بدء
+Delete {name}	Tirtir {name}	حذف {name}
+Delete	Tirtir	حذف
+Close {name}	Xir {name}	إغلاق {name}
+Name is required, e.g. 2026/2027.	Magacu waa qasab, tusaale 2026/2027.	الاسم مطلوب، مثل 2026/2027.
+Name must be at most {NAME_MAX} characters.	Magacu waa inuu noqdaa ugu badnaan {NAME_MAX} xaraf.	يجب ألا يتجاوز الاسم {NAME_MAX} حرفًا.
+Choose the start date.	Dooro taariikhda bilowga.	اختر تاريخ البدء.
+Choose the end date.	Dooro taariikhda dhammaadka.	اختر تاريخ الانتهاء.
+End date must be after the start date.	Taariikhda dhammaadku waa inay ka dambaysaa taariikhda bilowga.	يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء.
+An academic year can last at most {MAX_DAYS} days.	Sanad dugsiyeed wuxuu socon karaa ugu badnaan {MAX_DAYS} maalmood.	يمكن أن يستمر العام الدراسي {MAX_DAYS} يومًا على الأكثر.
+Publish now	Daabac hadda	النشر الآن
+Shown from the chosen time.	Waxaa la muujinayaa waqtiga la doortay.	يُعرض من الوقت المختار.
+Save as draft	U kaydi qabyo ahaan	حفظ كمسودة
+Not shown to anyone until you publish it.	Cidna looma muujinayo ilaa aad daabacdo.	لا يُعرض لأحد حتى تنشره.
+Find schools	Raadi dugsiyada	البحث عن المدارس
+Selected schools	Dugsiyada la doortay	المدارس المختارة
+Remove {name}	Ka saar {name}	إزالة {name}
+Schools found	Dugsiyada la helay	المدارس التي عُثر عليها
+No schools found.	Dugsi lama helin.	لم يُعثر على مدارس.
+Check the highlighted fields.	Hubi meelaha la iftiimiyay.	تحقق من الحقول المميزة.
+Save draft	Kaydi qabyada	حفظ المسودة
+New announcement	Ogeysiis cusub	إعلان جديد
+Edit announcement	Wax ka beddel ogeysiiska	تعديل الإعلان
+Write the title and message in Somali.	Cinwaanka iyo farriinta ku qor Soomaali.	اكتب العنوان والرسالة باللغة الصومالية.
+Title (Somali)	Cinwaanka (Soomaali)	العنوان (بالصومالية)
+Message (Somali)	Farriinta (Soomaali)	الرسالة (بالصومالية)
+Image address (optional)	Cinwaanka sawirka (ikhtiyaari)	عنوان الصورة (اختياري)
+https://	https://	https://
+An https:// image shown with the announcement.	Sawir https:// ah oo lala muujiyo ogeysiiska.	صورة https:// تُعرض مع الإعلان.
+Guide link (optional)	Xiriirka hagaha (ikhtiyaari)	رابط الدليل (اختياري)
+A tutorial or guide that opens in a new tab.	Casharro ama hage ka furma tab cusub.	درس أو دليل يُفتح في علامة تبويب جديدة.
+Audience	Dhagaystayaasha	الجمهور
+All schools	Dhammaan dugsiyada	كل المدارس

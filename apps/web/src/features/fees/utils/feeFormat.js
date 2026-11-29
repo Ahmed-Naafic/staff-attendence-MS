@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 /*
  * Fee Management display rules for the web app. Amounts travel as whole minor units (cents); the
  * school's currency decides the symbol. Status words and badge variants live here so every page
@@ -65,39 +66,39 @@ export function yearMonths(year) {
 }
 
 export const ACCOUNT_STATUS = {
-  cleared: { label: 'Cleared', variant: 'success' },
-  partial: { label: 'Partially paid', variant: 'warning' },
-  outstanding: { label: 'Outstanding', variant: 'error' },
-  none: { label: 'No fees', variant: 'neutral' },
+  cleared: { label: t('Cleared'), variant: 'success' },
+  partial: { label: t('Partially paid'), variant: 'warning' },
+  outstanding: { label: t('Outstanding'), variant: 'error' },
+  none: { label: t('No fees'), variant: 'neutral' },
 };
 export const PAYMENT_STATE = {
-  paid: { label: 'Paid', variant: 'success' },
-  partial: { label: 'Partly paid', variant: 'warning' },
-  unpaid: { label: 'Unpaid', variant: 'neutral' },
-  overdue: { label: 'Overdue', variant: 'error' },
-  cancelled: { label: 'Cancelled', variant: 'neutral' },
-  not_charged: { label: 'Not charged', variant: 'neutral' },
-  upcoming: { label: 'Upcoming', variant: 'neutral' },
+  paid: { label: t('Paid'), variant: 'success' },
+  partial: { label: t('Partly paid'), variant: 'warning' },
+  unpaid: { label: t('Unpaid'), variant: 'neutral' },
+  overdue: { label: t('Overdue'), variant: 'error' },
+  cancelled: { label: t('Cancelled'), variant: 'neutral' },
+  not_charged: { label: t('Not charged'), variant: 'neutral' },
+  upcoming: { label: t('Upcoming'), variant: 'neutral' },
 };
 export const INVOICE_STATUS = {
-  draft: { label: 'Draft', variant: 'neutral' },
-  issued: { label: 'Issued', variant: 'info' },
-  partially_paid: { label: 'Partially paid', variant: 'warning' },
-  paid: { label: 'Paid', variant: 'success' },
-  cancelled: { label: 'Cancelled', variant: 'neutral' },
+  draft: { label: t('Draft'), variant: 'neutral' },
+  issued: { label: t('Issued'), variant: 'info' },
+  partially_paid: { label: t('Partially paid'), variant: 'warning' },
+  paid: { label: t('Paid'), variant: 'success' },
+  cancelled: { label: t('Cancelled'), variant: 'neutral' },
 };
 export const CLEARANCE = {
-  cleared: { label: 'Cleared', variant: 'success' },
-  partially_cleared: { label: 'Partially cleared', variant: 'warning' },
-  not_cleared: { label: 'Not cleared', variant: 'error' },
+  cleared: { label: t('Cleared'), variant: 'success' },
+  partially_cleared: { label: t('Partially cleared'), variant: 'warning' },
+  not_cleared: { label: t('Not cleared'), variant: 'error' },
 };
 export const CLOSING_RESULT = {
-  balanced: { label: 'Balanced', variant: 'success' },
-  shortage: { label: 'Shortage', variant: 'error' },
-  surplus: { label: 'Surplus', variant: 'warning' },
+  balanced: { label: t('Balanced'), variant: 'success' },
+  shortage: { label: t('Shortage'), variant: 'error' },
+  surplus: { label: t('Surplus'), variant: 'warning' },
 };
-export const KIND_LABEL = { monthly: 'Monthly fee', exam: 'Examination fee', other: 'Other charge' };
-export const ROLE_LABEL = { OWNER: 'School Owner', MANAGER: 'Manager', ACCOUNTANT: 'Accountant' };
+export const KIND_LABEL = { monthly: t('Monthly fee'), exam: t('Examination fee'), other: t('Other charge') };
+export const ROLE_LABEL = { OWNER: t('School Owner'), MANAGER: t('Manager'), ACCOUNTANT: t('Accountant') };
 
 /** The state of an obligation for its badge (overdue wins over unpaid and partly paid). */
 export const obligationState = (o) => (o.status === 'cancelled' ? 'cancelled' : o.paymentState === 'paid' ? 'paid' : o.overdue ? 'overdue' : o.paymentState);
@@ -114,16 +115,16 @@ export function checkPayment(received, lines, { allowPartial, minimumPartial = 0
   let partial = false;
   for (const l of chosen) {
     const cents = toCents(l.amount);
-    if (cents === null || cents <= 0) problems.push(`Enter the amount paid for ${l.period}.`);
+    if (cents === null || cents <= 0) problems.push(t('Enter the amount paid for {period}.', { period: l.period }));
     else if (cents > l.balance) problems.push(`${l.period}: at most ${money(l.balance, l.currency)} is owed.`);
     else {
       total += cents;
       if (cents < l.balance) partial = true;
     }
   }
-  if (!chosen.length) problems.push('Choose what this payment pays.');
-  if (partial && !allowPartial) problems.push('Your school does not accept part payments: pay each chosen fee in full.');
-  if (partial && allowPartial && minimumPartial > 0 && total < minimumPartial) problems.push(`A part payment is at least ${money(minimumPartial, chosen[0]?.currency)}.`);
-  if (received !== null && chosen.length && total !== received) problems.push(`The fees chosen add up to ${money(total, chosen[0]?.currency)}, not the amount received.`);
+  if (!chosen.length) problems.push(t('Choose what this payment pays.'));
+  if (partial && !allowPartial) problems.push(t('Your school does not accept part payments: pay each chosen fee in full.'));
+  if (partial && allowPartial && minimumPartial > 0 && total < minimumPartial) problems.push(t('A part payment is at least {money}.', { money: money(minimumPartial, chosen[0]?.currency) }));
+  if (received !== null && chosen.length && total !== received) problems.push(t('The fees chosen add up to {money}, not the amount received.', { money: money(total, chosen[0]?.currency) }));
   return { total, problems };
 }

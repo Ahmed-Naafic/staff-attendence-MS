@@ -12,6 +12,7 @@ import { useNow } from '../../lib/useNow';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 
+import { t } from '../../i18n/index.js';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export default function AttendanceResultScreen({ navigation, route }) {
@@ -33,7 +34,7 @@ export default function AttendanceResultScreen({ navigation, route }) {
             <Icon name={recorded ? 'checkmark' : 'cloud-upload-outline'} size={48} color="#FFFFFF" />
           </View>
           <AppText variant="title" style={{ marginTop: space(4) }} accessibilityRole="header">
-            {recorded ? (checkIn ? 'Checked in' : 'Checked out') : 'Saved on this phone'}
+            {recorded ? (checkIn ? t('Checked in') : t('Checked out')) : t('Saved on this phone')}
           </AppText>
           {time ? (
             <AppText variant="display" style={{ marginTop: space(1) }}>
@@ -57,19 +58,19 @@ export default function AttendanceResultScreen({ navigation, route }) {
             <View style={{ marginBottom: space(4) }}>
               <Notice
                 tone="info"
-                title="Waiting to upload"
-                message={`Your ${checkIn ? 'check-in' : 'check-out'} is saved on this phone and will be sent automatically when you’re online. It must reach the server within 24 hours (${formatDuration(Date.parse(occurredAt) + DAY_MS - now)} left). It is not recorded until then.${message ? ` Last attempt: ${message}` : ''}`}
+                title={t('Waiting to upload')}
+                message={t('Your {v1} is saved on this phone and will be sent automatically when you’re online. It must reach the server within 24 hours ({formatDuration} left). It is not recorded until then.{v3}', { v1: checkIn ? 'check-in' : 'check-out', formatDuration: formatDuration(Date.parse(occurredAt) + DAY_MS - now), v3: message ? ` Last attempt: ${message}` : '' })}
               />
             </View>
           ) : null}
           <Card>
-            {recorded && event.shift?.name ? <InfoRow icon="calendar-outline" label="Shift" value={event.shift.start ? `${event.shift.start} – ${event.shift.end} (${event.shift.name})` : event.shift.name} /> : null}
-            {profile ? <InfoRow icon="location-outline" label="Location" value={profile.branch.code} /> : null}
-            <InfoRow icon="navigate-outline" label="Distance" value={formatMeters(recorded ? event.distanceMeters : distance)} />
-            <InfoRow icon="locate-outline" label="Accuracy" value={formatMeters(accuracy)} last />
+            {recorded && event.shift?.name ? <InfoRow icon="calendar-outline" label={t('Shift')} value={event.shift.start ? `${event.shift.start} – ${event.shift.end} (${event.shift.name})` : event.shift.name} /> : null}
+            {profile ? <InfoRow icon="location-outline" label={t('Location')} value={profile.branch.code} /> : null}
+            <InfoRow icon="navigate-outline" label={t('Distance')} value={formatMeters(recorded ? event.distanceMeters : distance)} />
+            <InfoRow icon="locate-outline" label={t('Accuracy')} value={formatMeters(accuracy)} last />
           </Card>
-          {!recorded ? <Button title="View sync status" variant="secondary" onPress={() => navigation.replace('Sync')} style={{ marginTop: space(5) }} /> : null}
-          <Button testID="back-home" title="Back to home" onPress={home} style={{ marginTop: space(recorded ? 6 : 3) }} />
+          {!recorded ? <Button title={t('View sync status')} variant="secondary" onPress={() => navigation.replace('Sync')} style={{ marginTop: space(5) }} /> : null}
+          <Button testID="back-home" title={t('Back to home')} onPress={home} style={{ marginTop: space(recorded ? 6 : 3) }} />
         </View>
       </ScrollView>
     </Screen>

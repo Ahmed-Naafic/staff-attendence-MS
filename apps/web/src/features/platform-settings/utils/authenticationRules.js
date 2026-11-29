@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 // Authentication Settings rules, mirroring the API's
 // (backend/src/features/platform-settings/authenticationInput.js) so problems show immediately.
 // The API validates again and has the final say.
@@ -8,10 +9,10 @@ export const SESSION_LIFETIME_MAX = 72;
 /** Problem with a typed session lifetime, or null when it is a whole number of hours from 1 to 72. */
 export function lifetimeProblem(value) {
   const text = String(value).trim();
-  if (!text) return 'Enter the session lifetime in hours.';
+  if (!text) return t('Enter the session lifetime in hours.');
   const hours = /^\d+$/.test(text) ? Number(text) : NaN;
   if (!Number.isInteger(hours) || hours < SESSION_LIFETIME_MIN || hours > SESSION_LIFETIME_MAX) {
-    return `Session lifetime must be a whole number of hours from ${SESSION_LIFETIME_MIN} to ${SESSION_LIFETIME_MAX}.`;
+    return t('Session lifetime must be a whole number of hours from {SESSION_LIFETIME_MIN} to {SESSION_LIFETIME_MAX}.', { SESSION_LIFETIME_MIN, SESSION_LIFETIME_MAX });
   }
   return null;
 }

@@ -6,7 +6,8 @@ import { effectiveDateHint, effectiveTimeHint, effectiveTimeProblem, nextQuarter
 import { loadBulkAssignmentContext, saveAssignmentsForMany } from '../data/staffApi.js';
 import { bulkTargets, shiftsOn, toRequestAssignments, validateAssignments } from '../utils/staffRules.js';
 import { ShiftDaysPicker } from './ShiftDaysPicker.jsx';
-
+
+import { t } from '../../../i18n/index.js';
 /**
  * Assign shifts to many staff at once: all active staff or chosen ones, by default only those who
  * have no shifts yet. Each staff member is saved like one by one (same checks, history, notice and
@@ -62,8 +63,8 @@ export function BulkAssignmentModal({ open, onClose, onDone }) {
     const problems = validateAssignments({ effectiveFrom, picked: kept, schedule }, { earliest: info.earliestEffectiveDate, latest: info.latestEffectiveDate });
     const timeProblem = effectiveTimeProblem({ timed: info.timedChanges, date: effectiveFrom, time: effectiveTime, now: info.now });
     if (timeProblem) problems.effectiveTime = timeProblem;
-    if (!targets.length) problems.staff = who === 'chosen' && !chosen.length ? 'Choose at least one staff member.' : 'Nobody to assign: everyone chosen already has shifts.';
-    else if (!toRequestAssignments(kept).length) problems.shifts = 'Tick the days of at least one shift.';
+    if (!targets.length) problems.staff = who === 'chosen' && !chosen.length ? t('Choose at least one staff member.') : t('Nobody to assign: everyone chosen already has shifts.');
+    else if (!toRequestAssignments(kept).length) problems.shifts = t('Tick the days of at least one shift.');
     setErrors(problems);
     if (Object.keys(problems).length) return setFormError(Object.values(problems)[0]);
     setSaving(true);
@@ -82,7 +83,7 @@ export function BulkAssignmentModal({ open, onClose, onDone }) {
       if (error.details && error.code === 'VALIDATION_ERROR') {
         setErrors(error.details);
         setFormError(Object.values(error.details)[0]);
-      } else setFormError(error.code === 'BRANCH_NOT_OPERATING' || error.status === 0 ? error.message : 'The shifts could not be assigned. Try again; staff already saved keep their shifts.');
+      } else setFormError(error.code === 'BRANCH_NOT_OPERATING' || error.status === 0 ? error.message : t('The shifts could not be assigned. Try again; staff already saved keep their shifts.'));
     }
   }
 
@@ -92,33 +93,33 @@ export function BulkAssignmentModal({ open, onClose, onDone }) {
       open={open}
       onClose={result ? () => onDone(result) : onClose}
       size="lg"
-      title="Assign Shifts to Many Staff"
-      description={info ? `The same shifts and days for every staff member chosen. Times are in ${info.timeZone}.` : undefined}
+      title={t('Assign Shifts to Many Staff')}
+      description={info ? t('The same shifts and days for every staff member chosen. Times are in {timeZone}.', { timeZone: info.timeZone }) : undefined}
       loading={saving}
-      loadingLabel={`Saving ${targets.length} staff… this can take a minute.`}
+      loadingLabel={t('Saving {length} staff… this can take a minute.', { length: targets.length })}
       error={result ? '' : formError}
       footer={
         result ? (
-          <Button onClick={() => onDone(result)}>Done</Button>
+          <Button onClick={() => onDone(result)}>{t('Done')}</Button>
         ) : (
           <>
             <Button variant="outline" onClick={onClose} disabled={saving}>
-              Cancel
+             {t('Cancel')}
             </Button>
             <Button type="submit" form={formId} loading={saving} disabled={!info}>
-              {targets.length ? `Assign to ${targets.length} Staff` : 'Assign'}
+              {targets.length ? t('Assign to {length} Staff', { length: targets.length }) : t('Assign')}
             </Button>
           </>
         )
       }
     >
-      {context.status === 'error' && !info && <ErrorState title="The staff could not be loaded" description={context.error?.message} onRetry={context.retry} />}
+      {context.status === 'error' && !info && <ErrorState title={t('The staff could not be loaded')} description={context.error?.message} onRetry={context.retry} />}
       {!info && context.status !== 'error' && <Skeleton className="h-64" />}
       {result && (
         <div className="flex flex-col gap-3">
-          <Alert variant={failed.length ? 'warning' : 'success'} title={`${result.saved} saved · ${result.skipped} skipped · ${result.failed} not saved`}>
-            {result.saved ? 'Saved staff are told about their new shifts. ' : ''}
-            {result.skipped ? 'Skipped staff already had shifts (or are suspended) and were not changed.' : ''}
+          <Alert variant={failed.length ? 'warning' : 'success'} title={t('{saved} saved · {skipped} skipped · {failed} not saved', { saved: result.saved, skipped: result.skipped, failed: result.failed })}>
+            {result.saved ? t('Saved staff are told about their new shifts. ') : ''}
+            {result.skipped ? t('Skipped staff already had shifts (or are suspended) and were not changed.') : ''}
           </Alert>
           {failed.length > 0 && (
             <ul className="flex flex-col gap-1 text-small">
@@ -142,28 +143,28 @@ export function BulkAssignmentModal({ open, onClose, onDone }) {
           }}
         >
           <RadioGroup
-            legend="Staff"
+            legend={t('Staff')}
             value={who}
             onChange={(value) => {
               setWho(value);
               setErrors({});
             }}
             options={[
-              { value: 'all', label: `All active staff (${info.staff.length})` },
-              { value: 'chosen', label: 'Choose staff' },
+              { value: 'all', label: t('All active staff ({length})', { length: info.staff.length }) },
+              { value: 'chosen', label: t('Choose staff') },
             ]}
           />
           {who === 'chosen' && (
             <div className="flex flex-col gap-2 rounded-md border border-border p-3">
               <div className="flex flex-wrap items-end gap-3">
-                <Input type="search" label="Find" placeholder="Name, Staff ID or job title" value={q} onChange={(e) => setQ(e.target.value)} fieldClassName="flex-1 min-w-48" />
+                <Input type="search" label={t('Find')} placeholder={t('Name, Staff ID or job title')} value={q} onChange={(e) => setQ(e.target.value)} fieldClassName="flex-1 min-w-48" />
                 <Checkbox
-                  label={allShown ? 'Untick all shown' : 'Tick all shown'}
+                  label={allShown ? t('Untick all shown') : t('Tick all shown')}
                   checked={allShown}
                   onChange={() => setChosen((c) => (allShown ? c.filter((id) => !shown.some((s) => s.id === id)) : [...new Set([...c, ...shown.map((s) => s.id)])]))}
                 />
               </div>
-              <ul className="flex max-h-64 flex-col gap-1.5 overflow-y-auto pr-1" aria-label="Staff to assign">
+              <ul className="flex max-h-64 flex-col gap-1.5 overflow-y-auto pe-1" aria-label={t('Staff to assign')}>
                 {shown.map((s) => (
                   <li key={s.id}>
                     <Checkbox
@@ -173,21 +174,21 @@ export function BulkAssignmentModal({ open, onClose, onDone }) {
                     />
                   </li>
                 ))}
-                {!shown.length && <li className="text-small text-fg-muted">No staff match.</li>}
+                {!shown.length && <li className="text-small text-fg-muted">{t('No staff match.')}</li>}
               </ul>
-              <p className="text-small text-fg-muted">{chosen.length} chosen.</p>
+              <p className="text-small text-fg-muted">{chosen.length} {t('chosen.')}</p>
             </div>
           )}
           <Checkbox
-            label="Only staff who have no shifts yet"
-            description={`${info.staff.filter((s) => s.hasShifts).length} staff already have shifts (now or scheduled). Untick to give everyone chosen these shifts instead (their own are replaced from the date; history is kept).`}
+            label={t('Only staff who have no shifts yet')}
+            description={t('{length} staff already have shifts (now or scheduled). Untick to give everyone chosen these shifts instead (their own are replaced from the date; history is kept).', { length: info.staff.filter((s) => s.hasShifts).length })}
             checked={onlyUnassigned}
             onChange={(e) => setOnlyUnassigned(e.target.checked)}
           />
           {errors.staff && <p className="text-small text-error-fg">{errors.staff}</p>}
           <Input
             id={`${formId}-date`}
-            label="Effective from"
+            label={t('Effective from')}
             type="date"
             required
             min={info.earliestEffectiveDate}
@@ -203,7 +204,7 @@ export function BulkAssignmentModal({ open, onClose, onDone }) {
           {info.timedChanges && (
             <Input
               id={`${formId}-time`}
-              label="Effective time"
+              label={t('Effective time')}
               type="time"
               required
               value={effectiveTime}

@@ -23,7 +23,8 @@ import {
   whenText,
   WEEKDAYS,
 } from '../utils/scheduleRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 /**
  * Change the branch schedule: a complete new version (effective date, check-out ON/OFF and every
  * shift), starting from the version in effect (or the scheduled one, when there is one). When
@@ -101,7 +102,7 @@ export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
       if (error.details && error.code === 'VALIDATION_ERROR') {
         setErrors(error.details);
         focusFirst(error.details);
-      } else setFormError(error.code === 'BRANCH_NOT_OPERATING' || error.status === 0 ? error.message : 'The schedule could not be saved. Try again.');
+      } else setFormError(error.code === 'BRANCH_NOT_OPERATING' || error.status === 0 ? error.message : tr('The schedule could not be saved. Try again.'));
     }
   }
 
@@ -118,18 +119,18 @@ export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
       open={open}
       onClose={onClose}
       size="lg"
-      title="Change Schedule"
-      description={page && `Times are in ${page.timeZone}. A change saves a complete new schedule from the date you choose.`}
+      title={tr('Change Schedule')}
+      description={page && tr('Times are in {timeZone}. A change saves a complete new schedule from the date you choose.', { timeZone: page.timeZone })}
       loading={saving}
-      loadingLabel="Saving…"
+      loadingLabel={tr('Saving…')}
       error={formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+           {tr('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={saving}>
-            Save Schedule
+           {tr('Save Schedule')}
           </Button>
         </>
       }
@@ -147,7 +148,7 @@ export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input
               id={`${formId}-date`}
-              label="Effective from"
+              label={tr('Effective from')}
               type="date"
               required
               min={page.earliestEffectiveDate}
@@ -170,7 +171,7 @@ export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
             {page.timedChanges && (
               <Input
                 id={`${formId}-time`}
-                label="Effective time"
+                label={tr('Effective time')}
                 type="time"
                 required
                 value={effectiveTime}
@@ -184,8 +185,8 @@ export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
             )}
             <div className="flex items-end pb-1">
               <Switch
-                label="Check-out"
-                description={checkOutEnabled ? 'ON: staff check out; working hours are calculated.' : 'OFF: only check-in is recorded.'}
+                label={tr('Check-out')}
+                description={checkOutEnabled ? tr('ON: staff check out; working hours are calculated.') : tr('OFF: only check-in is recorded.')}
                 checked={checkOutEnabled}
                 onChange={setCheckOutEnabled}
               />
@@ -193,25 +194,25 @@ export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
           </div>
           {page.scheduled && (
             <p className="rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-small text-warning-fg">
-              A change is already scheduled from {whenText(page.scheduled)}. Saving replaces it (it is kept in the history as cancelled).
+             {tr('A change is already scheduled from')} {whenText(page.scheduled)}{tr('. Saving replaces it (it is kept in the history as cancelled).')}
             </p>
           )}
 
           <fieldset className="flex flex-col gap-4" id={`${formId}-shifts`} tabIndex={-1}>
             <legend className="mb-2 text-label text-fg">
-              Shifts <span className="text-fg-muted">(shifts on the same day cannot overlap; no overnight shifts)</span>
+             {tr('Shifts')} <span className="text-fg-muted">{tr('(shifts on the same day cannot overlap; no overnight shifts)')}</span>
             </legend>
             {rows.map((row, index) => (
               // Rows have no stable id before saving; the index is the shift's identity in the form.
               <div key={index} className="flex flex-col gap-3 rounded-md border border-border p-4">
                 <div className="flex items-start gap-3">
                   <Select
-                    label="Shift"
+                    label={tr('Shift')}
                     required
                     fieldClassName="flex-1"
-                    options={[...(row.name ? [] : [{ value: '', label: 'Choose a shift' }]), ...shiftNameOptions(row).map((n) => ({ value: n, label: n }))]}
+                    options={[...(row.name ? [] : [{ value: '', label: tr('Choose a shift') }]), ...shiftNameOptions(row).map((n) => ({ value: n, label: n }))]}
                     {...shiftField(index, 'name')}
-                    hint={row.savedName && row.name === row.savedName && !SHIFT_TEMPLATES.some((t) => t.name === row.name) ? 'Saved earlier under this name; choose one of the shifts to rename it.' : 'Choosing a shift fills in its usual times; you can change them.'}
+                    hint={row.savedName && row.name === row.savedName && !SHIFT_TEMPLATES.some((t) => t.name === row.name) ? tr('Saved earlier under this name; choose one of the shifts to rename it.') : tr('Choosing a shift fills in its usual times; you can change them.')}
                     onChange={(e) => {
                       const value = e.target.value;
                       setRows((current) => current.map((r, i) => (i === index ? applyShiftTemplate(r, value) : r)));
@@ -225,14 +226,14 @@ export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
                     className="mt-7"
                     onClick={() => removeRow(index)}
                     disabled={rows.length === 1}
-                    aria-label={`Remove shift ${row.name || index + 1}`}
+                    aria-label={tr('Remove shift {v1}', { v1: row.name || index + 1 })}
                   >
-                    Remove
+                   {tr('Remove')}
                   </Button>
                 </div>
                 <div role="group" aria-labelledby={`${formId}-days-${index}`} id={`${formId}-shifts-${index}-days`} tabIndex={-1} className="flex flex-col gap-2">
                   <span id={`${formId}-days-${index}`} className="text-label text-fg">
-                    Working days
+                   {tr('Working days')}
                   </span>
                   <div className="flex flex-wrap gap-x-4 gap-y-2">
                     {DAY_PRESETS.map((p) => (
@@ -247,24 +248,24 @@ export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
                   {errors[`shifts.${index}.days`] && <FieldError id={`${formId}-days-error-${index}`}>{errors[`shifts.${index}.days`]}</FieldError>}
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <Input label="Start" type="time" required {...shiftField(index, 'start')} />
-                  <Input label="End" type="time" required {...shiftField(index, 'end')} />
+                  <Input label={tr('Start')} type="time" required {...shiftField(index, 'start')} />
+                  <Input label={tr('End')} type="time" required {...shiftField(index, 'end')} />
                   <Input
-                    label="Grace (min)"
+                    label={tr('Grace (min)')}
                     type="number"
                     min={0}
                     inputMode="numeric"
                     required
-                    hint={rowClockTimes(row).late ? `Late after ${rowClockTimes(row).late}` : 'Minutes after the start'}
+                    hint={rowClockTimes(row).late ? tr('Late after {late}', { late: rowClockTimes(row).late }) : tr('Minutes after the start')}
                     {...shiftField(index, 'graceMinutes')}
                   />
                   <Input
-                    label="Absent after (min)"
+                    label={tr('Absent after (min)')}
                     type="number"
                     min={0}
                     inputMode="numeric"
                     required
-                    hint={rowClockTimes(row).absent ? `Absent if no check-in by ${rowClockTimes(row).absent}` : 'Minutes after the start'}
+                    hint={rowClockTimes(row).absent ? tr('Absent if no check-in by {absent}', { absent: rowClockTimes(row).absent }) : tr('Minutes after the start')}
                     {...shiftField(index, 'absenceCutoffMinutes')}
                   />
                 </div>
@@ -281,7 +282,7 @@ export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
                 disabled={rows.length >= MAX_SHIFTS}
                 unavailableReason={!nextShift(rows) ? 'Every shift is already in this schedule.' : undefined}
               >
-                Add Shift
+               {tr('Add Shift')}
               </Button>
             </div>
           </fieldset>

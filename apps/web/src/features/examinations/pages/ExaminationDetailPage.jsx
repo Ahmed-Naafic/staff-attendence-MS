@@ -25,7 +25,8 @@ import { ExaminationModal, ExamStopModal, PaperModal } from '../components/Exami
 import { PaperFilesModal } from '../components/PaperFilesModal.jsx';
 import { loadExamination, loadExaminationOptions, removePaper, scheduleExamination, unscheduleExamination } from '../data/examApi.js';
 import { examScopeText, scheduleProblems } from '../utils/examRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const COUNTS_FOR = { branch: 'in its branch', your_branch: 'in your branch', school: 'in every branch' };
 
 function Fact({ label, children }) {
@@ -59,12 +60,12 @@ export default function ExaminationDetailPage() {
   const blockers = d && exam.status === 'draft' && today ? scheduleProblems(d, today) : [];
 
   return (
-    <ExamPage title={exam?.name ?? 'Examination'} description={exam ? `${exam.examType.name} · ${exam.academicYear.name}` : 'An examination and its papers.'}>
+    <ExamPage title={exam?.name ?? t('Examination')} description={exam ? `${exam.examType.name} · ${exam.academicYear.name}` : t('An examination and its papers.')}>
       {() => (
         <>
           <Link to="/examinations/list" className="inline-flex w-fit items-center gap-1.5 text-small font-medium text-interactive underline-offset-2 hover:underline">
-            <ArrowLeft aria-hidden="true" className="size-4" />
-            All examinations
+            <ArrowLeft aria-hidden="true" className="size-4 rtl:-scale-x-100" />
+           {t('All examinations')}
           </Link>
           {notice && (
             <Alert variant="success" onDismiss={() => setNotice('')}>
@@ -72,9 +73,9 @@ export default function ExaminationDetailPage() {
             </Alert>
           )}
           {detail.status === 'error' && !d ? (
-            <ErrorState title="This examination could not be loaded" description="It may not exist, or it belongs to another branch." onRetry={detail.retry} />
+            <ErrorState title={t('This examination could not be loaded')} description={t('It may not exist, or it belongs to another branch.')} onRetry={detail.retry} />
           ) : !d ? (
-            <LoadingState label="Loading the examination…" />
+            <LoadingState label={t('Loading the examination…')} />
           ) : (
             <>
               <Card as="section" aria-labelledby="exam-summary" className="flex flex-col gap-5 p-5">
@@ -88,48 +89,48 @@ export default function ExaminationDetailPage() {
                   <div className="flex flex-wrap gap-2">
                     {exam.state !== 'cancelled' && (
                       <LinkButton to={`/examinations/timetable?exam=${exam.id}`} size="sm" leftIcon={Grid3x3}>
-                        Timetable
+                       {t('Timetable')}
                       </LinkButton>
                     )}
                     {a.edit && (
                       <Button size="sm" variant="outline" leftIcon={Pencil} onClick={() => setDialog({ type: 'edit' })} unavailableReason={!options.data ? 'Loading…' : undefined}>
-                        Edit
+                       {t('Edit')}
                       </Button>
                     )}
                     {a.unschedule && (
                       <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'unschedule' })}>
-                        Back to Draft
+                       {t('Back to Draft')}
                       </Button>
                     )}
                     {a.cancel && (
                       <Button size="sm" variant="danger" onClick={() => setDialog({ type: 'stop', mode: a.cancel })}>
-                        {a.cancel === 'end' ? 'End Early' : 'Cancel'}
+                        {a.cancel === 'end' ? t('End Early') : t('Cancel')}
                       </Button>
                     )}
                     {a.schedule && (
                       <Button size="sm" onClick={() => setDialog({ type: 'schedule' })} unavailableReason={blockers.length ? blockers.join(' ') : undefined}>
-                        Schedule
+                       {t('Schedule')}
                       </Button>
                     )}
                   </div>
                 </div>
                 <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-                  <Fact label="Type">{exam.examType.name}</Fact>
-                  <Fact label="Period">{exam.period?.name ?? 'Whole year'}</Fact>
-                  <Fact label="Held in">{exam.level === 'school' ? 'Every branch' : exam.branch?.name}</Fact>
-                  <Fact label="Dates">
+                  <Fact label={t('Type')}>{exam.examType.name}</Fact>
+                  <Fact label={t('Period')}>{exam.period?.name ?? t('Whole year')}</Fact>
+                  <Fact label={t('Held in')}>{exam.level === 'school' ? t('Every branch') : exam.branch?.name}</Fact>
+                  <Fact label={t('Dates')}>
                     <span className="tabular-nums">
-                      {exam.startDate} to {exam.endDate}
+                     {t('{startDate} to {endDate}', { startDate: exam.startDate, endDate: exam.endDate })}
                     </span>
-                    <span className="block text-caption text-fg-muted">{exam.days} day{exam.days === 1 ? '' : 's'}</span>
+                    <span className="block text-caption text-fg-muted">{exam.days} {t('day')}{exam.days === 1 ? '' : 's'}</span>
                   </Fact>
-                  <Fact label="Normal lessons">{exam.stopsLessons ? 'Stop for its classes' : 'Go on'}</Fact>
-                  <Fact label="Created by">{exam.createdBy ?? '—'}</Fact>
+                  <Fact label={t('Normal lessons')}>{exam.stopsLessons ? t('Stop for its classes') : t('Go on')}</Fact>
+                  <Fact label={t('Created by')}>{exam.createdBy ?? '—'}</Fact>
                 </dl>
                 {exam.state === 'draft' && (
-                  <Alert variant={blockers.length ? 'warning' : 'info'} title={blockers.length ? 'Before it can be scheduled' : 'Ready to schedule'}>
+                  <Alert variant={blockers.length ? 'warning' : 'info'} title={blockers.length ? t('Before it can be scheduled') : t('Ready to schedule')}>
                     {blockers.length ? (
-                      <ul className="list-disc pl-5">
+                      <ul className="list-disc ps-5">
                         {blockers.map((b) => (
                           <li key={b}>{b}</li>
                         ))}
@@ -139,39 +140,39 @@ export default function ExaminationDetailPage() {
                     )}
                   </Alert>
                 )}
-                {exam.state === 'cancelled' && <Alert variant="error" title="Cancelled">{exam.cancelReason ?? 'No reason given.'}</Alert>}
+                {exam.state === 'cancelled' && <Alert variant="error" title={t('Cancelled')}>{exam.cancelReason ?? t('No reason given.')}</Alert>}
                 {exam.state !== 'draft' && exam.state !== 'cancelled' && exam.stopsLessons && (
                   <p className="text-small text-fg-secondary">
-                    On the academic calendar. From {exam.startDate} to {exam.endDate}, {exam.classes.map((c) => c.name).join(', ')} have no normal lessons {exam.level === 'school' ? 'in any branch' : `at ${exam.branch?.name}`}; daily attendance goes on.
+                   {t('On the academic calendar. From {startDate} to {endDate},', { startDate: exam.startDate, endDate: exam.endDate })} {exam.classes.map((c) => c.name).join(', ')} {t('have no normal lessons')} {exam.level === 'school' ? t('in any branch') : t('at {v1}', { v1: exam.branch?.name })}{t('; daily attendance goes on.')}
                   </p>
                 )}
               </Card>
 
               <Card as="section" aria-labelledby="exam-papers" className="overflow-hidden">
                 <CardHeader
-                  title={<span id="exam-papers">Classes and papers</span>}
-                  description={`${exam.papers} paper${exam.papers === 1 ? '' : 's'} in ${d.classes.length} class${d.classes.length === 1 ? '' : 'es'}. Sections and students ${COUNTS_FOR[d.countsFor]}.`}
+                  title={<span id="exam-papers">{t('Classes and papers')}</span>}
+                  description={t('{papers} paper{v2} in {length} class{v4}. Sections and students {v5}.', { papers: exam.papers, v2: exam.papers === 1 ? '' : 's', length: d.classes.length, v4: d.classes.length === 1 ? '' : 'es', v5: COUNTS_FOR[d.countsFor] })}
                   action={
                     a.papers &&
                     d.classes.length > 0 && (
                       <Button size="sm" leftIcon={Plus} onClick={() => setDialog({ type: 'paper' })} unavailableReason={!options.data ? 'Loading…' : undefined}>
-                        Add Paper
+                       {t('Add Paper')}
                       </Button>
                     )
                   }
                 />
                 {!d.classes.length ? (
-                  <EmptyState icon={BookOpen} title="No classes yet" description={a.edit ? 'Edit the examination to choose the classes sitting it.' : 'No classes sit this examination.'} />
+                  <EmptyState icon={BookOpen} title={t('No classes yet')} description={a.edit ? t('Edit the examination to choose the classes sitting it.') : t('No classes sit this examination.')} />
                 ) : (
-                  <div role="region" aria-label="Papers by class" tabIndex={0} className="overflow-x-auto">
-                    <Table caption="Papers of each class">
+                  <div role="region" aria-label={t('Papers by class')} tabIndex={0} className="overflow-x-auto">
+                    <Table caption={t('Papers of each class')}>
                       <TableHead>
                         <TableRow interactive={false}>
-                          <TableHeaderCell>Class</TableHeaderCell>
-                          <TableHeaderCell>Subject</TableHeaderCell>
-                          <TableHeaderCell align="right">Marks out of</TableHeaderCell>
-                          <TableHeaderCell align="right">Length</TableHeaderCell>
-                          <TableHeaderCell align="right">{a.papers ? 'Actions' : ''}</TableHeaderCell>
+                          <TableHeaderCell>{t('Class')}</TableHeaderCell>
+                          <TableHeaderCell>{t('Subject')}</TableHeaderCell>
+                          <TableHeaderCell align="right">{t('Marks out of')}</TableHeaderCell>
+                          <TableHeaderCell align="right">{t('Length')}</TableHeaderCell>
+                          <TableHeaderCell align="right">{a.papers ? t('Actions') : ''}</TableHeaderCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -180,7 +181,7 @@ export default function ExaminationDetailPage() {
                             <TableCell rowSpan={Math.max(c.papers.length, 1)} className="align-top">
                               <span className="font-medium">{c.name}</span>
                               <span className="block text-caption text-fg-muted">
-                                {c.sections} section{c.sections === 1 ? '' : 's'} · {c.students} student{c.students === 1 ? '' : 's'}
+                               {t('{sections} section', { sections: c.sections })}{c.sections === 1 ? '' : 's'} {t('· {students} student', { students: c.students })}{c.students === 1 ? '' : 's'}
                               </span>
                             </TableCell>
                           );
@@ -188,11 +189,11 @@ export default function ExaminationDetailPage() {
                             return [
                               <TableRow key={c.id} interactive={false}>
                                 {head}
-                                <TableCell colSpan={3} className="text-fg-muted">No papers yet</TableCell>
+                                <TableCell colSpan={3} className="text-fg-muted">{t('No papers yet')}</TableCell>
                                 <TableCell align="right">
                                   {a.papers && (
                                     <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'paper', classId: c.id })} unavailableReason={!options.data ? 'Loading…' : undefined}>
-                                      Add Paper
+                                     {t('Add Paper')}
                                     </Button>
                                   )}
                                 </TableCell>
@@ -204,17 +205,17 @@ export default function ExaminationDetailPage() {
                               {i === 0 && head}
                               <TableCell>
                                 {p.subject.name}
-                                {p.subject.status !== 'active' && <span className="text-caption text-fg-muted"> (inactive subject)</span>}
+                                {p.subject.status !== 'active' && <span className="text-caption text-fg-muted"> {t('(inactive subject)')}</span>}
                               </TableCell>
                               <TableCell align="right" className="tabular-nums">{p.maxMarks}</TableCell>
-                              <TableCell align="right" className="tabular-nums">{p.durationMinutes} min</TableCell>
+                              <TableCell align="right" className="tabular-nums">{p.durationMinutes} {t('min')}</TableCell>
                               <TableCell align="right">
                                 <TableActions>
-                                  <Button size="sm" variant="ghost" iconOnly leftIcon={FileText} aria-label={`Files of the ${p.subject.name} paper of ${c.name}`} onClick={() => setDialog({ type: 'files', paper: p, cls: c })} />
+                                  <Button size="sm" variant="ghost" iconOnly leftIcon={FileText} aria-label={t('Files of the {name} paper of {name2}', { name: p.subject.name, name2: c.name })} onClick={() => setDialog({ type: 'files', paper: p, cls: c })} />
                                 {a.papers && (
                                   <>
-                                    <Button size="sm" variant="ghost" iconOnly leftIcon={Pencil} aria-label={`Change the ${p.subject.name} paper of ${c.name}`} onClick={() => setDialog({ type: 'paper', paper: p })} />
-                                    <Button size="sm" variant="ghost" iconOnly leftIcon={Trash2} aria-label={`Remove the ${p.subject.name} paper of ${c.name}`} onClick={() => setDialog({ type: 'remove', paper: p, cls: c })} />
+                                    <Button size="sm" variant="ghost" iconOnly leftIcon={Pencil} aria-label={t('Change the {name} paper of {name2}', { name: p.subject.name, name2: c.name })} onClick={() => setDialog({ type: 'paper', paper: p })} />
+                                    <Button size="sm" variant="ghost" iconOnly leftIcon={Trash2} aria-label={t('Remove the {name} paper of {name2}', { name: p.subject.name, name2: c.name })} onClick={() => setDialog({ type: 'remove', paper: p, cls: c })} />
                                   </>
                                 )}
                                 </TableActions>
@@ -244,22 +245,22 @@ export default function ExaminationDetailPage() {
               <ConfirmModal
                 open={dialog?.type === 'remove'}
                 onClose={() => setDialog(null)}
-                title={`Remove the ${dialog?.paper?.subject.name ?? ''} paper`}
-                description={`${dialog?.cls?.name ?? ''} will not sit ${dialog?.paper?.subject.name ?? ''} in this examination.`}
-                confirmLabel="Remove Paper"
+                title={t('Remove the {v1} paper', { v1: dialog?.paper?.subject.name ?? '' })}
+                description={t('{v1} will not sit {v2} in this examination.', { v1: dialog?.cls?.name ?? '', v2: dialog?.paper?.subject.name ?? '' })}
+                confirmLabel={t('Remove Paper')}
                 run={() => removePaper(role, exam.id, dialog.paper.id)}
                 onDone={() => refresh('Paper removed.')}
               />
               <ConfirmModal
                 open={dialog?.type === 'schedule'}
                 onClose={() => setDialog(null)}
-                title={`Schedule ${exam.name}`}
+                title={t('Schedule {name}', { name: exam.name })}
                 description={
                   exam.stopsLessons
-                    ? `It goes on the academic calendar. From ${exam.startDate} to ${exam.endDate} its classes have no normal lessons ${exam.level === 'school' ? 'in any branch' : `at ${examScopeText(exam)}`}.`
-                    : 'It goes on the academic calendar. Its classes keep their normal lessons.'
+                    ? t('It goes on the academic calendar. From {startDate} to {endDate} its classes have no normal lessons {v3}.', { startDate: exam.startDate, endDate: exam.endDate, v3: exam.level === 'school' ? 'in any branch' : `at ${examScopeText(exam)}` })
+                    : t('It goes on the academic calendar. Its classes keep their normal lessons.')
                 }
-                confirmLabel="Schedule"
+                confirmLabel={t('Schedule')}
                 variant="primary"
                 run={() => scheduleExamination(role, exam.id)}
                 onDone={() => refresh(`${exam.name} is scheduled.`)}
@@ -267,9 +268,9 @@ export default function ExaminationDetailPage() {
               <ConfirmModal
                 open={dialog?.type === 'unschedule'}
                 onClose={() => setDialog(null)}
-                title={`Return ${exam.name} to Draft`}
-                description="It comes off the calendar and its classes keep their normal lessons until you schedule it again."
-                confirmLabel="Back to Draft"
+                title={t('Return {name} to Draft', { name: exam.name })}
+                description={t('It comes off the calendar and its classes keep their normal lessons until you schedule it again.')}
+                confirmLabel={t('Back to Draft')}
                 variant="primary"
                 run={() => unscheduleExamination(role, exam.id)}
                 onDone={() => refresh(`${exam.name} is a draft again.`)}

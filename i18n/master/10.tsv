@@ -1,0 +1,142 @@
+# English	Somali	Arabic — batch 10: examinations (papers, rooms, timetable).
+A whole number of minutes from 15 to 480.	Tiro dhan oo daqiiqado ah oo u dhaxaysa 15 ilaa 480.	عدد صحيح من الدقائق من 15 إلى 480.
+Change Paper: {name}	Beddel Waraaqda: {name}	تغيير الورقة: {name}
+Add Paper	Ku dar Waraaq	إضافة ورقة
+A subject the class sits in this examination.	Maaddo fasalku ku galayo imtixaankan.	مادة يخضع لها الصف في هذا الامتحان.
+Subject	Maaddo	المادة
+Choose a subject	Dooro maaddo	اختر مادة
+Marks out of	Dhibcaha ka mid ah	الدرجة من
+From the examination type	Laga soo qaatay nooca imtixaanka	من نوع الامتحان
+At most {maxMarks}.	Ugu badnaan {maxMarks}.	{maxMarks} على الأكثر.
+Length (minutes)	Dhererka (daqiiqado)	المدة (دقائق)
+At most 300 characters.	Ugu badnaan 300 xaraf.	300 حرف على الأكثر.
+End {v1} Early	Hore u dhammee {v1}	إنهاء {v1} مبكرًا
+Cancel {v1}	Jooji {v1}	إلغاء {v1}
+End Early	Hore u dhammee	إنهاء مبكر
+Reason (optional)	Sababta (ikhtiyaari)	السبب (اختياري)
+Name: 1–60 characters.	Magac: 1–60 xaraf.	الاسم: من 1 إلى 60 حرفًا.
+Choose the date.	Dooro taariikhda.	اختر التاريخ.
+The end is before the start.	Dhammaadku wuu ka horreeyaa bilowga.	النهاية قبل البداية.
+Edit Academic Period	Wax ka beddel Xilliga Dugsiyeed	تعديل الفترة الدراسية
+Add Academic Period	Ku dar Xilli Dugsiyeed	إضافة فترة دراسية
+Add Period	Ku dar Xilli	إضافة فترة
+Term 1	Xilliga 1	الفصل الأول
+Starts	Wuxuu bilaabmayaa	يبدأ
+Ends	Wuxuu dhammaanayaa	ينتهي
+The school default scale	Miisaanka caadiga ah ee dugsiga	السلّم الافتراضي للمدرسة
+Edit Examination Type	Wax ka beddel Nooca Imtixaanka	تعديل نوع الامتحان
+Add Examination Type	Ku dar Nooca Imtixaanka	إضافة نوع امتحان
+Add Type	Ku dar Nooc	إضافة نوع
+Mid-Term	Bartamaha Xilliga	منتصف الفصل
+Default for each paper.	Caadiga waraaq kasta.	الافتراضي لكل ورقة.
+Grading scale	Miisaanka darajooyinka	سلّم التقديرات
+Add Grading Scale	Ku dar Miisaanka Darajooyinka	إضافة سلّم تقديرات
+Add Scale	Ku dar Miisaan	إضافة سلّم
+Letter grades (A–F)	Darajooyin xaraf ah (A–F)	تقديرات بالأحرف (A–F)
+The school’s default scale	Miisaanka caadiga ah ee dugsiga	السلّم الافتراضي للمدرسة
+Grades	Darajooyinka	التقديرات
+Grade	Daraja	التقدير
+From %	Laga bilaabo %	من %
+To %	Ilaa %	إلى %
+Points	Dhibco	النقاط
+Remark	Faallo	ملاحظة
+Passes	Wuu gudbaa	ناجح
+Remove	Ka saar	إزالة
+Excellent	Aad u wanaagsan	ممتاز
+Add Grade	Ku dar Daraja	إضافة تقدير
+A whole number from 1 to 500.	Tiro dhan oo u dhaxaysa 1 ilaa 500.	عدد صحيح من 1 إلى 500.
+Choose the branch.	Dooro laanta.	اختر الفرع.
+Edit Room	Wax ka beddel Qolka	تعديل القاعة
+Add Room	Ku dar Qol	إضافة قاعة
+Default capacity	Awoodda caadiga ah	السعة الافتراضية
+PDF	PDF	PDF
+Session	Fadhi	الجلسة
+Session {x}	Fadhiga {x}	الجلسة {x}
+Staff name	Magaca shaqaalaha	اسم الموظف
+No invigilators assigned	Ilaaliye looma qoondeyn	لم يُعيَّن مراقبون
+No duty	Hawl ma jirto	لا مهمة
+No scheduled examinations	Imtixaan la qorsheeyay ma jiro	لا توجد امتحانات مجدولة
+Open {name}	Fur {name}	فتح {name}
+Question paper	Waraaqda su'aalaha	ورقة الأسئلة
+Marking scheme	Habka sixitaanka	مخطط التصحيح
+Other	Kale	أخرى
+The upload was cancelled.	Soo gelinta waa la joojiyay.	تم إلغاء الرفع.
+The file is empty.	Faylku waa madhan yahay.	الملف فارغ.
+The file is larger than {size}.	Faylku wuu ka weyn yahay {size}.	الملف أكبر من {size}.
+Files	Faylasha	الملفات
+Loading files…	Faylasha ayaa la soo rarayaa…	جارٍ تحميل الملفات…
+File storage is not set up yet	Kaydinta faylasha weli lama dejin	تخزين الملفات غير مُعدّ بعد
+Choose a file to upload	Dooro fayl aad soo geliso	اختر ملفًا للرفع
+Kind	Nooca	النوع
+Upload File	Soo geli Fayl	رفع ملف
+No files yet.	Weli fayl ma jiro.	لا توجد ملفات بعد.
+File	Fayl	الملف
+Uploaded	La soo geliyay	تم الرفع
+Replaced	La beddelay	مُستبدل
+Removed	La saaray	مُزال
+Remove file?	Ma ka saaraysaa faylka?	إزالة الملف؟
+Remove File	Ka saar Faylka	إزالة الملف
+{fileName} removed.	{fileName} waa la saaray.	تمت إزالة {fileName}.
+Students in {name}	Ardayda {name}	الطلاب في {name}
+No student matches.	Arday ku habboon ma jiro.	لا يوجد طالب مطابق.
+Show fewer	Muuji wax yar	عرض أقل
+Show all {length} students	Muuji dhammaan {length} arday	عرض كل الطلاب ({length})
+No sessions	Fadhi ma jiro	لا توجد جلسات
+Examination date	Taariikhda imtixaanka	تاريخ الامتحان
+Total rooms	Wadarta qolalka	إجمالي القاعات
+Total students	Wadarta ardayda	إجمالي الطلاب
+Session time	Waqtiga fadhiga	وقت الجلسة
+Find a student	Raadi arday	البحث عن طالب
+Name or class	Magac ama fasal	الاسم أو الصف
+Seating Lists PDF	Liisaska Fadhiga PDF	قوائم الجلوس PDF
+Generate Timetable Again	Mar kale Samee Jadwalka	إعادة إنشاء الجدول
+Generate Timetable	Samee Jadwalka	إنشاء الجدول
+Generate	Samee	إنشاء
+Sessions	Fadhiyada	الجلسات
+Add Shift	Ku dar Wareeg	إضافة نوبة
+Alphabetical order	Habka alifbeetada	ترتيب أبجدي
+Random order	Habka nasiibka	ترتيب عشوائي
+Invigilators	Ilaaliyayaasha	المراقبون
+Choose the paper.	Dooro waraaqda.	اختر الورقة.
+Choose a session.	Dooro fadhi.	اختر جلسة.
+Choose the start time.	Dooro waqtiga bilowga.	اختر وقت البدء.
+Add a Session	Ku dar Fadhi	إضافة جلسة
+Move a Paper	Dhaqaaji Waraaq	نقل ورقة
+Add Session	Ku dar Fadhi	إضافة جلسة
+Move Paper	Dhaqaaji Waraaqda	نقل الورقة
+Paper	Waraaq	الورقة
+Choose a paper	Dooro waraaq	اختر ورقة
+Move it to	U dhaqaaji	انقلها إلى
+Another session	Fadhi kale	جلسة أخرى
+A new session	Fadhi cusub	جلسة جديدة
+Choose a session	Dooro fadhi	اختر جلسة
+At most 10.	Ugu badnaan 10.	10 على الأكثر.
+Save Invigilators	Kaydi Ilaaliyayaasha	حفظ المراقبين
+Time	Waqti	الوقت
+Examination papers	Waraaqaha imtixaanka	أوراق الامتحان
+Allocation	Qaybinta	التوزيع
+students	arday	طلاب
+room	qol	قاعة
+rooms	qolal	قاعات
+Not published	Lama daabicin	غير منشور
+Edit Session	Wax ka beddel Fadhiga	تعديل الجلسة
+No invigilator	Ilaaliye ma jiro	لا يوجد مراقب
+Loading the timetable…	Jadwalka ayaa la soo rarayaa…	جارٍ تحميل الجدول…
+Documents	Dukumentiyada	المستندات
+Attendance Registers PDF	Diiwaannada Imaanshaha PDF	سجلات الحضور PDF
+Room Allocation	Qaybinta Qolalka	توزيع القاعات
+Students & Attendance	Ardayda & Imaanshaha	الطلاب والحضور
+Examination Timetable	Jadwalka Imtixaanka	جدول الامتحان
+Export	Dhoofi	تصدير
+Timetable PDF	Jadwalka PDF	الجدول PDF
+Invigilation Duties PDF	Hawlaha Ilaalinta PDF	مهام المراقبة PDF
+Print	Daabac	طباعة
+Clear	Nadiifi	مسح
+All grades	Dhammaan fasallada	كل الصفوف
+All subjects	Dhammaan maaddooyinka	كل المواد
+Search papers	Raadi waraaqaha	البحث في الأوراق
+Expand all	Ballaari dhammaan	توسيع الكل
+Collapse all	Yaree dhammaan	طي الكل
+Average	Celcelis	المتوسط
+Pass rate	Heerka gudbitaanka	نسبة النجاح
+Highest	Ugu sarreeya	الأعلى

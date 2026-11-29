@@ -149,6 +149,21 @@ export async function verifyUploadedObject({ schoolId, key, size, ext, bucket = 
 }
 
 /**
+ * The whole content of a small object (at most `maxBytes`; a larger object is refused) — for the
+ * server's own checks of uploaded images and for serving published branding images.
+ */
+export async function readObject({ schoolId, key, maxBytes, bucket = storageBucket() }) {
+  assertKeyOfSchool(key, schoolId);
+  const b = backend();
+  const stat = await attempt(() => b.stat(bucket, key));
+  if (!stat) throw new HttpError(404, 'FILE_MISSING', 'The file is no longer in storage.');
+  if (stat.size !== null && stat.size > maxBytes) throw new HttpError(400, 'VALIDATION_ERROR', 'The file is too large.');
+  const buffer = await attempt(() => b.readHead(bucket, key, maxBytes + 1));
+  if (buffer.length > maxBytes) throw new HttpError(400, 'VALIDATION_ERROR', 'The file is too large.');
+  return buffer;
+}
+
+/**
  * A short-lived signed URL for an authorized reader: { url, expiresAt }. `fileName` makes the browser
  * save the file under that name; without it (view) the browser shows it if it can.
  */

@@ -14,7 +14,8 @@ import { Button, EmptyState, LoadingView, Notice } from '../../components/ui';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space } from '../../theme/tokens';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
-
+
+import { t } from '../../i18n/index.js';
 /** The fee API workspace of the open workspace ('accountant' | 'manager'). */
 export function useFeeWorkspace() {
   const { workspace } = useWorkspace();
@@ -29,8 +30,8 @@ export function useOnlineOnly() {
   const { online } = useAttendance();
   const { verified, refreshAccount } = useSession();
   return useCallback(async () => {
-    if (!online) return 'You’re offline. Payments and cash closing need a connection; nothing was recorded.';
-    if (!verified && !(await refreshAccount())) return 'Your account could not be confirmed with the server. Nothing was recorded; try again when you’re connected.';
+    if (!online) return t('You’re offline. Payments and cash closing need a connection; nothing was recorded.');
+    if (!verified && !(await refreshAccount())) return t('Your account could not be confirmed with the server. Nothing was recorded; try again when you’re connected.');
     return null;
   }, [online, verified, refreshAccount]);
 }
@@ -115,11 +116,11 @@ export function ServerList({ load, renderItem, keyOf, search, emptyTitle, emptyM
               placeholder={search}
             />
           ) : null}
-          {state.error ? <Notice tone={state.items.length ? 'warning' : 'error'} title="Could not load from the server" message={`${userMessage(state.error)} Fee information is not kept on this phone.`} onRetry={() => fetchPage(1)} /> : null}
+          {state.error ? <Notice tone={state.items.length ? 'warning' : 'error'} title={t('Could not load from the server')} message={t('{userMessage} Fee information is not kept on this phone.', { userMessage: userMessage(state.error) })} onRetry={() => fetchPage(1)} /> : null}
         </View>
       }
       ListEmptyComponent={state.status === 'loading' ? <LoadingView /> : state.status === 'ready' ? <EmptyState icon="file-tray-outline" title={emptyTitle} message={emptyMessage} /> : null}
-      ListFooterComponent={state.items.length < state.total ? <Button title="Show more" variant="ghost" onPress={() => fetchPage(state.page + 1)} /> : null}
+      ListFooterComponent={state.items.length < state.total ? <Button title={t('Show more')} variant="ghost" onPress={() => fetchPage(state.page + 1)} /> : null}
       renderItem={(args) => renderItem({ ...args, meta: state.meta })}
     />
   );

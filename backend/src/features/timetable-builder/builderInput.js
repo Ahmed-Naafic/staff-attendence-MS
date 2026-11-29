@@ -86,10 +86,11 @@ function readIds(value, name, errors, { max = 200 } = {}) {
 /**
  * Setup: rules (any of fillAllPeriods, maxSubjectPerDay, allowDoubleLessons, spreadSubjects, avoidTeacherGaps,
  * teacherMaxPerDay (null: no limit), morningSubjects, searchSeconds), defaultBellSchedule (id or
- * null), sectionBells ({ sectionId: bellScheduleId | null }), excludedSections. At least one.
+ * null), sectionBells ({ sectionId: bellScheduleId | null }), excludedSections, noTeacher
+ * ({ "sectionId|subjectId": true (None: no teacher) | false }). At least one.
  */
 export function readSetup(body, { role }) {
-  const allowed = ['academicYear', 'branch', 'fillAllPeriods', 'maxSubjectPerDay', 'allowDoubleLessons', 'spreadSubjects', 'avoidTeacherGaps', 'teacherMaxPerDay', 'morningSubjects', 'searchSeconds', 'defaultBellSchedule', 'sectionBells', 'excludedSections'];
+  const allowed = ['academicYear', 'branch', 'fillAllPeriods', 'maxSubjectPerDay', 'allowDoubleLessons', 'spreadSubjects', 'avoidTeacherGaps', 'teacherMaxPerDay', 'morningSubjects', 'searchSeconds', 'defaultBellSchedule', 'sectionBells', 'excludedSections', 'noTeacher'];
   refuseUnknown(body, allowed);
   const errors = {};
   const context = readContext(body, { role, errors });
@@ -115,6 +116,11 @@ export function readSetup(body, { role }) {
       if (bad.length) errors.sectionBells = 'An object of section id → bell schedule id (or null).';
       else values.sectionBells = body.sectionBells;
     }
+  }
+  if (body.noTeacher !== undefined) {
+    const ok = isObject(body.noTeacher) && Object.keys(body.noTeacher).length <= 500 && Object.entries(body.noTeacher).every(([k, v]) => typeof v === 'boolean' && k.split('|').length === 2 && k.split('|').every(isUuid));
+    if (!ok) errors.noTeacher = 'An object of "section id|subject id" → true or false.';
+    else values.noTeacher = body.noTeacher;
   }
   if (Object.keys(errors).length) throw invalid(errors);
   const changes = Object.fromEntries(Object.entries(values).filter(([, v]) => v !== undefined));

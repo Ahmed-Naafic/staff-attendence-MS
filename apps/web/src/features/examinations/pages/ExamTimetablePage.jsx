@@ -32,12 +32,13 @@ import { TimetableSessionsPanel, TimetableSkeleton } from '../components/Timetab
 import { GenerateModal, InvigilatorModal, MoveModal } from '../components/TimetableModals.jsx';
 import { clearTimetable, downloadExamDocument, loadExaminations, loadTimetable, loadTimetableOptions, publishTimetable } from '../data/examApi.js';
 import { UNPLACED_REASONS } from '../utils/examRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const TABS = [
-  { value: 'timetable', label: 'Timetable' },
-  { value: 'rooms', label: 'Room Allocation' },
-  { value: 'invigilators', label: 'Invigilators' },
-  { value: 'students', label: 'Students & Attendance' },
+  { value: 'timetable', label: tr('Timetable') },
+  { value: 'rooms', label: tr('Room Allocation') },
+  { value: 'invigilators', label: tr('Invigilators') },
+  { value: 'students', label: tr('Students & Attendance') },
 ];
 const when = (iso) => (iso ? new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '');
 
@@ -87,33 +88,33 @@ export default function ExamTimetablePage() {
 
   const primary = t?.actions.generate && (
     <Button leftIcon={Sparkles} onClick={() => setDialog({ type: 'generate' })} unavailableReason={!options.data ? 'Loading…' : undefined}>
-      {t.timetable ? 'Generate Again' : 'Generate Timetable'}
+      {t.timetable ? tr('Generate Again') : tr('Generate Timetable')}
     </Button>
   );
 
   return (
-    <ExamPage title="Timetable & Allocation" description="Sessions, rooms, invigilators and seats of an examination, branch by branch." primaryAction={primary}>
+    <ExamPage title={tr('Timetable & Allocation')} description={tr('Sessions, rooms, invigilators and seats of an examination, branch by branch.')} primaryAction={primary}>
       {() => (
         <>
-          <Card as="section" aria-label="Choose the examination" className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Card as="section" aria-label={tr('Choose the examination')} className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
             <Select
-              label="Examination"
-              placeholder={choices.length ? undefined : 'No examinations yet'}
-              options={choices.map((e) => ({ value: e.id, label: `${e.name} (${e.startDate} to ${e.endDate})` }))}
+              label={tr('Examination')}
+              placeholder={choices.length ? undefined : tr('No examinations yet')}
+              options={choices.map((e) => ({ value: e.id, label: tr('{name} ({startDate} to {endDate})', { name: e.name, startDate: e.startDate, endDate: e.endDate }) }))}
               value={examId}
               onChange={(e) => set('exam', e.target.value)}
               disabled={!choices.length}
             />
             {needsBranch && (
-              <Select label="Branch" options={activeBranches.map((x) => ({ value: x.id, label: x.name }))} value={branch} onChange={(e) => set('branch', e.target.value)} disabled={!activeBranches.length} />
+              <Select label={tr('Branch')} options={activeBranches.map((x) => ({ value: x.id, label: x.name }))} value={branch} onChange={(e) => set('branch', e.target.value)} disabled={!activeBranches.length} />
             )}
             {t && (
               <div className="flex flex-col justify-end gap-1 text-small text-fg-secondary">
                 <span className="flex items-center gap-2">
                   <ExamStateBadge state={t.examination.state} />
-                  {t.timetable ? (t.timetable.publishedAt ? <Badge variant="success">Published</Badge> : <Badge variant="warning">Not published</Badge>) : <Badge variant="neutral">No timetable</Badge>}
+                  {t.timetable ? (t.timetable.publishedAt ? <Badge variant="success">{tr('Published')}</Badge> : <Badge variant="warning">{tr('Not published')}</Badge>) : <Badge variant="neutral">{tr('No timetable')}</Badge>}
                 </span>
-                {t.timetable && <span>Generated {when(t.timetable.generatedAt)}{t.timetable.generatedBy ? ` by ${t.timetable.generatedBy}` : ''}</span>}
+                {t.timetable && <span>{tr('Generated')} {when(t.timetable.generatedAt)}{t.timetable.generatedBy ? tr(' by {generatedBy}', { generatedBy: t.timetable.generatedBy }) : ''}</span>}
               </div>
             )}
           </Card>
@@ -121,11 +122,11 @@ export default function ExamTimetablePage() {
           {notice && (
             <Alert variant={notice.report && (notice.report.unplaced.length || notice.report.unseated || notice.report.shortfall) ? 'warning' : 'success'} onDismiss={() => setNotice(null)} title={notice.message}>
               {notice.report && (
-                <ul className="list-disc pl-5">
-                  {notice.report.unplaced.length > 0 && <li>{notice.report.unplaced.length} paper{notice.report.unplaced.length === 1 ? '' : 's'} could not be timetabled (see below).</li>}
-                  {notice.report.unseated > 0 && <li>{notice.report.unseated} seat{notice.report.unseated === 1 ? '' : 's'} missing: rooms were taken by another examination at the same time.</li>}
-                  {notice.report.shortfall > 0 && <li>{notice.report.shortfall} invigilator{notice.report.shortfall === 1 ? '' : 's'} missing: not enough staff free. Add them by hand or include more staff.</li>}
-                  {!notice.report.unplaced.length && !notice.report.unseated && !notice.report.shortfall && <li>Every paper is timetabled, every student seated and every room staffed.</li>}
+                <ul className="list-disc ps-5">
+                  {notice.report.unplaced.length > 0 && <li>{notice.report.unplaced.length} {tr('paper')}{notice.report.unplaced.length === 1 ? '' : 's'} {tr('could not be timetabled (see below).')}</li>}
+                  {notice.report.unseated > 0 && <li>{notice.report.unseated} {tr('seat')}{notice.report.unseated === 1 ? '' : 's'} {tr('missing: rooms were taken by another examination at the same time.')}</li>}
+                  {notice.report.shortfall > 0 && <li>{notice.report.shortfall} {tr('invigilator')}{notice.report.shortfall === 1 ? '' : 's'} {tr('missing: not enough staff free. Add them by hand or include more staff.')}</li>}
+                  {!notice.report.unplaced.length && !notice.report.unseated && !notice.report.shortfall && <li>{tr('Every paper is timetabled, every student seated and every room staffed.')}</li>}
                 </ul>
               )}
             </Alert>
@@ -133,21 +134,21 @@ export default function ExamTimetablePage() {
 
           {!examId && exams.data ? (
             <Card className="p-2">
-              <EmptyState icon={Grid3x3} title="No examinations yet" description="Create an examination first; its timetable is prepared here, branch by branch." />
+              <EmptyState icon={Grid3x3} title={tr('No examinations yet')} description={tr('Create an examination first; its timetable is prepared here, branch by branch.')} />
             </Card>
           ) : data.status === 'error' && !data.data ? (
-            <ErrorState title="The timetable could not be loaded" description="Check your connection and try again." onRetry={data.retry} />
+            <ErrorState title={tr('The timetable could not be loaded')} description={tr('Check your connection and try again.')} onRetry={data.retry} />
           ) : needsBranch && ownerBranches.data && !activeBranches.length ? (
             <Card className="p-2">
-              <EmptyState icon={Grid3x3} title="No active branches" description="A timetable is prepared for a branch." />
+              <EmptyState icon={Grid3x3} title={tr('No active branches')} description={tr('A timetable is prepared for a branch.')} />
             </Card>
           ) : !t ? (
-            tab === 'timetable' ? <TimetableSkeleton /> : <LoadingState label="Loading the timetable…" />
+            tab === 'timetable' ? <TimetableSkeleton /> : <LoadingState label={tr('Loading the timetable…')} />
           ) : (
             <>
-              {t.timetable?.changedSincePublish && <Alert variant="warning" title="Changed since it was published">Publish it again so the invigilators see their current duties.</Alert>}
+              {t.timetable?.changedSincePublish && <Alert variant="warning" title={tr('Changed since it was published')}>{tr('Publish it again so the invigilators see their current duties.')}</Alert>}
               {t.unscheduled.length > 0 && (
-                <Alert variant={t.timetable ? 'warning' : 'info'} title={t.timetable ? 'Papers not in the timetable' : 'Papers to timetable'}>
+                <Alert variant={t.timetable ? 'warning' : 'info'} title={t.timetable ? tr('Papers not in the timetable') : tr('Papers to timetable')}>
                   {t.unscheduled.map((u) => `${u.class.name} ${u.subject.name}${u.students ? '' : ' (no students here)'}`).join(', ')}
                   {notice?.report?.unplaced?.length > 0 && (
                     <span className="mt-1 block">
@@ -156,17 +157,17 @@ export default function ExamTimetablePage() {
                   )}
                 </Alert>
               )}
-              <ul className="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label="Timetable in numbers">
-                <li><KpiCard label="Sessions" value={t.summary.sessions} icon={CalendarClock} note={`${t.summary.days} day${t.summary.days === 1 ? '' : 's'}`} /></li>
-                <li><KpiCard label="Papers timetabled" value={`${t.summary.timetabled}/${t.summary.papers}`} icon={Grid3x3} tone={t.summary.timetabled < t.summary.papers ? 'warning' : 'success'} /></li>
-                <li><KpiCard label="Students" value={t.summary.students} icon={Users} note={t.branch.name} /></li>
-                <li><KpiCard label="Invigilations" value={t.summary.invigilations} icon={UserCheck} tone={t.summary.roomsWithoutEnoughInvigilators ? 'error' : 'success'} note={t.summary.roomsWithoutEnoughInvigilators ? `${t.summary.roomsWithoutEnoughInvigilators} rooms short` : 'Every room staffed'} /></li>
+              <ul className="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label={tr('Timetable in numbers')}>
+                <li><KpiCard label={tr('Sessions')} value={t.summary.sessions} icon={CalendarClock} note={tr('{days} day{v2}', { days: t.summary.days, v2: t.summary.days === 1 ? '' : 's' })} /></li>
+                <li><KpiCard label={tr('Papers timetabled')} value={`${t.summary.timetabled}/${t.summary.papers}`} icon={Grid3x3} tone={t.summary.timetabled < t.summary.papers ? 'warning' : 'success'} /></li>
+                <li><KpiCard label={tr('Students')} value={t.summary.students} icon={Users} note={t.branch.name} /></li>
+                <li><KpiCard label={tr('Invigilations')} value={t.summary.invigilations} icon={UserCheck} tone={t.summary.roomsWithoutEnoughInvigilators ? 'error' : 'success'} note={t.summary.roomsWithoutEnoughInvigilators ? tr('{roomsWithoutEnoughInvigilators} rooms short', { roomsWithoutEnoughInvigilators: t.summary.roomsWithoutEnoughInvigilators }) : tr('Every room staffed')} /></li>
               </ul>
               {t.timetable && (
                 <div className="flex flex-wrap justify-end gap-2">
-                  <DownloadButton load={() => downloadExamDocument(role, examId, 'timetable', { branch: b })} onError={(message) => setNotice({ message })}>Timetable PDF</DownloadButton>
-                  <DownloadButton load={() => downloadExamDocument(role, examId, 'duties', { branch: b })} onError={(message) => setNotice({ message })}>Duties PDF</DownloadButton>
-                  {t.actions.clear && <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'clear' })}>Clear Timetable</Button>}
+                  <DownloadButton load={() => downloadExamDocument(role, examId, 'timetable', { branch: b })} onError={(message) => setNotice({ message })}>{tr('Timetable PDF')}</DownloadButton>
+                  <DownloadButton load={() => downloadExamDocument(role, examId, 'duties', { branch: b })} onError={(message) => setNotice({ message })}>{tr('Duties PDF')}</DownloadButton>
+                  {t.actions.clear && <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'clear' })}>{tr('Clear Timetable')}</Button>}
                   <Button
                     size="sm"
                     variant="secondary"
@@ -174,7 +175,7 @@ export default function ExamTimetablePage() {
                     onClick={() => setDialog({ type: 'publish' })}
                     unavailableReason={!t.actions.publish ? (t.examination.state === 'draft' ? 'Schedule the examination first.' : 'Every paper must be timetabled and every room staffed.') : undefined}
                   >
-                    {t.timetable.publishedAt ? 'Publish Again' : 'Publish to Invigilators'}
+                    {t.timetable.publishedAt ? tr('Publish Again') : tr('Publish to Invigilators')}
                   </Button>
                 </div>
               )}
@@ -183,14 +184,14 @@ export default function ExamTimetablePage() {
                 <Card className="p-2">
                   <EmptyState
                     icon={Sparkles}
-                    title={`No timetable for ${t.branch.name} yet`}
-                    description={t.actions.generate ? 'Generate it: papers are placed in sessions, students seated in rooms in proportion and invigilators given to every room. You can adjust it afterwards.' : 'This examination has started or is closed: its timetable can no longer be generated.'}
+                    title={tr('No timetable for {name} yet', { name: t.branch.name })}
+                    description={t.actions.generate ? tr('Generate it: papers are placed in sessions, students seated in rooms in proportion and invigilators given to every room. You can adjust it afterwards.') : tr('This examination has started or is closed: its timetable can no longer be generated.')}
                   />
                 </Card>
               ) : (
                 <Card className="overflow-hidden">
                   <div className="border-b border-border px-4 pt-3">
-                    <Tabs id={tabsId} label="Timetable sections" tabs={TABS} value={tab} onChange={(v) => set('tab', v)} />
+                    <Tabs id={tabsId} label={tr('Timetable sections')} tabs={TABS} value={tab} onChange={(v) => set('tab', v)} />
                   </div>
                   <TabPanel tabsId={tabsId} value={tab}>
                     {tab === 'timetable' && (
@@ -221,15 +222,15 @@ export default function ExamTimetablePage() {
                         version={version}
                         onNotice={(message) => setNotice({ message })}
                         editor={
-                        <div role="region" aria-label="Invigilation duties" tabIndex={0} className="overflow-x-auto">
-                          <Table caption="Invigilators of each room and session">
+                        <div role="region" aria-label={tr('Invigilation duties')} tabIndex={0} className="overflow-x-auto">
+                          <Table caption={tr('Invigilators of each room and session')}>
                             <TableHead>
                               <TableRow interactive={false}>
-                                <TableHeaderCell>Session</TableHeaderCell>
-                                <TableHeaderCell>Room</TableHeaderCell>
-                                <TableHeaderCell>Invigilators</TableHeaderCell>
-                                <TableHeaderCell align="right">Needed</TableHeaderCell>
-                                <TableHeaderCell align="right">{t.actions.edit ? 'Actions' : ''}</TableHeaderCell>
+                                <TableHeaderCell>{tr('Session')}</TableHeaderCell>
+                                <TableHeaderCell>{tr('Room')}</TableHeaderCell>
+                                <TableHeaderCell>{tr('Invigilators')}</TableHeaderCell>
+                                <TableHeaderCell align="right">{tr('Needed')}</TableHeaderCell>
+                                <TableHeaderCell align="right">{t.actions.edit ? tr('Actions') : ''}</TableHeaderCell>
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -238,12 +239,12 @@ export default function ExamTimetablePage() {
                                   <TableRow key={`${s.id}-${r.room.id}`}>
                                     <TableCell className="tabular-nums whitespace-nowrap">{s.date} {s.start}–{s.end}</TableCell>
                                     <TableCell className="font-medium">{r.room.name}</TableCell>
-                                    <TableCell>{r.invigilators.map((x) => x.name).join(', ') || <span className="text-error-fg">None</span>}</TableCell>
+                                    <TableCell>{r.invigilators.map((x) => x.name).join(', ') || <span className="text-error-fg">{tr('None')}</span>}</TableCell>
                                     <TableCell align="right" className={r.invigilators.length < r.need ? 'text-error-fg' : undefined}>{r.invigilators.length}/{r.need}</TableCell>
                                     <TableCell align="right">
                                       {t.actions.edit && !s.past && (
                                         <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'invigilators', session: s, room: r })} unavailableReason={!options.data ? 'Loading…' : undefined}>
-                                          Change
+                                         {tr('Change')}
                                         </Button>
                                       )}
                                     </TableCell>
@@ -261,20 +262,20 @@ export default function ExamTimetablePage() {
                       <div className="flex flex-col gap-4 p-4">
                         {seatSession && (
                           <div className="flex flex-wrap gap-2">
-                            <DownloadButton load={() => downloadExamDocument(role, examId, 'seating', { session: seatSession })} onError={(message) => setNotice({ message })}>Seating Lists PDF</DownloadButton>
-                            <DownloadButton load={() => downloadExamDocument(role, examId, 'register', { session: seatSession })} onError={(message) => setNotice({ message })}>Attendance Registers PDF</DownloadButton>
+                            <DownloadButton load={() => downloadExamDocument(role, examId, 'seating', { session: seatSession })} onError={(message) => setNotice({ message })}>{tr('Seating Lists PDF')}</DownloadButton>
+                            <DownloadButton load={() => downloadExamDocument(role, examId, 'register', { session: seatSession })} onError={(message) => setNotice({ message })}>{tr('Attendance Registers PDF')}</DownloadButton>
                           </div>
                         )}
                         <Select
-                          label="Session"
-                          placeholder="Choose a session"
+                          label={tr('Session')}
+                          placeholder={tr('Choose a session')}
                           options={t.sessions.map((s) => ({ value: s.id, label: `${s.date} ${s.start}–${s.end} · ${s.papers.map((p) => p.subject.name).filter((x, j, a) => a.indexOf(x) === j).join(', ')}` }))}
                           value={seatSession}
                           onChange={(e) => setSeatSession(e.target.value)}
                           fieldClassName="sm:w-1/2"
                         />
                         {!seatSession ? (
-                          <EmptyState icon={DoorOpen} title="Choose a session" description="Every student’s room and seat in that session, and their attendance from its day on." />
+                          <EmptyState icon={DoorOpen} title={tr('Choose a session')} description={tr('Every student’s room and seat in that session, and their attendance from its day on.')} />
                         ) : (
                           <ExamAttendancePanel role={role} examId={examId} sessionId={seatSession} onNotice={(message) => setNotice({ message })} />
                         )}
@@ -311,9 +312,9 @@ export default function ExamTimetablePage() {
               <ConfirmModal
                 open={dialog?.type === 'publish'}
                 onClose={() => setDialog(null)}
-                title={`Publish the ${t.branch.name} Timetable`}
-                description="Invigilators are told their duties (when your settings say so). Later changes are shown as not published until you publish again."
-                confirmLabel="Publish"
+                title={tr('Publish the {name} Timetable', { name: t.branch.name })}
+                description={tr('Invigilators are told their duties (when your settings say so). Later changes are shown as not published until you publish again.')}
+                confirmLabel={tr('Publish')}
                 variant="primary"
                 run={() => publishTimetable(role, examId, b)}
                 onDone={done('Timetable published.')}
@@ -321,9 +322,9 @@ export default function ExamTimetablePage() {
               <ConfirmModal
                 open={dialog?.type === 'clear'}
                 onClose={() => setDialog(null)}
-                title={`Clear the ${t.branch.name} Timetable`}
-                description="Its sessions, seats and invigilators are removed. The examination and its papers stay."
-                confirmLabel="Clear Timetable"
+                title={tr('Clear the {name} Timetable', { name: t.branch.name })}
+                description={tr('Its sessions, seats and invigilators are removed. The examination and its papers stay.')}
+                confirmLabel={tr('Clear Timetable')}
                 run={() => clearTimetable(role, examId, b)}
                 onDone={done('Timetable cleared.')}
               />

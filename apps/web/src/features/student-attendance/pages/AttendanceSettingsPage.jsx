@@ -9,8 +9,9 @@ import { loadOwnerBranches } from '../../classes/data/classesApi.js';
 import { FeatureOffNotice, LoadFailure } from '../components/FeatureState.jsx';
 import { loadAttendanceSettings, saveAttendanceSettings } from '../data/studentAttendanceApi.js';
 import { settingsChanges } from '../utils/attendanceRules.js';
-
-const SOURCE_LABELS = { platform: 'EduTrack default', school: 'School setting', branch: 'Branch setting' };
+
+import { t } from '../../../i18n/index.js';
+const SOURCE_LABELS = { platform: t('EduTrack default'), school: 'School setting', branch: 'Branch setting' };
 const UNITS = { minutes: 'minutes', days: 'days' };
 
 const showValue = (field, value) => {
@@ -53,8 +54,8 @@ export default function AttendanceSettingsPage() {
   if (!data) {
     return (
       <PageContainer>
-        <PageHeader title="Attendance Settings" breadcrumbs={[{ label: 'Student Attendance', to: '/student-attendance' }, { label: 'Settings' }]} />
-        {loaded.status === 'error' ? <LoadFailure error={loaded.error} onRetry={loaded.retry} owner={owner} what="Settings" /> : <LoadingState />}
+        <PageHeader title={t('Attendance Settings')} breadcrumbs={[{ label: t('Student Attendance'), to: '/student-attendance' }, { label: t('Settings') }]} />
+        {loaded.status === 'error' ? <LoadFailure error={loaded.error} onRetry={loaded.retry} owner={owner} what={t('Settings')} /> : <LoadingState />}
       </PageContainer>
     );
   }
@@ -70,32 +71,32 @@ export default function AttendanceSettingsPage() {
     setMessage(null);
     try {
       reset(await saveAttendanceSettings(role, body));
-      setMessage({ variant: 'success', text: 'Settings saved. They apply to attendance opened from now on.' });
+      setMessage({ variant: 'success', text: t('Settings saved. They apply to attendance opened from now on.') });
     } catch (error) {
       setErrors(error.details ?? {});
-      setMessage({ variant: 'error', text: error.message || 'The settings could not be saved.' });
+      setMessage({ variant: 'error', text: error.message || t('The settings could not be saved.') });
     } finally {
       setSaving(false);
     }
   }
 
   const above = (key) => (owner ? data.platformDefaults[key] : data.school.effective[key]);
-  const aboveLabel = owner ? 'EduTrack default' : 'School setting';
+  const aboveLabel = owner ? t('EduTrack default') : t('School setting');
   const groups = [
-    { title: 'Manager attendance', description: 'Taken by the branch Managers for each section.', fields: data.fields.filter((f) => !f.phase) },
-    { title: 'Teacher lesson attendance', description: 'Used when teachers take attendance in their lessons on the mobile app.', fields: data.fields.filter((f) => f.phase === 'teachers') },
-    { title: 'Notifications', description: 'Reminders when attendance is not taken. Each person can also turn student attendance notifications off for themselves.', fields: data.fields.filter((f) => f.phase === 'notifications') },
+    { title: t('Manager attendance'), description: t('Taken by the branch Managers for each section.'), fields: data.fields.filter((f) => !f.phase) },
+    { title: t('Teacher lesson attendance'), description: t('Used when teachers take attendance in their lessons on the mobile app.'), fields: data.fields.filter((f) => f.phase === 'teachers') },
+    { title: t('Notifications'), description: t('Reminders when attendance is not taken. Each person can also turn student attendance notifications off for themselves.'), fields: data.fields.filter((f) => f.phase === 'notifications') },
   ];
 
   return (
     <PageContainer>
       <PageHeader
-        title="Attendance Settings"
-        description={owner ? 'Your school’s student attendance rules, and which of them each branch’s Manager may change.' : 'Your branch’s student attendance rules. Your School Owner decides which ones you may change.'}
-        breadcrumbs={[{ label: 'Student Attendance', to: '/student-attendance' }, { label: 'Settings' }]}
+        title={t('Attendance Settings')}
+        description={owner ? t('Your school’s student attendance rules, and which of them each branch’s Manager may change.') : t('Your branch’s student attendance rules. Your School Owner decides which ones you may change.')}
+        breadcrumbs={[{ label: t('Student Attendance'), to: '/student-attendance' }, { label: t('Settings') }]}
       />
       {!data.featureEnabled && <FeatureOffNotice owner={owner} />}
-      {!owner && !data.canEdit && <Alert variant="info">Your School Owner sets every rule for all branches. They are shown here for reference.</Alert>}
+      {!owner && !data.canEdit && <Alert variant="info">{t('Your School Owner sets every rule for all branches. They are shown here for reference.')}</Alert>}
       {message && (
         <Alert variant={message.variant} onDismiss={() => setMessage(null)}>
           {message.text}
@@ -104,9 +105,9 @@ export default function AttendanceSettingsPage() {
       {owner && (
         <Card className="p-4">
           <Select
-            label="See what applies in a branch"
+            label={t('See what applies in a branch')}
             fieldClassName="max-w-sm"
-            options={[{ value: '', label: 'The school' }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+            options={[{ value: '', label: t('The school') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
             value={branch}
             onChange={(e) => setParams(e.target.value ? { branch: e.target.value } : {}, { replace: true })}
           />
@@ -128,15 +129,15 @@ export default function AttendanceSettingsPage() {
                     <p className="font-medium">{f.label}</p>
                     {f.help && <p className="text-caption text-fg-muted">{f.help}</p>}
                     <p className="mt-1 text-caption text-fg-secondary">
-                      Applies: <span className="font-medium">{showValue(f, applied.effective[f.key])}</span>
-                      <Badge variant="neutral" className="ml-2">
+                     {t('Applies:')} <span className="font-medium">{showValue(f, applied.effective[f.key])}</span>
+                      <Badge variant="neutral" className="ms-2">
                         {SOURCE_LABELS[applied.sources[f.key]]}
                       </Badge>
                     </p>
                     {owner && (
                       <Checkbox
                         className="mt-2"
-                        label="Branch Managers may change this"
+                        label={t('Branch Managers may change this')}
                         checked={overridable.includes(f.key)}
                         onChange={(e) => setOverridable((list) => (e.target.checked ? [...list, f.key] : list.filter((k) => k !== f.key)))}
                       />
@@ -146,7 +147,7 @@ export default function AttendanceSettingsPage() {
                     {editable ? (
                       <>
                         <Checkbox
-                          label={`Use the ${aboveLabel.toLowerCase()} (${showValue(f, above(f.key))})`}
+                          label={t('Use the {v1} ({showValue})', { v1: aboveLabel.toLowerCase(), showValue: showValue(f, above(f.key)) })}
                           checked={value === null}
                           onChange={(e) => setForm((v) => ({ ...v, [f.key]: e.target.checked ? null : above(f.key) }))}
                         />
@@ -158,8 +159,8 @@ export default function AttendanceSettingsPage() {
                               label={f.label}
                               hideLabel
                               options={[
-                                { value: 'yes', label: 'Yes' },
-                                { value: 'no', label: 'No' },
+                                { value: 'yes', label: t('Yes') },
+                                { value: 'no', label: t('No') },
                               ]}
                               value={value ? 'yes' : 'no'}
                               error={errors[f.key]}
@@ -180,7 +181,7 @@ export default function AttendanceSettingsPage() {
                           ))}
                       </>
                     ) : (
-                      <p className="text-caption text-fg-muted">Set by your School Owner.</p>
+                      <p className="text-caption text-fg-muted">{t('Set by your School Owner.')}</p>
                     )}
                   </div>
                 </li>
@@ -193,17 +194,17 @@ export default function AttendanceSettingsPage() {
       {(owner || data.canEdit) && (
         <div className="flex justify-end gap-3">
           <Button variant="outline" disabled={!dirty || saving} onClick={() => reset(data)}>
-            Undo changes
+           {t('Undo changes')}
           </Button>
           <Button loading={saving} disabled={!dirty} onClick={save}>
-            Save settings
+           {t('Save settings')}
           </Button>
         </div>
       )}
       {(data.school.updatedBy || data.branch?.updatedBy) && (
         <p className="text-caption text-fg-muted">
-          {data.school.updatedBy && `School settings last changed by ${data.school.updatedBy}, ${formatDateTime(data.school.updatedAt)}. `}
-          {data.branch?.updatedBy && `${data.branch.name}: last changed by ${data.branch.updatedBy}, ${formatDateTime(data.branch.updatedAt)}.`}
+          {data.school.updatedBy && t('School settings last changed by {updatedBy}, {formatDateTime}. ', { updatedBy: data.school.updatedBy, formatDateTime: formatDateTime(data.school.updatedAt) })}
+          {data.branch?.updatedBy && t('{name}: last changed by {updatedBy}, {formatDateTime}.', { name: data.branch.name, updatedBy: data.branch.updatedBy, formatDateTime: formatDateTime(data.branch.updatedAt) })}
         </p>
       )}
     </PageContainer>

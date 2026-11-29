@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
+import { hasRtl, prepareLine } from './arabicText.js';
 
 /*
  * A Unicode PDF writer with no dependencies (PDF 1.7), for documents that print people's names as
@@ -10,9 +11,12 @@ import { deflateSync } from 'node:zlib';
  * has prints exactly and can be copied and searched.
  *
  * The whole font file is embedded (compressed) once per document and font used. Inter covers Latin
- * (all Somali letters, accented Latin), Greek and Cyrillic; characters it lacks (e.g. Arabic script,
- * which would also need shaping) print as the font's empty glyph and are recorded in
- * `missingCharacters` so the caller can say so. Text runs left to right without kerning.
+ * (all Somali letters, accented Latin), Greek and Cyrillic. Arabic text is shaped (contextual forms and
+ * lam-alef ligatures, common/arabicText.js), put in visual order (right to left, with Latin words and
+ * numbers kept left to right) and drawn with an Arabic font: Noto Sans Arabic, or IBM Plex Sans Arabic
+ * for schools that chose it (document option `arabic: 'plex'`). Each line is split into runs by font.
+ * Characters no bundled font has print as the empty glyph and are recorded in `missingCharacters`.
+ * No kerning; Arabic diacritics are not positioned by GPOS (rare in names and school documents).
  */
 
 // ---- TrueType -----------------------------------------------------------------------------------
@@ -86,30 +90,87 @@ export function parseTrueType(buffer) {
 }
 
 const FONT_FILES = {
-  regular: new URL('../../assets/fonts/Inter-Regular.ttf', import.meta.url),
-  bold: new URL('../../assets/fonts/Inter-Bold.ttf', import.meta.url),
+  regular: ['Inter-Regular', new URL('../../assets/fonts/Inter-Regular.ttf', import.meta.url)],
+  bold: ['Inter-Bold', new URL('../../assets/fonts/Inter-Bold.ttf', import.meta.url)],
+  'arabic-noto': ['NotoSansArabic-Regular', new URL('../../assets/fonts/NotoSansArabic-Regular.ttf', import.meta.url)],
+  'arabic-noto-bold': ['NotoSansArabic-Bold', new URL('../../assets/fonts/NotoSansArabic-Bold.ttf', import.meta.url)],
+  'arabic-plex': ['IBMPlexSansArabic-Regular', new URL('../../assets/fonts/IBMPlexSansArabic-Regular.ttf', import.meta.url)],
+  'arabic-plex-bold': ['IBMPlexSansArabic-Bold', new URL('../../assets/fonts/IBMPlexSansArabic-Bold.ttf', import.meta.url)],
 };
 const cache = new Map();
-/** The parsed font (and its file) for 'regular' | 'bold' | 'italic' (italic: regular, slanted). */
-export function loadFont(kind) {
-  const file = kind === 'bold' ? 'bold' : 'regular';
+function loadFile(file) {
   if (!cache.has(file)) {
-    const buffer = readFileSync(FONT_FILES[file]);
-    cache.set(file, { buffer, ...parseTrueType(buffer), name: file === 'bold' ? 'Inter-Bold' : 'Inter-Regular' });
+    const [name, url] = FONT_FILES[file];
+    const buffer = readFileSync(url);
+    cache.set(file, { buffer, ...parseTrueType(buffer), name });
   }
   return cache.get(file);
+}
+/** The parsed Latin font (and its file) for 'regular' | 'bold' | 'italic' (italic: regular, slanted). */
+export function loadFont(kind) {
+  return loadFile(kind === 'bold' ? 'bold' : 'regular');
+}
+/** The Arabic font file for a weight and family ('noto' | 'plex'). */
+const arabicFile = (kind, family = 'noto') => `arabic-${family === 'plex' ? 'plex' : 'noto'}${kind === 'bold' ? '-bold' : ''}`;
+export const loadArabicFont = (kind, family) => loadFile(arabicFile(kind, family));
+
+/**
+ * A line laid out for drawing: shaped, in visual order, split into runs by font →
+ * { runs: [{ arabic, glyphs: [{ gid, ch }], width }], width, rtl, missing } (widths in points).
+ */
+export function layoutLine(value, font = 'regular', size = 10, family = 'noto') {
+  const text = clean(value);
+  const latin = loadFont(font);
+  if (!hasRtl(text)) {
+    let units = 0;
+    let missing = false;
+    const glyphs = [];
+    for (const ch of text) {
+      const cp = ch.codePointAt(0);
+      let gid = latin.cmap.get(cp) ?? 0;
+      if (!gid && ch !== ' ') {
+        // A character Inter lacks: the Arabic font may have it.
+        const ar = loadArabicFont(font, family);
+        const g = ar.cmap.get(cp);
+        if (g) return layoutMixed(text, font, size, family);
+        missing = true;
+      }
+      units += latin.widths[gid];
+      glyphs.push({ gid, ch });
+    }
+    const width = (units / latin.unitsPerEm) * size;
+    return { runs: [{ arabic: false, glyphs, width }], width, rtl: false, missing };
+  }
+  return layoutMixed(text, font, size, family);
+}
+
+function layoutMixed(text, font, size, family) {
+  const latin = loadFont(font);
+  const arabic = loadArabicFont(font, family);
+  const { chars, rtl } = prepareLine(text);
+  const runs = [];
+  let missing = false;
+  for (const ch of chars) {
+    const cp = ch.codePointAt(0);
+    const isArabic = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/.test(ch) || (!latin.cmap.get(cp) && Boolean(arabic.cmap.get(cp)));
+    const f = isArabic ? arabic : latin;
+    const gid = f.cmap.get(cp) ?? 0;
+    if (!gid && ch !== ' ') missing = true;
+    let run = runs[runs.length - 1];
+    if (!run || run.arabic !== isArabic) runs.push((run = { arabic: isArabic, glyphs: [], width: 0 }));
+    run.glyphs.push({ gid, ch });
+    run.width += (f.widths[gid] / f.unitsPerEm) * size;
+  }
+  return { runs, width: runs.reduce((n, r) => n + r.width, 0), rtl, missing };
 }
 
 // ---- measuring ------------------------------------------------------------------------------------
 
 const clean = (value) => String(value ?? '').replace(/[\t\r\n]+/g, ' ');
 
-/** Width of text in points at a font size. */
-export function textWidth(value, font = 'regular', size = 10) {
-  const f = loadFont(font);
-  let units = 0;
-  for (const ch of clean(value)) units += f.widths[f.cmap.get(ch.codePointAt(0)) ?? 0];
-  return (units / f.unitsPerEm) * size;
+/** Width of text in points at a font size (Arabic shaped, with its own font). */
+export function textWidth(value, font = 'regular', size = 10, family = 'noto') {
+  return layoutLine(value, font, size, family).width;
 }
 
 /** Splits text into lines no wider than maxWidth (words kept whole unless a word alone is too wide). */
@@ -154,14 +215,17 @@ export function fitText(value, font, size, maxWidth) {
 const num = (n) => (Math.round(n * 100) / 100).toString();
 const rgb = (hex) => [0, 2, 4].map((i) => num(parseInt(hex.slice(i, i + 2), 16) / 255)).join(' ');
 const FONT_KEYS = { regular: 'F1', bold: 'F2', italic: 'F1' };
+const ARABIC_KEYS = { regular: 'F3', bold: 'F4', italic: 'F3' };
 
 /** A Unicode PDF document built page by page; `toBuffer()` returns the file. */
 export class UnicodePdfDocument {
-  constructor({ width = 595, height = 842, title = '', author = 'EduTrack', created = new Date() } = {}) {
+  constructor({ width = 595, height = 842, title = '', author = 'EduTrack', created = new Date(), arabic = 'noto' } = {}) {
     Object.assign(this, { width, height, title, author, created });
+    /** The Arabic font family: 'noto' (Noto Sans Arabic) or 'plex' (IBM Plex Sans Arabic). */
+    this.arabic = arabic === 'plex' ? 'plex' : 'noto';
     this.pages = [];
     this.missingCharacters = false;
-    this.used = { F1: new Map(), F2: new Map() }; // glyph → character
+    this.used = { F1: new Map(), F2: new Map(), F3: new Map(), F4: new Map() }; // glyph → character
     this.images = []; // embedded JPEG images: { data, width, height, components }
   }
 
@@ -210,27 +274,35 @@ export class UnicodePdfDocument {
     this.page.push(`${rgb(color)} RG ${num(width)} w ${num(x1)} ${num(this.height - y1)} m ${num(x2)} ${num(this.height - y2)} l S`);
   }
 
-  /** Text with its baseline at y. options: { font: 'regular' | 'bold' | 'italic', size, color, align, width }. */
+  /** Width of text as this document draws it (its Arabic font family). */
+  textWidth(value, font = 'regular', size = 10) {
+    return layoutLine(value, font, size, this.arabic).width;
+  }
+
+  /**
+   * Text with its baseline at y. options: { font: 'regular' | 'bold' | 'italic', size, color, align, width }.
+   * align 'start' / 'end' follow the text's direction (Arabic: right to left).
+   */
   text(value, x, y, { font = 'regular', size = 10, color = '0D1932', align = 'left', width = 0 } = {}) {
     const text = clean(value);
     if (!text) return;
-    const f = loadFont(font);
-    const key = FONT_KEYS[font];
-    let hex = '';
-    for (const ch of text) {
-      const glyph = f.cmap.get(ch.codePointAt(0)) ?? 0;
-      if (!glyph && ch !== ' ') this.missingCharacters = true;
-      if (glyph) this.used[key].set(glyph, ch);
-      hex += glyph.toString(16).padStart(4, '0');
-    }
+    const line = layoutLine(text, font, size, this.arabic);
+    if (line.missing) this.missingCharacters = true;
+    const side = align === 'start' ? (line.rtl ? 'right' : 'left') : align === 'end' ? (line.rtl ? 'left' : 'right') : align;
     let left = x;
-    if (align !== 'left') {
-      const w = textWidth(text, font, size);
-      left = align === 'right' ? x + width - w : x + (width - w) / 2;
+    if (side !== 'left') left = side === 'right' ? x + width - line.width : x + (width - line.width) / 2;
+    for (const run of line.runs) {
+      const key = run.arabic ? ARABIC_KEYS[font] : FONT_KEYS[font];
+      let hex = '';
+      for (const { gid, ch } of run.glyphs) {
+        if (gid) this.used[key].set(gid, ch);
+        hex += gid.toString(16).padStart(4, '0');
+      }
+      // Italic: the regular Latin font slanted (no italic file; Arabic is never slanted).
+      const matrix = font === 'italic' && !run.arabic ? `1 0 0.2 1 ${num(left)} ${num(this.height - y)}` : `1 0 0 1 ${num(left)} ${num(this.height - y)}`;
+      this.page.push(`BT /${key} ${num(size)} Tf ${rgb(color)} rg ${matrix} Tm <${hex}> Tj ET`);
+      left += run.width;
     }
-    // Italic: the regular font slanted (Inter has no italic file here).
-    const matrix = font === 'italic' ? `1 0 0.2 1 ${num(left)} ${num(this.height - y)}` : `1 0 0 1 ${num(left)} ${num(this.height - y)}`;
-    this.page.push(`BT /${key} ${num(size)} Tf ${rgb(color)} rg ${matrix} Tm <${hex}> Tj ET`);
   }
 
   /** The PDF file. `decorate(pageNumber, pageCount)` may draw on each page last (footers). */
@@ -249,9 +321,9 @@ export class UnicodePdfDocument {
     const pagesId = add(null);
     const fontIds = {};
     // Only the fonts the document uses are embedded (a page without text uses none).
-    for (const [key, kind] of [['F1', 'regular'], ['F2', 'bold']]) {
+    for (const [key, fontFile] of [['F1', 'regular'], ['F2', 'bold'], ['F3', arabicFile('regular', this.arabic)], ['F4', arabicFile('bold', this.arabic)]]) {
       if (!this.used[key].size) continue;
-      const f = loadFont(kind);
+      const f = loadFile(fontFile);
       const used = [...this.used[key].entries()].sort((a, b) => a[0] - b[0]);
       const scale = (v) => Math.round((v * 1000) / f.unitsPerEm);
       const file = deflateSync(f.buffer);
@@ -331,11 +403,29 @@ export function jpegInfo(data) {
  * across pages with their header repeated, and a footer (generated date, page x of y).
  * columns: [{ label, width (share), align }]; rows: [[cell text]].
  */
+/**
+ * options: title, subtitle, school, landscape, generatedAt, and for school branding and languages:
+ *   rtl       Arabic documents: mirrored layout (columns right to left, text aligned right)
+ *   arabic    the Arabic font family ('noto' | 'plex', the school's font choice)
+ *   brand     { primary: 'RRGGBB', logo: JPEG Buffer } — the school's colour bar and logo
+ *   labels    { generated: (stamp) => text, page: (page, count) => text } in the document's language
+ */
 export class PdfReport {
-  constructor({ title, subtitle = '', school = '', landscape = false, generatedAt = new Date() }) {
-    this.doc = new UnicodePdfDocument({ title, width: landscape ? 842 : 595, height: landscape ? 595 : 842, created: generatedAt });
-    Object.assign(this, { title, subtitle, school, generatedAt, margin: 36 });
+  constructor({ title, subtitle = '', school = '', landscape = false, generatedAt = new Date(), rtl = false, arabic = 'noto', brand = null, labels = null }) {
+    this.doc = new UnicodePdfDocument({ title, width: landscape ? 842 : 595, height: landscape ? 595 : 842, created: generatedAt, arabic });
+    Object.assign(this, { title, subtitle, school, generatedAt, margin: 36, rtl, brand, labels });
     this.newPage();
+  }
+
+  /** The x where a block of `w` starts on the reading side (left, or right in Arabic). */
+  #start(w) {
+    return this.rtl ? this.margin + this.inner - w : this.margin;
+  }
+
+  /** A column's alignment: start/end follow the document's direction; left/right are kept. */
+  #align(a) {
+    if (!this.rtl) return a === 'end' ? 'right' : a === 'start' || !a ? 'left' : a;
+    return a === 'end' || a === 'right' ? 'left' : 'right';
   }
 
   get inner() {
@@ -345,10 +435,18 @@ export class PdfReport {
   newPage() {
     this.doc.addPage();
     const d = this.doc;
-    d.rect(0, 0, d.width, 6, '0D1932');
-    if (this.school) d.text(this.school, this.margin, 30, { font: 'bold', size: 9, color: '5B6B80' });
-    d.text(this.title, this.margin, 50, { font: 'bold', size: 15 });
-    if (this.subtitle) d.text(fitText(this.subtitle, 'regular', 9.5, this.inner), this.margin, 66, { size: 9.5, color: '45556C' });
+    d.rect(0, 0, d.width, 6, this.brand?.primary ?? '0D1932');
+    const align = this.rtl ? 'right' : 'left';
+    // The school's logo on the far side of the title.
+    let inner = this.inner;
+    if (this.brand?.logo) {
+      d.image(this.brand.logo, this.rtl ? this.margin : this.margin + this.inner - 44, 18, 44, 44);
+      inner -= 52;
+    }
+    const x = this.rtl && this.brand?.logo ? this.margin + 52 : this.margin;
+    if (this.school) d.text(fitText(this.school, 'bold', 9, inner), x, 30, { font: 'bold', size: 9, color: '5B6B80', align, width: inner });
+    d.text(fitText(this.title, 'bold', 15, inner), x, 50, { font: 'bold', size: 15, align, width: inner });
+    if (this.subtitle) d.text(fitText(this.subtitle, 'regular', 9.5, inner), x, 66, { size: 9.5, color: '45556C', align, width: inner });
     this.y = this.subtitle ? 84 : 70;
   }
 
@@ -364,14 +462,14 @@ export class PdfReport {
   heading(text) {
     this.ensure(40);
     this.y += 10;
-    this.doc.text(text, this.margin, this.y + 10, { font: 'bold', size: 11.5 });
+    this.doc.text(text, this.margin, this.y + 10, { font: 'bold', size: 11.5, align: this.rtl ? 'right' : 'left', width: this.inner });
     this.y += 18;
   }
 
   paragraph(text, { size = 9.5, color = '45556C', font = 'regular' } = {}) {
     for (const line of wrapText(text, font, size, this.inner)) {
       this.ensure(size + 4);
-      this.doc.text(line, this.margin, this.y + size, { size, color, font });
+      this.doc.text(line, this.margin, this.y + size, { size, color, font, align: this.rtl ? 'right' : 'left', width: this.inner });
       this.y += size + 4;
     }
     this.y += 4;
@@ -383,8 +481,10 @@ export class PdfReport {
     for (let i = 0; i < pairs.length; i += perRow) {
       this.ensure(30);
       pairs.slice(i, i + perRow).forEach(([k, v], j) => {
-        this.doc.text(k, this.margin + j * w, this.y + 9, { size: 8, color: '6B7A90' });
-        this.doc.text(fitText(v, 'bold', 10, w - 8), this.margin + j * w, this.y + 22, { font: 'bold', size: 10 });
+        const x = this.rtl ? this.margin + this.inner - (j + 1) * w : this.margin + j * w;
+        const align = this.rtl ? 'right' : 'left';
+        this.doc.text(k, x, this.y + 9, { size: 8, color: '6B7A90', align, width: w - 8 });
+        this.doc.text(fitText(v, 'bold', 10, w - 8), x, this.y + 22, { font: 'bold', size: 10, align, width: w - 8 });
       });
       this.y += 30;
     }
@@ -394,12 +494,18 @@ export class PdfReport {
     const total = columns.reduce((n, c) => n + (c.width ?? 1), 0);
     const widths = columns.map((c) => ((c.width ?? 1) / total) * this.inner);
     const pad = 4;
+    // Each column's left edge: left to right, or right to left in Arabic documents.
+    const lefts = [];
+    let edge = this.rtl ? this.margin + this.inner : this.margin;
+    for (const w of widths) {
+      if (this.rtl) edge -= w;
+      lefts.push(edge);
+      if (!this.rtl) edge += w;
+    }
     const header = () => {
       this.doc.rect(this.margin, this.y, this.inner, 18, 'EEF2F7');
-      let x = this.margin;
       columns.forEach((c, i) => {
-        this.doc.text(fitText(c.label, 'bold', size, widths[i] - pad * 2), x + pad, this.y + 12.5, { font: 'bold', size, color: '45556C', align: c.align ?? 'left', width: widths[i] - pad * 2 });
-        x += widths[i];
+        this.doc.text(fitText(c.label, 'bold', size, widths[i] - pad * 2), lefts[i] + pad, this.y + 12.5, { font: 'bold', size, color: '45556C', align: this.#align(c.align), width: widths[i] - pad * 2 });
       });
       this.y += 18;
     };
@@ -410,10 +516,8 @@ export class PdfReport {
       const h = Math.max(minRowHeight, Math.max(...cells.map((l) => l.length)) * (size + 3) + 7);
       if (this.ensure(h)) header();
       if (zebra && r % 2) this.doc.rect(this.margin, this.y, this.inner, h, 'F7F9FC');
-      let x = this.margin;
       cells.forEach((lines, i) => {
-        lines.forEach((line, l) => this.doc.text(line, x + pad, this.y + size + 4 + l * (size + 3), { size, font: columns[i].bold ? 'bold' : 'regular', align: columns[i].align ?? 'left', width: widths[i] - pad * 2 }));
-        x += widths[i];
+        lines.forEach((line, l) => this.doc.text(line, lefts[i] + pad, this.y + size + 4 + l * (size + 3), { size, font: columns[i].bold ? 'bold' : 'regular', align: this.#align(columns[i].align), width: widths[i] - pad * 2 }));
       });
       this.doc.line(this.margin, this.y + h, this.margin + this.inner, this.y + h, 'E3E8EF');
       this.y += h;
@@ -423,9 +527,11 @@ export class PdfReport {
 
   toBuffer() {
     const stamp = this.generatedAt.toISOString().slice(0, 16).replace('T', ' ');
+    const generated = this.labels?.generated ? this.labels.generated(stamp) : `EduTrack · generated ${stamp} UTC`;
     return this.doc.toBuffer((page, count) => {
-      this.doc.text(`EduTrack · generated ${stamp} UTC`, this.margin, this.doc.height - 20, { size: 7.5, color: '8794A8' });
-      this.doc.text(`Page ${page} of ${count}`, this.margin, this.doc.height - 20, { size: 7.5, color: '8794A8', align: 'right', width: this.inner });
+      const pageText = this.labels?.page ? this.labels.page(page, count) : `Page ${page} of ${count}`;
+      this.doc.text(generated, this.margin, this.doc.height - 20, { size: 7.5, color: '8794A8', align: this.rtl ? 'right' : 'left', width: this.inner });
+      this.doc.text(pageText, this.margin, this.doc.height - 20, { size: 7.5, color: '8794A8', align: this.rtl ? 'left' : 'right', width: this.inner });
     });
   }
 }

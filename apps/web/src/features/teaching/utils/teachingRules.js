@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 // Subject and teaching assignment rules in the web app (feedback and which actions to offer; the
 // API checks again). Rules: docs/business-rules.md → Subjects; Teaching assignments.
 
@@ -7,12 +8,12 @@ export const DESCRIPTION_MAX = 300;
 export const WEEKLY_LESSONS_MAX = 40;
 
 export const ASSIGNMENT_STATES = {
-  scheduled: { label: 'Scheduled', variant: 'info' },
-  active: { label: 'Teaching', variant: 'success' },
-  ended: { label: 'Ended', variant: 'neutral' },
-  cancelled: { label: 'Cancelled', variant: 'neutral' },
+  scheduled: { label: t('Scheduled'), variant: 'info' },
+  active: { label: t('Teaching'), variant: 'success' },
+  ended: { label: t('Ended'), variant: 'neutral' },
+  cancelled: { label: t('Cancelled'), variant: 'neutral' },
 };
-export const ROLE_LABELS = { subject: 'Subject teacher', class: 'Class teacher' };
+export const ROLE_LABELS = { subject: 'Subject teacher', class: t('Class teacher') };
 
 export const clean = (value) => (value ?? '').trim().replace(/\s+/g, ' ');
 export const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
@@ -21,12 +22,12 @@ export const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n *
 export function validateSubject({ name, code, description }) {
   const problems = {};
   const n = clean(name);
-  if (!n) problems.name = 'Subject name is required, e.g. Mathematics.';
-  else if (n.length > SUBJECT_NAME_MAX) problems.name = `Subject name must be at most ${SUBJECT_NAME_MAX} characters.`;
+  if (!n) problems.name = t('Subject name is required, e.g. Mathematics.');
+  else if (n.length > SUBJECT_NAME_MAX) problems.name = t('Subject name must be at most {SUBJECT_NAME_MAX} characters.', { SUBJECT_NAME_MAX });
   const c = clean(code).toUpperCase();
-  if (c && c.length > SUBJECT_CODE_MAX) problems.code = `Code must be at most ${SUBJECT_CODE_MAX} characters.`;
-  else if (c && !/^[A-Z0-9]+(?:[-_][A-Z0-9]+)*$/.test(c)) problems.code = 'Use letters and digits, e.g. MATH or ENG-1.';
-  if (clean(description).length > DESCRIPTION_MAX) problems.description = `Description must be at most ${DESCRIPTION_MAX} characters.`;
+  if (c && c.length > SUBJECT_CODE_MAX) problems.code = t('Code must be at most {SUBJECT_CODE_MAX} characters.', { SUBJECT_CODE_MAX });
+  else if (c && !/^[A-Z0-9]+(?:[-_][A-Z0-9]+)*$/.test(c)) problems.code = t('Use letters and digits, e.g. MATH or ENG-1.');
+  if (clean(description).length > DESCRIPTION_MAX) problems.description = t('Description must be at most {DESCRIPTION_MAX} characters.', { DESCRIPTION_MAX });
   return problems;
 }
 
@@ -41,13 +42,13 @@ export function weeklyLessons(value) {
 /** { field: message } for a new assignment ({ role, teacher, subject, startDate, endDate } as chosen). */
 export function validateAssignment({ role, teacher, subject, startDate, endDate }, { earliest, yearEnd }) {
   const problems = {};
-  if (!teacher) problems.teacher = 'Choose a teacher.';
-  if (role === 'subject' && !subject) problems.subject = 'Choose a subject.';
-  if (!startDate) problems.startDate = 'Choose the first day.';
-  else if (startDate < earliest) problems.startDate = `Teaching starts on ${earliest} at the earliest.`;
-  else if (startDate > yearEnd) problems.startDate = `Choose a date in the year (up to ${yearEnd}).`;
-  if (endDate && startDate && endDate < startDate) problems.endDate = 'The last day cannot be before the first.';
-  else if (endDate && endDate > yearEnd) problems.endDate = `Choose a date in the year (up to ${yearEnd}).`;
+  if (!teacher) problems.teacher = t('Choose a teacher.');
+  if (role === 'subject' && !subject) problems.subject = t('Choose a subject.');
+  if (!startDate) problems.startDate = t('Choose the first day.');
+  else if (startDate < earliest) problems.startDate = t('Teaching starts on {earliest} at the earliest.', { earliest });
+  else if (startDate > yearEnd) problems.startDate = t('Choose a date in the year (up to {yearEnd}).', { yearEnd });
+  if (endDate && startDate && endDate < startDate) problems.endDate = t('The last day cannot be before the first.');
+  else if (endDate && endDate > yearEnd) problems.endDate = t('Choose a date in the year (up to {yearEnd}).', { yearEnd });
   return problems;
 }
 

@@ -1,4 +1,5 @@
 import { badRequest, forbidden } from '../../common/httpError.js';
+import { effectiveBranding } from '../school-branding/branding.service.js';
 import { getPrisma } from '../../config/prisma.js';
 import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { recordAuditEvent } from '../audit-logs/auditService.js';
@@ -253,13 +254,33 @@ export const toBranding = (b, school) =>
 /** The branding in use (the latest version), or null when the school has none yet. */
 export const currentBranding = (schoolId, client = getPrisma()) => client.feeBranding.findFirst({ where: { schoolId }, orderBy: { version: 'desc' } });
 
+/**
+ * The visual identity printed on NEW receipts and invoices (docs/branding/branding.md → Documents):
+ *   - the school's published branding while it is ACTIVE (Super Admin): its display name, its JPEG
+ *     logo for documents and its colours — and its version id, stored on the document;
+ *   - otherwise the name and logo of the receipt design as last saved (schools that set them before
+ *     school branding existed keep them), else the school's name and no logo.
+ * Documents already issued keep what they were issued with (their FeeBranding and branding version).
+ * → { versionId, source: 'school-branding' | 'receipt-design' | 'school', name, names, logo, colors }.
+ */
+export async function documentIdentity(schoolId, client = getPrisma(), latest = undefined) {
+  const [version, fee, school] = await Promise.all([effectiveBranding(schoolId, client), latest === undefined ? currentBranding(schoolId, client) : latest, client.school.findUnique({ where: { id: schoolId }, select: { name: true } })]);
+  if (version) {
+    const names = version.config?.identity?.displayName ?? {};
+    return { versionId: version.id, source: 'school-branding', name: names.en || school.name, names, logo: version.pdfLogo ?? null, colors: version.config?.colors ?? null, font: version.config?.font ?? null };
+  }
+  return { versionId: null, source: fee?.schoolName || fee?.logo ? 'receipt-design' : 'school', name: fee?.schoolName ?? school.name, names: null, logo: fee?.logo ?? null, colors: null, font: null };
+}
+
 export async function getBranding(scope) {
   const prisma = getPrisma();
   const [latest, school] = await Promise.all([currentBranding(scope.school.id), prisma.school.findUnique({ where: { id: scope.school.id } })]);
-  return { branding: toBranding(latest, school), canEdit: scope.role === 'OWNER' };
+  const identity = await documentIdentity(scope.school.id, prisma, latest);
+  // The name and logo are the school's visual identity (EduTrack's Super Admin); the Owner edits the rest.
+  return { branding: toBranding(latest, school), identity: { source: identity.source, name: identity.name, logo: identity.logo, colors: identity.colors }, canEdit: scope.role === 'OWNER' };
 }
 
-const BRANDING_FIELDS = { schoolName: 120, address: 200, phone: 60, email: 120, website: 120, footer: 300, signatureLabel: 60 };
+const BRANDING_FIELDS = { address: 200, phone: 60, email: 120, website: 120, footer: 300, signatureLabel: 60 };
 
 export function readBranding(body) {
   const errors = {};
@@ -271,16 +292,11 @@ export function readBranding(body) {
     else if ((v ?? '').trim().length > max) errors[key] = `At most ${max} characters.`;
     else values[key] = (v ?? '').trim() || null;
   }
-  if (body.schoolName !== undefined && !values.schoolName) errors.schoolName = 'Enter the name printed on receipts and invoices.';
+  // The name and logo printed on documents are the school's visual identity, managed by EduTrack (school branding).
+  for (const key of ['schoolName', 'logo']) if (body[key] !== undefined) errors[key] = 'The school name and logo on receipts and invoices come from the school branding, managed by EduTrack.';
   if (body.showSignature !== undefined) {
     if (typeof body.showSignature !== 'boolean') errors.showSignature = 'Yes or no.';
     else values.showSignature = body.showSignature;
-  }
-  if (body.logo !== undefined) {
-    if (body.logo === null) values.logo = null;
-    else if (typeof body.logo !== 'string' || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(body.logo)) errors.logo = 'Upload a JPEG or PNG image.';
-    else if (body.logo.length > 300_000) errors.logo = 'The logo is too large (at most about 200 KB).';
-    else values.logo = body.logo;
   }
   if (Object.keys(errors).length) throw badRequest('Check the highlighted fields.', errors);
   return values;

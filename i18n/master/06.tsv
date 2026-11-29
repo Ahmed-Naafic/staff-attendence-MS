@@ -1,0 +1,251 @@
+# English	Somali	Arabic — batch 06: audit log actions.
+On school records	Diiwaannada dugsiga	على سجلات المدرسة
+Owner Actions	Ficillada Milkiilaha	إجراءات المالك
+By school owners	Milkiilayaasha dugsiyada	بواسطة مالكي المدارس
+Security Events	Dhacdooyinka Amniga	أحداث الأمان
+{failed} failed	{failed} fashilmay	{failed} فاشلة
+Summary	Soo koobid	الملخص
+Audit events	Dhacdooyinka hubinta	أحداث التدقيق
+Audit events, newest first	Dhacdooyinka hubinta, kuwa ugu cusub marka hore	أحداث التدقيق، الأحدث أولًا
+Target	Bartilmaameed	الهدف
+No audit events found	Dhacdo hubineed lama helin	لم يُعثر على أحداث تدقيق
+No audit events match your search and filters.	Dhacdooyin hubineed oo ku habboon raadintaada iyo shaandhooyinka ma jiraan.	لا توجد أحداث تدقيق تطابق بحثك ومرشحاتك.
+Clear search and filters	Nadiifi raadinta iyo shaandhooyinka	مسح البحث والمرشحات
+No audit activity yet	Weli hawl hubineed ma jirto	لا يوجد نشاط تدقيق بعد
+Important platform actions will be recorded here.	Ficillada muhiimka ah ee madalka halkan ayaa lagu diiwaangelin doonaa.	ستُسجَّل هنا الإجراءات المهمة على المنصة.
+View details: {label} by {name}, {when}	Eeg faahfaahinta: {label} waxaa sameeyay {name}, {when}	عرض التفاصيل: {label} بواسطة {name}، {when}
+events	dhacdooyin	أحداث
+The end date must be on or after the start date.	Taariikhda dhammaadku waa inay ahaataa taariikhda bilowga ama ka dambaysaa.	يجب أن يكون تاريخ الانتهاء في تاريخ البدء أو بعده.
+Track and monitor all important actions performed on the platform.	La soco oo ilaali dhammaan ficillada muhiimka ah ee madalka lagu sameeyo.	تتبّع وراقب كل الإجراءات المهمة على المنصة.
+Demo data	Xog tijaabo ah	بيانات تجريبية
+: sample audit events, not recorded from the platform yet	: dhacdooyin hubineed oo tusaale ah, weli lagama diiwaangelin madalka	: أحداث تدقيق نموذجية، لم تُسجَّل من المنصة بعد
+Audit logs could not be loaded	Diiwaannada hubinta lama soo rari karin	تعذّر تحميل سجلات التدقيق
+The audit log is unavailable right now. Check your connection and try again.	Diiwaanka hubinta hadda lama heli karo. Hubi xiriirkaaga kadibna isku day mar kale.	سجل التدقيق غير متاح الآن. تحقق من اتصالك وحاول مرة أخرى.
+Audit event not found	Dhacdada hubinta lama helin	لم يُعثر على حدث التدقيق
+That audit event does not exist or is no longer available.	Dhacdadaas hubineed ma jirto ama hadda lama heli karo.	حدث التدقيق هذا غير موجود أو لم يعد متاحًا.
+Back to all audit logs	Ku noqo dhammaan diiwaannada hubinta	العودة إلى كل سجلات التدقيق
+{total} {v2} found	{total} {v2} ayaa la helay	عُثر على {total} {v2}
+Register School	Diiwaangeli Dugsi	تسجيل مدرسة
+School registered successfully.	Dugsiga si guul leh ayaa loo diiwaangeliyay.	تم تسجيل المدرسة بنجاح.
+Update School	Cusboonaysii Dugsiga	تحديث المدرسة
+School details updated successfully.	Faahfaahinta dugsiga si guul leh ayaa loo cusboonaysiiyay.	تم تحديث بيانات المدرسة بنجاح.
+Suspend School	Hakii Dugsiga	إيقاف المدرسة
+School suspended successfully.	Dugsiga si guul leh ayaa loo hakiyay.	تم إيقاف المدرسة بنجاح.
+Reactivate School	Dib u hawlgeli Dugsiga	إعادة تفعيل المدرسة
+School reactivated successfully.	Dugsiga si guul leh ayaa dib loogu hawlgeliyay.	تمت إعادة تفعيل المدرسة بنجاح.
+Change School Features	Beddel Astaamaha Dugsiga	تغيير ميزات المدرسة
+School features changed.	Astaamaha dugsiga waa la beddelay.	تم تغيير ميزات المدرسة.
+Create Owner Account	Samee Akoon Milkiile	إنشاء حساب مالك
+Owner account created successfully.	Akoonka milkiilaha si guul leh ayaa loo sameeyay.	تم إنشاء حساب المالك بنجاح.
+Update Owner	Cusboonaysii Milkiilaha	تحديث المالك
+Owner details updated successfully.	Faahfaahinta milkiilaha si guul leh ayaa loo cusboonaysiiyay.	تم تحديث بيانات المالك بنجاح.
+Suspend Owner	Hakii Milkiilaha	إيقاف المالك
+Owner account suspended successfully.	Akoonka milkiilaha si guul leh ayaa loo hakiyay.	تم إيقاف حساب المالك بنجاح.
+Reactivate Owner	Dib u hawlgeli Milkiilaha	إعادة تفعيل المالك
+Owner account reactivated successfully.	Akoonka milkiilaha si guul leh ayaa dib loogu hawlgeliyay.	تمت إعادة تفعيل حساب المالك بنجاح.
+Create Branch	Samee Laan	إنشاء فرع
+Branch created successfully.	Laanta si guul leh ayaa loo sameeyay.	تم إنشاء الفرع بنجاح.
+Update Branch	Cusboonaysii Laanta	تحديث الفرع
+Branch details updated successfully.	Faahfaahinta laanta si guul leh ayaa loo cusboonaysiiyay.	تم تحديث بيانات الفرع بنجاح.
+Suspend Branch	Hakii Laanta	إيقاف الفرع
+Branch suspended successfully.	Laanta si guul leh ayaa loo hakiyay.	تم إيقاف الفرع بنجاح.
+Reactivate Branch	Dib u hawlgeli Laanta	إعادة تفعيل الفرع
+Branch reactivated successfully.	Laanta si guul leh ayaa dib loogu hawlgeliyay.	تمت إعادة تفعيل الفرع بنجاح.
+Change Branch Location	Beddel Goobta Laanta	تغيير موقع الفرع
+Branch location changed successfully.	Goobta laanta si guul leh ayaa loo beddelay.	تم تغيير موقع الفرع بنجاح.
+Cancel Branch Location Change	Jooji Beddelka Goobta Laanta	إلغاء تغيير موقع الفرع
+Scheduled branch location change cancelled.	Beddelka goobta laanta ee la qorsheeyay waa la joojiyay.	تم إلغاء تغيير موقع الفرع المجدول.
+Change Branch Schedule	Beddel Jadwalka Laanta	تغيير جدول الفرع
+Branch schedule changed successfully.	Jadwalka laanta si guul leh ayaa loo beddelay.	تم تغيير جدول الفرع بنجاح.
+Cancel Branch Schedule Change	Jooji Beddelka Jadwalka Laanta	إلغاء تغيير جدول الفرع
+Scheduled branch schedule change cancelled.	Beddelka jadwalka laanta ee la qorsheeyay waa la joojiyay.	تم إلغاء تغيير جدول الفرع المجدول.
+Academic year planned successfully.	Sanad dugsiyeedka si guul leh ayaa loo qorsheeyay.	تم تخطيط العام الدراسي بنجاح.
+Update Academic Year	Cusboonaysii Sanad Dugsiyeedka	تحديث العام الدراسي
+Academic year updated successfully.	Sanad dugsiyeedka si guul leh ayaa loo cusboonaysiiyay.	تم تحديث العام الدراسي بنجاح.
+Academic year started.	Sanad dugsiyeedka waa la bilaabay.	بدأ العام الدراسي.
+Academic year closed.	Sanad dugsiyeedka waa la xiray.	أُغلق العام الدراسي.
+Delete Academic Year	Tirtir Sanad Dugsiyeedka	حذف العام الدراسي
+Planned academic year deleted.	Sanad dugsiyeedka la qorsheeyay waa la tirtiray.	تم حذف العام الدراسي المخطط.
+Change School Days	Beddel Maalmaha Dugsiga	تغيير أيام الدراسة
+School days changed.	Maalmaha dugsiga waa la beddelay.	تم تغيير أيام الدراسة.
+Cancel School Days Change	Jooji Beddelka Maalmaha Dugsiga	إلغاء تغيير أيام الدراسة
+Scheduled school days change cancelled.	Beddelka maalmaha dugsiga ee la qorsheeyay waa la joojiyay.	تم إلغاء تغيير أيام الدراسة المجدول.
+Change Branch School Days Permission	Beddel Oggolaanshaha Maalmaha Dugsiga Laanta	تغيير صلاحية أيام الدراسة للفروع
+Branch school days permission changed.	Oggolaanshaha maalmaha dugsiga ee laanta waa la beddelay.	تم تغيير صلاحية أيام الدراسة للفروع.
+Add Calendar Entry	Ku dar Gelin Jadwal	إضافة إدخال تقويم
+Calendar entry added.	Gelinta jadwalka waa lagu daray.	تمت إضافة إدخال التقويم.
+Update Calendar Entry	Cusboonaysii Gelinta Jadwalka	تحديث إدخال التقويم
+Calendar entry updated.	Gelinta jadwalka waa la cusboonaysiiyay.	تم تحديث إدخال التقويم.
+Cancel Calendar Entry	Jooji Gelinta Jadwalka	إلغاء إدخال التقويم
+Calendar entry cancelled or ended early.	Gelinta jadwalka waa la joojiyay ama hore ayaa loo dhammeeyay.	تم إلغاء إدخال التقويم أو إنهاؤه مبكرًا.
+Create Subject	Samee Maaddo	إنشاء مادة
+Subject created.	Maaddada waa la sameeyay.	تم إنشاء المادة.
+Update Subject	Cusboonaysii Maaddada	تحديث المادة
+Subject updated.	Maaddada waa la cusboonaysiiyay.	تم تحديث المادة.
+Deactivate Subject	Ka saar Maaddada hawlgalka	إلغاء تفعيل المادة
+Subject deactivated.	Maaddada hawlgalka waa laga saaray.	تم إلغاء تفعيل المادة.
+Reactivate Subject	Dib u hawlgeli Maaddada	إعادة تفعيل المادة
+Subject reactivated.	Maaddada dib ayaa loo hawlgeliyay.	تمت إعادة تفعيل المادة.
+Update Class Subjects	Cusboonaysii Maaddooyinka Fasalka	تحديث مواد الصف
+Class subjects updated.	Maaddooyinka fasalka waa la cusboonaysiiyay.	تم تحديث مواد الصف.
+Assign Teaching	Qoondee Waxbaridda	تعيين التدريس
+Teaching assigned.	Waxbaridda waa la qoondeeyay.	تم تعيين التدريس.
+Change Teaching Assignment	Beddel Qoondaynta Waxbaridda	تغيير تعيين التدريس
+Teaching assignment changed.	Qoondaynta waxbaridda waa la beddelay.	تم تغيير تعيين التدريس.
+Cancel Teaching Assignment	Jooji Qoondaynta Waxbaridda	إلغاء تعيين التدريس
+Teaching assignment cancelled.	Qoondaynta waxbaridda waa la joojiyay.	تم إلغاء تعيين التدريس.
+Create Academic Period	Samee Xilli Dugsiyeed	إنشاء فترة دراسية
+Academic period created.	Xilliga dugsiyeed waa la sameeyay.	تم إنشاء الفترة الدراسية.
+Update Academic Period	Cusboonaysii Xilliga Dugsiyeed	تحديث الفترة الدراسية
+Academic period updated.	Xilliga dugsiyeed waa la cusboonaysiiyay.	تم تحديث الفترة الدراسية.
+Deactivate Academic Period	Ka saar Xilliga Dugsiyeed hawlgalka	إلغاء تفعيل الفترة الدراسية
+Academic period deactivated.	Xilliga dugsiyeed hawlgalka waa laga saaray.	تم إلغاء تفعيل الفترة الدراسية.
+Reactivate Academic Period	Dib u hawlgeli Xilliga Dugsiyeed	إعادة تفعيل الفترة الدراسية
+Academic period reactivated.	Xilliga dugsiyeed dib ayaa loo hawlgeliyay.	تمت إعادة تفعيل الفترة الدراسية.
+Create Examination Type	Samee Nooca Imtixaanka	إنشاء نوع امتحان
+Examination type created.	Nooca imtixaanka waa la sameeyay.	تم إنشاء نوع الامتحان.
+Update Examination Type	Cusboonaysii Nooca Imtixaanka	تحديث نوع الامتحان
+Examination type updated.	Nooca imtixaanka waa la cusboonaysiiyay.	تم تحديث نوع الامتحان.
+Deactivate Examination Type	Ka saar Nooca Imtixaanka hawlgalka	إلغاء تفعيل نوع الامتحان
+Examination type deactivated.	Nooca imtixaanka hawlgalka waa laga saaray.	تم إلغاء تفعيل نوع الامتحان.
+Reactivate Examination Type	Dib u hawlgeli Nooca Imtixaanka	إعادة تفعيل نوع الامتحان
+Examination type reactivated.	Nooca imtixaanka dib ayaa loo hawlgeliyay.	تمت إعادة تفعيل نوع الامتحان.
+Create Grading Scale	Samee Miisaanka Darajooyinka	إنشاء سلّم تقديرات
+Grading scale created.	Miisaanka darajooyinka waa la sameeyay.	تم إنشاء سلّم التقديرات.
+Update Grading Scale	Cusboonaysii Miisaanka Darajooyinka	تحديث سلّم التقديرات
+Grading scale updated.	Miisaanka darajooyinka waa la cusboonaysiiyay.	تم تحديث سلّم التقديرات.
+Deactivate Grading Scale	Ka saar Miisaanka Darajooyinka hawlgalka	إلغاء تفعيل سلّم التقديرات
+Grading scale deactivated.	Miisaanka darajooyinka hawlgalka waa laga saaray.	تم إلغاء تفعيل سلّم التقديرات.
+Reactivate Grading Scale	Dib u hawlgeli Miisaanka Darajooyinka	إعادة تفعيل سلّم التقديرات
+Grading scale reactivated.	Miisaanka darajooyinka dib ayaa loo hawlgeliyay.	تمت إعادة تفعيل سلّم التقديرات.
+Change Result Calculation	Beddel Xisaabinta Natiijada	تغيير احتساب النتائج
+Result calculation changed.	Xisaabinta natiijada waa la beddelay.	تم تغيير احتساب النتائج.
+Change Examination Settings	Beddel Dejinta Imtixaanka	تغيير إعدادات الامتحانات
+Examination settings changed.	Dejinta imtixaanka waa la beddelay.	تم تغيير إعدادات الامتحانات.
+Create Examination Room	Samee Qolka Imtixaanka	إنشاء قاعة امتحان
+Examination room created.	Qolka imtixaanka waa la sameeyay.	تم إنشاء قاعة الامتحان.
+Update Examination Room	Cusboonaysii Qolka Imtixaanka	تحديث قاعة الامتحان
+Examination room updated.	Qolka imtixaanka waa la cusboonaysiiyay.	تم تحديث قاعة الامتحان.
+Deactivate Examination Room	Ka saar Qolka Imtixaanka hawlgalka	إلغاء تفعيل قاعة الامتحان
+Examination room deactivated.	Qolka imtixaanka hawlgalka waa laga saaray.	تم إلغاء تفعيل قاعة الامتحان.
+Reactivate Examination Room	Dib u hawlgeli Qolka Imtixaanka	إعادة تفعيل قاعة الامتحان
+Examination room reactivated.	Qolka imtixaanka dib ayaa loo hawlgeliyay.	تمت إعادة تفعيل قاعة الامتحان.
+Create Examination	Samee Imtixaan	إنشاء امتحان
+Examination created.	Imtixaanka waa la sameeyay.	تم إنشاء الامتحان.
+Update Examination	Cusboonaysii Imtixaanka	تحديث الامتحان
+Examination updated.	Imtixaanka waa la cusboonaysiiyay.	تم تحديث الامتحان.
+Schedule Examination	Qorshee Imtixaanka	جدولة الامتحان
+Examination scheduled.	Imtixaanka waa la qorsheeyay.	تمت جدولة الامتحان.
+Return Examination to Draft	Imtixaanka ku celi Qabyo	إعادة الامتحان إلى مسودة
+Examination returned to draft.	Imtixaanka waxaa lagu celiyay qabyo.	أُعيد الامتحان إلى مسودة.
+Cancel Examination	Jooji Imtixaanka	إلغاء الامتحان
+Examination cancelled.	Imtixaanka waa la joojiyay.	تم إلغاء الامتحان.
+End Examination Early	Hore u dhammee Imtixaanka	إنهاء الامتحان مبكرًا
+Examination ended early.	Imtixaanka hore ayaa loo dhammeeyay.	انتهى الامتحان مبكرًا.
+Change Examination Papers	Beddel Waraaqaha Imtixaanka	تغيير أوراق الامتحان
+Examination papers changed.	Waraaqaha imtixaanka waa la beddelay.	تم تغيير أوراق الامتحان.
+Generate Examination Timetable	Samee Jadwalka Imtixaanka	إنشاء جدول الامتحان
+Examination timetable generated.	Jadwalka imtixaanka waa la sameeyay.	تم إنشاء جدول الامتحان.
+Change Examination Timetable	Beddel Jadwalka Imtixaanka	تغيير جدول الامتحان
+Examination timetable changed.	Jadwalka imtixaanka waa la beddelay.	تم تغيير جدول الامتحان.
+Clear Examination Timetable	Nadiifi Jadwalka Imtixaanka	مسح جدول الامتحان
+Examination timetable cleared.	Jadwalka imtixaanka waa la nadiifiyay.	تم مسح جدول الامتحان.
+Publish Examination Timetable	Daabac Jadwalka Imtixaanka	نشر جدول الامتحان
+Examination timetable published.	Jadwalka imtixaanka waa la daabacay.	تم نشر جدول الامتحان.
+Record Examination Attendance	Diiwaangeli Imaanshaha Imtixaanka	تسجيل حضور الامتحان
+Examination attendance recorded.	Imaanshaha imtixaanka waa la diiwaangeliyay.	تم تسجيل حضور الامتحان.
+Save Examination Marks	Kaydi Dhibcaha Imtixaanka	حفظ درجات الامتحان
+Examination marks saved.	Dhibcaha imtixaanka waa la kaydiyay.	تم حفظ درجات الامتحان.
+Submit Examination Marks	Gudbi Dhibcaha Imtixaanka	إرسال درجات الامتحان
+Examination marks submitted.	Dhibcaha imtixaanka waa la gudbiyay.	تم إرسال درجات الامتحان.
+Approve Examination Marks	Ansixi Dhibcaha Imtixaanka	اعتماد درجات الامتحان
+Examination marks approved.	Dhibcaha imtixaanka waa la ansixiyay.	تم اعتماد درجات الامتحان.
+Return Examination Marks	Dib u celi Dhibcaha Imtixaanka	إعادة درجات الامتحان
+Examination marks returned.	Dhibcaha imtixaanka dib ayaa loo celiyay.	أُعيدت درجات الامتحان.
+Approve Examination Results	Ansixi Natiijooyinka Imtixaanka	اعتماد نتائج الامتحان
+Examination results approved.	Natiijooyinka imtixaanka waa la ansixiyay.	تم اعتماد نتائج الامتحان.
+Reopen Examination Results	Dib u fur Natiijooyinka Imtixaanka	إعادة فتح نتائج الامتحان
+Examination results reopened.	Natiijooyinka imtixaanka dib ayaa loo furay.	أُعيد فتح نتائج الامتحان.
+Publish Examination Results	Daabac Natiijooyinka Imtixaanka	نشر نتائج الامتحان
+Examination results published.	Natiijooyinka imtixaanka waa la daabacay.	تم نشر نتائج الامتحان.
+Reopen Published Results	Dib u fur Natiijooyinka la Daabacay	إعادة فتح النتائج المنشورة
+Published results reopened for a correction.	Natiijooyinka la daabacay dib ayaa loo furay si loo saxo.	أُعيد فتح النتائج المنشورة للتصحيح.
+Hand Final Results to Promotion	U gudbi Natiijooyinka Kama Dambaysta ah Dallacaadda	تسليم النتائج النهائية للترفيع
+Final results handed to Promotion.	Natiijooyinka kama dambaysta ah waxaa loo gudbiyay dallacaadda.	تم تسليم النتائج النهائية للترفيع.
+Upload Examination Paper File	Soo geli Faylka Waraaqda Imtixaanka	رفع ملف ورقة الامتحان
+Paper file uploaded.	Faylka waraaqda waa la soo geliyay.	تم رفع ملف الورقة.
+Download Examination Paper File	Soo deji Faylka Waraaqda Imtixaanka	تنزيل ملف ورقة الامتحان
+Paper file downloaded.	Faylka waraaqda waa la soo dejiyay.	تم تنزيل ملف الورقة.
+Remove Examination Paper File	Ka saar Faylka Waraaqda Imtixaanka	إزالة ملف ورقة الامتحان
+Paper file removed.	Faylka waraaqda waa laga saaray.	تمت إزالة ملف الورقة.
+Create Bell Schedule	Samee Jadwalka Gambaleelka	إنشاء جدول أجراس
+Bell schedule created.	Jadwalka gambaleelka waa la sameeyay.	تم إنشاء جدول الأجراس.
+Update Bell Schedule	Cusboonaysii Jadwalka Gambaleelka	تحديث جدول الأجراس
+Bell schedule updated.	Jadwalka gambaleelka waa la cusboonaysiiyay.	تم تحديث جدول الأجراس.
+Deactivate Bell Schedule	Ka saar Jadwalka Gambaleelka hawlgalka	إلغاء تفعيل جدول الأجراس
+Bell schedule deactivated.	Jadwalka gambaleelka hawlgalka waa laga saaray.	تم إلغاء تفعيل جدول الأجراس.
+Reactivate Bell Schedule	Dib u hawlgeli Jadwalka Gambaleelka	إعادة تفعيل جدول الأجراس
+Bell schedule reactivated.	Jadwalka gambaleelka dib ayaa loo hawlgeliyay.	تمت إعادة تفعيل جدول الأجراس.
+Change Bell Times	Beddel Waqtiyada Gambaleelka	تغيير أوقات الأجراس
+Bell times changed.	Waqtiyada gambaleelka waa la beddelay.	تم تغيير أوقات الأجراس.
+Cancel Bell Times Change	Jooji Beddelka Waqtiyada Gambaleelka	إلغاء تغيير أوقات الأجراس
+Bell times change cancelled.	Beddelka waqtiyada gambaleelka waa la joojiyay.	تم إلغاء تغيير أوقات الأجراس.
+Change Timetable	Beddel Jadwalka	تغيير الجدول
+Timetable changed.	Jadwalka waa la beddelay.	تم تغيير الجدول.
+Cancel Timetable Change	Jooji Beddelka Jadwalka	إلغاء تغيير الجدول
+Timetable change cancelled.	Beddelka jadwalka waa la joojiyay.	تم إلغاء تغيير الجدول.
+Change Timetable Builder Setup	Beddel Dejinta Dhisaha Jadwalka	تغيير إعداد منشئ الجدول
+Timetable builder setup changed.	Dejinta dhisaha jadwalka waa la beddelay.	تم تغيير إعداد منشئ الجدول.
+Change Teacher Timetable Limits	Beddel Xadka Jadwalka Macallinka	تغيير حدود جدول المعلم
+Teacher timetable limits changed.	Xadka jadwalka macallinka waa la beddelay.	تم تغيير حدود جدول المعلم.
+Add Fixed Lesson	Ku dar Cashar Go'an	إضافة حصة ثابتة
+Fixed lesson added.	Casharka go'an waa lagu daray.	تمت إضافة الحصة الثابتة.
+Remove Fixed Lesson	Ka saar Casharka Go'an	إزالة الحصة الثابتة
+Fixed lesson removed.	Casharka go'an waa laga saaray.	تمت إزالة الحصة الثابتة.
+Publish Generated Timetable	Daabac Jadwalka la Sameeyay	نشر الجدول المُنشأ
+Generated timetable published.	Jadwalka la sameeyay waa la daabacay.	تم نشر الجدول المُنشأ.
+Create Class	Samee Fasal	إنشاء صف
+Class created successfully.	Fasalka si guul leh ayaa loo sameeyay.	تم إنشاء الصف بنجاح.
+Update Class	Cusboonaysii Fasalka	تحديث الصف
+Class updated successfully.	Fasalka si guul leh ayaa loo cusboonaysiiyay.	تم تحديث الصف بنجاح.
+Deactivate Class	Ka saar Fasalka hawlgalka	إلغاء تفعيل الصف
+Class deactivated.	Fasalka hawlgalka waa laga saaray.	تم إلغاء تفعيل الصف.
+Reactivate Class	Dib u hawlgeli Fasalka	إعادة تفعيل الصف
+Class reactivated.	Fasalka dib ayaa loo hawlgeliyay.	تمت إعادة تفعيل الصف.
+Create Section	Samee Qayb	إنشاء شعبة
+Section created successfully.	Qaybta si guul leh ayaa loo sameeyay.	تم إنشاء الشعبة بنجاح.
+Update Section	Cusboonaysii Qaybta	تحديث الشعبة
+Section updated successfully.	Qaybta si guul leh ayaa loo cusboonaysiiyay.	تم تحديث الشعبة بنجاح.
+Deactivate Section	Ka saar Qaybta hawlgalka	إلغاء تفعيل الشعبة
+Section deactivated.	Qaybta hawlgalka waa laga saaray.	تم إلغاء تفعيل الشعبة.
+Reactivate Section	Dib u hawlgeli Qaybta	إعادة تفعيل الشعبة
+Section reactivated.	Qaybta dib ayaa loo hawlgeliyay.	تمت إعادة تفعيل الشعبة.
+Register Student	Diiwaangeli Arday	تسجيل طالب
+Student registered.	Ardayga waa la diiwaangeliyay.	تم تسجيل الطالب.
+Update Student	Cusboonaysii Ardayga	تحديث الطالب
+Student details updated.	Faahfaahinta ardayga waa la cusboonaysiiyay.	تم تحديث بيانات الطالب.
+Enroll Student	Qor Ardayga	قيد الطالب
+Student enrolled.	Ardayga waa la qoray.	تم قيد الطالب.
+Update Enrollment	Cusboonaysii Qoritaanka	تحديث القيد
+Enrollment updated.	Qoritaanka waa la cusboonaysiiyay.	تم تحديث القيد.
+Transfer Student Out	U wareeji Ardayga dibadda	نقل الطالب للخارج
+Student transferred out.	Ardayga dibadda ayaa loo wareejiyay.	تم نقل الطالب للخارج.
+Prepare Promotion	Diyaari Dallacaadda	تحضير الترفيع
+Promotion prepared.	Dallacaadda waa la diyaariyay.	تم تحضير الترفيع.
+Confirm Promotion	Xaqiiji Dallacaadda	تأكيد الترفيع
+Promotion confirmed.	Dallacaadda waa la xaqiijiyay.	تم تأكيد الترفيع.
+Process Promotion	Fuli Dallacaadda	تنفيذ الترفيع
+Promotion processed.	Dallacaadda waa la fuliyay.	تم تنفيذ الترفيع.
+Create Manager	Samee Maamule	إنشاء مدير
+Manager account created successfully.	Akoonka maamulaha si guul leh ayaa loo sameeyay.	تم إنشاء حساب المدير بنجاح.
+Update Manager	Cusboonaysii Maamulaha	تحديث المدير
+Manager details updated successfully.	Faahfaahinta maamulaha si guul leh ayaa loo cusboonaysiiyay.	تم تحديث بيانات المدير بنجاح.
+Transfer Manager	Wareeji Maamulaha	نقل المدير
+Manager transferred to another branch.	Maamulaha waxaa loo wareejiyay laan kale.	تم نقل المدير إلى فرع آخر.
+Suspend Manager	Hakii Maamulaha	إيقاف المدير
+Manager account suspended successfully.	Akoonka maamulaha si guul leh ayaa loo hakiyay.	تم إيقاف حساب المدير بنجاح.
+Reactivate Manager	Dib u hawlgeli Maamulaha	إعادة تفعيل المدير
+Manager account reactivated successfully.	Akoonka maamulaha si guul leh ayaa dib loogu hawlgeliyay.	تمت إعادة تفعيل حساب المدير بنجاح.
+Reset Manager Password	Dib u deji Furaha Sirta Maamulaha	إعادة تعيين كلمة مرور المدير
+New temporary password set for the Manager.	Furaha sirta ku meel gaarka ah oo cusub ayaa loo dejiyay maamulaha.	تم تعيين كلمة مرور مؤقتة جديدة للمدير.
+Create Staff	Samee Shaqaale	إنشاء موظف

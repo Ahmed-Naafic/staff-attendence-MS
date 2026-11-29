@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 // Client-side checks for the school form, mirroring the API's rules (backend/src/features/schools/
 // schoolInput.js) so problems show immediately. The API validates again and has the final say.
 
@@ -6,14 +7,14 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^\+?\d(?:[ -]?\d)+$/;
 
 export const SCHOOL_FIELDS = {
-  name: { label: 'School name', required: true, max: 120 },
-  code: { label: 'School code', required: true, min: 3, max: 20 },
-  phone: { label: 'Phone', required: true, max: 24 },
-  email: { label: 'Email', required: false, max: 254 },
-  address: { label: 'Address', required: true, max: 200 },
-  city: { label: 'City', required: true, max: 80 },
-  website: { label: 'Website', required: false, max: 200 },
-  description: { label: 'Description', required: false, max: 1000 },
+  name: { label: t('School name'), required: true, max: 120 },
+  code: { label: t('School code'), required: true, min: 3, max: 20 },
+  phone: { label: t('Phone'), required: true, max: 24 },
+  email: { label: t('Email'), required: false, max: 254 },
+  address: { label: t('Address'), required: true, max: 200 },
+  city: { label: t('City'), required: true, max: 80 },
+  website: { label: t('Website'), required: false, max: 200 },
+  description: { label: t('Description'), required: false, max: 1000 },
 };
 
 function problem(field, value) {
@@ -21,18 +22,18 @@ function problem(field, value) {
   if (!value) return rule.required ? `${rule.label} is required.` : null;
   if (value.length > rule.max) return `${rule.label} must be at most ${rule.max} characters.`;
   if (rule.min && value.length < rule.min) return `${rule.label} must be at least ${rule.min} characters.`;
-  if (field === 'code' && !CODE_PATTERN.test(value)) return 'Use uppercase letters, digits and single hyphens, e.g. JHA-001.';
-  if (field === 'email' && !EMAIL_PATTERN.test(value)) return 'Enter a valid email address.';
+  if (field === 'code' && !CODE_PATTERN.test(value)) return t('Use uppercase letters, digits and single hyphens, e.g. JHA-001.');
+  if (field === 'email' && !EMAIL_PATTERN.test(value)) return t('Enter a valid email address.');
   if (field === 'phone') {
     const digits = value.replace(/\D/g, '').length;
-    if (!PHONE_PATTERN.test(value) || digits < 7 || digits > 15) return 'Enter a valid phone number, e.g. +252 61 2345678.';
+    if (!PHONE_PATTERN.test(value) || digits < 7 || digits > 15) return t('Enter a valid phone number, e.g. +252 61 2345678.');
   }
   if (field === 'website') {
     try {
       const url = new URL(value);
       if (!['http:', 'https:'].includes(url.protocol) || !url.hostname.includes('.')) throw new Error();
     } catch {
-      return 'Enter a full web address starting with https://.';
+      return t('Enter a full web address starting with https://.');
     }
   }
   return null;
@@ -57,7 +58,7 @@ export function validateSchool(values, fields) {
 /** Suspension reason: required, 3–500 characters. */
 export function validateReason(reason) {
   const value = reason.trim();
-  if (!value) return 'Enter the reason for suspending this school.';
-  if (value.length < 3 || value.length > 500) return 'The reason must be 3–500 characters.';
+  if (!value) return t('Enter the reason for suspending this school.');
+  if (value.length < 3 || value.length > 500) return t('The reason must be 3–500 characters.');
   return null;
 }

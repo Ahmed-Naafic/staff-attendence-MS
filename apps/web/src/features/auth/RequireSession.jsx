@@ -3,6 +3,7 @@ import { ErrorState, LoadingState } from '../../components/ui';
 import ChangePasswordPage from './ChangePasswordPage.jsx';
 import { useSession } from './SessionProvider.jsx';
 
+import { t } from '../../i18n/index.js';
 /**
  * Shows its children only to a signed-in user; otherwise sends them to /login (remembering where
  * they were going). An account with a temporary password sees only the Change Password page until it
@@ -12,10 +13,10 @@ export function RequireSession({ children }) {
   const { status, user, retry } = useSession();
   const location = useLocation();
 
-  if (status === 'checking') {
+  if ((status === 'checking' || status === 'moving')) {
     return (
       <main className="grid min-h-dvh place-items-center bg-page">
-        <LoadingState label="Checking your session…" />
+        <LoadingState label={t('Checking your session…')} />
       </main>
     );
   }
@@ -23,8 +24,8 @@ export function RequireSession({ children }) {
     return (
       <main className="grid min-h-dvh place-items-center bg-page p-6">
         <ErrorState
-          title="EduTrack is not reachable"
-          description="Your session could not be checked. Check your connection and try again."
+          title={t('EduTrack is not reachable')}
+          description={t('Your session could not be checked. Check your connection and try again.')}
           onRetry={retry}
         />
       </main>

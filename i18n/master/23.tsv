@@ -1,0 +1,119 @@
+# English	Somali	Arabic — batch 23: server messages (promotion, students, subjects, teaching, bell schedules, timetables, builder, guards).
+Send 1 to 2000 items to change.	Dir 1 ilaa 2000 shay oo la beddelayo.	أرسل من 1 إلى 2000 عنصر للتغيير.
+Type PROCESS to confirm.	Qor PROCESS si aad u xaqiijiso.	اكتب PROCESS للتأكيد.
+Date of birth is required (YYYY-MM-DD).	Taariikhda dhalashadu waa qasab (YYYY-MM-DD).	تاريخ الميلاد مطلوب (YYYY-MM-DD).
+Check the date of birth.	Hubi taariikhda dhalashada.	تحقق من تاريخ الميلاد.
+Choose Passed, Failed or no result.	Dooro Gudbay, Dhacay ama natiijo la'aan.	اختر ناجح أو راسب أو بلا نتيجة.
+Reason must be at least 3 characters.	Sababtu waa inay ahaataa ugu yaraan 3 xaraf.	يجب أن يتكون السبب من 3 أحرف على الأقل.
+Choose the previous academic year.	Dooro sanad dugsiyeedkii hore.	اختر العام الدراسي السابق.
+Choose the new academic year.	Dooro sanad dugsiyeedka cusub.	اختر العام الدراسي الجديد.
+Choose a different academic year.	Dooro sanad dugsiyeed kale.	اختر عامًا دراسيًا مختلفًا.
+Enrollment not found.	Qoritaanka lama helin.	لم يُعثر على القيد.
+Section not found in this branch.	Qaybta laguma helin laantan.	لم يُعثر على الشعبة في هذا الفرع.
+{whose}. Its students can be viewed but not changed until it is reactivated.	{whose}. Ardaydiisa waa la arki karaa laakiin lama beddeli karo ilaa dib loo hawlgeliyo.	{whose}. يمكن عرض طلابه دون تغييرهم حتى إعادة التفعيل.
+{name} is inactive.	{name} ma firfircoona.	{name} غير نشط.
+This enrollment has ended and is kept as it is.	Qoritaankani wuu dhammaaday waana la hayaa sidiisa.	انتهى هذا القيد ويُحتفظ به كما هو.
+{name} is closed. Its enrollments are kept as they are.	{name} waa xiran yahay. Qoritaannadiisa sidooda ayaa loo hayaa.	{name} مغلق. تُحفظ قيوده كما هي.
+Choose a section of {name}. A new academic year needs a new enrollment.	Dooro qayb ka mid ah {name}. Sanad dugsiyeed cusub wuxuu u baahan yahay qoritaan cusub.	اختر شعبة من {name}. يحتاج العام الدراسي الجديد إلى قيد جديد.
+Choose a section in another branch. To change section in the same branch, edit the enrollment.	Dooro qayb laan kale ah. Si aad u beddesho qaybta isla laanta, wax ka beddel qoritaanka.	اختر شعبة في فرع آخر. لتغيير الشعبة في الفرع نفسه، عدّل القيد.
+Choose a section of {name}.	Dooro qayb ka mid ah {name}.	اختر شعبة من {name}.
+Send at least one of: name, code, description.	Dir ugu yaraan mid ka mid ah: name, code, description.	أرسل واحدًا على الأقل من: name وcode وdescription.
+Code may use letters, digits, and single hyphens or underscores between them (e.g. MATH, ENG-1).	Koodhku wuxuu isticmaali karaa xarfo, lambarro, iyo xarriiq-yar ama hoos-xariiq keli ah dhexdooda (tusaale MATH, ENG-1).	يمكن أن يحتوي الرمز على أحرف وأرقام وشرطات أو شرطات سفلية مفردة بينها (مثل MATH وENG-1).
+Each item must be an object.	Shay kastaa waa inuu noqdaa object.	يجب أن يكون كل عنصر كائنًا.
+This subject is listed twice.	Maaddadan laba jeer ayaa la liis gareeyay.	هذه المادة مدرجة مرتين.
+Lessons per week must be a whole number from 1 to {WEEKLY_LESSONS_MAX}, or empty.	Casharrada toddobaadkii waa inay noqdaan tiro dhan oo u dhaxaysa 1 ilaa {WEEKLY_LESSONS_MAX}, ama bannaan.	يجب أن تكون الحصص الأسبوعية عددًا صحيحًا من 1 إلى {WEEKLY_LESSONS_MAX}، أو فارغة.
+Subject not found.	Maaddada lama helin.	لم يُعثر على المادة.
+A subject with this name already exists in your school.	Maaddo magacan leh ayaa horey uga jirtay dugsigaaga.	توجد مادة بهذا الاسم في مدرستك.
+Another subject of your school already uses this code.	Maaddo kale oo dugsigaaga ah ayaa horey u isticmaalaysay koodhkan.	تستخدم مادة أخرى في مدرستك هذا الرمز بالفعل.
+Some subjects cannot be added.	Maaddooyinka qaarkood lama dari karo.	لا يمكن إضافة بعض المواد.
+This teacher’s home branch is another branch. Their assignments in your branch are managed by your School Owner.	Laanta asalka ah ee macallinkani waa laan kale. Qoondayntiisa laantaada waxaa maareeya milkiilaha dugsigaaga.	الفرع الأصلي لهذا المعلم فرع آخر. يدير مالك مدرستك تعييناته في فرعك.
+Teacher not found.	Macallinka lama helin.	لم يُعثر على المعلم.
+Teaching assignment not found.	Qoondaynta waxbaridda lama helin.	لم يُعثر على تعيين التدريس.
+{name} is closed. Its teaching assignments are kept as they are.	{name} waa xiran yahay. Qoondaynta waxbaridiisa sidooda ayaa loo hayaa.	{name} مغلق. تُحفظ تعيينات التدريس فيه كما هي.
+This section already has a class teacher for these dates.	Qaybtani horey ayay u lahayd macallin fasal taariikhahan.	لهذه الشعبة معلم صف لهذه التواريخ بالفعل.
+This teacher already teaches this subject in this section for these dates.	Macallinkani horey ayuu u dhigayay maaddadan qaybtan taariikhahan.	يدرّس هذا المعلم هذه المادة في هذه الشعبة لهذه التواريخ بالفعل.
+{name} is inactive. Reactivate it before assigning teachers.	{name} ma firfircoona. Dib u hawlgeli ka hor intaadan qoondayn macallimiin.	{name} غير نشط. أعد تنشيطه قبل تعيين المعلمين.
+{name}'s account is suspended. Reactivate it before assigning teaching.	Akoonka {name} waa la hakiyay. Dib u hawlgeli ka hor intaadan qoondayn waxbarid.	حساب {name} معلّق. أعد تفعيله قبل تعيين التدريس.
+{name} is not one of {name}'s subjects. Your School Owner can add it to the class.	{name} kama mid aha maaddooyinka {name}. Milkiilaha dugsigaaga ayaa ku dari kara fasalka.	{name} ليست من مواد {name}. يمكن لمالك مدرستك إضافتها إلى الصف.
+This assignment was cancelled. Make a new one instead.	Qoondayntan waa la joojiyay. Halkii mid cusub samee.	أُلغي هذا التعيين. أنشئ تعيينًا جديدًا بدلًا منه.
+This assignment ended on {end}. Past teaching is kept as it was.	Qoondayntani waxay dhammaatay {end}. Waxbariddii hore sideedii ayaa loo hayaa.	انتهى هذا التعيين في {end}. يُحتفظ بالتدريس السابق كما كان.
+Choose a date within {name} ({yearStart} to {yearEnd}).	Dooro taariikh gudaha {name} ({yearStart} ilaa {yearEnd}).	اختر تاريخًا ضمن {name} ({yearStart} إلى {yearEnd}).
+The end date cannot be before the start date.	Taariikhda dhammaadku kama horrayn karto taariikhda bilowga.	لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء.
+{label} must be a date (YYYY-MM-DD).	{label} waa inuu noqdaa taariikh (YYYY-MM-DD).	يجب أن يكون {label} تاريخًا (YYYY-MM-DD).
+Choose subject teacher or class teacher.	Dooro macallinka maaddada ama macallinka fasalka.	اختر معلم مادة أو معلم صف.
+A class teacher is not tied to a subject.	Macallinka fasalku kuma xirna maaddo.	معلم الصف غير مرتبط بمادة.
+School-wide bell schedules are managed by your School Owner. You can create your branch’s own.	Jadwallada gambaleelka dugsiga oo dhan waxaa maareeya milkiilaha dugsigaaga. Waad samayn kartaa mid laantaada u gaar ah.	يدير مالك مدرستك جداول الجرس العامة. يمكنك إنشاء جدول خاص بفرعك.
+Bell schedule not found.	Jadwalka gambaleelka lama helin.	لم يُعثر على جدول الجرس.
+Bell times change not found.	Isbeddelka waqtiyada gambaleelka lama helin.	لم يُعثر على تغيير أوقات الجرس.
+Timetable version not found.	Nooca jadwalka lama helin.	لم يُعثر على إصدار الجدول.
+{name} is closed. Its timetables are kept as they are.	{name} waa xiran yahay. Jadwalladiisa sidooda ayaa loo hayaa.	{name} مغلق. تُحفظ جداوله كما هي.
+A bell schedule with this name already exists here.	Jadwal gambaleel oo magacan leh ayaa horey halkan ugu jiray.	يوجد جدول جرس بهذا الاسم هنا بالفعل.
+This was changed for the same date at the same time. Reload and try again.	Tan waa la beddelay isla taariikhda isla waqtigaas. Dib u soo rar oo isku day mar kale.	تغيّر هذا للتاريخ نفسه في الوقت نفسه. أعد التحميل وحاول مرة أخرى.
+There is already a bell schedule named {name} here.	Halkan horey ayaa jadwal gambaleel oo la yiraahdo {name} u jiray.	يوجد جدول جرس باسم {name} هنا بالفعل.
+{name} is inactive. Reactivate it to change its times.	{name} ma firfircoona. Dib u hawlgeli si aad u beddesho waqtiyadiisa.	{name} غير نشط. أعد تنشيطه لتغيير أوقاته.
+These times have applied since {from}. Set new times from a later date instead.	Waqtiyadan waxay dhaqan gal ahaayeen tan iyo {from}. Halkii deji waqtiyo cusub taariikh dambe.	تسري هذه الأوقات منذ {from}. حدّد أوقاتًا جديدة من تاريخ لاحق بدلًا من ذلك.
+Timetables use {name} from {from}; without these times it would have none. Set other times for that date instead.	Jadwalladu waxay isticmaalaan {name} laga bilaabo {from}; waqtiyadan la'aantood ma yeelan lahaa mid. Halkii deji waqtiyo kale taariikhdaas.	تستخدم الجداول {name} من {from}؛ ودون هذه الأوقات لن تكون له أوقات. حدّد أوقاتًا أخرى لذلك التاريخ بدلًا من ذلك.
+{name} is inactive. Reactivate it before changing its timetable.	{name} ma firfircoona. Dib u hawlgeli ka hor intaadan beddelin jadwalkiisa.	{name} غير نشط. أعد تنشيطه قبل تغيير جدوله.
+{name} is inactive. Choose another bell schedule or reactivate it.	{name} ma firfircoona. Dooro jadwal gambaleel kale ama dib u hawlgeli.	{name} غير نشط. اختر جدول جرس آخر أو أعد تنشيطه.
+{name} has no times on {from}. Set its times first.	{name} ma laha waqtiyo {from}. Marka hore deji waqtiyadiisa.	ليس لـ {name} أوقات في {from}. اضبط أوقاته أولًا.
+This timetable has applied since {from}. Set a new one from a later date instead.	Jadwalkani wuxuu dhaqan gal ahaa tan iyo {from}. Halkii deji mid cusub taariikh dambe.	يسري هذا الجدول منذ {from}. حدّد جدولًا جديدًا من تاريخ لاحق بدلًا من ذلك.
+{name} is not one of {name}'s subjects.	{name} kama mid aha maaddooyinka {name}.	{name} ليست من مواد {name}.
+Send at least one of: name, description.	Dir ugu yaraan mid ka mid ah: name, description.	أرسل واحدًا على الأقل من: name وdescription.
+Choose a branch, or leave it out for the whole school.	Dooro laan, ama ka tag dugsiga oo dhan.	اختر فرعًا، أو اتركه للمدرسة كاملة.
+Each period must be an object.	Xiisad kastaa waa inay noqotaa object.	يجب أن تكون كل فترة كائنًا.
+At most {MAX_PERIODS} rows.	Ugu badnaan {MAX_PERIODS} saf.	{MAX_PERIODS} صفوف على الأكثر.
+Choose a branch, or "school".	Dooro laan, ama "school".	اختر فرعًا، أو «school».
+Lessons must be a list.	Casharradu waa inay noqdaan liis.	يجب أن تكون الحصص قائمة.
+At most {MAX_LESSONS} lessons.	Ugu badnaan {MAX_LESSONS} cashar.	{MAX_LESSONS} حصة على الأكثر.
+Each lesson must be an object.	Cashar kastaa waa inuu noqdaa object.	يجب أن تكون كل حصة كائنًا.
+Ask for at most {MAX_LESSON_RANGE_DAYS} days at a time.	Weydii ugu badnaan {MAX_LESSON_RANGE_DAYS} maalmood hal mar.	اطلب {MAX_LESSON_RANGE_DAYS} يومًا على الأكثر في المرة.
+Fixed lesson not found.	Casharka go'an lama helin.	لم يُعثر على الحصة الثابتة.
+This teacher’s home branch is another branch. Their limits are set by their branch’s Manager or your School Owner.	Laanta asalka ah ee macallinkani waa laan kale. Xadkiisa waxaa dejiya maamulaha laantiisa ama milkiilaha dugsigaaga.	الفرع الأصلي لهذا المعلم فرع آخر. يحدد حدوده مدير فرعه أو مالك مدرستك.
+Draft not found.	Qabyada lama helin.	لم يُعثر على المسودة.
+Lesson not found in the draft.	Casharka laguma helin qabyada.	لم يُعثر على الحصة في المسودة.
+Class not found in the draft.	Fasalka laguma helin qabyada.	لم يُعثر على الصف في المسودة.
+There is no lesson there.	Halkaas cashar ma jiro.	لا توجد حصة هناك.
+The draft was changed since you loaded it. Reload it and try again.	Qabyada waa la beddelay tan iyo markii aad soo rartay. Dib u soo rar oo isku day mar kale.	تغيّرت المسودة منذ تحميلها. أعد تحميلها وحاول مرة أخرى.
+The timetable cannot be generated yet: {message}	Jadwalka weli lama samayn karo: {message}	لا يمكن إنشاء الجدول بعد: {message}
+This draft was already published or discarded.	Qabyadan horey ayaa loo daabacay ama la iska tuuray.	نُشرت هذه المسودة أو تم تجاهلها بالفعل.
+Fixed lessons stay where they are. Change them in the setup.	Casharrada go'an meeshooda ayay joogaan. Ku beddel diyaarinta.	تبقى الحصص الثابتة مكانها. غيّرها في الإعداد.
+Fixed lessons are always kept. Change them in the setup.	Casharrada go'an had iyo jeer waa la hayaa. Ku beddel diyaarinta.	يُحتفظ بالحصص الثابتة دائمًا. غيّرها في الإعداد.
+Fixed lessons are removed in the setup.	Casharrada go'an waxaa laga saaraa diyaarinta.	تُزال الحصص الثابتة في الإعداد.
+That period already has a lesson. Move it first.	Xiisaddaas horey ayay u lahayd cashar. Marka hore dhaqaaji.	لتلك الفترة حصة بالفعل. انقلها أولًا.
+This subject already has its {weekly} lessons a week here.	Maaddadani horey ayay halkan ugu lahayd {weekly} casharkeeda toddobaadkii.	لهذه المادة حصصها الأسبوعية الـ {weekly} هنا بالفعل.
+Fixed lessons are changed in the setup.	Casharrada go'an waxaa lagu beddelaa diyaarinta.	تُغيَّر الحصص الثابتة في الإعداد.
+The draft has no lessons to publish.	Qabyadu ma laha casharro la daabaco.	لا توجد حصص في المسودة للنشر.
+{name}: {message}	{name}: {message}	{name}: {message}
+A bell schedule was not found.	Jadwal gambaleel lama helin.	لم يُعثر على جدول جرس.
+A subject was not found.	Maaddo lama helin.	لم يُعثر على مادة.
+Send at least one setting to change.	Dir ugu yaraan hal dejin oo la beddelayo.	أرسل إعدادًا واحدًا على الأقل لتغييره.
+Send at least one limit to change.	Dir ugu yaraan hal xad oo la beddelayo.	أرسل حدًا واحدًا على الأقل لتغييره.
+Unknown action.	Ficil aan la aqoon.	إجراء غير معروف.
+Use a date like 2026-11-20.	Isticmaal taariikh sida 2026-11-20.	استخدم تاريخًا مثل 2026-11-20.
+Enter a number.	Geli lambar.	أدخل رقمًا.
+A list of ids.	Liis aqoonsiyo ah.	قائمة معرّفات.
+An object of section id → bell schedule id (or null).	Object ah section id → bell schedule id (ama null).	كائن من معرّف الشعبة ← معرّف جدول الجرس (أو null).
+An object of "section id|subject id" → true or false.	Object ah "section id|subject id" → true ama false.	كائن من «معرّف الشعبة|معرّف المادة» ← true أو false.
+A list of at most 70 times.	Liis ugu badnaan 70 waqti ah.	قائمة من 70 وقتًا على الأكثر.
+Choose a weekday.	Dooro maalin toddobaad.	اختر يومًا من الأسبوع.
+Choose a period (1–{MAX_PERIOD_NUMBER}).	Dooro xiisad (1–{MAX_PERIOD_NUMBER}).	اختر فترة (1–{MAX_PERIOD_NUMBER}).
+A whole number.	Tiro dhan.	عدد صحيح.
+A weekday and a period.	Maalin toddobaad iyo xiisad.	يوم من الأسبوع وفترة.
+The draft revision you edited.	Dib u eegista qabyada ee aad wax ka beddeshay.	مراجعة المسودة التي عدّلتها.
+Choose a lesson.	Dooro cashar.	اختر حصة.
+The draft revision you reviewed.	Dib u eegista qabyada ee aad eegtay.	مراجعة المسودة التي راجعتها.
+"published" or "draft".	"published" ama "draft".	«published» أو «draft».
+There is no draft for this branch and year. Generate one first.	Qabyo uma jirto laantan iyo sanadkan. Marka hore mid samee.	لا توجد مسودة لهذا الفرع والعام. أنشئ واحدة أولًا.
+There is no draft with this class. Generate one first.	Qabyo fasalkan leh ma jirto. Marka hore mid samee.	لا توجد مسودة بهذا الصف. أنشئ واحدة أولًا.
+Change your temporary password before you continue.	Beddel furaha sirta ku meel gaarka ah ka hor intaadan sii wadin.	غيّر كلمة المرور المؤقتة قبل المتابعة.
+Examinations are not switched on for your school. Contact EduTrack support to switch them on.	Imtixaannada looma shidin dugsigaaga. La xiriir taageerada EduTrack si loo shido.	الامتحانات غير مفعّلة لمدرستك. تواصل مع دعم EduTrack لتفعيلها.
+Student Attendance is not switched on for your school. Contact EduTrack support to switch it on.	Imaanshaha Ardayda looma shidin dugsigaaga. La xiriir taageerada EduTrack si loo shido.	حضور الطلاب غير مفعّل لمدرستك. تواصل مع دعم EduTrack لتفعيله.
+Requests from this origin are not allowed.	Codsiyada ka imanaya meeshan lama oggola.	الطلبات من هذا المصدر غير مسموحة.
+Send JSON.	Dir JSON.	أرسل JSON.
+"date" is required (YYYY-MM-DD).	"date" waa qasab (YYYY-MM-DD).	«date» مطلوب (YYYY-MM-DD).
+Use "branch" or "manager", not both.	Isticmaal "branch" ama "manager", ha isticmaalin labadaba.	استخدم «branch» أو «manager»، لا كليهما.
+"since" must be before "until".	"since" waa inuu ka horreeyaa "until".	يجب أن يكون «since» قبل «until».
+# Updated texts (multilingual notifications and languages).
+Texts without a translation are shown in English. Each person chooses Somali, Arabic or English for themselves.	Qoraallada aan turjumaad lahayn waxaa lagu muujiyaa Ingiriisi. Qof kastaa wuxuu naftiisa u doortaa Soomaali, Carabi ama Ingiriisi.	تظهر النصوص غير المترجمة بالإنجليزية. يختار كل شخص لنفسه الصومالية أو العربية أو الإنجليزية.
+Notifications are shown in your language and kept for 90 days.	Ogeysiisyada waxaa lagu muujiyaa luqaddaada waxaana la hayaa 90 maalmood.	تُعرض الإشعارات بلغتك وتُحفظ لمدة 90 يومًا.
+Your notifications of the last 90 days, in your language.	Ogeysiisyadaada 90-kii maalmood ee la soo dhaafay, luqaddaada.	إشعاراتك خلال آخر 90 يومًا، بلغتك.

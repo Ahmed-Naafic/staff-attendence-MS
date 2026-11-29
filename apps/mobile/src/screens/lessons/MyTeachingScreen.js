@@ -19,7 +19,8 @@ import { space } from '../../theme/tokens';
 
 import { inBranch } from '../../workspace/workspaces';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
-
+
+import { t } from '../../i18n/index.js';
 export default function MyTeachingScreen({ navigation }) {
   const { api, user } = useSession();
   const { online, openDatabase } = useAttendance();
@@ -59,8 +60,8 @@ export default function MyTeachingScreen({ navigation }) {
     }, [load]),
   );
 
-  const header = <ScreenHeader title="My classes & subjects" subtitle={data?.items?.length ? teachingSummary(data) : undefined} onBack={() => navigation.goBack()} />;
-  if (!data && loading) return <LoadingView label="Loading your classes…" />;
+  const header = <ScreenHeader title={t('My classes & subjects')} subtitle={data?.items?.length ? teachingSummary(data) : undefined} onBack={() => navigation.goBack()} />;
+  if (!data && loading) return <LoadingView label={t('Loading your classes…')} />;
   // The branch chosen in the header (when the teacher works in more than one).
   const view = data && branches.length > 1 ? { ...data, items: data.items.filter((i) => inBranch(i, branchId)) } : data;
   const sections = view ? teachingSections(view) : [];
@@ -76,11 +77,11 @@ export default function MyTeachingScreen({ navigation }) {
         stickySectionHeadersEnabled={false}
         ListHeaderComponent={
           <View style={{ gap: space(3), marginBottom: space(2) }}>
-            {!data && error ? <Notice title="Your classes could not be loaded" message={userMessage(error)} onRetry={load} /> : null}
-            {offlineCopy ? <Notice tone="warning" icon="wifi" title={online ? 'Showing your saved classes' : 'You’re offline'} message="Pull down to update when you’re back online." /> : null}
+            {!data && error ? <Notice title={t('Your classes could not be loaded')} message={userMessage(error)} onRetry={load} /> : null}
+            {offlineCopy ? <Notice tone="warning" icon="wifi" title={online ? t('Showing your saved classes') : t('You’re offline')} message={t('Pull down to update when you’re back online.')} /> : null}
           </View>
         }
-        ListEmptyComponent={data ? <EmptyState icon="people-outline" title="No classes yet" message="Your Manager assigns your classes and subjects. They appear here." /> : null}
+        ListEmptyComponent={data ? <EmptyState icon="people-outline" title={t('No classes yet')} message={t('Your Manager assigns your classes and subjects. They appear here.')} /> : null}
         renderSectionHeader={({ section }) => (
           <View style={styles.classHeader}>
             <AppText variant="cardTitle" accessibilityRole="header">
@@ -97,7 +98,7 @@ export default function MyTeachingScreen({ navigation }) {
             <Card style={{ marginBottom: space(2) }}>
               <View style={styles.row}>
                 <AppText variant="cardTitle">{assignmentTitle(item)}</AppText>
-                {item.state === 'scheduled' ? <Badge tone="info" label="Starts later" /> : null}
+                {item.state === 'scheduled' ? <Badge tone="info" label={t('Starts later')} /> : null}
               </View>
               {lessons ? (
                 <AppText variant="small" color={item.inTimetable === 0 ? colors.warningFg : colors.fgSecondary} style={{ marginTop: space(1) }}>

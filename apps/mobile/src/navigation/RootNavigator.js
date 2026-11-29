@@ -51,7 +51,8 @@ import { AccountThemeSync } from '../theme/AccountThemeSync';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius } from '../theme/tokens';
 import { useWorkspace, WorkspaceProvider } from '../workspace/WorkspaceProvider';
-
+
+import { t as tr } from '../i18n/index.js';
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
 
@@ -96,7 +97,7 @@ function WorkspaceTabs() {
   const insets = useSafeAreaInsets();
   const { workspace } = useWorkspace();
   const tabs = TABS[workspace];
-  if (!tabs) return <LoadingView label="Opening your workspace…" />;
+  if (!tabs) return <LoadingView label={tr('Opening your workspace…')} />;
   return (
     <Tabs.Navigator
       // A new workspace starts on its own Home tab.

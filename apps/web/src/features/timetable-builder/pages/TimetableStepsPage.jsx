@@ -18,10 +18,11 @@ import { loadProgress } from '../data/builderApi.js';
 import { BUILDER_TAB_STEP, sharedSearch, STATE_MARK, stepOf, TIMETABLE_STEPS } from '../utils/timetableSteps.js';
 import TimetableBuilderPage from './TimetableBuilderPage.jsx';
 import TimetableViewsPage from './TimetableViewsPage.jsx';
-
+
+import { t } from '../../../i18n/index.js';
 const YEAR_SUFFIX = { current: ' (current)', planned: ' (planned)', closed: ' (closed)' };
 const STATE_BADGE = { done: 'success', attention: 'error', todo: 'neutral', optional: 'neutral' };
-const STATE_TEXT = { done: 'Done', attention: 'Needs attention', todo: 'To do', optional: 'Optional' };
+const STATE_TEXT = { done: t('Done'), attention: t('Needs attention'), todo: t('To do'), optional: t('Optional') };
 
 /**
  * School Schedule → Timetable: everything needed to build a timetable, as 15 steps in tabs
@@ -140,21 +141,21 @@ export default function TimetableStepsPage() {
   return (
     <div className="flex flex-col">
       <div className="mx-auto flex w-full max-w-page flex-col gap-4 px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
-        <PageHeader title="Timetable" description="Everything needed to build a timetable, from start to finish. Work through the steps from left to right; each tab shows where it stands." />
-        <Card as="section" aria-label="Year and branch" className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
+        <PageHeader title={t('Timetable')} description={t('Everything needed to build a timetable, from start to finish. Work through the steps from left to right; each tab shows where it stands.')} />
+        <Card as="section" aria-label={t('Year and branch')} className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
           <Select
-            label="Academic year"
-            options={(years.data?.items ?? []).length ? years.data.items.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: years.data ? 'No academic years yet' : 'Loading…' }]}
+            label={t('Academic year')}
+            options={(years.data?.items ?? []).length ? years.data.items.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: years.data ? t('No academic years yet') : t('Loading…') }]}
             value={year?.id ?? ''}
-            hint="Every step works on this year."
+            hint={t('Every step works on this year.')}
             onChange={(e) => choose('year', e.target.value)}
           />
           {owner && (
             <Select
-              label="Branch"
+              label={t('Branch')}
               options={(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))}
               value={branch}
-              hint="The branch whose timetable you build."
+              hint={t('The branch whose timetable you build.')}
               onChange={(e) => choose('branch', e.target.value)}
             />
           )}
@@ -164,13 +165,13 @@ export default function TimetableStepsPage() {
             {notice}
           </Alert>
         )}
-        <Tabs id={tabsId} label="Timetable steps" tabs={TIMETABLE_STEPS.map((s, i) => ({ value: s.key, label: `${mark(s.key)}${i + 1}. ${s.label}` }))} value={step.key} onChange={go} />
+        <Tabs id={tabsId} label={t('Timetable steps')} tabs={TIMETABLE_STEPS.map((s, i) => ({ value: s.key, label: `${mark(s.key)}${i + 1}. ${s.label}` }))} value={step.key} onChange={go} />
         <div className="flex flex-col gap-3 rounded-md border border-border bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 flex-col gap-1">
             <p className="flex flex-wrap items-center gap-2 text-small text-fg-muted">
               <span className="font-medium uppercase tracking-wide">{step.group}</span>
               <span>
-                Step {step.number} of {TIMETABLE_STEPS.length}
+               {t('Step {number} of {length}', { number: step.number, length: TIMETABLE_STEPS.length })}
               </span>
               {current && <Badge variant={STATE_BADGE[current.state]}>{STATE_TEXT[current.state]}</Badge>}
             </p>
@@ -178,7 +179,7 @@ export default function TimetableStepsPage() {
               <span className="font-medium">{step.label}.</span> {step.what}
             </p>
             {current?.note && <p className={`text-small ${current.state === 'attention' ? 'text-error-fg' : 'text-fg-secondary'}`}>{current.note}</p>}
-            <p className="text-small text-fg-muted">Who: {step.who}</p>
+            <p className="text-small text-fg-muted">{t('Who:')} {step.who}</p>
           </div>
           <div className="flex shrink-0 gap-2">
             {step.previous && (
@@ -188,7 +189,7 @@ export default function TimetableStepsPage() {
             )}
             {step.next && (
               <Button size="sm" rightIcon={ArrowRight} onClick={() => go(step.next.key)}>
-                Next: {step.next.label}
+               {t('Next: {label}', { label: step.next.label })}
               </Button>
             )}
           </div>

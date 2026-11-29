@@ -18,7 +18,8 @@ import { space } from '../../theme/tokens';
 
 import { inBranch } from '../../workspace/workspaces';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
-
+
+import { t } from '../../i18n/index.js';
 export default function MyTimetableScreen({ navigation }) {
   const { api, user } = useSession();
   const { online, openDatabase } = useAttendance();
@@ -58,8 +59,8 @@ export default function MyTimetableScreen({ navigation }) {
     }, [load]),
   );
 
-  const header = <ScreenHeader title="My week" subtitle={data ? weekText(data) : undefined} onBack={() => navigation.goBack()} />;
-  if (!data && loading) return <LoadingView label="Loading your week…" />;
+  const header = <ScreenHeader title={t('My week')} subtitle={data ? weekText(data) : undefined} onBack={() => navigation.goBack()} />;
+  if (!data && loading) return <LoadingView label={t('Loading your week…')} />;
   const view = data && branches.length > 1 ? { ...data, lessons: data.lessons.filter((l) => inBranch(l, branchId)) } : data;
   const sections = view ? weekSections(view, view.date) : [];
   return (
@@ -74,18 +75,18 @@ export default function MyTimetableScreen({ navigation }) {
         stickySectionHeadersEnabled={false}
         ListHeaderComponent={
           <View style={{ gap: space(3), marginBottom: space(2) }}>
-            {!data && error ? <Notice title="Your week could not be loaded" message={userMessage(error)} onRetry={load} /> : null}
-            {offlineCopy ? <Notice tone="warning" icon="wifi" title={online ? 'Showing your saved week' : 'You’re offline'} message="Pull down to update when you’re back online." /> : null}
+            {!data && error ? <Notice title={t('Your week could not be loaded')} message={userMessage(error)} onRetry={load} /> : null}
+            {offlineCopy ? <Notice tone="warning" icon="wifi" title={online ? t('Showing your saved week') : t('You’re offline')} message={t('Pull down to update when you’re back online.')} /> : null}
           </View>
         }
-        ListEmptyComponent={data ? <EmptyState icon="calendar-outline" title="No lessons this week" message="Lessons from your school’s timetables appear here." /> : null}
+        ListEmptyComponent={data ? <EmptyState icon="calendar-outline" title={t('No lessons this week')} message={t('Lessons from your school’s timetables appear here.')} /> : null}
         renderSectionHeader={({ section }) => (
           <View style={styles.dayHeader}>
             <AppText variant="cardTitle" accessibilityRole="header">
               {section.title}
             </AppText>
             <AppText variant="small" color={colors.fgSecondary}>
-              {section.data.length ? `${section.data.length} lesson${section.data.length === 1 ? '' : 's'}` : 'Free'}
+              {section.data.length ? t('{length} lesson{v2}', { length: section.data.length, v2: section.data.length === 1 ? '' : 's' }) : t('Free')}
             </AppText>
           </View>
         )}
@@ -93,11 +94,11 @@ export default function MyTimetableScreen({ navigation }) {
           <Card style={{ marginBottom: space(2) }}>
             <View style={styles.row}>
               <AppText variant="label" color={colors.fgSecondary}>
-                {item.start}–{item.end} · Period {item.period}
+               {t('{start}–{end} · Period {period}', { start: item.start, end: item.end, period: item.period })}
               </AppText>
               {item.room ? (
                 <AppText variant="small" color={colors.fgMuted}>
-                  Room {item.room}
+                 {t('Room {room}', { room: item.room })}
                 </AppText>
               ) : null}
             </View>

@@ -1,10 +1,11 @@
 import { Building2, CircleOff, Landmark } from 'lucide-react';
 import { KpiCard } from '../../../components/ui';
 
+import { t } from '../../../i18n/index.js';
 const cards = [
-  { key: 'total', label: 'Total Schools', icon: Landmark, tone: 'info' },
-  { key: 'active', label: 'Active Schools', icon: Building2, tone: 'success' },
-  { key: 'suspended', label: 'Suspended Schools', icon: CircleOff, tone: 'error' },
+  { key: 'total', label: t('Total Schools'), icon: Landmark, tone: 'info' },
+  { key: 'active', label: t('Active Schools'), icon: Building2, tone: 'success' },
+  { key: 'suspended', label: t('Suspended Schools'), icon: CircleOff, tone: 'error' },
 ];
 
 /**
@@ -15,7 +16,7 @@ export function SchoolsSummary({ counts }) {
   return (
     <section aria-labelledby="schools-summary">
       <h2 id="schools-summary" className="sr-only">
-        Summary
+        {t('Summary')}
       </h2>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {cards.map((card) => (

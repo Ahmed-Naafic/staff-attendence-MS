@@ -9,7 +9,8 @@ import { updatedText } from '../lib/useCachedResource';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius, space } from '../theme/tokens';
 import { AppText, Icon, Notice } from './ui';
-
+
+import { t } from '../i18n/index.js';
 /** The freshness line: "Live · Updated 10:42", or the saved-copy warning. */
 export function Freshness({ resource, financial = false }) {
   const { colors } = useTheme();
@@ -19,8 +20,8 @@ export function Freshness({ resource, financial = false }) {
       <Notice
         tone="warning"
         icon="cloud-offline-outline"
-        title={`Offline · ${updatedText(resource.fetchedAt)}`}
-        message={financial ? 'Saved figures, not live and not confirmed. Payments and balances may have changed.' : 'Saved figures. Pull down to update when you’re back online.'}
+        title={t('Offline · {updatedText}', { updatedText: updatedText(resource.fetchedAt) })}
+        message={financial ? t('Saved figures, not live and not confirmed. Payments and balances may have changed.') : t('Saved figures. Pull down to update when you’re back online.')}
       />
     );
   }
@@ -28,7 +29,7 @@ export function Freshness({ resource, financial = false }) {
     <View style={styles.fresh} testID="dashboard-live">
       <View style={[styles.liveDot, { backgroundColor: colors.success }]} />
       <AppText variant="caption" color={colors.fgSecondary}>
-        {`Live · ${updatedText(resource.fetchedAt)}`}
+        {t('Live · {updatedText}', { updatedText: updatedText(resource.fetchedAt) })}
       </AppText>
     </View>
   );
@@ -82,7 +83,7 @@ export function QuickActions({ items }) {
 export function SkeletonGrid({ count = 4 }) {
   const { colors } = useTheme();
   return (
-    <View style={styles.grid} accessibilityLabel="Loading" accessibilityRole="progressbar">
+    <View style={styles.grid} accessibilityLabel={t('Loading')} accessibilityRole="progressbar">
       {Array.from({ length: count }, (_, i) => (
         <View key={i} style={[styles.tile, { backgroundColor: colors.muted, borderColor: colors.border }]}>
           <View style={[styles.bar, { width: 24, backgroundColor: colors.border }]} />

@@ -8,7 +8,8 @@ import { NoScheduledExams } from '../components/NoScheduledExams.jsx';
 import { ExamPage, useExamRole } from '../components/ExamGate.jsx';
 import { loadExamAnalytics, loadExaminations } from '../data/examApi.js';
 import { pctText } from '../utils/examRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const GRADE_COLORS = ['var(--color-success)', 'var(--color-chart-2)', 'var(--color-info)', 'var(--color-warning)', 'var(--color-accent)', 'var(--color-error)'];
 const percent = (v) => (v === null || v === undefined ? '—' : `${pctText(v)}%`);
 
@@ -19,11 +20,11 @@ function FiguresTable({ caption, rows, first }) {
         <TableHead>
           <TableRow interactive={false}>
             <TableHeaderCell>{first}</TableHeaderCell>
-            <TableHeaderCell align="right">Students</TableHeaderCell>
-            <TableHeaderCell align="right">Average</TableHeaderCell>
-            <TableHeaderCell align="right">Pass rate</TableHeaderCell>
-            <TableHeaderCell align="right">Highest</TableHeaderCell>
-            <TableHeaderCell align="right">Lowest</TableHeaderCell>
+            <TableHeaderCell align="right">{tr('Students')}</TableHeaderCell>
+            <TableHeaderCell align="right">{tr('Average')}</TableHeaderCell>
+            <TableHeaderCell align="right">{tr('Pass rate')}</TableHeaderCell>
+            <TableHeaderCell align="right">{tr('Highest')}</TableHeaderCell>
+            <TableHeaderCell align="right">{tr('Lowest')}</TableHeaderCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -62,35 +63,35 @@ export default function ExamAnalyticsPage() {
   const a = data.data;
 
   return (
-    <ExamPage title="Analytics" description="Pass rates, grades and comparisons between classes, subjects and branches.">
+    <ExamPage title={tr('Analytics')} description={tr('Pass rates, grades and comparisons between classes, subjects and branches.')}>
       {() => (
         <>
-          <Card as="section" aria-label="Choose the examination" className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3">
-            <Select label="Examination" placeholder={choices.length ? undefined : 'No scheduled examinations'} options={choices.map((e) => ({ value: e.id, label: e.name }))} value={examId} onChange={(e) => set('exam', e.target.value)} disabled={!choices.length} />
-            {owner && <Select label="Branch" options={[{ value: '', label: 'All branches' }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]} value={branch} onChange={(e) => set('branch', e.target.value)} />}
+          <Card as="section" aria-label={tr('Choose the examination')} className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3">
+            <Select label={tr('Examination')} placeholder={choices.length ? undefined : tr('No scheduled examinations')} options={choices.map((e) => ({ value: e.id, label: e.name }))} value={examId} onChange={(e) => set('exam', e.target.value)} disabled={!choices.length} />
+            {owner && <Select label={tr('Branch')} options={[{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]} value={branch} onChange={(e) => set('branch', e.target.value)} />}
           </Card>
           {!examId && exams.data ? (
-            <NoScheduledExams items={exams.data.items} icon={ChartColumnBig} description="Analytics come from the results of scheduled examinations." />
+            <NoScheduledExams items={exams.data.items} icon={ChartColumnBig} description={tr('Analytics come from the results of scheduled examinations.')} />
           ) : data.status === 'error' && !a ? (
-            <ErrorState title="Analytics could not be loaded" description="Check your connection and try again." onRetry={data.retry} />
+            <ErrorState title={tr('Analytics could not be loaded')} description={tr('Check your connection and try again.')} onRetry={data.retry} />
           ) : !a ? (
-            <LoadingState label="Loading analytics…" />
+            <LoadingState label={tr('Loading analytics…')} />
           ) : !a.overall.withResult ? (
-            <Card className="p-2"><EmptyState icon={ChartColumnBig} title="No results yet" description="Analytics appear once marks are entered." /></Card>
+            <Card className="p-2"><EmptyState icon={ChartColumnBig} title={tr('No results yet')} description={tr('Analytics appear once marks are entered.')} /></Card>
           ) : (
             <>
-              {a.provisional && <Alert variant="info">Some classes’ results are not published yet: their figures are provisional.</Alert>}
-              <ul className="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label="Examination in numbers">
-                <li><KpiCard label="Students" value={a.overall.students} icon={Users} note={`${a.overall.withResult} with a result`} /></li>
-                <li><KpiCard label="Pass rate" value={percent(a.overall.passRate)} icon={TrendingUp} tone="success" note={`${a.overall.passed} passed`} /></li>
-                <li><KpiCard label="Average" value={percent(a.overall.average)} icon={Award} tone="info" /></li>
-                <li><KpiCard label="Failure rate" value={percent(a.overall.failureRate)} icon={TrendingDown} tone="error" note={`${a.overall.failed} not passed`} /></li>
+              {a.provisional && <Alert variant="info">{tr('Some classes’ results are not published yet: their figures are provisional.')}</Alert>}
+              <ul className="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label={tr('Examination in numbers')}>
+                <li><KpiCard label={tr('Students')} value={a.overall.students} icon={Users} note={tr('{withResult} with a result', { withResult: a.overall.withResult })} /></li>
+                <li><KpiCard label={tr('Pass rate')} value={percent(a.overall.passRate)} icon={TrendingUp} tone="success" note={tr('{passed} passed', { passed: a.overall.passed })} /></li>
+                <li><KpiCard label={tr('Average')} value={percent(a.overall.average)} icon={Award} tone="info" /></li>
+                <li><KpiCard label={tr('Failure rate')} value={percent(a.overall.failureRate)} icon={TrendingDown} tone="error" note={tr('{failed} not passed', { failed: a.overall.failed })} /></li>
               </ul>
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <Card as="section" aria-labelledby="grades-title">
-                  <CardHeader title={<span id="grades-title">Results by grade</span>} />
+                  <CardHeader title={<span id="grades-title">{tr('Results by grade')}</span>} />
                   <div className="flex flex-wrap items-center gap-6 px-5 pb-5">
-                    <DonutChart segments={a.grades.map((g, i) => ({ key: g.grade, value: g.count, color: GRADE_COLORS[i % GRADE_COLORS.length] }))} centerValue={a.overall.withResult} centerLabel="Students" />
+                    <DonutChart segments={a.grades.map((g, i) => ({ key: g.grade, value: g.count, color: GRADE_COLORS[i % GRADE_COLORS.length] }))} centerValue={a.overall.withResult} centerLabel={tr('Students')} />
                     <ul className="flex flex-col gap-1.5 text-small">
                       {a.grades.map((g, i) => (
                         <li key={g.grade} className="flex items-center gap-2">
@@ -99,51 +100,51 @@ export default function ExamAnalyticsPage() {
                           <span className="text-fg-secondary">{g.count} ({percent(g.percent)})</span>
                         </li>
                       ))}
-                      {!a.grades.length && <li className="text-fg-muted">No grading scale: grades are not given.</li>}
+                      {!a.grades.length && <li className="text-fg-muted">{tr('No grading scale: grades are not given.')}</li>}
                     </ul>
                   </div>
                 </Card>
                 <Card as="section" aria-labelledby="classes-chart">
-                  <CardHeader title={<span id="classes-chart">Pass rate by class</span>} />
+                  <CardHeader title={<span id="classes-chart">{tr('Pass rate by class')}</span>} />
                   <div className="px-5 pb-5">
-                    <BarChart data={a.classes.map((c) => ({ label: c.section.name, value: c.passRate ?? 0 }))} label="Pass rate by class (%)" color="var(--color-success)" showValues formatValue={(v) => `${Math.round(v)}%`} />
+                    <BarChart data={a.classes.map((c) => ({ label: c.section.name, value: c.passRate ?? 0 }))} label={tr('Pass rate by class (%)')} color="var(--color-success)" showValues formatValue={(v) => `${Math.round(v)}%`} />
                   </div>
                 </Card>
               </div>
               <Card as="section" aria-labelledby="subjects-title" className="overflow-hidden">
-                <CardHeader title={<span id="subjects-title">Subjects</span>} description="Average and pass rate of each subject’s papers." />
+                <CardHeader title={<span id="subjects-title">{tr('Subjects')}</span>} description={tr('Average and pass rate of each subject’s papers.')} />
                 <div className="px-5 pb-4">
-                  <BarChart data={a.subjects.map((s) => ({ label: s.subject, value: s.average ?? 0 }))} label="Average by subject (%)" showValues formatValue={(v) => `${Math.round(v)}%`} />
+                  <BarChart data={a.subjects.map((s) => ({ label: s.subject, value: s.average ?? 0 }))} label={tr('Average by subject (%)')} showValues formatValue={(v) => `${Math.round(v)}%`} />
                 </div>
-                <FiguresTable caption="Subjects" first="Subject" rows={a.subjects.map((s) => ({ key: s.subject, label: s.subject, students: s.sat, average: s.average, passRate: s.passRate, highest: null, lowest: null }))} />
+                <FiguresTable caption={tr('Subjects')} first="Subject" rows={a.subjects.map((s) => ({ key: s.subject, label: s.subject, students: s.sat, average: s.average, passRate: s.passRate, highest: null, lowest: null }))} />
               </Card>
               <Card as="section" aria-labelledby="classes-title" className="overflow-hidden">
-                <CardHeader title={<span id="classes-title">Classes</span>} />
-                <FiguresTable caption="Classes" first="Class" rows={a.classes.map((c) => ({ key: c.section.id, label: owner ? `${c.section.name} · ${c.section.branch.name}` : c.section.name, ...c }))} />
+                <CardHeader title={<span id="classes-title">{tr('Classes')}</span>} />
+                <FiguresTable caption={tr('Classes')} first="Class" rows={a.classes.map((c) => ({ key: c.section.id, label: owner ? `${c.section.name} · ${c.section.branch.name}` : c.section.name, ...c }))} />
               </Card>
               {a.level === 'advanced' ? (
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                   {a.branches?.length > 1 && (
                     <Card as="section" aria-labelledby="branches-title" className="overflow-hidden lg:col-span-2">
-                      <CardHeader title={<span id="branches-title">Branches compared</span>} />
-                      <FiguresTable caption="Branches" first="Branch" rows={a.branches.map((b) => ({ key: b.branch.id, label: b.branch.name, ...b }))} />
+                      <CardHeader title={<span id="branches-title">{tr('Branches compared')}</span>} />
+                      <FiguresTable caption={tr('Branches')} first="Branch" rows={a.branches.map((b) => ({ key: b.branch.id, label: b.branch.name, ...b }))} />
                     </Card>
                   )}
                   <Card as="section" aria-labelledby="spread-title">
-                    <CardHeader title={<span id="spread-title">Spread of results</span>} description="Students in each band of 10 %." />
+                    <CardHeader title={<span id="spread-title">{tr('Spread of results')}</span>} description={tr('Students in each band of 10 %.')} />
                     <div className="px-5 pb-5">
-                      <BarChart data={a.spread.map((b) => ({ label: `${b.from}`, fullLabel: `${b.from}–${Math.floor(b.to)} %`, value: b.count }))} label="Students by percent band" />
+                      <BarChart data={a.spread.map((b) => ({ label: `${b.from}`, fullLabel: `${b.from}–${Math.floor(b.to)} %`, value: b.count }))} label={tr('Students by percent band')} />
                     </div>
                   </Card>
                   <Card as="section" aria-labelledby="top-title" className="overflow-hidden">
-                    <CardHeader title={<span id="top-title">Best results</span>} />
-                    <Table caption="The ten best results">
+                    <CardHeader title={<span id="top-title">{tr('Best results')}</span>} />
+                    <Table caption={tr('The ten best results')}>
                       <TableHead>
                         <TableRow interactive={false}>
-                          <TableHeaderCell>Student</TableHeaderCell>
-                          <TableHeaderCell>Class</TableHeaderCell>
+                          <TableHeaderCell>{tr('Student')}</TableHeaderCell>
+                          <TableHeaderCell>{tr('Class')}</TableHeaderCell>
                           <TableHeaderCell align="right">%</TableHeaderCell>
-                          <TableHeaderCell>Grade</TableHeaderCell>
+                          <TableHeaderCell>{tr('Grade')}</TableHeaderCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -160,7 +161,7 @@ export default function ExamAnalyticsPage() {
                   </Card>
                 </div>
               ) : (
-                <p className="text-small text-fg-muted">Branch comparison, the spread of results and the best students are shown when Settings → Analytics is set to Advanced.</p>
+                <p className="text-small text-fg-muted">{tr('Branch comparison, the spread of results and the best students are shown when Settings → Analytics is set to Advanced.')}</p>
               )}
             </>
           )}

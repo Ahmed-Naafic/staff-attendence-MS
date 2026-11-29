@@ -10,7 +10,8 @@ import { pickYear } from '../../classes/utils/classRules.js';
 import { FixedLessonsPanel, ReadinessPanel, RulesPanel, TeachersPanel } from '../components/BuilderPanels.jsx';
 import { DraftPanel, PublishPanel } from '../components/DraftPanel.jsx';
 import { loadBuilder } from '../data/builderApi.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const YEAR_SUFFIX = { current: ' (current)', planned: ' (planned)', closed: ' (closed)' };
 const TABS = ['readiness', 'rules', 'teachers', 'fixed', 'draft'];
 
@@ -62,8 +63,8 @@ export default function TimetableBuilderPage({ embedded = false, part = null, on
     <PageContainer>
       {!embedded && (
         <PageHeader
-          title="Timetable Builder"
-          description="Generate the whole branch’s timetable at once: every class, every teacher, no clashes. Work through the tabs from left to right; nothing changes for anyone until you publish."
+          title={tr('Timetable Builder')}
+          description={tr('Generate the whole branch’s timetable at once: every class, every teacher, no clashes. Work through the tabs from left to right; nothing changes for anyone until you publish.')}
         />
       )}
       {notice && (
@@ -72,46 +73,46 @@ export default function TimetableBuilderPage({ embedded = false, part = null, on
         </Alert>
       )}
       {(!embedded || ['readiness', 'draft'].includes(tab)) && (
-      <Card as="section" aria-label="What to build" className="p-4">
+      <Card as="section" aria-label={tr('What to build')} className="p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {!embedded && (
           <Select
-            label="Academic year"
-            options={(years.data?.items ?? []).length ? years.data.items.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: 'No academic years yet' }]}
+            label={tr('Academic year')}
+            options={(years.data?.items ?? []).length ? years.data.items.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: tr('No academic years yet') }]}
             value={year?.id ?? ''}
             onChange={(e) => set('year', e.target.value)}
           />
           )}
           {owner && !embedded && (
-            <Select label="Branch" options={(branches.data ?? []).map((x) => ({ value: x.id, label: `${x.name} (${x.code})` }))} value={branch} onChange={(e) => set('branch', e.target.value)} />
+            <Select label={tr('Branch')} options={(branches.data ?? []).map((x) => ({ value: x.id, label: `${x.name} (${x.code})` }))} value={branch} onChange={(e) => set('branch', e.target.value)} />
           )}
           <Input
-            label="Plan for"
+            label={tr('Plan for')}
             type="date"
             value={date || b?.planDate || ''}
             min={b?.today}
             max={b?.academicYear.endDate}
-            hint="Bell times, teaching and other timetables of this day are used. Default: tomorrow."
+            hint={tr('Bell times, teaching and other timetables of this day are used. Default: tomorrow.')}
             onChange={(e) => set('date', e.target.value)}
           />
         </div>
       </Card>
       )}
-      {years.data && !year && <Alert variant="info" title="No academic year yet">The timetable belongs to an academic year and its classes.</Alert>}
-      {year?.status === 'closed' && <Alert variant="info" title={`${year.name} is closed`}>Its timetables are kept as they are.</Alert>}
-      {builder.status === 'error' && !b && <ErrorState title="The builder could not be loaded" description={builder.error?.message} onRetry={builder.retry} />}
+      {years.data && !year && <Alert variant="info" title={tr('No academic year yet')}>{tr('The timetable belongs to an academic year and its classes.')}</Alert>}
+      {year?.status === 'closed' && <Alert variant="info" title={tr('{name} is closed', { name: year.name })}>{tr('Its timetables are kept as they are.')}</Alert>}
+      {builder.status === 'error' && !b && <ErrorState title={tr('The builder could not be loaded')} description={builder.error?.message} onRetry={builder.retry} />}
       {canLoad && !b && builder.status !== 'error' && <Skeleton className="h-64" />}
       {b && (
         <>
           {!embedded && <Tabs
             id={tabsId}
-            label="Timetable builder steps"
+            label={tr('Timetable builder steps')}
             tabs={[
-              { value: 'readiness', label: `1. Readiness${b.readiness.blockers ? ` (${b.readiness.blockers} to fix)` : ' ✓'}` },
+              { value: 'readiness', label: tr('1. Readiness{v1}', { v1: b.readiness.blockers ? ` (${b.readiness.blockers} to fix)` : ' ✓' }) },
               { value: 'rules', label: '2. Rules' },
               { value: 'teachers', label: '3. Teachers' },
-              { value: 'fixed', label: `4. Fixed lessons${b.fixedLessons.length ? ` (${b.fixedLessons.length})` : ''}` },
-              { value: 'draft', label: `5. Draft & publish${b.draft ? ' •' : ''}` },
+              { value: 'fixed', label: tr('4. Fixed lessons{v1}', { v1: b.fixedLessons.length ? ` (${b.fixedLessons.length})` : '' }) },
+              { value: 'draft', label: tr('5. Draft & publish{v1}', { v1: b.draft ? ' •' : '' }) },
             ]}
             value={tab}
             onChange={(next) => set('tab', next === 'readiness' ? '' : next)}

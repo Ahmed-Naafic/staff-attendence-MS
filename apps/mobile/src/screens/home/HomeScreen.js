@@ -23,7 +23,8 @@ import { useNow } from '../../lib/useNow';
 import { useNotificationTaps } from '../../notifications/useNotificationTaps';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
-
+
+import { t } from '../../i18n/index.js';
 export default function HomeScreen({ navigation }) {
   const { colors } = useTheme();
   const { user } = useSession();
@@ -33,10 +34,10 @@ export default function HomeScreen({ navigation }) {
   const [opening, open] = useOpenAttendance(navigation);
   useNotificationTaps(navigation);
 
-  if (!today && loading) return <LoadingView label="Loading today’s shift…" />;
+  if (!today && loading) return <LoadingView label={t('Loading today’s shift…')} />;
 
   const current = day.openCheckIn;
-  const statusBadge = current ? <Badge label={current.source === 'pending' ? 'Waiting to upload' : (STATUS_LABEL[current.status] ?? 'Checked in')} tone={current.source === 'pending' ? 'info' : (STATUS_TONE[current.status] ?? 'success')} /> : null;
+  const statusBadge = current ? <Badge label={current.source === 'pending' ? t('Waiting to upload') : (STATUS_LABEL[current.status] ?? t('Checked in'))} tone={current.source === 'pending' ? 'info' : (STATUS_TONE[current.status] ?? 'success')} /> : null;
   const hello = greeting(new Date(), zone);
   // The timeline repeats what the control shows for a single event; it is listed when there is more.
   const showTimeline = day.timeline.length > 1;
@@ -57,14 +58,14 @@ export default function HomeScreen({ navigation }) {
             ) : null}
             <LiveClock zone={zone} />
           </View>
-          <Icon name={hello === 'Good evening' ? 'moon-outline' : 'sunny-outline'} size={34} color={colors.accent} accessibilityElementsHidden importantForAccessibility="no" />
+          <Icon name={hello === t('Good evening') ? 'moon-outline' : 'sunny-outline'} size={34} color={colors.accent} accessibilityElementsHidden importantForAccessibility="no" />
         </View>
 
         <View style={{ marginTop: space(4), gap: space(3) }}>
           <SyncBanner online={online} pendingCount={pendingCount} rejectedCount={rejectedCount} onPress={() => navigation.navigate('Sync')} />
-          {!today && loadError ? <Notice tone="error" title="Today’s shift couldn’t be loaded" message={userMessage(loadError)} onRetry={refresh} /> : null}
-          {today && loadError && online ? <Notice tone="warning" message={`Showing the last loaded details. ${userMessage(loadError)}`} onRetry={refresh} /> : null}
-          {today && !day.isCurrentDay ? <Notice tone="warning" message="Today’s details are not loaded yet. Connect to the internet and pull down to refresh." /> : null}
+          {!today && loadError ? <Notice tone="error" title={t('Today’s shift couldn’t be loaded')} message={userMessage(loadError)} onRetry={refresh} /> : null}
+          {today && loadError && online ? <Notice tone="warning" message={t('Showing the last loaded details. {userMessage}', { userMessage: userMessage(loadError) })} onRetry={refresh} /> : null}
+          {today && !day.isCurrentDay ? <Notice tone="warning" message={t('Today’s details are not loaded yet. Connect to the internet and pull down to refresh.')} /> : null}
 
           {today && day.isCurrentDay ? <ShiftCard shift={day.shift} profile={profile} jobTitle={profile?.jobTitle} status={statusBadge} /> : null}
 
@@ -76,9 +77,9 @@ export default function HomeScreen({ navigation }) {
                 <View key={entry.clientEventId} style={styles.timelineRow} accessible>
                   <Icon name={entry.source === 'pending' ? 'cloud-upload-outline' : entry.type === 'CHECK_IN' ? 'log-in-outline' : 'log-out-outline'} size={20} color={entry.source === 'pending' ? colors.info : colors.success} />
                   <AppText variant="body" style={{ marginLeft: space(3), flex: 1 }}>
-                    {entry.type === 'CHECK_IN' ? 'Checked in' : 'Checked out'} {formatTime(entry.occurredAt, zone)}
+                    {entry.type === 'CHECK_IN' ? t('Checked in') : t('Checked out')} {formatTime(entry.occurredAt, zone)}
                   </AppText>
-                  {entry.source === 'pending' ? <Badge label="Waiting to upload" tone="info" /> : entry.status ? <Badge label={STATUS_LABEL[entry.status]} tone={STATUS_TONE[entry.status]} /> : null}
+                  {entry.source === 'pending' ? <Badge label={t('Waiting to upload')} tone="info" /> : entry.status ? <Badge label={STATUS_LABEL[entry.status]} tone={STATUS_TONE[entry.status]} /> : null}
                 </View>
               ))}
             </Card>
@@ -100,7 +101,7 @@ function LiveClock({ zone }) {
   const now = useNow(1000);
   const time = formatClock(now, zone);
   return (
-    <View style={styles.clockRow} accessible accessibilityLabel={`Current time ${time.slice(0, 5)}`}>
+    <View style={styles.clockRow} accessible accessibilityLabel={t('Current time {v1}', { v1: time.slice(0, 5) })}>
       <Icon name="time-outline" size={18} color={colors.accent} accessibilityElementsHidden importantForAccessibility="no" />
       <AppText testID="home-clock" variant="section" style={styles.clock}>
         {time}
@@ -151,16 +152,16 @@ function AttendanceSection({ day, today, zone, opening, open }) {
         <FingerprintControl
           testID="fingerprint-action"
           state={!canCheckIn ? 'disabled' : opening ? 'busy' : 'ready'}
-          label="Check In"
+          label={t('Check In')}
           onPress={() => open('CHECK_IN')}
-          accessibilityLabel={canCheckIn ? 'Check in. Verifies your location, then records your check-in.' : `Check in, not available. ${hint ?? ''}`}
+          accessibilityLabel={canCheckIn ? t('Check in. Verifies your location, then records your check-in.') : t('Check in, not available. {v1}', { v1: hint ?? '' })}
         />
         <View style={{ alignItems: 'center' }}>
           <AppText variant="body" style={{ fontWeight: '600' }}>
-            {canCheckIn ? 'Tap to check in' : (hint ?? 'Check-in is not open')}
+            {canCheckIn ? t('Tap to check in') : (hint ?? t('Check-in is not open'))}
           </AppText>
           <AppText variant="small" color={colors.fgSecondary}>
-            Make sure you are at the school.
+           {t('Make sure you are at the school.')}
           </AppText>
         </View>
         {canCheckIn ? <LocationStatusCard status={location.status} position={location.position} check={check} stale={stale} onPress={location.locate} /> : null}
@@ -175,7 +176,7 @@ function AttendanceSection({ day, today, zone, opening, open }) {
   const confirmed = shown.source === 'server';
   const time = formatTime(shown.occurredAt, zone);
   const state = !confirmed ? 'pending' : isCheckIn ? 'confirmed' : 'complete';
-  const label = !confirmed ? 'Saved' : isCheckIn ? 'Checked In' : 'Checked Out';
+  const label = !confirmed ? 'Saved' : isCheckIn ? t('Checked In') : t('Checked Out');
   const what = isCheckIn ? 'check-in' : 'check-out';
 
   return (
@@ -185,17 +186,17 @@ function AttendanceSection({ day, today, zone, opening, open }) {
         state={state}
         label={label}
         time={time}
-        accessibilityLabel={confirmed ? `${isCheckIn ? 'Checked in' : 'Checked out'} at ${time}. Recorded by the server.` : `Your ${what} at ${time} is saved on this phone and waiting to upload. It is not recorded yet.`}
+        accessibilityLabel={confirmed ? t('{v1} at {time}. Recorded by the server.', { v1: isCheckIn ? 'Checked in' : 'Checked out', time }) : t('Your {what} at {time} is saved on this phone and waiting to upload. It is not recorded yet.', { what, time })}
       />
       {confirmed ? (
         <AttendanceStateCard
           tone="success"
           icon="checkmark"
-          title={isCheckIn ? 'You are checked in' : 'You are checked out'}
-          message={isCheckIn ? `Recorded at ${time}${shown.status ? ` · ${STATUS_LABEL[shown.status]}` : ''}. Have a great day!` : (action.hint ?? `Recorded at ${time}.`)}
+          title={isCheckIn ? t('You are checked in') : t('You are checked out')}
+          message={isCheckIn ? t('Recorded at {time}{v2}. Have a great day!', { time, v2: shown.status ? ` · ${STATUS_LABEL[shown.status]}` : '' }) : (action.hint ?? t('Recorded at {time}.', { time }))}
         />
       ) : (
-        <AttendanceStateCard tone="info" icon="cloud-upload" title="Waiting to upload" message={`Your ${what} at ${time} is saved on this phone. It counts once the server records it.`} />
+        <AttendanceStateCard tone="info" icon="cloud-upload" title={t('Waiting to upload')} message={t('Your {what} at {time} is saved on this phone. It counts once the server records it.', { what, time })} />
       )}
       {action.kind === 'CHECK_OUT' ? <CheckOutAction testID="check-out" busy={opening === 'CHECK_OUT'} onPress={() => open('CHECK_OUT')} /> : null}
       {action.kind === 'DONE' && isCheckIn && action.hint ? <Notice tone="info" message={action.hint} /> : null}

@@ -13,6 +13,7 @@ import {
   weekdayOptions,
 } from '../utils/backupRules.js';
 
+import { t } from '../../../i18n/index.js';
 /**
  * Backup Configuration: Neon's snapshot schedule (frequency, hour in UTC, day, retention up to 35
  * days) and how long manual backups are kept. Backup type is shown, not chosen: Neon makes a full
@@ -46,7 +47,7 @@ export function BackupConfiguration({ configuration, timeZone, onSaved }) {
     setErrors(problems);
     if (Object.keys(problems).length) return;
     if (!Object.keys(values).length) {
-      setNotice({ variant: 'info', text: 'No changes to save.' });
+      setNotice({ variant: 'info', text: t('No changes to save.') });
       return;
     }
     setSaving(true);
@@ -54,7 +55,7 @@ export function BackupConfiguration({ configuration, timeZone, onSaved }) {
       const next = await saveConfiguration(values);
       setSaved(next);
       setDraft(configDraft(next));
-      setNotice({ variant: 'success', text: 'Backup configuration saved. Existing backups keep the expiry they were created with.' });
+      setNotice({ variant: 'success', text: t('Backup configuration saved. Existing backups keep the expiry they were created with.') });
       onSaved?.();
     } catch (failure) {
       if (failure.status === 401) return;
@@ -68,30 +69,30 @@ export function BackupConfiguration({ configuration, timeZone, onSaved }) {
   return (
     <form noValidate onSubmit={submit} className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
       <Card as="section" aria-labelledby="backup-config-schedule">
-        <CardHeader titleAs="h2" title={<span id="backup-config-schedule">Automated backups</span>} description="Neon takes these snapshots on its own schedule, in UTC." />
+        <CardHeader titleAs="h2" title={<span id="backup-config-schedule">{t('Automated backups')}</span>} description={t('Neon takes these snapshots on its own schedule, in UTC.')} />
         <CardContent className="flex flex-col gap-4">
-          {!configured && <Alert variant="warning">Backups are not configured on the server, so the schedule cannot be read or changed. See Storage Configuration.</Alert>}
-          {configuration.scheduleError && <Alert variant="warning">The current schedule could not be read: {configuration.scheduleError.message}</Alert>}
+          {!configured && <Alert variant="warning">{t('Backups are not configured on the server, so the schedule cannot be read or changed. See Storage Configuration.')}</Alert>}
+          {configuration.scheduleError && <Alert variant="warning">{t('The current schedule could not be read:')} {configuration.scheduleError.message}</Alert>}
           {notice && (
             <Alert variant={notice.variant} onDismiss={() => setNotice(null)}>
               {notice.text}
             </Alert>
           )}
-          <Select label="Backup frequency" options={FREQUENCY_OPTIONS} value={draft.frequency} onChange={set('frequency')} disabled={!configured || saving} error={errors.frequency} />
+          <Select label={t('Backup frequency')} options={FREQUENCY_OPTIONS} value={draft.frequency} onChange={set('frequency')} disabled={!configured || saving} error={errors.frequency} />
           <Select
-            label="Execution time"
-            hint={`Neon's schedule is in UTC. ${timeZone && timeZone !== 'UTC' ? `The platform time zone (${timeZone}) is shown beside it.` : ''} Neon may start within the hour.`}
+            label={t('Execution time')}
+            hint={t('Neon\'s schedule is in UTC. {v1} Neon may start within the hour.', { v1: timeZone && timeZone !== 'UTC' ? `The platform time zone (${timeZone}) is shown beside it.` : '' })}
             options={hourOptions(timeZone)}
             value={draft.hour}
             onChange={set('hour')}
             disabled={!configured || saving}
             error={errors.hour}
           />
-          {draft.frequency === 'weekly' && <Select label="Day of the week" options={weekdayOptions} value={draft.day} onChange={set('day')} disabled={!configured || saving} error={errors.day} />}
-          {draft.frequency === 'monthly' && <Select label="Day of the month" hint="1 to 28, so every month has it." options={monthDayOptions} value={draft.day} onChange={set('day')} disabled={!configured || saving} error={errors.day} />}
+          {draft.frequency === 'weekly' && <Select label={t('Day of the week')} options={weekdayOptions} value={draft.day} onChange={set('day')} disabled={!configured || saving} error={errors.day} />}
+          {draft.frequency === 'monthly' && <Select label={t('Day of the month')} hint={t('1 to 28, so every month has it.')} options={monthDayOptions} value={draft.day} onChange={set('day')} disabled={!configured || saving} error={errors.day} />}
           <Input
-            label="Keep scheduled backups (days)"
-            hint="1 to 35 days (Neon's limit). Older scheduled backups expire automatically."
+            label={t('Keep scheduled backups (days)')}
+            hint={t('1 to 35 days (Neon\'s limit). Older scheduled backups expire automatically.')}
             inputMode="numeric"
             value={draft.retentionDays}
             onChange={set('retentionDays')}
@@ -99,18 +100,18 @@ export function BackupConfiguration({ configuration, timeZone, onSaved }) {
             error={errors.retentionDays}
           />
           <div className="rounded-md border border-border bg-muted p-3 text-small text-fg-secondary">
-            <p className="font-medium text-fg">Backup type</p>
-            <p>Full database snapshot. Neon stores the first scheduled snapshot in full and later ones as the changes since the previous one (incremental storage); each one restores the whole database on its own.</p>
+            <p className="font-medium text-fg">{t('Backup type')}</p>
+            <p>{t('Full database snapshot. Neon stores the first scheduled snapshot in full and later ones as the changes since the previous one (incremental storage); each one restores the whole database on its own.')}</p>
           </div>
         </CardContent>
       </Card>
 
       <Card as="section" aria-labelledby="backup-config-retention">
-        <CardHeader titleAs="h2" title={<span id="backup-config-retention">Manual backups and retention</span>} description="How long backups made with Create Backup Now are kept." />
+        <CardHeader titleAs="h2" title={<span id="backup-config-retention">{t('Manual backups and retention')}</span>} description={t('How long backups made with Create Backup Now are kept.')} />
         <CardContent className="flex flex-col gap-4">
           <Input
-            label="Keep manual backups (days)"
-            hint="1 to 365 days. Neon deletes them when they expire. Protect a backup in Backup History to keep it without an expiry."
+            label={t('Keep manual backups (days)')}
+            hint={t('1 to 365 days. Neon deletes them when they expire. Protect a backup in Backup History to keep it without an expiry.')}
             inputMode="numeric"
             value={draft.manualRetentionDays}
             onChange={set('manualRetentionDays')}
@@ -118,21 +119,21 @@ export function BackupConfiguration({ configuration, timeZone, onSaved }) {
             error={errors.manualRetentionDays}
           />
           {consequences.length > 0 && (
-            <Alert variant="warning" title="What this change means">
-              <ul className="list-disc space-y-1 pl-5">
+            <Alert variant="warning" title={t('What this change means')}>
+              <ul className="list-disc space-y-1 ps-5">
                 {consequences.map((text) => (
                   <li key={text}>{text}</li>
                 ))}
               </ul>
             </Alert>
           )}
-          <p className="text-small text-fg-muted">Safe defaults: daily at 02:00 UTC, scheduled backups kept 14 days, manual backups 30 days.</p>
+          <p className="text-small text-fg-muted">{t('Safe defaults: daily at 02:00 UTC, scheduled backups kept 14 days, manual backups 30 days.')}</p>
           <div className="flex justify-end gap-2">
             <Button variant="ghost" disabled={saving || !Object.keys(values).length} onClick={() => setDraft(configDraft(saved))}>
-              Discard changes
+              {t('Discard changes')}
             </Button>
             <Button type="submit" leftIcon={Save} loading={saving}>
-              Save configuration
+              {t('Save configuration')}
             </Button>
           </div>
         </CardContent>

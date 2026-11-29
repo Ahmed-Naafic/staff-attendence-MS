@@ -13,10 +13,11 @@ import {
   SESSION_LIFETIME_MIN,
 } from '../utils/authenticationRules.js';
 
+import { t } from '../../../i18n/index.js';
 const sourceText = {
-  setting: 'Saved in Platform Settings.',
-  environment: 'Not saved here yet: the server configuration value is used.',
-  default: 'Not saved here yet: the default of 12 hours is used.',
+  setting: t('Saved in Platform Settings.'),
+  environment: t('Not saved here yet: the server configuration value is used.'),
+  default: t('Not saved here yet: the default of 12 hours is used.'),
 };
 
 /**
@@ -49,7 +50,7 @@ function useAuthenticationSave({ field, onSaved, focus, failureText }) {
         setError(failure.details[field]);
         focus();
       } else if (failure.status === 403) {
-        setFormError('Only a Super Admin can change authentication settings.');
+        setFormError(t('Only a Super Admin can change authentication settings.'));
       } else if (failure.status !== 401) {
         // 401: the session ended and the app returns to the sign-in page.
         setFormError(failure.status === 0 ? failure.message : failureText);
@@ -79,7 +80,7 @@ function FormActions({ isDirty, saving, onDiscard, label }) {
   return (
     <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
       <Button variant="outline" onClick={onDiscard} disabled={!isDirty || saving}>
-        Discard Changes
+        {t('Discard Changes')}
       </Button>
       <Button type="submit" leftIcon={Save} loading={saving}>
         {label}
@@ -102,7 +103,7 @@ export function SessionLifetimeCard({ settings, onSaved }) {
     field: 'sessionLifetimeHours',
     onSaved,
     focus: () => inputRef.current?.focus(),
-    failureText: 'The session lifetime could not be saved. Try again.',
+    failureText: t('The session lifetime could not be saved. Try again.'),
   });
 
   // A (re)load or save replaces the field with the value in force.
@@ -118,7 +119,7 @@ export function SessionLifetimeCard({ settings, onSaved }) {
   function discard() {
     setValue(String(saved));
     state.clear();
-    state.setNotice({ variant: 'info', text: 'Changes discarded.' });
+    state.setNotice({ variant: 'info', text: t('Changes discarded.') });
   }
 
   function submit(event) {
@@ -134,12 +135,12 @@ export function SessionLifetimeCard({ settings, onSaved }) {
       const hours = Number(value.trim());
       if (hours === saved) {
         setValue(String(saved));
-        state.setNotice({ variant: 'info', text: 'No changes to save.' });
+        state.setNotice({ variant: 'info', text: t('No changes to save.') });
         return;
       }
       await state.run(
         { sessionLifetimeHours: hours },
-        (next) => `Session lifetime saved: ${hoursText(next.sessionLifetime.hours)}. It applies to new sign-ins; signed-in users keep their current expiry.`,
+        (next) => t('Session lifetime saved: {hoursText}. It applies to new sign-ins; signed-in users keep their current expiry.', { hoursText: hoursText(next.sessionLifetime.hours) }),
       );
     });
   }
@@ -148,15 +149,15 @@ export function SessionLifetimeCard({ settings, onSaved }) {
     <Card as="section" aria-labelledby="settings-session-lifetime">
       <CardHeader
         titleAs="h2"
-        title={<span id="settings-session-lifetime">Session Lifetime</span>}
-        description="How long a sign-in lasts, measured from sign-in. Activity does not extend it."
+        title={<span id="settings-session-lifetime">{t('Session Lifetime')}</span>}
+        description={t('How long a sign-in lasts, measured from sign-in. Activity does not extend it.')}
       />
       <CardContent className="flex flex-col gap-4">
         <SaveMessages state={state} />
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
           <Input
             ref={inputRef}
-            label="Session lifetime (hours)"
+            label={t('Session lifetime (hours)')}
             type="number"
             inputMode="numeric"
             min={SESSION_LIFETIME_MIN}
@@ -167,14 +168,14 @@ export function SessionLifetimeCard({ settings, onSaved }) {
             value={value}
             onChange={change}
             error={state.error}
-            hint={`Whole hours from ${SESSION_LIFETIME_MIN} to ${SESSION_LIFETIME_MAX}. ${sourceText[settings.sessionLifetime.source] ?? ''}`}
+            hint={t('Whole hours from {SESSION_LIFETIME_MIN} to {SESSION_LIFETIME_MAX}. {v3}', { SESSION_LIFETIME_MIN, SESSION_LIFETIME_MAX, v3: sourceText[settings.sessionLifetime.source] ?? '' })}
             readOnly={state.saving}
           />
           <p className="flex items-start gap-2 rounded-md bg-muted px-3 py-2 text-caption text-fg-secondary">
             <Clock aria-hidden="true" className="mt-px size-4 shrink-0" />
-            A change applies to new sign-ins only. Users who are signed in keep their current expiry.
+            {t('A change applies to new sign-ins only. Users who are signed in keep their current expiry.')}
           </p>
-          <FormActions isDirty={isDirty} saving={state.saving} onDiscard={discard} label="Save Session Lifetime" />
+          <FormActions isDirty={isDirty} saving={state.saving} onDiscard={discard} label={t('Save Session Lifetime')} />
         </form>
       </CardContent>
     </Card>
@@ -198,13 +199,13 @@ export function InactivityTimeoutCard({ settings, onSaved }) {
     field: 'inactivityTimeoutMinutes',
     onSaved,
     focus: () => selectRef.current?.focus(),
-    failureText: 'The inactivity timeout could not be saved. Try again.',
+    failureText: t('The inactivity timeout could not be saved. Try again.'),
   });
 
   useEffect(() => setValue(toOption(saved)), [saved]);
 
   const isDirty = value !== toOption(saved);
-  const options = [{ value: INACTIVITY_DISABLED, label: 'Disabled' }, ...choices.map((m) => ({ value: String(m), label: minutesText(m) }))];
+  const options = [{ value: INACTIVITY_DISABLED, label: t('Disabled') }, ...choices.map((m) => ({ value: String(m), label: minutesText(m) }))];
 
   function change(event) {
     setValue(event.target.value);
@@ -214,7 +215,7 @@ export function InactivityTimeoutCard({ settings, onSaved }) {
   function discard() {
     setValue(toOption(saved));
     state.clear();
-    state.setNotice({ variant: 'info', text: 'Changes discarded.' });
+    state.setNotice({ variant: 'info', text: t('Changes discarded.') });
   }
 
   function submit(event) {
@@ -222,14 +223,14 @@ export function InactivityTimeoutCard({ settings, onSaved }) {
     return state.saveOnce(async () => {
       state.clear();
       if (!isDirty) {
-        state.setNotice({ variant: 'info', text: 'No changes to save.' });
+        state.setNotice({ variant: 'info', text: t('No changes to save.') });
         return;
       }
       const minutes = fromOption(value);
       await state.run({ inactivityTimeoutMinutes: minutes }, (next) =>
         next.inactivityTimeout.enabled
-          ? `Inactivity timeout saved: ${minutesText(next.inactivityTimeout.minutes)}. It applies now to every session, including users who are signed in.`
-          : 'Inactivity timeout disabled. Sessions end only at their session lifetime.',
+          ? t('Inactivity timeout saved: {minutesText}. It applies now to every session, including users who are signed in.', { minutesText: minutesText(next.inactivityTimeout.minutes) })
+          : t('Inactivity timeout disabled. Sessions end only at their session lifetime.'),
       );
     });
   }
@@ -238,27 +239,27 @@ export function InactivityTimeoutCard({ settings, onSaved }) {
     <Card as="section" aria-labelledby="settings-inactivity-timeout">
       <CardHeader
         titleAs="h2"
-        title={<span id="settings-inactivity-timeout">Inactivity Timeout</span>}
-        description="Ends a session that has had no activity for the chosen time."
+        title={<span id="settings-inactivity-timeout">{t('Inactivity Timeout')}</span>}
+        description={t('Ends a session that has had no activity for the chosen time.')}
       />
       <CardContent className="flex flex-col gap-4">
         <SaveMessages state={state} />
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
           <Select
             ref={selectRef}
-            label="Inactivity timeout"
+            label={t('Inactivity timeout')}
             options={options}
             value={value}
             onChange={change}
             error={state.error}
             disabled={state.saving}
-            hint="Disabled by default. Activity is any action in the app; it is recorded about once a minute, so a session can end up to a minute early."
+            hint={t('Disabled by default. Activity is any action in the app; it is recorded about once a minute, so a session can end up to a minute early.')}
           />
           <p className="flex items-start gap-2 rounded-md bg-muted px-3 py-2 text-caption text-fg-secondary">
             <Hourglass aria-hidden="true" className="mt-px size-4 shrink-0" />
-            A change applies at once to every session, including users who are signed in.
+            {t('A change applies at once to every session, including users who are signed in.')}
           </p>
-          <FormActions isDirty={isDirty} saving={state.saving} onDiscard={discard} label="Save Inactivity Timeout" />
+          <FormActions isDirty={isDirty} saving={state.saving} onDiscard={discard} label={t('Save Inactivity Timeout')} />
         </form>
       </CardContent>
     </Card>
@@ -290,26 +291,26 @@ export function SignInSecurityCard({ settings }) {
     <Card as="section" aria-labelledby="settings-sign-in-security">
       <CardHeader
         titleAs="h2"
-        title={<span id="settings-sign-in-security">Sign-in Security</span>}
-        description="Protection the server applies to every sign-in."
+        title={<span id="settings-sign-in-security">{t('Sign-in Security')}</span>}
+        description={t('Protection the server applies to every sign-in.')}
       />
       <CardContent className="flex flex-col gap-4">
-        <p className="rounded-md bg-muted px-3 py-2 text-caption text-fg-secondary">Read only. These values are set by the platform.</p>
+        <p className="rounded-md bg-muted px-3 py-2 text-caption text-fg-secondary">{t('Read only. These values are set by the platform.')}</p>
         <dl className="flex flex-col divide-y divide-border-subtle">
           <Fact
             icon={ShieldAlert}
-            label="Failed sign-in limit"
+            label={t('Failed sign-in limit')}
             value={`${failedSignInLimit.attempts} attempts in ${failedSignInLimit.windowMinutes} minutes`}
           >
-            Counted per {failedSignInLimit.per}. Further attempts are refused until the period has passed.
+            {t('Counted per {per}. Further attempts are refused until the period has passed.', { per: failedSignInLimit.per })}
           </Fact>
-          <Fact icon={KeyRound} label="Minimum password length" value={`${minPasswordLength} characters`}>
-            Applies when an account&apos;s password is set.
+          <Fact icon={KeyRound} label={t('Minimum password length')} value={`${minPasswordLength} characters`}>
+            {t('Applies when an account\'s password is set.')}
           </Fact>
           <Fact
             icon={ShieldCheck}
-            label="Multi-factor authentication"
-            value={<Badge variant="neutral">{mfa.available ? 'Available' : 'Not available'}</Badge>}
+            label={t('Multi-factor authentication')}
+            value={<Badge variant="neutral">{mfa.available ? t('Available') : t('Not available')}</Badge>}
           />
         </dl>
       </CardContent>

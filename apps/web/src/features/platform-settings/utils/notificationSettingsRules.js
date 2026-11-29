@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 /*
  * Platform notification settings (Super Admin, N5): checks matching the server's, for immediate
  * feedback (pure; tested in notificationSettingsRules.test.js).
@@ -29,13 +30,13 @@ export function settingsProblems(form, limits) {
   for (const key of NUMBER_FIELDS) {
     const n = whole(form[key]);
     const { min, max } = ranges[key];
-    if (!Number.isInteger(n) || n < min || n > max) errors[key] = `Enter a whole number from ${min} to ${max}.`;
+    if (!Number.isInteger(n) || n < min || n > max) errors[key] = t('Enter a whole number from {min} to {max}.', { min, max });
   }
   for (const kind of ['checkIn', 'checkOut']) {
     const [lo, hi, def] = ['Min', 'Max', 'Default'].map((s) => whole(form[`${kind}Lead${s}`]));
     if (errors[`${kind}LeadMin`] || errors[`${kind}LeadMax`] || errors[`${kind}LeadDefault`]) continue;
-    if (lo > hi) errors[`${kind}LeadMin`] = 'The minimum cannot be more than the maximum.';
-    else if (def < lo || def > hi) errors[`${kind}LeadDefault`] = `The default must be from ${lo} to ${hi} minutes.`;
+    if (lo > hi) errors[`${kind}LeadMin`] = t('The minimum cannot be more than the maximum.');
+    else if (def < lo || def > hi) errors[`${kind}LeadDefault`] = t('The default must be from {lo} to {hi} minutes.', { lo, hi });
   }
   return errors;
 }

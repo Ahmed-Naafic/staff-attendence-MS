@@ -6,7 +6,8 @@ import { PageHeader } from '../../components/layout/PageHeader.jsx';
 import { Alert, Badge, Button, Card, CardHeader, ConfirmModal, ErrorState, Input, Modal, Table, TableActions, TableBody, TableCell, TableEmpty, TableHead, TableHeaderCell, TableLoading, TableRow } from '../../components/ui';
 import { useApiData } from '../../hooks/useApiData.js';
 import { apiRequest } from '../../lib/api.js';
-
+
+import { t } from '../../i18n/index.js';
 /*
  * Staff → Staff Devices (School Owner: every mobile account of the school; Manager: the staff and
  * Accountants of their branch; docs/mobile/devices.md). Each account uses at most three phones.
@@ -15,8 +16,8 @@ import { apiRequest } from '../../lib/api.js';
  * (requested → delivered → completed). One administrator decides; a wipe is never cancelled.
  * Every action needs a reason where it removes access, and is audited by the server.
  */
-const STATUS = { active: ['Active', 'success'], revoked: ['Revoked', 'warning'], lost: ['Lost or stolen', 'error'] };
-const WIPE = { requested: 'Wipe requested', delivered: 'Wipe delivered', completed: 'Wiped' };
+const STATUS = { active: ['Active', 'success'], revoked: ['Revoked', 'warning'], lost: [t('Lost or stolen'), 'error'] };
+const WIPE = { requested: t('Wipe requested'), delivered: t('Wipe delivered'), completed: t('Wiped') };
 const when = (iso) => (iso ? new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '—');
 
 export default function StaffDevicesPage() {
@@ -47,24 +48,24 @@ export default function StaffDevicesPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Staff Devices"
-        description={`Phones used for the EduTrack mobile app: at most ${d?.max ?? 3} per person. ${user.role === 'OWNER' ? 'Every branch of your school.' : 'Staff and Accountants of your branch.'}`}
+        title={t('Staff Devices')}
+        description={t('Phones used for the EduTrack mobile app: at most {v1} per person. {v2}', { v1: d?.max ?? 3, v2: user.role === 'OWNER' ? 'Every branch of your school.' : 'Staff and Accountants of your branch.' })}
       />
       <div className="flex flex-col gap-6">
         {notice && <Alert variant="success" onDismiss={() => setNotice(null)}>{notice}</Alert>}
-        {data.status === 'error' && !d && <ErrorState title="Devices could not be loaded" onRetry={data.retry} />}
+        {data.status === 'error' && !d && <ErrorState title={t('Devices could not be loaded')} onRetry={data.retry} />}
 
         {d?.requests?.length > 0 && (
           <Card className="overflow-hidden">
-            <CardHeader title="Requests for another phone" description="These accounts already use three phones and asked to use one more." />
+            <CardHeader title={t('Requests for another phone')} description={t('These accounts already use three phones and asked to use one more.')} />
             <div className="mt-3 overflow-x-auto">
-              <Table caption="Requests for another phone">
+              <Table caption={t('Requests for another phone')}>
                 <TableHead>
                   <TableRow interactive={false}>
-                    <TableHeaderCell>Person</TableHeaderCell>
-                    <TableHeaderCell>Phone</TableHeaderCell>
-                    <TableHeaderCell>Asked</TableHeaderCell>
-                    <TableHeaderCell align="right">Actions</TableHeaderCell>
+                    <TableHeaderCell>{t('Person')}</TableHeaderCell>
+                    <TableHeaderCell>{t('Phone')}</TableHeaderCell>
+                    <TableHeaderCell>{t('Asked')}</TableHeaderCell>
+                    <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -75,8 +76,8 @@ export default function StaffDevicesPage() {
                       <TableCell>{when(r.requestedAt)}</TableCell>
                       <TableCell align="right">
                         <TableActions>
-                          <Button size="sm" onClick={() => setDialog({ kind: 'approve', item: r })}>Approve</Button>
-                          <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'reject', item: r })}>Refuse</Button>
+                          <Button size="sm" onClick={() => setDialog({ kind: 'approve', item: r })}>{t('Approve')}</Button>
+                          <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'reject', item: r })}>{t('Refuse')}</Button>
                         </TableActions>
                       </TableCell>
                     </TableRow>
@@ -88,22 +89,22 @@ export default function StaffDevicesPage() {
         )}
 
         <Card className="overflow-hidden">
-          <CardHeader title="Registered phones" description="A phone is registered the first time someone signs in on it with the mobile app." />
+          <CardHeader title={t('Registered phones')} description={t('A phone is registered the first time someone signs in on it with the mobile app.')} />
           <div className="mt-3 overflow-x-auto">
-            <Table caption="Registered phones">
+            <Table caption={t('Registered phones')}>
               <TableHead>
                 <TableRow interactive={false}>
-                  <TableHeaderCell>Person</TableHeaderCell>
-                  <TableHeaderCell>Phone</TableHeaderCell>
-                  <TableHeaderCell>Registered</TableHeaderCell>
-                  <TableHeaderCell>Last active</TableHeaderCell>
-                  <TableHeaderCell>Status</TableHeaderCell>
-                  <TableHeaderCell align="right">Actions</TableHeaderCell>
+                  <TableHeaderCell>{t('Person')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Phone')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Registered')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Last active')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                  <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {!d && data.status !== 'error' && <TableLoading columns={6} />}
-                {d && !d.devices.length && <TableEmpty columns={6} icon={Smartphone} title="No registered phones" description="Phones appear after their first sign-in in the mobile app." />}
+                {d && !d.devices.length && <TableEmpty columns={6} icon={Smartphone} title={t('No registered phones')} description={t('Phones appear after their first sign-in in the mobile app.')} />}
                 {d?.devices.map((dev) => {
                   const [label, tone] = STATUS[dev.status] ?? [dev.status, 'neutral'];
                   return (
@@ -118,9 +119,9 @@ export default function StaffDevicesPage() {
                       </TableCell>
                       <TableCell align="right">
                         <TableActions>
-                          <Button size="sm" variant="ghost" leftIcon={History} onClick={() => openHistory(dev)}>History</Button>
-                          {dev.status === 'active' && <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'revoke', item: dev })}>Revoke</Button>}
-                          {dev.status === 'active' && <Button size="sm" variant="danger" onClick={() => setDialog({ kind: 'wipe', item: dev })}>Lost or stolen</Button>}
+                          <Button size="sm" variant="ghost" leftIcon={History} onClick={() => openHistory(dev)}>{t('History')}</Button>
+                          {dev.status === 'active' && <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'revoke', item: dev })}>{t('Revoke')}</Button>}
+                          {dev.status === 'active' && <Button size="sm" variant="danger" onClick={() => setDialog({ kind: 'wipe', item: dev })}>{t('Lost or stolen')}</Button>}
                         </TableActions>
                       </TableCell>
                     </TableRow>
@@ -135,9 +136,9 @@ export default function StaffDevicesPage() {
       <ConfirmModal
         open={dialog?.kind === 'approve' || dialog?.kind === 'reject'}
         onClose={() => setDialog(null)}
-        title={dialog?.kind === 'approve' ? `Approve another phone for ${dialog?.item.user.name}?` : `Refuse this phone for ${dialog?.item?.user.name ?? ''}?`}
-        description={dialog?.kind === 'approve' ? 'The phone is registered the next time they sign in on it.' : 'They keep using their registered phones.'}
-        confirmLabel={dialog?.kind === 'approve' ? 'Approve' : 'Refuse'}
+        title={dialog?.kind === 'approve' ? t('Approve another phone for {v1}?', { v1: dialog?.item.user.name }) : t('Refuse this phone for {v1}?', { v1: dialog?.item?.user.name ?? '' })}
+        description={dialog?.kind === 'approve' ? t('The phone is registered the next time they sign in on it.') : t('They keep using their registered phones.')}
+        confirmLabel={dialog?.kind === 'approve' ? t('Approve') : t('Refuse')}
         variant="primary"
         run={() => apiRequest(`${base}/device-requests/${dialog.item.id}/${dialog.kind}`, { method: 'POST', body: {} })}
         onDone={() => refresh(dialog?.kind === 'approve' ? 'Phone approved.' : 'Request refused.')}
@@ -146,25 +147,25 @@ export default function StaffDevicesPage() {
       <ConfirmModal
         open={dialog?.kind === 'revoke' || dialog?.kind === 'wipe'}
         onClose={() => setDialog(null)}
-        title={dialog?.kind === 'wipe' ? `Report ${dialog?.item.name} lost or stolen?` : `Revoke ${dialog?.item?.name ?? ''}?`}
+        title={dialog?.kind === 'wipe' ? t('Report {v1} lost or stolen?', { v1: dialog?.item.name }) : t('Revoke {v1}?', { v1: dialog?.item?.name ?? '' })}
         description={
           dialog?.kind === 'wipe'
-            ? 'The phone is signed out and blocked now. Everything EduTrack keeps on it, including records not yet uploaded, is deleted when it next connects. This cannot be cancelled.'
-            : 'The phone is signed out now and cannot be used with this registration again.'
+            ? t('The phone is signed out and blocked now. Everything EduTrack keeps on it, including records not yet uploaded, is deleted when it next connects. This cannot be cancelled.')
+            : t('The phone is signed out now and cannot be used with this registration again.')
         }
-        confirmLabel={dialog?.kind === 'wipe' ? 'Report and wipe' : 'Revoke'}
+        confirmLabel={dialog?.kind === 'wipe' ? t('Report and wipe') : t('Revoke')}
         run={() => {
           if (!reason.trim()) return Promise.reject(Object.assign(new Error('Give a reason.'), { status: 400 }));
           return apiRequest(`${base}/devices/${dialog.item.id}/${dialog.kind}`, { method: 'POST', body: { reason: reason.trim() } });
         }}
         onDone={() => refresh(dialog?.kind === 'wipe' ? 'Reported lost; the remote wipe is registered.' : 'Phone revoked.')}
       >
-        <Input label="Reason" value={reason} onChange={(e) => setReason(e.target.value)} />
+        <Input label={t('Reason')} value={reason} onChange={(e) => setReason(e.target.value)} />
       </ConfirmModal>
 
-      <Modal open={Boolean(history)} onClose={() => setHistory(null)} title={`Security history · ${history?.device.name ?? ''}`} size="md">
+      <Modal open={Boolean(history)} onClose={() => setHistory(null)} title={t('Security history · {v1}', { v1: history?.device.name ?? '' })} size="md">
         {!history?.events ? (
-          <p className="text-fg-muted">Loading…</p>
+          <p className="text-fg-muted">{t('Loading…')}</p>
         ) : history.events.length ? (
           <ul className="flex flex-col gap-3">
             {history.events.map((e) => (
@@ -175,7 +176,7 @@ export default function StaffDevicesPage() {
             ))}
           </ul>
         ) : (
-          <p className="text-fg-muted">No events recorded.</p>
+          <p className="text-fg-muted">{t('No events recorded.')}</p>
         )}
       </Modal>
     </PageContainer>

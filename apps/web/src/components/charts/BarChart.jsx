@@ -37,7 +37,7 @@ export function BarChart({
     <div className={cn('flex flex-col', className)}>
       <div aria-hidden="true" className="flex gap-2">
         {showAxis && (
-          <div className={cn('flex flex-col justify-between text-right text-caption text-fg-muted tabular-nums', height)}>
+          <div className={cn('flex flex-col justify-between text-end text-caption text-fg-muted tabular-nums', height)}>
             {tickValues.map((tick) => (
               <span key={tick} className="-my-2 leading-4">
                 {formatValue(Math.round(tick))}

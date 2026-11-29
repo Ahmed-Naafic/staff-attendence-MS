@@ -25,7 +25,8 @@ import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space } from '../../theme/tokens';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
 import { SearchBox, useOnlineOnly } from '../fees/feeCommon';
-
+
+import { t as tr } from '../../i18n/index.js';
 const M = '/api/manager';
 const get = (api, path) => api.request(`${M}${path}`).then(({ data }) => data);
 
@@ -57,7 +58,7 @@ function useManagerData(path) {
   return { ...state, load };
 }
 
-const ServerError = ({ state }) => (state.error ? <Notice title="Could not load from the server" message={userMessage(state.error)} onRetry={state.load} /> : null);
+const ServerError = ({ state }) => (state.error ? <Notice title={tr('Could not load from the server')} message={userMessage(state.error)} onRetry={state.load} /> : null);
 
 // ---- Home ----
 
@@ -69,28 +70,28 @@ export function ManagerHomeScreen({ navigation }) {
   const att = d?.attendanceToday;
   const stats = k
     ? [
-        { key: 'students', label: 'Students', value: String(k.students?.value ?? 0), icon: 'school-outline' },
-        { key: 'staff', label: 'Staff', value: String(k.staff?.value ?? 0), icon: 'people-outline' },
-        { key: 'classes', label: `Classes · ${k.sections?.value ?? 0} sections`, value: String(k.classes?.value ?? 0), icon: 'grid-outline' },
-        ...(att ? [{ key: 'attendance', label: `Attendance taken${att.sessionsMissing ? ` · ${att.sessionsMissing} missing` : ''}`, value: `${att.sectionsTaken}/${att.sections}`, icon: 'checkbox-outline', tone: att.sessionsMissing ? 'warning' : 'success' }] : []),
-        ...(k.fees ? [{ key: 'fees', label: 'Fees overdue', value: formatMoney(k.fees.overdue, k.fees.currency), icon: 'cash-outline', tone: k.fees.overdue ? 'error' : undefined }] : []),
+        { key: 'students', label: tr('Students'), value: String(k.students?.value ?? 0), icon: 'school-outline' },
+        { key: 'staff', label: tr('Staff'), value: String(k.staff?.value ?? 0), icon: 'people-outline' },
+        { key: 'classes', label: tr('Classes · {v1} sections', { v1: k.sections?.value ?? 0 }), value: String(k.classes?.value ?? 0), icon: 'grid-outline' },
+        ...(att ? [{ key: 'attendance', label: tr('Attendance taken{v1}', { v1: att.sessionsMissing ? ` · ${att.sessionsMissing} missing` : '' }), value: `${att.sectionsTaken}/${att.sections}`, icon: 'checkbox-outline', tone: att.sessionsMissing ? 'warning' : 'success' }] : []),
+        ...(k.fees ? [{ key: 'fees', label: tr('Fees overdue'), value: formatMoney(k.fees.overdue, k.fees.currency), icon: 'cash-outline', tone: k.fees.overdue ? 'error' : undefined }] : []),
       ]
     : [];
   const actions = [
-    { key: 'staff-att', label: 'Staff attendance', icon: 'finger-print-outline', onPress: () => navigation.navigate('ManagerAttendanceTab', { view: 'staff' }) },
-    { key: 'student-att', label: 'Student attendance', icon: 'checkbox-outline', onPress: () => navigation.navigate('ManagerAttendanceTab', { view: 'students' }) },
-    { key: 'fees', label: 'Fee Management', icon: 'cash-outline', onPress: () => navigation.navigate('FeeOverview') },
+    { key: 'staff-att', label: tr('Staff attendance'), icon: 'finger-print-outline', onPress: () => navigation.navigate('ManagerAttendanceTab', { view: 'staff' }) },
+    { key: 'student-att', label: tr('Student attendance'), icon: 'checkbox-outline', onPress: () => navigation.navigate('ManagerAttendanceTab', { view: 'students' }) },
+    { key: 'fees', label: tr('Fee Management'), icon: 'cash-outline', onPress: () => navigation.navigate('FeeOverview') },
   ];
   return (
     <ScrollView contentContainerStyle={{ padding: space(5), gap: space(3) }} refreshControl={<RefreshControl refreshing={resource.loading && Boolean(d)} onRefresh={resource.reload} />}>
-      <AppText variant="section">Branch dashboard</AppText>
+      <AppText variant="section">{tr('Branch dashboard')}</AppText>
       {d ? <Freshness resource={resource} financial={Boolean(k?.fees)} /> : null}
-      {!d && resource.error ? <Notice title="The dashboard could not be loaded" message={userMessage(resource.error)} onRetry={resource.reload} /> : null}
+      {!d && resource.error ? <Notice title={tr('The dashboard could not be loaded')} message={userMessage(resource.error)} onRetry={resource.reload} /> : null}
       {d ? <StatGrid items={stats} /> : resource.loading ? <SkeletonGrid count={5} /> : null}
       <QuickActions items={actions} />
       {d?.alerts?.length ? (
         <View>
-          <SectionTitle>Needs attention</SectionTitle>
+          <SectionTitle>{tr('Needs attention')}</SectionTitle>
           <Card style={{ gap: space(2) }}>
             {d.alerts.map((a) => (
               <AppText key={a.key} variant="small" color={a.tone === 'error' ? colors.errorFg : colors.fg}>{`${a.title} (${a.count})`}</AppText>
@@ -117,11 +118,11 @@ export function ManagerStudentsScreen({ navigation }) {
       refreshControl={<RefreshControl refreshing={false} onRefresh={state.load} />}
       ListHeaderComponent={
         <View style={{ gap: space(3), marginBottom: space(2) }}>
-          <SearchBox testID="manager-students-search" value={q} onChangeText={setQ} placeholder="Search by name or student number" />
+          <SearchBox testID="manager-students-search" value={q} onChangeText={setQ} placeholder={tr('Search by name or student number')} />
           <ServerError state={state} />
         </View>
       }
-      ListEmptyComponent={state.loading ? <LoadingView /> : <EmptyState icon="school-outline" title="No students" message="Students of your branch appear here." />}
+      ListEmptyComponent={state.loading ? <LoadingView /> : <EmptyState icon="school-outline" title={tr('No students')} message={tr('Students of your branch appear here.')} />}
       renderItem={({ item }) => (
         <Pressable accessibilityRole="button" onPress={() => navigation.navigate('ManagerStudent', { studentId: item.id })}>
           <Card>
@@ -140,7 +141,7 @@ export function ManagerStudentScreen({ navigation, route }) {
   const s = state.data?.student ?? state.data;
   return (
     <Screen>
-      <ScreenHeader title={s?.fullName ?? 'Student'} subtitle={s?.studentNumber} onBack={() => navigation.goBack()} />
+      <ScreenHeader title={s?.fullName ?? tr('Student')} subtitle={s?.studentNumber} onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }}>
         {!s && state.loading ? <LoadingView /> : null}
         <ServerError state={state} />
@@ -149,9 +150,9 @@ export function ManagerStudentScreen({ navigation, route }) {
             {[
               ['Status', s.status],
               ['Gender', s.gender],
-              ['Date of birth', s.dateOfBirth],
+              [tr('Date of birth'), s.dateOfBirth],
               ['Guardian', s.guardianName],
-              ['Guardian phone', s.guardianPhone],
+              [tr('Guardian phone'), s.guardianPhone],
               ['Address', s.address],
             ]
               .filter(([, v]) => v)
@@ -165,7 +166,7 @@ export function ManagerStudentScreen({ navigation, route }) {
               ))}
           </Card>
         ) : null}
-        {s ? <Button title="Fee account" variant="secondary" icon="cash-outline" onPress={() => navigation.navigate('FeeStudent', { studentId: s.id, name: s.fullName })} /> : null}
+        {s ? <Button title={tr('Fee account')} variant="secondary" icon="cash-outline" onPress={() => navigation.navigate('FeeStudent', { studentId: s.id, name: s.fullName })} /> : null}
       </ScrollView>
     </Screen>
   );
@@ -216,20 +217,20 @@ function StaffAttendance() {
         <View style={{ gap: space(2), marginBottom: space(2) }}>
           <ServerError state={state} />
           <AppText variant="caption" color={colors.fgMuted}>
-            Check-ins and check-outs recorded today. Staff attendance cannot be corrected in the app.
+           {tr('Check-ins and check-outs recorded today. Staff attendance cannot be corrected in the app.')}
           </AppText>
         </View>
       }
-      ListEmptyComponent={state.loading ? <LoadingView /> : <EmptyState icon="finger-print-outline" title="No check-ins yet today" message="Staff check-ins of your branch appear here." />}
+      ListEmptyComponent={state.loading ? <LoadingView /> : <EmptyState icon="finger-print-outline" title={tr('No check-ins yet today')} message={tr('Staff check-ins of your branch appear here.')} />}
       renderItem={({ item }) => (
         <Card>
           <View style={styles.row}>
             <AppText variant="cardTitle" style={{ flex: 1 }}>
               {item.staff.name}
             </AppText>
-            <Badge label={item.status === 'LATE' ? 'Late' : 'Present'} tone={STAFF_TONE[item.status] ?? 'neutral'} />
+            <Badge label={item.status === 'LATE' ? tr('Late') : tr('Present')} tone={STAFF_TONE[item.status] ?? 'neutral'} />
           </View>
-          <AppText variant="small" color={colors.fgSecondary}>{`${item.shift?.name ?? 'Shift'} · in ${item.checkIn?.time ?? '—'}${item.checkOut ? ` · out ${item.checkOut.time}` : ''}`}</AppText>
+          <AppText variant="small" color={colors.fgSecondary}>{tr('{v1} · in {v2}{v3}', { v1: item.shift?.name ?? 'Shift', v2: item.checkIn?.time ?? '—', v3: item.checkOut ? ` · out ${item.checkOut.time}` : '' })}</AppText>
         </Card>
       )}
     />
@@ -250,17 +251,17 @@ function StudentAttendanceDay({ navigation }) {
       ListHeaderComponent={
         <View style={{ gap: space(2), marginBottom: space(2) }}>
           <ServerError state={state} />
-          {state.error?.code === 'FEATURE_DISABLED' ? <Notice tone="info" message="Student attendance is not switched on for your school." /> : null}
-          {state.data ? <AppText variant="caption" color={colors.fgMuted}>{`${state.data.date} · ${state.data.totals?.taken ?? 0}/${state.data.totals?.sessions ?? 0} sessions taken`}</AppText> : null}
+          {state.error?.code === 'FEATURE_DISABLED' ? <Notice tone="info" message={tr('Student attendance is not switched on for your school.')} /> : null}
+          {state.data ? <AppText variant="caption" color={colors.fgMuted}>{tr('{date} · {v2}/{v3} sessions taken', { date: state.data.date, v2: state.data.totals?.taken ?? 0, v3: state.data.totals?.sessions ?? 0 })}</AppText> : null}
         </View>
       }
-      ListEmptyComponent={state.loading ? <LoadingView /> : <EmptyState icon="checkbox-outline" title="No classes today" message="Classes with attendance today appear here." />}
+      ListEmptyComponent={state.loading ? <LoadingView /> : <EmptyState icon="checkbox-outline" title={tr('No classes today')} message={tr('Classes with attendance today appear here.')} />}
       renderItem={({ item }) => {
-        const sessions = [...(item.halves ?? []).map((h) => ({ key: `h-${h.half}`, label: h.half === 'whole' ? 'Day' : h.half === 'before' ? 'Morning' : 'Afternoon', session: h.session })), ...(item.lessons ?? []).map((l) => ({ key: `l-${l.period}`, label: `P${l.period} ${l.subject?.name ?? ''}`.trim(), session: l.session }))];
+        const sessions = [...(item.halves ?? []).map((h) => ({ key: `h-${h.half}`, label: h.half === 'whole' ? tr('Day') : h.half === 'before' ? 'Morning' : 'Afternoon', session: h.session })), ...(item.lessons ?? []).map((l) => ({ key: `l-${l.period}`, label: `P${l.period} ${l.subject?.name ?? ''}`.trim(), session: l.session }))];
         return (
           <Card style={{ gap: space(2) }}>
             <AppText variant="cardTitle">{item.section.displayName ?? item.section.name}</AppText>
-            {!item.schoolDay ? <AppText variant="small" color={colors.fgSecondary}>{item.reasonText ?? 'No school today'}</AppText> : null}
+            {!item.schoolDay ? <AppText variant="small" color={colors.fgSecondary}>{item.reasonText ?? tr('No school today')}</AppText> : null}
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space(2) }}>
               {sessions.map((s) => (
                 <Pressable
@@ -308,7 +309,7 @@ export function SessionMarksScreen({ navigation, route }) {
       setChanges({});
       setReasons({});
       await state.load();
-      setMessage({ tone: 'success', text: 'Saved. The server recorded the changes in the attendance history.' });
+      setMessage({ tone: 'success', text: tr('Saved. The server recorded the changes in the attendance history.') });
     } catch (e) {
       setMessage({ tone: 'error', text: userMessage(e) });
       if (e?.code === 'STALE_MARKS') state.load();
@@ -319,7 +320,7 @@ export function SessionMarksScreen({ navigation, route }) {
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <ScreenHeader title={route.params.title ?? 'Attendance'} onBack={() => navigation.goBack()} />
+      <ScreenHeader title={route.params.title ?? tr('Attendance')} onBack={() => navigation.goBack()} />
       <FlatList
         data={students}
         keyExtractor={(s) => s.student.id}
@@ -353,12 +354,12 @@ export function SessionMarksScreen({ navigation, route }) {
                 ))}
               </View>
               {changes[id] === 'excused' ? (
-                <TextInput testID={`reason-${id}`} value={reasons[id] ?? ''} onChangeText={(t) => setReasons((r) => ({ ...r, [id]: t }))} placeholder="Reason for the excuse (required)" placeholderTextColor={colors.fgMuted} style={[styles.reason, { borderColor: colors.border, color: colors.fg }]} />
+                <TextInput testID={`reason-${id}`} value={reasons[id] ?? ''} onChangeText={(t) => setReasons((r) => ({ ...r, [id]: t }))} placeholder={tr('Reason for the excuse (required)')} placeholderTextColor={colors.fgMuted} style={[styles.reason, { borderColor: colors.border, color: colors.fg }]} />
               ) : null}
             </Card>
           );
         }}
-        ListFooterComponent={pending.length ? <Button testID="save-session-marks" title={`Save ${pending.length} change${pending.length === 1 ? '' : 's'}`} loading={busy} disabled={busy || missingReason} onPress={save} style={{ marginTop: space(3) }} /> : null}
+        ListFooterComponent={pending.length ? <Button testID="save-session-marks" title={tr('Save {length} change{v2}', { length: pending.length, v2: pending.length === 1 ? '' : 's' })} loading={busy} disabled={busy || missingReason} onPress={save} style={{ marginTop: space(3) }} /> : null}
       />
     </Screen>
   );
@@ -394,18 +395,18 @@ function SimpleList({ navigation, title, path, keyOf, titleOf, subtitleOf, empty
 }
 
 export const ManagerStaffScreen = ({ navigation }) => (
-  <SimpleList navigation={navigation} title="Staff" path="/staff?pageSize=100" keyOf={(s) => s.id} titleOf={(s) => s.name} subtitleOf={(s) => [s.staffId, s.jobTitle, s.status].filter(Boolean).join(' · ')} empty="No staff" />
+  <SimpleList navigation={navigation} title={tr('Staff')} path="/staff?pageSize=100" keyOf={(s) => s.id} titleOf={(s) => s.name} subtitleOf={(s) => [s.staffId, s.jobTitle, s.status].filter(Boolean).join(' · ')} empty={tr('No staff')} />
 );
 
 export const ManagerClassesScreen = ({ navigation }) => (
   <SimpleList
     navigation={navigation}
-    title="Classes"
+    title={tr('Classes')}
     path="/sections?pageSize=100"
     keyOf={(s) => s.id}
     titleOf={(s) => s.displayName ?? `${s.class?.name ?? ''}${s.name ?? ''}`}
     subtitleOf={(s) => [s.students !== undefined ? `${s.students} students` : null, s.classTeacher?.name ? `Class teacher: ${s.classTeacher.name}` : null, s.status].filter(Boolean).join(' · ')}
-    empty="No classes"
+    empty={tr('No classes')}
     onPress={(s) => navigation.navigate('ManagerSectionTimetable', { sectionId: s.id, title: s.displayName ?? s.name })}
   />
 );
@@ -416,11 +417,11 @@ export function ManagerSectionTimetableScreen({ navigation, route }) {
   const slots = state.data?.slots ?? state.data?.lessons ?? state.data?.timetable?.slots ?? [];
   return (
     <Screen>
-      <ScreenHeader title={route.params.title ?? 'Timetable'} subtitle="Published timetable" onBack={() => navigation.goBack()} />
+      <ScreenHeader title={route.params.title ?? tr('Timetable')} subtitle={tr('Published timetable')} onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(2) }}>
         <ServerError state={state} />
         {!state.data && state.loading ? <LoadingView /> : null}
-        {state.data && !slots.length ? <Notice tone="info" message="No published timetable for this class." /> : null}
+        {state.data && !slots.length ? <Notice tone="info" message={tr('No published timetable for this class.')} /> : null}
         {slots.map((l, i) => (
           <Card key={l.id ?? i}>
             <AppText variant="cardTitle">{`${l.weekday ?? l.day ?? ''} · P${l.period ?? l.periodNumber ?? ''}`}</AppText>
@@ -435,12 +436,12 @@ export function ManagerSectionTimetableScreen({ navigation, route }) {
 export const ManagerExamsScreen = ({ navigation }) => (
   <SimpleList
     navigation={navigation}
-    title="Examinations"
+    title={tr('Examinations')}
     path="/exams/examinations"
     keyOf={(e) => e.id}
     titleOf={(e) => e.name}
     subtitleOf={(e) => [e.status, e.startDate && e.endDate ? `${e.startDate} – ${e.endDate}` : null].filter(Boolean).join(' · ')}
-    empty="No examinations"
+    empty={tr('No examinations')}
   />
 );
 

@@ -3,6 +3,7 @@ import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { saveGeneral } from '../data/saveGeneral.js';
 import { checkField, GENERAL_FIELDS } from '../utils/generalRules.js';
 
+import { t } from '../../../i18n/index.js';
 const SECTION_OF = {
   description: 'information',
   supportEmail: 'information',
@@ -56,7 +57,7 @@ export function useSettingsForm(general, onSaved) {
     setFormError('');
     setNotice(null);
     if (!changedKeys.length) {
-      setNotice({ variant: 'info', text: 'No changes to save.' });
+      setNotice({ variant: 'info', text: t('No changes to save.') });
       return;
     }
     const body = {};
@@ -76,16 +77,16 @@ export function useSettingsForm(general, onSaved) {
       const result = await saveGeneral(body);
       setErrors({});
       onSaved(result);
-      setNotice({ variant: 'success', text: 'General settings saved.' });
+      setNotice({ variant: 'success', text: t('General settings saved.') });
     } catch (failure) {
       if (failure.details && Object.keys(failure.details).some((key) => GENERAL_FIELDS.includes(key))) {
         setErrors(failure.details);
         focusField(GENERAL_FIELDS.find((key) => failure.details[key]));
       } else if (failure.status === 403) {
-        setFormError('Only a Super Admin can change platform settings.');
+        setFormError(t('Only a Super Admin can change platform settings.'));
       } else if (failure.status !== 401) {
         // 401: the session ended and the app returns to the sign-in page.
-        setFormError(failure.status === 0 ? failure.message : 'The settings could not be saved. Nothing was changed. Try again.');
+        setFormError(failure.status === 0 ? failure.message : t('The settings could not be saved. Nothing was changed. Try again.'));
       }
     } finally {
       setSaving(false);
@@ -101,7 +102,7 @@ export function useSettingsForm(general, onSaved) {
     setErrors({});
     setFormError('');
     setConfirmingDiscard(false);
-    setNotice({ variant: 'info', text: 'Changes discarded. The settings show their last saved values.' });
+    setNotice({ variant: 'info', text: t('Changes discarded. The settings show their last saved values.') });
   }, [saved]);
 
   return {

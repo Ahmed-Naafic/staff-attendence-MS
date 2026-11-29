@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 // General Settings rules, mirroring the API's
 // (backend/src/features/platform-settings/generalInput.js) so problems show immediately.
 // The API validates again and has the final say (e.g. which time zones the server supports).
@@ -24,14 +25,14 @@ function validHostname(host) {
 }
 
 function descriptionProblem(text) {
-  if (textLength(text) > DESCRIPTION_MAX) return `Platform description must be at most ${DESCRIPTION_MAX} characters.`;
-  if (CONTROL.test(text.replace(/\n/g, ''))) return 'Platform description cannot contain tabs or other control characters (line breaks are allowed).';
+  if (textLength(text) > DESCRIPTION_MAX) return t('Platform description must be at most {DESCRIPTION_MAX} characters.', { DESCRIPTION_MAX });
+  if (CONTROL.test(text.replace(/\n/g, ''))) return t('Platform description cannot contain tabs or other control characters (line breaks are allowed).');
   return null;
 }
 
 function emailProblem(email) {
-  const message = 'Support email must be a valid email address, such as support@example.com.';
-  if (textLength(email) > EMAIL_MAX) return `Support email must be at most ${EMAIL_MAX} characters.`;
+  const message = t('Support email must be a valid email address, such as support@example.com.');
+  if (textLength(email) > EMAIL_MAX) return t('Support email must be at most {EMAIL_MAX} characters.', { EMAIL_MAX });
   if (/\s/u.test(email) || CONTROL.test(email)) return message;
   const at = email.lastIndexOf('@');
   const local = email.slice(0, at);
@@ -40,11 +41,11 @@ function emailProblem(email) {
 }
 
 const phoneProblem = (phone) =>
-  /^\+[1-9][0-9]{1,14}$/.test(phone) ? null : 'Support phone must be in international format: + and up to 15 digits, with no spaces, such as +252612345678.';
+  /^\+[1-9][0-9]{1,14}$/.test(phone) ? null : t('Support phone must be in international format: + and up to 15 digits, with no spaces, such as +252612345678.');
 
 function websiteProblem(url) {
-  const message = 'Website URL must be a full https:// address, such as https://www.example.com.';
-  if (textLength(url) > URL_MAX) return `Website URL must be at most ${URL_MAX} characters.`;
+  const message = t('Website URL must be a full https:// address, such as https://www.example.com.');
+  if (textLength(url) > URL_MAX) return t('Website URL must be at most {URL_MAX} characters.', { URL_MAX });
   if (/\s/u.test(url) || CONTROL.test(url)) return message;
   let parsed;
   try {
@@ -53,7 +54,7 @@ function websiteProblem(url) {
     return message;
   }
   if (parsed.protocol !== 'https:' || !/^https:\/\//i.test(url)) return message;
-  if (parsed.username || parsed.password) return 'Website URL cannot contain a user name or password.';
+  if (parsed.username || parsed.password) return t('Website URL cannot contain a user name or password.');
   if (!validHostname(parsed.hostname)) return message;
   return null;
 }
@@ -75,11 +76,11 @@ const timeZones = () => {
 const TIME_ZONES = timeZones();
 
 const CHOICES = {
-  timezone: { valid: (v) => (TIME_ZONES ? TIME_ZONES.has(v) : Boolean(v)), problem: 'Choose a time zone.' },
-  language: { valid: (v) => LANGUAGES.includes(v), problem: 'Choose a language.' },
-  dateFormat: { valid: (v) => DATE_FORMATS.includes(v), problem: 'Choose a date format.' },
-  timeFormat: { valid: (v) => TIME_FORMATS.includes(v), problem: 'Choose a time format.' },
-  firstDayOfWeek: { valid: (v) => FIRST_DAYS.includes(v), problem: 'Choose the first day of the week.' },
+  timezone: { valid: (v) => (TIME_ZONES ? TIME_ZONES.has(v) : Boolean(v)), problem: t('Choose a time zone.') },
+  language: { valid: (v) => LANGUAGES.includes(v), problem: t('Choose a language.') },
+  dateFormat: { valid: (v) => DATE_FORMATS.includes(v), problem: t('Choose a date format.') },
+  timeFormat: { valid: (v) => TIME_FORMATS.includes(v), problem: t('Choose a time format.') },
+  firstDayOfWeek: { valid: (v) => FIRST_DAYS.includes(v), problem: t('Choose the first day of the week.') },
 };
 
 export const GENERAL_FIELDS = [...Object.keys(TEXT), ...Object.keys(CHOICES)];

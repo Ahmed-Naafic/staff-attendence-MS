@@ -1,3 +1,4 @@
+import { t as tr } from '../../../i18n/index.js';
 // Client-side checks for staff accounts and shift assignments, mirroring the API (backend/src/
 // features/staff/staffInput.js and staff.service.js) so problems show immediately. The API checks
 // again and has the final say (phone and email uniqueness, the schedule on the effective date).
@@ -7,10 +8,10 @@ const PHONE_PATTERN = /^\+?\d(?:[ -]?\d)+$/;
 
 export const PAGE_SIZE = 8;
 export const STAFF_FIELDS = {
-  name: { label: 'Full name', min: 2, max: 120, required: true },
-  phone: { label: 'Phone', max: 24, required: true },
-  jobTitle: { label: 'Job title', min: 2, max: 80, required: true },
-  email: { label: 'Email', max: 254, required: false },
+  name: { label: tr('Full name'), min: 2, max: 120, required: true },
+  phone: { label: tr('Phone'), max: 24, required: true },
+  jobTitle: { label: tr('Job title'), min: 2, max: 80, required: true },
+  email: { label: tr('Email'), max: 254, required: false },
 };
 
 /*
@@ -19,7 +20,7 @@ export const STAFF_FIELDS = {
  * spelling). A job title grants nothing; teaching titles put the staff member on the Teaching page's
  * teacher list.
  */
-export const TEACHING_JOB_TITLES = ['Teacher', 'Head Teacher', 'Deputy Head Teacher'];
+export const TEACHING_JOB_TITLES = ['Teacher', tr('Head Teacher'), tr('Deputy Head Teacher')];
 export const JOB_TITLES = [
   ...TEACHING_JOB_TITLES,
   'Accountant',
@@ -27,12 +28,12 @@ export const JOB_TITLES = [
   'Secretary',
   'Administrator',
   'Librarian',
-  'Lab Technician',
-  'IT Officer',
+  tr('Lab Technician'),
+  tr('IT Officer'),
   'Counselor',
   'Nurse',
   'Driver',
-  'Security Guard',
+  tr('Security Guard'),
   'Cleaner',
   'Cook',
 ];
@@ -71,10 +72,10 @@ function problem(field, value) {
   if (!value) return rule.required ? `${rule.label} is required.` : null;
   if (value.length > rule.max) return `${rule.label} must be at most ${rule.max} characters.`;
   if (rule.min && value.length < rule.min) return `${rule.label} must be at least ${rule.min} characters.`;
-  if (field === 'email' && !EMAIL_PATTERN.test(value)) return 'Enter a valid email address.';
+  if (field === 'email' && !EMAIL_PATTERN.test(value)) return tr('Enter a valid email address.');
   if (field === 'phone') {
     const digits = value.replace(/\D/g, '').length;
-    if (!PHONE_PATTERN.test(value) || digits < 7 || digits > 15) return 'Enter a valid phone number, e.g. +252 61 2345678.';
+    if (!PHONE_PATTERN.test(value) || digits < 7 || digits > 15) return tr('Enter a valid phone number, e.g. +252 61 2345678.');
   }
   return null;
 }
@@ -87,8 +88,8 @@ export function validateStaff(values, fields) {
 /** Suspension reason: required, 3–500 characters. */
 export function validateReason(reason) {
   const value = (reason ?? '').trim().replace(/\s+/g, ' ');
-  if (!value) return 'Enter the reason for suspending this staff member.';
-  if (value.length < 3 || value.length > 500) return 'The reason must be 3–500 characters.';
+  if (!value) return tr('Enter the reason for suspending this staff member.');
+  if (value.length < 3 || value.length > 500) return tr('The reason must be 3–500 characters.');
   return null;
 }
 
@@ -116,10 +117,10 @@ export const toRequestAssignments = (picked) =>
 /** Problems for an assignment change: { effectiveFrom? }. */
 export function validateAssignments({ effectiveFrom, picked, schedule }, { earliest, latest }) {
   const errors = {};
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveFrom ?? '')) errors.effectiveFrom = 'Choose the date the assignments take effect.';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveFrom ?? '')) errors.effectiveFrom = tr('Choose the date the assignments take effect.');
   else if (effectiveFrom < earliest) errors.effectiveFrom = `Choose ${earliest} or later.`;
   else if (effectiveFrom > latest) errors.effectiveFrom = `Choose ${latest} or earlier (at most one year ahead).`;
-  else if (!schedule && toRequestAssignments(picked).length) errors.effectiveFrom = 'Your branch has no schedule in effect on that date. Set the schedule first.';
+  else if (!schedule && toRequestAssignments(picked).length) errors.effectiveFrom = tr('Your branch has no schedule in effect on that date. Set the schedule first.');
   return errors;
 }
 

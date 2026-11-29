@@ -7,11 +7,12 @@ import { Tooltip } from '../ui/Tooltip.jsx';
 import { useDialog } from '../ui/useDialog.js';
 import { useAppShell } from './AppShell.jsx';
 
+import { t } from '../../i18n/index.js';
 /**
  * Sidebar (same background as the page) showing the product, the signed-in role and the navigation.
  * Role-agnostic: pass the sections for the current role.
  *
- * brand:    { name, subtitle, logo?, logoUrl? } (logoUrl: an uploaded image, shown instead of logo)  e.g. { name: 'EduTrack', subtitle: 'Platform Administrator' }
+ * brand:    { name, subtitle, logo?, logoUrl? } (logoUrl: an image, shown instead of logo) e.g. { name: 'EduTrack', subtitle: 'Platform Administrator' }
  * roleLabel: string                           e.g. 'Super Admin'
  * sections: [{ label?, items: [{ to, label, icon, end? } | { id, label, icon, children: [link] }] }]
  *           A group opens and closes; it is open while one of its pages is shown. When the sidebar
@@ -26,7 +27,7 @@ export function Sidebar({ brand, roleLabel, sections, footer }) {
       {/* Desktop */}
       <aside
         className={cn(
-          'sticky top-0 z-30 hidden h-dvh shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-fg [--color-focus:var(--color-sidebar-focus)] transition-[width] duration-200 lg:flex',
+          'sticky top-0 z-30 hidden h-dvh shrink-0 flex-col border-e border-sidebar-border bg-sidebar text-sidebar-fg [--color-focus:var(--color-sidebar-focus)] transition-[width] duration-200 lg:flex',
           collapsed ? 'w-sidebar-collapsed' : 'w-sidebar',
         )}
       >
@@ -35,7 +36,7 @@ export function Sidebar({ brand, roleLabel, sections, footer }) {
           <button
             type="button"
             onClick={toggleCollapsed}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-label={collapsed ? t('Expand sidebar') : t('Collapse sidebar')}
             aria-expanded={!collapsed}
             className={cn(
               'flex h-9 w-full items-center gap-3 rounded-md px-3 text-small text-sidebar-fg-muted transition-colors hover:bg-sidebar-hover hover:text-sidebar-hover-fg',
@@ -47,7 +48,7 @@ export function Sidebar({ brand, roleLabel, sections, footer }) {
             ) : (
               <>
                 <PanelLeftClose aria-hidden="true" className="size-[1.125rem]" />
-                Collapse
+               {t('Collapse')}
               </>
             )}
           </button>
@@ -57,17 +58,17 @@ export function Sidebar({ brand, roleLabel, sections, footer }) {
       {/* Tablet and phone: overlay panel */}
       <dialog
         {...dialogProps}
-        aria-label="Navigation"
+        aria-label={t('Navigation')}
         className={cn(
-          'my-0 mr-auto ml-0 h-dvh max-h-none w-72 max-w-[85vw] flex-col border-0 bg-sidebar p-0 text-sidebar-fg [--color-focus:var(--color-sidebar-focus)] open:flex lg:hidden',
-          'transition-transform duration-200 starting:open:-translate-x-full',
+          'my-0 me-auto ms-0 h-dvh max-h-none w-72 max-w-[85vw] flex-col border-0 bg-sidebar p-0 text-sidebar-fg [--color-focus:var(--color-sidebar-focus)] open:flex lg:hidden',
+          'transition-transform duration-200 starting:open:-translate-x-full rtl:starting:open:translate-x-full',
         )}
       >
         <button
           type="button"
           onClick={closeMobileNav}
-          aria-label="Close navigation"
-          className="absolute top-4 right-3 grid size-8 place-items-center rounded-md text-sidebar-fg-muted transition-colors hover:bg-sidebar-hover hover:text-sidebar-hover-fg"
+          aria-label={t('Close navigation')}
+          className="absolute top-4 end-3 grid size-8 place-items-center rounded-md text-sidebar-fg-muted transition-colors hover:bg-sidebar-hover hover:text-sidebar-hover-fg"
         >
           <X aria-hidden="true" className="size-[1.125rem]" />
         </button>
@@ -88,14 +89,8 @@ function SidebarContent({ brand, roleLabel, sections, footer, collapsed = false,
   return (
     <>
       <div className={cn('flex items-center gap-3 px-5 pt-6 pb-5', collapsed && 'justify-center px-0')}>
-        <span className="grid size-10 shrink-0 place-items-center rounded-md border border-accent/50 bg-primary text-accent overflow-hidden">
-          {brand.logoUrl ? (
-            <img src={brand.logoUrl} alt="" className="size-full rounded-[inherit] bg-white object-contain p-0.5" />
-          ) : Logo ? (
-            <Logo aria-hidden="true" className="size-6" />
-          ) : (
-            <BookOpen aria-hidden="true" className="size-5" />
-          )}
+        <span className="grid size-10 shrink-0 place-items-center rounded-md border border-accent/50 bg-primary text-accent">
+          {brand.logoUrl ? <img src={brand.logoUrl} alt="" className="size-8 object-contain" /> : Logo ? <Logo aria-hidden="true" className="size-6" /> : <BookOpen aria-hidden="true" className="size-5" />}
         </span>
         {!collapsed && (
           <div className="flex min-w-0 flex-col items-start">
@@ -112,7 +107,7 @@ function SidebarContent({ brand, roleLabel, sections, footer, collapsed = false,
       </div>
 
       <nav
-        aria-label="Main"
+        aria-label={t('Main')}
         // Collapsed: no scroll container, so the icon tooltips can extend past the sidebar.
         className={cn('flex flex-1 flex-col gap-4 px-3 pb-4', collapsed ? 'overflow-visible' : 'overflow-y-auto')}
       >
@@ -179,10 +174,10 @@ function SidebarGroup({ group, collapsed, onNavigate }) {
         )}
       >
         {Icon && <Icon aria-hidden="true" className="size-[1.125rem] shrink-0" />}
-        <span className="flex-1 truncate text-left">{group.label}</span>
+        <span className="flex-1 truncate text-start">{group.label}</span>
         <ChevronDown aria-hidden="true" className={cn('size-4 shrink-0 transition-transform duration-200', active && !open ? 'text-current' : 'text-sidebar-fg-muted group-hover/item:text-current', open && 'rotate-180')} />
       </button>
-      <ul id={listId} hidden={!open} className="mt-1 ml-5 flex flex-col gap-1 border-l border-sidebar-border pl-2">
+      <ul id={listId} hidden={!open} className="mt-1 ms-5 flex flex-col gap-1 border-s border-sidebar-border ps-2">
         {children.map((child) => (
           <li key={child.to}>
             <SidebarLink item={child} onNavigate={onNavigate} nested />
@@ -207,7 +202,7 @@ function SidebarLink({ item, collapsed, onNavigate, nested = false }) {
           nested && 'h-9 text-small',
           collapsed && 'justify-center px-0',
           isActive
-            ? 'bg-sidebar-active text-sidebar-active-fg before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-pill before:bg-sidebar-active-bar'
+            ? 'bg-sidebar-active text-sidebar-active-fg before:absolute before:inset-y-2 before:start-0 before:w-[3px] before:rounded-pill before:bg-sidebar-active-bar'
             : 'text-sidebar-fg hover:bg-sidebar-hover hover:text-sidebar-hover-fg',
         )
       }
@@ -218,7 +213,7 @@ function SidebarLink({ item, collapsed, onNavigate, nested = false }) {
   );
 
   return collapsed ? (
-    <Tooltip content={item.label} placement="right">
+    <Tooltip content={item.label} placement={document.documentElement.dir === 'rtl' ? 'left' : 'right'}>
       {link}
     </Tooltip>
   ) : (

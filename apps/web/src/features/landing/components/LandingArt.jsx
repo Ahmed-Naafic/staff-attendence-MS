@@ -1,5 +1,6 @@
 import { useId } from 'react';
-
+
+import { t } from '../../../i18n/index.js';
 /*
  * The landing page's illustrations as SVG (no images to download): a graduation cap, a stack of books,
  * the school building and the EduTrack mark. Gradients and highlights give them depth; the page's CSS
@@ -160,7 +161,7 @@ export function SchoolBuilding() {
       {/* name */}
       <rect x="112" y="102" width="114" height="22" rx="3" fill="#f3e6c8" stroke="#c9b48a" />
       <text x="169" y="118" textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight="800" fontSize="15" letterSpacing="2" fill="#1f3b6e">
-        SCHOOL
+       {t('SCHOOL')}
       </text>
       {/* columns */}
       {[104, 128, 200, 224].map((x) => (

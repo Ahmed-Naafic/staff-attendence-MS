@@ -1,16 +1,17 @@
+import { t as tr } from '../../../i18n/index.js';
 // Client-side checks for branch schedules, mirroring the API (backend/src/features/schedules/
 // scheduleInput.js) so problems show immediately. The API checks again and has the final say,
 // including the effective date against the server's clock.
 
 /** The school week, Saturday to Friday (the order days are shown and listed in). */
 export const WEEKDAYS = [
-  { value: 'SAT', label: 'Sat' },
-  { value: 'SUN', label: 'Sun' },
-  { value: 'MON', label: 'Mon' },
-  { value: 'TUE', label: 'Tue' },
-  { value: 'WED', label: 'Wed' },
-  { value: 'THU', label: 'Thu' },
-  { value: 'FRI', label: 'Fri' },
+  { value: 'SAT', label: tr('Sat') },
+  { value: 'SUN', label: tr('Sun') },
+  { value: 'MON', label: tr('Mon') },
+  { value: 'TUE', label: tr('Tue') },
+  { value: 'WED', label: tr('Wed') },
+  { value: 'THU', label: tr('Thu') },
+  { value: 'FRI', label: tr('Fri') },
 ];
 const ORDER = WEEKDAYS.map((d) => d.value);
 export const MAX_SHIFTS = 20;
@@ -79,39 +80,39 @@ export const toRequestShifts = (rows) =>
  */
 export function validateSchedule({ effectiveFrom, rows }, { earliest, latest }) {
   const errors = {};
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveFrom ?? '')) errors.effectiveFrom = 'Choose the date the schedule takes effect.';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveFrom ?? '')) errors.effectiveFrom = tr('Choose the date the schedule takes effect.');
   else if (effectiveFrom < earliest) errors.effectiveFrom = `Choose ${earliest} or later.`;
   else if (effectiveFrom > latest) errors.effectiveFrom = `Choose ${latest} or earlier (at most one year ahead).`;
-  if (!rows.length) errors.shifts = 'Add at least one shift.';
-  if (rows.length > MAX_SHIFTS) errors.shifts = `A schedule can have at most ${MAX_SHIFTS} shifts.`;
+  if (!rows.length) errors.shifts = tr('Add at least one shift.');
+  if (rows.length > MAX_SHIFTS) errors.shifts = tr('A schedule can have at most {MAX_SHIFTS} shifts.', { MAX_SHIFTS });
 
   const shifts = toRequestShifts(rows);
   const names = new Map();
   shifts.forEach((s, i) => {
     const key = (field) => `shifts.${i}.${field}`;
-    if (!s.name) errors[key('name')] = 'Choose the shift.';
+    if (!s.name) errors[key('name')] = tr('Choose the shift.');
     else if (!shiftNameOptions(rows[i]).includes(s.name)) errors[key('name')] = `Choose ${TEMPLATE_NAMES.slice(0, -1).join(', ')} or ${TEMPLATE_NAMES.at(-1)}.`;
-    else if (s.name.length > 60) errors[key('name')] = 'The shift name must be at most 60 characters.';
-    else if (CONTROL.test(s.name)) errors[key('name')] = 'The shift name cannot contain control characters.';
+    else if (s.name.length > 60) errors[key('name')] = tr('The shift name must be at most 60 characters.');
+    else if (CONTROL.test(s.name)) errors[key('name')] = tr('The shift name cannot contain control characters.');
     else {
       const k = s.name.normalize('NFKC').toUpperCase().toLowerCase();
-      if (names.has(k)) errors[key('name')] = `Another shift is already called "${names.get(k)}".`;
+      if (names.has(k)) errors[key('name')] = tr('Another shift is already called "{v1}".', { v1: names.get(k) });
       else names.set(k, s.name);
     }
-    if (!s.days.length) errors[key('days')] = 'Choose at least one working day.';
+    if (!s.days.length) errors[key('days')] = tr('Choose at least one working day.');
     const start = toMinutes(s.start);
     const end = toMinutes(s.end);
-    if (start === null) errors[key('start')] = 'Enter the start time.';
-    if (end === null) errors[key('end')] = 'Enter the end time.';
-    else if (start !== null && end <= start) errors[key('end')] = 'The shift must end after it starts, on the same day (no overnight shifts).';
+    if (start === null) errors[key('start')] = tr('Enter the start time.');
+    if (end === null) errors[key('end')] = tr('Enter the end time.');
+    else if (start !== null && end <= start) errors[key('end')] = tr('The shift must end after it starts, on the same day (no overnight shifts).');
     const length = start !== null && end !== null && end > start ? end - start : null;
     const grace = typeof s.graceMinutes === 'number' ? s.graceMinutes : null;
     const cutoff = typeof s.absenceCutoffMinutes === 'number' ? s.absenceCutoffMinutes : null;
-    if (grace === null) errors[key('graceMinutes')] = 'Enter whole minutes (0 or more).';
-    else if (length !== null && grace > length) errors[key('graceMinutes')] = `At most the shift length (${length} min).`;
-    if (cutoff === null) errors[key('absenceCutoffMinutes')] = 'Enter whole minutes after the start.';
-    else if (grace !== null && cutoff < grace) errors[key('absenceCutoffMinutes')] = 'Not earlier than the end of the grace period.';
-    else if (length !== null && cutoff > length) errors[key('absenceCutoffMinutes')] = `Within the shift (at most ${length} min).`;
+    if (grace === null) errors[key('graceMinutes')] = tr('Enter whole minutes (0 or more).');
+    else if (length !== null && grace > length) errors[key('graceMinutes')] = tr('At most the shift length ({length} min).', { length });
+    if (cutoff === null) errors[key('absenceCutoffMinutes')] = tr('Enter whole minutes after the start.');
+    else if (grace !== null && cutoff < grace) errors[key('absenceCutoffMinutes')] = tr('Not earlier than the end of the grace period.');
+    else if (length !== null && cutoff > length) errors[key('absenceCutoffMinutes')] = tr('Within the shift (at most {length} min).', { length });
   });
 
   const valid = (i) => !Object.keys(errors).some((k) => k.startsWith(`shifts.${i}.`));
@@ -171,7 +172,7 @@ export const earliestText = (earliest, delayDays = 1) => (delayDays === 1 ? `Tom
 export function effectiveDateHint({ first, today, earliest, delayDays, what, timedChanges = false }) {
   if (timedChanges) return `Today (${today}) or later, at a time after now. Platform Settings let changes take effect at their scheduled time.`;
   if (first && earliest === today) {
-    return what === 'schedule' ? `Your branch has no schedule in effect: it can start today (${today}).` : `No assignments in effect: they can start today (${today}).`;
+    return what === 'schedule' ? tr('Your branch has no schedule in effect: it can start today ({today}).', { today }) : tr('No assignments in effect: they can start today ({today}).', { today });
   }
   const when = earliestText(earliest, delayDays);
   if (first) return `${when} at the earliest (the platform's effective delay).`;
@@ -201,14 +202,14 @@ const addOneDay = (date) => new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_00
  */
 export function effectiveTimeProblem({ timed, date, time, now }) {
   if (!timed) return null;
-  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time ?? '')) return 'Choose the time it takes effect.';
-  if (now && /^\d{4}-\d{2}-\d{2}$/.test(date ?? '') && `${date} ${time}` <= `${now.date} ${now.time}`) return `Choose a time after now (${now.time}). Changes cannot start in the past.`;
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time ?? '')) return tr('Choose the time it takes effect.');
+  if (now && /^\d{4}-\d{2}-\d{2}$/.test(date ?? '') && `${date} ${time}` <= `${now.date} ${now.time}`) return tr('Choose a time after now ({time}). Changes cannot start in the past.', { time: now.time });
   return null;
 }
 
 /** The time field's hint with timed changes. */
 export const effectiveTimeHint = (what, timeZone) =>
-  `Takes effect at this time (${timeZone}). Until then the current ${what === 'schedule' ? 'schedule stays' : what === 'transfer' ? 'branch stays' : 'assignments stay'} in effect.`;
+  tr('Takes effect at this time ({timeZone}). Until then the current {v2} in effect.', { timeZone, v2: what === 'schedule' ? 'schedule stays' : what === 'transfer' ? 'branch stays' : 'assignments stay' });
 
 /**
  * A preset checkbox ("All days", "Full-time", "Part-time"): ticked only when exactly its days are
@@ -224,9 +225,9 @@ export function presetState(picked, days) {
  * Full-time: Saturday to Wednesday; part-time: Thursday and Friday.
  */
 export const DAY_PRESETS = [
-  { id: 'all', label: 'All days', days: ['SAT', 'SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI'] },
-  { id: 'fulltime', label: 'Full-time', days: ['SAT', 'SUN', 'MON', 'TUE', 'WED'] },
-  { id: 'parttime', label: 'Part-time', days: ['THU', 'FRI'] },
+  { id: 'all', label: tr('All days'), days: ['SAT', 'SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI'] },
+  { id: 'fulltime', label: tr('Full-time'), days: ['SAT', 'SUN', 'MON', 'TUE', 'WED'] },
+  { id: 'parttime', label: tr('Part-time'), days: ['THU', 'FRI'] },
 ];
 
 /**

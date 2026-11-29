@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.js';
 /*
  * Dates and times in the branch time zone given by the API (`today.timeZone`), never the phone's
  * own zone, so the app shows the same day and times as the server. Uses Intl (built into Hermes).
@@ -72,9 +73,9 @@ export const monthStart = (day) => `${day.slice(0, 8)}01`;
 
 export function greeting(instant, timeZone) {
   const hour = localHour(instant, timeZone);
-  if (hour < 12) return 'Good morning';
-  if (hour < 17) return 'Good afternoon';
-  return 'Good evening';
+  if (hour < 12) return t('Good morning');
+  if (hour < 17) return t('Good afternoon');
+  return t('Good evening');
 }
 
 /** '5 h 20 min', '12 min', 'less than a minute'. */
