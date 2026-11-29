@@ -12,7 +12,8 @@
 import { putLessonMarks } from '../api/endpoints';
 import { userMessage } from '../api/errors';
 import { groupByLesson, markAttemptMarks, markRecordedMark, markRejectedMark, pendingMarks } from './lessonQueue';
-
+
+import { t } from '../i18n/index.js';
 /** True when a failure is the server's final decision about the lesson's marks. */
 export function isFinalLessonRefusal(error) {
   if (error?.kind !== 'http') return false;
@@ -49,7 +50,7 @@ async function upload({ db, api, userId, clock = () => new Date() }) {
           await markRecordedMark(db, lesson.marks[i].clientMarkId, clock());
           result.recorded += 1;
         } else {
-          await markRejectedMark(db, lesson.marks[i].clientMarkId, { code: answer?.code ?? 'REFUSED', message: answer?.message ?? 'Not accepted.' }, clock());
+          await markRejectedMark(db, lesson.marks[i].clientMarkId, { code: answer?.code ?? 'REFUSED', message: answer?.message ?? t('Not accepted.') }, clock());
           result.rejected += 1;
         }
       }

@@ -1,0 +1,301 @@
+# English	Somali	Arabic — batch 12: examination results, settings, timetable; fees components.
+Final %	% kama dambays ah	النسبة النهائية %
+Final result	Natiijada kama dambaysta ah	النتيجة النهائية
+Year-end result (Promotion)	Natiijada dhammaadka sanadka (Dallacaad)	نتيجة نهاية العام (الترفيع)
+Final results could not be loaded	Natiijooyinka kama dambaysta ah lama soo rari karin	تعذّر تحميل النتائج النهائية
+Results	Natiijooyinka	النتائج
+Final Results of the Year	Natiijooyinka Kama Dambaysta ah ee Sanadka	النتائج النهائية للعام
+Approve and publish results, print report cards and hand the year’s final results to Promotion.	Ansixi oo daabac natiijooyinka, daabac shahaadooyinka oo u gudbi natiijooyinka kama dambaysta ah ee sanadka Dallacaadda.	اعتمد النتائج وانشرها، واطبع الشهادات، وسلّم النتائج النهائية للعام إلى الترفيع.
+Results come from the approved marks of scheduled examinations.	Natiijooyinku waxay ka yimaadaan dhibcaha la ansixiyay ee imtixaannada la qorsheeyay.	تأتي النتائج من الدرجات المعتمدة للامتحانات المجدولة.
+Results sections	Qaybaha natiijooyinka	أقسام النتائج
+{published} class{v2} published.	{published} fasal{v2} ayaa la daabacay.	نُشر {published} صف{v2}.
+Publish All Approved	Daabac Dhammaan kuwa la Ansixiyay	نشر كل المعتمدة
+Results by class	Natiijooyinka fasal kasta	النتائج حسب الصف
+Average %	Celcelis %	المتوسط %
+Marks approved	Dhibcaha la ansixiyay	الدرجات المعتمدة
+Examination rooms of every branch. Each examination can set its own capacity for a room.	Qolalka imtixaanka ee laan kasta. Imtixaan kastaa wuxuu dejin karaa awoodda qol u gaarka ah.	قاعات الامتحان في كل فرع. يمكن لكل امتحان تحديد سعته الخاصة للقاعة.
+Your branch’s examination rooms. Each examination can set its own capacity for a room.	Qolalka imtixaanka ee laantaada. Imtixaan kastaa wuxuu dejin karaa awoodda qol u gaarka ah.	قاعات الامتحان في فرعك. يمكن لكل امتحان تحديد سعته الخاصة للقاعة.
+Room filters	Shaandhooyinka qolalka	مرشحات القاعات
+Search rooms	Raadi qolalka	البحث في القاعات
+Room name…	Magaca qolka…	اسم القاعة…
+{rooms} active room	{rooms} qol firfircoon	{rooms} قاعة نشطة
+, {seats} seat	, {seats} kursi	، {seats} مقعد
+by default.	caadi ahaan.	افتراضيًا.
+Rooms could not be loaded	Qolalka lama soo rari karin	تعذّر تحميل القاعات
+Examination rooms by name	Qolalka imtixaanka magac ahaan	قاعات الامتحان حسب الاسم
+Default Capacity	Awoodda Caadiga ah	السعة الافتراضية
+No rooms found	Qol lama helin	لم يُعثر على قاعات
+No rooms yet	Weli qol ma jiro	لا توجد قاعات بعد
+Add the rooms used for examinations, e.g. R1 with 40 seats.	Ku dar qolalka loo isticmaalo imtixaannada, tusaale R1 oo leh 40 kursi.	أضف القاعات المستخدمة للامتحانات، مثل R1 بسعة 40 مقعدًا.
+It is no longer offered for new examination timetables. Seating already planned is kept.	Hadda looma soo bandhigo jadwallada imtixaanka cusub. Fariisinta horey loo qorsheeyay waa la hayaa.	لم تعد متاحة لجداول الامتحانات الجديدة. يُحتفظ بالإجلاس المخطط سابقًا.
+It is offered for examination timetables again.	Mar kale ayaa loo soo bandhigayaa jadwallada imtixaanka.	أصبحت متاحة لجداول الامتحانات مرة أخرى.
+Weighted by examination type	Miisaan nooca imtixaanka	موزونة حسب نوع الامتحان
+Each type counts for a share, e.g. Mid-Term 40%, Final 60%.	Nooc kastaa wuxuu leeyahay qayb, tusaale Bartamaha 40%, Kama dambays 60%.	لكل نوع حصة، مثل منتصف الفصل 40% والنهائي 60%.
+Average of the year’s examinations	Celceliska imtixaannada sanadka	متوسط امتحانات العام
+Every examination of the year counts the same.	Imtixaan kasta oo sanadka ah wuxuu leeyahay qiime isku mid ah.	لكل امتحانات العام الوزن نفسه.
+The year’s last examination	Imtixaanka ugu dambeeya ee sanadka	آخر امتحان في العام
+Only the last examination of the year counts.	Imtixaanka ugu dambeeya ee sanadka oo keliya ayaa la tiriyaa.	يُحتسب آخر امتحان في العام فقط.
+Grading scales	Miisaannada darajooyinka	سلالم التقديرات
+How a percentage becomes a grade. The default scale is used by examination types without their own.	Sida boqolley u noqoto daraja. Miisaanka caadiga ah waxaa isticmaala noocyada imtixaanka aan lahayn mid u gaar ah.	كيف تتحول النسبة إلى تقدير. تستخدم أنواع الامتحانات التي ليس لها سلّم خاص السلّمَ الافتراضي.
+Grading scales could not be loaded	Miisaannada darajooyinka lama soo rari karin	تعذّر تحميل سلالم التقديرات
+Grading scales, the default first	Miisaannada darajooyinka, kan caadiga ah marka hore	سلالم التقديرات، الافتراضي أولًا
+Scale	Miisaan	السلّم
+Used by	Waxaa isticmaala	تستخدمه
+No grading scale yet	Weli miisaan darajo ma jiro	لا يوجد سلّم تقديرات بعد
+Add your school’s grading scale. A letter scale (A–F) is filled in to start from.	Ku dar miisaanka darajooyinka dugsigaaga. Miisaan xaraf ah (A–F) ayaa loo buuxiyay si looga bilaabo.	أضف سلّم تقديرات مدرستك. سلّم بالأحرف (A–F) مُعبّأ للبدء منه.
+Your School Owner has not added a grading scale yet.	Milkiilaha dugsigaagu weli ma darin miisaan darajo.	لم يضف مالك مدرستك سلّم تقديرات بعد.
+Default	Caadi	افتراضي
+{usedByTypes} type{v2}	{usedByTypes} nooc{v2}	{usedByTypes} نوع{v2}
+It can no longer be chosen for examination types. Results already graded keep their grades.	Hadda looma dooran karo noocyada imtixaanka. Natiijooyinka horey loo darajeeyay waxay haysanayaan darajooyinkooda.	لم يعد يمكن اختياره لأنواع الامتحانات. تحتفظ النتائج المقدّرة سابقًا بتقديراتها.
+It can be chosen for examination types again.	Mar kale ayaa loo dooran karaa noocyada imtixaanka.	يمكن اختياره لأنواع الامتحانات مرة أخرى.
+The final result calculation could not be loaded	Xisaabinta natiijada kama dambaysta ah lama soo rari karin	تعذّر تحميل احتساب النتيجة النهائية
+Give each examination type its weight.	Sii nooc kasta oo imtixaan ah miisaankiisa.	أعطِ كل نوع امتحان وزنه.
+The final result calculation for {name} was saved.	Xisaabinta natiijada kama dambaysta ah ee {name} waa la kaydiyay.	تم حفظ احتساب النتيجة النهائية لـ {name}.
+Final result calculation	Xisaabinta natiijada kama dambaysta ah	احتساب النتيجة النهائية
+How each student’s final result for {name} is calculated from its examinations. Promotion uses this result.	Sida natiijada kama dambaysta ah ee arday kasta ee {name} looga xisaabiyo imtixaannadiisa. Dallacaaddu waxay isticmaashaa natiijadan.	كيف تُحتسب النتيجة النهائية لكل طالب في {name} من امتحاناته. يستخدم الترفيع هذه النتيجة.
+Start an academic year first.	Marka hore bilow sanad dugsiyeed.	ابدأ عامًا دراسيًا أولًا.
+Last changed by	Waxaa ugu dambeyntii beddelay	آخر تغيير بواسطة
+Method	Habka	الطريقة
+Weight of each examination type (%)	Miisaanka nooc kasta oo imtixaan ah (%)	وزن كل نوع امتحان (%)
+Add examination types first (Types & Periods).	Marka hore ku dar noocyada imtixaanka (Noocyada & Xilliyada).	أضف أنواع الامتحانات أولًا (الأنواع والفترات).
+% of 100%.	% ka mid ah 100%.	% من 100%.
+Weight of each period (%)	Miisaanka xilli kasta (%)	وزن كل فترة (%)
+— optional; empty means every period counts the same	— ikhtiyaari; bannaan waxay ka dhigan tahay xilli kastaa qiime isku mid ah	— اختياري؛ الفراغ يعني أن لكل فترة الوزن نفسه
+Total {total}% of 100%.	Wadarta {total}% ka mid ah 100%.	الإجمالي {total}% من 100%.
+Save Calculation	Kaydi Xisaabinta	حفظ الاحتساب
+Settings could not be loaded	Dejinta lama soo rari karin	تعذّر تحميل الإعدادات
+A whole number from {min} to {max}.	Tiro dhan oo u dhaxaysa {min} ilaa {max}.	عدد صحيح من {min} إلى {max}.
+Check the highlighted settings.	Hubi dejinta la iftiimiyay.	تحقق من الإعدادات المميزة.
+Nothing changed.	Waxba isma beddelin.	لم يتغير شيء.
+Examination settings were saved.	Dejinta imtixaanka waa la kaydiyay.	تم حفظ إعدادات الامتحانات.
+School settings	Dejinta dugsiga	إعدادات المدرسة
+Settings of {v1}	Dejinta {v1}	إعدادات {v1}
+Tick “Branches may set” to let each branch’s Manager choose that setting for their branch.	Calaamadee “Laamuhu way dejin karaan” si aad ugu oggolaato maamulaha laan kasta inuu laantiisa u doorto dejintaas.	حدّد «يمكن للفروع الضبط» للسماح لمدير كل فرع باختيار هذا الإعداد لفرعه.
+You can set the settings your School Owner allows; the others come from the school.	Waad dejin kartaa dejinta milkiilaha dugsigaagu oggolaado; kuwa kale waxay ka yimaadaan dugsiga.	يمكنك ضبط الإعدادات التي يسمح بها مالك مدرستك؛ والبقية من المدرسة.
+All settings come from your school. Your School Owner has not let branches set any.	Dhammaan dejintu waxay ka timaaddaa dugsigaaga. Milkiilaha dugsigaagu uma oggolaan laamaha inay wax dejiyaan.	كل الإعدادات من مدرستك. لم يسمح مالك مدرستك للفروع بضبط أي منها.
+Branches may set	Laamuhu way dejin karaan	يمكن للفروع الضبط
+Set for your branch	Loo dejiyay laantaada	مضبوط لفرعك
+From the school (you may change it)	Dugsiga laga keenay (waad beddeli kartaa)	من المدرسة (يمكنك تغييره)
+From the school	Dugsiga laga keenay	من المدرسة
+Save Settings	Kaydi Dejinta	حفظ الإعدادات
+Grading, the final result, and how examinations are run.	Darajaynta, natiijada kama dambaysta ah, iyo sida imtixaannada loo maamulo.	التقدير والنتيجة النهائية وكيفية إدارة الامتحانات.
+How examinations are run in your branch.	Sida imtixaannada loogu maamulo laantaada.	كيفية إدارة الامتحانات في فرعك.
+The terms or semesters of each academic year, and the kinds of examinations your school holds.	Xilliyada ama simistarrada sanad dugsiyeed kasta, iyo noocyada imtixaannada dugsigaagu qabto.	فصول كل عام دراسي، وأنواع الامتحانات التي تعقدها مدرستك.
+Your school’s academic periods and examination types. They are managed by your School Owner.	Xilliyada dugsiyeed iyo noocyada imtixaanka ee dugsigaaga. Waxaa maareeya milkiilaha dugsigaaga.	الفترات الدراسية وأنواع الامتحانات في مدرستك. يديرها مالك مدرستك.
+Academic periods	Xilliyada dugsiyeed	الفترات الدراسية
+Terms or semesters. Examinations and report cards belong to a period. Periods of a year never overlap.	Xilliyo ama simistarro. Imtixaannada iyo shahaadooyinku waxay ka tirsan yihiin xilli. Xilliyada sanadku weligood isma dul galaan.	فصول دراسية. تنتمي الامتحانات والشهادات إلى فترة. لا تتداخل فترات العام أبدًا.
+Periods could not be loaded	Xilliyada lama soo rari karin	تعذّر تحميل الفترات
+Academic periods of the year, in order	Xilliyada dugsiyeed ee sanadka, si isku xigta	الفترات الدراسية للعام، بالترتيب
+No periods	Xilli ma jiro	لا توجد فترات
+Add the terms or semesters of this year, e.g. Term 1 and Term 2.	Ku dar xilliyada ama simistarrada sanadkan, tusaale Xilliga 1 iyo Xilliga 2.	أضف فصول هذا العام، مثل الفصل الأول والفصل الثاني.
+Your School Owner has not added periods for this year.	Milkiilaha dugsigaagu sanadkan xilliyo kuma darin.	لم يضف مالك مدرستك فترات لهذا العام.
+Examination types	Noocyada imtixaanka	أنواع الامتحانات
+Mid-Term, Final, Monthly Test… Only types that stop normal lessons stop the timetable on examination days.	Bartamaha xilliga, Kama dambays, Imtixaan bille ah… Noocyada joojiya casharrada caadiga ah oo keliya ayaa joojiya jadwalka maalmaha imtixaanka.	منتصف الفصل، نهائي، اختبار شهري… فقط الأنواع التي توقف الحصص العادية توقف الجدول في أيام الامتحان.
+Examination types could not be loaded	Noocyada imtixaanka lama soo rari karin	تعذّر تحميل أنواع الامتحانات
+Examination types by name	Noocyada imtixaanka magac ahaan	أنواع الامتحانات حسب الاسم
+No examination types	Nooc imtixaan ma jiro	لا توجد أنواع امتحانات
+Add the kinds of examinations your school holds, e.g. Mid-Term and Final.	Ku dar noocyada imtixaannada dugsigaagu qabto, tusaale Bartamaha iyo Kama dambays.	أضف أنواع الامتحانات التي تعقدها مدرستك، مثل منتصف الفصل والنهائي.
+Your School Owner has not added examination types yet.	Milkiilaha dugsigaagu weli ma darin noocyo imtixaan.	لم يضف مالك مدرستك أنواع امتحانات بعد.
+Continue	Sii wad	متابعة
+School default	Caadiga dugsiga	افتراضي المدرسة
+It is no longer offered for new examinations. Nothing recorded is deleted.	Hadda looma soo bandhigo imtixaannada cusub. Waxba oo la diiwaangeliyay lama tirtiro.	لم يعد متاحًا للامتحانات الجديدة. لا يُحذف شيء مسجّل.
+It is offered for examinations again (its dates must not overlap another active period).	Mar kale ayaa loo soo bandhigayaa imtixaannada (taariikhahiisu waa inaysan dul galin xilli kale oo firfircoon).	أصبح متاحًا للامتحانات مرة أخرى (يجب ألا تتداخل تواريخه مع فترة نشطة أخرى).
+It is no longer offered for new examinations. Examinations already held keep it.	Hadda looma soo bandhigo imtixaannada cusub. Imtixaannadii horey loo qabtay way haystaan.	لم يعد متاحًا للامتحانات الجديدة. تحتفظ به الامتحانات المعقودة سابقًا.
+It is offered for new examinations again.	Mar kale ayaa loo soo bandhigayaa imtixaannada cusub.	أصبح متاحًا للامتحانات الجديدة مرة أخرى.
+Generate Again	Mar kale Samee	إنشاء مرة أخرى
+Sessions, rooms, invigilators and seats of an examination, branch by branch.	Fadhiyada, qolalka, ilaaliyayaasha iyo kuraasta imtixaan, laan laan.	جلسات الامتحان وقاعاته ومراقبوه ومقاعده، فرعًا فرعًا.
+No timetable	Jadwal ma jiro	لا يوجد جدول
+Generated	La sameeyay	مُنشأ
+ by {generatedBy}	 waxaa sameeyay {generatedBy}	 بواسطة {generatedBy}
+paper	waraaq	ورقة
+could not be timetabled (see below).	lama jadwaleyn karin (eeg hoos).	تعذّرت جدولتها (انظر أدناه).
+seat	kursi	مقعد
+missing: rooms were taken by another examination at the same time.	maqan: qolalka waxaa qaatay imtixaan kale isla waqtigaas.	ناقص: شغل امتحان آخر القاعات في الوقت نفسه.
+invigilator	ilaaliye	مراقب
+missing: not enough staff free. Add them by hand or include more staff.	maqan: shaqaale ku filan oo bannaan ma jiraan. Gacanta ku dar ama ku dar shaqaale badan.	ناقص: لا يوجد موظفون متاحون بما يكفي. أضفهم يدويًا أو أدرج مزيدًا من الموظفين.
+Every paper is timetabled, every student seated and every room staffed.	Waraaq kasta waa la jadwaleeyay, arday kasta waa la fariisiyay, qol kastana shaqaale ayaa loo qoondeeyay.	جُدولت كل ورقة، وأُجلس كل طالب، وزُوّدت كل قاعة بمراقبين.
+Create an examination first; its timetable is prepared here, branch by branch.	Marka hore samee imtixaan; jadwalkiisa halkan ayaa lagu diyaariyaa, laan laan.	أنشئ امتحانًا أولًا؛ يُعدّ جدوله هنا فرعًا فرعًا.
+The timetable could not be loaded	Jadwalka lama soo rari karin	تعذّر تحميل الجدول
+No active branches	Laamo firfircoon ma jiraan	لا توجد فروع نشطة
+A timetable is prepared for a branch.	Jadwal waxaa loo diyaariyaa laan.	يُعدّ الجدول لفرع.
+Changed since it was published	Waa la beddelay tan iyo markii la daabacay	تغيّر منذ نشره
+Publish it again so the invigilators see their current duties.	Mar kale daabac si ilaaliyayaashu u arkaan hawlahooda hadda.	انشره مرة أخرى ليرى المراقبون مهامهم الحالية.
+Papers not in the timetable	Waraaqaha aan ku jirin jadwalka	أوراق ليست في الجدول
+Papers to timetable	Waraaqaha la jadwaleynayo	أوراق للجدولة
+Timetable in numbers	Jadwalka tirooyin ahaan	الجدول بالأرقام
+{days} day{v2}	{days} maalin{v2}	{days} يوم{v2}
+Papers timetabled	Waraaqaha la jadwaleeyay	الأوراق المجدولة
+Invigilations	Ilaalinta	المراقبات
+{roomsWithoutEnoughInvigilators} rooms short	{roomsWithoutEnoughInvigilators} qol ayaa ka yar	{roomsWithoutEnoughInvigilators} قاعات ناقصة
+Every room staffed	Qol kasta shaqaale ayuu leeyahay	كل قاعة لها مراقبون
+Duties PDF	Hawlaha PDF	المهام PDF
+Clear Timetable	Nadiifi Jadwalka	مسح الجدول
+Publish Again	Mar kale Daabac	النشر مرة أخرى
+Publish to Invigilators	U daabac Ilaaliyayaasha	النشر للمراقبين
+No timetable for {name} yet	Weli jadwal uma jiro {name}	لا يوجد جدول لـ {name} بعد
+Generate it: papers are placed in sessions, students seated in rooms in proportion and invigilators given to every room. You can adjust it afterwards.	Samee: waraaqaha waxaa la dhigayaa fadhiyo, ardayda qolal ayaa si isku dheeli tiran loogu fariisinayaa, qol kastana ilaaliyayaal ayaa la siinayaa. Waad hagaajin kartaa kadib.	أنشئه: تُوضع الأوراق في جلسات، ويُجلس الطلاب في القاعات بالتناسب، ويُعيَّن مراقبون لكل قاعة. يمكنك تعديله لاحقًا.
+This examination has started or is closed: its timetable can no longer be generated.	Imtixaankani wuu bilaabmay ama wuu xiran yahay: jadwalkiisa mar dambe lama samayn karo.	بدأ هذا الامتحان أو أُغلق: لم يعد ممكنًا إنشاء جدوله.
+Timetable sections	Qaybaha jadwalka	أقسام الجدول
+Invigilation duties	Hawlaha ilaalinta	مهام المراقبة
+Invigilators of each room and session	Ilaaliyayaasha qol iyo fadhi kasta	مراقبو كل قاعة وجلسة
+Needed	Loo baahan yahay	المطلوب
+Every student’s room and seat in that session, and their attendance from its day on.	Qolka iyo kursiga arday kasta ee fadhigaas, iyo imaanshahooda laga bilaabo maalintiisa.	قاعة ومقعد كل طالب في تلك الجلسة، وحضوره ابتداءً من يومها.
+Publish the {name} Timetable	Daabac Jadwalka {name}	نشر جدول {name}
+Invigilators are told their duties (when your settings say so). Later changes are shown as not published until you publish again.	Ilaaliyayaasha waxaa loo sheegayaa hawlahooda (marka dejintaadu sidaas sheegto). Isbeddellada dambe waxaa loo muujinayaa kuwo aan la daabicin ilaa aad mar kale daabacdo.	يُبلَّغ المراقبون بمهامهم (عندما تنص إعداداتك على ذلك). تُعرض التغييرات اللاحقة كغير منشورة حتى تنشر مرة أخرى.
+Clear the {name} Timetable	Nadiifi Jadwalka {name}	مسح جدول {name}
+Its sessions, seats and invigilators are removed. The examination and its papers stay.	Fadhiyadiisa, kuraastiisa iyo ilaaliyayaashiisa waa laga saarayaa. Imtixaanka iyo waraaqihiisu way sii jiraan.	تُزال جلساته ومقاعده ومراقبوه. يبقى الامتحان وأوراقه.
+Grading & Marks	Darajaynta & Dhibcaha	التقدير والدرجات
+Timetable Generation	Samaynta Jadwalka	إنشاء الجدول
+Report Card	Shahaado	الشهادة
+A scale has 2 to 20 grades.	Miisaanku wuxuu leeyahay 2 ilaa 20 daraja.	يحتوي السلّم على 2 إلى 20 تقديرًا.
+Grade: 1–10 characters.	Daraja: 1–10 xaraf.	التقدير: من 1 إلى 10 أحرف.
+To is below From.	Ilaa wuu ka hooseeyaa Laga bilaabo.	«إلى» أقل من «من».
+Check the grades.	Hubi darajooyinka.	تحقق من التقديرات.
+Each grade appears once.	Daraja kastaa hal mar ayay muuqataa.	يظهر كل تقدير مرة واحدة.
+The top grade goes up to 100.	Darajada ugu sarreysa waxay gaartaa 100.	يصل أعلى تقدير إلى 100.
+The lowest grade starts at 0.	Darajada ugu hooseysa waxay ka bilaabataa 0.	يبدأ أدنى تقدير من 0.
+Gap below {label}.	Farqi ka hooseeya {label}.	فجوة أسفل {label}.
+The grades must cover 0–100 once, without gaps or overlaps.	Darajooyinku waa inay daboolaan 0–100 hal mar, farqi iyo isdul-saar la'aan.	يجب أن تغطي التقديرات 0–100 مرة واحدة دون فجوات أو تداخل.
+At least one grade passes.	Ugu yaraan hal daraja waa inay gudubtaa.	تقدير واحد على الأقل ناجح.
+Failing grades must all be below the passing ones.	Darajooyinka dhacaa dhammaan waa inay ka hooseeyaan kuwa gudba.	يجب أن تكون تقديرات الرسوب كلها أدنى من تقديرات النجاح.
+Each weight is a whole percentage (0–100).	Miisaan kastaa waa boqolley dhan (0–100).	كل وزن نسبة مئوية صحيحة (0–100).
+The weights add up to {total}%; they must add up to 100%.	Miisaannadu waxay isku geynayaan {total}%; waa inay isku geeyaan 100%.	مجموع الأوزان {total}%؛ يجب أن يكون 100%.
+All scopes	Dhammaan baaxadaha	كل النطاقات
+School-wide	Dugsiga oo dhan	على مستوى المدرسة
+Name is required.	Magacu waa qasab.	الاسم مطلوب.
+Choose the examination type.	Dooro nooca imtixaanka.	اختر نوع الامتحان.
+The last day is before the first day.	Maalinta ugu dambeysa waxay ka horreysaa maalinta koowaad.	اليوم الأخير قبل اليوم الأول.
+Days before today are fixed. Choose {today} or later.	Maalmaha maanta ka horreeya waa go'an yihiin. Dooro {today} ama ka dambe.	الأيام قبل اليوم ثابتة. اختر {today} أو ما بعده.
+Days before today are fixed. Choose {shift} or later.	Maalmaha maanta ka horreeya waa go'an yihiin. Dooro {shift} ama ka dambe.	الأيام قبل اليوم ثابتة. اختر {shift} أو ما بعده.
+No papers	Waraaq ma jirto	لا توجد أوراق
+Choose the classes sitting it.	Dooro fasallada gelaya.	اختر الصفوف الخاضعة له.
+Add papers for {name}.	Ku dar waraaqo {name}.	أضف أوراقًا لـ {name}.
+Its first day ({startDate}) has passed: move its dates.	Maalintiisa koowaad ({startDate}) way dhaaftay: dhaqaaji taariikhihiisa.	انقضى يومه الأول ({startDate}): انقل تواريخه.
+Give 1–4 shifts.	Bixi 1–4 wareeg.	حدّد من 1 إلى 4 نوبات.
+Each shift needs a name (at most 30 characters).	Wareeg kastaa wuxuu u baahan yahay magac (ugu badnaan 30 xaraf).	تحتاج كل نوبة إلى اسم (30 حرفًا على الأكثر).
+Each shift needs a start time like 08:00.	Wareeg kastaa wuxuu u baahan yahay waqti bilow ah sida 08:00.	تحتاج كل نوبة إلى وقت بدء مثل 08:00.
+Each shift holds 1–4 sessions.	Wareeg kastaa wuxuu qaadaa 1–4 fadhi.	تضم كل نوبة من 1 إلى 4 جلسات.
+List the shifts in order of their start times.	Liis garee wareegyada sida waqtiyadooda bilowgu u kala horreeyaan.	رتّب النوبات حسب أوقات بدئها.
+Give each shift its own name.	Sii wareeg kasta magac u gaar ah.	أعطِ كل نوبة اسمًا خاصًا.
+A whole number of minutes from 0 to 180.	Tiro dhan oo daqiiqado ah oo u dhaxaysa 0 ilaa 180.	عدد صحيح من الدقائق من 0 إلى 180.
+Choose the rooms to use.	Dooro qolalka la isticmaalayo.	اختر القاعات المستخدمة.
+Seats: a whole number from 1 to 500.	Kuraas: tiro dhan oo u dhaxaysa 1 ilaa 500.	المقاعد: عدد صحيح من 1 إلى 500.
+A number from 0.	Tiro ka bilaabanta 0.	رقم من 0.
+At most {max}.	Ugu badnaan {max}.	{max} على الأكثر.
+Two decimals at most.	Ugu badnaan laba jajab tobanle.	منزلتان عشريتان على الأكثر.
+Pending	Sugaya	معلّق
+Your cash could not be loaded	Lacagtaada lama soo rari karin	تعذّر تحميل صندوقك
+Close your cash: {money} expected from {paymentsCount} payment{v3}	Xir lacagtaada: {money} ayaa la filayaa {paymentsCount} lacag-bixin{v3}	أقفل صندوقك: المتوقع {money} من {paymentsCount} دفعة{v3}
+{overdueCount} student{v2} with overdue fees	{overdueCount} arday{v2} oo leh lacago dib u dhacay	{overdueCount} طالب{v2} لديهم رسوم متأخرة
+Monthly fees of {label}: {v2}	Lacagaha bishii {label}: {v2}	الرسوم الشهرية لـ {label}: {v2}
+Your cash	Lacagtaada	صندوقك
+Since your closing of {dateTimeText}	Tan iyo xiritaankaagii {dateTimeText}	منذ إقفالك في {dateTimeText}
+All the cash you have recorded	Dhammaan lacagta aad diiwaangelisay	كل النقد الذي سجّلته
+Payments not closed	Lacag-bixinno aan la xirin	مدفوعات غير مقفلة
+{reversalsCount} reversal{v2} ({money})	{reversalsCount} celin{v2} ({money})	{reversalsCount} استرداد{v2} ({money})
+{money} recorded by you	{money} adiga ayaa diiwaangeliyay	{money} سجّلته أنت
+Cash closing today	Xiritaanka lacagta maanta	إقفال الصندوق اليوم
+Your last closing	Xiritaankaagii ugu dambeeyay	آخر إقفال لك
+Close your cash at the end of the day	Xir lacagtaada dhammaadka maalinta	أقفل صندوقك في نهاية اليوم
+Your pending tasks	Hawlahaaga sugaya	مهامك المعلّقة
+Nothing is waiting for you.	Waxba kuma sugayaan.	لا شيء بانتظارك.
+Give a reason.	Sheeg sabab.	اذكر سببًا.
+From month	Laga bilaabo bisha	من شهر
+Invoice (Preview)	Qaansheeg (Hordhac)	الفاتورة (معاينة)
+The invoice could not be loaded.	Qaansheegga lama soo rari karin.	تعذّر تحميل الفاتورة.
+Loading invoice…	Qaansheegga ayaa la soo rarayaa…	جارٍ تحميل الفاتورة…
+Download PDF	Soo deji PDF	تنزيل PDF
+Share on WhatsApp	La wadaag WhatsApp	مشاركة عبر واتساب
+Send by SMS	Ku dir SMS	إرسال برسالة نصية
+Issue invoice	Soo saar qaansheegga	إصدار الفاتورة
+Cancel invoice	Jooji qaansheegga	إلغاء الفاتورة
+Invoice status	Xaaladda qaansheegga	حالة الفاتورة
+Paid	La bixiyay	مدفوع
+Balance	Hadhaaga	الرصيد
+STUDENT INVOICE	QAANSHEEGGA ARDAYGA	فاتورة الطالب
+Invoice No.	Lambarka qaansheegga	رقم الفاتورة
+Student ID	Aqoonsiga ardayga	رقم الطالب
+Guardian	Waalidka	ولي الأمر
+Discount	Dhimis	الخصم
+Discounts	Dhimisyada	الخصومات
+Total invoice	Wadarta qaansheegga	إجمالي الفاتورة
+Previous payments	Lacag-bixinnadii hore	المدفوعات السابقة
+Remaining balance	Hadhaaga haray	الرصيد المتبقي
+No payment deadline. An invoice is not a receipt.	Waqti bixin ma jiro. Qaansheeggu ma aha rasiidh.	لا يوجد موعد نهائي للسداد. الفاتورة ليست إيصالًا.
+Cancelled:	La joojiyay:	ملغاة:
+Cancel invoice {v1}?	Ma joojinaysaa qaansheegga {v1}?	إلغاء الفاتورة {v1}؟
+The invoice is kept, marked cancelled. The fees it lists and any payments are unchanged.	Qaansheegga waa la hayaa isagoo loo calaamadiyay la joojiyay. Lacagaha uu liis gareeyo iyo lacag-bixinnada isma beddelaan.	تُحفظ الفاتورة موسومة بالإلغاء. لا تتغير الرسوم المدرجة فيها أو أي مدفوعات.
+Enter the student’s monthly fee.	Geli lacagta bishii ee ardayga.	أدخل الرسوم الشهرية للطالب.
+Adjust monthly fee · {v1}	Hagaaji lacagta bishii · {v1}	تعديل الرسوم الشهرية · {v1}
+Class fee: {money}. The original amount is kept with every fee changed.	Lacagta fasalka: {money}. Qadarka asalka ah waxaa lala hayaa lacag kasta oo la beddelay.	رسوم الصف: {money}. يُحفظ المبلغ الأصلي مع كل رسوم مُغيّرة.
+The original amount is kept with every fee changed.	Qadarka asalka ah waxaa lala hayaa lacag kasta oo la beddelay.	يُحفظ المبلغ الأصلي مع كل رسوم مُغيّرة.
+Student's monthly fee ({currency})	Lacagta bishii ee ardayga ({currency})	الرسوم الشهرية للطالب ({currency})
+Until	Ilaa	حتى
+End of the year	Dhammaadka sanadka	نهاية العام
+Also change fees of these months already charged and not paid at all	Sidoo kale beddel lacagaha bilahan horey loo dalacay ee aan gabi ahaanba la bixin	تغيير رسوم هذه الأشهر المفروضة وغير المدفوعة إطلاقًا أيضًا
+Name the charge.	Magac u bixi lacagta.	سمِّ الرسم.
+Enter the amount.	Geli qadarka.	أدخل المبلغ.
+Add a charge · {v1}	Ku dar lacag · {v1}	إضافة رسم · {v1}
+A separate obligation on the student's account, shown on invoices as another charge.	Waajib gooni ah oo ku jira akoonka ardayga, oo qaansheegyada loogu muujiyo lacag kale.	التزام منفصل في حساب الطالب، يظهر في الفواتير كرسم آخر.
+Add charge	Ku dar lacag	إضافة رسم
+Charge	Lacag	الرسم
+e.g. Uniform	tusaale Labbis	مثل الزي المدرسي
+Amount ({currency})	Qadarka ({currency})	المبلغ ({currency})
+Due date	Taariikhda bixinta	تاريخ الاستحقاق
+Empty: today.	Bannaan: maanta.	فارغ: اليوم.
+Choose the student.	Dooro ardayga.	اختر الطالب.
+Choose a discount policy.	Dooro siyaasad dhimis.	اختر سياسة خصم.
+Give a discount	Bixi dhimis	منح خصم
+Choose one of your school's discount or scholarship policies.	Dooro mid ka mid ah siyaasadaha dhimista ama deeqaha waxbarasho ee dugsigaaga.	اختر إحدى سياسات الخصم أو المنح في مدرستك.
+Give discount	Bixi dhimis	منح الخصم
+Policy	Siyaasad	السياسة
+Choose a policy	Dooro siyaasad	اختر سياسة
+No policy you may give	Siyaasad aad bixin karto ma jirto	لا توجد سياسة يمكنك منحها
+Eligibility	Xaq u lahaanshaha	الأهلية
+Until revoked	Ilaa laga noqdo	حتى الإلغاء
+Also reduce fees of those months already charged and not paid at all	Sidoo kale dhim lacagaha bilahaas horey loo dalacay ee aan gabi ahaanba la bixin	تخفيض رسوم تلك الأشهر المفروضة وغير المدفوعة إطلاقًا أيضًا
+Choose a class or a section.	Dooro fasal ama qayb.	اختر صفًا أو شعبة.
+Bulk Invoices	Qaansheegyo Badan	فواتير جماعية
+New Invoice	Qaansheeg Cusub	فاتورة جديدة
+Each student gets their own invoice and number. Making an invoice records no payment.	Arday kastaa wuxuu helayaa qaansheeg iyo lambar u gaar ah. Samaynta qaansheeggu ma diiwaangeliso lacag-bixin.	يحصل كل طالب على فاتورته ورقمها. لا يسجّل إنشاء الفاتورة أي دفعة.
+Create and issue	Samee oo soo saar	إنشاء وإصدار
+Create draft	Samee qabyo	إنشاء مسودة
+For	Loogu talagalay	لـ
+One student	Hal arday	طالب واحد
+A class or section (bulk)	Fasal ama qayb (badan)	صف أو شعبة (جماعي)
+Choose a class	Dooro fasal	اختر صفًا
+Every section	Qayb kasta	كل شعبة
+Only students who still owe something	Ardayda weli wax lagu leeyahay oo keliya	فقط الطلاب الذين ما زالوا مدينين
+Start of the year	Bilowga sanadka	بداية العام
+To month	Ilaa bisha	إلى شهر
+Up to now	Ilaa hadda	حتى الآن
+Include earlier unpaid fees	Ku dar lacagihii hore ee aan la bixin	تضمين الرسوم السابقة غير المدفوعة
+Include examination fees	Ku dar lacagaha imtixaanka	تضمين رسوم الامتحانات
+Include other charges	Ku dar lacagaha kale	تضمين الرسوم الأخرى
+Issue now (gives the number)	Hadda soo saar (wuxuu siiyaa lambarka)	الإصدار الآن (يمنح الرقم)
+Note on the invoice (optional)	Qoraal qaansheegga ku yaal (ikhtiyaari)	ملاحظة على الفاتورة (اختياري)
+Choose the section in the other branch.	Dooro qaybta laanta kale.	اختر الشعبة في الفرع الآخر.
+Move {v1} to another branch	U wareeji {v1} laan kale	نقل {v1} إلى فرع آخر
+Their whole financial account goes with them: balances carry over, payments and receipts keep the branch that received them, and future fees go to the new branch.	Akoonkooda maaliyadeed oo dhan ayaa la raacaya: hadhaaga waa la gudbinayaa, lacag-bixinnada iyo rasiidhadu waxay haysanayaan laantii qaadatay, lacagaha mustaqbalkuna waxay aadayaan laanta cusub.	ينتقل حسابه المالي بالكامل معه: تُرحّل الأرصدة، وتحتفظ المدفوعات والإيصالات بالفرع الذي استلمها، وتذهب الرسوم المستقبلية إلى الفرع الجديد.
+Move student	Wareeji ardayga	نقل الطالب
+New section	Qayb cusub	الشعبة الجديدة
+Choose a section	Dooro qayb	اختر شعبة
+Fee Management could not be loaded	Maaraynta Lacagaha lama soo rari karin	تعذّر تحميل إدارة الرسوم
+Loading fees…	Lacagaha ayaa la soo rarayaa…	جارٍ تحميل الرسوم…
+Fee Management is not switched on for your school	Maaraynta Lacagaha looma shidin dugsigaaga	إدارة الرسوم غير مفعّلة لمدرستك
+Monthly fees, payments and receipts, invoices, discounts, fee clearance, cash closing and fee reports become available once EduTrack support switches Fee Management on for your school.	Lacagaha bishii, lacag-bixinnada iyo rasiidhada, qaansheegyada, dhimisyada, oggolaanshaha lacagta, xiritaanka lacagta iyo warbixinnada lacagaha waxay diyaar noqonayaan marka taageerada EduTrack u shido Maaraynta Lacagaha dugsigaaga.	تصبح الرسوم الشهرية والمدفوعات والإيصالات والفواتير والخصومات وبراءة الذمة وإقفال الصندوق وتقارير الرسوم متاحة بعد أن يفعّل دعم EduTrack إدارة الرسوم لمدرستك.
+All sections	Dhammaan qaybaha	كل الشعب
+Search by name or Student ID…	Ku raadi magac ama aqoonsiga ardayga…	ابحث بالاسم أو رقم الطالب…
+Matching students	Ardayda ku habboon	الطلاب المطابقون
+Searching…	Waa la raadinayaa…	جارٍ البحث…
+Not enrolled	Lama qorin	غير مقيد
+Enter the amount received.	Geli qadarka la helay.	أدخل المبلغ المستلم.
+Cash only. Choose exactly which fees this payment covers.	Lacag caddaan ah oo keliya. Si sax ah u dooro lacagaha lacag-bixintani dabooleyso.	نقدًا فقط. اختر بالضبط الرسوم التي تغطيها هذه الدفعة.
+Choose another student	Dooro arday kale	اختر طالبًا آخر
+Nothing to pay	Wax la bixiyo ma jiro	لا شيء للدفع
+has no unpaid fees.	ma laha lacago aan la bixin.	ليس لديه رسوم غير مدفوعة.
+Select items to pay	Dooro waxyaabaha la bixinayo	اختر البنود للدفع
+Pay	Bixi	دفع
+Monthly fee · {period}	Lacagta bishii · {period}	الرسوم الشهرية · {period}
+Due	Waqtiga	الاستحقاق
+· Fee	· Lacag	· الرسوم

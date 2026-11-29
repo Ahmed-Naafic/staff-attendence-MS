@@ -16,7 +16,8 @@ import { formatDayTime } from '../../lib/format';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { useFeeWorkspace, useOnlineOnly } from './feeCommon';
-
+
+import { t } from '../../i18n/index.js';
 export default function CashClosingScreen({ navigation }) {
   const { api } = useSession();
   const ws = useFeeWorkspace();
@@ -59,7 +60,7 @@ export default function CashClosingScreen({ navigation }) {
       setCounted('');
       setExplanation('');
       await load();
-      setMessage({ tone: 'success', text: 'Cash closed. The server recorded your closing.' });
+      setMessage({ tone: 'success', text: t('Cash closed. The server recorded your closing.') });
     } catch (e) {
       setMessage({ tone: 'error', text: userMessage(e) });
       if (e?.code === 'EXPECTED_CHANGED') load();
@@ -70,44 +71,44 @@ export default function CashClosingScreen({ navigation }) {
 
   return (
     <Screen>
-      <ScreenHeader title="Cash Closing" onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('Cash Closing')} onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={false} onRefresh={load} />}>
-        {error ? <Notice title="Could not load your cash" message={userMessage(error)} onRetry={load} /> : null}
+        {error ? <Notice title={t('Could not load your cash')} message={userMessage(error)} onRetry={load} /> : null}
         {data ? (
           <>
             <Card style={{ gap: space(1) }}>
               <AppText variant="label" color={colors.fgSecondary}>
-                Expected cash
+               {t('Expected cash')}
               </AppText>
               <AppText variant="section" testID="expected-cash">
                 {formatMoney(expected, cur)}
               </AppText>
               <AppText variant="small" color={colors.fgSecondary}>
-                {`${data.open.paymentsCount} payment${data.open.paymentsCount === 1 ? '' : 's'}${data.open.reversalsCount ? `, ${data.open.reversalsCount} reversal${data.open.reversalsCount === 1 ? '' : 's'}` : ''}${data.open.since ? ` since ${formatDayTime(data.open.since, 'UTC')}` : ''}`}
+                {t('{paymentsCount} payment{v2}{v3}{v4}', { paymentsCount: data.open.paymentsCount, v2: data.open.paymentsCount === 1 ? '' : 's', v3: data.open.reversalsCount ? `, ${data.open.reversalsCount} reversal${data.open.reversalsCount === 1 ? '' : 's'}` : '', v4: data.open.since ? ` since ${formatDayTime(data.open.since, 'UTC')}` : '' })}
               </AppText>
             </Card>
-            {data.closedToday ? <Notice tone="info" message="You have already closed your cash today. Closing again starts a new period." /> : null}
-            <TextField testID="counted-cash" label="Cash counted" icon="calculator-outline" value={counted} onChangeText={setCounted} keyboardType="decimal-pad" error={counted && countedCents === null ? 'Enter the amount, e.g. 120.00' : null} />
+            {data.closedToday ? <Notice tone="info" message={t('You have already closed your cash today. Closing again starts a new period.')} /> : null}
+            <TextField testID="counted-cash" label={t('Cash counted')} icon="calculator-outline" value={counted} onChangeText={setCounted} keyboardType="decimal-pad" error={counted && countedCents === null ? t('Enter the amount, e.g. 120.00') : null} />
             {difference ? (
               <>
-                <Notice tone="warning" message={`${difference < 0 ? 'Shortage' : 'Surplus'} of ${formatMoney(Math.abs(difference), cur)}. Explain the difference.`} />
-                <TextField testID="closing-explanation" label="Explanation" icon="create-outline" value={explanation} onChangeText={setExplanation} />
+                <Notice tone="warning" message={t('{v1} of {formatMoney}. Explain the difference.', { v1: difference < 0 ? 'Shortage' : 'Surplus', formatMoney: formatMoney(Math.abs(difference), cur) })} />
+                <TextField testID="closing-explanation" label={t('Explanation')} icon="create-outline" value={explanation} onChangeText={setExplanation} />
               </>
             ) : null}
             {message ? <Notice tone={message.tone} message={message.text} /> : null}
-            <Button testID="close-cash" title="Close cash" icon="lock-closed-outline" loading={busy} disabled={countedCents === null || busy || (difference !== 0 && !explanation.trim())} onPress={close} />
+            <Button testID="close-cash" title={t('Close cash')} icon="lock-closed-outline" loading={busy} disabled={countedCents === null || busy || (difference !== 0 && !explanation.trim())} onPress={close} />
             <AppText variant="caption" color={colors.fgMuted}>
-              Cash closing needs a connection and is never saved on this phone to send later.
+             {t('Cash closing needs a connection and is never saved on this phone to send later.')}
             </AppText>
             {data.recent?.length ? (
               <>
                 <AppText variant="label" color={colors.fgSecondary}>
-                  Recent closings
+                 {t('Recent closings')}
                 </AppText>
                 {data.recent.map((c) => (
                   <Card key={c.id}>
-                    <AppText variant="cardTitle">{`${formatMoney(c.countedAmount ?? c.counted, cur)} counted`}</AppText>
-                    <AppText variant="small" color={colors.fgSecondary}>{`${c.closingDate ?? ''} · expected ${formatMoney(c.expectedAmount ?? c.expected, cur)}`}</AppText>
+                    <AppText variant="cardTitle">{t('{formatMoney} counted', { formatMoney: formatMoney(c.countedAmount ?? c.counted, cur) })}</AppText>
+                    <AppText variant="small" color={colors.fgSecondary}>{t('{v1} · expected {formatMoney}', { v1: c.closingDate ?? '', formatMoney: formatMoney(c.expectedAmount ?? c.expected, cur) })}</AppText>
                   </Card>
                 ))}
               </>

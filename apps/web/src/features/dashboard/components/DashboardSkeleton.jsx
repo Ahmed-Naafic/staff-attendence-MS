@@ -1,6 +1,7 @@
 import { Card, CardContent, Skeleton } from '../../../components/ui';
 import { DashboardLayout } from './DashboardLayout.jsx';
 
+import { t } from '../../../i18n/index.js';
 function CardSkeleton({ lines = 0, block }) {
   return (
     <Card>
@@ -19,7 +20,7 @@ function CardSkeleton({ lines = 0, block }) {
 export function DashboardSkeleton() {
   return (
     <div role="status" aria-busy="true">
-      <span className="sr-only">Loading dashboard</span>
+      <span className="sr-only">{t('Loading dashboard')}</span>
       <DashboardLayout
         kpis={Array.from({ length: 4 }, (_, i) => (
           <Card key={i} as="li" className="flex-row gap-3 p-4">

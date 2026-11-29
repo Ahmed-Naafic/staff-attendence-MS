@@ -1,5 +1,6 @@
 import { absentAfter, dayList, lateAfter } from '../utils/scheduleRules.js';
 
+import { t } from '../../../i18n/index.js';
 /** The shifts of one schedule version: days, hours, and when check-ins become late and absent. */
 export function ShiftList({ shifts }) {
   return (
@@ -15,7 +16,7 @@ export function ShiftList({ shifts }) {
               {s.start}–{s.end}
             </span>
             <span className="text-fg-muted">
-              Late after {lateAfter(s)} · absent if no check-in by {absentAfter(s)}
+              {t('Late after')} {lateAfter(s)} {t('· absent if no check-in by')} {absentAfter(s)}
             </span>
           </div>
         </li>

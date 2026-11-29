@@ -7,6 +7,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { render } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SessionProvider } from '../auth/SessionProvider';
+import { BrandingProvider } from '../branding/BrandingProvider';
 import { localDate } from '../lib/format';
 import RootNavigator from '../navigation/RootNavigator';
 import { ThemeProvider } from '../theme/ThemeProvider';
@@ -119,9 +120,11 @@ export function renderApp(server) {
     <SafeAreaProvider initialMetrics={metrics}>
       <ThemeProvider>
         <SessionProvider baseUrl="http://api.test" fetchImpl={server.fetch} timeoutMs={1000}>
-          <NavigationContainer>
-            <RootNavigator />
-          </NavigationContainer>
+          <BrandingProvider>
+            <NavigationContainer>
+              <RootNavigator />
+            </NavigationContainer>
+          </BrandingProvider>
         </SessionProvider>
       </ThemeProvider>
     </SafeAreaProvider>,

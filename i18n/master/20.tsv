@@ -1,0 +1,297 @@
+# English	Somali	Arabic — batch 20: timetable builder, hooks, lib, fee documents, server messages.
+Choose a period	Dooro xiisad	اختر فترة
+Period {number} ({start}–{end})	Xiisadda {number} ({start}–{end})	الفترة {number} ({start}–{end})
+The class’s teacher of the subject teaches it.	Macallinka fasalka ee maaddada ayaa dhiga.	يدرّسها معلم المادة في الصف.
+Fixed lessons	Casharrada go'an	الحصص الثابتة
+For lessons that must be at a set time, e.g. PE when the field is free. Everything else is placed by the generator.	Casharrada waa inay ahaadaan waqti go'an, tusaale jimicsiga marka garoonku bannaan yahay. Wax kasta oo kale waxaa dhiga sameeyaha.	للحصص التي يجب أن تكون في وقت محدد، مثل التربية البدنية عندما يكون الملعب متاحًا. يضع المُنشئ كل ما عداها.
+When	Goorma	متى
+No fixed lessons	Cashar go'an ma jiro	لا توجد حصص ثابتة
+Optional: the generator places every lesson by itself.	Ikhtiyaari: sameeyuhu cashar kasta isagaa dhiga.	اختياري: يضع المُنشئ كل حصة بنفسه.
+{v1}, period {period}	{v1}, xiisadda {period}	{v1}، الفترة {period}
+The class’s teacher	Macallinka fasalka	معلم الصف
+Remove this fixed lesson?	Ma ka saaraysaa casharkan go'an?	إزالة هذه الحصة الثابتة؟
+{name} in {displayName}, {v3} period {period}. The generator will place it freely.	{name} gudaha {displayName}, {v3} xiisadda {period}. Sameeyuhu si xor ah ayuu u dhigi doonaa.	{name} في {displayName}، {v3} الفترة {period}. سيضعها المُنشئ بحرية.
+Publish Timetable	Daabac Jadwalka	نشر الجدول
+Every class of {name} gets this timetable from the day you choose. Earlier days, their timetables and attendance stay as they were. All classes are published together, or none.	Fasal kasta oo {name} ah wuxuu helayaa jadwalkan laga bilaabo maalinta aad doorato. Maalmihii hore, jadwalladooda iyo imaanshahoodu sidoodii ayay ahaanayaan. Dhammaan fasallada wada daabac, ama midna.	يحصل كل صف في {name} على هذا الجدول من اليوم الذي تختاره. تبقى الأيام السابقة وجداولها وحضورها كما كانت. تُنشر كل الصفوف معًا أو لا يُنشر أي منها.
+Planned for {planDate}. Teachers’ assignments and bell times are checked again for this day.	Loo qorsheeyay {planDate}. Qoondaynta macallimiinta iyo waqtiyada gambaleelka mar kale ayaa la hubinayaa maalintan.	مخطط لـ {planDate}. يُعاد فحص تعيينات المعلمين وأوقات الجرس لهذا اليوم.
+Every period needs a lesson	Xiisad kastaa waxay u baahan tahay cashar	تحتاج كل فترة إلى حصة
+. Place the lessons left out first; publishing is refused until every period has a lesson.	. Marka hore dhig casharrada laga tagay; daabacaadda waa la diidayaa ilaa xiisad kastaa cashar yeelato.	. ضع الحصص المتروكة أولًا؛ يُرفض النشر حتى تكون لكل فترة حصة.
+lesson	cashar	حصة
+ is	 ayaa	 ما زالت
+s are	 ayaa	 ما زالت
+still left out. You can publish now and add them later in the Timetables page, or place them first.	weli laga tagay. Hadda waad daabici kartaa oo goor dambe ku dari kartaa bogga Jadwallada, ama marka hore dhig.	متروكة. يمكنك النشر الآن وإضافتها لاحقًا في صفحة الجداول، أو وضعها أولًا.
+A new draft was generated: {length} lessons placed{v2}.	Qabyo cusub ayaa la sameeyay: {length} cashar ayaa la dhigay{v2}.	أُنشئت مسودة جديدة: وُضعت {length} حصة{v2}.
+The draft could not be loaded	Qabyada lama soo rari karin	تعذّر تحميل المسودة
+Draft timetable	Jadwalka qabyada ah	جدول المسودة
+Generate a timetable	Samee jadwal	إنشاء جدول
+Planned for {planDate}; {v2}. Only you and other managers of the branch see it until it is published.	Loo qorsheeyay {planDate}; {v2}. Adiga iyo maamulayaasha kale ee laanta oo keliya ayaa arka ilaa la daabaco.	مخطط لـ {planDate}؛ {v2}. لا يراه إلا أنت ومديرو الفرع الآخرون حتى يُنشر.
+The generator places every class’s lessons with no conflicts, following the rules. Nothing changes for anyone until you publish.	Sameeyuhu wuxuu dhigaa casharrada fasal kasta isku dhac la'aan, isagoo raacaya xeerarka. Waxba isma beddelaan cidna ilaa aad daabacdo.	يضع المُنشئ حصص كل صف دون تعارض، وفق القواعد. لا يتغير شيء لأحد حتى تنشر.
+Keep locked lessons	Hay casharrada la quflay	الإبقاء على الحصص المقفلة
+Generating… this takes up to {searchSeconds} seconds.	Waa la samaynayaa… tani waxay qaadanaysaa ilaa {searchSeconds} ilbiriqsi.	جارٍ الإنشاء… يستغرق ذلك حتى {searchSeconds} ثانية.
+Choose a free period of that class.	Dooro xiisad bannaan oo fasalkaas ah.	اختر فترة حرة لذلك الصف.
+Lessons placed	Casharrada la dhigay	الحصص الموضوعة
+Left out	Laga tagay	متروكة
+See below	Eeg hoos	انظر أدناه
+Every lesson placed	Cashar kasta waa la dhigay	وُضعت كل الحصص
+Some classes have empty periods	Fasallada qaar waxay leeyihiin xiisado bannaan	بعض الصفوف لها فترات فارغة
+. Every period needs a lesson before publishing: place the lessons left out (below).	. Xiisad kastaa waxay u baahan tahay cashar ka hor daabacaadda: dhig casharrada laga tagay (hoos).	. تحتاج كل فترة إلى حصة قبل النشر: ضع الحصص المتروكة (أدناه).
+Fixed or locked lessons that could not be kept	Casharrada go'an ama la quflay ee aan la hayn karin	حصص ثابتة أو مقفلة تعذّر الإبقاء عليها
+{v1} period {period}: {message}	{v1} xiisadda {period}: {message}	{v1} الفترة {period}: {message}
+Lessons left out	Casharrada laga tagay	الحصص المتروكة
+The generator never breaks a rule to fit a lesson. Change a limit and generate again, or place one by hand: choose it, then a free period of its class.	Sameeyuhu weligiis ma jebiyo xeer si uu cashar u geliyo. Beddel xad oo mar kale samee, ama gacan ku dhig: dooro, kadib xiisad bannaan oo fasalkiisa ah.	لا يخرق المُنشئ أي قاعدة لوضع حصة. غيّر حدًا وأعد الإنشاء، أو ضعها يدويًا: اخترها ثم فترة حرة لصفها.
+Choosing a period…	Xiisad ayaa la doranayaa…	جارٍ اختيار فترة…
+Place	Dhig	وضع
+Draft views	Muuqaallada qabyada	عروض المسودة
+Master	Guud	الرئيسي
+Choose a free period of the class (dashed).	Dooro xiisad bannaan oo fasalka ah (xarriiq go'an).	اختر فترة حرة للصف (متقطعة).
+Choose another period of the same class to move it there (it swaps with the lesson there), or use the buttons below.	Dooro xiisad kale oo isla fasalka ah si aad ugu dhaqaajiso (waxay is-weydaarsanaysaa casharka halkaas ku jira), ama isticmaal badhamada hoose.	اختر فترة أخرى للصف نفسه لنقلها إليها (تتبادل مع الحصة هناك)، أو استخدم الأزرار أدناه.
+Choose a lesson to move, lock or change it.	Dooro cashar si aad u dhaqaajiso, u qufulto ama u beddesho.	اختر حصة لنقلها أو قفلها أو تغييرها.
+· {v1} period {period}	· {v1} xiisadda {period}	· {v1} الفترة {period}
+Fixed	Go'an	ثابتة
+Lock	Qufulo	قفل
+Take out	Ka saar	إخراج
+Draft timetable of {displayName}	Jadwalka qabyada ah ee {displayName}	جدول المسودة لـ {displayName}
+Each teacher’s week of this draft: Timetable Views → Teacher, with “Draft”.	Toddobaadka macallin kasta ee qabyadan: Muuqaallada Jadwalka → Macallin, oo leh “Qabyo”.	أسبوع كل معلم في هذه المسودة: عروض الجدول ← المعلم، مع «مسودة».
+Discard this draft?	Ma iska tuuraysaa qabyadan?	تجاهل هذه المسودة؟
+Its lessons are thrown away. Published timetables do not change.	Casharradeeda waa la tuurayaa. Jadwallada la daabacay isma beddelaan.	تُحذف حصصها. لا تتغير الجداول المنشورة.
+No draft to publish	Qabyo la daabaco ma jirto	لا توجد مسودة للنشر
+Generate a timetable in the step Generate & Review first. Published timetables stay as they are until you publish a new one.	Marka hore jadwal ku samee tallaabada Samee & Dib u eeg. Jadwallada la daabacay sidooda ayay ahaanayaan ilaa aad mid cusub daabacdo.	أنشئ جدولًا أولًا في خطوة «الإنشاء والمراجعة». تبقى الجداول المنشورة كما هي حتى تنشر جدولًا جديدًا.
+Publish the draft	Daabac qabyada	نشر المسودة
+Planned for {planDate}. Every class is published from the first day you choose, or none is; days before it keep their timetable.	Loo qorsheeyay {planDate}. Fasal kasta waxaa la daabacayaa laga bilaabo maalinta koowaad ee aad doorato, ama midna; maalmaha ka horreeya waxay haysanayaan jadwalkooda.	مخطط لـ {planDate}. يُنشر كل صف من أول يوم تختاره، أو لا يُنشر أي منها؛ وتحتفظ الأيام السابقة بجداولها.
+Some lessons could not be placed. Review them in Generate & Review before publishing.	Casharrada qaarkood lama dhigi karin. Dib ugu eeg Samee & Dib u eeg ka hor daabacaadda.	تعذّر وضع بعض الحصص. راجعها في «الإنشاء والمراجعة» قبل النشر.
+No periods yet	Weli xiisad ma jirto	لا توجد فترات بعد
+The lessons could not be loaded	Casharrada lama soo rari karin	تعذّر تحميل الحصص
+Add classes in the step Classes & Sections first.	Marka hore fasallo ku dar tallaabada Fasallada & Qaybaha.	أضف الصفوف أولًا في خطوة الصفوف والشعب.
+Lessons per week saved for {v1}.	Casharrada toddobaadkii waa loo kaydiyay {v1}.	تم حفظ الحصص الأسبوعية لـ {v1}.
+Lessons per week	Casharrada toddobaadkii	الحصص الأسبوعية
+Type the lessons a week of each subject. A class’s total must equal its lesson periods (school days × lesson periods a day). Each class has one list for every branch.	Qor casharrada toddobaadkii ee maaddo kasta. Wadarta fasalku waa inay la mid noqotaa xiisadihiisa (maalmaha dugsiga × xiisadaha maalintii). Fasal kastaa wuxuu leeyahay hal liis laan kasta.	اكتب الحصص الأسبوعية لكل مادة. يجب أن يساوي مجموع الصف فتراته (أيام الدراسة × الفترات اليومية). لكل صف قائمة واحدة لكل الفروع.
+Save {length} Change{v2}	Kaydi {length} Isbeddel{v2}	حفظ {length} تغيير{v2}
+All Saved	Dhammaan waa la kaydiyay	حُفظ الكل
+Lessons per week by class and subject	Casharrada toddobaadkii fasal iyo maaddo kasta	الحصص الأسبوعية حسب الصف والمادة
+Periods	Xiisadaha	الفترات
+{name}, {name2}: lessons per week	{name}, {name2}: casharrada toddobaadkii	{name}، {name2}: الحصص الأسبوعية
+Subjects…	Maaddooyinka…	المواد…
+Periods: lesson periods a week of the class’s sections in this branch, from their bell schedule and school days. Dashed cells: subject not taught in the class (type a number to add it). “Subjects…” removes subjects.	Xiisadaha: xiisadaha toddobaadkii ee qaybaha fasalka laantan, laga soo qaatay jadwalkooda gambaleelka iyo maalmaha dugsiga. Unugyada xarriiqda go'an: maaddo aan fasalka lagu dhigin (qor lambar si aad ugu darto). “Maaddooyinka…” waxay ka saartaa maaddooyinka.	الفترات: الفترات الأسبوعية لشعب الصف في هذا الفرع، من جدول الجرس وأيام الدراسة. الخلايا المتقطعة: مادة لا تُدرَّس في الصف (اكتب رقمًا لإضافتها). «المواد…» تزيل المواد.
+Choose bell schedule	Dooro jadwalka gambaleelka	اختر جدول الجرس
+Change bell times	Beddel waqtiyada gambaleelka	تغيير أوقات الجرس
+Edit lessons per week	Wax ka beddel casharrada toddobaadkii	تعديل الحصص الأسبوعية
+Assign teacher	Qoondee macallin	تعيين معلم
+The class is not in this branch’s list.	Fasalku kuma jiro liiska laantan.	الصف ليس في قائمة هذا الفرع.
+The class has no bell schedule yet: choose one first.	Fasalku weli ma laha jadwal gambaleel: marka hore mid dooro.	ليس للصف جدول جرس بعد: اختر واحدًا أولًا.
+Choose Bell Schedule	Dooro Jadwalka Gambaleelka	اختيار جدول الجرس
+The lesson periods the timetable uses. Periods a week are counted on the school days ({length} days).	Xiisadaha casharka ee jadwalku isticmaalo. Xiisadaha toddobaadkii waxaa lagu tiriyaa maalmaha dugsiga ({length} maalmood).	فترات الحصص التي يستخدمها الجدول. تُحتسب الفترات الأسبوعية على أيام الدراسة ({length} أيام).
+Use This Bell Schedule	Isticmaal Jadwalkan Gambaleelka	استخدام جدول الجرس هذا
+No active bell schedule has times. Make one in Bell Schedules first.	Jadwal gambaleel oo firfircoon oo waqtiyo leh ma jiro. Marka hore mid ku samee Jadwallada Gambaleelka.	لا يوجد جدول جرس نشط له أوقات. أنشئ واحدًا أولًا في جداول الجرس.
+{periods} lesson periods a week{v2}	{periods} xiisad toddobaadkii{v2}	{periods} فترة أسبوعيًا{v2}
+Use it for	U isticmaal	استخدامه لـ
+Only {displayName}	{displayName} oo keliya	{displayName} فقط
+Every class of {name} ({length})	Fasal kasta oo {name} ah ({length})	كل صفوف {name} ({length})
+Saved in the builder’s Rules. Published timetables do not change until you generate and publish again.	Waxaa lagu kaydiyay Xeerarka sameeyaha. Jadwallada la daabacay isma beddelaan ilaa aad mar kale samayso oo daabacdo.	محفوظ في قواعد المُنشئ. لا تتغير الجداول المنشورة حتى تنشئ وتنشر مرة أخرى.
+Could not load	Lama soo rari karin	تعذّر التحميل
+The form could not be loaded	Foomka lama soo rari karin	تعذّر تحميل النموذج
+This is a school-wide bell schedule: your School Owner changes its times. You can choose another bell schedule for the class instead.	Kani waa jadwal gambaleel dugsiga oo dhan: milkiilaha dugsigaaga ayaa beddela waqtiyadiisa. Halkii waxaad fasalka u dooran kartaa jadwal gambaleel kale.	هذا جدول جرس على مستوى المدرسة: يغيّر مالك مدرستك أوقاته. يمكنك اختيار جدول جرس آخر للصف بدلًا منه.
+Your School Owner sets the school days for {name}; branches cannot set their own this year. Ask them, or choose a bell schedule with more periods.	Milkiilaha dugsigaaga ayaa dejiya maalmaha dugsiga {name}; laamuhu sanadkan ma dejin karaan kuwooda. Weydii, ama dooro jadwal gambaleel oo xiisado badan leh.	يحدد مالك مدرستك أيام الدراسة لـ {name}؛ لا يمكن للفروع تحديد أيامها هذا العام. اسأله، أو اختر جدول جرس بفترات أكثر.
+Locked	La quflay	مقفلة
+Place here	Halkan dhig	ضع هنا
+No period	Xiisad ma jirto	لا فترة
+{v1} period {number}: {v3}	{v1} xiisadda {number}: {v3}	{v1} الفترة {number}: {v3}
+Timetable of {name}	Jadwalka {name}	جدول {name}
+Master timetable, {v1}	Jadwalka guud, {v1}	الجدول الرئيسي، {v1}
+{displayName}, {v2} period {n}: {v4}	{displayName}, {v2} xiisadda {n}: {v4}	{displayName}، {v2} الفترة {n}: {v4}
+Generate the whole branch’s timetable at once: every class, every teacher, no clashes. Work through the tabs from left to right; nothing changes for anyone until you publish.	Samee jadwalka laanta oo dhan hal mar: fasal kasta, macallin kasta, isku dhac la'aan. Ka shaqee tab-yada bidix ilaa midig; waxba isma beddelaan cidna ilaa aad daabacdo.	أنشئ جدول الفرع كاملًا دفعة واحدة: كل صف، كل معلم، بلا تعارض. اعمل عبر التبويبات بالترتيب؛ لا يتغير شيء لأحد حتى تنشر.
+What to build	Waxa la dhisayo	ما يُبنى
+Plan for	Qorshee	التخطيط لـ
+Bell times, teaching and other timetables of this day are used. Default: tomorrow.	Waqtiyada gambaleelka, waxbaridda iyo jadwallada kale ee maalintan ayaa la isticmaalaa. Caadi: berri.	تُستخدم أوقات الجرس والتدريس والجداول الأخرى لهذا اليوم. الافتراضي: غدًا.
+The timetable belongs to an academic year and its classes.	Jadwalku wuxuu ka tirsan yahay sanad dugsiyeed iyo fasalladiisa.	ينتمي الجدول إلى عام دراسي وصفوفه.
+Its timetables are kept as they are.	Jadwalladiisa sidooda ayaa loo hayaa.	تُحفظ جداوله كما هي.
+The builder could not be loaded	Sameeyaha lama soo rari karin	تعذّر تحميل المُنشئ
+Timetable builder steps	Tallaabooyinka sameeyaha jadwalka	خطوات مُنشئ الجدول
+1. Readiness{v1}	1. Diyaargarowga{v1}	1. الجاهزية{v1}
+4. Fixed lessons{v1}	4. Casharrada go'an{v1}	4. الحصص الثابتة{v1}
+5. Draft & publish{v1}	5. Qabyo & daabac{v1}	5. المسودة والنشر{v1}
+To do	La sameeyo	للتنفيذ
+Everything needed to build a timetable, from start to finish. Work through the steps from left to right; each tab shows where it stands.	Wax kasta oo loo baahan yahay si jadwal loo dhiso, bilow ilaa dhammaad. Ka shaqee tallaabooyinka bidix ilaa midig; tab kastaa wuxuu muujiyaa meesha uu marayo.	كل ما يلزم لبناء جدول من البداية إلى النهاية. اعمل عبر الخطوات بالترتيب؛ يُظهر كل تبويب حالته.
+Year and branch	Sanadka iyo laanta	العام والفرع
+Every step works on this year.	Tallaabo kastaa waxay ka shaqaysaa sanadkan.	تعمل كل خطوة على هذا العام.
+The branch whose timetable you build.	Laanta aad jadwalkeeda dhisayso.	الفرع الذي تبني جدوله.
+Timetable steps	Tallaabooyinka jadwalka	خطوات الجدول
+Step {number} of {length}	Tallaabada {number} ka mid ah {length}	الخطوة {number} من {length}
+Who:	Cidda:	من:
+Next: {label}	Xiga: {label}	التالي: {label}
+The file could not be downloaded.	Faylka lama soo dejin karin.	تعذّر تنزيل الملف.
+The class, teacher and master timetables, as published or as the draft being prepared.	Jadwallada fasalka, macallinka iyo guud, sida la daabacay ama sida qabyada la diyaarinayo.	جداول الصف والمعلم والرئيسي، كما نُشرت أو كمسودة قيد الإعداد.
+Draft (not published)	Qabyo (lama daabicin)	مسودة (غير منشورة)
+There is no draft right now	Hadda qabyo ma jirto	لا توجد مسودة الآن
+Show the published timetable	Muuji jadwalka la daabacay	عرض الجدول المنشور
+A draft is made in the Timetable Builder (Generate) and is gone once it is published or discarded.	Qabyada waxaa lagu sameeyaa Sameeyaha Jadwalka (Samee) wayna baaba'daa marka la daabaco ama la iska tuuro.	تُنشأ المسودة في مُنشئ الجدول (إنشاء) وتختفي بعد نشرها أو تجاهلها.
+Draft planned for {date} — not published.	Qabyo loo qorsheeyay {date} — lama daabicin.	مسودة مخططة لـ {date} — غير منشورة.
+In effect on {date}.	Dhaqan gal {date}.	ساري في {date}.
+ Bell schedule: {name}.	 Jadwalka gambaleelka: {name}.	 جدول الجرس: {name}.
+ {total} lesson{v2} a week.	 {total} cashar{v2} toddobaadkii.	 {total} حصة{v2} أسبوعيًا.
+ {length} classes, {length2} teachers.	 {length} fasal, {length2} macallin.	 {length} صف، {length2} معلم.
+A new timetable starts on {date}	Jadwal cusub ayaa bilaabmaya {date}	يبدأ جدول جديد في {date}
+Some classes have no timetable on this day	Fasallada qaar ma laha jadwal maalintan	بعض الصفوف ليس لها جدول في هذا اليوم
+No timetable on {date}	Jadwal ma jiro {date}	لا يوجد جدول في {date}
+Show {date}	Muuji {date}	عرض {date}
+This is the timetable in effect on {date}. The new one applies from {date2}.	Kani waa jadwalka dhaqan galka ah {date}. Kan cusub wuxuu dhaqan galayaa {date2}.	هذا الجدول الساري في {date}. يسري الجديد من {date2}.
+The published timetable starts on {date}. Days before it keep the timetable they had.	Jadwalka la daabacay wuxuu bilaabmayaa {date}. Maalmaha ka horreeya waxay haysanayaan jadwalkii ay lahaayeen.	يبدأ الجدول المنشور في {date}. تحتفظ الأيام السابقة بجداولها.
+This published timetable no longer fits the school week	Jadwalkan la daabacay hadda kuma habboona toddobaadka dugsiga	لم يعد هذا الجدول المنشور مناسبًا لأسبوع الدراسة
+Open Timetable Builder	Fur Sameeyaha Jadwalka	فتح مُنشئ الجدول
+{empty} empty period{v2} in {v3}. 	{empty} xiisad{v2} bannaan gudaha {v3}. 	{empty} فترة{v2} فارغة في {v3}.
+{offDay} lesson{v2} on {v3}, which {v4} no longer a school day, and {v5} not shown. 	{offDay} cashar{v2} {v3}, oo {v4} hadda maalin dugsi, {v5} lama muujiyo. 	{offDay} حصة{v2} في {v3}، الذي {v4} لم يعد يوم دراسة، و{v5} لا تُعرض.
+A new timetable starts on {date}; until then this one applies.	Jadwal cusub ayaa bilaabmaya {date}; ilaa markaas kan ayaa dhaqan gal ah.	يبدأ جدول جديد في {date}؛ وحتى ذلك الحين يسري هذا.
+It was published before the school days, bell times or lessons per week changed. Generate and publish a new timetable in the Timetable Builder.	Waxaa la daabacay ka hor intaanay isbeddelin maalmaha dugsiga, waqtiyada gambaleelka ama casharrada toddobaadkii. Samee oo daabac jadwal cusub Sameeyaha Jadwalka.	نُشر قبل تغيّر أيام الدراسة أو أوقات الجرس أو الحصص الأسبوعية. أنشئ جدولًا جديدًا وانشره في مُنشئ الجدول.
+in the draft	qabyada	في المسودة
+on this day	maalintan	في هذا اليوم
+. Generate and publish one in the Timetable Builder.	. Mid ku samee oo daabac Sameeyaha Jadwalka.	. أنشئ واحدًا وانشره في مُنشئ الجدول.
+Open Subjects	Fur Maaddooyinka	فتح المواد
+Open Teaching	Fur Waxbaridda	فتح التدريس
+Open Bell Schedules	Fur Jadwallada Gambaleelka	فتح جداول الجرس
+Open Academic Calendar	Fur Jadwalka Sanad Dugsiyeedka	فتح التقويم الدراسي
+Open Academic Years	Fur Sannadaha Dugsiyeed	فتح الأعوام الدراسية
+Open Classes	Fur Fasallada	فتح الصفوف
+Open Timetables	Fur Jadwallada	فتح الجداول
+Open Rules	Fur Xeerarka	فتح القواعد
+Open Teachers	Fur Macallimiinta	فتح المعلمين
+Open Fixed lessons	Fur Casharrada go'an	فتح الحصص الثابتة
+Edit {name}’s lessons per week	Wax ka beddel casharrada toddobaadkii ee {name}	تعديل الحصص الأسبوعية لـ {name}
+Add school days	Ku dar maalmo dugsi	إضافة أيام دراسة
+Add bell periods	Ku dar xiisado gambaleel	إضافة فترات جرس
+Shorten the bell schedule	Gaabi jadwalka gambaleelka	تقصير جدول الجرس
+Times like 08:00.	Waqtiyo sida 08:00.	أوقات مثل 08:00.
+Lessons per week: a whole number from 1 to 40.	Casharrada toddobaadkii: tiro dhan oo u dhaxaysa 1 ilaa 40.	الحصص الأسبوعية: عدد صحيح من 1 إلى 40.
+Calendar	Jadwalka sanadka	التقويم
+Create the academic year and make it current. Everything below belongs to it.	Samee sanad dugsiyeedka oo ka dhig kan socda. Wax kasta oo hoose ayaa ka tirsan.	أنشئ العام الدراسي واجعله حاليًا. كل ما يلي ينتمي إليه.
+School Days	Maalmaha Dugsiga	أيام الدراسة
+Choose the days students come (e.g. Sat–Wed), and add holidays and closures.	Dooro maalmaha ardaydu yimaadaan (tusaale Sabti–Arbaco), oo ku dar fasaxyada iyo xiritaannada.	اختر الأيام التي يحضر فيها الطلاب (مثل السبت–الأربعاء)، وأضف العطل والإغلاقات.
+School Owner; a Manager for their branch when allowed	Milkiilaha dugsiga; maamule laantiisa marka la oggolaado	مالك المدرسة؛ والمدير لفرعه عند السماح
+Periods & Times	Xiisadaha & Waqtiyada	الفترات والأوقات
+Make a bell schedule: the lesson periods and breaks of a school day, with their times.	Samee jadwal gambaleel: xiisadaha casharka iyo nasashada maalin dugsi, iyo waqtiyadooda.	أنشئ جدول جرس: فترات الحصص والاستراحات في اليوم الدراسي، مع أوقاتها.
+Manager for their branch; School Owner for the whole school	Maamule laantiisa; milkiilaha dugsiga dugsiga oo dhan	المدير لفرعه؛ ومالك المدرسة للمدرسة كاملة
+Curriculum	Manhajka	المنهج
+Add the subjects taught in the school (Maths, English…).	Ku dar maaddooyinka dugsiga lagu dhigo (Xisaab, Ingiriisi…).	أضف المواد التي تُدرَّس في المدرسة (الرياضيات، الإنجليزية…).
+Classes & Sections	Fasallada & Qaybaha	الصفوف والشعب
+Add the classes (Grade 7) and their sections in this branch (7A, 7B).	Ku dar fasallada (Fasalka 7) iyo qaybahooda laantan (7A, 7B).	أضف الصفوف (الصف السابع) وشعبها في هذا الفرع (7A، 7B).
+School Owner (classes); Manager (their branch’s sections)	Milkiilaha dugsiga (fasallada); maamule (qaybaha laantiisa)	مالك المدرسة (الصفوف)؛ المدير (شعب فرعه)
+Lessons per Week	Casharrada Toddobaadkii	الحصص الأسبوعية
+Type each class’s lessons a week per subject. A class’s total must equal its lesson periods.	Qor casharrada toddobaadkii ee fasal kasta maaddo kasta. Wadarta fasalku waa inay la mid noqotaa xiisadihiisa.	اكتب الحصص الأسبوعية لكل صف لكل مادة. يجب أن يساوي مجموع الصف فتراته.
+School Owner and Managers (one list for the class in every branch)	Milkiilaha dugsiga iyo maamulayaasha (hal liis fasalka laan kasta)	مالك المدرسة والمديرون (قائمة واحدة للصف في كل الفروع)
+The teachers who can be given subjects: staff with a teacher job title. Register a teacher here if one is missing.	Macallimiinta la siin karo maaddooyin: shaqaalaha leh magaca shaqada macallin. Halkan ku diiwaangeli macallin haddii mid maqan yahay.	المعلمون الذين يمكن منحهم مواد: الموظفون ذوو المسمى التدريسي. سجّل معلمًا هنا إن كان أحدهم ناقصًا.
+Manager for their branch	Maamule laantiisa	المدير لفرعه
+Assign Teachers	Qoondee Macallimiinta	تعيين المعلمين
+Choose a teacher for every subject of every section.	Dooro macallin maaddo kasta oo qayb kasta ah.	اختر معلمًا لكل مادة في كل شعبة.
+Manager for their staff; School Owner for any staff	Maamule shaqaalihiisa; milkiilaha dugsiga shaqaale kasta	المدير لموظفيه؛ ومالك المدرسة لأي موظف
+Teacher Limits	Xadka Macallimiinta	حدود المعلمين
+Optional: most lessons a teacher teaches a day or week, and times they cannot teach.	Ikhtiyaari: casharrada ugu badan ee macallin dhigo maalintii ama toddobaadkii, iyo waqtiyada uusan wax dhigi karin.	اختياري: أقصى حصص يدرّسها المعلم يوميًا أو أسبوعيًا، والأوقات التي لا يستطيع التدريس فيها.
+Manager for their staff; School Owner for any	Maamule shaqaalihiisa; milkiilaha dugsiga mid kasta	المدير لموظفيه؛ ومالك المدرسة لأي منهم
+Build	Dhis	البناء
+How the timetable is generated, and which bell schedule each class uses.	Sida jadwalka loo sameeyo, iyo jadwalka gambaleelka fasal kastaa isticmaalo.	كيفية إنشاء الجدول، وجدول الجرس الذي يستخدمه كل صف.
+Manager for their branch; School Owner for any branch	Maamule laantiisa; milkiilaha dugsiga laan kasta	المدير لفرعه؛ ومالك المدرسة لأي فرع
+Fixed Lessons	Casharrada Go'an	الحصص الثابتة
+Optional: lessons that must be at an exact day and period.	Ikhtiyaari: casharrada waa inay ahaadaan maalin iyo xiisad sax ah.	اختياري: حصص يجب أن تكون في يوم وفترة محددين.
+Readiness	Diyaargarowga	الجاهزية
+Everything checked before generating. Fix each item with its buttons.	Wax kasta waa la hubiyaa ka hor samaynta. Ku hagaaji shay kasta badhamadiisa.	يُفحص كل شيء قبل الإنشاء. أصلح كل بند بأزراره.
+Generate & Review	Samee & Dib u eeg	الإنشاء والمراجعة
+Generate the draft, then review it: move, lock or reassign lessons. Nobody else sees it yet.	Samee qabyada, kadib dib u eeg: dhaqaaji, qufulo ama dib u qoondee casharrada. Cid kale weli ma arkaan.	أنشئ المسودة ثم راجعها: انقل الحصص أو اقفلها أو أعد تعيينها. لا يراها أحد آخر بعد.
+Publish the draft from a first day: every class at once, or none.	Daabac qabyada laga bilaabo maalin koowaad: fasal kasta hal mar, ama midna.	انشر المسودة من يوم أول: كل الصفوف دفعة واحدة، أو لا شيء.
+View & Print	Eeg & Daabac	العرض والطباعة
+Class, teacher and master timetables for any date; Excel and PDF.	Jadwallada fasalka, macallinka iyo guud ee taariikh kasta; Excel iyo PDF.	جداول الصف والمعلم والرئيسي لأي تاريخ؛ Excel وPDF.
+School Owner and Manager	Milkiilaha dugsiga iyo maamulaha	مالك المدرسة والمدير
+This item no longer exists, or is not part of your school.	Shaygan hadda ma jiro, ama kama mid aha dugsigaaga.	لم يعد هذا العنصر موجودًا، أو ليس جزءًا من مدرستك.
+The change could not be saved. Try again.	Isbeddelka lama kaydin karin. Isku day mar kale.	تعذّر حفظ التغيير. حاول مرة أخرى.
+Something went wrong. Try again later.	Wax ayaa khaldamay. Isku day mar dambe.	حدث خطأ ما. حاول لاحقًا.
+The server could not be reached. Check your connection and try again.	Server-ka lama gaari karin. Hubi xiriirkaaga oo isku day mar kale.	تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.
+The download was interrupted before the file was complete. Try again.	Soo dejintu way go'day ka hor inta faylku dhammaystirmin. Isku day mar kale.	انقطع التنزيل قبل اكتمال الملف. حاول مرة أخرى.
+Text {x}	Qoraal {x}	نص {x}
+Receipt {number}	Rasiidhka {number}	الإيصال {number}
+PAYMENT RECEIPT	RASIIDHKA LACAG-BIXINTA	إيصال دفع
+Balance still owed	Hadhaaga weli lagu leeyahay	الرصيد المستحق المتبقي
+Note: {note}	Qoraal: {note}	ملاحظة: {note}
+Received by: {name}	Waxaa helay: {name}	استلمها: {name}
+Payment reversed: {reason}	Lacag-bixinta waa la celiyay: {reason}	تم استرداد الدفعة: {reason}
+Copy printed {time} UTC	Nuqul la daabacay {time} UTC	نسخة مطبوعة {time} UTC
+Status: {status}	Xaaladda: {status}	الحالة: {status}
+This invoice has no payment deadline. An invoice is not a receipt: payments are confirmed by receipts.	Qaansheeggani ma laha waqti bixin. Qaansheeggu ma aha rasiidh: lacag-bixinnada waxaa xaqiijiya rasiidhada.	لا موعد نهائي لسداد هذه الفاتورة. الفاتورة ليست إيصالًا: تُؤكَّد المدفوعات بالإيصالات.
+CANCELLED	LA JOOJIYAY	ملغاة
+Invoice {number}	Qaansheegga {number}	الفاتورة {number}
+Invoices ({count})	Qaansheegyada ({count})	الفواتير ({count})
+{from} to {to}	{from} ilaa {to}	{from} إلى {to}
+EduTrack · generated {stamp} UTC	EduTrack · la sameeyay {stamp} UTC	EduTrack · أُنشئ {stamp} UTC
+Page {page} of {count}	Bogga {page} ee {count}	الصفحة {page} من {count}
+No records match these filters.	Diiwaanno ku habboon shaandhooyinkan ma jiraan.	لا توجد سجلات تطابق هذه المرشحات.
+rates in %	heerarka %	النسب بـ %
+No branch is assigned to your account.	Laan looma qoondeyn akoonkaaga.	لم يُعيَّن فرع لحسابك.
+A file name of at most 120 characters.	Magac fayl oo ugu badnaan 120 xaraf ah.	اسم ملف من 120 حرفًا على الأكثر.
+Allowed: {allowedText}.	La oggol yahay: {allowedText}.	المسموح: {allowedText}.
+The file type is not valid.	Nooca faylku sax ma aha.	نوع الملف غير صالح.
+The file type does not match its name (.{ext}).	Nooca faylku kuma habboona magaciisa (.{ext}).	نوع الملف لا يطابق اسمه (.{ext}).
+The file location is not valid.	Goobta faylku sax ma aha.	موقع الملف غير صالح.
+File storage is not set up yet. Ask EduTrack support to connect it.	Kaydinta faylasha weli lama dejin. Weydii taageerada EduTrack inay xiraan.	تخزين الملفات غير مُعدّ بعد. اطلب من دعم EduTrack ربطه.
+File storage refused the connection. Ask EduTrack support to check it.	Kaydinta faylasha way diiday xiriirka. Weydii taageerada EduTrack inay hubiyaan.	رفض تخزين الملفات الاتصال. اطلب من دعم EduTrack فحصه.
+The stored file could not be found.	Faylka la kaydiyay lama helin.	تعذّر العثور على الملف المخزّن.
+A file is already stored at this location.	Fayl ayaa horey loogu kaydiyay goobtan.	يوجد ملف مخزّن بالفعل في هذا الموقع.
+File storage did not answer ({operation}). Try again in a moment.	Kaydinta faylasha ma jawaabin ({operation}). Isku day mar kale wax yar kadib.	لم يستجب تخزين الملفات ({operation}). حاول مرة أخرى بعد لحظة.
+File storage did not answer. Try again in a moment.	Kaydinta faylasha ma jawaabin. Isku day mar kale wax yar kadib.	لم يستجب تخزين الملفات. حاول مرة أخرى بعد لحظة.
+File storage is not ready (its storage area is missing). Ask EduTrack support to check it.	Kaydinta faylasha diyaar ma aha (meesha kaydkeedu way maqan tahay). Weydii taageerada EduTrack inay hubiyaan.	تخزين الملفات غير جاهز (مساحة التخزين مفقودة). اطلب من دعم EduTrack فحصه.
+File storage is not safe to use (its storage area is public). Ask EduTrack support to make it private.	Kaydinta faylasha ma ammaana in la isticmaalo (meesha kaydkeedu waa dadweyne). Weydii taageerada EduTrack inay ka dhigaan gaar.	تخزين الملفات غير آمن للاستخدام (مساحة التخزين عامة). اطلب من دعم EduTrack جعلها خاصة.
+The file is no longer in storage.	Faylku hadda kuma jiro kaydka.	لم يعد الملف في التخزين.
+The file is too large.	Faylku aad buu u weyn yahay.	الملف كبير جدًا.
+Invalid link lifetime.	Muddada xiriirku sax ma aha.	مدة صلاحية الرابط غير صالحة.
+The file content does not match its type.	Waxa faylka ku jira kuma habboona noociisa.	محتوى الملف لا يطابق نوعه.
+"{name}" must be given once.	"{name}" waa in hal mar la bixiyaa.	يجب إعطاء «{name}» مرة واحدة.
+"{name}" must be text.	"{name}" waa inuu noqdaa qoraal.	يجب أن يكون «{name}» نصًا.
+"{name}" must be at most {max} characters.	"{name}" waa inuu ahaadaa ugu badnaan {max} xaraf.	يجب ألا يتجاوز «{name}» {max} حرفًا.
+"{name}" is required.	"{name}" waa qasab.	«{name}» مطلوب.
+"{name}" must be a whole number.	"{name}" waa inuu noqdaa tiro dhan.	يجب أن يكون «{name}» عددًا صحيحًا.
+"{name}" must be between {min} and {max}.	"{name}" waa inuu u dhaxeeyaa {min} iyo {max}.	يجب أن يكون «{name}» بين {min} و{max}.
+"{name}" must be an ISO date-time.	"{name}" waa inuu noqdaa taariikh-waqti ISO ah.	يجب أن يكون «{name}» تاريخًا ووقتًا بصيغة ISO.
+"{name}" must be a date (YYYY-MM-DD).	"{name}" waa inuu noqdaa taariikh (YYYY-MM-DD).	يجب أن يكون «{name}» تاريخًا (YYYY-MM-DD).
+Send a JSON object.	Dir shay JSON ah.	أرسل كائن JSON.
+Calendar entry not found.	Gelinta jadwalka sanadka lama helin.	لم يُعثر على إدخال التقويم.
+Academic year not found.	Sanad dugsiyeedka lama helin.	لم يُعثر على العام الدراسي.
+Branch not found.	Laanta lama helin.	لم يُعثر على الفرع.
+School days change not found.	Isbeddelka maalmaha dugsiga lama helin.	لم يُعثر على تغيير أيام الدراسة.
+Holiday not found.	Fasaxa lama helin.	لم يُعثر على العطلة.
+{name} is closed. Its calendar is kept as it is and cannot be changed.	{name} waa xiran yahay. Jadwalkiisa sanadka sidiisa ayaa loo hayaa lamana beddeli karo.	{name} مغلق. يُحفظ تقويمه كما هو ولا يمكن تغييره.
+School days were changed for this date at the same time. Reload and try again.	Maalmaha dugsiga waa la beddelay taariikhdan isla waqtigaas. Dib u soo rar oo isku day mar kale.	تغيّرت أيام الدراسة لهذا التاريخ في الوقت نفسه. أعد التحميل وحاول مرة أخرى.
+Your School Owner has not allowed branches to set their own school days in {name}. Your branch follows the school's days.	Milkiilaha dugsigaagu uma oggolaan laamaha inay dejiyaan maalmahooda dugsiga {name}. Laantaadu waxay raacdaa maalmaha dugsiga.	لم يسمح مالك مدرستك للفروع بتحديد أيام دراستها في {name}. يتبع فرعك أيام المدرسة.
+These school days have applied since {from}. Set new days from a later date instead.	Maalmahan dugsigu waxay dhaqan gal ahaayeen tan iyo {from}. Halkii deji maalmo cusub taariikh dambe.	تسري أيام الدراسة هذه منذ {from}. حدّد أيامًا جديدة من تاريخ لاحق بدلًا من ذلك.
+{name} was cancelled; there is nothing to reopen.	{name} waa la joojiyay; wax dib loo furo ma jiro.	أُلغي {name}؛ لا يوجد ما يُعاد فتحه.
+{name} does not allow branches to reopen. The School Owner can allow it.	{name} uma oggolaanayo laamaha inay dib u furaan. Milkiilaha dugsiga ayaa oggolaan kara.	لا يسمح {name} للفروع بإعادة الفتح. يمكن لمالك المدرسة السماح بذلك.
+This entry was cancelled. Add a new one instead.	Gelintan waa la joojiyay. Halkii mid cusub ku dar.	أُلغي هذا الإدخال. أضف إدخالًا جديدًا بدلًا منه.
+This entry ended on {end}. Past calendar days are kept as they are.	Gelintani waxay dhammaatay {end}. Maalmaha jadwalka ee dhaafay sidooda ayaa loo hayaa.	انتهى هذا الإدخال في {end}. تُحفظ أيام التقويم الماضية كما هي.
+Send at least one of: name, note, startDate, endDate, allowBranchReopening, timetableDay.	Dir ugu yaraan mid ka mid ah: name, note, startDate, endDate, allowBranchReopening, timetableDay.	أرسل واحدًا على الأقل من: name وnote وstartDate وendDate وallowBranchReopening وtimetableDay.
+{label} is required as a date (YYYY-MM-DD).	{label} waxaa loo baahan yahay taariikh ahaan (YYYY-MM-DD).	{label} مطلوب كتاريخ (YYYY-MM-DD).
+School days must be MON, TUE, WED, THU, FRI, SAT or SUN.	Maalmaha dugsigu waa inay noqdaan MON, TUE, WED, THU, FRI, SAT ama SUN.	يجب أن تكون أيام الدراسة MON أو TUE أو WED أو THU أو FRI أو SAT أو SUN.
+Each day can be chosen once.	Maalin kasta hal mar ayaa la dooran karaa.	يمكن اختيار كل يوم مرة واحدة.
+Must be true or false.	Waa inuu noqdaa true ama false.	يجب أن يكون true أو false.
+Leave the days out when following the school’s days.	Ka tag maalmaha marka la raacayo maalmaha dugsiga.	اترك الأيام عند اتباع أيام المدرسة.
+Name must be text.	Magacu waa inuu noqdaa qoraal.	يجب أن يكون الاسم نصًا.
+Name cannot contain control characters.	Magacu ma yeelan karo xarfo kontorool.	لا يمكن أن يحتوي الاسم على أحرف تحكم.
+Note must be text.	Qoraalku waa inuu noqdaa qoraal.	يجب أن تكون الملاحظة نصًا.
+Note cannot contain control characters.	Qoraalku ma yeelan karo xarfo kontorool.	لا يمكن أن تحتوي الملاحظة على أحرف تحكم.
+Choose {label}.	Dooro {label}.	اختر {label}.
+Choose the weekday whose timetable the day follows (MON … SUN).	Dooro maalinta toddobaadka ee jadwalkeeda maalintu raacayso (MON … SUN).	اختر يوم الأسبوع الذي يتبع اليوم جدوله (MON … SUN).
+End date cannot be before the start date.	Taariikhda dhammaadku kama horrayn karto taariikhda bilowga.	لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء.
+A school holiday applies to every branch; leave the branch out.	Fasaxa dugsigu wuxuu khuseeyaa laan kasta; ka tag laanta.	تنطبق عطلة المدرسة على كل الفروع؛ اترك الفرع.
+Only an extra school day follows a weekday’s timetable.	Maalin dugsi oo dheeraad ah oo keliya ayaa raacda jadwalka maalin toddobaad.	فقط يوم الدراسة الإضافي يتبع جدول يوم من الأسبوع.
+Only a reopening names a holiday.	Dib u furitaan oo keliya ayaa magacaaba fasax.	فقط إعادة الفتح تسمّي عطلة.
+Only a school holiday can allow branches to reopen.	Fasax dugsi oo keliya ayaa u oggolaan kara laamaha inay dib u furaan.	فقط عطلة المدرسة يمكن أن تسمح للفروع بإعادة الفتح.
+"from" must be a date (YYYY-MM-DD).	"from" waa inuu noqdaa taariikh (YYYY-MM-DD).	يجب أن يكون «from» تاريخًا (YYYY-MM-DD).
+"to" must be a date (YYYY-MM-DD).	"to" waa inuu noqdaa taariikh (YYYY-MM-DD).	يجب أن يكون «to» تاريخًا (YYYY-MM-DD).
+"to" cannot be before "from".	"to" kama horrayn karo "from".	لا يمكن أن يكون «to» قبل «from».
+Ask for at most {MAX_RANGE_DAYS} days at a time.	Weydii ugu badnaan {MAX_RANGE_DAYS} maalmood hal mar.	اطلب {MAX_RANGE_DAYS} يومًا على الأكثر في المرة.
+Your branch is decided by your account and cannot be set.	Laantaada waxaa go'aamiya akoonkaaga lamana dejin karo.	يُحدَّد فرعك بحسابك ولا يمكن ضبطه.
+Send at least one of: name, startDate, endDate.	Dir ugu yaraan mid ka mid ah: name, startDate, endDate.	أرسل واحدًا على الأقل من: name وstartDate وendDate.
+"closeCurrent" must be true or false.	"closeCurrent" waa inuu noqdaa true ama false.	يجب أن يكون «closeCurrent» true أو false.
+"academicYear" must be an id or "current".	"academicYear" waa inuu noqdaa id ama "current".	يجب أن يكون «academicYear» معرّفًا أو «current».
+Your school has no current academic year.	Dugsigaagu ma laha sanad dugsiyeed socda.	لا يوجد عام دراسي حالي لمدرستك.
+{name} has not started yet (it starts on {start}).	{name} weli ma bilaabmin (wuxuu bilaabmayaa {start}).	لم يبدأ {name} بعد (يبدأ في {start}).
+An academic year with this name already exists in your school. Choose another name.	Sanad dugsiyeed magacan leh ayaa horey uga jira dugsigaaga. Dooro magac kale.	يوجد عام دراسي بهذا الاسم في مدرستك. اختر اسمًا آخر.
+This academic year is closed. Closed years are kept as they are and cannot be changed.	Sanad dugsiyeedkan waa xiran yahay. Sannadaha xiran sidooda ayaa loo hayaa lamana beddeli karo.	هذا العام الدراسي مغلق. تُحفظ الأعوام المغلقة كما هي ولا يمكن تغييرها.
+Your school already has a current academic year.	Dugsigaagu horey ayuu u lahaa sanad dugsiyeed socda.	لمدرستك عام دراسي حالي بالفعل.
+{name} starts before {name}, which is {state}. Academic years are started in date order.	{name} wuxuu bilaabmayaa ka hor {name}, oo ah {state}. Sannadaha dugsiyeed waxaa loo bilaabaa sida taariikhdu u kala horreyso.	يبدأ {name} قبل {name}، وهو {state}. تبدأ الأعوام الدراسية بترتيب التاريخ.
+{name} is your school's current academic year. Starting {name} closes it; confirm to continue.	{name} waa sanad dugsiyeedka hadda ee dugsigaaga. Bilaabidda {name} waa xiraysaa; xaqiiji si aad u sii wado.	{name} هو العام الدراسي الحالي لمدرستك. بدء {name} يغلقه؛ أكّد للمتابعة.
+{name} has a calendar (school days or calendar entries). A year with a calendar is kept; it cannot be deleted.	{name} wuxuu leeyahay jadwal sanadeed (maalmo dugsi ama gelinno jadwal). Sanad jadwal leh waa la hayaa; lama tirtiri karo.	لـ {name} تقويم (أيام دراسة أو إدخالات تقويم). يُحتفظ بالعام الذي له تقويم؛ لا يمكن حذفه.
+"from" must be on or before "to".	"from" waa inuu ahaadaa ka hor ama isla "to".	يجب أن يكون «from» في «to» أو قبله.
+Ask for at most {HISTORY_MAX_DAYS} days at a time.	Weydii ugu badnaan {HISTORY_MAX_DAYS} maalmood hal mar.	اطلب {HISTORY_MAX_DAYS} يومًا على الأكثر في المرة.

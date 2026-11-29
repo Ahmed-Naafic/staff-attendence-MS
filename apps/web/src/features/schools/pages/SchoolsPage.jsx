@@ -13,7 +13,8 @@ import { SchoolsTable } from '../components/SchoolsTable.jsx';
 import { useSchoolFilters } from '../hooks/useSchoolFilters.js';
 import { useSchoolDetails, useSchools } from '../hooks/useSchools.js';
 import { PAGE_SIZE } from '../utils/filterSchools.js';
-
+
+import { t } from '../../../i18n/index.js';
 /**
  * Super Admin Schools: platform-wide list with search, filters and pagination, a details panel
  * (/schools/:schoolId), and School Management — register, edit, suspend (with a reason) and
@@ -51,18 +52,18 @@ export default function SchoolsPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Schools"
-        description="Manage all schools on the platform."
+        title={t('Schools')}
+        description={t('Manage all schools on the platform.')}
         secondaryActions={
           data?.isDemo && (
             <Badge variant="warning" dot>
-              Demo data<span className="sr-only">: sample schools, not connected to platform data yet</span>
+             {t('Demo data')}<span className="sr-only">{t(': sample schools, not connected to platform data yet')}</span>
             </Badge>
           )
         }
         primaryAction={
           <Button leftIcon={Plus} onClick={() => open('create')()}>
-            Register New School
+           {t('Register New School')}
           </Button>
         }
       />
@@ -76,8 +77,8 @@ export default function SchoolsPage() {
       {status === 'error' && (
         <Card>
           <ErrorState
-            title="Schools could not be loaded"
-            description="The school list is unavailable right now. Check your connection and try again."
+            title={t('Schools could not be loaded')}
+            description={t('The school list is unavailable right now. Check your connection and try again.')}
             onRetry={retry}
           />
         </Card>
@@ -88,10 +89,10 @@ export default function SchoolsPage() {
       {data && status !== 'error' && (
         <>
           {notFound && (
-            <Alert variant="warning" title="School not found">
-              That school does not exist or is no longer available.{' '}
+            <Alert variant="warning" title={t('School not found')}>
+             {t('That school does not exist or is no longer available.')}{' '}
               <Link to={{ pathname: '/schools', search }} className="font-medium underline">
-                Back to all schools
+               {t('Back to all schools')}
               </Link>
             </Alert>
           )}
@@ -108,7 +109,7 @@ export default function SchoolsPage() {
 
           {/* Announces the result count after searching or filtering. */}
           <p aria-live="polite" className="sr-only">
-            {isFiltered && status === 'success' ? `${data.total} ${data.total === 1 ? 'school' : 'schools'} found` : ''}
+            {isFiltered && status === 'success' ? t('{total} {v2} found', { total: data.total, v2: data.total === 1 ? 'school' : 'schools' }) : ''}
           </p>
 
           <SchoolsTable

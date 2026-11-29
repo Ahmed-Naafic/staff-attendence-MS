@@ -13,7 +13,8 @@ import { AppText, Button, Card, LoadingView, Notice, Screen, ScreenHeader, TextF
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { DeviceCard } from './DevicesScreen';
-
+
+import { t } from '../../i18n/index.js';
 const M = '/api/manager';
 
 export default function ManagerDevicesScreen({ navigation }) {
@@ -58,22 +59,22 @@ export default function ManagerDevicesScreen({ navigation }) {
 
   return (
     <Screen>
-      <ScreenHeader title="Staff devices" subtitle={data ? `At most ${data.max} phones per person` : undefined} onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('Staff devices')} subtitle={data ? t('At most {max} phones per person', { max: data.max }) : undefined} onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }} refreshControl={<RefreshControl refreshing={false} onRefresh={load} />}>
         {!data && !error ? <LoadingView /> : null}
-        {error ? <Notice title="Devices could not be loaded" message={userMessage(error)} onRetry={load} /> : null}
+        {error ? <Notice title={t('Devices could not be loaded')} message={userMessage(error)} onRetry={load} /> : null}
         {message ? <Notice tone={message.tone} message={message.text} /> : null}
         {data?.requests?.length ? (
           <AppText variant="label" color={colors.fgSecondary}>
-            Requests for another phone
+           {t('Requests for another phone')}
           </AppText>
         ) : null}
         {(data?.requests ?? []).map((r) => (
           <Card key={r.id} style={{ gap: space(2) }}>
             <AppText variant="cardTitle">{`${r.user.name} · ${r.name}`}</AppText>
             <View style={{ flexDirection: 'row', gap: space(3) }}>
-              <Button testID={`approve-${r.id}`} title="Approve" onPress={() => run(`/device-requests/${r.id}/approve`, {}, `Approved: ${r.user.name} can sign in on ${r.name}.`)} />
-              <Button title="Refuse" variant="secondary" onPress={() => run(`/device-requests/${r.id}/reject`, {}, 'Request refused.')} />
+              <Button testID={`approve-${r.id}`} title={t('Approve')} onPress={() => run(`/device-requests/${r.id}/approve`, {}, `Approved: ${r.user.name} can sign in on ${r.name}.`)} />
+              <Button title={t('Refuse')} variant="secondary" onPress={() => run(`/device-requests/${r.id}/reject`, {}, 'Request refused.')} />
             </View>
           </Card>
         ))}
@@ -81,8 +82,8 @@ export default function ManagerDevicesScreen({ navigation }) {
           <DeviceCard key={d.id} device={d} owner={d.user?.name}>
             {d.status === 'active' ? (
               <View style={{ flexDirection: 'row', gap: space(4) }}>
-                <Button title="Revoke" variant="ghost" onPress={() => setAction({ kind: 'revoke', device: d })} style={{ paddingHorizontal: 0, minHeight: 40 }} />
-                <Button testID={`wipe-${d.id}`} title="Lost or stolen" variant="ghost" onPress={() => setAction({ kind: 'wipe', device: d })} style={{ paddingHorizontal: 0, minHeight: 40 }} />
+                <Button title={t('Revoke')} variant="ghost" onPress={() => setAction({ kind: 'revoke', device: d })} style={{ paddingHorizontal: 0, minHeight: 40 }} />
+                <Button testID={`wipe-${d.id}`} title={t('Lost or stolen')} variant="ghost" onPress={() => setAction({ kind: 'wipe', device: d })} style={{ paddingHorizontal: 0, minHeight: 40 }} />
               </View>
             ) : null}
           </DeviceCard>
@@ -91,22 +92,22 @@ export default function ManagerDevicesScreen({ navigation }) {
       <Modal visible={Boolean(action)} transparent animationType="fade" onRequestClose={() => setAction(null)}>
         <View style={{ flex: 1, justifyContent: 'center', padding: space(6), backgroundColor: colors.overlay }}>
           <Card style={{ gap: space(3) }}>
-            <AppText variant="cardTitle">{action?.kind === 'wipe' ? `Report ${action?.device.name} lost or stolen?` : `Revoke ${action?.device.name}?`}</AppText>
+            <AppText variant="cardTitle">{action?.kind === 'wipe' ? t('Report {v1} lost or stolen?', { v1: action?.device.name }) : t('Revoke {v1}?', { v1: action?.device.name })}</AppText>
             <AppText variant="small" color={colors.fgSecondary}>
               {action?.kind === 'wipe'
-                ? 'It is signed out and blocked now, and all EduTrack data on it, including records not uploaded, is deleted when it next connects. This cannot be cancelled.'
-                : 'It is signed out now and cannot be used with this registration again.'}
+                ? t('It is signed out and blocked now, and all EduTrack data on it, including records not uploaded, is deleted when it next connects. This cannot be cancelled.')
+                : t('It is signed out now and cannot be used with this registration again.')}
             </AppText>
-            <TextField testID="device-reason" label="Reason" icon="create-outline" value={reason} onChangeText={setReason} />
+            <TextField testID="device-reason" label={t('Reason')} icon="create-outline" value={reason} onChangeText={setReason} />
             <View style={{ flexDirection: 'row', gap: space(3) }}>
               <Button
                 testID="confirm-device-action"
-                title={action?.kind === 'wipe' ? 'Report and wipe' : 'Revoke'}
+                title={action?.kind === 'wipe' ? t('Report and wipe') : t('Revoke')}
                 loading={busy}
                 disabled={!reason.trim() || busy}
                 onPress={() => run(`/devices/${action.device.id}/${action.kind}`, { reason: reason.trim() }, action.kind === 'wipe' ? 'Reported lost; the wipe is registered.' : 'Phone revoked.')}
               />
-              <Button title="Cancel" variant="secondary" onPress={() => setAction(null)} />
+              <Button title={t('Cancel')} variant="secondary" onPress={() => setAction(null)} />
             </View>
           </Card>
         </View>

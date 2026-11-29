@@ -10,7 +10,8 @@ import { formatMeters } from '../lib/format';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius, space } from '../theme/tokens';
 import { AppText, Icon } from './ui';
-
+
+import { t } from '../i18n/index.js';
 /** Colours of each state: ready (gold), confirmed (green), pending (blue), complete and disabled (neutral). */
 function looks(colors) {
   return {
@@ -47,7 +48,7 @@ export function FingerprintControl({ state, label, time, onPress, accessibilityL
         ) : null}
       </View>
       {state === 'busy' ? (
-        <ActivityIndicator color={look.label} style={{ marginTop: space(2), height: 28 }} accessibilityLabel="Opening" />
+        <ActivityIndicator color={look.label} style={{ marginTop: space(2), height: 28 }} accessibilityLabel={t('Opening')} />
       ) : (
         <AppText variant="section" color={look.label} style={styles.label} numberOfLines={1} adjustsFontSizeToFit>
           {label}
@@ -100,20 +101,20 @@ export function LocationStatusCard({ status, check, position, stale, onPress }) 
   const { colors } = useTheme();
   const accuracy = position?.accuracy ? `accuracy ${formatMeters(position.accuracy)}` : null;
   let view;
-  if (status === 'idle' || status === 'locating') view = { tone: 'neutral', title: 'Checking your location…', message: 'This takes a few seconds.' };
-  else if (status === 'permission') view = { tone: 'warning', icon: 'location-outline', title: 'Location permission needed', message: 'You’ll be asked when you tap Check In.' };
-  else if (status === 'denied') view = { tone: 'error', icon: 'location-outline', title: 'Location access is off', message: 'Allow location for EduTrack in the phone’s settings.' };
-  else if (status === 'servicesOff') view = { tone: 'warning', icon: 'location-outline', title: 'Location is off', message: 'Turn on location services on your phone.' };
-  else if (status === 'error' || !check) view = { tone: 'error', icon: 'alert-circle', title: 'Location not available', message: 'Your location could not be read. Tap to try again.' };
-  else if (stale) view = { tone: 'neutral', icon: 'refresh', title: 'Check your location again', message: 'The last reading is more than 2 minutes old. Tap to check again.' };
+  if (status === 'idle' || status === 'locating') view = { tone: 'neutral', title: t('Checking your location…'), message: t('This takes a few seconds.') };
+  else if (status === 'permission') view = { tone: 'warning', icon: 'location-outline', title: t('Location permission needed'), message: t('You’ll be asked when you tap Check In.') };
+  else if (status === 'denied') view = { tone: 'error', icon: 'location-outline', title: t('Location access is off'), message: t('Allow location for EduTrack in the phone’s settings.') };
+  else if (status === 'servicesOff') view = { tone: 'warning', icon: 'location-outline', title: t('Location is off'), message: t('Turn on location services on your phone.') };
+  else if (status === 'error' || !check) view = { tone: 'error', icon: 'alert-circle', title: t('Location not available'), message: t('Your location could not be read. Tap to try again.') };
+  else if (stale) view = { tone: 'neutral', icon: 'refresh', title: t('Check your location again'), message: t('The last reading is more than 2 minutes old. Tap to check again.') };
   else if (check.ok)
-    view = { tone: 'success', icon: 'location', title: 'Location ready', message: `You are ${formatMeters(check.distanceMeters)} from your branch (within ${GEOFENCE_RADIUS_M} m)${accuracy ? ` · ${accuracy}` : ''}` };
+    view = { tone: 'success', icon: 'location', title: t('Location ready'), message: t('You are {formatMeters} from your branch (within {GEOFENCE_RADIUS_M} m){v3}', { formatMeters: formatMeters(check.distanceMeters), GEOFENCE_RADIUS_M, v3: accuracy ? ` · ${accuracy}` : '' }) };
   else if (check.reason === 'outside_geofence')
-    view = { tone: 'error', icon: 'location', title: 'Outside your school', message: `You are ${formatMeters(check.distanceMeters)} from your branch; it must be ${GEOFENCE_RADIUS_M} m or less.${accuracy ? ` (${accuracy})` : ''}` };
+    view = { tone: 'error', icon: 'location', title: t('Outside your school'), message: t('You are {formatMeters} from your branch; it must be {GEOFENCE_RADIUS_M} m or less.{v3}', { formatMeters: formatMeters(check.distanceMeters), GEOFENCE_RADIUS_M, v3: accuracy ? ` (${accuracy})` : '' }) };
   else if (check.reason === 'accuracy_too_low')
-    view = { tone: 'warning', icon: 'locate-outline', title: 'Location not accurate enough', message: `${position?.accuracy ? `Accuracy ${formatMeters(position.accuracy)}; it` : 'It'} must be ${ACCURACY_MAX_M} m or better. Move to an open spot.` };
-  else if (check.reason === 'no_branch_location') view = { tone: 'warning', icon: 'business-outline', title: 'Branch location unavailable', message: POSITION_MESSAGES.no_branch_location };
-  else view = { tone: 'error', icon: 'alert-circle', title: 'Location not available', message: POSITION_MESSAGES[check.reason] ?? POSITION_MESSAGES.invalid_position };
+    view = { tone: 'warning', icon: 'locate-outline', title: t('Location not accurate enough'), message: t('{v1} must be {ACCURACY_MAX_M} m or better. Move to an open spot.', { v1: position?.accuracy ? `Accuracy ${formatMeters(position.accuracy)}; it` : 'It', ACCURACY_MAX_M }) };
+  else if (check.reason === 'no_branch_location') view = { tone: 'warning', icon: 'business-outline', title: t('Branch location unavailable'), message: POSITION_MESSAGES.no_branch_location };
+  else view = { tone: 'error', icon: 'alert-circle', title: t('Location not available'), message: POSITION_MESSAGES[check.reason] ?? POSITION_MESSAGES.invalid_position };
 
   const tint = view.tone === 'neutral' ? colors.fgSecondary : colors[view.tone];
   const titleColor = view.tone === 'neutral' ? colors.fg : colors[`${view.tone}Fg`];
@@ -123,7 +124,7 @@ export function LocationStatusCard({ status, check, position, stale, onPress }) 
       testID="location-status"
       accessibilityRole="button"
       accessibilityLabel={`${view.title}. ${view.message}`}
-      accessibilityHint="Checks your location again"
+      accessibilityHint={t('Checks your location again')}
       accessibilityState={{ busy, disabled: busy }}
       accessibilityLiveRegion="polite"
       disabled={busy}
@@ -174,8 +175,8 @@ export function CheckOutAction({ onPress, busy, testID }) {
     <Pressable
       testID={testID}
       accessibilityRole="button"
-      accessibilityLabel="Check out"
-      accessibilityHint="Verifies your location and records your check-out"
+      accessibilityLabel={t('Check out')}
+      accessibilityHint={t('Verifies your location and records your check-out')}
       accessibilityState={{ busy, disabled: busy }}
       disabled={busy}
       onPress={onPress}
@@ -184,9 +185,9 @@ export function CheckOutAction({ onPress, busy, testID }) {
       <Icon name="exit-outline" size={30} color={colors.fg} />
       <View style={{ flex: 1, marginLeft: space(4) }}>
         <AppText variant="small" color={colors.fgSecondary}>
-          When you finish
+         {t('When you finish')}
         </AppText>
-        <AppText variant="section">Check Out</AppText>
+        <AppText variant="section">{t('Check Out')}</AppText>
       </View>
       {busy ? <ActivityIndicator color={colors.accentFg} /> : <Icon name="chevron-forward" size={20} color={colors.fg} />}
     </Pressable>

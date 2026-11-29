@@ -26,14 +26,15 @@ import { useSession } from '../../auth';
 import { confirmPromotion, loadPromotion, processPromotion, refreshPromotion, retryPromotion, updatePromotionItems } from '../data/studentsApi.js';
 import { DECISION, groupChange, ITEM_STATUS, needsTarget, targetChoices } from '../utils/studentRules.js';
 import { BATCH_STATUS } from './PromotionsPage.jsx';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const PAGE_SIZE = 50;
 const DECISIONS = ['PROMOTE', 'REPEAT', 'TRANSFER_OUT', 'GRADUATE', 'PENDING'];
-const STEPS = ['Choose years', 'Load students', 'Recommendations', 'Destinations', 'Review', 'Confirm & process'];
+const STEPS = [tr('Choose years'), tr('Load students'), 'Recommendations', 'Destinations', 'Review', tr('Confirm & process')];
 
 function Steps({ current }) {
   return (
-    <ol className="flex flex-wrap gap-2" aria-label="Promotion steps">
+    <ol className="flex flex-wrap gap-2" aria-label={tr('Promotion steps')}>
       {STEPS.map((label, i) => {
         const state = i < current ? 'done' : i === current ? 'current' : 'todo';
         return (
@@ -124,7 +125,7 @@ export default function PromotionPage() {
           if (active) setData(result);
         }
       } catch (failed) {
-        if (active) setError(failed.status === 0 ? failed.message : 'Processing stopped. The students already processed are kept; continue to process the rest.');
+        if (active) setError(failed.status === 0 ? failed.message : tr('Processing stopped. The students already processed are kept; continue to process the rest.'));
       } finally {
         processing.current = false;
       }
@@ -151,9 +152,9 @@ export default function PromotionPage() {
   if (loadError) {
     return (
       <PageContainer>
-        <PageHeader title="Promotion" breadcrumbs={[{ label: 'Promotions', to: '/promotions' }, { label: 'Promotion' }]} />
+        <PageHeader title={tr('Promotion')} breadcrumbs={[{ label: tr('Promotions'), to: '/promotions' }, { label: tr('Promotion') }]} />
         <Card>
-          <ErrorState title={loadError.status === 404 ? 'Promotion not found' : 'The promotion could not be loaded'} description={loadError.status === 404 ? 'It does not exist or is not part of your scope.' : 'Check your connection and try again.'} />
+          <ErrorState title={loadError.status === 404 ? tr('Promotion not found') : tr('The promotion could not be loaded')} description={loadError.status === 404 ? tr('It does not exist or is not part of your scope.') : tr('Check your connection and try again.')} />
         </Card>
       </PageContainer>
     );
@@ -173,19 +174,19 @@ export default function PromotionPage() {
   const step = draft ? (summary.missingTargets || summary.decisions.PENDING ? 3 : 4) : 5;
   const processed = summary.status.done + summary.status.failed;
   const toProcess = summary.total - summary.status.excluded;
-  const change = (changes) => act(() => updatePromotionItems(batch.id, changes), 'The decisions could not be saved. Try again.');
+  const change = (changes) => act(() => updatePromotionItems(batch.id, changes), tr('The decisions could not be saved. Try again.'));
   const shown = visible.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
     <PageContainer>
       <PageHeader
-        title={`Promotion ${batch.fromYear.name} → ${batch.toYear.name}`}
-        breadcrumbs={[{ label: 'Promotions', to: '/promotions' }, { label: `${batch.fromYear.name} → ${batch.toYear.name}` }]}
-        description={`${batch.branch.name} (${batch.branch.code}) · prepared by ${batch.createdByName}${batch.confirmedByName ? ` · confirmed by ${batch.confirmedByName}` : ''}`}
+        title={tr('Promotion {name} → {name2}', { name: batch.fromYear.name, name2: batch.toYear.name })}
+        breadcrumbs={[{ label: tr('Promotions'), to: '/promotions' }, { label: `${batch.fromYear.name} → ${batch.toYear.name}` }]}
+        description={tr('{name} ({code}) · prepared by {createdByName}{v4}', { name: batch.branch.name, code: batch.branch.code, createdByName: batch.createdByName, v4: batch.confirmedByName ? ` · confirmed by ${batch.confirmedByName}` : '' })}
         secondaryActions={
           editable && (
             <Button variant="outline" leftIcon={RefreshCw} loading={busy} onClick={() => act(() => refreshPromotion(batch.id), 'The students could not be reloaded. Try again.')}>
-              Reload Students
+             {tr('Reload Students')}
             </Button>
           )
         }
@@ -198,7 +199,7 @@ export default function PromotionPage() {
               }}
               unavailableReason={summary.missingTargets ? `${summary.missingTargets} student(s) have no destination section.` : summary.total === 0 ? 'There are no students to process.' : undefined}
             >
-              Review & Confirm
+             {tr('Review & Confirm')}
             </Button>
           )
         }
@@ -212,34 +213,34 @@ export default function PromotionPage() {
       )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-        <Stat label="Students" value={summary.total} />
-        <Stat label="Promote" value={summary.decisions.PROMOTE} />
-        <Stat label="Repeat" value={summary.decisions.REPEAT} />
-        <Stat label="Graduate" value={summary.decisions.GRADUATE} />
-        <Stat label="Transfer out" value={summary.decisions.TRANSFER_OUT} />
-        <Stat label="Pending review" value={summary.decisions.PENDING} tone="warn" />
-        <Stat label="No destination" value={summary.missingTargets} tone="warn" />
-        <Stat label="Over capacity" value={summary.overCapacity} tone="warn" />
+        <Stat label={tr('Students')} value={summary.total} />
+        <Stat label={tr('Promote')} value={summary.decisions.PROMOTE} />
+        <Stat label={tr('Repeat')} value={summary.decisions.REPEAT} />
+        <Stat label={tr('Graduate')} value={summary.decisions.GRADUATE} />
+        <Stat label={tr('Transfer out')} value={summary.decisions.TRANSFER_OUT} />
+        <Stat label={tr('Pending review')} value={summary.decisions.PENDING} tone="warn" />
+        <Stat label={tr('No destination')} value={summary.missingTargets} tone="warn" />
+        <Stat label={tr('Over capacity')} value={summary.overCapacity} tone="warn" />
       </div>
 
       {!draft && (
         <Card as="section" aria-labelledby="progress" className="flex flex-col gap-3 p-5">
           <h2 id="progress" className="text-card-title text-fg">
-            {batch.status === 'completed' ? 'Results' : 'Processing'}
+            {batch.status === 'completed' ? tr('Results') : tr('Processing')}
           </h2>
-          <div role="progressbar" aria-label="Students processed" aria-valuemin={0} aria-valuemax={toProcess} aria-valuenow={processed} className="h-2 w-full overflow-hidden rounded-full bg-muted">
+          <div role="progressbar" aria-label={tr('Students processed')} aria-valuemin={0} aria-valuemax={toProcess} aria-valuenow={processed} className="h-2 w-full overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-success transition-[width]" style={{ width: `${toProcess ? Math.round((processed / toProcess) * 100) : 100}%` }} />
           </div>
           <p className="text-body text-fg-secondary">
-            {summary.status.done} done · {summary.status.failed} failed · {summary.status.waiting} waiting · {summary.status.excluded} excluded for review
+           {tr('{done} done · {failed} failed · {waiting} waiting · {excluded} excluded for review', { done: summary.status.done, failed: summary.status.failed, waiting: summary.status.waiting, excluded: summary.status.excluded })}
           </p>
           {summary.status.failed > 0 && batch.status === 'completed' && (
-            <Alert variant="warning" title={`${summary.status.failed} student(s) were not processed`}>
-              Their errors are listed below (filter “Needs attention”). Fix the cause, then retry: students already processed are never processed twice.
+            <Alert variant="warning" title={tr('{failed} student(s) were not processed', { failed: summary.status.failed })}>
+             {tr('Their errors are listed below (filter “Needs attention”). Fix the cause, then retry: students already processed are never processed twice.')}
               {manager && (
                 <div className="mt-3">
                   <Button size="sm" variant="secondary" loading={busy} onClick={() => act(() => retryPromotion(batch.id), 'Retry could not start. Try again.')}>
-                    Retry Failed Students
+                   {tr('Retry Failed Students')}
                   </Button>
                 </div>
               )}
@@ -249,19 +250,19 @@ export default function PromotionPage() {
       )}
 
       <Card className="overflow-hidden">
-        <h2 className="px-6 pt-5 text-card-title text-fg">By previous section</h2>
+        <h2 className="px-6 pt-5 text-card-title text-fg">{tr('By previous section')}</h2>
         <div className="overflow-x-auto">
-          <Table caption="Students by previous section and decision">
+          <Table caption={tr('Students by previous section and decision')}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>Previous section</TableHeaderCell>
-                <TableHeaderCell>Students</TableHeaderCell>
-                <TableHeaderCell>Decisions</TableHeaderCell>
-                {editable && <TableHeaderCell align="right">Set the whole section to</TableHeaderCell>}
+                <TableHeaderCell>{tr('Previous section')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Students')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Decisions')}</TableHeaderCell>
+                {editable && <TableHeaderCell align="right">{tr('Set the whole section to')}</TableHeaderCell>}
               </TableRow>
             </TableHead>
             <TableBody>
-              {groups.length === 0 && <TableEmpty columns={editable ? 4 : 3} title="No students" description={`No students of this branch are enrolled in ${batch.fromYear.name}.`} />}
+              {groups.length === 0 && <TableEmpty columns={editable ? 4 : 3} title={tr('No students')} description={tr('No students of this branch are enrolled in {name}.', { name: batch.fromYear.name })} />}
               {groups.map((g) => (
                 <TableRow key={g.sectionId}>
                   <TableCell className="font-medium whitespace-nowrap">{g.displayName}</TableCell>
@@ -276,10 +277,10 @@ export default function PromotionPage() {
                   {editable && (
                     <TableCell align="right">
                       <Select
-                        label={`Set every student of ${g.displayName} to`}
+                        label={tr('Set every student of {displayName} to', { displayName: g.displayName })}
                         hideLabel
                         size="sm"
-                        options={[{ value: '', label: 'Choose…' }, ...DECISIONS.map((d) => ({ value: d, label: DECISION[d].label }))]}
+                        options={[{ value: '', label: tr('Choose…') }, ...DECISIONS.map((d) => ({ value: d, label: DECISION[d].label }))]}
                         value=""
                         disabled={busy}
                         onChange={(event) => event.target.value && change(groupChange(items.filter((r) => r.from.sectionId === g.sectionId), event.target.value))}
@@ -295,36 +296,36 @@ export default function PromotionPage() {
 
       <Card className="overflow-hidden">
         <div className="flex flex-col gap-3 px-6 pt-5">
-          <h2 className="text-card-title text-fg">Students</h2>
+          <h2 className="text-card-title text-fg">{tr('Students')}</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Input type="search" label="Search" placeholder="Name or Student ID…" value={filters.q} onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))} />
-            <Select label="Previous section" options={[{ value: '', label: 'All sections' }, ...groups.map((g) => ({ value: g.sectionId, label: g.displayName }))]} value={filters.group} onChange={(e) => setFilters((f) => ({ ...f, group: e.target.value }))} />
-            <Select label="Decision" options={[{ value: '', label: 'All decisions' }, ...DECISIONS.map((d) => ({ value: d, label: DECISION[d].label }))]} value={filters.decision} onChange={(e) => setFilters((f) => ({ ...f, decision: e.target.value }))} />
+            <Input type="search" label={tr('Search')} placeholder={tr('Name or Student ID…')} value={filters.q} onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))} />
+            <Select label={tr('Previous section')} options={[{ value: '', label: tr('All sections') }, ...groups.map((g) => ({ value: g.sectionId, label: g.displayName }))]} value={filters.group} onChange={(e) => setFilters((f) => ({ ...f, group: e.target.value }))} />
+            <Select label={tr('Decision')} options={[{ value: '', label: tr('All decisions') }, ...DECISIONS.map((d) => ({ value: d, label: DECISION[d].label }))]} value={filters.decision} onChange={(e) => setFilters((f) => ({ ...f, decision: e.target.value }))} />
             <Select
-              label="Show"
+              label={tr('Show')}
               options={[
-                { value: '', label: 'Everyone' },
-                { value: 'flagged', label: 'Needs attention' },
+                { value: '', label: tr('Everyone') },
+                { value: 'flagged', label: tr('Needs attention') },
               ]}
               value={filters.flagged ? 'flagged' : ''}
               onChange={(e) => setFilters((f) => ({ ...f, flagged: e.target.value === 'flagged' }))}
             />
           </div>
         </div>
-        <div role="region" aria-label="Student decisions" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-          <Table caption="Each student’s recommendation, decision and destination">
+        <div role="region" aria-label={tr('Student decisions')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+          <Table caption={tr('Each student’s recommendation, decision and destination')}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>Student</TableHeaderCell>
-                <TableHeaderCell>From</TableHeaderCell>
-                <TableHeaderCell>Recommendation</TableHeaderCell>
-                <TableHeaderCell>Decision</TableHeaderCell>
-                <TableHeaderCell>Destination</TableHeaderCell>
-                <TableHeaderCell>Status</TableHeaderCell>
+                <TableHeaderCell>{tr('Student')}</TableHeaderCell>
+                <TableHeaderCell>{tr('From')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Recommendation')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Decision')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Destination')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Status')}</TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {shown.length === 0 && <TableEmpty columns={6} title="No students" description="No students match these filters." />}
+              {shown.length === 0 && <TableEmpty columns={6} title={tr('No students')} description={tr('No students match these filters.')} />}
               {shown.map((row) => {
                 const choices = targetChoices(targets, row, row.decision);
                 return (
@@ -337,7 +338,7 @@ export default function PromotionPage() {
                     </TableCell>
                     <TableCell className="whitespace-nowrap">
                       {row.from.displayName}
-                      <span className="block text-small text-fg-muted">{row.from.result === 'passed' ? 'Passed' : row.from.result === 'failed' ? 'Failed' : 'No result'}</span>
+                      <span className="block text-small text-fg-muted">{row.from.result === 'passed' ? tr('Passed') : row.from.result === 'failed' ? tr('Failed') : tr('No result')}</span>
                     </TableCell>
                     <TableCell className="min-w-[12rem] text-small text-fg-secondary">
                       <Badge variant={DECISION[row.recommendation].variant}>{DECISION[row.recommendation].label}</Badge>
@@ -346,7 +347,7 @@ export default function PromotionPage() {
                     <TableCell>
                       {editable ? (
                         <Select
-                          label={`Decision for ${row.student.fullName}`}
+                          label={tr('Decision for {fullName}', { fullName: row.student.fullName })}
                           hideLabel
                           size="sm"
                           options={DECISIONS.map((d) => ({ value: d, label: DECISION[d].label }))}
@@ -362,17 +363,17 @@ export default function PromotionPage() {
                       {needsTarget(row.decision) ? (
                         editable ? (
                           <Select
-                            label={`Destination for ${row.student.fullName}`}
+                            label={tr('Destination for {fullName}', { fullName: row.student.fullName })}
                             hideLabel
                             size="sm"
-                            options={[{ value: '', label: 'No destination — choose' }, ...choices.map((t) => ({ value: t.id, label: t.displayName }))]}
+                            options={[{ value: '', label: tr('No destination — choose') }, ...choices.map((t) => ({ value: t.id, label: t.displayName }))]}
                             value={row.target?.id ?? ''}
-                            error={row.missingTarget ? 'Choose a section, or create it and reload.' : undefined}
+                            error={row.missingTarget ? tr('Choose a section, or create it and reload.') : undefined}
                             disabled={busy}
                             onChange={(e) => change([{ id: row.id, decision: row.decision, targetSectionId: e.target.value || null }])}
                           />
                         ) : (
-                          (row.result ?? row.target?.displayName ?? <span className="text-error-fg">None</span>)
+                          (row.result ?? row.target?.displayName ?? <span className="text-error-fg">{tr('None')}</span>)
                         )
                       ) : (
                         <span className="text-fg-muted">—</span>
@@ -388,23 +389,23 @@ export default function PromotionPage() {
             </TableBody>
           </Table>
         </div>
-        {visible.length > PAGE_SIZE && <Pagination page={page} pageSize={PAGE_SIZE} total={visible.length} onPageChange={setPage} itemLabel="students" />}
+        {visible.length > PAGE_SIZE && <Pagination page={page} pageSize={PAGE_SIZE} total={visible.length} onPageChange={setPage} itemLabel={tr('students')} />}
       </Card>
 
       <Card className="overflow-hidden">
-        <h2 className="px-6 pt-5 text-card-title text-fg">Destination sections in {batch.toYear.name}</h2>
+        <h2 className="px-6 pt-5 text-card-title text-fg">{tr('Destination sections in')} {batch.toYear.name}</h2>
         <div className="overflow-x-auto">
-          <Table caption="Destination sections with students already enrolled, incoming and capacity">
+          <Table caption={tr('Destination sections with students already enrolled, incoming and capacity')}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>Section</TableHeaderCell>
-                <TableHeaderCell>Already enrolled</TableHeaderCell>
-                <TableHeaderCell>Incoming</TableHeaderCell>
-                <TableHeaderCell>Capacity</TableHeaderCell>
+                <TableHeaderCell>{tr('Section')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Already enrolled')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Incoming')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Capacity')}</TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {targets.length === 0 && <TableEmpty columns={4} title={`No sections in ${batch.toYear.name}`} description="Create the new year’s sections under Classes, then reload the students." />}
+              {targets.length === 0 && <TableEmpty columns={4} title={tr('No sections in {name}', { name: batch.toYear.name })} description={tr('Create the new year’s sections under Classes, then reload the students.')} />}
               {targets.map((t) => (
                 <TableRow key={t.id}>
                   <TableCell className="font-medium whitespace-nowrap">{t.displayName}</TableCell>
@@ -412,7 +413,7 @@ export default function PromotionPage() {
                   <TableCell className="tabular-nums">{t.incoming}</TableCell>
                   <TableCell className={cn('tabular-nums', t.overCapacity && 'font-medium text-error-fg')}>
                     {t.capacity ?? '—'}
-                    {t.overCapacity && ' · over capacity'}
+                    {t.overCapacity && tr(' · over capacity')}
                   </TableCell>
                 </TableRow>
               ))}
@@ -425,15 +426,15 @@ export default function PromotionPage() {
         open={confirming}
         onClose={() => setConfirming(false)}
         size="lg"
-        title="Confirm Promotion"
+        title={tr('Confirm Promotion')}
         description={`${batch.branch.name} · ${batch.fromYear.name} → ${batch.toYear.name}`}
         loading={busy}
-        loadingLabel="Confirming…"
+        loadingLabel={tr('Confirming…')}
         error={error}
         footer={
           <>
             <Button variant="outline" onClick={() => setConfirming(false)} disabled={busy}>
-              Cancel
+             {tr('Cancel')}
             </Button>
             <Button
               disabled={typed !== 'PROCESS'}
@@ -443,21 +444,21 @@ export default function PromotionPage() {
                 setConfirming(false);
               }}
             >
-              Confirm and Process
+             {tr('Confirm and Process')}
             </Button>
           </>
         }
       >
         <div className="flex flex-col gap-4 text-body text-fg-secondary">
-          <p>This is exactly what will happen:</p>
-          <ul className="list-disc space-y-1 pl-5">
-            <li>{summary.decisions.PROMOTE} promoted and {summary.decisions.REPEAT} repeating: enrolled in their destination section for {batch.toYear.name}.</li>
-            <li>{summary.decisions.GRADUATE} graduated and {summary.decisions.TRANSFER_OUT} transferred out: their {batch.fromYear.name} enrollment ends; they are not enrolled again.</li>
-            <li>{summary.decisions.PENDING} pending review: excluded — nothing happens to them; enroll them later from their profile.</li>
-            {summary.overCapacity > 0 && <li className="text-error-fg">{summary.overCapacity} destination section(s) will be over capacity.</li>}
+          <p>{tr('This is exactly what will happen:')}</p>
+          <ul className="list-disc space-y-1 ps-5">
+            <li>{summary.decisions.PROMOTE} {tr('promoted and {REPEAT} repeating: enrolled in their destination section for {name}.', { REPEAT: summary.decisions.REPEAT, name: batch.toYear.name })}</li>
+            <li>{summary.decisions.GRADUATE} {tr('graduated and {TRANSFER_OUT} transferred out: their {name} enrollment ends; they are not enrolled again.', { TRANSFER_OUT: summary.decisions.TRANSFER_OUT, name: batch.fromYear.name })}</li>
+            <li>{summary.decisions.PENDING} {tr('pending review: excluded — nothing happens to them; enroll them later from their profile.')}</li>
+            {summary.overCapacity > 0 && <li className="text-error-fg">{summary.overCapacity} {tr('destination section(s) will be over capacity.')}</li>}
           </ul>
-          <p>Every {batch.fromYear.name} enrollment is kept. After confirmation the decisions cannot be changed.</p>
-          <Input label="Type PROCESS to confirm" value={typed} autoComplete="off" onChange={(e) => setTyped(e.target.value)} />
+          <p>{tr('Every {name} enrollment is kept. After confirmation the decisions cannot be changed.', { name: batch.fromYear.name })}</p>
+          <Input label={tr('Type PROCESS to confirm')} value={typed} autoComplete="off" onChange={(e) => setTyped(e.target.value)} />
         </div>
       </Modal>
     </PageContainer>

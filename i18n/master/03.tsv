@@ -1,0 +1,252 @@
+# English	Somali	Arabic — batch 03: mobile manager, notifications, profile, sync; web shell.
+Fee account	Akoonka lacagta	حساب الرسوم
+Check-ins and check-outs recorded today. Staff attendance cannot be corrected in the app.	Imaanshaha iyo bixitaanka maanta la diiwaangeliyay. Imaanshaha shaqaalaha lagama sixi karo app-ka.	تسجيلات الحضور والانصراف لهذا اليوم. لا يمكن تصحيح حضور الموظفين في التطبيق.
+No check-ins yet today	Maanta weli imaansho ma jiro	لا توجد تسجيلات حضور اليوم بعد
+Staff check-ins of your branch appear here.	Imaanshaha shaqaalaha laantaada halkan ayuu ka muuqdaa.	تظهر هنا تسجيلات حضور موظفي فرعك.
+{v1} · in {v2}{v3}	{v1} · yimid {v2}{v3}	{v1} · حضور {v2}{v3}
+Student attendance is not switched on for your school.	Imaanshaha ardayda looma shidin dugsigaaga.	حضور الطلاب غير مفعّل لمدرستك.
+{date} · {v2}/{v3} sessions taken	{date} · {v2}/{v3} fadhi ayaa la qaaday	{date} · {v2}/{v3} جلسات مسجّلة
+No classes today	Maanta fasal ma jiro	لا توجد صفوف اليوم
+Classes with attendance today appear here.	Fasallada imaanshaha leh maanta halkan ayay ka muuqdaan.	تظهر هنا الصفوف التي لديها حضور اليوم.
+Day	Maalin	اليوم
+No school today	Maanta dugsi ma jiro	لا دراسة اليوم
+Saved. The server recorded the changes in the attendance history.	Waa la kaydiyay. Server-ku wuxuu isbeddellada ku diiwaangeliyay taariikhda imaanshaha.	تم الحفظ. سجّل الخادم التغييرات في سجل الحضور.
+Reason for the excuse (required)	Sababta fasaxa (waa qasab)	سبب العذر (مطلوب)
+Save {length} change{v2}	Kaydi {length} isbeddel{v2}	حفظ {length} تغيير{v2}
+No staff	Shaqaale ma jiro	لا يوجد موظفون
+Classes	Fasallada	الصفوف
+No classes	Fasal ma jiro	لا توجد صفوف
+Published timetable	Jadwalka la daabacay	الجدول المنشور
+No published timetable for this class.	Fasalkan jadwal la daabacay ma laha.	لا يوجد جدول منشور لهذا الصف.
+Examinations	Imtixaannada	الامتحانات
+No examinations	Imtixaan ma jiro	لا توجد امتحانات
+Examinations: invigilation duties	Imtixaannada: hawlaha ilaalinta	الامتحانات: مهام المراقبة
+Examinations: marks entry	Imtixaannada: gelinta dhibcaha	الامتحانات: إدخال الدرجات
+My attendance history	Taariikhda imaanshahayga	سجل حضوري
+Receipts	Rasiidhada	الإيصالات
+Timetables	Jadwallada	الجداول
+Sync status	Xaaladda isku-xidhka	حالة المزامنة
+Profile	Muuqaalka	الملف الشخصي
+Settings	Dejinta	الإعدادات
+Missing check-out	Bixitaan maqan	انصراف غير مسجّل
+Shift assignment	Qoondaynta wareegga	تعيين النوبة
+Schedule change	Isbeddelka jadwalka	تغيير الجدول
+School or branch status	Xaaladda dugsiga ama laanta	حالة المدرسة أو الفرع
+EduTrack announcement	Ogeysiiska EduTrack	إعلان EduTrack
+Branch transfer	Wareejinta laanta	النقل بين الفروع
+Notification	Ogeysiis	إشعار
+UTC	UTC	UTC
+Open the guide	Fur hagaha	فتح الدليل
+This notice changes nothing in your attendance record. Speak to your Manager if something is wrong.	Ogeysiiskan waxba kama beddelo diiwaanka imaanshahaaga. La hadal maamulahaaga haddii wax khaldan yihiin.	لا يغيّر هذا الإشعار شيئًا في سجل حضورك. تحدّث مع مديرك إذا كان هناك خطأ.
+Just now	Hadda	الآن
+Notification settings	Dejinta ogeysiisyada	إعدادات الإشعارات
+Loading notifications…	Ogeysiisyada ayaa la soo rarayaa…	جارٍ تحميل الإشعارات…
+Notifications couldn’t be loaded	Ogeysiisyada lama soo rari karin	تعذّر تحميل الإشعارات
+Mark all as read	Calaamadi dhammaan inay la akhriyay	تحديد الكل كمقروء
+No notifications	Ogeysiis ma jiro	لا توجد إشعارات
+Changes to your shifts, your branch and messages from EduTrack appear here.	Isbeddellada wareegyadaada, laantaada iyo fariimaha EduTrack halkan ayay ka muuqdaan.	تظهر هنا التغييرات على نوباتك وفرعك ورسائل EduTrack.
+Show older	Muuji kuwii hore	عرض الأقدم
+Missing check-outs	Bixitaanno maqan	انصرافات غير مسجّلة
+Shift assignment changes	Isbeddellada qoondaynta wareegga	تغييرات تعيين النوبات
+Branch schedule changes	Isbeddellada jadwalka laanta	تغييرات جدول الفرع
+School and branch suspensions	Hakinta dugsiga iyo laanta	إيقاف المدرسة والفرع
+EduTrack announcements	Ogeysiisyada EduTrack	إعلانات EduTrack
+Branch transfers	Wareejinta laamaha	النقل بين الفروع
+Lesson attendance reminders	Xasuusinta imaanshaha casharka	تذكيرات حضور الحصص
+Examination invigilation duties	Hawlaha ilaalinta imtixaanka	مهام مراقبة الامتحانات
+{label}: fewer minutes	{label}: daqiiqado ka yar	{label}: دقائق أقل
+{value} minutes	{value} daqiiqo	{value} دقيقة
+{value} min	{value} daq	{value} د
+{label}: more minutes	{label}: daqiiqado badan	{label}: دقائق أكثر
+Loading settings…	Dejinta ayaa la soo rarayaa…	جارٍ تحميل الإعدادات…
+Notifications are turned off for EduTrack on this phone. Turn them on in the phone settings to receive reminders.	Ogeysiisyada waa laga damiyay EduTrack taleefankan. Ka shid dejinta taleefanka si aad u hesho xasuusinno.	الإشعارات متوقفة لـ EduTrack على هذا الهاتف. شغّلها من إعدادات الهاتف لتلقي التذكيرات.
+Check-in reminders need location access set to “Allow all the time”. Without it the reminder cannot work; your check-ins are not affected.	Xasuusinta imaanshaha waxay u baahan tahay in gelitaanka goobta la dejiyo “Oggolow mar walba”. La'aanteed xasuusintu ma shaqayn karto; imaanshahaagu wax saameyn ah ma yeelanayo.	تتطلب تذكيرات الحضور ضبط الوصول إلى الموقع على “السماح دائمًا”. بدونه لا يعمل التذكير؛ ولا يتأثر تسجيل حضورك.
+Location access “Allow all the time” is turned off or restricted for EduTrack. Open the phone settings to allow it, or keep check-in reminders off.	Gelitaanka goobta “Oggolow mar walba” waa dansan yahay ama waa xaddidan yahay EduTrack. Fur dejinta taleefanka si aad u oggolaato, ama xasuusinta imaanshaha dami.	الوصول إلى الموقع “السماح دائمًا” متوقف أو مقيّد لـ EduTrack. افتح إعدادات الهاتف للسماح به، أو أبقِ تذكيرات الحضور متوقفة.
+Notifications and reminders	Ogeysiisyo iyo xasuusinno	الإشعارات والتذكيرات
+Push notifications	Ogeysiisyada degdegga ah	الإشعارات الفورية
+Notify me on this phone	Igu ogeysii taleefankan	أبلغني على هذا الهاتف
+Shows “You have a new notification” on the lock screen. Details are only shown inside EduTrack.	Wuxuu muujiyaa “Waxaad leedahay ogeysiis cusub” shaashadda xiran. Faahfaahinta waxaa lagu muujiyaa oo keliya gudaha EduTrack.	يعرض “لديك إشعار جديد” على شاشة القفل. تُعرض التفاصيل داخل EduTrack فقط.
+Reminders	Xasuusinno	التذكيرات
+Your branch or school is suspended, so there are no check-in reminders.	Laantaada ama dugsigaaga waa la hakiyay, sidaas darteed xasuusinta imaanshaha ma jirto.	فرعك أو مدرستك موقوفة، لذا لا توجد تذكيرات حضور.
+Check-in reminder when I arrive	Xasuusinta imaanshaha marka aan imaado	تذكير بالحضور عند وصولي
+Uses your phone’s location only to notice you arrived at your branch. No location history is kept. A reminder does not check you in.	Wuxuu isticmaalaa goobta taleefankaaga oo keliya si uu u ogaado inaad timid laantaada. Taariikhda goobta lama hayo. Xasuusintu ku ma diiwaangeliso imaansho.	يستخدم موقع هاتفك فقط لملاحظة وصولك إلى فرعك. لا يُحتفظ بسجل للمواقع. التذكير لا يسجّل حضورك.
+Turned off by your platform or branch.	Waxaa damiyay madalkaaga ama laantaada.	أوقفته المنصة أو فرعك.
+Location “Allow all the time” is not on, so this reminder is not active.	Goobta “Oggolow mar walba” ma shidna, sidaas darteed xasuusintani ma shaqaynayso.	خيار الموقع “السماح دائمًا” غير مفعّل، لذا هذا التذكير غير نشط.
+From (minutes before start)	Laga bilaabo (daqiiqado ka hor bilowga)	من (دقائق قبل البدء)
+Check-out reminder	Xasuusinta bixitaanka	تذكير بالانصراف
+Before your shift ends, after you checked in, on days your branch uses check-out.	Ka hor inta uusan wareeggaagu dhammaan, kadib markaad diiwaangelisay imaanshaha, maalmaha laantaadu isticmaasho bixitaanka.	قبل انتهاء نوبتك، بعد تسجيل حضورك، في الأيام التي يستخدم فيها فرعك تسجيل الانصراف.
+Minutes before the end	Daqiiqado ka hor dhammaadka	دقائق قبل النهاية
+Upload reminder	Xasuusinta dirista	تذكير بالرفع
+When an event saved without internet is close to the 24-hour upload limit.	Marka dhacdo internet la'aan lagu kaydiyay ay ku dhowdahay xadka 24-ka saac ee dirista.	عندما يقترب حدث محفوظ دون إنترنت من مهلة الرفع البالغة 24 ساعة.
+Notifications in the app	Ogeysiisyada app-ka gudihiisa	الإشعارات داخل التطبيق
+Always on.	Mar walba shidan.	مفعّلة دائمًا.
+Notifications are in Somali and kept for 90 days.	Ogeysiisyadu waa Soomaali waxaana la hayaa 90 maalmood.	الإشعارات باللغة الصومالية وتُحفظ لمدة 90 يومًا.
+Notifications follow your language and are kept for 90 days.	Ogeysiisyadu waxay raacaan luqaddaada waxaana la hayaa 90 maalmood.	تتبع الإشعارات لغتك وتُحفظ لمدة 90 يومًا.
+Turn on check-in reminders?	Ma shidaysaa xasuusinta imaanshaha?	تشغيل تذكيرات الحضور؟
+Your phone will tell EduTrack when you arrive at your branch, so it can remind you to check in. Your location is not tracked or saved, and nothing is sent to the server. A reminder never checks you in. Next, allow location “All the time” for EduTrack.	Taleefankaagu wuxuu u sheegi doonaa EduTrack marka aad timaado laantaada, si uu kuugu xasuusiyo imaanshaha. Goobtaada lama raadraaco lamana kaydiyo, waxbana looma diro server-ka. Xasuusintu weligeed ku ma diiwaangeliso imaansho. Kadib, u oggolow EduTrack goobta “Mar walba”.	سيُبلغ هاتفك EduTrack عند وصولك إلى فرعك ليذكّرك بتسجيل الحضور. لا يُتتبّع موقعك ولا يُحفظ، ولا يُرسل شيء إلى الخادم. التذكير لا يسجّل حضورك أبدًا. بعد ذلك، اسمح لـ EduTrack بالموقع “دائمًا”.
+Agree and continue	Oggolow oo sii wad	موافقة ومتابعة
+Not set	Lama dejin	غير محدّد
+About EduTrack	Ku saabsan EduTrack	حول EduTrack
+Version	Nooca	الإصدار
+Server	Server-ka	الخادم
+Your location is read only when you check in or out, and is sent with that event to verify that you are within 100 m of your branch. Attendance saved while offline stays on this phone until it is uploaded; the server decides whether each event is accepted. If you forget your password, ask your branch Manager to set a new temporary password.	Goobtaada waxaa la akhriyaa oo keliya marka aad gasho ama baxdo, waxaana lala diraa dhacdadaas si loo xaqiijiyo inaad ku jirto 100 m gudahood ee laantaada. Imaanshaha internet la'aanta lagu kaydiyay wuxuu ku jiraa taleefankan ilaa la diro; server-ka ayaa go'aamiya in dhacdo kasta la aqbalo. Haddii aad ilowdo furaha sirta, weydii maamulaha laantaada inuu kuu dejiyo furaha sirta ku meel gaarka ah oo cusub.	يُقرأ موقعك فقط عند تسجيل الحضور أو الانصراف، ويُرسل مع ذلك الحدث للتحقق من أنك ضمن 100 م من فرعك. يبقى الحضور المحفوظ دون اتصال على هذا الهاتف حتى يُرفع؛ ويقرر الخادم قبول كل حدث. إذا نسيت كلمة المرور، اطلب من مدير فرعك تعيين كلمة مرور مؤقتة جديدة.
+Manager	Maamule	المدير
+Accountant	Xisaabiye	المحاسب
+Your profile couldn’t be loaded. {userMessage}	Muuqaalkaaga lama soo rari karin. {userMessage}	تعذّر تحميل ملفك الشخصي. {userMessage}
+Phone number	Lambarka taleefanka	رقم الهاتف
+Staff ID	Aqoonsiga shaqaalaha	رقم الموظف
+Moving to	U guuraya	ينتقل إلى
+School	Dugsi	المدرسة
+Email	Iimayl	البريد الإلكتروني
+Use phone setting	Isticmaal dejinta taleefanka	استخدام إعداد الهاتف
+Light	Iftiin	فاتح
+Dark	Mugdi	داكن
+Allowed	La oggolaaday	مسموح
+Not allowed	Lama oggola	غير مسموح
+Unknown	Aan la garanayn	غير معروف
+Appearance	Muuqaalka	المظهر
+Language	Luqadda	اللغة
+App lock	Qufulka app-ka	قفل التطبيق
+Privacy	Asturnaanta	الخصوصية
+Location access	Gelitaanka goobta	الوصول إلى الموقع
+App	App-ka	التطبيق
+It stays	Wuu sii jiraa	يبقى
+They stay	Way sii jiraan	تبقى
+Sign out?	Ma ka baxaysaa?	تسجيل الخروج؟
+You will need your phone number and password to sign in again.	Waxaad u baahan doontaa lambarka taleefankaaga iyo furaha sirta si aad mar kale u soo gasho.	ستحتاج إلى رقم هاتفك وكلمة المرور لتسجيل الدخول مرة أخرى.
+Signing out…	Waa laga baxayaa…	جارٍ تسجيل الخروج…
+Syncing…	Waa la isku xirayaa…	جارٍ المزامنة…
+Not sent yet, will retry	Weli lama dirin, mar kale ayaa la isku dayi doonaa	لم يُرسل بعد، ستتم إعادة المحاولة
+Synced	La isku xiray	تمت المزامنة
+Records are saved on this phone and uploaded when you’re back online.	Diiwaannada waxaa lagu kaydiyaa taleefankan waxaana la diraa marka aad ku soo laabato internetka.	تُحفظ السجلات على هذا الهاتف وتُرفع عند عودتك للاتصال.
+Your phone’s time differs from the server by more than 5 minutes. Set the date and time to automatic, then tap Sync now.	Waqtiga taleefankaagu wuxuu ka duwan yahay server-ka in ka badan 5 daqiiqo. Taariikhda iyo waqtiga ka dhig si toos ah, kadibna riix Isku xir hadda.	يختلف وقت هاتفك عن الخادم بأكثر من 5 دقائق. اضبط التاريخ والوقت على التلقائي، ثم اضغط مزامنة الآن.
+Last upload stopped: {stopped}	Dirkii ugu dambeeyay wuu istaagay: {stopped}	توقف آخر رفع: {stopped}
+Kept on this phone for {KEEP_DAYS} days.	Waxaa lagu hayaa taleefankan {KEEP_DAYS} maalmood.	يُحفظ على هذا الهاتف لمدة {KEEP_DAYS} يومًا.
+Everything is uploaded	Wax walba waa la diray	تم رفع كل شيء
+Nothing is waiting on this phone.	Taleefankan waxba kuma sugayaan.	لا شيء بانتظار الرفع على هذا الهاتف.
+Nothing synced yet	Weli waxba lama isku xirin	لم تتم مزامنة أي شيء بعد
+Nothing refused	Waxba lama diidin	لم يُرفض شيء
+Records of the last {KEEP_DAYS} days appear here.	Diiwaannada {KEEP_DAYS}-ka maalmood ee u dambeeyay halkan ayay ka muuqdaan.	تظهر هنا سجلات آخر {KEEP_DAYS} يومًا.
+Sync now	Isku xir hadda	مزامنة الآن
+Dismiss this record?	Ma iska saaraysaa diiwaankan?	تجاهل هذا السجل؟
+The server did not accept it, so it is not recorded. Dismissing only removes it from this list; it stays saved on this phone until the 90-day clean-up.	Server-ku ma aqbalin, sidaas darteed lama diiwaangelin. Iska saaristu waxay kaliya ka saaraysaa liiskan; wuxuu ku sii kaydsanaanayaa taleefankan ilaa nadiifinta 90-ka maalmood.	لم يقبله الخادم، لذا لم يُسجَّل. التجاهل يزيله من هذه القائمة فقط؛ ويبقى محفوظًا على هذا الهاتف حتى التنظيف بعد 90 يومًا.
+Dismiss	Iska saar	تجاهل
+Branch: {branch}	Laanta: {branch}	الفرع: {branch}
+Waiting to upload… {formatDuration} left	Sugaya in la diro… {formatDuration} ayaa haray	بانتظار الرفع… متبقٍ {formatDuration}
+More than 24 hours old: the server will refuse it.	Wuxuu ka da'weyn yahay 24 saac: server-ku wuu diidi doonaa.	مضى عليه أكثر من 24 ساعة: سيرفضه الخادم.
+Last attempt: {reason}	Isku daygii ugu dambeeyay: {reason}	آخر محاولة: {reason}
+Correct and resend	Sax oo dib u dir	تصحيح وإعادة الإرسال
+Lesson marks	Calaamadaha casharka	تسجيلات الحصص
+{lesson_date} · period {period}	{lesson_date} · xiisadda {period}	{lesson_date} · الحصة {period}
+Correction of a refused record	Sixitaanka diiwaan la diiday	تصحيح سجل مرفوض
+Examination marks (draft)	Dhibcaha imtixaanka (qabyo)	درجات الامتحان (مسودة)
+Teacher	Macallin	المعلم
+Super Admin	Maamulaha Sare	المشرف العام
+Platform Administrator	Maamulaha Madalka	مسؤول المنصة
+School Owner	Milkiilaha Dugsiga	مالك المدرسة
+School Administration	Maamulka Dugsiga	إدارة المدرسة
+Branch Management	Maaraynta Laanta	إدارة الفرع
+Fees	Lacagaha	الرسوم
+Overview	Guudmar	نظرة عامة
+Student Fees	Lacagaha Ardayda	رسوم الطلاب
+Fee Clearance	Oggolaanshaha Lacagta	براءة الذمة المالية
+School Schedule	Jadwalka Dugsiga	جدول المدرسة
+Academic Years	Sannadaha Dugsiga	السنوات الدراسية
+Academic Calendar	Jadwalka Sanadka Dugsiga	التقويم الدراسي
+Bell Schedules	Jadwallada Gambaleelka	جداول الأجراس
+Timetable Builder	Dhisaha Jadwalka	منشئ الجدول
+Timetable Views	Muuqaallada Jadwalka	عروض الجدول
+Class Timetables	Jadwallada Fasallada	جداول الصفوف
+Staff List	Liiska Shaqaalaha	قائمة الموظفين
+Staff Schedule	Jadwalka Shaqaalaha	جدول الموظفين
+Staff Devices	Qalabka Shaqaalaha	أجهزة الموظفين
+Student List	Liiska Ardayda	قائمة الطلاب
+Promotion	Dallacaad	الترفيع
+Student Attendance	Imaanshaha Ardayda	حضور الطلاب
+Student Excuses	Fasaxyada Ardayda	أعذار الطلاب
+Student Reports	Warbixinnada Ardayda	تقارير الطلاب
+Types & Periods	Noocyada & Xilliyada	الأنواع والفترات
+Rooms	Qolalka	القاعات
+Timetable & Allocation	Jadwalka & Qaybinta	الجدول والتوزيع
+Marks Entry	Gelinta Dhibcaha	إدخال الدرجات
+Results & Report Cards	Natiijooyinka & Shahaadooyinka	النتائج والشهادات
+Analytics	Falanqayn	التحليلات
+Dashboard	Shaxda	لوحة التحكم
+Schools	Dugsiyada	المدارس
+School Owners	Milkiilayaasha Dugsiyada	مالكو المدارس
+Platform Reports	Warbixinnada Madalka	تقارير المنصة
+Announcements	Ogeysiisyada	الإعلانات
+Audit Logs	Diiwaanka Hubinta	سجلات التدقيق
+Platform Settings	Dejinta Madalka	إعدادات المنصة
+Branches	Laamaha	الفروع
+Managers	Maamulayaasha	المديرون
+Subjects	Maaddooyinka	المواد
+Teaching	Waxbarid	التدريس
+My Branch	Laantayda	فرعي
+Page not found	Bogga lama helin	الصفحة غير موجودة
+Staff use the EduTrack mobile app	Shaqaaluhu waxay isticmaalaan app-ka taleefanka EduTrack	يستخدم الموظفون تطبيق الهاتف EduTrack
+No web workspace for this role yet	Doorkan weli ma laha goob shaqo oo shabakadda ah	لا توجد مساحة عمل على الويب لهذا الدور بعد
+Check in and see your attendance in the mobile app. If you take fees for your branch, ask your School Owner to give you Fee Management access, then sign in here again.	Ka diiwaangeli imaanshaha oo ka eeg imaanshahaaga app-ka taleefanka. Haddii aad laantaada lacag u qaado, weydii milkiilaha dugsiga inuu ku siiyo gelitaanka Maaraynta Lacagaha, kadibna mar kale halkan ka soo gal.	سجّل حضورك واطّلع عليه في تطبيق الهاتف. إذا كنت تحصّل الرسوم لفرعك، اطلب من مالك المدرسة منحك صلاحية إدارة الرسوم، ثم سجّل الدخول هنا مرة أخرى.
+This account's role does not have web navigation in this version.	Doorka akoonkan ma laha hagid shabakadeed noocan.	لا يملك دور هذا الحساب تنقلًا على الويب في هذا الإصدار.
+{branchName} branch · {subtitle}	Laanta {branchName} · {subtitle}	فرع {branchName} · {subtitle}
+Loading…	Waa la soo rarayaa…	جارٍ التحميل…
+School branding	Astaanta dugsiga	هوية المدرسة
+Schedule	Jadwal	الجدول
+Examination	Imtixaan	الامتحان
+Examination Rooms	Qolalka Imtixaanka	قاعات الامتحان
+Examination Analytics	Falanqaynta Imtixaanka	تحليلات الامتحانات
+Examination Settings	Dejinta Imtixaanka	إعدادات الامتحانات
+Class Management	Maaraynta Fasallada	إدارة الصفوف
+Class	Fasal	الصف
+Student Attendance Reports	Warbixinnada Imaanshaha Ardayda	تقارير حضور الطلاب
+Attendance Completion	Dhammaystirka Imaanshaha	اكتمال الحضور
+Attendance Settings	Dejinta Imaanshaha	إعدادات الحضور
+Fee Reports	Warbixinnada Lacagaha	تقارير الرسوم
+Fee Settings	Dejinta Lacagaha	إعدادات الرسوم
+The address does not match any page.	Cinwaanku kuma beego bog kasta.	العنوان لا يطابق أي صفحة.
+Nothing here	Halkan waxba ma jiraan	لا شيء هنا
+Check the address or use the navigation.	Hubi cinwaanka ama isticmaal hagidda.	تحقق من العنوان أو استخدم التنقل.
+Go to the start page	U gudub bogga bilowga	الانتقال إلى صفحة البداية
+Coming in {phase}	Wuxuu imanayaa {phase}	قادم في {phase}
+This page is part of the application shell only.	Boggani waa qayb ka mid ah qolofta app-ka oo keliya.	هذه الصفحة جزء من هيكل التطبيق فقط.
+Month	Bil	الشهر
+Skip to main content	U bood waxa ugu muhiimsan	التخطي إلى المحتوى الرئيسي
+Breadcrumb	Raadka bogagga	مسار التنقل
+Expand sidebar	Ballaari dhinaca	توسيع الشريط الجانبي
+Collapse sidebar	Yaree dhinaca	طي الشريط الجانبي
+Collapse	Yaree	طي
+Navigation	Hagid	التنقل
+Close navigation	Xir hagidda	إغلاق التنقل
+Main	Muhiim	الرئيسية
+Switch to light theme	U beddel muuqaalka iftiinka	التبديل إلى المظهر الفاتح
+Switch to dark theme	U beddel muuqaalka mugdiga	التبديل إلى المظهر الداكن
+Open navigation	Fur hagidda	فتح التنقل
+Account menu for {name}	Liiska akoonka {name}	قائمة حساب {name}
+Close panel	Xir guddiga	إغلاق اللوحة
+More actions	Fal kale	إجراءات أخرى
+Hide password	Qari furaha sirta	إخفاء كلمة المرور
+Show password	Muuji furaha sirta	إظهار كلمة المرور
+versus the previous period	marka la barbardhigo xilligii hore	مقارنة بالفترة السابقة
+Showing {from} to {to} of {total} {itemLabel}	Waxaa la muujinayaa {from} ilaa {to} oo ka mid ah {total} {itemLabel}	عرض {from} إلى {to} من {total} {itemLabel}
+Pagination	Bogaynta	ترقيم الصفحات
+Previous page	Boggii hore	الصفحة السابقة
+Page {item}	Bogga {item}	الصفحة {item}
+Next page	Bogga xiga	الصفحة التالية
+Rows per page	Safafka boggiiba	الصفوف في كل صفحة
+Something went wrong	Wax baa khaldamay	حدث خطأ ما
+The information could not be loaded. Check your connection and try again.	Macluumaadka lama soo rari karin. Hubi xiriirkaaga kadibna isku day mar kale.	تعذّر تحميل المعلومات. تحقق من اتصالك وحاول مرة أخرى.
+Loading rows	Safafka ayaa la soo rarayaa	جارٍ تحميل الصفوف
+School days at {branchName}	Maalmaha dugsiga ee {branchName}	أيام الدراسة في {branchName}
+Change school days	Beddel maalmaha dugsiga	تغيير أيام الدراسة
+{name}. New days apply from the chosen date; days before it stay as they were.	{name}. Maalmaha cusub waxay dhaqan galayaan taariikhda la doortay; maalmaha ka horreeya sidoodii ayay ahaanayaan.	{name}. تُطبَّق الأيام الجديدة من التاريخ المختار؛ وتبقى الأيام السابقة كما كانت.
+Save school days	Kaydi maalmaha dugsiga	حفظ أيام الدراسة
+Your branch	Laantaada	فرعك
+Use our own school days	Isticmaal maalmahayaga dugsiga	استخدام أيام الدراسة الخاصة بنا
+Follow the school’s days	Raac maalmaha dugsiga	اتباع أيام المدرسة
+Currently: {daysText}	Hadda: {daysText}	حاليًا: {daysText}
+School days	Maalmaha dugsiga	أيام الدراسة
+Copy the days staff work (Staff Schedule shifts):	Koobiyee maalmaha shaqaaluhu shaqeeyaan (wareegyada Jadwalka Shaqaalaha):	انسخ أيام عمل الموظفين (نوبات جدول الموظفين):
+Same as staff days: {label}	La mid ah maalmaha shaqaalaha: {label}	مثل أيام الموظفين: {label}
+Use {label}	Isticmaal {label}	استخدام {label}
+Apply from	Ka dhaqan geli	تطبيق من
+Earliest: {formatFullDay}. Student attendance follows these days.	Ugu horreyn: {formatFullDay}. Imaanshaha ardaydu wuxuu raacaa maalmahan.	الأقرب: {formatFullDay}. يتبع حضور الطلاب هذه الأيام.

@@ -4,7 +4,8 @@ import { Alert, Button, Card, CardContent, CardHeader, Checkbox, Input, Switch }
 import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { saveScheduling } from '../data/saveScheduling.js';
 import { changedValues, daysText, delayExample, delayProblem, EFFECTIVE_DELAY_MAX, EFFECTIVE_DELAY_MIN } from '../utils/schedulingRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const draftOf = (s) => ({
   effectiveDelayDays: String(s.effectiveDelayDays),
   immediateFirstSchedule: s.immediateFirstSchedule,
@@ -58,7 +59,7 @@ export function SchedulingSettingsCard({ settings: initial }) {
   function discard() {
     setDraft(draftOf(saved));
     clear();
-    setNotice({ variant: 'info', text: 'Changes discarded.' });
+    setNotice({ variant: 'info', text: t('Changes discarded.') });
   }
 
   function submit(event) {
@@ -74,7 +75,7 @@ export function SchedulingSettingsCard({ settings: initial }) {
       const values = changedValues(saved, draft);
       if (!Object.keys(values).length) {
         setDraft(draftOf(saved));
-        setNotice({ variant: 'info', text: 'No changes to save.' });
+        setNotice({ variant: 'info', text: t('No changes to save.') });
         return;
       }
       setSaving(true);
@@ -85,18 +86,18 @@ export function SchedulingSettingsCard({ settings: initial }) {
         setNotice({
           variant: 'success',
           text: next.timedChanges
-            ? 'Scheduling settings saved. Changes saved from now on take effect at the date and time chosen (today or later, never in the past); changes already saved keep their dates.'
-            : `Scheduling settings saved. Changes saved from now on start ${delayExample(next.effectiveDelayDays)} at the earliest; changes already saved keep their dates.`,
+            ? t('Scheduling settings saved. Changes saved from now on take effect at the date and time chosen (today or later, never in the past); changes already saved keep their dates.')
+            : t('Scheduling settings saved. Changes saved from now on start {delayExample} at the earliest; changes already saved keep their dates.', { delayExample: delayExample(next.effectiveDelayDays) }),
         });
       } catch (failure) {
         if (failure.details?.effectiveDelayDays) {
           setError(failure.details.effectiveDelayDays);
           inputRef.current?.focus();
         } else if (failure.status === 403) {
-          setFormError('Only a Super Admin can change scheduling settings.');
+          setFormError(t('Only a Super Admin can change scheduling settings.'));
         } else if (failure.status !== 401) {
           // 401: the session ended and the app returns to the sign-in page.
-          setFormError(failure.status === 0 ? failure.message : 'The scheduling settings could not be saved. Try again.');
+          setFormError(failure.status === 0 ? failure.message : t('The scheduling settings could not be saved. Try again.'));
         }
       } finally {
         setSaving(false);
@@ -110,8 +111,8 @@ export function SchedulingSettingsCard({ settings: initial }) {
     <Card as="section" aria-labelledby="settings-scheduling">
       <CardHeader
         titleAs="h2"
-        title={<span id="settings-scheduling">Scheduling &amp; Assignments</span>}
-        description="When schedule changes, staff assignment changes and staff transfers take effect."
+        title={<span id="settings-scheduling">{t('Scheduling & Assignments')}</span>}
+        description={t('When schedule changes, staff assignment changes and staff transfers take effect.')}
       />
       <CardContent className="flex flex-col gap-4">
         {formError && <Alert variant="error">{formError}</Alert>}
@@ -122,11 +123,11 @@ export function SchedulingSettingsCard({ settings: initial }) {
         )}
         <form onSubmit={submit} noValidate className="flex flex-col gap-5">
           <Checkbox
-            label="Allow Changes to Take Effect at Their Scheduled Time"
+            label={t('Allow Changes to Take Effect at Their Scheduled Time')}
             description={
               draft.timedChanges
-                ? 'ON: schedule changes, staff assignments and transfers can be scheduled for today or any later date at a chosen time (not in the past). School days, bell times and timetables can also start today. The effective delay below does not apply.'
-                : 'OFF: the effective delay below applies, and changes start at 00:00 of their date.'
+                ? t('ON: schedule changes, staff assignments and transfers can be scheduled for today or any later date at a chosen time (not in the past). School days, bell times and timetables can also start today. The effective delay below does not apply.')
+                : t('OFF: the effective delay below applies, and changes start at 00:00 of their date.')
             }
             checked={draft.timedChanges}
             onChange={(e) => set('timedChanges', e.target.checked)}
@@ -134,7 +135,7 @@ export function SchedulingSettingsCard({ settings: initial }) {
           />
           <Input
             ref={inputRef}
-            label="Effective delay (days)"
+            label={t('Effective delay (days)')}
             type="number"
             inputMode="numeric"
             min={EFFECTIVE_DELAY_MIN}
@@ -145,39 +146,39 @@ export function SchedulingSettingsCard({ settings: initial }) {
             value={draft.effectiveDelayDays}
             onChange={(e) => set('effectiveDelayDays', e.target.value)}
             error={error}
-            hint={`Whole calendar days from ${EFFECTIVE_DELAY_MIN} to ${EFFECTIVE_DELAY_MAX}, in the platform time zone (not 24-hour periods). Default: 1 day. Managers and School Owners may still choose a later date.`}
+            hint={t('Whole calendar days from {EFFECTIVE_DELAY_MIN} to {EFFECTIVE_DELAY_MAX}, in the platform time zone (not 24-hour periods). Default: 1 day. Managers and School Owners may still choose a later date.', { EFFECTIVE_DELAY_MIN, EFFECTIVE_DELAY_MAX })}
             readOnly={saving || draft.timedChanges}
           />
           <Switch
-            label="First schedule may start today"
+            label={t('First schedule may start today')}
             description={
               draft.immediateFirstSchedule
-                ? "ON: a branch with no schedule in effect can start its first schedule today."
-                : `OFF: a branch's first schedule also waits ${daysText(days)}.`
+                ? t('ON: a branch with no schedule in effect can start its first schedule today.')
+                : t('OFF: a branch\'s first schedule also waits {daysText}.', { daysText: daysText(days) })
             }
             checked={draft.immediateFirstSchedule}
             onChange={(v) => set('immediateFirstSchedule', v)}
             disabled={saving}
           />
           <Switch
-            label="First assignments may start today"
+            label={t('First assignments may start today')}
             description={
               draft.immediateFirstAssignment
-                ? 'ON: a staff member with no assignments in effect can be assigned from today.'
-                : `OFF: a staff member's first assignments also wait ${daysText(days)}.`
+                ? t('ON: a staff member with no assignments in effect can be assigned from today.')
+                : t('OFF: a staff member\'s first assignments also wait {daysText}.', { daysText: daysText(days) })
             }
             checked={draft.immediateFirstAssignment}
             onChange={(v) => set('immediateFirstAssignment', v)}
             disabled={saving}
           />
           <Switch
-            label="School days follow the effective delay"
+            label={t('School days follow the effective delay')}
             description={
               draft.timedChanges
-                ? 'With timed changes on, the delay does not apply: a change of school days (Academic Calendar) can start today.'
+                ? t('With timed changes on, the delay does not apply: a change of school days (Academic Calendar) can start today.')
                 : draft.schoolDaysFollowDelay
-                  ? `ON: a change of school days (Academic Calendar) also waits ${daysText(days)} when school days already apply today. The first school days of a year can start today.`
-                  : 'OFF: a change of school days (Academic Calendar) can start tomorrow at the earliest.'
+                  ? t('ON: a change of school days (Academic Calendar) also waits {daysText} when school days already apply today. The first school days of a year can start today.', { daysText: daysText(days) })
+                  : t('OFF: a change of school days (Academic Calendar) can start tomorrow at the earliest.')
             }
             checked={draft.schoolDaysFollowDelay}
             onChange={(v) => set('schoolDaysFollowDelay', v)}
@@ -185,15 +186,14 @@ export function SchedulingSettingsCard({ settings: initial }) {
           />
           <p className="flex items-start gap-2 rounded-md bg-muted px-3 py-2 text-caption text-fg-secondary">
             <CalendarClock aria-hidden="true" className="mt-px size-4 shrink-0" />
-            Changes are saved at once and shown as scheduled with their date. A change saved today starts {delayExample(days)} at the earliest; until then the
-            current schedule and assignments stay in effect. Changes already saved keep their dates, and recorded attendance is never re-judged.
+           {t('Changes are saved at once and shown as scheduled with their date. A change saved today starts')} {delayExample(days)} {t('at the earliest; until then the current schedule and assignments stay in effect. Changes already saved keep their dates, and recorded attendance is never re-judged.')}
           </p>
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="outline" onClick={discard} disabled={!isDirty || saving}>
-              Discard Changes
+             {t('Discard Changes')}
             </Button>
             <Button type="submit" leftIcon={Save} loading={saving}>
-              Save Scheduling Settings
+             {t('Save Scheduling Settings')}
             </Button>
           </div>
         </form>

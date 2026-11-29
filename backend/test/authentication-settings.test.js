@@ -130,7 +130,7 @@ describe('who may read and change Authentication Settings', () => {
 
   test('the public branding endpoint exposes no authentication settings', async () => {
     const res = await call('/api/branding');
-    assert.deepEqual(Object.keys(res.body), ['platformName']);
+    assert.deepEqual(Object.keys(res.body), ['platformName', 'logoUrl', 'faviconUrl', 'school']);
   });
 
   test('SUPER_ADMIN reads the enforced values; no sessions, tokens or password data', async () => {

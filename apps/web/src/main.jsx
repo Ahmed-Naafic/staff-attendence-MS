@@ -1,11 +1,29 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
+// Approved fonts for Somali, English and Arabic (docs/branding/branding.md → Fonts).
+import '@fontsource/noto-sans/400.css';
+import '@fontsource/noto-sans/500.css';
+import '@fontsource/noto-sans/600.css';
+import '@fontsource/noto-sans/700.css';
+import '@fontsource/noto-sans-arabic/400.css';
+import '@fontsource/noto-sans-arabic/500.css';
+import '@fontsource/noto-sans-arabic/600.css';
+import '@fontsource/noto-sans-arabic/700.css';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/500.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@fontsource/ibm-plex-sans-arabic/700.css';
+import { dirOf, getLanguage } from './i18n/index.js';
 import AppRouter from './app/router/AppRouter.jsx';
 import { ThemeProvider } from './app/providers/ThemeProvider.jsx';
 import { SessionProvider } from './features/auth/SessionProvider.jsx';
 import { BrandingProvider } from './features/branding';
 import './index.css';
+
+// The page's language and direction (Arabic: right to left) before anything renders.
+document.documentElement.lang = getLanguage();
+document.documentElement.dir = dirOf(getLanguage());
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

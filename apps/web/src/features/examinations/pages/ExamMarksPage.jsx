@@ -31,34 +31,35 @@ import { NoScheduledExams } from '../components/NoScheduledExams.jsx';
 import { ExamPage, useExamRole } from '../components/ExamGate.jsx';
 import { approveMarkSheet, downloadMarkSheet, loadExaminations, loadMarkSheet, loadMarkSheets, returnMarkSheet, saveMarkSheet, submitMarkSheet } from '../data/examApi.js';
 import { parseMark, SHEET_STATES } from '../utils/examRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const SheetBadge = ({ status }) => <Badge variant={SHEET_STATES[status]?.variant}>{SHEET_STATES[status]?.label ?? status}</Badge>;
-const STATUS_OPTIONS = [{ value: 'all', label: 'All statuses' }, ...Object.entries(SHEET_STATES).map(([value, s]) => ({ value, label: s.label }))];
+const STATUS_OPTIONS = [{ value: 'all', label: tr('All statuses') }, ...Object.entries(SHEET_STATES).map(([value, s]) => ({ value, label: s.label }))];
 
 function ReturnModal({ open, onClose, onReturn }) {
   const formId = useId();
   const form = useDialogForm(open, { reason: '' }, (e) => requestFailure(e));
   const save = () => {
     const reason = form.values.reason.trim();
-    return form.submit(reason.length < 3 || reason.length > 300 ? { reason: 'Say why (3–300 characters).' } : {}, ['reason'], () => onReturn(reason), onClose);
+    return form.submit(reason.length < 3 || reason.length > 300 ? { reason: tr('Say why (3–300 characters).') } : {}, ['reason'], () => onReturn(reason), onClose);
   };
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title="Return Marks"
-      description="The marks go back to the subject teacher with your reason; they correct them and submit again."
+      title={tr('Return Marks')}
+      description={tr('The marks go back to the subject teacher with your reason; they correct them and submit again.')}
       loading={form.saving}
       error={form.formError}
       footer={
         <>
-          <Button variant="outline" onClick={onClose} disabled={form.saving}>Cancel</Button>
-          <Button type="submit" form={formId} loading={form.saving} variant="danger">Return Marks</Button>
+          <Button variant="outline" onClick={onClose} disabled={form.saving}>{tr('Cancel')}</Button>
+          <Button type="submit" form={formId} loading={form.saving} variant="danger">{tr('Return Marks')}</Button>
         </>
       }
     >
       <form id={formId} noValidate onSubmit={(e) => { e.preventDefault(); save(); }}>
-        <Textarea label="Reason" required rows={3} maxLength={300} value={form.values.reason} error={form.errors.reason} onChange={(e) => form.set('reason', e.target.value)} />
+        <Textarea label={tr('Reason')} required rows={3} maxLength={300} value={form.values.reason} error={form.errors.reason} onChange={(e) => form.set('reason', e.target.value)} />
       </form>
     </Modal>
   );
@@ -78,8 +79,8 @@ function SheetEditor({ role, paperId, sectionId, onBack, onChanged }) {
     setTyped({});
     setAbsent({});
   }, [version]);
-  if (data.status === 'error' && !sheet) return <ErrorState title="The mark sheet could not be loaded" description="Check your connection and try again." onRetry={data.retry} />;
-  if (!sheet) return <LoadingState label="Loading marks…" />;
+  if (data.status === 'error' && !sheet) return <ErrorState title={tr('The mark sheet could not be loaded')} description={tr('Check your connection and try again.')} onRetry={data.retry} />;
+  if (!sheet) return <LoadingState label={tr('Loading marks…')} />;
   const max = sheet.paper.maxMarks;
   const errors = Object.fromEntries(Object.entries(typed).map(([k, v]) => [k, parseMark(v, max).error]).filter(([, e]) => e));
   const changes = sheet.students
@@ -108,7 +109,7 @@ function SheetEditor({ role, paperId, sectionId, onBack, onChanged }) {
   return (
     <Card as="section" aria-labelledby="sheet-title" className="flex flex-col gap-4 p-5">
       <button type="button" onClick={onBack} className="inline-flex w-fit items-center gap-1.5 text-small font-medium text-interactive underline-offset-2 hover:underline">
-        <ArrowLeft aria-hidden="true" className="size-4" /> All mark sheets
+        <ArrowLeft aria-hidden="true" className="size-4 rtl:-scale-x-100" /> {tr('All mark sheets')}
       </button>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -116,43 +117,43 @@ function SheetEditor({ role, paperId, sectionId, onBack, onChanged }) {
             {sheet.paper.subject.name} · {sheet.section.name} <SheetBadge status={sheet.status} />
           </h2>
           <p className="text-small text-fg-secondary">
-            {sheet.examination.name} · out of {max} · {sheet.satOn ? `sat on ${sheet.satOn}` : 'not timetabled'} · teacher’s deadline {sheet.deadline}
+           {tr('{name} · out of {max} ·', { name: sheet.examination.name, max })} {sheet.satOn ? tr('sat on {satOn}', { satOn: sheet.satOn }) : tr('not timetabled')} {tr('· teacher’s deadline {deadline}', { deadline: sheet.deadline })}
           </p>
           <p className="text-small text-fg-muted">
-            {sheet.stats.entered}/{sheet.stats.students} entered · average {sheet.stats.average ?? '—'} ({sheet.stats.averagePercent ?? '—'}%) · highest {sheet.stats.highest ?? '—'} · lowest {sheet.stats.lowest ?? '—'}
+           {tr('{entered}/{students} entered · average', { entered: sheet.stats.entered, students: sheet.stats.students })} {sheet.stats.average ?? '—'} ({sheet.stats.averagePercent ?? '—'}{tr('%) · highest')} {sheet.stats.highest ?? '—'} {tr('· lowest')} {sheet.stats.lowest ?? '—'}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <DownloadButton load={() => downloadMarkSheet(role, paperId, sectionId, false)} onError={(text) => setMessage({ variant: 'error', text })}>PDF</DownloadButton>
-          <DownloadButton load={() => downloadMarkSheet(role, paperId, sectionId, true)} onError={(text) => setMessage({ variant: 'error', text })}>Blank PDF</DownloadButton>
+          <DownloadButton load={() => downloadMarkSheet(role, paperId, sectionId, false)} onError={(text) => setMessage({ variant: 'error', text })}>{tr('PDF')}</DownloadButton>
+          <DownloadButton load={() => downloadMarkSheet(role, paperId, sectionId, true)} onError={(text) => setMessage({ variant: 'error', text })}>{tr('Blank PDF')}</DownloadButton>
           {a.edit && (
             <Button size="sm" loading={busy === 'save'} disabled={!changes.length || Object.keys(errors).length > 0} onClick={() => run('save', () => saveMarkSheet(role, paperId, sectionId, changes.map(({ before, ...c }) => c)), 'Marks saved.')}>
-              Save{changes.length ? ` (${changes.length})` : ''}
+             {tr('Save')}{changes.length ? ` (${changes.length})` : ''}
             </Button>
           )}
-          {a.submit && !changes.length && <Button size="sm" variant="outline" loading={busy === 'submit'} onClick={() => run('submit', () => submitMarkSheet(role, paperId, sectionId), 'Marks submitted for approval.')}>Submit</Button>}
-          {a.return && <Button size="sm" variant="danger" onClick={() => setReturning(true)}>{sheet.status === 'approved' ? 'Reopen' : 'Return'}</Button>}
-          {a.approve && !changes.length && <Button size="sm" variant="secondary" loading={busy === 'approve'} onClick={() => run('approve', () => approveMarkSheet(role, paperId, sectionId), 'Marks approved.')}>Approve</Button>}
+          {a.submit && !changes.length && <Button size="sm" variant="outline" loading={busy === 'submit'} onClick={() => run('submit', () => submitMarkSheet(role, paperId, sectionId), 'Marks submitted for approval.')}>{tr('Submit')}</Button>}
+          {a.return && <Button size="sm" variant="danger" onClick={() => setReturning(true)}>{sheet.status === 'approved' ? tr('Reopen') : tr('Return')}</Button>}
+          {a.approve && !changes.length && <Button size="sm" variant="secondary" loading={busy === 'approve'} onClick={() => run('approve', () => approveMarkSheet(role, paperId, sectionId), 'Marks approved.')}>{tr('Approve')}</Button>}
         </div>
       </div>
-      {!sheet.opened && <Alert variant="info">Marks are entered once the paper has been sat.</Alert>}
-      {sheet.resultsPublished && <Alert variant="info">The results of this class are published: these marks stay as they are.</Alert>}
-      {sheet.returnedReason && sheet.status === 'returned' && <Alert variant="warning" title="Returned">{sheet.returnedReason}</Alert>}
+      {!sheet.opened && <Alert variant="info">{tr('Marks are entered once the paper has been sat.')}</Alert>}
+      {sheet.resultsPublished && <Alert variant="info">{tr('The results of this class are published: these marks stay as they are.')}</Alert>}
+      {sheet.returnedReason && sheet.status === 'returned' && <Alert variant="warning" title={tr('Returned')}>{sheet.returnedReason}</Alert>}
       {message && <Alert variant={message.variant} onDismiss={() => setMessage(null)}>{message.text}</Alert>}
       <div className="overflow-x-auto">
-        <Table caption={`Marks of ${sheet.section.name} in ${sheet.paper.subject.name}`}>
+        <Table caption={tr('Marks of {name} in {name2}', { name: sheet.section.name, name2: sheet.paper.subject.name })}>
           <TableHead>
             <TableRow interactive={false}>
               <TableHeaderCell>#</TableHeaderCell>
-              <TableHeaderCell>Student</TableHeaderCell>
-              <TableHeaderCell>Admission No.</TableHeaderCell>
-              <TableHeaderCell>Attendance</TableHeaderCell>
-              <TableHeaderCell align="right">Marks ({max})</TableHeaderCell>
-              <TableHeaderCell>Absent</TableHeaderCell>
+              <TableHeaderCell>{tr('Student')}</TableHeaderCell>
+              <TableHeaderCell>{tr('Admission No.')}</TableHeaderCell>
+              <TableHeaderCell>{tr('Attendance')}</TableHeaderCell>
+              <TableHeaderCell align="right">{tr('Marks ({max})', { max })}</TableHeaderCell>
+              <TableHeaderCell>{tr('Absent')}</TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {!sheet.students.length && <TableEmpty columns={6} icon={PenLine} title="No students" description="No students are enrolled or seated for this paper." />}
+            {!sheet.students.length && <TableEmpty columns={6} icon={PenLine} title={tr('No students')} description={tr('No students are enrolled or seated for this paper.')} />}
             {sheet.students.map((r, i) => {
               const isAbsent = absent[r.student.id] ?? r.absent;
               return (
@@ -164,21 +165,21 @@ function SheetEditor({ role, paperId, sectionId, onBack, onChanged }) {
                   <TableCell align="right">
                     {a.edit && !r.lockedByAttendance && !isAbsent ? (
                       <Input
-                        label={`Marks of ${r.student.name}`}
+                        label={tr('Marks of {name}', { name: r.student.name })}
                         hideLabel
                         inputMode="decimal"
-                        className="ml-auto w-24 text-right"
+                        className="ms-auto w-24 text-end"
                         value={typed[r.student.id] ?? (r.marks ?? '')}
                         error={errors[r.student.id]}
                         onChange={(e) => setTyped((t) => ({ ...t, [r.student.id]: e.target.value }))}
                       />
                     ) : (
-                      <span className="tabular-nums">{r.excused ? 'Excused' : isAbsent ? 'Absent' : (r.marks ?? '—')}</span>
+                      <span className="tabular-nums">{r.excused ? tr('Excused') : isAbsent ? tr('Absent') : (r.marks ?? '—')}</span>
                     )}
                   </TableCell>
                   <TableCell>
                     <Checkbox
-                      aria-label={`${r.student.name} absent`}
+                      aria-label={tr('{name} absent', { name: r.student.name })}
                       checked={isAbsent}
                       disabled={!a.edit || r.lockedByAttendance}
                       onChange={(e) => setAbsent((x) => ({ ...x, [r.student.id]: e.target.checked }))}
@@ -195,7 +196,7 @@ function SheetEditor({ role, paperId, sectionId, onBack, onChanged }) {
         onClose={() => setReturning(false)}
         onReturn={async (reason) => {
           await returnMarkSheet(role, paperId, sectionId, reason);
-          setMessage({ variant: 'success', text: 'Marks returned to the teacher.' });
+          setMessage({ variant: 'success', text: tr('Marks returned to the teacher.') });
           setVersion((n) => n + 1);
           onChanged();
         }}
@@ -225,44 +226,44 @@ export default function ExamMarksPage() {
   const list = useApiData(() => (examId ? loadMarkSheets(role, examId, { branch, status }) : Promise.resolve(null)), `sheets|${role}|${examId}|${branch}|${status}|${version}`);
 
   return (
-    <ExamPage title="Marks Entry" description="Teachers enter their papers’ marks in the Staff app; Managers and the School Owner review, enter and approve them here.">
+    <ExamPage title={tr('Marks Entry')} description={tr('Teachers enter their papers’ marks in the Staff app; Managers and the School Owner review, enter and approve them here.')}>
       {() =>
         open ? (
           <SheetEditor role={role} paperId={open.paper} sectionId={open.section} onBack={() => set({ paper: '', section: '' })} onChanged={() => setVersion((n) => n + 1)} />
         ) : (
           <>
-            <Card as="section" aria-label="Choose the examination" className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3">
-              <Select label="Examination" placeholder={choices.length ? undefined : 'No scheduled examinations'} options={choices.map((e) => ({ value: e.id, label: e.name }))} value={examId} onChange={(e) => set({ exam: e.target.value })} disabled={!choices.length} />
-              {owner && <Select label="Branch" options={[{ value: '', label: 'All branches' }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]} value={branch} onChange={(e) => set({ branch: e.target.value })} />}
-              <Select label="Status" options={STATUS_OPTIONS} value={status} onChange={(e) => set({ status: e.target.value })} />
+            <Card as="section" aria-label={tr('Choose the examination')} className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3">
+              <Select label={tr('Examination')} placeholder={choices.length ? undefined : tr('No scheduled examinations')} options={choices.map((e) => ({ value: e.id, label: e.name }))} value={examId} onChange={(e) => set({ exam: e.target.value })} disabled={!choices.length} />
+              {owner && <Select label={tr('Branch')} options={[{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]} value={branch} onChange={(e) => set({ branch: e.target.value })} />}
+              <Select label={tr('Status')} options={STATUS_OPTIONS} value={status} onChange={(e) => set({ status: e.target.value })} />
             </Card>
             {list.data && (
               <p className="text-small text-fg-secondary">
-                {list.data.counts.approved} approved · {list.data.counts.submitted} waiting for approval · {list.data.counts.returned} returned · {list.data.counts.draft} in progress
+               {tr('{approved} approved · {submitted} waiting for approval · {returned} returned · {draft} in progress', { approved: list.data.counts.approved, submitted: list.data.counts.submitted, returned: list.data.counts.returned, draft: list.data.counts.draft })}
               </p>
             )}
             {!examId && exams.data ? (
-              <NoScheduledExams items={exams.data.items} icon={PenLine} description="Marks are entered for scheduled examinations once their papers are sat." />
+              <NoScheduledExams items={exams.data.items} icon={PenLine} description={tr('Marks are entered for scheduled examinations once their papers are sat.')} />
             ) : list.status === 'error' && !list.data ? (
-              <ErrorState title="Mark sheets could not be loaded" description="Check your connection and try again." onRetry={list.retry} />
+              <ErrorState title={tr('Mark sheets could not be loaded')} description={tr('Check your connection and try again.')} onRetry={list.retry} />
             ) : (
               <Card className="overflow-hidden">
                 <div className="overflow-x-auto">
-                  <Table caption="Mark sheets by class and subject">
+                  <Table caption={tr('Mark sheets by class and subject')}>
                     <TableHead>
                       <TableRow interactive={false}>
-                        <TableHeaderCell>Class</TableHeaderCell>
-                        <TableHeaderCell>Subject</TableHeaderCell>
-                        <TableHeaderCell>Teacher</TableHeaderCell>
-                        <TableHeaderCell align="right">Entered</TableHeaderCell>
-                        <TableHeaderCell>Deadline</TableHeaderCell>
-                        <TableHeaderCell>Status</TableHeaderCell>
-                        <TableHeaderCell align="right">Actions</TableHeaderCell>
+                        <TableHeaderCell>{tr('Class')}</TableHeaderCell>
+                        <TableHeaderCell>{tr('Subject')}</TableHeaderCell>
+                        <TableHeaderCell>{tr('Teacher')}</TableHeaderCell>
+                        <TableHeaderCell align="right">{tr('Entered')}</TableHeaderCell>
+                        <TableHeaderCell>{tr('Deadline')}</TableHeaderCell>
+                        <TableHeaderCell>{tr('Status')}</TableHeaderCell>
+                        <TableHeaderCell align="right">{tr('Actions')}</TableHeaderCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
                       {!list.data && examId && <TableLoading columns={7} />}
-                      {list.data && !list.data.items.length && <TableEmpty columns={7} icon={PenLine} title="No mark sheets" description="Papers of classes with sections appear here." />}
+                      {list.data && !list.data.items.length && <TableEmpty columns={7} icon={PenLine} title={tr('No mark sheets')} description={tr('Papers of classes with sections appear here.')} />}
                       {(list.data?.items ?? []).map((i) => (
                         <TableRow key={`${i.paper.id}|${i.section.id}`}>
                           <TableCell className="font-medium">
@@ -270,12 +271,12 @@ export default function ExamMarksPage() {
                             {owner && <span className="block text-caption text-fg-muted">{i.section.branch.name}</span>}
                           </TableCell>
                           <TableCell>{i.paper.subject.name}</TableCell>
-                          <TableCell>{i.teachers.map((t) => t.name).join(', ') || <span className="text-fg-muted">None</span>}</TableCell>
+                          <TableCell>{i.teachers.map((t) => t.name).join(', ') || <span className="text-fg-muted">{tr('None')}</span>}</TableCell>
                           <TableCell align="right">{i.entered}/{i.students}</TableCell>
-                          <TableCell className={i.overdue ? 'tabular-nums text-error-fg' : 'tabular-nums'}>{i.deadline}{i.overdue ? ' (overdue)' : ''}</TableCell>
+                          <TableCell className={i.overdue ? 'tabular-nums text-error-fg' : 'tabular-nums'}>{i.deadline}{i.overdue ? tr(' (overdue)') : ''}</TableCell>
                           <TableCell><SheetBadge status={i.status} /></TableCell>
                           <TableCell align="right">
-                            <Button size="sm" variant="outline" onClick={() => set({ paper: i.paper.id, section: i.section.id })}>Open</Button>
+                            <Button size="sm" variant="outline" onClick={() => set({ paper: i.paper.id, section: i.section.id })}>{tr('Open')}</Button>
                           </TableCell>
                         </TableRow>
                       ))}

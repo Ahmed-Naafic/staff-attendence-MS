@@ -10,7 +10,8 @@
  */
 import { lessonKey } from '../lessons/lessonQueue';
 import { outboxHistory } from './outbox';
-
+
+import { t } from '../i18n/index.js';
 export const KEEP_DAYS = 90;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -50,7 +51,7 @@ export async function syncHistory(db, userId, { syncing = false } = {}) {
       key: `event:${e.client_event_id}`,
       kind: 'attendance',
       title: TYPE_LABEL[e.type] ?? e.type,
-      detail: 'Staff attendance',
+      detail: t('Staff attendance'),
       at: e.occurred_at,
       branch: e.branch_name ?? null,
       status: statusOf(e, syncing && e.state === 'pending'),
@@ -70,8 +71,8 @@ export async function syncHistory(db, userId, { syncing = false } = {}) {
       lessons.set(key, {
         key: `marks:${key}`,
         kind: 'lesson-marks',
-        title: 'Lesson marks',
-        detail: `${m.lesson_date} · period ${m.period}`,
+        title: t('Lesson marks'),
+        detail: t('{lesson_date} · period {period}', { lesson_date: m.lesson_date, period: m.period }),
         at: m.occurred_at,
         branch: m.branch_name ?? null,
         status,
@@ -94,7 +95,7 @@ export async function syncHistory(db, userId, { syncing = false } = {}) {
       key: `outbox:${o.id}`,
       kind: o.kind,
       title: o.label,
-      detail: o.replacesId ? 'Correction of a refused record' : o.kind === 'exam-marks' ? 'Examination marks (draft)' : o.kind,
+      detail: o.replacesId ? t('Correction of a refused record') : o.kind === 'exam-marks' ? t('Examination marks (draft)') : o.kind,
       at: o.createdAt,
       branch: o.branch?.name ?? null,
       status: statusOf(o, syncing && o.state === 'pending'),
@@ -110,9 +111,9 @@ export async function syncHistory(db, userId, { syncing = false } = {}) {
 /** Hides a rejected record from the list (kept on the phone until the 90-day clean-up). */
 export async function dismissRecord(db, ref, now = new Date()) {
   const at = now.toISOString();
-  if (ref.table === 'attendance_queue') return db.runAsync("UPDATE attendance_queue SET dismissed_at = ? WHERE client_event_id = ? AND state = 'rejected'", [at, ref.id]);
-  if (ref.table === 'outbox') return db.runAsync("UPDATE outbox SET dismissed_at = ? WHERE id = ? AND state = 'rejected'", [at, ref.id]);
-  for (const id of ref.ids ?? []) await db.runAsync("UPDATE lesson_mark_queue SET dismissed_at = ? WHERE client_mark_id = ? AND state = 'rejected'", [at, id]);
+  if (ref.table === 'attendance_queue') return db.runAsync('UPDATE attendance_queue SET dismissed_at = ? WHERE client_event_id = ? AND state = \'rejected\'', [at, ref.id]);
+  if (ref.table === 'outbox') return db.runAsync('UPDATE outbox SET dismissed_at = ? WHERE id = ? AND state = \'rejected\'', [at, ref.id]);
+  for (const id of ref.ids ?? []) await db.runAsync('UPDATE lesson_mark_queue SET dismissed_at = ? WHERE client_mark_id = ? AND state = \'rejected\'', [at, id]);
   return null;
 }
 
@@ -120,8 +121,8 @@ export async function dismissRecord(db, ref, now = new Date()) {
 export async function waitingCounts(db, userId) {
   const one = async (sql) => (await db.getFirstAsync(sql, [userId]))?.n ?? 0;
   return {
-    events: await one("SELECT COUNT(*) AS n FROM attendance_queue WHERE user_id = ? AND state = 'pending'"),
-    marks: await one("SELECT COUNT(*) AS n FROM lesson_mark_queue WHERE user_id = ? AND state = 'pending'"),
-    drafts: await one("SELECT COUNT(*) AS n FROM outbox WHERE user_id = ? AND state = 'pending'"),
+    events: await one('SELECT COUNT(*) AS n FROM attendance_queue WHERE user_id = ? AND state = \'pending\''),
+    marks: await one('SELECT COUNT(*) AS n FROM lesson_mark_queue WHERE user_id = ? AND state = \'pending\''),
+    drafts: await one('SELECT COUNT(*) AS n FROM outbox WHERE user_id = ? AND state = \'pending\''),
   };
 }

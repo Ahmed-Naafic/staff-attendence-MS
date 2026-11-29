@@ -10,7 +10,8 @@ import { InvoiceCreateModal } from '../components/FeeForms.jsx';
 import { FeeFilters, FeePage, Money, Stat, StatRow, StatusBadge, useFeeRole } from '../components/FeeShell.jsx';
 import { downloadInvoices, loadInvoices } from '../data/feeApi.js';
 import { dayText, INVOICE_STATUS } from '../utils/feeFormat.js';
-
+
+import { t } from '../../../i18n/index.js';
 function Invoices({ status, creating, setCreating }) {
   const role = useFeeRole();
   const [filters, setFilters] = useState({ class: '', section: '', branch: '', status: 'all', q: '', page: 1, pageSize: 20 });
@@ -34,46 +35,46 @@ function Invoices({ status, creating, setCreating }) {
       {notice && <Alert variant="info" onDismiss={() => setNotice('')}>{notice}</Alert>}
       {d && (
         <StatRow>
-          <Stat icon={FileText} tone="accent" label="Total invoices" value={d.counts.all - d.counts.cancelled} note={`${d.counts.draft} draft · ${d.counts.cancelled} cancelled`} />
-          <Stat icon={CheckCircle2} tone="success" label="Paid" value={d.counts.paid} />
-          <Stat icon={Clock} tone="warning" label="Partially paid" value={d.counts.partially_paid} />
-          <Stat icon={XCircle} tone="error" label="Unpaid (issued)" value={d.counts.issued} />
+          <Stat icon={FileText} tone="accent" label={t('Total invoices')} value={d.counts.all - d.counts.cancelled} note={t('{draft} draft · {cancelled} cancelled', { draft: d.counts.draft, cancelled: d.counts.cancelled })} />
+          <Stat icon={CheckCircle2} tone="success" label={t('Paid')} value={d.counts.paid} />
+          <Stat icon={Clock} tone="warning" label={t('Partially paid')} value={d.counts.partially_paid} />
+          <Stat icon={XCircle} tone="error" label={t('Unpaid (issued)')} value={d.counts.issued} />
         </StatRow>
       )}
       <Card className="p-4">
         <FeeFilters status={status} value={filters} onChange={setFilters} show={['branch', 'class', 'section']}>
-          <Select label="Status" size="sm" value={filters.status} onChange={(e) => set('status', e.target.value)} options={[{ value: 'all', label: 'All statuses' }, ...Object.entries(INVOICE_STATUS).map(([value, s]) => ({ value, label: s.label }))]} />
-          <Input label="Search" type="search" size="sm" placeholder="Invoice no. or student…" value={filters.q} onChange={(e) => set('q', e.target.value)} fieldClassName="sm:col-span-2" />
+          <Select label={t('Status')} size="sm" value={filters.status} onChange={(e) => set('status', e.target.value)} options={[{ value: 'all', label: t('All statuses') }, ...Object.entries(INVOICE_STATUS).map(([value, s]) => ({ value, label: s.label }))]} />
+          <Input label={t('Search')} type="search" size="sm" placeholder={t('Invoice no. or student…')} value={filters.q} onChange={(e) => set('q', e.target.value)} fieldClassName="sm:col-span-2" />
         </FeeFilters>
-        <p className="mt-3 text-caption text-fg-muted">Invoices have no payment deadline and are never overdue. Overdue applies to monthly fees, shown on Student Fees.</p>
+        <p className="mt-3 text-caption text-fg-muted">{t('Invoices have no payment deadline and are never overdue. Overdue applies to monthly fees, shown on Student Fees.')}</p>
       </Card>
       <Card className="overflow-hidden">
         {data.status === 'error' && !d ? (
-          <ErrorState title="Invoices could not be loaded" onRetry={data.retry} />
+          <ErrorState title={t('Invoices could not be loaded')} onRetry={data.retry} />
         ) : (
-          <div className="overflow-x-auto" role="region" aria-label="Invoices" tabIndex={0}>
-            <Table caption="Invoices, newest first">
+          <div className="overflow-x-auto" role="region" aria-label={t('Invoices')} tabIndex={0}>
+            <Table caption={t('Invoices, newest first')}>
               <TableHead>
                 <TableRow interactive={false}>
                   <TableHeaderCell>#</TableHeaderCell>
-                  <TableHeaderCell>Invoice No.</TableHeaderCell>
-                  <TableHeaderCell>Student</TableHeaderCell>
-                  <TableHeaderCell>Class</TableHeaderCell>
-                  <TableHeaderCell align="right">Amount</TableHeaderCell>
-                  <TableHeaderCell align="right">Paid</TableHeaderCell>
-                  <TableHeaderCell align="right">Balance</TableHeaderCell>
-                  <TableHeaderCell>Status</TableHeaderCell>
-                  <TableHeaderCell>Date</TableHeaderCell>
-                  <TableHeaderCell align="right">Actions</TableHeaderCell>
+                  <TableHeaderCell>{t('Invoice No.')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Student')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Class')}</TableHeaderCell>
+                  <TableHeaderCell align="right">{t('Amount')}</TableHeaderCell>
+                  <TableHeaderCell align="right">{t('Paid')}</TableHeaderCell>
+                  <TableHeaderCell align="right">{t('Balance')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Date')}</TableHeaderCell>
+                  <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {!d && <TableLoading columns={10} />}
-                {d && !d.items.length && <TableEmpty columns={10} icon={FileText} title="No invoices" description="Create an invoice for a student, or invoices for a whole class." />}
+                {d && !d.items.length && <TableEmpty columns={10} icon={FileText} title={t('No invoices')} description={t('Create an invoice for a student, or invoices for a whole class.')} />}
                 {d?.items.map((inv, i) => (
                   <TableRow key={inv.id} className="cursor-pointer" onClick={() => setPreview(inv.id)}>
                     <TableCell className="tabular-nums text-fg-muted">{(d.page - 1) * d.pageSize + i + 1}</TableCell>
-                    <TableCell className="font-medium">{inv.number ?? 'Draft'}</TableCell>
+                    <TableCell className="font-medium">{inv.number ?? t('Draft')}</TableCell>
                     <TableCell>{inv.student.name}<span className="block text-caption text-fg-muted">{inv.student.studentNumber}</span></TableCell>
                     <TableCell>{inv.student.class ?? '—'}</TableCell>
                     <TableCell align="right"><Money value={inv.totals.total} currency={currency} /></TableCell>
@@ -82,7 +83,7 @@ function Invoices({ status, creating, setCreating }) {
                     <TableCell><StatusBadge map={INVOICE_STATUS} value={inv.status} /></TableCell>
                     <TableCell>{dayText((inv.issuedAt ?? inv.createdAt).slice(0, 10))}</TableCell>
                     <TableCell align="right" onClick={(e) => e.stopPropagation()}>
-                      <DropdownMenu label={`Actions for ${inv.number ?? 'draft'}`} items={[{ label: 'Preview', onSelect: () => setPreview(inv.id) }, inv.batchId && { label: 'Download its bulk batch (PDF)', onSelect: () => batchPdf(inv.batchId) }].filter(Boolean)} />
+                      <DropdownMenu label={t('Actions for {v1}', { v1: inv.number ?? 'draft' })} items={[{ label: t('Preview'), onSelect: () => setPreview(inv.id) }, inv.batchId && { label: t('Download its bulk batch (PDF)'), onSelect: () => batchPdf(inv.batchId) }].filter(Boolean)} />
                     </TableCell>
                   </TableRow>
                 ))}
@@ -90,7 +91,7 @@ function Invoices({ status, creating, setCreating }) {
             </Table>
           </div>
         )}
-        {d && d.total > 0 && <Pagination page={d.page} pageSize={d.pageSize} total={d.total} onPageChange={(p) => set('page', p)} itemLabel="invoices" className="px-4 py-3" />}
+        {d && d.total > 0 && <Pagination page={d.page} pageSize={d.pageSize} total={d.total} onPageChange={(p) => set('page', p)} itemLabel={t('invoices')} className="px-4 py-3" />}
       </Card>
       <InvoiceCreateModal
         role={role}
@@ -119,10 +120,10 @@ export default function InvoicesPage() {
   const [creating, setCreating] = useState(() => (['single', 'bulk'].includes(params.get('new')) ? params.get('new') : null));
   return (
     <FeePage
-      title="Invoices"
-      description="Invoices made when needed, one per student, with discounts, previous payments and the balance."
-      secondaryActions={() => <Button variant="outline" leftIcon={FileStack} onClick={() => setCreating('bulk')}>Bulk Invoice</Button>}
-      primaryAction={() => <Button leftIcon={Plus} onClick={() => setCreating('single')}>New Invoice</Button>}
+      title={t('Invoices')}
+      description={t('Invoices made when needed, one per student, with discounts, previous payments and the balance.')}
+      secondaryActions={() => <Button variant="outline" leftIcon={FileStack} onClick={() => setCreating('bulk')}>{t('Bulk Invoice')}</Button>}
+      primaryAction={() => <Button leftIcon={Plus} onClick={() => setCreating('single')}>{t('New Invoice')}</Button>}
     >
       {(status) => <Invoices status={status} creating={creating} setCreating={setCreating} />}
     </FeePage>

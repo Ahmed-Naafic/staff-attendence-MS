@@ -30,17 +30,18 @@ import { WEEK, WEEKDAY_SHORT } from '../../academic-calendar/utils/calendarRules
 import { BellScheduleModal, BellTimesModal } from '../components/BellModals.jsx';
 import { cancelBellTimes, loadBellSchedule, loadBellSchedules, loadSchoolWeek, setBellScheduleActive } from '../data/timetableApi.js';
 import { bellWeekWarnings, summaryText, VERSION_STATES } from '../utils/timetableRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 /** One version's lessons and breaks, by weekday. */
 function TimesTable({ version }) {
   const days = WEEK.filter((d) => version.periods.some((p) => p.days.includes(d)));
   return (
-    <div role="region" aria-label="Times by weekday" tabIndex={0} className="overflow-x-auto">
+    <div role="region" aria-label={t('Times by weekday')} tabIndex={0} className="overflow-x-auto">
       <table className="text-small">
         <tbody>
           {days.map((d) => (
             <tr key={d} className="border-t border-border first:border-t-0">
-              <th scope="row" className="py-2 pr-3 text-left font-medium text-fg">
+              <th scope="row" className="py-2 pe-3 text-start font-medium text-fg">
                 {WEEKDAY_SHORT[d]}
               </th>
               <td className="py-2">
@@ -53,8 +54,8 @@ function TimesTable({ version }) {
                         key={`${p.kind}${p.number}${p.start}`}
                         className={`rounded px-2 py-1 tabular-nums ${p.kind === 'lesson' ? 'bg-muted/50 text-fg' : p.mainBreak ? 'bg-warning-soft text-warning-fg' : 'bg-info-soft text-info-fg'}`}
                       >
-                        {p.kind === 'lesson' ? `P${p.number}` : p.name || 'Break'} {p.start}–{p.end}
-                        {p.mainBreak ? ' · main' : ''}
+                        {p.kind === 'lesson' ? `P${p.number}` : p.name || t('Break')} {p.start}–{p.end}
+                        {p.mainBreak ? t(' · main') : ''}
                       </li>
                     ))}
                 </ul>
@@ -94,7 +95,7 @@ export default function BellSchedulesPage() {
   const detail = useApiData(() => (selectedId ? loadBellSchedule(role, selectedId) : Promise.resolve(null)), `bell|${selectedId}|${version}`);
   const branches = useApiData(() => (owner ? loadOwnerBranches() : Promise.resolve([])), `branches|${role}`);
   const school = useApiData(() => (owner ? loadOwnerSchoolStatus() : Promise.resolve(null)), `school|${version}`);
-  const unavailable = school.data === 'suspended' ? 'Your school is suspended.' : undefined;
+  const unavailable = school.data === 'suspended' ? t('Your school is suspended.') : undefined;
   const bell = detail.data?.bellSchedule.id === selectedId ? detail.data.bellSchedule : null;
   // The shown schedule's times against today's school week (school days and staff shifts).
   const week = useApiData(() => (bell ? loadSchoolWeek(role, { branch: bell.branch?.id }) : Promise.resolve(null)), `week|${role}|${bell?.id ?? ''}|${bell?.branch?.id ?? ''}|${version}`);
@@ -110,15 +111,15 @@ export default function BellSchedulesPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Bell Schedules"
+        title={t('Bell Schedules')}
         description={
           owner
-            ? 'The times of the school day: lessons, breaks and the main break that splits the day into two halves. School-wide schedules can be used by every branch; a branch can also have its own.'
-            : 'The times of the school day. Your School Owner’s school-wide schedules can be used by your sections; you can also make your branch’s own.'
+            ? t('The times of the school day: lessons, breaks and the main break that splits the day into two halves. School-wide schedules can be used by every branch; a branch can also have its own.')
+            : t('The times of the school day. Your School Owner’s school-wide schedules can be used by your sections; you can also make your branch’s own.')
         }
         primaryAction={
           <Button leftIcon={Plus} onClick={() => setDialog({ type: 'create' })} unavailableReason={unavailable}>
-            Add Bell Schedule
+           {t('Add Bell Schedule')}
           </Button>
         }
       />
@@ -128,8 +129,8 @@ export default function BellSchedulesPage() {
         </Alert>
       )}
       {warnings.length > 0 && (
-        <Alert variant="warning" title="Some lessons will not take place" onDismiss={() => setWarnings([])}>
-          <ul className="list-disc pl-5">
+        <Alert variant="warning" title={t('Some lessons will not take place')} onDismiss={() => setWarnings([])}>
+          <ul className="list-disc ps-5">
             {warnings.map((w) => (
               <li key={w.sectionId}>{w.message}</li>
             ))}
@@ -139,37 +140,37 @@ export default function BellSchedulesPage() {
 
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border px-4 py-3">
-          <h2 className="text-card-title text-fg">Schedules</h2>
+          <h2 className="text-card-title text-fg">{t('Schedules')}</h2>
           <Select
-            label="Show"
+            label={t('Show')}
             fieldClassName="w-48"
             options={[
-              { value: 'active', label: 'Active' },
-              { value: 'inactive', label: 'Inactive' },
-              { value: 'all', label: 'All' },
+              { value: 'active', label: t('Active') },
+              { value: 'inactive', label: t('Inactive') },
+              { value: 'all', label: t('All') },
             ]}
             value={status}
             onChange={(e) => setStatus(e.target.value)}
           />
         </div>
         {list.status === 'error' && !list.data ? (
-          <ErrorState title="Bell schedules could not be loaded" description="Check your connection and try again." onRetry={list.retry} />
+          <ErrorState title={t('Bell schedules could not be loaded')} description={t('Check your connection and try again.')} onRetry={list.retry} />
         ) : (
-          <div role="region" aria-label="Bell schedules" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-            <Table caption="Bell schedules">
+          <div role="region" aria-label={t('Bell schedules')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+            <Table caption={t('Bell schedules')}>
               <TableHead>
                 <TableRow interactive={false}>
-                  <TableHeaderCell>Name</TableHeaderCell>
-                  <TableHeaderCell>For</TableHeaderCell>
-                  <TableHeaderCell>Times now</TableHeaderCell>
-                  <TableHeaderCell>Sections</TableHeaderCell>
-                  <TableHeaderCell>Status</TableHeaderCell>
-                  <TableHeaderCell align="right">Actions</TableHeaderCell>
+                  <TableHeaderCell>{t('Name')}</TableHeaderCell>
+                  <TableHeaderCell>{t('For')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Times now')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Sections')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                  <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {!list.data && <TableLoading columns={6} />}
-                {list.data && !items.length && <TableEmpty columns={6} icon={BellRing} title="No bell schedules yet" description="Add one, then set its lessons and breaks." />}
+                {list.data && !items.length && <TableEmpty columns={6} icon={BellRing} title={t('No bell schedules yet')} description={t('Add one, then set its lessons and breaks.')} />}
                 {items.map((b) => (
                   <TableRow key={b.id}>
                     <TableCell className="font-medium">
@@ -178,28 +179,28 @@ export default function BellSchedulesPage() {
                       </button>
                       {b.description && <span className="block text-caption font-normal text-fg-muted">{b.description}</span>}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-fg-secondary">{b.branch ? b.branch.name : 'Whole school'}</TableCell>
+                    <TableCell className="whitespace-nowrap text-fg-secondary">{b.branch ? b.branch.name : t('Whole school')}</TableCell>
                     <TableCell className="text-fg-secondary">
-                      {b.current ? summaryText(b.current.summary) : <span className="text-warning-fg">No times yet</span>}
-                      {b.current && b.current.state === 'scheduled' && <span className="block text-caption">From {formatFullDay(b.current.effectiveFrom)}</span>}
-                      {b.scheduledChanges > 0 && b.current?.state === 'current' && <span className="block text-caption">A change is scheduled</span>}
+                      {b.current ? summaryText(b.current.summary) : <span className="text-warning-fg">{t('No times yet')}</span>}
+                      {b.current && b.current.state === 'scheduled' && <span className="block text-caption">{t('From')} {formatFullDay(b.current.effectiveFrom)}</span>}
+                      {b.scheduledChanges > 0 && b.current?.state === 'current' && <span className="block text-caption">{t('A change is scheduled')}</span>}
                     </TableCell>
                     <TableCell className="tabular-nums text-fg-secondary">{b.sectionsUsing ?? 0}</TableCell>
                     <TableCell>
-                      <Badge variant={b.status === 'active' ? 'success' : 'neutral'}>{b.status === 'active' ? 'Active' : 'Inactive'}</Badge>
+                      <Badge variant={b.status === 'active' ? 'success' : 'neutral'}>{b.status === 'active' ? t('Active') : t('Inactive')}</Badge>
                     </TableCell>
                     <TableCell align="right">
                       {b.canManage ? (
                         <TableActions>
                           <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'edit', bell: b })} unavailableReason={unavailable}>
-                            Edit
+                           {t('Edit')}
                           </Button>
                           <Button size="sm" variant="ghost" onClick={() => setDialog({ type: b.status === 'active' ? 'deactivate' : 'reactivate', bell: b })} unavailableReason={unavailable}>
-                            {b.status === 'active' ? 'Deactivate' : 'Reactivate'}
+                            {b.status === 'active' ? t('Deactivate') : t('Reactivate')}
                           </Button>
                         </TableActions>
                       ) : (
-                        <span className="text-small text-fg-muted">Managed by your School Owner</span>
+                        <span className="text-small text-fg-muted">{t('Managed by your School Owner')}</span>
                       )}
                     </TableCell>
                   </TableRow>
@@ -213,7 +214,7 @@ export default function BellSchedulesPage() {
       {selectedId && !bell && detail.status !== 'error' && <Skeleton className="h-48" />}
       {selectedId && detail.status === 'error' && !bell && (
         <Card>
-          <ErrorState title="The bell schedule could not be loaded" description="It may not exist, or not be part of your school." onRetry={detail.retry} />
+          <ErrorState title={t('The bell schedule could not be loaded')} description={t('It may not exist, or not be part of your school.')} onRetry={detail.retry} />
         </Card>
       )}
       {bell && (
@@ -223,24 +224,24 @@ export default function BellSchedulesPage() {
               <h2 id="bell-detail" className="text-card-title text-fg">
                 {bell.name}
               </h2>
-              <p className="text-small text-fg-secondary">{bell.branch ? `${bell.branch.name}’s own schedule.` : 'School-wide: every branch can use it.'}</p>
+              <p className="text-small text-fg-secondary">{bell.branch ? t('{name}’s own schedule.', { name: bell.branch.name }) : t('School-wide: every branch can use it.')}</p>
             </div>
             <div className="flex gap-2">
               {bell.canManage && bell.status === 'active' && (
                 <Button onClick={() => setDialog({ type: 'times' })} unavailableReason={unavailable}>
-                  {bell.versions.length ? 'Change Times' : 'Set Times'}
+                  {bell.versions.length ? t('Change Times') : t('Set Times')}
                 </Button>
               )}
               <Button variant="outline" onClick={() => select('')}>
-                Close
+               {t('Close')}
               </Button>
             </div>
           </div>
-          {!bell.versions.length && <Alert variant="info">No times yet. Set the lessons and breaks before sections use this schedule.</Alert>}
+          {!bell.versions.length && <Alert variant="info">{t('No times yet. Set the lessons and breaks before sections use this schedule.')}</Alert>}
           {bell.current && <TimesTable version={bell.current} />}
           {weekWarnings.length > 0 && (
-            <Alert variant="warning" title="These times do not fit the school week">
-              <ul className="list-disc pl-5">
+            <Alert variant="warning" title={t('These times do not fit the school week')}>
+              <ul className="list-disc ps-5">
                 {weekWarnings.map((w) => (
                   <li key={w}>{w}</li>
                 ))}
@@ -248,14 +249,14 @@ export default function BellSchedulesPage() {
             </Alert>
           )}
           {bell.versions.length > 0 && (
-            <div role="region" aria-label="Changes of times" tabIndex={0} className="overflow-x-auto">
-              <Table caption={`Changes of ${bell.name}'s times`}>
+            <div role="region" aria-label={t('Changes of times')} tabIndex={0} className="overflow-x-auto">
+              <Table caption={t('Changes of {name}\'s times', { name: bell.name })}>
                 <TableHead>
                   <TableRow interactive={false}>
-                    <TableHeaderCell>From</TableHeaderCell>
-                    <TableHeaderCell>Times</TableHeaderCell>
-                    <TableHeaderCell>Status</TableHeaderCell>
-                    <TableHeaderCell align="right">Actions</TableHeaderCell>
+                    <TableHeaderCell>{t('From')}</TableHeaderCell>
+                    <TableHeaderCell>{t('Times')}</TableHeaderCell>
+                    <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                    <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -269,7 +270,7 @@ export default function BellSchedulesPage() {
                       <TableCell align="right">
                         {bell.canManage && v.state === 'scheduled' && (
                           <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'cancel-times', version: v })} unavailableReason={unavailable}>
-                            Cancel
+                           {t('Cancel')}
                           </Button>
                         )}
                       </TableCell>
@@ -311,18 +312,18 @@ export default function BellSchedulesPage() {
       <ConfirmModal
         open={dialog?.type === 'deactivate' || dialog?.type === 'reactivate'}
         onClose={() => setDialog(null)}
-        title={dialog?.type === 'deactivate' ? `Deactivate ${dialog?.bell?.name}?` : `Reactivate ${dialog?.bell?.name}?`}
-        description={dialog?.type === 'deactivate' ? 'It can then not be chosen for timetables. A schedule still used by a section’s timetable cannot be deactivated.' : 'It can then be chosen for timetables again.'}
-        confirmLabel={dialog?.type === 'deactivate' ? 'Deactivate' : 'Reactivate'}
+        title={dialog?.type === 'deactivate' ? t('Deactivate {v1}?', { v1: dialog?.bell?.name }) : t('Reactivate {v1}?', { v1: dialog?.bell?.name })}
+        description={dialog?.type === 'deactivate' ? t('It can then not be chosen for timetables. A schedule still used by a section’s timetable cannot be deactivated.') : t('It can then be chosen for timetables again.')}
+        confirmLabel={dialog?.type === 'deactivate' ? t('Deactivate') : t('Reactivate')}
         run={() => setBellScheduleActive(role, dialog.bell.id, dialog.type === 'reactivate')}
         onDone={(b) => done(`${b.name} is now ${b.status}.`)}
       />
       <ConfirmModal
         open={dialog?.type === 'cancel-times'}
         onClose={() => setDialog(null)}
-        title="Cancel this change of times?"
-        description={dialog?.version ? `The times from ${formatFullDay(dialog.version.effectiveFrom)} are cancelled; the times before them continue. It is kept as cancelled.` : ''}
-        confirmLabel="Cancel change"
+        title={t('Cancel this change of times?')}
+        description={dialog?.version ? t('The times from {formatFullDay} are cancelled; the times before them continue. It is kept as cancelled.', { formatFullDay: formatFullDay(dialog.version.effectiveFrom) }) : ''}
+        confirmLabel={t('Cancel change')}
         run={() => cancelBellTimes(role, bell.id, dialog.version.id)}
         onDone={() => done('The change of times was cancelled.')}
       />

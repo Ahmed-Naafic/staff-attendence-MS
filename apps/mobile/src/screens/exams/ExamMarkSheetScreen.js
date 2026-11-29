@@ -23,7 +23,8 @@ import { AppText, Badge, Button, LoadingView, Notice, Screen, ScreenHeader } fro
 import { markChanges, SHEET_LABELS, SHEET_TONES } from '../../exams/examRules';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space, TOUCH } from '../../theme/tokens';
-
+
+import { t as tr } from '../../i18n/index.js';
 export default function ExamMarkSheetScreen({ navigation, route }) {
   const { api, user } = useSession();
   const { openDatabase, syncNow, reloadQueue, online } = useAttendance();
@@ -64,7 +65,7 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     load().catch(() => {});
   }, [load]);
-  if (!sheet) return message ? <Screen><ScreenHeader title="Marks" onBack={() => navigation.goBack()} /><View style={{ padding: space(5) }}><Notice title="These marks could not be loaded" message={message.text} onRetry={load} /></View></Screen> : <LoadingView label="Loading marks…" />;
+  if (!sheet) return message ? <Screen><ScreenHeader title={tr('Marks')} onBack={() => navigation.goBack()} /><View style={{ padding: space(5) }}><Notice title={tr('These marks could not be loaded')} message={message.text} onRetry={load} /></View></Screen> : <LoadingView label={tr('Loading marks…')} />;
 
   const max = sheet.paper.maxMarks;
   const { entries, errors } = markChanges(sheet.students, typed, absent, max);
@@ -88,9 +89,9 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
         setTyped({});
         setAbsent({});
         await load();
-        setMessage({ tone: 'success', text: replacesId ? 'Correction saved.' : 'Marks saved.' });
+        setMessage({ tone: 'success', text: replacesId ? tr('Correction saved.') : tr('Marks saved.') });
       } else if (item.state === 'rejected') {
-        setMessage({ tone: 'error', text: item.errorMessage ?? 'The server did not accept these marks.' });
+        setMessage({ tone: 'error', text: item.errorMessage ?? tr('The server did not accept these marks.') });
       } else {
         // Kept on the phone: show the typed marks on the saved sheet until the upload.
         const next = { ...sheet, students: sheet.students.map((s) => { const e = entries.find((x) => x.student === s.student.id); return e ? { ...s, marks: e.marks, absent: e.absent } : s; }) };
@@ -99,7 +100,7 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
         setTyped({});
         setAbsent({});
         await countDrafts();
-        setMessage({ tone: 'warning', text: 'Saved on this phone. The marks upload when you’re back online; check them in Sync status.' });
+        setMessage({ tone: 'warning', text: tr('Saved on this phone. The marks upload when you’re back online; check them in Sync status.') });
       }
     } catch (e) {
       setMessage({ tone: 'error', text: userMessage(e) });
@@ -123,7 +124,7 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
   };
   return (
     <Screen edges={['top', 'bottom']}>
-      <ScreenHeader title={`${sheet.paper.subject.name} · ${sheet.section.name}`} subtitle={`Out of ${max} · due ${sheet.deadline}`} onBack={() => navigation.goBack()} />
+      <ScreenHeader title={`${sheet.paper.subject.name} · ${sheet.section.name}`} subtitle={tr('Out of {max} · due {deadline}', { max, deadline: sheet.deadline })} onBack={() => navigation.goBack()} />
       <FlatList
         testID="mark-sheet"
         data={sheet.students}
@@ -135,13 +136,13 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
           <View style={{ gap: space(3), marginBottom: space(3) }}>
             <View style={styles.row}>
               <Badge tone={SHEET_TONES[sheet.status]} label={SHEET_LABELS[sheet.status]} />
-              <AppText variant="small" color={colors.fgSecondary}>{sheet.stats.entered}/{sheet.stats.students} entered</AppText>
+              <AppText variant="small" color={colors.fgSecondary}>{sheet.stats.entered}{tr('/{students} entered', { students: sheet.stats.students })}</AppText>
             </View>
-            {sheet.status === 'returned' && sheet.returnedReason ? <Notice tone="warning" title="Returned to you" message={sheet.returnedReason} /> : null}
-            {!edit ? <Notice tone="info" message={sheet.status === 'submitted' ? 'Submitted for approval. Your Manager returns it if something needs correcting.' : sheet.status === 'approved' ? 'Approved.' : `The deadline (${sheet.deadline}) has passed. Your Manager enters these marks now.`} /> : null}
-            {saved ? <Notice tone="warning" icon="wifi" title="Saved copy of this sheet" message="You’re working offline. Saved marks upload when you’re back online." /> : null}
-            {replacesId ? <Notice tone="info" title="Correcting refused marks" message="Your correction is a new upload; the refused one stays in Sync status." /> : null}
-            {waitingDrafts ? <Notice tone="info" icon="cloud-upload-outline" message={`${waitingDrafts} saved change${waitingDrafts === 1 ? ' is' : 's are'} waiting to upload. Submit once ${waitingDrafts === 1 ? 'it has' : 'they have'} uploaded.`} /> : null}
+            {sheet.status === 'returned' && sheet.returnedReason ? <Notice tone="warning" title={tr('Returned to you')} message={sheet.returnedReason} /> : null}
+            {!edit ? <Notice tone="info" message={sheet.status === 'submitted' ? tr('Submitted for approval. Your Manager returns it if something needs correcting.') : sheet.status === 'approved' ? tr('Approved.') : tr('The deadline ({deadline}) has passed. Your Manager enters these marks now.', { deadline: sheet.deadline })} /> : null}
+            {saved ? <Notice tone="warning" icon="wifi" title={tr('Saved copy of this sheet')} message={tr('You’re working offline. Saved marks upload when you’re back online.')} /> : null}
+            {replacesId ? <Notice tone="info" title={tr('Correcting refused marks')} message={tr('Your correction is a new upload; the refused one stays in Sync status.')} /> : null}
+            {waitingDrafts ? <Notice tone="info" icon="cloud-upload-outline" message={tr('{waitingDrafts} saved change{v2} waiting to upload. Submit once {v3} uploaded.', { waitingDrafts, v2: waitingDrafts === 1 ? ' is' : 's are', v3: waitingDrafts === 1 ? 'it has' : 'they have' })} /> : null}
             {message ? <Notice tone={message.tone} message={message.text} /> : null}
           </View>
         }
@@ -155,31 +156,31 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
                 <AppText variant="caption" color={errors[id] ? colors.errorFg : colors.fgMuted}>{errors[id] ?? item.student.number}</AppText>
               </View>
               {item.lockedByAttendance ? (
-                <Badge tone="warning" label={item.excused ? 'Excused' : 'Absent'} />
+                <Badge tone="warning" label={item.excused ? tr('Excused') : tr('Absent')} />
               ) : (
                 <>
                   {edit && !isAbsent ? (
                     <TextInput
                       testID={`marks-${id}`}
-                      accessibilityLabel={`Marks of ${item.student.name}`}
+                      accessibilityLabel={tr('Marks of {name}', { name: item.student.name })}
                       keyboardType="decimal-pad"
                       value={typed[id] ?? (item.marks === null ? '' : String(item.marks))}
                       onChangeText={(t) => setTyped((x) => ({ ...x, [id]: t }))}
                       style={[styles.input, { borderColor: errors[id] ? colors.error : colors.border, color: colors.fg, backgroundColor: colors.surface }]}
                     />
                   ) : (
-                    <AppText variant="cardTitle">{isAbsent ? 'Absent' : (item.marks ?? '—')}</AppText>
+                    <AppText variant="cardTitle">{isAbsent ? tr('Absent') : (item.marks ?? '—')}</AppText>
                   )}
                   {edit ? (
                     <Pressable
                       testID={`absent-${id}`}
                       accessibilityRole="checkbox"
                       accessibilityState={{ checked: isAbsent }}
-                      accessibilityLabel={`${item.student.name} absent`}
+                      accessibilityLabel={tr('{name} absent', { name: item.student.name })}
                       onPress={() => setAbsent((x) => ({ ...x, [id]: !isAbsent }))}
                       style={[styles.absent, { borderColor: isAbsent ? colors.error : colors.border, backgroundColor: isAbsent ? colors.errorSoft : colors.surface }]}
                     >
-                      <AppText variant="caption" color={isAbsent ? colors.errorFg : colors.fgSecondary}>Absent</AppText>
+                      <AppText variant="caption" color={isAbsent ? colors.errorFg : colors.fgSecondary}>{tr('Absent')}</AppText>
                     </Pressable>
                   ) : null}
                 </>
@@ -190,8 +191,8 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
         ListFooterComponent={
           edit ? (
             <View style={{ gap: space(2), marginTop: space(5) }}>
-              <Button testID="save-marks" title={entries.length ? `Save ${entries.length}` : 'Save marks'} icon="checkmark" loading={busy === 'save'} disabled={!entries.length || Object.keys(errors).length > 0} onPress={saveDraft} />
-              <Button testID="submit-marks" title="Submit for approval" variant="ghost" loading={busy === 'submit'} disabled={!sheet.actions.submit || entries.length > 0 || waitingDrafts > 0 || !online || saved} onPress={() => run('submit', () => submitMarks(api, paperId, sectionId), 'Submitted for approval.')} />
+              <Button testID="save-marks" title={entries.length ? tr('Save {length}', { length: entries.length }) : tr('Save marks')} icon="checkmark" loading={busy === 'save'} disabled={!entries.length || Object.keys(errors).length > 0} onPress={saveDraft} />
+              <Button testID="submit-marks" title={tr('Submit for approval')} variant="ghost" loading={busy === 'submit'} disabled={!sheet.actions.submit || entries.length > 0 || waitingDrafts > 0 || !online || saved} onPress={() => run('submit', () => submitMarks(api, paperId, sectionId), 'Submitted for approval.')} />
             </View>
           ) : null
         }

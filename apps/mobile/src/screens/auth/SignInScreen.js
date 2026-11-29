@@ -9,7 +9,8 @@ import { useSession } from '../../auth/SessionProvider';
 import { AppText, Button, ConfirmDialog, Icon, Logo, Notice, Screen, TextField } from '../../components/ui';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
-
+
+import { t } from '../../i18n/index.js';
 export default function SignInScreen() {
   const { colors } = useTheme();
   const { signIn, notice, configured } = useSession();
@@ -24,8 +25,8 @@ export default function SignInScreen() {
   async function submit() {
     if (busy) return;
     const problems = {};
-    if (!phone.trim()) problems.phone = 'Enter your phone number or email.';
-    if (!password) problems.password = 'Enter your password.';
+    if (!phone.trim()) problems.phone = t('Enter your phone number or email.');
+    if (!password) problems.password = t('Enter your password.');
     setErrors(problems);
     setFailure(null);
     if (Object.keys(problems).length) return;
@@ -45,14 +46,14 @@ export default function SignInScreen() {
           <View style={styles.brand}>
             <Logo size={72} />
             <AppText variant="display" color={colors.fg} style={{ marginTop: space(3), fontSize: 32 }}>
-              EduTrack
+             {t('EduTrack')}
             </AppText>
             <AppText variant="body" color={colors.fgSecondary}>
-              Staff Attendance
+             {t('Staff Attendance')}
             </AppText>
           </View>
 
-          {!configured ? <Notice tone="error" title="Server not set" message="The app has no server address. Set EXPO_PUBLIC_API_URL and restart it." /> : null}
+          {!configured ? <Notice tone="error" title={t('Server not set')} message={t('The app has no server address. Set EXPO_PUBLIC_API_URL and restart it.')} /> : null}
           {notice ? (
             <View style={{ marginBottom: space(4) }}>
               <Notice tone="info" message={notice} />
@@ -66,11 +67,11 @@ export default function SignInScreen() {
 
           <TextField
             testID="phone"
-            label="Phone number or email"
+            label={t('Phone number or email')}
             icon="person-outline"
             value={phone}
             onChangeText={setPhone}
-            placeholder="Staff: phone number · Managers: email"
+            placeholder={t('Staff: phone number · Managers: email')}
             keyboardType="email-address"
             autoCapitalize="none"
             autoCorrect={false}
@@ -83,7 +84,7 @@ export default function SignInScreen() {
           <TextField
             testID="password"
             ref={passwordInput}
-            label="Password"
+            label={t('Password')}
             icon="lock-closed-outline"
             value={password}
             onChangeText={setPassword}
@@ -94,10 +95,10 @@ export default function SignInScreen() {
             onSubmitEditing={submit}
             error={errors.password}
           />
-          <Button testID="sign-in" title="Sign in" onPress={submit} loading={busy} disabled={!configured} style={{ marginTop: space(2) }} />
+          <Button testID="sign-in" title={t('Sign in')} onPress={submit} loading={busy} disabled={!configured} style={{ marginTop: space(2) }} />
           <Pressable accessibilityRole="button" onPress={() => setForgotOpen(true)} style={styles.forgot} hitSlop={8}>
             <AppText variant="label" color={colors.interactive} style={{ fontWeight: '600' }}>
-              Forgot password?
+             {t('Forgot password?')}
             </AppText>
           </Pressable>
 
@@ -108,9 +109,9 @@ export default function SignInScreen() {
       </KeyboardAvoidingView>
       <ConfirmDialog
         visible={forgotOpen}
-        title="Forgot your password?"
-        message="Ask your branch Manager to set a new temporary password for you. Then sign in with it and choose a new password."
-        confirmLabel="OK"
+        title={t('Forgot your password?')}
+        message={t('Ask your branch Manager to set a new temporary password for you. Then sign in with it and choose a new password.')}
+        confirmLabel={t('OK')}
         cancelLabel={null}
         onConfirm={() => setForgotOpen(false)}
         onCancel={() => setForgotOpen(false)}

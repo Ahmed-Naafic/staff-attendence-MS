@@ -22,13 +22,14 @@ import {
 import { clearanceExams, examClearance, grantException, listStudentClearance, readClearanceQuery, readException, revokeException, studentClearance } from './feeClearance.service.js';
 import { closeCash, correctClosing, getClosing, listClosings, myClosing, readClosing, readClosingsQuery, readCorrection } from './feeClosings.service.js';
 import { assignDiscount, createPolicy, listPolicies, listStudentDiscounts, readAssignment, readPolicy, revokeDiscount, setPolicyActive, updatePolicy } from './feeDiscounts.service.js';
-import { invoicesPdf, receiptPdf, reportPdf, reportXlsx } from './feeDocuments.js';
+import { invoicesPdf, localizeReport, receiptPdf, reportPdf, reportXlsx } from './feeDocuments.js';
+import { requestLanguage } from '../../common/i18n.js';
 import { ensureGenerated, generationStatus, runGenerationByHand } from './feeGeneration.service.js';
 import { cancelInvoice, createBulkInvoices, createInvoice, findScopedInvoice, getInvoice, invoicesForPdf, issueInvoice, listInvoices, readInvoiceRequest, readInvoicesQuery } from './feeInvoices.service.js';
 import { logReminder, parentReminders, readReminderLog } from './feeJobs.js';
 import { findScopedReceipt, getPayment, listPayments, markReceiptPrinted, payableObligations, readPayment, readPaymentsQuery, recordPayment, reversePayment, searchPayers } from './feePayments.service.js';
 import { buildReport, feeOverview, readReportQuery, REPORTS } from './feeReports.service.js';
-import { feeSettingsOf, getBranding, getFeeSettings, readBranding, readFeeSettingsChange, saveBranding, saveFeeSettings } from './feeSettings.js';
+import { documentIdentity, feeSettingsOf, getBranding, getFeeSettings, readBranding, readFeeSettingsChange, saveBranding, saveFeeSettings } from './feeSettings.js';
 import { createStructure, listExamFees, listStructures, readExamFees, readStructure, saveExamFees, updateStructure } from './feeStructures.service.js';
 
 /*
@@ -147,7 +148,7 @@ export function mountFeeRoutes(router, scopeOf, role) {
     const receipt = await findScopedReceipt(scope(req), req.params.id);
     const settings = await feeSettingsOf(scope(req).school.id);
     const format = ['a4', 'a5', 'thermal'].includes(req.query.format) ? req.query.format : settings.receiptFormat;
-    sendFile(res, receiptPdf(receipt, { format }), PDF);
+    sendFile(res, receiptPdf(receipt, { format, lang: requestLanguage(req) }), PDF);
   });
   router.post('/fees/receipts/:id/printed', async (req, res) => res.json(await markReceiptPrinted(scope(req), req.params.id, req.user, req)));
 
@@ -176,12 +177,12 @@ export function mountFeeRoutes(router, scopeOf, role) {
     const ids = typeof req.query.ids === 'string' ? req.query.ids.split(',').filter(isUuid).slice(0, 500) : [];
     if (!batch && !ids.length) throw badRequest('Choose the invoices.');
     const list = await invoicesForPdf(scope(req), { batch, ids });
-    sendFile(res, invoicesPdf(list, (await feeSettingsOf(scope(req).school.id)).currency), PDF);
+    sendFile(res, invoicesPdf(list, (await feeSettingsOf(scope(req).school.id)).currency, { lang: requestLanguage(req) }), PDF);
   });
   router.get('/fees/invoices/:id', async (req, res) => res.json(await getInvoice(scope(req), req.params.id)));
   router.get('/fees/invoices/:id/pdf', async (req, res) => {
     const inv = await findScopedInvoice(getPrisma(), scope(req), req.params.id);
-    sendFile(res, invoicesPdf([inv], (await feeSettingsOf(scope(req).school.id)).currency), PDF);
+    sendFile(res, invoicesPdf([inv], (await feeSettingsOf(scope(req).school.id)).currency, { lang: requestLanguage(req) }), PDF);
   });
   router.post('/fees/invoices/:id/issue', async (req, res) => res.json(await issueInvoice(scope(req), req.params.id, req.user, req)));
   router.post('/fees/invoices/:id/cancel', async (req, res) => res.json(await cancelInvoice(scope(req), req.params.id, readReasonOnly(jsonBody(req)), req.user, req)));
@@ -211,10 +212,15 @@ export function mountFeeRoutes(router, scopeOf, role) {
     const s = scope(req);
     const filters = readReportQuery(req.query, { role });
     const report = await buildReport(s, match[1], filters);
-    if (!match[2]) return res.json(report);
+    const lang = requestLanguage(req);
+    // In the reader's language (titles, columns, states); the school's branding on the files.
+    if (!match[2]) return res.json(localizeReport(report, lang));
     const names = await filterNames(s, filters);
-    if (match[2] === 'pdf') return sendFile(res, reportPdf(report, { schoolName: s.school.name, filters: names }), PDF);
-    return sendFile(res, reportXlsx(report, { filters: names }), XLSX);
+    const identity = await documentIdentity(s.school.id);
+    const brand = { primary: identity.colors?.primary, accent: identity.colors?.accent, logo: identity.logo, font: identity.font };
+    const schoolName = (identity.names && (identity.names[lang] || identity.names.en)) || identity.name || s.school.name;
+    if (match[2] === 'pdf') return sendFile(res, reportPdf(report, { schoolName, filters: names, lang, brand }), PDF);
+    return sendFile(res, reportXlsx(report, { filters: names, lang, brand }), XLSX);
   });
 
   // Parent reminders (sent by staff from their phone; logged).

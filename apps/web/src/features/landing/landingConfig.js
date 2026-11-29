@@ -1,3 +1,4 @@
+import { t } from '../../i18n/index.js';
 /*
  * What the public landing page links to and claims. Nothing here is invented: links and figures appear
  * only once they are real, set through Vite environment variables at build time (apps/web/.env*):
@@ -33,20 +34,20 @@ export function buildLandingConfig(values = env) {
   const verified = figures.every(Boolean);
   const stats = verified
     ? [
-        { key: 'schools', value: figures[0], label: 'Schools', icon: 'schools', accent: 'gold' },
-        { key: 'students', value: figures[1], label: 'Students', icon: 'students', accent: 'blue' },
-        { key: 'staff', value: figures[2], label: 'Staff Members', icon: 'staff', accent: 'green' },
-        { key: 'uptime', value: figures[3], label: 'Uptime', icon: 'uptime', accent: 'green' },
+        { key: 'schools', value: figures[0], label: t('Schools'), icon: 'schools', accent: 'gold' },
+        { key: 'students', value: figures[1], label: t('Students'), icon: 'students', accent: 'blue' },
+        { key: 'staff', value: figures[2], label: t('Staff Members'), icon: 'staff', accent: 'green' },
+        { key: 'uptime', value: figures[3], label: t('Uptime'), icon: 'uptime', accent: 'green' },
       ]
     : [
-        { key: 'modules', value: '7', label: 'Connected modules', icon: 'schools', accent: 'gold' },
-        { key: 'roles', value: '4', label: 'Roles, one platform', icon: 'students', accent: 'blue' },
-        { key: 'apps', value: 'Web + Mobile', label: 'Office and staff apps', icon: 'staff', accent: 'green' },
-        { key: 'branches', value: 'Multi-branch', label: 'Schools of any size', icon: 'uptime', accent: 'green' },
+        { key: 'modules', value: '7', label: t('Connected modules'), icon: 'schools', accent: 'gold' },
+        { key: 'roles', value: '4', label: t('Roles, one platform'), icon: 'students', accent: 'blue' },
+        { key: 'apps', value: 'Web + Mobile', label: t('Office and staff apps'), icon: 'staff', accent: 'green' },
+        { key: 'branches', value: 'Multi-branch', label: t('Schools of any size'), icon: 'uptime', accent: 'green' },
       ];
   return {
     contactEmail,
-    contactHref: contactEmail ? `mailto:${contactEmail}?subject=${encodeURIComponent('EduTrack for our school')}` : '',
+    contactHref: contactEmail ? `mailto:${contactEmail}?subject=${encodeURIComponent(t('EduTrack for our school'))}` : '',
     socials,
     stats,
     verifiedStats: verified,

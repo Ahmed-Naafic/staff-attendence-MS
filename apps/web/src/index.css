@@ -142,7 +142,8 @@
   --color-sidebar-focus: var(--color-navy-600);
 
   /* ---------- Typography ---------- */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Latin first; Arabic letters fall back to Noto Sans Arabic (approved fonts: docs/branding/branding.md). */
+  --font-sans: "Inter Variable", "Noto Sans Arabic", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 
   --text-display: 1.875rem;
   --text-display--line-height: 2.375rem;

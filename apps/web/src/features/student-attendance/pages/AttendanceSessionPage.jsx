@@ -10,7 +10,8 @@ import { useSession } from '../../auth';
 import { LoadFailure } from '../components/FeatureState.jsx';
 import { loadAttendanceSession, loadSessionHistory, refreshClassList, saveAttendanceMarks } from '../data/studentAttendanceApi.js';
 import { changedMarks, countsText, draftFrom, EFFECTIVE_LABELS, EFFECTIVE_VARIANTS, markProblems, markRemaining, needsReason, STATE_LABELS, STATUS_OPTIONS } from '../utils/attendanceRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const TONES = {
   present: 'border-success bg-success-soft text-success-fg',
   absent: 'border-error bg-error-soft text-error-fg',
@@ -45,8 +46,8 @@ export default function AttendanceSessionPage() {
   if (!data) {
     return (
       <PageContainer>
-        <PageHeader title="Student Attendance" breadcrumbs={[{ label: 'Student Attendance', to: '/student-attendance' }, { label: 'Session' }]} />
-        {loaded.status === 'error' ? <LoadFailure error={loaded.error} onRetry={loaded.retry} owner={owner} what="Attendance session" /> : <LoadingState />}
+        <PageHeader title={t('Student Attendance')} breadcrumbs={[{ label: t('Student Attendance'), to: '/student-attendance' }, { label: t('Session') }]} />
+        {loaded.status === 'error' ? <LoadFailure error={loaded.error} onRetry={loaded.retry} owner={owner} what={t('Attendance session')} /> : <LoadingState />}
       </PageContainer>
     );
   }
@@ -66,7 +67,7 @@ export default function AttendanceSessionPage() {
   async function save() {
     const found = markProblems(students, draft, data);
     setProblems(found);
-    if (Object.keys(found).length) return setMessage({ variant: 'error', text: 'Some marks need a reason.' });
+    if (Object.keys(found).length) return setMessage({ variant: 'error', text: t('Some marks need a reason.') });
     if (!pending.length) return;
     setSaving(true);
     setMessage(null);
@@ -83,7 +84,7 @@ export default function AttendanceSessionPage() {
         }
         setProblems(byStudent);
         setMessage({ variant: 'error', text: error.message });
-      } else setMessage({ variant: 'error', text: error.message || 'The marks could not be saved. Try again.' });
+      } else setMessage({ variant: 'error', text: error.message || t('The marks could not be saved. Try again.') });
     } finally {
       setSaving(false);
     }
@@ -97,42 +98,42 @@ export default function AttendanceSessionPage() {
     setSaving(true);
     try {
       const result = await refreshClassList(session.id);
-      apply(result, result.added ? `${result.added} newly enrolled student${result.added === 1 ? '' : 's'} added.` : 'No newly enrolled students.');
+      apply(result, result.added ? `${result.added} newly enrolled student${result.added === 1 ? '' : 's'} added.` : t('No newly enrolled students.'));
     } catch (error) {
-      setMessage({ variant: 'error', text: error.message || 'The class list could not be updated.' });
+      setMessage({ variant: 'error', text: error.message || t('The class list could not be updated.') });
     } finally {
       setSaving(false);
     }
   }
 
-  const timeText = session.start ? `${session.start}–${session.end}` : 'No bell times';
+  const timeText = session.start ? `${session.start}–${session.end}` : t('No bell times');
   return (
     <PageContainer>
       <PageHeader
         title={`${section.displayName}: ${session.kind === 'lesson' ? session.label : session.label.toLowerCase()}`}
         description={`${formatFullDay(session.date)} · ${timeText}${owner ? ` · ${section.branch.name}` : ''}`}
-        breadcrumbs={[{ label: 'Student Attendance', to: `/student-attendance?date=${session.date}` }, { label: section.displayName }]}
+        breadcrumbs={[{ label: t('Student Attendance'), to: `/student-attendance?date=${session.date}` }, { label: section.displayName }]}
         secondaryActions={
           <Button variant="outline" leftIcon={History} onClick={() => setHistoryOpen(true)}>
-            History
+           {t('History')}
           </Button>
         }
-        primaryAction={<LinkButton to={`/student-attendance?date=${session.date}`} variant="outline">Back to the day</LinkButton>}
+        primaryAction={<LinkButton to={`/student-attendance?date=${session.date}`} variant="outline">{t('Back to the day')}</LinkButton>}
       />
 
       <Card className="flex flex-wrap items-center gap-x-6 gap-y-2 p-4">
         <Badge variant={session.state === 'open' ? 'info' : session.state === 'overdue' ? 'warning' : 'neutral'}>{STATE_LABELS[session.state]}</Badge>
-        <span className="text-body-sm text-fg-secondary">Due {formatDateTime(session.deadlineAt)}</span>
-        {session.state === 'overdue' && <span className="text-body-sm text-fg-secondary">Late entries and corrections until {formatDateTime(session.editableUntil)}</span>}
+        <span className="text-body-sm text-fg-secondary">{t('Due')} {formatDateTime(session.deadlineAt)}</span>
+        {session.state === 'overdue' && <span className="text-body-sm text-fg-secondary">{t('Late entries and corrections until')} {formatDateTime(session.editableUntil)}</span>}
         <span className="text-body-sm font-medium">{countsText(counts)}</span>
       </Card>
 
       {!canMark && (
         <Alert variant="info">
-          {owner ? 'Managers take attendance for their branch; you can view it here.' : session.state === 'locked' ? 'The correction period for this day is over: the attendance is kept as it is.' : 'This attendance cannot be changed now.'}
+          {owner ? t('Managers take attendance for their branch; you can view it here.') : session.state === 'locked' ? t('The correction period for this day is over: the attendance is kept as it is.') : t('This attendance cannot be changed now.')}
         </Alert>
       )}
-      {data.reasonRequiredForChanges && canMark && <Alert variant="info">This attendance is past due: changing a mark needs a reason.</Alert>}
+      {data.reasonRequiredForChanges && canMark && <Alert variant="info">{t('This attendance is past due: changing a mark needs a reason.')}</Alert>}
       {message && (
         <Alert
           variant={message.variant}
@@ -140,7 +141,7 @@ export default function AttendanceSessionPage() {
           action={
             message.variant === 'warning' ? (
               <Button size="sm" variant="outline" onClick={reload}>
-                Reload
+               {t('Reload')}
               </Button>
             ) : undefined
           }
@@ -153,15 +154,15 @@ export default function AttendanceSessionPage() {
         {canMark && (
           <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
             <Button size="sm" variant="outline" disabled={!unmarked} onClick={() => setDraft((d) => markRemaining(students, d, 'present'))}>
-              Mark the rest present{unmarked ? ` (${unmarked})` : ''}
+             {t('Mark the rest present')}{unmarked ? ` (${unmarked})` : ''}
             </Button>
             <Button size="sm" variant="ghost" leftIcon={UserPlus} disabled={saving} onClick={addNewStudents}>
-              Add newly enrolled students
+             {t('Add newly enrolled students')}
             </Button>
           </div>
         )}
-        {!students.length && <p className="p-6 text-center text-fg-muted">No students were enrolled in this section when the attendance was opened.</p>}
-        <ul aria-label="Students" className="divide-y divide-border">
+        {!students.length && <p className="p-6 text-center text-fg-muted">{t('No students were enrolled in this section when the attendance was opened.')}</p>}
+        <ul aria-label={t('Students')} className="divide-y divide-border">
           {students.map((s, i) => {
             const d = draft[s.student.id] ?? {};
             const changed = pending.some((m) => m.student === s.student.id);
@@ -169,23 +170,23 @@ export default function AttendanceSessionPage() {
             return (
               <li key={s.student.id} className={cn('flex flex-col gap-2 p-3 sm:flex-row sm:items-start sm:justify-between', changed && 'bg-interactive-soft/40')}>
                 <div className="min-w-0">
-                  <span className="mr-2 text-caption tabular-nums text-fg-muted">{i + 1}</span>
+                  <span className="me-2 text-caption tabular-nums text-fg-muted">{i + 1}</span>
                   <span className="font-medium">{s.student.name}</span>
-                  <span className="ml-2 text-caption text-fg-muted">{s.student.number}</span>
+                  <span className="ms-2 text-caption text-fg-muted">{s.student.number}</span>
                   <div className="mt-1 flex flex-wrap gap-2">
-                    {!canMark || !changed ? <Badge variant={EFFECTIVE_VARIANTS[s.effective]}>{EFFECTIVE_LABELS[s.effective]}</Badge> : <Badge variant="accent">Not saved</Badge>}
-                    {s.excuse && <Badge variant="info">Excused: {s.excuse.reason}</Badge>}
-                    {s.addedLate && <Badge variant="neutral">Added later</Badge>}
-                    {s.leftSection && <Badge variant="neutral">Left the section</Badge>}
-                    {s.afterDeadline && <Badge variant="neutral">Late entry</Badge>}
+                    {!canMark || !changed ? <Badge variant={EFFECTIVE_VARIANTS[s.effective]}>{EFFECTIVE_LABELS[s.effective]}</Badge> : <Badge variant="accent">{t('Not saved')}</Badge>}
+                    {s.excuse && <Badge variant="info">{t('Excused:')} {s.excuse.reason}</Badge>}
+                    {s.addedLate && <Badge variant="neutral">{t('Added later')}</Badge>}
+                    {s.leftSection && <Badge variant="neutral">{t('Left the section')}</Badge>}
+                    {s.afterDeadline && <Badge variant="neutral">{t('Late entry')}</Badge>}
                   </div>
-                  {s.reason && !showReason && <p className="mt-1 text-caption text-fg-secondary">Reason: {s.reason}</p>}
-                  {s.note && <p className="text-caption text-fg-secondary">Note: {s.note}</p>}
-                  {s.markedBy && <p className="text-caption text-fg-muted">Marked by {s.markedBy}, {formatDateTime(s.markedAt)}</p>}
+                  {s.reason && !showReason && <p className="mt-1 text-caption text-fg-secondary">{t('Reason:')} {s.reason}</p>}
+                  {s.note && <p className="text-caption text-fg-secondary">{t('Note:')} {s.note}</p>}
+                  {s.markedBy && <p className="text-caption text-fg-muted">{t('Marked by {markedBy},', { markedBy: s.markedBy })} {formatDateTime(s.markedAt)}</p>}
                 </div>
                 {canMark && (
                   <div className="flex flex-col gap-2 sm:items-end">
-                    <div role="radiogroup" aria-label={`Attendance of ${s.student.name}`} className="flex gap-1">
+                    <div role="radiogroup" aria-label={t('Attendance of {name}', { name: s.student.name })} className="flex gap-1">
                       {STATUS_OPTIONS.map((o) => {
                         const on = d.status === o.value;
                         return (
@@ -208,7 +209,7 @@ export default function AttendanceSessionPage() {
                     </div>
                     {showReason && (
                       <Input
-                        label={d.status === 'excused' ? 'Reason for the excuse' : 'Reason for the change'}
+                        label={d.status === 'excused' ? t('Reason for the excuse') : t('Reason for the change')}
                         value={d.reason ?? ''}
                         maxLength={200}
                         error={problems[s.student.id]}
@@ -225,12 +226,12 @@ export default function AttendanceSessionPage() {
         </ul>
         {canMark && (
           <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-border bg-elevated p-3">
-            <span className="text-body-sm text-fg-secondary">{pending.length ? `${pending.length} unsaved change${pending.length === 1 ? '' : 's'}` : 'All changes saved'}</span>
+            <span className="text-body-sm text-fg-secondary">{pending.length ? t('{length} unsaved change{v2}', { length: pending.length, v2: pending.length === 1 ? '' : 's' }) : t('All changes saved')}</span>
             <Button variant="outline" disabled={!pending.length || saving} onClick={() => setDraft(draftFrom(students))}>
-              Undo changes
+             {t('Undo changes')}
             </Button>
             <Button loading={saving} disabled={!pending.length} onClick={save}>
-              Save attendance
+             {t('Save attendance')}
             </Button>
           </div>
         )}
@@ -244,10 +245,10 @@ function HistoryDrawer({ open, onClose, role, sessionId, version }) {
   const history = useApiData(() => (open ? loadSessionHistory(role, sessionId) : Promise.resolve(null)), `history|${sessionId}|${open}|${version?.counts?.total}|${JSON.stringify(version?.counts)}`);
   const items = history.data?.items ?? [];
   return (
-    <Drawer open={open} onClose={onClose} title="History" description="Every mark and change, newest first.">
+    <Drawer open={open} onClose={onClose} title={t('History')} description={t('Every mark and change, newest first.')}>
       {!history.data && history.status !== 'error' && <LoadingState />}
-      {history.status === 'error' && <Alert variant="error">The history could not be loaded.</Alert>}
-      {history.data && !items.length && <p className="text-fg-muted">Nothing marked yet.</p>}
+      {history.status === 'error' && <Alert variant="error">{t('The history could not be loaded.')}</Alert>}
+      {history.data && !items.length && <p className="text-fg-muted">{t('Nothing marked yet.')}</p>}
       <ol className="flex flex-col gap-3">
         {items.map((h) => (
           <li key={h.id} className="rounded-md border border-border p-3">
@@ -255,9 +256,9 @@ function HistoryDrawer({ open, onClose, role, sessionId, version }) {
             <p className="text-body-sm">
               {h.from ? `${EFFECTIVE_LABELS[h.from]} → ` : ''}
               {EFFECTIVE_LABELS[h.to]}
-              {h.afterDeadline && <span className="ml-2 text-caption text-fg-muted">(after the deadline)</span>}
+              {h.afterDeadline && <span className="ms-2 text-caption text-fg-muted">{t('(after the deadline)')}</span>}
             </p>
-            {h.reason && <p className="text-caption text-fg-secondary">Reason: {h.reason}</p>}
+            {h.reason && <p className="text-caption text-fg-secondary">{t('Reason:')} {h.reason}</p>}
             <p className="text-caption text-fg-muted">
               {h.by}, {formatDateTime(h.recordedAt)}
             </p>

@@ -10,7 +10,8 @@ import { formatDayTime } from '../../lib/format';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { ServerList } from './feeCommon';
-
+
+import { t } from '../../i18n/index.js';
 function PaymentList({ navigation, receipts = false }) {
   const { colors } = useTheme();
   return (
@@ -19,9 +20,9 @@ function PaymentList({ navigation, receipts = false }) {
       load={(api, ws, p) => loadPayments(api, ws, p)}
       keyOf={(p) => p.id}
       search={receipts ? 'Search by receipt number or student' : 'Search by student or receipt'}
-      emptyTitle={receipts ? 'No receipts' : 'No payments'}
+      emptyTitle={receipts ? t('No receipts') : t('No payments')}
       emptyMessage="Payments recorded in your scope appear here."
-      header={receipts ? null : <Button testID="new-payment" title="Record payment" icon="add-circle-outline" onPress={() => navigation.navigate('FeeStudents')} />}
+      header={receipts ? null : <Button testID="new-payment" title={t('Record payment')} icon="add-circle-outline" onPress={() => navigation.navigate('FeeStudents')} />}
       renderItem={({ item, meta }) => (
         <Pressable accessibilityRole="button" onPress={() => navigation.navigate('PaymentDetail', { paymentId: item.id })}>
           <Card>
@@ -29,7 +30,7 @@ function PaymentList({ navigation, receipts = false }) {
               <AppText variant="cardTitle" style={{ flex: 1 }} numberOfLines={1}>
                 {receipts ? (item.receipt?.number ?? '—') : formatMoney(item.amount, meta?.currency)}
               </AppText>
-              {item.status === 'reversed' ? <Badge label="Reversed" tone="error" /> : item.receipt?.void ? <Badge label="Void" tone="error" /> : null}
+              {item.status === 'reversed' ? <Badge label={t('Reversed')} tone="error" /> : item.receipt?.void ? <Badge label={t('Void')} tone="error" /> : null}
             </View>
             <AppText variant="small" color={colors.fgSecondary} numberOfLines={1}>
               {`${item.student?.name ?? ''} · ${receipts ? formatMoney(item.amount, meta?.currency) : (item.receipt?.number ?? '')}`}

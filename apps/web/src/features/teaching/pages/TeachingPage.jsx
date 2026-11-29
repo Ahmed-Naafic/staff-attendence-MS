@@ -34,7 +34,8 @@ import { StaffFormModal } from '../../staff/components/StaffFormModal.jsx';
 import { AssignModal, EndAssignmentModal } from '../components/TeachingModals.jsx';
 import { cancelAssignment, loadAssignments, loadSectionTeaching, loadTeachers } from '../data/teachingApi.js';
 import { ASSIGNMENT_STATES, assignmentActions, periodText, ROLE_LABELS } from '../utils/teachingRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const YEAR_SUFFIX = { current: ' (current)', planned: ' (planned)', closed: ' (closed)' };
 
 function TeacherName({ a, showHome }) {
@@ -43,7 +44,7 @@ function TeacherName({ a, showHome }) {
       <span className="font-medium text-fg">{a.teacher.name}</span>
       <span className="text-caption text-fg-muted">
         {a.teacher.staffId}
-        {showHome && a.teacher.homeBranch && a.teacher.homeBranch.id !== a.branch.id ? ` · home branch ${a.teacher.homeBranch.name}` : ''}
+        {showHome && a.teacher.homeBranch && a.teacher.homeBranch.id !== a.branch.id ? tr(' · home branch {name}', { name: a.teacher.homeBranch.name }) : ''}
       </span>
     </span>
   );
@@ -53,18 +54,18 @@ function TeacherName({ a, showHome }) {
 function AssignmentActions({ a, fe, writable, onEnd, onCancel }) {
   const actions = assignmentActions(a, fe, { writable });
   if (!actions.end && !actions.cancel) {
-    return <span className="text-small text-fg-muted">{!a.canManage && a.state !== 'cancelled' ? 'Managed by your School Owner' : ''}</span>;
+    return <span className="text-small text-fg-muted">{!a.canManage && a.state !== 'cancelled' ? tr('Managed by your School Owner') : ''}</span>;
   }
   return (
     <TableActions>
       {actions.end && (
         <Button size="sm" variant="ghost" onClick={() => onEnd(a)}>
-          Last day
+         {tr('Last day')}
         </Button>
       )}
       {actions.cancel && (
         <Button size="sm" variant="ghost" onClick={() => onCancel(a)}>
-          Cancel
+         {tr('Cancel')}
         </Button>
       )}
     </TableActions>
@@ -85,23 +86,23 @@ function TeachersPanel({ role, owner, year, branch, version, onView }) {
     <Card className="overflow-hidden">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border px-4 py-3">
         <div className="min-w-0 flex-1">
-          <h2 className="text-card-title text-fg">Teachers</h2>
-          <p className="text-small text-fg-muted">Staff whose job title is a teaching one. A teacher registered here is also a staff member under Staff, where job titles are changed.</p>
+          <h2 className="text-card-title text-fg">{tr('Teachers')}</h2>
+          <p className="text-small text-fg-muted">{tr('Staff whose job title is a teaching one. A teacher registered here is also a staff member under Staff, where job titles are changed.')}</p>
         </div>
-        <Input type="search" label="Find a teacher" hideLabel placeholder="Name, Staff ID or phone" value={q} onChange={(e) => setQ(e.target.value)} fieldClassName="w-full sm:w-64" />
+        <Input type="search" label={tr('Find a teacher')} hideLabel placeholder={tr('Name, Staff ID or phone')} value={q} onChange={(e) => setQ(e.target.value)} fieldClassName="w-full sm:w-64" />
       </div>
       {teachers.status === 'error' && !teachers.data ? (
-        <ErrorState title="Teachers could not be loaded" description="Check your connection and try again." onRetry={teachers.retry} />
+        <ErrorState title={tr('Teachers could not be loaded')} description={tr('Check your connection and try again.')} onRetry={teachers.retry} />
       ) : (
-        <div role="region" aria-label="Teachers" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-          <Table caption={`Teachers, with their teaching in ${year.name}`}>
+        <div role="region" aria-label={tr('Teachers')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+          <Table caption={tr('Teachers, with their teaching in {name}', { name: year.name })}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>Teacher</TableHeaderCell>
-                <TableHeaderCell>Job title</TableHeaderCell>
-                {owner && <TableHeaderCell>Home branch</TableHeaderCell>}
-                <TableHeaderCell>Teaching in {year.name}</TableHeaderCell>
-                <TableHeaderCell align="right">Actions</TableHeaderCell>
+                <TableHeaderCell>{tr('Teacher')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Job title')}</TableHeaderCell>
+                {owner && <TableHeaderCell>{tr('Home branch')}</TableHeaderCell>}
+                <TableHeaderCell>{tr('Teaching in')} {year.name}</TableHeaderCell>
+                <TableHeaderCell align="right">{tr('Actions')}</TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -110,8 +111,8 @@ function TeachersPanel({ role, owner, year, branch, version, onView }) {
                 <TableEmpty
                   columns={columns}
                   icon={Users}
-                  title={q ? 'No teacher matches' : 'No teachers yet'}
-                  description={owner ? 'Branch Managers register teachers, or give staff a teaching job title under Staff.' : 'Register a teacher, or give a staff member a teaching job title under Staff.'}
+                  title={q ? tr('No teacher matches') : tr('No teachers yet')}
+                  description={owner ? tr('Branch Managers register teachers, or give staff a teaching job title under Staff.') : tr('Register a teacher, or give a staff member a teaching job title under Staff.')}
                 />
               )}
               {items.map((t) => (
@@ -125,11 +126,11 @@ function TeachersPanel({ role, owner, year, branch, version, onView }) {
                   <TableCell className="text-fg-secondary">{t.jobTitle}</TableCell>
                   {owner && <TableCell className="text-fg-secondary">{t.homeBranch?.name ?? '—'}</TableCell>}
                   <TableCell className="tabular-nums text-fg-secondary">
-                    {t.liveAssignments ? `${t.liveAssignments} assignment${t.liveAssignments === 1 ? '' : 's'}` : <span className="text-warning-fg">None yet</span>}
+                    {t.liveAssignments ? tr('{liveAssignments} assignment{v2}', { liveAssignments: t.liveAssignments, v2: t.liveAssignments === 1 ? '' : 's' }) : <span className="text-warning-fg">{tr('None yet')}</span>}
                   </TableCell>
                   <TableCell align="right">
                     <Button size="sm" variant="ghost" onClick={() => onView(t)}>
-                      View teaching
+                     {tr('View teaching')}
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -138,7 +139,7 @@ function TeachersPanel({ role, owner, year, branch, version, onView }) {
           </Table>
           {teachers.data && teachers.data.total > teachers.data.items.length && (
             <p className="border-t border-border px-4 py-2 text-small text-fg-muted">
-              Showing {teachers.data.items.length} of {teachers.data.total}. Search to find others.
+             {tr('Showing {length} of {total}. Search to find others.', { length: teachers.data.items.length, total: teachers.data.total })}
             </p>
           )}
         </div>
@@ -215,55 +216,55 @@ export default function TeachingPage({ fixedTab = null }) {
   return (
     <PageContainer>
       <PageHeader
-        title="Teaching"
+        title={tr('Teaching')}
         description={
           owner
-            ? 'Who teaches each subject in each section, and each section’s class teacher. Any staff member of your school can teach in any branch; their home branch does not change.'
-            : 'Who teaches in your branch’s sections. You assign your own staff; teachers from other branches are assigned by your School Owner.'
+            ? tr('Who teaches each subject in each section, and each section’s class teacher. Any staff member of your school can teach in any branch; their home branch does not change.')
+            : tr('Who teaches in your branch’s sections. You assign your own staff; teachers from other branches are assigned by your School Owner.')
         }
         primaryAction={
           data ? (
             <Button leftIcon={UserPlus} onClick={() => setDialog({ type: 'assign', context: assignContext({}) })} unavailableReason={writable ? undefined : 'Teaching cannot be changed now.'}>
-              Assign Teaching
+             {tr('Assign Teaching')}
             </Button>
           ) : (
             !owner &&
             tab === 'teachers' && (
               <Button leftIcon={UserPlus} onClick={() => setDialog({ type: 'register' })}>
-                Register Teacher
+               {tr('Register Teacher')}
               </Button>
             )
           )
         }
       />
-      {suspended && <Alert variant="warning" title="Your school is suspended">You can view teaching but not change it until the school is reactivated.</Alert>}
-      {year?.status === 'closed' && <Alert variant="info" title={`${year.name} is closed`}>Its teaching is kept as it was.</Alert>}
+      {suspended && <Alert variant="warning" title={tr('Your school is suspended')}>{tr('You can view teaching but not change it until the school is reactivated.')}</Alert>}
+      {year?.status === 'closed' && <Alert variant="info" title={tr('{name} is closed', { name: year.name })}>{tr('Its teaching is kept as it was.')}</Alert>}
       {notice && (
         <Alert variant="success" onDismiss={() => setNotice('')}>
           {notice}
         </Alert>
       )}
 
-      <Card as="section" aria-label="Teaching filters" className="p-4">
+      <Card as="section" aria-label={tr('Teaching filters')} className="p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Select
-            label="Academic year"
-            options={(years.data?.items ?? []).length ? years.data.items.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: 'No academic years yet' }]}
+            label={tr('Academic year')}
+            options={(years.data?.items ?? []).length ? years.data.items.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: tr('No academic years yet') }]}
             value={year?.id ?? ''}
             onChange={(e) => set('year', e.target.value)}
           />
           {owner && (
             <Select
-              label="Branch"
-              options={[{ value: '', label: 'All branches' }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+              label={tr('Branch')}
+              options={[{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
               value={branch}
               onChange={(e) => set('branch', e.target.value)}
             />
           )}
           <Select
-            label="Section"
+            label={tr('Section')}
             options={[
-              { value: '', label: 'All sections' },
+              { value: '', label: tr('All sections') },
               ...(sections.data?.items ?? []).map((s) => ({ value: s.id, label: owner && !branch ? `${s.displayName} · ${s.branch.name}` : s.displayName })),
             ]}
             value={sectionId}
@@ -271,12 +272,12 @@ export default function TeachingPage({ fixedTab = null }) {
           />
           {!sectionId && tab === 'assignments' && (
             <Select
-              label="Show"
+              label={tr('Show')}
               options={[
-                { value: 'live', label: 'Teaching now and scheduled' },
-                { value: 'ended', label: 'Ended' },
-                { value: 'cancelled', label: 'Cancelled' },
-                { value: 'all', label: 'Everything' },
+                { value: 'live', label: tr('Teaching now and scheduled') },
+                { value: 'ended', label: tr('Ended') },
+                { value: 'cancelled', label: tr('Cancelled') },
+                { value: 'all', label: tr('Everything') },
               ]}
               value={state}
               onChange={(e) => setState(e.target.value)}
@@ -285,11 +286,11 @@ export default function TeachingPage({ fixedTab = null }) {
         </div>
       </Card>
 
-      {years.data && !year && <Alert variant="info" title="No academic year yet">Teaching belongs to an academic year and its sections.</Alert>}
+      {years.data && !year && <Alert variant="info" title={tr('No academic year yet')}>{tr('Teaching belongs to an academic year and its sections.')}</Alert>}
 
       {sectionId && view.status === 'error' && !data && (
         <Card>
-          <ErrorState title="The section could not be loaded" description="Check your connection and try again." onRetry={view.retry} />
+          <ErrorState title={tr('The section could not be loaded')} description={tr('Check your connection and try again.')} onRetry={view.retry} />
         </Card>
       )}
       {sectionId && !data && view.status !== 'error' && <Skeleton className="h-64" />}
@@ -299,13 +300,13 @@ export default function TeachingPage({ fixedTab = null }) {
           <Card as="section" aria-labelledby="class-teacher" className="flex flex-col gap-3 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 id="class-teacher" className="text-card-title text-fg">
-                Class teacher of {data.section.displayName}
+               {tr('Class teacher of {displayName}', { displayName: data.section.displayName })}
               </h2>
               <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'assign', context: assignContext({ fixedRole: 'class' }) })} unavailableReason={writable ? undefined : 'Teaching cannot be changed now.'}>
-                Assign Class Teacher
+               {tr('Assign Class Teacher')}
               </Button>
             </div>
-            {!data.classTeachers.length && <p className="text-body text-fg-secondary">No class teacher yet. A class teacher is responsible for the section as a whole; it does not by itself allow taking any lesson’s attendance.</p>}
+            {!data.classTeachers.length && <p className="text-body text-fg-secondary">{tr('No class teacher yet. A class teacher is responsible for the section as a whole; it does not by itself allow taking any lesson’s attendance.')}</p>}
             <ul className="flex flex-col gap-2">
               {data.classTeachers.map((a) => (
                 <li key={a.id} className="flex flex-wrap items-center justify-between gap-3">
@@ -322,32 +323,32 @@ export default function TeachingPage({ fixedTab = null }) {
 
           <Card className="overflow-hidden">
             <div className="border-b border-border px-4 py-3">
-              <h2 className="text-card-title text-fg">Subjects and teachers</h2>
+              <h2 className="text-card-title text-fg">{tr('Subjects and teachers')}</h2>
               <p className="text-small text-fg-muted">
-                {data.curriculumSet ? `The subjects of ${data.section.class.name}.` : `${data.section.class.name} has no subject list: every active subject is shown. Your School Owner can choose them on the class page.`}
+                {data.curriculumSet ? tr('The subjects of {name}.', { name: data.section.class.name }) : tr('{name} has no subject list: every active subject is shown. Your School Owner can choose them on the class page.', { name: data.section.class.name })}
               </p>
             </div>
-            <div role="region" aria-label="Subjects and teachers" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-              <Table caption={`Teaching in ${data.section.displayName}`}>
+            <div role="region" aria-label={tr('Subjects and teachers')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+              <Table caption={tr('Teaching in {displayName}', { displayName: data.section.displayName })}>
                 <TableHead>
                   <TableRow interactive={false}>
-                    <TableHeaderCell>Subject</TableHeaderCell>
-                    <TableHeaderCell>Lessons / week</TableHeaderCell>
-                    <TableHeaderCell>Teachers</TableHeaderCell>
-                    <TableHeaderCell align="right">Assign</TableHeaderCell>
+                    <TableHeaderCell>{tr('Subject')}</TableHeaderCell>
+                    <TableHeaderCell>{tr('Lessons / week')}</TableHeaderCell>
+                    <TableHeaderCell>{tr('Teachers')}</TableHeaderCell>
+                    <TableHeaderCell align="right">{tr('Assign')}</TableHeaderCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {!data.subjects.length && <TableEmpty columns={4} icon={Presentation} title="No subjects" description="Your school has no active subjects yet." />}
+                  {!data.subjects.length && <TableEmpty columns={4} icon={Presentation} title={tr('No subjects')} description={tr('Your school has no active subjects yet.')} />}
                   {data.subjects.map((row) => (
                     <TableRow key={row.subject.id}>
                       <TableCell className="font-medium">
                         {row.subject.name}
-                        {row.offList && <span className="block text-caption font-normal text-warning-fg">No longer on the class’s list</span>}
+                        {row.offList && <span className="block text-caption font-normal text-warning-fg">{tr('No longer on the class’s list')}</span>}
                       </TableCell>
                       <TableCell className="tabular-nums text-fg-secondary">{row.weeklyLessons ?? '—'}</TableCell>
                       <TableCell>
-                        {!row.teachers.length && <span className="text-small text-warning-fg">No teacher</span>}
+                        {!row.teachers.length && <span className="text-small text-warning-fg">{tr('No teacher')}</span>}
                         <ul className="flex flex-col gap-2">
                           {row.teachers.map((a) => (
                             <li key={a.id} className="flex flex-wrap items-center gap-3">
@@ -367,7 +368,7 @@ export default function TeachingPage({ fixedTab = null }) {
                             onClick={() => setDialog({ type: 'assign', context: assignContext({ fixedRole: 'subject', fixedSubject: row.subject.id }) })}
                             unavailableReason={writable ? undefined : 'Teaching cannot be changed now.'}
                           >
-                            Assign
+                           {tr('Assign')}
                           </Button>
                         )}
                       </TableCell>
@@ -383,11 +384,11 @@ export default function TeachingPage({ fixedTab = null }) {
       {!sectionId && year && !fixedTab && (
         <Tabs
           id={tabsId}
-          label="Teaching views"
+          label={tr('Teaching views')}
           tabs={[
-            { value: 'assignments', label: 'Assignments' },
-            { value: 'teachers', label: 'Teachers' },
-            { value: 'limits', label: 'Timetable Limits' },
+            { value: 'assignments', label: tr('Assignments') },
+            { value: 'teachers', label: tr('Teachers') },
+            { value: 'limits', label: tr('Timetable Limits') },
           ]}
           value={tab}
           onChange={(next) => set('tab', next === 'assignments' ? '' : next)}
@@ -412,8 +413,8 @@ export default function TeachingPage({ fixedTab = null }) {
       {!sectionId && year && tab === 'limits' && (
         <TabPanel tabsId={tabsId} value="limits">
           {owner && !branch ? (
-            <Alert variant="info" title="Choose a branch">
-              Timetable limits (most lessons a day or week, times a teacher cannot teach) are shown per branch, for the teachers of its classes. Choose a branch above.
+            <Alert variant="info" title={tr('Choose a branch')}>
+             {tr('Timetable limits (most lessons a day or week, times a teacher cannot teach) are shown per branch, for the teachers of its classes. Choose a branch above.')}
             </Alert>
           ) : (
             <TeacherLimitsPanel role={role} context={{ academicYear: year.id, branch }} academicYear={year.id} writable={writable} version={version} onChanged={(message) => {
@@ -424,32 +425,32 @@ export default function TeachingPage({ fixedTab = null }) {
         </TabPanel>
       )}
       {!sectionId && year && tab === 'assignments' && teacher && (
-        <Alert variant="info" title={`Teaching of ${teacher.name}`} onDismiss={() => setTeacher(null)}>
-          Only this teacher’s assignments are shown. Close this to see everyone’s.
+        <Alert variant="info" title={tr('Teaching of {name}', { name: teacher.name })} onDismiss={() => setTeacher(null)}>
+         {tr('Only this teacher’s assignments are shown. Close this to see everyone’s.')}
         </Alert>
       )}
 
       {!sectionId && year && tab === 'assignments' && (
         <Card className="overflow-hidden">
           {list.status === 'error' && !list.data ? (
-            <ErrorState title="Teaching could not be loaded" description="Check your connection and try again." onRetry={list.retry} />
+            <ErrorState title={tr('Teaching could not be loaded')} description={tr('Check your connection and try again.')} onRetry={list.retry} />
           ) : (
-            <div role="region" aria-label="Teaching assignments" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-              <Table caption={`Teaching in ${year.name}, by class and section`}>
+            <div role="region" aria-label={tr('Teaching assignments')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+              <Table caption={tr('Teaching in {name}, by class and section', { name: year.name })}>
                 <TableHead>
                   <TableRow interactive={false}>
-                    <TableHeaderCell>Section</TableHeaderCell>
-                    <TableHeaderCell>Teaches</TableHeaderCell>
-                    <TableHeaderCell>Teacher</TableHeaderCell>
-                    <TableHeaderCell>Dates</TableHeaderCell>
-                    <TableHeaderCell>Status</TableHeaderCell>
-                    <TableHeaderCell align="right">Actions</TableHeaderCell>
+                    <TableHeaderCell>{tr('Section')}</TableHeaderCell>
+                    <TableHeaderCell>{tr('Teaches')}</TableHeaderCell>
+                    <TableHeaderCell>{tr('Teacher')}</TableHeaderCell>
+                    <TableHeaderCell>{tr('Dates')}</TableHeaderCell>
+                    <TableHeaderCell>{tr('Status')}</TableHeaderCell>
+                    <TableHeaderCell align="right">{tr('Actions')}</TableHeaderCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {!list.data && <TableLoading columns={6} />}
                   {list.data && !list.data.items.length && (
-                    <TableEmpty columns={6} icon={Presentation} title="No teaching yet" description="Choose a section to assign subject teachers and its class teacher." />
+                    <TableEmpty columns={6} icon={Presentation} title={tr('No teaching yet')} description={tr('Choose a section to assign subject teachers and its class teacher.')} />
                   )}
                   {(list.data?.items ?? []).map((a) => (
                     <TableRow key={a.id}>
@@ -492,9 +493,9 @@ export default function TeachingPage({ fixedTab = null }) {
         mode="create"
         open={dialog?.type === 'register'}
         jobTitle="Teacher"
-        title="Register Teacher"
-        description="A new staff member of your branch with the job title Teacher. They are also listed under Staff, where you give them their work shifts. Their Staff ID is generated automatically."
-        submitLabel="Register Teacher"
+        title={tr('Register Teacher')}
+        description={tr('A new staff member of your branch with the job title Teacher. They are also listed under Staff, where you give them their work shifts. Their Staff ID is generated automatically.')}
+        submitLabel={tr('Register Teacher')}
         onClose={() => setDialog(dialog?.back ? { type: 'assign', context: dialog.back } : null)}
         onSaved={(staff) => {
           setNotice(`${staff.name} (${staff.staffId}) is registered as a teacher and is also listed under Staff. Give them their work shifts there.`);
@@ -514,9 +515,9 @@ export default function TeachingPage({ fixedTab = null }) {
       <ConfirmModal
         open={dialog?.type === 'cancel'}
         onClose={() => setDialog(null)}
-        title="Cancel this assignment?"
-        description={dialog?.assignment ? `${dialog.assignment.teacher.name}: ${dialog.assignment.subject?.name ?? 'class teacher'} in ${dialog.assignment.section.displayName} (${periodText(dialog.assignment)}). It is kept as cancelled.` : ''}
-        confirmLabel="Cancel assignment"
+        title={tr('Cancel this assignment?')}
+        description={dialog?.assignment ? tr('{name}: {v2} in {displayName} ({periodText}). It is kept as cancelled.', { name: dialog.assignment.teacher.name, v2: dialog.assignment.subject?.name ?? 'class teacher', displayName: dialog.assignment.section.displayName, periodText: periodText(dialog.assignment) }) : ''}
+        confirmLabel={tr('Cancel assignment')}
         run={() => cancelAssignment(role, dialog.assignment.id)}
         onDone={() => done('The assignment was cancelled.')}
       />

@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { Building2 } from 'lucide-react';
 import { Alert, Badge, Button, Card, Table, TableActions, TableBody, TableCell, TableEmpty, TableHead, TableHeaderCell, TableRow } from '../../../components/ui';
 
+import { t } from '../../../i18n/index.js';
 const COLUMNS = [
-  { key: 'checkIns', label: 'Check-ins' },
-  { key: 'present', label: 'Present' },
-  { key: 'late', label: 'Late' },
-  { key: 'checkedOut', label: 'Checked out' },
-  { key: 'checkOutMissing', label: 'No check-out' },
-  { key: 'staffCheckedIn', label: 'Staff checked in' },
+  { key: 'checkIns', label: t('Check-ins') },
+  { key: 'present', label: t('Present') },
+  { key: 'late', label: t('Late') },
+  { key: 'checkedOut', label: t('Checked out') },
+  { key: 'checkOutMissing', label: t('No check-out') },
+  { key: 'staffCheckedIn', label: t('Staff checked in') },
 ];
 
 /**
@@ -21,8 +22,8 @@ export function BranchesPanel({ summary, view, update }) {
 
   if (view.branch) {
     return (
-      <Alert variant="info" title="One branch is selected" action={<Button size="sm" variant="outline" onClick={() => update({ branch: '' })}>Compare all branches</Button>}>
-        The comparison lists every branch. Clear the branch filter to see it.
+      <Alert variant="info" title={t('One branch is selected')} action={<Button size="sm" variant="outline" onClick={() => update({ branch: '' })}>{t('Compare all branches')}</Button>}>
+        {t('The comparison lists every branch. Clear the branch filter to see it.')}
       </Alert>
     );
   }
@@ -33,7 +34,7 @@ export function BranchesPanel({ summary, view, update }) {
   });
   const toggle = (key) => setSort((s) => ({ key, dir: s.key === key && s.dir === 'asc' ? 'desc' : 'asc' }));
   const sortButton = (key, label) => (
-    <button type="button" onClick={() => toggle(key)} className="inline-flex items-center gap-1 font-semibold hover:text-fg" aria-label={`Sort by ${label}`}>
+    <button type="button" onClick={() => toggle(key)} className="inline-flex items-center gap-1 font-semibold hover:text-fg" aria-label={t('Sort by {label}', { label })}>
       {label}
       {sort.key === key && <span aria-hidden="true">{sort.dir === 'asc' ? '▲' : '▼'}</span>}
     </button>
@@ -42,10 +43,10 @@ export function BranchesPanel({ summary, view, update }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-small text-fg-secondary">Counts for the selected dates and filters. Counts are not adjusted for branch size.</p>
+      <p className="text-small text-fg-secondary">{t('Counts for the selected dates and filters. Counts are not adjusted for branch size.')}</p>
       <Card className="overflow-hidden">
-        <div role="region" aria-label="Branch comparison" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-          <Table caption="Attendance by branch">
+        <div role="region" aria-label={t('Branch comparison')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+          <Table caption={t('Attendance by branch')}>
             <TableHead>
               <TableRow interactive={false}>
                 <TableHeaderCell aria-sort={ariaSort('code')}>{sortButton('code', 'Branch')}</TableHeaderCell>
@@ -54,18 +55,18 @@ export function BranchesPanel({ summary, view, update }) {
                     {sortButton(c.key, c.label)}
                   </TableHeaderCell>
                 ))}
-                <TableHeaderCell align="right">Report</TableHeaderCell>
+                <TableHeaderCell align="right">{t('Report')}</TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {rows.length === 0 && <TableEmpty columns={COLUMNS.length + 2} icon={Building2} title="No branches yet" description="Branches you create appear here." />}
+              {rows.length === 0 && <TableEmpty columns={COLUMNS.length + 2} icon={Building2} title={t('No branches yet')} description={t('Branches you create appear here.')} />}
               {rows.map((row) => (
                 <TableRow key={row.branch.id}>
                   <TableCell className="whitespace-nowrap">
                     <span className="font-medium">{row.branch.name}</span> <span className="text-fg-secondary tabular-nums">{row.branch.code}</span>
                     {row.branch.status === 'suspended' && (
-                      <Badge variant="error" className="ml-2">
-                        Suspended
+                      <Badge variant="error" className="ms-2">
+                        {t('Suspended')}
                       </Badge>
                     )}
                   </TableCell>
@@ -76,8 +77,8 @@ export function BranchesPanel({ summary, view, update }) {
                   ))}
                   <TableCell align="right">
                     <TableActions>
-                      <Button size="sm" variant="outline" onClick={() => update({ branch: row.branch.id, tab: 'records' })} aria-label={`View records of ${row.branch.name}`}>
-                        View
+                      <Button size="sm" variant="outline" onClick={() => update({ branch: row.branch.id, tab: 'records' })} aria-label={t('View records of {name}', { name: row.branch.name })}>
+                        {t('View')}
                       </Button>
                     </TableActions>
                   </TableCell>

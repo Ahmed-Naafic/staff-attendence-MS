@@ -12,11 +12,12 @@ import FeeStudentsScreen from '../fees/FeeStudentsScreen';
 import PaymentsScreen, { ReceiptsScreen } from '../fees/PaymentsScreen';
 import RecordPaymentScreen from '../fees/RecordPaymentScreen';
 import MoreScreen from '../more/MoreScreen';
-
+
+import { t } from '../../i18n/index.js';
 export const accountantTabs = [
-  { name: 'FeeHome', label: 'Home', component: FeeHomeScreen, icon: 'home' },
-  { name: 'FeeStudentsTab', label: 'Students', component: FeeStudentsScreen, icon: 'people' },
-  { name: 'PaymentsTab', label: 'Payments', component: PaymentsScreen, icon: 'cash' },
+  { name: 'FeeHome', label: t('Home'), component: FeeHomeScreen, icon: 'home' },
+  { name: 'FeeStudentsTab', label: t('Students'), component: FeeStudentsScreen, icon: 'people' },
+  { name: 'PaymentsTab', label: t('Payments'), component: PaymentsScreen, icon: 'cash' },
   { name: 'More', component: MoreScreen, icon: 'grid' },
 ];
 

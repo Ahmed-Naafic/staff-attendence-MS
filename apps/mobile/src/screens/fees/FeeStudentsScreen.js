@@ -9,9 +9,10 @@ import { formatMoney } from '../../fees/feeFormat';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { ServerList } from './feeCommon';
-
+
+import { t } from '../../i18n/index.js';
 const TONE = { cleared: 'success', partial: 'info', outstanding: 'warning', overdue: 'error', none: 'neutral' };
-const LABEL = { cleared: 'Cleared', partial: 'Partly paid', outstanding: 'Outstanding', overdue: 'Overdue', none: 'No fees' };
+const LABEL = { cleared: t('Cleared'), partial: t('Partly paid'), outstanding: t('Outstanding'), overdue: t('Overdue'), none: t('No fees') };
 
 export default function FeeStudentsScreen({ navigation }) {
   const { colors } = useTheme();
@@ -21,7 +22,7 @@ export default function FeeStudentsScreen({ navigation }) {
       load={(api, ws, p) => loadAccounts(api, ws, p)}
       keyOf={(r) => r.student.id}
       search="Search by name or student number"
-      emptyTitle="No students found"
+      emptyTitle={t('No students found')}
       emptyMessage="Students enrolled this year appear here with their fee balances."
       renderItem={({ item, meta }) => (
         <Pressable accessibilityRole="button" testID={`fee-student-${item.student.id}`} onPress={() => navigation.navigate('FeeStudent', { studentId: item.student.id, name: item.student.name })}>
@@ -36,7 +37,7 @@ export default function FeeStudentsScreen({ navigation }) {
               {`${item.student.studentNumber} · ${item.section.displayName}`}
             </AppText>
             <AppText variant="small" color={item.totals.overdue ? colors.errorFg : colors.fgSecondary} style={{ marginTop: space(1) }}>
-              {`Balance ${formatMoney(item.totals.balance, meta?.currency)}${item.totals.overdue ? ` · overdue ${formatMoney(item.totals.overdue, meta?.currency)}` : ''}`}
+              {t('Balance {formatMoney}{v2}', { formatMoney: formatMoney(item.totals.balance, meta?.currency), v2: item.totals.overdue ? ` · overdue ${formatMoney(item.totals.overdue, meta?.currency)}` : '' })}
             </AppText>
           </Card>
         </Pressable>

@@ -10,6 +10,16 @@ export const signIn = (api, { phone, password, device }) =>
 
 export const readSession = (api) => api.request('/api/auth/session').then(({ data }) => checkSession(data).user);
 
+/** The session with its context ({ homeOrigin, branding }: the account's school branding). */
+export const readAccount = (api) =>
+  api.request('/api/auth/session').then(({ data }) => {
+    const checked = checkSession(data);
+    return { user: checked.user, context: checked.context ?? null };
+  });
+
+/** Saves the account's language ('so' | 'ar' | 'en'), shared with the web app. */
+export const saveLanguage = (api, language) => api.request('/api/auth/preferences', { method: 'PUT', body: { language } }).then(({ data }) => checkUser(data.user));
+
 /** Ends the session on the server (idempotent; 204). */
 export const signOut = (api) => api.request('/api/auth/logout', { method: 'POST' });
 

@@ -3,7 +3,8 @@ import { Badge, Button, Card, ErrorState, Skeleton } from '../../../components/u
 import { useApiData } from '../../../hooks/useApiData.js';
 import { loadCurriculum, loadSubjects } from '../data/teachingApi.js';
 import { CurriculumModal } from './TeachingModals.jsx';
-
+
+import { t } from '../../../i18n/index.js';
 /**
  * A class's subjects (curriculum) on its class page: what it studies and lessons per week. The
  * School Owner changes them; Managers read. No list set: every active subject may be taught.
@@ -27,17 +28,17 @@ export function ClassSubjectsCard({ role, classId, readOnlyReason, onSaved, focu
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h2 id="class-subjects" className="text-card-title text-fg">
-            Subjects
+           {t('Subjects')}
           </h2>
           <p className="text-small text-fg-secondary">
-            {data ? (data.open ? 'No list set: every active subject of the school can be taught in this class.' : `${data.items.length} subjects · ${data.weeklyLessons} lessons per week planned. The same every year.`) : 'What this class studies.'}
+            {data ? (data.open ? t('No list set: every active subject of the school can be taught in this class.') : t('{length} subjects · {weeklyLessons} lessons per week planned. The same every year.', { length: data.items.length, weeklyLessons: data.weeklyLessons })) : t('What this class studies.')}
           </p>
         </div>
         <Button size="sm" variant="outline" onClick={() => setEditing(true)} unavailableReason={readOnlyReason}>
-          Choose Subjects
+         {t('Choose Subjects')}
         </Button>
       </div>
-      {curriculum.status === 'error' && !data && <ErrorState title="Subjects could not be loaded" description="Try again." onRetry={curriculum.retry} />}
+      {curriculum.status === 'error' && !data && <ErrorState title={t('Subjects could not be loaded')} description={t('Try again.')} onRetry={curriculum.retry} />}
       {!data && curriculum.status !== 'error' && <Skeleton className="h-10" />}
       {data && !data.open && (
         <ul className="flex flex-wrap gap-2">
@@ -45,8 +46,8 @@ export function ClassSubjectsCard({ role, classId, readOnlyReason, onSaved, focu
             <li key={i.subject.id}>
               <Badge variant={i.subject.status === 'active' ? 'neutral' : 'warning'}>
                 {i.subject.name}
-                {i.weeklyLessons ? ` · ${i.weeklyLessons}/week` : ''}
-                {i.subject.status !== 'active' ? ' (inactive)' : ''}
+                {i.weeklyLessons ? t(' · {weeklyLessons}/week', { weeklyLessons: i.weeklyLessons }) : ''}
+                {i.subject.status !== 'active' ? t(' (inactive)') : ''}
               </Badge>
             </li>
           ))}

@@ -1,5 +1,6 @@
 import { Card, CardContent, Skeleton } from '../../../components/ui';
 
+import { t } from '../../../i18n/index.js';
 function BlockCard({ block, lines = 0, className }) {
   return (
     <Card className={className}>
@@ -34,7 +35,7 @@ function KpiRow() {
 export function ReportSkeleton() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-6">
-      <span className="sr-only">Loading report</span>
+      <span className="sr-only">{t('Loading report')}</span>
       <Skeleton className="h-6 w-32" />
       <KpiRow />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

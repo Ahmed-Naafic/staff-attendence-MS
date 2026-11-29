@@ -12,7 +12,8 @@ import { AppText, Button, Card, Icon, Notice, Screen, ScreenHeader, TextField } 
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { passwordRules, validatePasswordChange } from './passwordRules';
-
+
+import { t } from '../../i18n/index.js';
 export default function ChangePasswordScreen() {
   const { colors } = useTheme();
   const { changePassword, signOut } = useSession();
@@ -41,16 +42,16 @@ export default function ChangePasswordScreen() {
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <ScreenHeader title="Change password" />
+      <ScreenHeader title={t('Change password')} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.intro}>
             <Icon name="lock-closed" size={36} color={colors.interactive} />
             <AppText variant="section" style={{ marginTop: space(3), textAlign: 'center' }}>
-              Create a new password
+             {t('Create a new password')}
             </AppText>
             <AppText variant="small" color={colors.fgSecondary} style={{ textAlign: 'center', marginTop: space(1) }}>
-              You’re using a temporary password. Please create a new password to continue.
+             {t('You’re using a temporary password. Please create a new password to continue.')}
             </AppText>
           </View>
           {failure ? (
@@ -58,13 +59,13 @@ export default function ChangePasswordScreen() {
               <Notice tone="error" message={failure} />
             </View>
           ) : null}
-          <TextField testID="current-password" label="Temporary password" icon="key-outline" value={values.currentPassword} onChangeText={set('currentPassword')} secure error={errors.currentPassword} />
-          <TextField testID="new-password" label="New password" icon="lock-closed-outline" value={values.newPassword} onChangeText={set('newPassword')} secure textContentType="newPassword" error={errors.newPassword} />
-          <TextField testID="confirm-password" label="Confirm new password" icon="lock-closed-outline" value={values.confirmPassword} onChangeText={set('confirmPassword')} secure error={errors.confirmPassword} />
+          <TextField testID="current-password" label={t('Temporary password')} icon="key-outline" value={values.currentPassword} onChangeText={set('currentPassword')} secure error={errors.currentPassword} />
+          <TextField testID="new-password" label={t('New password')} icon="lock-closed-outline" value={values.newPassword} onChangeText={set('newPassword')} secure textContentType="newPassword" error={errors.newPassword} />
+          <TextField testID="confirm-password" label={t('Confirm new password')} icon="lock-closed-outline" value={values.confirmPassword} onChangeText={set('confirmPassword')} secure error={errors.confirmPassword} />
 
           <Card style={{ backgroundColor: colors.interactiveSoft, borderColor: 'transparent', marginBottom: space(5) }}>
             <AppText variant="label" style={{ marginBottom: space(2) }}>
-              Password requirements:
+             {t('Password requirements:')}
             </AppText>
             {passwordRules(values).map((rule) => (
               <View key={rule.label} style={styles.rule} accessible accessibilityLabel={`${rule.label}: ${rule.met ? 'met' : 'not met'}`}>
@@ -75,8 +76,8 @@ export default function ChangePasswordScreen() {
               </View>
             ))}
           </Card>
-          <Button testID="update-password" title="Update password" onPress={submit} loading={busy} />
-          <Button title="Sign out" variant="ghost" onPress={signOut} style={{ marginTop: space(2) }} />
+          <Button testID="update-password" title={t('Update password')} onPress={submit} loading={busy} />
+          <Button title={t('Sign out')} variant="ghost" onPress={signOut} style={{ marginTop: space(2) }} />
         </ScrollView>
       </KeyboardAvoidingView>
     </Screen>

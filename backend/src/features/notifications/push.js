@@ -204,6 +204,7 @@ export async function sendPendingPush({ now = new Date(), limit = 500, send = ex
         user: {
           select: {
             status: true,
+            language: true,
             notificationPreference: { select: { pushEnabled: true } },
             pushDevices: { where: { session: { expiresAt: { gt: now } } }, select: { id: true, token: true, platform: true } },
           },
@@ -240,7 +241,7 @@ export async function sendPendingPush({ now = new Date(), limit = 500, send = ex
       const part = outgoing.slice(i, i + EXPO_BATCH);
       let tickets;
       try {
-        tickets = await send(part.map(({ message, device }) => genericPushMessage(device.token, message.category, message.sourceKey)));
+        tickets = await send(part.map(({ message, device }) => genericPushMessage(device.token, message.category, message.sourceKey, message.user.language ? message.user.language.toLowerCase() : undefined)));
       } catch (error) {
         const kind = error instanceof PushProviderError ? error.kind : 'transient';
         for (const { message, device } of part) {

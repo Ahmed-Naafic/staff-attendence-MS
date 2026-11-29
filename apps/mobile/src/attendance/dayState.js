@@ -5,6 +5,7 @@
  */
 import { formatTime, localDate } from '../lib/format';
 
+import { t } from '../i18n/index.js';
 const minutesOf = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
 const localMinutes = (instant, timeZone) => minutesOf(formatTime(instant, timeZone));
 
@@ -59,7 +60,7 @@ export function deriveDay(today, localItems = [], now = new Date()) {
       openCheckIn,
       lastCheckOut,
       shift,
-      action: today.checkOutEnabled ? { kind: 'CHECK_OUT', enabled: true, hint: null } : { kind: 'DONE', enabled: false, hint: 'Check-out is not used at your branch.' },
+      action: today.checkOutEnabled ? { kind: 'CHECK_OUT', enabled: true, hint: null } : { kind: 'DONE', enabled: false, hint: t('Check-out is not used at your branch.') },
     };
   }
 
@@ -73,10 +74,10 @@ export function deriveDay(today, localItems = [], now = new Date()) {
       openCheckIn,
       lastCheckOut,
       shift: next,
-      action: nowMinutes >= opens ? { kind: 'CHECK_IN', enabled: true, hint: null } : { kind: 'CHECK_IN', enabled: false, hint: `Check-in opens at ${next.checkInOpensAt}.` },
+      action: nowMinutes >= opens ? { kind: 'CHECK_IN', enabled: true, hint: null } : { kind: 'CHECK_IN', enabled: false, hint: t('Check-in opens at {checkInOpensAt}.', { checkInOpensAt: next.checkInOpensAt }) },
     };
   }
-  if (!today.shifts.length) return { isCurrentDay, timeline, openCheckIn, lastCheckOut, shift: null, action: { kind: 'NO_SHIFT', enabled: false, hint: 'You have no assigned shift today.' } };
+  if (!today.shifts.length) return { isCurrentDay, timeline, openCheckIn, lastCheckOut, shift: null, action: { kind: 'NO_SHIFT', enabled: false, hint: t('You have no assigned shift today.') } };
   const last = shiftOf(lastCheckOut) ?? today.shifts[today.shifts.length - 1];
   return {
     isCurrentDay,
@@ -84,7 +85,7 @@ export function deriveDay(today, localItems = [], now = new Date()) {
     openCheckIn,
     lastCheckOut,
     shift: last,
-    action: { kind: 'DONE', enabled: false, hint: checkedInShiftKeys.size ? 'Your attendance for today is complete.' : 'Today’s shifts have ended.' },
+    action: { kind: 'DONE', enabled: false, hint: checkedInShiftKeys.size ? t('Your attendance for today is complete.') : t('Today’s shifts have ended.') },
   };
 }
 

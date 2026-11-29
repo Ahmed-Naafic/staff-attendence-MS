@@ -6,21 +6,22 @@ import { ActivityIndicator, Image, StyleSheet, View } from 'react-native';
 import { AppText } from '../../components/ui';
 import { useTheme } from '../../theme/ThemeProvider';
 import { palette, space } from '../../theme/tokens';
-
+
+import { t } from '../../i18n/index.js';
 const LOGO_FULL = require('../../../assets/logo-full.png');
 
 export default function SplashScreen() {
   const { colors } = useTheme();
   return (
-    <View style={[styles.root, { backgroundColor: palette.navy900 }]} accessibilityLabel="EduTrack Staff Attendance is starting">
+    <View style={[styles.root, { backgroundColor: palette.navy900 }]} accessibilityLabel={t('EduTrack Staff Attendance is starting')}>
       <View style={styles.center}>
-        <Image source={LOGO_FULL} style={styles.logo} resizeMode="contain" accessible accessibilityRole="image" accessibilityLabel="EduTrack School Attendance" />
+        <Image source={LOGO_FULL} style={styles.logo} resizeMode="contain" accessible accessibilityRole="image" accessibilityLabel={t('EduTrack School Attendance')} />
         <ActivityIndicator color={colors.accent} style={{ marginTop: space(8) }} />
       </View>
       <View style={[styles.wave, { backgroundColor: palette.navy800 }]} />
       <View style={[styles.waveGold, { borderTopColor: palette.gold500 }]} />
       <AppText variant="small" color="#E8EEF5" style={styles.footer}>
-        Build a brighter tomorrow{'\n'}through better education
+       {t('Build a brighter tomorrow')}{'\n'}{t('through better education')}
       </AppText>
     </View>
   );

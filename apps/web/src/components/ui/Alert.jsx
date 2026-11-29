@@ -1,6 +1,7 @@
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
 import { cn } from '../../lib/cn.js';
 
+import { t } from '../../i18n/index.js';
 const variants = {
   success: { icon: CircleCheck, className: 'border-success/30 bg-success-soft text-success-fg' },
   warning: { icon: TriangleAlert, className: 'border-warning/40 bg-warning-soft text-warning-fg' },
@@ -31,7 +32,7 @@ export function Alert({ variant = 'info', title, action, onDismiss, className, c
         <button
           type="button"
           onClick={onDismiss}
-          aria-label="Dismiss"
+          aria-label={t('Dismiss')}
           className="-m-1 grid size-7 shrink-0 place-items-center rounded-md hover:bg-surface/50"
         >
           <X aria-hidden="true" className="size-4" />

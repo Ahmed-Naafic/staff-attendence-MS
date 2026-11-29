@@ -35,7 +35,7 @@ export function Select({
           <select
             {...controlProps}
             aria-label={hideLabel ? label : undefined}
-            className={cn(controlClass, 'appearance-none pr-9 pl-3', size === 'sm' ? 'h-9' : 'h-10', className)}
+            className={cn(controlClass, 'appearance-none pe-9 ps-3', size === 'sm' ? 'h-9' : 'h-10', className)}
             {...props}
           >
             {placeholder && (
@@ -51,7 +51,7 @@ export function Select({
           </select>
           <ChevronDown
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-fg-muted"
+            className="pointer-events-none absolute top-1/2 end-3 size-4 -translate-y-1/2 text-fg-muted"
           />
         </div>
       )}

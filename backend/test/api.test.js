@@ -84,7 +84,7 @@ describe('authentication', () => {
     const { email, password } = accounts.SUPER_ADMIN;
     const res = await call('/api/auth/login', { method: 'POST', body: { email: email.toUpperCase(), password } });
     assert.equal(res.status, 200);
-    assert.deepEqual(Object.keys(res.body.user).sort(), ['id', 'mustChangePassword', 'name', 'role', 'theme']);
+    assert.deepEqual(Object.keys(res.body.user).sort(), ['id', 'language', 'mustChangePassword', 'name', 'role', 'theme']);
     assert.equal(res.body.user.mustChangePassword, false);
     const cookie = res.headers.get('set-cookie');
     assert.match(cookie, /^edutrack_session=[\w-]{40,};/);
@@ -146,7 +146,7 @@ describe('authentication', () => {
     assert.equal(session.status, 200);
     assert.equal(session.body.user.role, 'SUPER_ADMIN');
     assert.equal((await call('/api/auth/logout', { method: 'POST', cookie })).status, 204);
-    assert.deepEqual((await call('/api/auth/session', { cookie })).body, { user: null });
+    assert.deepEqual((await call('/api/auth/session', { cookie })).body, { user: null, context: null });
     assert.equal((await call('/api/platform/schools', { cookie })).status, 401, 'old cookie no longer works');
   });
 
@@ -168,9 +168,9 @@ describe('authentication', () => {
     resetLimiter();
     const cookie = await signIn('SUPER_ADMIN');
     await prisma.session.updateMany({ where: { userId: accounts.SUPER_ADMIN.id }, data: { expiresAt: new Date(Date.now() - 1000) } });
-    assert.deepEqual((await call('/api/auth/session', { cookie })).body, { user: null });
-    assert.deepEqual((await call('/api/auth/session', { cookie: `edutrack_session=${randomBytes(32).toString('base64url')}` })).body, { user: null });
-    assert.deepEqual((await call('/api/auth/session')).body, { user: null });
+    assert.deepEqual((await call('/api/auth/session', { cookie })).body, { user: null, context: null });
+    assert.deepEqual((await call('/api/auth/session', { cookie: `edutrack_session=${randomBytes(32).toString('base64url')}` })).body, { user: null, context: null });
+    assert.deepEqual((await call('/api/auth/session')).body, { user: null, context: null });
     assert.equal((await call('/api/platform/dashboard', { cookie })).status, 401, 'an expired session cannot reach data');
   });
 

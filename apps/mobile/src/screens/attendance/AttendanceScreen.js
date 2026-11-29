@@ -15,11 +15,12 @@ import { AppText, Button, Card, Icon, LoadingView, Notice, Screen, ScreenHeader 
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 
+import { t } from '../../i18n/index.js';
 const FRESH_MS = 60 * 1000;
 
 export default function AttendanceScreen({ navigation, route }) {
   const type = route.params?.type === 'CHECK_OUT' ? 'CHECK_OUT' : 'CHECK_IN';
-  const label = type === 'CHECK_IN' ? 'Check in' : 'Check out';
+  const label = type === 'CHECK_IN' ? t('Check in') : t('Check out');
   const { today, record } = useAttendance();
   const [phase, setPhase] = useState('checking');
   const [position, setPosition] = useState(null);
@@ -81,9 +82,9 @@ export default function AttendanceScreen({ navigation, route }) {
         return;
       }
       if (result.outcome === 'rejected') setProblem({ title: refusalTitle(result.code), message: result.message });
-      else if (result.outcome === 'blocked') setProblem({ title: 'Location not accepted', message: result.message });
+      else if (result.outcome === 'blocked') setProblem({ title: t('Location not accepted'), message: result.message });
     } catch {
-      setProblem({ title: 'Location not available', message: POSITION_MESSAGES.no_position });
+      setProblem({ title: t('Location not available'), message: POSITION_MESSAGES.no_position });
     } finally {
       busy.current = false;
       setSubmitting(false);
@@ -92,17 +93,17 @@ export default function AttendanceScreen({ navigation, route }) {
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <ScreenHeader title={label} onBack={() => navigation.goBack()} subtitle="We’ll verify your location to record your attendance." />
+      <ScreenHeader title={label} onBack={() => navigation.goBack()} subtitle={t('We’ll verify your location to record your attendance.')} />
       <ScrollView contentContainerStyle={styles.content}>
         {phase === 'checking' || phase === 'locating' ? (
           <View style={{ height: 220 }}>
-            <LoadingView label="Finding your location…" />
+            <LoadingView label={t('Finding your location…')} />
           </View>
         ) : (
           <GeofenceDiagram position={position} branch={branch} distance={check?.distanceMeters ?? null} />
         )}
-        {phase === 'servicesOff' ? <Notice tone="warning" title="Location is off" message="Turn on location services on your phone, then try again." onRetry={locate} /> : null}
-        {phase === 'error' ? <Notice tone="error" title="Location not available" message="Your location could not be read. Move to an open spot and try again." onRetry={locate} /> : null}
+        {phase === 'servicesOff' ? <Notice tone="warning" title={t('Location is off')} message={t('Turn on location services on your phone, then try again.')} onRetry={locate} /> : null}
+        {phase === 'error' ? <Notice tone="error" title={t('Location not available')} message={t('Your location could not be read. Move to an open spot and try again.')} onRetry={locate} /> : null}
         {phase === 'ready' ? <LocationCard position={position} distance={check?.distanceMeters ?? null} ok={check?.ok} message={check && !check.ok ? POSITION_MESSAGES[check.reason] : null} /> : null}
         {problem ? (
           <View style={{ marginTop: space(4) }}>
@@ -110,9 +111,9 @@ export default function AttendanceScreen({ navigation, route }) {
           </View>
         ) : null}
         <View style={{ marginTop: space(5) }}>
-          <Button testID="confirm" title={`Confirm ${label.toLowerCase()}`} onPress={confirm} loading={submitting} disabled={phase !== 'ready' || !check?.ok} />
-          {phase === 'ready' && !check?.ok ? <Button title="Refresh location" variant="secondary" icon="refresh" onPress={locate} style={{ marginTop: space(3) }} /> : null}
-          <Button title="Cancel" variant="ghost" onPress={() => navigation.goBack()} disabled={submitting} style={{ marginTop: space(2) }} />
+          <Button testID="confirm" title={t('Confirm {v1}', { v1: label.toLowerCase() })} onPress={confirm} loading={submitting} disabled={phase !== 'ready' || !check?.ok} />
+          {phase === 'ready' && !check?.ok ? <Button title={t('Refresh location')} variant="secondary" icon="refresh" onPress={locate} style={{ marginTop: space(3) }} /> : null}
+          <Button title={t('Cancel')} variant="ghost" onPress={() => navigation.goBack()} disabled={submitting} style={{ marginTop: space(2) }} />
         </View>
       </ScrollView>
     </Screen>
@@ -123,9 +124,9 @@ export default function AttendanceScreen({ navigation, route }) {
 export function LocationPermission({ denied, onAllow, onNotNow }) {
   const { colors } = useTheme();
   const points = [
-    ['shield-checkmark-outline', 'Used only for attendance'],
-    ['lock-closed-outline', 'Read only when you check in or out, not tracked'],
-    ['location-outline', 'Required for check-in and check-out'],
+    ['shield-checkmark-outline', t('Used only for attendance')],
+    ['lock-closed-outline', t('Read only when you check in or out, not tracked')],
+    ['location-outline', t('Required for check-in and check-out')],
   ];
   return (
     <Screen edges={['top', 'bottom']}>
@@ -135,10 +136,10 @@ export function LocationPermission({ denied, onAllow, onNotNow }) {
             <Icon name="location" size={56} color={colors.info} />
           </View>
           <AppText variant="title" style={{ marginTop: space(5), textAlign: 'center' }} accessibilityRole="header">
-            Allow location access
+            {t('Allow location access')}
           </AppText>
           <AppText variant="body" color={colors.fgSecondary} style={{ marginTop: space(2), textAlign: 'center' }}>
-            EduTrack needs your location to verify that you are at your school when checking in and out.
+            {t('EduTrack needs your location to verify that you are at your school when checking in and out.')}
           </AppText>
         </View>
         <Card style={{ marginTop: space(6), backgroundColor: colors.interactiveSoft, borderColor: 'transparent' }}>
@@ -153,11 +154,11 @@ export function LocationPermission({ denied, onAllow, onNotNow }) {
         </Card>
         {denied ? (
           <View style={{ marginTop: space(4) }}>
-            <Notice tone="warning" message="Location access was turned off for EduTrack. Open the app settings and allow location." />
+            <Notice tone="warning" message={t('Location access was turned off for EduTrack. Open the app settings and allow location.')} />
           </View>
         ) : null}
-        <Button testID="allow-location" title={denied ? 'Open settings' : 'Allow location access'} onPress={onAllow} style={{ marginTop: space(6) }} />
-        <Button title="Not now" variant="ghost" onPress={onNotNow} style={{ marginTop: space(2) }} />
+        <Button testID="allow-location" title={denied ? t('Open settings') : t('Allow location access')} onPress={onAllow} style={{ marginTop: space(6) }} />
+        <Button title={t('Not now')} variant="ghost" onPress={onNotNow} style={{ marginTop: space(2) }} />
       </ScrollView>
     </Screen>
   );

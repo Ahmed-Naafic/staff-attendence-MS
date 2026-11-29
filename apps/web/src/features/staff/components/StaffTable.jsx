@@ -16,10 +16,11 @@ import {
 } from '../../../components/ui';
 import { PAGE_SIZE } from '../utils/staffRules.js';
 
+import { t } from '../../../i18n/index.js';
 const COLUMNS = 6;
 export const staffStatuses = {
-  active: { label: 'Active', variant: 'success' },
-  suspended: { label: 'Suspended', variant: 'error' },
+  active: { label: t('Active'), variant: 'success' },
+  suspended: { label: t('Suspended'), variant: 'error' },
 };
 
 export function StaffStatusBadge({ status }) {
@@ -31,16 +32,16 @@ export function StaffStatusBadge({ status }) {
 export function StaffTable({ rows, total, page, onPageChange, selectedId, search, isFiltered, onReset, onAdd, addUnavailable }) {
   return (
     <Card className="overflow-hidden">
-      <div role="region" aria-label="Staff" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-        <Table caption="Staff of your branch">
+      <div role="region" aria-label={t('Staff')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+        <Table caption={t('Staff of your branch')}>
           <TableHead>
             <TableRow interactive={false}>
-              <TableHeaderCell>Staff ID</TableHeaderCell>
-              <TableHeaderCell>Name</TableHeaderCell>
-              <TableHeaderCell>Job title</TableHeaderCell>
-              <TableHeaderCell>Phone</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell align="right">Actions</TableHeaderCell>
+              <TableHeaderCell>{t('Staff ID')}</TableHeaderCell>
+              <TableHeaderCell>{t('Name')}</TableHeaderCell>
+              <TableHeaderCell>{t('Job title')}</TableHeaderCell>
+              <TableHeaderCell>{t('Phone')}</TableHeaderCell>
+              <TableHeaderCell>{t('Status')}</TableHeaderCell>
+              <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -49,11 +50,11 @@ export function StaffTable({ rows, total, page, onPageChange, selectedId, search
                 <TableEmpty
                   columns={COLUMNS}
                   icon={SearchX}
-                  title="No staff found"
-                  description="No staff match your search and filter."
+                  title={t('No staff found')}
+                  description={t('No staff match your search and filter.')}
                   action={
                     <Button variant="outline" size="sm" onClick={onReset}>
-                      Clear search and filter
+                      {t('Clear search and filter')}
                     </Button>
                   }
                 />
@@ -61,12 +62,12 @@ export function StaffTable({ rows, total, page, onPageChange, selectedId, search
                 <TableEmpty
                   columns={COLUMNS}
                   icon={Users}
-                  title="No staff yet"
-                  description={addUnavailable ?? 'Add your branch’s staff. Each account is active at once; staff sign in with their phone number.'}
+                  title={t('No staff yet')}
+                  description={addUnavailable ?? t('Add your branch’s staff. Each account is active at once; staff sign in with their phone number.')}
                   action={
                     !addUnavailable && (
                       <Button size="sm" onClick={onAdd}>
-                        Add Staff
+                        {t('Add Staff')}
                       </Button>
                     )
                   }
@@ -83,8 +84,8 @@ export function StaffTable({ rows, total, page, onPageChange, selectedId, search
                 </TableCell>
                 <TableCell align="right">
                   <TableActions>
-                    <LinkButton to={{ pathname: `/staff/${s.id}`, search }} size="sm" variant="outline" aria-label={`View ${s.name}`} className="min-w-[4.5rem]">
-                      View
+                    <LinkButton to={{ pathname: `/staff/${s.id}`, search }} size="sm" variant="outline" aria-label={t('View {name}', { name: s.name })} className="min-w-[4.5rem]">
+                      {t('View')}
                     </LinkButton>
                   </TableActions>
                 </TableCell>
@@ -93,7 +94,7 @@ export function StaffTable({ rows, total, page, onPageChange, selectedId, search
           </TableBody>
         </Table>
       </div>
-      {total > 0 && <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={onPageChange} itemLabel="staff" />}
+      {total > 0 && <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={onPageChange} itemLabel={t('staff')} />}
     </Card>
   );
 }

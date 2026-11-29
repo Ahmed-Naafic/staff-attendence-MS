@@ -31,12 +31,13 @@ import { TeachingList } from '../../teaching';
 import { TransferModal } from '../components/TransferModal.jsx';
 import { cancelTransfer, loadSchoolBranches, loadSchoolStaff, loadSchoolStaffMember, PAGE_SIZE } from '../data/transfersApi.js';
 import { TRANSFER_STATES } from '../utils/transferRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const COLUMNS = 6;
 const STATUS = [
-  { value: '', label: 'All statuses' },
-  { value: 'active', label: 'Active' },
-  { value: 'suspended', label: 'Suspended' },
+  { value: '', label: tr('All statuses') },
+  { value: 'active', label: tr('Active') },
+  { value: 'suspended', label: tr('Suspended') },
 ];
 
 /** One staff member for the Owner: current branch, scheduled transfer (with cancel), transfer history. */
@@ -53,7 +54,7 @@ function StaffDetails({ id, onClose, onTransfer, onChanged, version }) {
     try {
       await cancelTransfer(id);
       setCancelling(false);
-      onChanged('The scheduled transfer was cancelled.');
+      onChanged(tr('The scheduled transfer was cancelled.'));
     } catch (failure) {
       if (failure.status !== 401) setError(failure.message);
     } finally {
@@ -66,39 +67,39 @@ function StaffDetails({ id, onClose, onTransfer, onChanged, version }) {
       open
       onClose={onClose}
       size="lg"
-      title={staff?.name ?? 'Staff member'}
-      description={staff ? `Staff ID ${staff.staffId}` : undefined}
+      title={staff?.name ?? tr('Staff member')}
+      description={staff ? tr('Staff ID {staffId}', { staffId: staff.staffId }) : undefined}
       footer={
         staff && (
           <div className="flex justify-end">
             <Button leftIcon={ArrowLeftRight} onClick={() => onTransfer(staff)} unavailableReason={scheduled ? 'A transfer is already scheduled. Cancel it first.' : undefined}>
-              Transfer to Another Branch
+             {tr('Transfer to Another Branch')}
             </Button>
           </div>
         )
       }
     >
-      {!staff && status === 'loading' && <Spinner label="Loading the staff member" />}
+      {!staff && status === 'loading' && <Spinner label={tr('Loading the staff member')} />}
       {!staff && status === 'error' && (
-        <Alert variant="error" action={<Button size="sm" variant="outline" onClick={retry}>Try again</Button>}>
-          The staff member could not be loaded.
+        <Alert variant="error" action={<Button size="sm" variant="outline" onClick={retry}>{tr('Try again')}</Button>}>
+         {tr('The staff member could not be loaded.')}
         </Alert>
       )}
       {staff && (
         <div className="flex flex-col gap-6">
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <dt className="text-caption text-fg-muted">Current branch</dt>
+              <dt className="text-caption text-fg-muted">{tr('Current branch')}</dt>
               <dd className="text-body text-fg">
                 {staff.branch.name} ({staff.branch.code})
               </dd>
             </div>
             <div>
-              <dt className="text-caption text-fg-muted">Job title</dt>
+              <dt className="text-caption text-fg-muted">{tr('Job title')}</dt>
               <dd className="text-body text-fg">{staff.jobTitle}</dd>
             </div>
             <div>
-              <dt className="text-caption text-fg-muted">Status</dt>
+              <dt className="text-caption text-fg-muted">{tr('Status')}</dt>
               <dd>
                 <StaffStatusBadge status={staff.status} />
               </dd>
@@ -109,46 +110,46 @@ function StaffDetails({ id, onClose, onTransfer, onChanged, version }) {
             <div className="flex flex-col gap-2 rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-warning-fg">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-small font-medium">
-                  Moves to {scheduled.toBranch.name} ({scheduled.toBranch.code}) on {whenText(scheduled)}
+                 {tr('Moves to {name} ({code}) on', { name: scheduled.toBranch.name, code: scheduled.toBranch.code })} {whenText(scheduled)}
                 </p>
                 <Button size="sm" variant="outline" onClick={() => setCancelling(true)}>
-                  Cancel Transfer
+                 {tr('Cancel Transfer')}
                 </Button>
               </div>
               <p className="text-small">
-                {scheduled.shifts.length ? scheduled.shifts.map((s) => `${s.name} ${s.start}–${s.end} (${dayList(s.days)})`).join('; ') : 'No shifts chosen at the new branch.'}
+                {scheduled.shifts.length ? scheduled.shifts.map((s) => `${s.name} ${s.start}–${s.end} (${dayList(s.days)})`).join('; ') : tr('No shifts chosen at the new branch.')}
               </p>
             </div>
           )}
           <section aria-labelledby="staff-teaching" className="flex flex-col gap-3">
             <h3 id="staff-teaching" className="text-card-title text-fg">
-              Teaching
+             {tr('Teaching')}
             </h3>
-            <TeachingList items={staff.teaching} empty="No teaching assigned. Teaching is given under Teaching, in any branch of the school." />
-            {staff.teaching?.length > 0 && <p className="text-small text-fg-muted">Teaching stays with the teacher if they move to another branch; end it under Teaching if it should not.</p>}
+            <TeachingList items={staff.teaching} empty={tr('No teaching assigned. Teaching is given under Teaching, in any branch of the school.')} />
+            {staff.teaching?.length > 0 && <p className="text-small text-fg-muted">{tr('Teaching stays with the teacher if they move to another branch; end it under Teaching if it should not.')}</p>}
           </section>
           <section aria-labelledby="transfer-history" className="flex flex-col gap-3">
             <h3 id="transfer-history" className="text-card-title text-fg">
-              Transfer history
+             {tr('Transfer history')}
             </h3>
-            {!staff.transfers.length && <p className="text-small text-fg-muted">This staff member has never been transferred.</p>}
+            {!staff.transfers.length && <p className="text-small text-fg-muted">{tr('This staff member has never been transferred.')}</p>}
             <ol className="flex flex-col gap-2">
               {staff.transfers.map((t) => (
                 <li key={t.id} className="flex flex-col gap-1 rounded-md border border-border px-4 py-3 text-small">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium text-fg">{t.fromBranch.name}</span>
-                    <ArrowRight aria-label="to" className="size-3.5 text-fg-muted" />
+                    <ArrowRight aria-label={tr('to')} className="size-3.5 text-fg-muted rtl:-scale-x-100" />
                     <span className="font-medium text-fg">{t.toBranch.name}</span>
                     <Badge variant={TRANSFER_STATES[t.status].variant}>{TRANSFER_STATES[t.status].label}</Badge>
                   </div>
                   <span className="text-fg-secondary">
-                    From {whenText(t)} ({t.timeZone}) · scheduled {formatUtc(t.createdAt)}
-                    {t.cancelledAt && ` · cancelled ${formatUtc(t.cancelledAt)}`}
+                   {tr('From')} {whenText(t)} {tr('({timeZone}) · scheduled', { timeZone: t.timeZone })} {formatUtc(t.createdAt)}
+                    {t.cancelledAt && tr(' · cancelled {formatUtc}', { formatUtc: formatUtc(t.cancelledAt) })}
                   </span>
                 </li>
               ))}
             </ol>
-            <p className="text-small text-fg-muted">Attendance stays with the branch where it was recorded; the Staff ID never changes.</p>
+            <p className="text-small text-fg-muted">{tr('Attendance stays with the branch where it was recorded; the Staff ID never changes.')}</p>
           </section>
         </div>
       )}
@@ -158,16 +159,16 @@ function StaffDetails({ id, onClose, onTransfer, onChanged, version }) {
           size="sm"
           onClose={() => setCancelling(false)}
           loading={busy}
-          loadingLabel="Cancelling…"
-          title="Cancel the scheduled transfer?"
-          description={`${staff.name} stays at ${staff.branch.name}. The shifts chosen at ${scheduled.toBranch.name} are cancelled too.`}
+          loadingLabel={tr('Cancelling…')}
+          title={tr('Cancel the scheduled transfer?')}
+          description={tr('{name} stays at {name2}. The shifts chosen at {name3} are cancelled too.', { name: staff.name, name2: staff.branch.name, name3: scheduled.toBranch.name })}
           footer={
             <>
               <Button variant="outline" onClick={() => setCancelling(false)} disabled={busy}>
-                Keep Transfer
+               {tr('Keep Transfer')}
               </Button>
               <Button variant="danger" onClick={cancel} loading={busy}>
-                Cancel Transfer
+               {tr('Cancel Transfer')}
               </Button>
             </>
           }
@@ -191,7 +192,7 @@ export default function OwnerStaffPage() {
   const [notice, setNotice] = useState('');
   const { status, data, retry } = useApiData(() => loadSchoolStaff(filters, page), `${JSON.stringify(filters)}|${page}|${version}`, { delayMs: filters.query ? 250 : 0 });
   const branches = useApiData(() => loadSchoolBranches(), 'branches');
-  const branchOptions = [{ value: '', label: 'All branches' }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))];
+  const branchOptions = [{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))];
   const filtered = Boolean(filters.query || filters.branch || filters.status);
   const update = (change) => {
     setFilters((f) => ({ ...f, ...change }));
@@ -205,7 +206,7 @@ export default function OwnerStaffPage() {
 
   return (
     <PageContainer>
-      <PageHeader title="Staff" description="Who works at each branch of your school. Move staff between branches here; each branch’s Manager manages their accounts." />
+      <PageHeader title={tr('Staff')} description={tr('Who works at each branch of your school. Move staff between branches here; each branch’s Manager manages their accounts.')} />
       {notice && (
         <Alert variant="success" onDismiss={() => setNotice('')}>
           {notice}
@@ -213,31 +214,31 @@ export default function OwnerStaffPage() {
       )}
       <Card className="overflow-hidden p-0">
         <div className="flex flex-col gap-3 border-b border-border-subtle p-4 sm:flex-row sm:items-end">
-          <Input label="Search" type="search" placeholder="Name, Staff ID or job title" value={filters.query} onChange={(e) => update({ query: e.target.value })} fieldClassName="sm:w-72" />
-          <Select label="Branch" options={branchOptions} value={filters.branch} onChange={(e) => update({ branch: e.target.value })} fieldClassName="sm:w-64" />
-          <Select label="Status" options={STATUS} value={filters.status} onChange={(e) => update({ status: e.target.value })} fieldClassName="sm:w-44" />
+          <Input label={tr('Search')} type="search" placeholder={tr('Name, Staff ID or job title')} value={filters.query} onChange={(e) => update({ query: e.target.value })} fieldClassName="sm:w-72" />
+          <Select label={tr('Branch')} options={branchOptions} value={filters.branch} onChange={(e) => update({ branch: e.target.value })} fieldClassName="sm:w-64" />
+          <Select label={tr('Status')} options={STATUS} value={filters.status} onChange={(e) => update({ status: e.target.value })} fieldClassName="sm:w-44" />
         </div>
-        <div role="region" aria-label="Staff" tabIndex={0} className="overflow-x-auto">
-          <Table caption="Staff of your school">
+        <div role="region" aria-label={tr('Staff')} tabIndex={0} className="overflow-x-auto">
+          <Table caption={tr('Staff of your school')}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>Staff ID</TableHeaderCell>
-                <TableHeaderCell>Name</TableHeaderCell>
-                <TableHeaderCell>Job title</TableHeaderCell>
-                <TableHeaderCell>Branch</TableHeaderCell>
-                <TableHeaderCell>Status</TableHeaderCell>
-                <TableHeaderCell align="right">Actions</TableHeaderCell>
+                <TableHeaderCell>{tr('Staff ID')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Name')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Job title')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Branch')}</TableHeaderCell>
+                <TableHeaderCell>{tr('Status')}</TableHeaderCell>
+                <TableHeaderCell align="right">{tr('Actions')}</TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {!data && status === 'loading' && <TableLoading columns={COLUMNS} />}
-              {status === 'error' && <TableError columns={COLUMNS} title="Staff could not be loaded" onRetry={retry} />}
+              {status === 'error' && <TableError columns={COLUMNS} title={tr('Staff could not be loaded')} onRetry={retry} />}
               {data && status !== 'error' && data.items.length === 0 && (
                 <TableEmpty
                   columns={COLUMNS}
                   icon={filtered ? SearchX : Users}
-                  title={filtered ? 'No staff found' : 'No staff yet'}
-                  description={filtered ? 'No staff match your search and filters.' : 'Staff are created by each branch’s Manager.'}
+                  title={filtered ? tr('No staff found') : tr('No staff yet')}
+                  description={filtered ? tr('No staff match your search and filters.') : tr('Staff are created by each branch’s Manager.')}
                 />
               )}
               {data &&
@@ -246,7 +247,7 @@ export default function OwnerStaffPage() {
                   <TableRow key={s.id} interactive={false}>
                     <TableCell className="tabular-nums">{s.staffId}</TableCell>
                     <TableCell>
-                      <button type="button" onClick={() => setSelected(s.id)} className="text-left font-medium text-fg underline-offset-2 hover:underline">
+                      <button type="button" onClick={() => setSelected(s.id)} className="text-start font-medium text-fg underline-offset-2 hover:underline">
                         {s.name}
                       </button>
                     </TableCell>
@@ -258,7 +259,7 @@ export default function OwnerStaffPage() {
                         </span>
                         {s.scheduledTransfer && (
                           <span className="text-caption text-warning-fg">
-                            Moves to {s.scheduledTransfer.toBranch.name} on {whenText(s.scheduledTransfer)}
+                           {tr('Moves to {name} on', { name: s.scheduledTransfer.toBranch.name })} {whenText(s.scheduledTransfer)}
                           </span>
                         )}
                       </div>
@@ -269,7 +270,7 @@ export default function OwnerStaffPage() {
                     <TableCell align="right">
                       <TableActions>
                         <Button size="sm" variant="outline" onClick={() => setSelected(s.id)}>
-                          View
+                         {tr('View')}
                         </Button>
                       </TableActions>
                     </TableCell>
@@ -278,7 +279,7 @@ export default function OwnerStaffPage() {
             </TableBody>
           </Table>
         </div>
-        {data && data.total > 0 && <Pagination page={data.page} pageSize={PAGE_SIZE} total={data.total} onPageChange={setPage} itemLabel="staff" />}
+        {data && data.total > 0 && <Pagination page={data.page} pageSize={PAGE_SIZE} total={data.total} onPageChange={setPage} itemLabel={tr('staff')} />}
       </Card>
 
       {selected && (

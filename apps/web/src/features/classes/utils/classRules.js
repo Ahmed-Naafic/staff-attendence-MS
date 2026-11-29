@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 // Class and section rules in the web app (immediate feedback; the API checks again).
 // Rules: docs/business-rules.md → Classes and sections.
 
@@ -21,27 +22,27 @@ export function wholeNumber(value) {
 export function validateClass({ name, description, sequence }) {
   const problems = {};
   const n = clean(name);
-  if (!n) problems.name = 'Class name is required, e.g. Grade 7.';
-  else if (n.length > CLASS_NAME_MAX) problems.name = `Class name must be at most ${CLASS_NAME_MAX} characters.`;
-  if (clean(description).length > DESCRIPTION_MAX) problems.description = `Description must be at most ${DESCRIPTION_MAX} characters.`;
+  if (!n) problems.name = t('Class name is required, e.g. Grade 7.');
+  else if (n.length > CLASS_NAME_MAX) problems.name = t('Class name must be at most {CLASS_NAME_MAX} characters.', { CLASS_NAME_MAX });
+  if (clean(description).length > DESCRIPTION_MAX) problems.description = t('Description must be at most {DESCRIPTION_MAX} characters.', { DESCRIPTION_MAX });
   const order = wholeNumber(sequence);
-  if (order === null) problems.sequence = 'Order is required: 1 for the first class, 2 for the next, and so on.';
-  else if (!(order >= 1 && order <= SEQUENCE_MAX)) problems.sequence = `Order must be a whole number from 1 to ${SEQUENCE_MAX}.`;
+  if (order === null) problems.sequence = t('Order is required: 1 for the first class, 2 for the next, and so on.');
+  else if (!(order >= 1 && order <= SEQUENCE_MAX)) problems.sequence = t('Order must be a whole number from 1 to {SEQUENCE_MAX}.', { SEQUENCE_MAX });
   return problems;
 }
 
 /** { field: message } for a section form ({ name, capacity, room } as typed; classId, academicYearId, branchId when creating). */
 export function validateSection({ name, capacity, room, classId, academicYearId, branchId }, { creating, needsBranch }) {
   const problems = {};
-  if (creating && !classId) problems.classId = 'Choose a class.';
-  if (creating && !academicYearId) problems.academicYearId = 'Choose an academic year.';
-  if (creating && needsBranch && !branchId) problems.branchId = 'Choose a branch.';
+  if (creating && !classId) problems.classId = t('Choose a class.');
+  if (creating && !academicYearId) problems.academicYearId = t('Choose an academic year.');
+  if (creating && needsBranch && !branchId) problems.branchId = t('Choose a branch.');
   const n = clean(name);
-  if (!n) problems.name = 'Section name is required, e.g. A.';
-  else if (n.length > SECTION_NAME_MAX) problems.name = `Section name must be at most ${SECTION_NAME_MAX} characters.`;
+  if (!n) problems.name = t('Section name is required, e.g. A.');
+  else if (n.length > SECTION_NAME_MAX) problems.name = t('Section name must be at most {SECTION_NAME_MAX} characters.', { SECTION_NAME_MAX });
   const cap = wholeNumber(capacity);
-  if (cap !== null && !(cap >= 1 && cap <= CAPACITY_MAX)) problems.capacity = `Capacity must be a whole number from 1 to ${CAPACITY_MAX}, or empty.`;
-  if (clean(room).length > ROOM_MAX) problems.room = `Room must be at most ${ROOM_MAX} characters.`;
+  if (cap !== null && !(cap >= 1 && cap <= CAPACITY_MAX)) problems.capacity = t('Capacity must be a whole number from 1 to {CAPACITY_MAX}, or empty.', { CAPACITY_MAX });
+  if (clean(room).length > ROOM_MAX) problems.room = t('Room must be at most {ROOM_MAX} characters.', { ROOM_MAX });
   return problems;
 }
 

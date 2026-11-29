@@ -12,12 +12,13 @@ import { ReactivateManagerModal, ResetPasswordModal, SuspendManagerModal, Transf
 import { useManagerDetails, useManagerFilters, useManagers } from '../hooks/useManagers.js';
 import { branchLabel } from '../utils/managerRules.js';
 
+import { t } from '../../../i18n/index.js';
 const SUMMARY = [
-  { key: 'total', label: 'Total Managers', icon: UserCog, tone: 'info' },
-  { key: 'active', label: 'Active Managers', icon: Power, tone: 'success' },
-  { key: 'suspended', label: 'Suspended Managers', icon: CircleOff, tone: 'error' },
+  { key: 'total', label: t('Total Managers'), icon: UserCog, tone: 'info' },
+  { key: 'active', label: t('Active Managers'), icon: Power, tone: 'success' },
+  { key: 'suspended', label: t('Suspended Managers'), icon: CircleOff, tone: 'error' },
 ];
-const STATUS_OPTIONS = [{ value: '', label: 'All statuses' }, ...Object.entries(managerStatuses).map(([value, s]) => ({ value, label: s.label }))];
+const STATUS_OPTIONS = [{ value: '', label: t('All statuses') }, ...Object.entries(managerStatuses).map(([value, s]) => ({ value, label: s.label }))];
 
 /**
  * School Owner Managers: the Manager accounts of the owner's own school (the server decides which
@@ -37,9 +38,9 @@ export default function ManagersPage() {
   const branches = data?.branches ?? [];
   const readOnly = school.data?.status === 'suspended';
   const addUnavailable = readOnly
-    ? 'Your school is suspended: Managers cannot be added until it is reactivated.'
+    ? t('Your school is suspended: Managers cannot be added until it is reactivated.')
     : data && !branches.length
-      ? 'Add a branch first: every Manager is assigned to a branch.'
+      ? t('Add a branch first: every Manager is assigned to a branch.')
       : undefined;
   const closeDetails = () => navigate({ pathname: '/managers', search });
 
@@ -60,23 +61,23 @@ export default function ManagersPage() {
     done((m) => `${m.name} was added to ${branchLabel(m.branch)}. Give them the temporary password; they must change it at first sign-in.`)(manager);
     navigate({ pathname: `/managers/${manager.id}`, search });
   };
-  const branchOptions = [{ value: '', label: 'All branches' }, ...branches.map((b) => ({ value: b.id, label: branchLabel(b) }))];
+  const branchOptions = [{ value: '', label: t('All branches') }, ...branches.map((b) => ({ value: b.id, label: branchLabel(b) }))];
 
   return (
     <PageContainer>
       <PageHeader
-        title="Managers"
-        description={school.data ? `Managers of ${school.data.name} (${school.data.code}).` : 'Managers of your school.'}
+        title={t('Managers')}
+        description={school.data ? t('Managers of {name} ({code}).', { name: school.data.name, code: school.data.code }) : t('Managers of your school.')}
         primaryAction={
           <Button leftIcon={Plus} onClick={() => open('create')()} unavailableReason={addUnavailable}>
-            Add Manager
+            {t('Add Manager')}
           </Button>
         }
       />
 
       {readOnly && (
-        <Alert variant="warning" title="Your school is suspended">
-          You can view your Managers and their history, but not change them until the school is reactivated.
+        <Alert variant="warning" title={t('Your school is suspended')}>
+          {t('You can view your Managers and their history, but not change them until the school is reactivated.')}
         </Alert>
       )}
       {notice && (
@@ -87,12 +88,12 @@ export default function ManagersPage() {
 
       {status === 'error' && (
         <Card>
-          <ErrorState title="Managers could not be loaded" description="The Manager list is unavailable right now. Check your connection and try again." onRetry={retry} />
+          <ErrorState title={t('Managers could not be loaded')} description={t('The Manager list is unavailable right now. Check your connection and try again.')} onRetry={retry} />
         </Card>
       )}
 
       {status === 'loading' && !data && (
-        <div className="flex flex-col gap-4" aria-busy="true" aria-label="Loading Managers">
+        <div className="flex flex-col gap-4" aria-busy="true" aria-label={t('Loading Managers')}>
           <Skeleton className="h-24" />
           <Skeleton className="h-64" />
         </div>
@@ -101,22 +102,22 @@ export default function ManagersPage() {
       {data && status !== 'error' && (
         <>
           {details.notFound && (
-            <Alert variant="warning" title="Manager not found">
-              That Manager does not exist in your school.{' '}
+            <Alert variant="warning" title={t('Manager not found')}>
+              {t('That Manager does not exist in your school.')}{' '}
               <Link to={{ pathname: '/managers', search }} className="font-medium underline">
-                Back to all Managers
+                {t('Back to all Managers')}
               </Link>
             </Alert>
           )}
           {details.error && (
-            <Alert variant="error" title="Manager could not be loaded" action={<Button size="sm" variant="outline" onClick={details.retry}>Try again</Button>}>
-              The Manager details are unavailable right now.
+            <Alert variant="error" title={t('Manager could not be loaded')} action={<Button size="sm" variant="outline" onClick={details.retry}>{t('Try again')}</Button>}>
+              {t('The Manager details are unavailable right now.')}
             </Alert>
           )}
 
           <section aria-labelledby="managers-summary">
             <h2 id="managers-summary" className="sr-only">
-              Summary
+              {t('Summary')}
             </h2>
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {SUMMARY.map((card) => (
@@ -125,26 +126,26 @@ export default function ManagersPage() {
             </ul>
           </section>
 
-          <Card as="section" aria-label="Search and filter Managers" className="p-4">
+          <Card as="section" aria-label={t('Search and filter Managers')} className="p-4">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
               <Input
                 type="search"
-                label="Search Managers"
+                label={t('Search Managers')}
                 hideLabel
-                placeholder="Search by name, email, phone or branch…"
+                placeholder={t('Search by name, email, phone or branch…')}
                 value={filters.query}
                 onChange={(event) => setFilter('query', event.target.value)}
               />
-              <Select label="Status" hideLabel options={STATUS_OPTIONS} value={filters.status} onChange={(event) => setFilter('status', event.target.value)} />
-              <Select label="Branch" hideLabel options={branchOptions} value={filters.branch} onChange={(event) => setFilter('branch', event.target.value)} />
+              <Select label={t('Status')} hideLabel options={STATUS_OPTIONS} value={filters.status} onChange={(event) => setFilter('status', event.target.value)} />
+              <Select label={t('Branch')} hideLabel options={branchOptions} value={filters.branch} onChange={(event) => setFilter('branch', event.target.value)} />
               <Button variant="outline" onClick={reset} disabled={!isFiltered}>
-                Reset
+                {t('Reset')}
               </Button>
             </div>
           </Card>
 
           <p aria-live="polite" className="sr-only">
-            {isFiltered && status === 'success' ? `${data.total} ${data.total === 1 ? 'Manager' : 'Managers'} found` : ''}
+            {isFiltered && status === 'success' ? t('{total} {v2} found', { total: data.total, v2: data.total === 1 ? 'Manager' : 'Managers' }) : ''}
           </p>
 
           <ManagersTable

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '../../lib/cn.js';
 
+import { t } from '../../i18n/index.js';
 /**
  * Page title block.
  * breadcrumbs:     [{ label, to? }]  — last item is the current page
@@ -28,7 +29,7 @@ export function PageHeader({ title, description, breadcrumbs, primaryAction, sec
 
 function Breadcrumbs({ items }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-1">
+    <nav aria-label={t('Breadcrumb')} className="mb-1">
       <ol className="flex flex-wrap items-center gap-1 text-small text-fg-muted">
         {items.map((item, index) => {
           const current = index === items.length - 1;
@@ -43,7 +44,7 @@ function Breadcrumbs({ items }) {
                   {item.label}
                 </span>
               )}
-              {!current && <ChevronRight aria-hidden="true" className="size-3.5" />}
+              {!current && <ChevronRight aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />}
             </li>
           );
         })}

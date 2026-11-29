@@ -1,6 +1,7 @@
 import { cn } from '../../lib/cn.js';
 import { niceMax } from './BarChart.jsx';
-
+
+import { t } from '../../i18n/index.js';
 /**
  * Line chart of several series over the same labels (e.g. expected and collected per month), each
  * with a soft area fill; HTML axes and points so text stays crisp, like LineChart.
@@ -25,7 +26,7 @@ export function MultiLineChart({ labels, series, label, ticks = 4, height = 'h-4
         ))}
       </ul>
       <div aria-hidden="true" className="flex gap-2">
-        <div className={cn('flex flex-col justify-between text-right text-caption text-fg-muted tabular-nums', height)}>
+        <div className={cn('flex flex-col justify-between text-end text-caption text-fg-muted tabular-nums', height)}>
           {tickValues.map((tick) => (
             <span key={tick} className="-my-2 leading-4">
               {formatValue(Math.round(tick))}
@@ -75,7 +76,7 @@ export function MultiLineChart({ labels, series, label, ticks = 4, height = 'h-4
           <caption>{label}</caption>
           <thead>
             <tr>
-              <th scope="col">Month</th>
+              <th scope="col">{t('Month')}</th>
               {series.map((s) => (
                 <th key={s.key} scope="col">
                   {s.label}

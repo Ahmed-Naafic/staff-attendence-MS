@@ -13,7 +13,8 @@ import { fetchNotifications, markAllRead, markRead } from '../../notifications/a
 import { useNotifications } from '../../notifications/NotificationsProvider';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space } from '../../theme/tokens';
-
+
+import { t } from '../../i18n/index.js';
 const ICONS = {
   MISSING_CHECK_OUT: 'log-out-outline',
   ASSIGNMENT: 'calendar-outline',
@@ -37,7 +38,7 @@ export const GROUPS = [
 /** Relative day text for a timestamp (English app labels; the notification text itself is Somali). */
 function when(iso, now = Date.now()) {
   const minutes = Math.round((now - Date.parse(iso)) / 60000);
-  if (minutes < 1) return 'Just now';
+  if (minutes < 1) return t('Just now');
   if (minutes < 60) return `${minutes} min ago`;
   if (minutes < 24 * 60) return `${Math.round(minutes / 60)} h ago`;
   return new Date(iso).toISOString().slice(0, 10);
@@ -99,7 +100,7 @@ export default function NotificationsScreen({ navigation }) {
   const unread = state.items.some((i) => !i.readAt);
   return (
     <Screen edges={['top', 'bottom']}>
-      <ScreenHeader title="Notifications" onBack={() => navigation.goBack()} right={<Pressable accessibilityRole="button" accessibilityLabel="Notification settings" onPress={() => navigation.navigate('ReminderSettings')} hitSlop={8} style={styles.headerButton}><Icon name="settings-outline" /></Pressable>} />
+      <ScreenHeader title={t('Notifications')} onBack={() => navigation.goBack()} right={<Pressable accessibilityRole="button" accessibilityLabel={t('Notification settings')} onPress={() => navigation.navigate('ReminderSettings')} hitSlop={8} style={styles.headerButton}><Icon name="settings-outline" /></Pressable>} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={styles.chips} accessibilityRole="tablist">
         {GROUPS.map(([key, label]) => {
           const selected = group === key;
@@ -119,10 +120,10 @@ export default function NotificationsScreen({ navigation }) {
           );
         })}
       </ScrollView>
-      {state.status === 'loading' ? <LoadingView label="Loading notifications…" /> : null}
+      {state.status === 'loading' ? <LoadingView label={t('Loading notifications…')} /> : null}
       {state.status === 'error' ? (
         <View style={styles.padded}>
-          <Notice tone="error" title="Notifications couldn’t be loaded" message={userMessage(state.error)} onRetry={() => load(1)} />
+          <Notice tone="error" title={t('Notifications couldn’t be loaded')} message={userMessage(state.error)} onRetry={() => load(1)} />
         </View>
       ) : null}
       {state.status === 'ready' ? (
@@ -134,11 +135,11 @@ export default function NotificationsScreen({ navigation }) {
           ListHeaderComponent={
             <View style={{ gap: space(3), marginBottom: space(3) }}>
               {state.error ? <Notice tone="warning" message={userMessage(state.error)} /> : null}
-              {unread ? <Button title="Mark all as read" variant="secondary" icon="checkmark-done-outline" onPress={readAll} loading={busy} testID="mark-all-read" /> : null}
+              {unread ? <Button title={t('Mark all as read')} variant="secondary" icon="checkmark-done-outline" onPress={readAll} loading={busy} testID="mark-all-read" /> : null}
             </View>
           }
-          ListEmptyComponent={<EmptyState icon="notifications-outline" title="No notifications" message="Changes to your shifts, your branch and messages from EduTrack appear here." />}
-          ListFooterComponent={state.items.length < state.total ? <Button title="Show older" variant="ghost" onPress={() => load(state.page + 1)} /> : null}
+          ListEmptyComponent={<EmptyState icon="notifications-outline" title={t('No notifications')} message={t('Changes to your shifts, your branch and messages from EduTrack appear here.')} />}
+          ListFooterComponent={state.items.length < state.total ? <Button title={t('Show older')} variant="ghost" onPress={() => load(state.page + 1)} /> : null}
           renderItem={({ item }) => (
             <Pressable
               testID={`notification-${item.id}`}

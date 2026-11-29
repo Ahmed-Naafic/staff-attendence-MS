@@ -14,7 +14,8 @@ import { useCachedResource } from '../../lib/useCachedResource';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { useFeeWorkspace } from './feeCommon';
-
+
+import { t } from '../../i18n/index.js';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export default function FeeHomeScreen({ navigation }) {
@@ -33,33 +34,33 @@ export default function FeeHomeScreen({ navigation }) {
   const cur = d?.currency ?? closing?.currency ?? 'USD';
   const k = d?.kpis;
   const stats = [
-    ...(closing ? [{ key: 'to-close', label: 'Cash to close', value: formatMoney(closing.open.expectedAmount, cur), icon: 'wallet-outline', tone: closing.open.paymentsCount ? 'warning' : undefined }] : []),
+    ...(closing ? [{ key: 'to-close', label: t('Cash to close'), value: formatMoney(closing.open.expectedAmount, cur), icon: 'wallet-outline', tone: closing.open.paymentsCount ? 'warning' : undefined }] : []),
     ...(k
       ? [
-          { key: 'today', label: `Received today (${k.paymentsToday})`, value: formatMoney(k.receivedToday, cur), icon: 'cash-outline' },
-          { key: 'collected', label: `Collected · ${formatRate(k.rate)}`, value: formatMoney(k.collected, cur), icon: 'trending-up-outline', tone: 'success' },
-          { key: 'outstanding', label: 'Outstanding', value: formatMoney(k.outstanding, cur), icon: 'hourglass-outline' },
-          { key: 'overdue', label: 'Overdue', value: formatMoney(k.overdue, cur), icon: 'alert-circle-outline', tone: k.overdue ? 'error' : undefined },
+          { key: 'today', label: t('Received today ({paymentsToday})', { paymentsToday: k.paymentsToday }), value: formatMoney(k.receivedToday, cur), icon: 'cash-outline' },
+          { key: 'collected', label: t('Collected · {formatRate}', { formatRate: formatRate(k.rate) }), value: formatMoney(k.collected, cur), icon: 'trending-up-outline', tone: 'success' },
+          { key: 'outstanding', label: t('Outstanding'), value: formatMoney(k.outstanding, cur), icon: 'hourglass-outline' },
+          { key: 'overdue', label: t('Overdue'), value: formatMoney(k.overdue, cur), icon: 'alert-circle-outline', tone: k.overdue ? 'error' : undefined },
         ]
       : []),
   ];
   const actions = [
-    { key: 'pay', label: 'Record payment', icon: 'add-circle-outline', onPress: () => navigation.navigate('FeeStudents') },
-    { key: 'close', label: 'Cash closing', icon: 'lock-closed-outline', onPress: () => navigation.navigate('CashClosing') },
-    { key: 'reports', label: 'Reports', icon: 'bar-chart-outline', onPress: () => navigation.navigate('FeeReports') },
+    { key: 'pay', label: t('Record payment'), icon: 'add-circle-outline', onPress: () => navigation.navigate('FeeStudents') },
+    { key: 'close', label: t('Cash closing'), icon: 'lock-closed-outline', onPress: () => navigation.navigate('CashClosing') },
+    { key: 'reports', label: t('Reports'), icon: 'bar-chart-outline', onPress: () => navigation.navigate('FeeReports') },
   ];
   return (
     <Screen>
-      {navigation.getState?.().type === 'stack' ? <ScreenHeader title="Fee Management" onBack={() => navigation.goBack()} /> : null}
+      {navigation.getState?.().type === 'stack' ? <ScreenHeader title={t('Fee Management')} onBack={() => navigation.goBack()} /> : null}
       <ScrollView contentContainerStyle={{ padding: space(5), gap: space(3) }} refreshControl={<RefreshControl refreshing={resource.loading && Boolean(resource.data)} onRefresh={resource.reload} />}>
-        <AppText variant="section">Fee Management</AppText>
+        <AppText variant="section">{t('Fee Management')}</AppText>
         {resource.data ? <Freshness resource={resource} financial /> : null}
-        {!resource.data && resource.error ? <Notice title="Fee figures could not be loaded" message={userMessage(resource.error)} onRetry={resource.reload} /> : null}
+        {!resource.data && resource.error ? <Notice title={t('Fee figures could not be loaded')} message={userMessage(resource.error)} onRetry={resource.reload} /> : null}
         {resource.data ? <StatGrid items={stats} /> : resource.loading ? <SkeletonGrid count={5} /> : null}
         <QuickActions items={actions} />
         {d?.overdueStudents?.length ? (
           <View>
-            <SectionTitle>Most overdue</SectionTitle>
+            <SectionTitle>{t('Most overdue')}</SectionTitle>
             <Card style={{ gap: space(2) }}>
               {d.overdueStudents.slice(0, 5).map((s) => (
                 <View key={s.id} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: space(2) }}>
@@ -74,7 +75,7 @@ export default function FeeHomeScreen({ navigation }) {
             </Card>
           </View>
         ) : null}
-        {d && !d.academicYear ? <Notice tone="info" message="No academic year is current, so there are no fees to show yet." /> : null}
+        {d && !d.academicYear ? <Notice tone="info" message={t('No academic year is current, so there are no fees to show yet.')} /> : null}
       </ScrollView>
     </Screen>
   );

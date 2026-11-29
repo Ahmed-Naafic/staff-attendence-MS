@@ -4,14 +4,15 @@ import { Alert, Button, Checkbox, Input, Modal, RadioGroup, Select, Switch } fro
 import { requestFailure, useDialogForm } from '../../../hooks/useDialogForm.js';
 import { generateTimetable, moveSitting, setInvigilators } from '../data/examApi.js';
 import { validateGenerate } from '../utils/examRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const failure = (error) => requestFailure(error);
 
 function Footer({ formId, saving, onClose, label }) {
   return (
     <>
       <Button variant="outline" onClick={onClose} disabled={saving}>
-        Cancel
+       {t('Cancel')}
       </Button>
       <Button type="submit" form={formId} loading={saving}>
         {label}
@@ -51,7 +52,7 @@ export function GenerateModal({ role, examId, branchId, options, regenerate, ope
     const rooms = chosenRooms.map((r) => ({ room: r.id, capacity: v.rooms[r.id].capacity }));
     const problems = validateGenerate({ shifts: v.shifts.map((s) => ({ ...s, sessions: Number(s.sessions) })), gapMinutes: v.gapMinutes, rooms });
     const perDay = Number(v.maxPapersPerDay);
-    if (!Number.isInteger(perDay) || perDay < 1 || perDay > 6) problems.maxPapersPerDay = 'A whole number from 1 to 6.';
+    if (!Number.isInteger(perDay) || perDay < 1 || perDay > 6) problems.maxPapersPerDay = t('A whole number from 1 to 6.');
     const body = {
       shifts: v.shifts.map((s) => ({ name: s.name.trim(), start: s.start, sessions: Number(s.sessions) })),
       gapMinutes: Number(v.gapMinutes),
@@ -69,54 +70,54 @@ export function GenerateModal({ role, examId, branchId, options, regenerate, ope
       open={open}
       onClose={onClose}
       size="xl"
-      title={regenerate ? 'Generate Timetable Again' : 'Generate Timetable'}
-      description={options ? `${options.branch.name}: ${options.students} students, ${days} examination day${days === 1 ? '' : 's'} (school days from today).` : undefined}
+      title={regenerate ? t('Generate Timetable Again') : t('Generate Timetable')}
+      description={options ? t('{name}: {students} students, {days} examination day{v4} (school days from today).', { name: options.branch.name, students: options.students, days, v4: days === 1 ? '' : 's' }) : undefined}
       loading={form.saving}
       error={form.formError}
-      footer={<Footer formId={formId} saving={form.saving} onClose={onClose} label="Generate" />}
+      footer={<Footer formId={formId} saving={form.saving} onClose={onClose} label={t('Generate')} />}
     >
       <form id={formId} noValidate onSubmit={(e) => { e.preventDefault(); save(); }} className="flex flex-col gap-5">
-        {regenerate && <Alert variant="warning">The current timetable of this branch is replaced, including changes made by hand, and must be published again.</Alert>}
+        {regenerate && <Alert variant="warning">{t('The current timetable of this branch is replaced, including changes made by hand, and must be published again.')}</Alert>}
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1 text-small font-medium text-fg">Shifts of each day</legend>
-          <p className="text-caption text-fg-muted">Each shift runs its sessions one after another; a session lasts as long as its longest paper.</p>
+          <legend className="mb-1 text-small font-medium text-fg">{t('Shifts of each day')}</legend>
+          <p className="text-caption text-fg-muted">{t('Each shift runs its sessions one after another; a session lasts as long as its longest paper.')}</p>
           {v.shifts.map((s, i) => (
             <div key={i} className="grid grid-cols-[1fr_7rem_6rem_auto] items-end gap-2">
-              <Input label="Shift" hideLabel={i > 0} value={s.name} maxLength={30} onChange={(e) => setShift(i, 'name', e.target.value)} />
-              <Input label="Starts" hideLabel={i > 0} type="time" value={s.start} onChange={(e) => setShift(i, 'start', e.target.value)} />
-              <Select label="Sessions" hideLabel={i > 0} options={[1, 2, 3, 4].map((n) => ({ value: String(n), label: String(n) }))} value={String(s.sessions)} onChange={(e) => setShift(i, 'sessions', Number(e.target.value))} />
-              <Button variant="ghost" iconOnly leftIcon={Trash2} aria-label={`Remove the ${s.name || 'shift'}`} disabled={v.shifts.length === 1} onClick={() => form.set('shifts', v.shifts.filter((_, j) => j !== i))} />
+              <Input label={t('Shift')} hideLabel={i > 0} value={s.name} maxLength={30} onChange={(e) => setShift(i, 'name', e.target.value)} />
+              <Input label={t('Starts')} hideLabel={i > 0} type="time" value={s.start} onChange={(e) => setShift(i, 'start', e.target.value)} />
+              <Select label={t('Sessions')} hideLabel={i > 0} options={[1, 2, 3, 4].map((n) => ({ value: String(n), label: String(n) }))} value={String(s.sessions)} onChange={(e) => setShift(i, 'sessions', Number(e.target.value))} />
+              <Button variant="ghost" iconOnly leftIcon={Trash2} aria-label={t('Remove the {v1}', { v1: s.name || 'shift' })} disabled={v.shifts.length === 1} onClick={() => form.set('shifts', v.shifts.filter((_, j) => j !== i))} />
             </div>
           ))}
           {form.errors.shifts && <p className="text-small text-error-fg">{form.errors.shifts}</p>}
           {v.shifts.length < 4 && (
             <Button size="sm" variant="outline" leftIcon={Plus} className="w-fit" onClick={() => form.set('shifts', [...v.shifts, { name: v.shifts.length === 1 ? 'Afternoon' : `Shift ${v.shifts.length + 1}`, start: '13:00', sessions: 1 }])}>
-              Add Shift
+             {t('Add Shift')}
             </Button>
           )}
         </fieldset>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Input type="number" label="Gap between sessions (minutes)" min={0} max={180} value={v.gapMinutes} error={form.errors.gapMinutes} onChange={(e) => form.set('gapMinutes', e.target.value)} />
-          <Input type="number" label="Most papers a class sits a day" min={1} max={6} value={v.maxPapersPerDay} error={form.errors.maxPapersPerDay} onChange={(e) => form.set('maxPapersPerDay', e.target.value)} />
+          <Input type="number" label={t('Gap between sessions (minutes)')} min={0} max={180} value={v.gapMinutes} error={form.errors.gapMinutes} onChange={(e) => form.set('gapMinutes', e.target.value)} />
+          <Input type="number" label={t('Most papers a class sits a day')} min={1} max={6} value={v.maxPapersPerDay} error={form.errors.maxPapersPerDay} onChange={(e) => form.set('maxPapersPerDay', e.target.value)} />
           <RadioGroup
             name={`${formId}-distribution`}
-            legend="Students seated in"
-            options={[{ value: 'alphabetical', label: 'Alphabetical order' }, { value: 'random', label: 'Random order' }]}
+            legend={t('Students seated in')}
+            options={[{ value: 'alphabetical', label: t('Alphabetical order') }, { value: 'random', label: t('Random order') }]}
             value={v.distribution}
             onChange={(next) => form.set('distribution', next)}
           />
         </div>
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1 text-small font-medium text-fg">Rooms</legend>
+          <legend className="mb-1 text-small font-medium text-fg">{t('Rooms')}</legend>
           {options && !options.rooms.length ? (
-            <Alert variant="warning">This branch has no active examination rooms. Add them under Rooms first.</Alert>
+            <Alert variant="warning">{t('This branch has no active examination rooms. Add them under Rooms first.')}</Alert>
           ) : (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {(options?.rooms ?? []).map((r) => (
                 <div key={r.id} className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2">
-                  <Checkbox label={r.name} description={`${r.capacity} seats normally`} checked={v.rooms[r.id]?.on ?? false} onChange={(e) => form.set('rooms', { ...v.rooms, [r.id]: { ...v.rooms[r.id], on: e.target.checked } })} />
+                  <Checkbox label={r.name} description={t('{capacity} seats normally', { capacity: r.capacity })} checked={v.rooms[r.id]?.on ?? false} onChange={(e) => form.set('rooms', { ...v.rooms, [r.id]: { ...v.rooms[r.id], on: e.target.checked } })} />
                   <Input
-                    label={`Seats in ${r.name} for this examination`}
+                    label={t('Seats in {name} for this examination', { name: r.name })}
                     hideLabel
                     type="number"
                     min={1}
@@ -133,15 +134,15 @@ export function GenerateModal({ role, examId, branchId, options, regenerate, ope
           )}
           {form.errors.rooms && <p className="text-small text-error-fg">{form.errors.rooms}</p>}
           <p className={seats < (options?.largestClass ?? 0) ? 'text-small text-error-fg' : 'text-caption text-fg-muted'}>
-            {seats} seats chosen; the largest class has {options?.largestClass ?? 0} students. Papers of one subject sit together when the seats allow.
+           {t('{seats} seats chosen; the largest class has', { seats })} {options?.largestClass ?? 0} {t('students. Papers of one subject sit together when the seats allow.')}
           </p>
-          <Switch label="Use every chosen room in every session" description="Off: each session uses the fewest rooms that seat its students (fewer invigilators)." checked={v.useAllRooms} onChange={(next) => form.set('useAllRooms', next)} />
+          <Switch label={t('Use every chosen room in every session')} description={t('Off: each session uses the fewest rooms that seat its students (fewer invigilators).')} checked={v.useAllRooms} onChange={(next) => form.set('useAllRooms', next)} />
         </fieldset>
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1 text-small font-medium text-fg">Invigilators</legend>
+          <legend className="mb-1 text-small font-medium text-fg">{t('Invigilators')}</legend>
           <p className="text-caption text-fg-muted">
-            One invigilator per {options?.settings.studentsPerInvigilator} students, {options?.settings.roomsPerInvigilator === 1 ? 'one room each per session' : `up to ${options?.settings.roomsPerInvigilator} rooms each per session`}
-            {options?.settings.avoidOwnSubject ? ', never a teacher of a subject being sat in the room' : ''} (Settings). Untick anyone who should not invigilate.
+           {t('One invigilator per')} {options?.settings.studentsPerInvigilator} {t('students,')} {options?.settings.roomsPerInvigilator === 1 ? t('one room each per session') : t('up to {v1} rooms each per session', { v1: options?.settings.roomsPerInvigilator })}
+            {options?.settings.avoidOwnSubject ? t(', never a teacher of a subject being sat in the room') : ''} {t('(Settings). Untick anyone who should not invigilate.')}
           </p>
           <div className="grid max-h-48 grid-cols-1 gap-2 overflow-y-auto rounded-md border border-border p-3 sm:grid-cols-2">
             {(options?.staff ?? []).map((p) => (
@@ -153,7 +154,7 @@ export function GenerateModal({ role, examId, branchId, options, regenerate, ope
                 onChange={(e) => form.set('excludedStaff', e.target.checked ? v.excludedStaff.filter((x) => x !== p.id) : [...v.excludedStaff, p.id])}
               />
             ))}
-            {options && !options.staff.length && <p className="text-small text-fg-muted">This branch has no active staff.</p>}
+            {options && !options.staff.length && <p className="text-small text-fg-muted">{t('This branch has no active staff.')}</p>}
           </div>
         </fieldset>
       </form>
@@ -177,11 +178,11 @@ export function MoveModal({ role, examId, branchId, timetable, session, adding =
   const targets = (timetable?.sessions ?? []).filter((s) => s.id !== fromId && !s.past && !s.papers.some((p) => p.class.id === paper?.class.id));
   const save = () => {
     const problems = {};
-    if (!v.sitting) problems.sitting = 'Choose the paper.';
-    if (v.mode === 'existing' && !v.session) problems.session = 'Choose a session.';
+    if (!v.sitting) problems.sitting = t('Choose the paper.');
+    if (v.mode === 'existing' && !v.session) problems.session = t('Choose a session.');
     if (v.mode === 'new') {
-      if (!v.date) problems.date = 'Choose the date.';
-      if (!v.start) problems.start = 'Choose the start time.';
+      if (!v.date) problems.date = t('Choose the date.');
+      if (!v.start) problems.start = t('Choose the start time.');
     }
     const body = v.mode === 'existing' ? { session: v.session } : { date: v.date, start: v.start };
     return form.submit(problems, ['session', 'date', 'start'], () => moveSitting(role, examId, branchId, v.sitting, body), onDone);
@@ -191,21 +192,21 @@ export function MoveModal({ role, examId, branchId, timetable, session, adding =
     <Modal
       open={open}
       onClose={onClose}
-      title={adding ? 'Add a Session' : 'Move a Paper'}
+      title={adding ? t('Add a Session') : t('Move a Paper')}
       description={
         adding
-          ? 'Choose a paper and when its new session starts. The shift follows the start time; the session lasts as long as the paper, and both sessions are seated and given invigilators again.'
-          : 'Both sessions are seated and given invigilators again.'
+          ? t('Choose a paper and when its new session starts. The shift follows the start time; the session lasts as long as the paper, and both sessions are seated and given invigilators again.')
+          : t('Both sessions are seated and given invigilators again.')
       }
       loading={form.saving}
       error={form.formError}
-      footer={<Footer formId={formId} saving={form.saving} onClose={onClose} label={adding ? 'Add Session' : 'Move Paper'} />}
+      footer={<Footer formId={formId} saving={form.saving} onClose={onClose} label={adding ? t('Add Session') : t('Move Paper')} />}
     >
       <form id={formId} noValidate onSubmit={(e) => { e.preventDefault(); save(); }} className="flex flex-col gap-4">
         <Select
-          label="Paper"
-          placeholder={adding ? (papers.length ? 'Choose a paper' : 'No paper left to move') : undefined}
-          options={papers.map((p) => ({ value: p.sittingId, label: adding ? `${p.subject.name} · ${p.class.name} (now ${p.from.date} ${p.from.start})` : `${p.class.name} · ${p.subject.name}` }))}
+          label={t('Paper')}
+          placeholder={adding ? (papers.length ? t('Choose a paper') : t('No paper left to move')) : undefined}
+          options={papers.map((p) => ({ value: p.sittingId, label: adding ? t('{name} · {name2} (now {date} {start})', { name: p.subject.name, name2: p.class.name, date: p.from.date, start: p.from.start }) : `${p.class.name} · ${p.subject.name}` }))}
           value={v.sitting}
           error={form.errors.sitting}
           onChange={(e) => form.set('sitting', e.target.value)}
@@ -213,16 +214,16 @@ export function MoveModal({ role, examId, branchId, timetable, session, adding =
         {!adding && (
           <RadioGroup
             name={`${formId}-mode`}
-            legend="Move it to"
-            options={[{ value: 'existing', label: 'Another session' }, { value: 'new', label: 'A new session' }]}
+            legend={t('Move it to')}
+            options={[{ value: 'existing', label: t('Another session') }, { value: 'new', label: t('A new session') }]}
             value={v.mode}
             onChange={(next) => form.set('mode', next)}
           />
         )}
         {v.mode === 'existing' ? (
           <Select
-            label="Session"
-            placeholder={targets.length ? 'Choose a session' : 'No session without this class'}
+            label={t('Session')}
+            placeholder={targets.length ? t('Choose a session') : t('No session without this class')}
             options={targets.map((s) => ({ value: s.id, label: `${s.date} ${s.start}–${s.end} · ${s.papers.map((p) => p.subject.name).join(', ')}` }))}
             value={v.session}
             error={form.errors.session}
@@ -230,8 +231,8 @@ export function MoveModal({ role, examId, branchId, timetable, session, adding =
           />
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input type="date" label="Date" min={timetable?.today > exam?.startDate ? timetable?.today : exam?.startDate} max={exam?.endDate} value={v.date} error={form.errors.date} onChange={(e) => form.set('date', e.target.value)} />
-            <Input type="time" label="Starts" value={v.start} error={form.errors.start} onChange={(e) => form.set('start', e.target.value)} />
+            <Input type="date" label={t('Date')} min={timetable?.today > exam?.startDate ? timetable?.today : exam?.startDate} max={exam?.endDate} value={v.date} error={form.errors.date} onChange={(e) => form.set('date', e.target.value)} />
+            <Input type="time" label={t('Starts')} value={v.start} error={form.errors.start} onChange={(e) => form.set('start', e.target.value)} />
           </div>
         )}
       </form>
@@ -245,18 +246,18 @@ export function InvigilatorModal({ role, examId, branchId, session, room, staff,
   const form = useDialogForm(open, { chosen: room?.invigilators.map((i) => i.id) ?? [] }, failure);
   const chosen = form.values.chosen;
   const save = () => {
-    const problems = chosen.length > 10 ? { staff: 'At most 10.' } : {};
+    const problems = chosen.length > 10 ? { staff: t('At most 10.') } : {};
     return form.submit(problems, ['staff'], () => setInvigilators(role, examId, branchId, session.id, { room: room.room.id, staff: chosen }), onDone);
   };
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title={`Invigilators of ${room?.room.name ?? ''}`}
-      description={session ? `${session.date} ${session.start}–${session.end}: ${room?.students} students (${room?.need} invigilator${room?.need === 1 ? '' : 's'} needed).` : undefined}
+      title={t('Invigilators of {v1}', { v1: room?.room.name ?? '' })}
+      description={session ? t('{date} {start}–{end}: {v4} students ({v5} invigilator{v6} needed).', { date: session.date, start: session.start, end: session.end, v4: room?.students, v5: room?.need, v6: room?.need === 1 ? '' : 's' }) : undefined}
       loading={form.saving}
       error={form.formError}
-      footer={<Footer formId={formId} saving={form.saving} onClose={onClose} label="Save Invigilators" />}
+      footer={<Footer formId={formId} saving={form.saving} onClose={onClose} label={t('Save Invigilators')} />}
     >
       <form id={formId} noValidate onSubmit={(e) => { e.preventDefault(); save(); }} className="flex flex-col gap-2">
         <div className="grid max-h-72 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
@@ -266,7 +267,7 @@ export function InvigilatorModal({ role, examId, branchId, session, room, staff,
               <Checkbox
                 key={p.id}
                 label={p.name}
-                description={elsewhere ? 'In another room this session' : [p.staffId, p.jobTitle].filter(Boolean).join(' · ')}
+                description={elsewhere ? t('In another room this session') : [p.staffId, p.jobTitle].filter(Boolean).join(' · ')}
                 disabled={elsewhere}
                 checked={chosen.includes(p.id)}
                 onChange={(e) => form.set('chosen', e.target.checked ? [...chosen, p.id] : chosen.filter((x) => x !== p.id))}

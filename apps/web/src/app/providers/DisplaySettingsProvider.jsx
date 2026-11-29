@@ -3,6 +3,7 @@ import { LoadingState } from '../../components/ui';
 import { apiRequest } from '../../lib/api.js';
 import { setDisplaySettings } from '../../lib/format.js';
 
+import { t } from '../../i18n/index.js';
 const DisplaySettingsContext = createContext({ applyDisplaySettings: () => {} });
 
 /**
@@ -32,7 +33,7 @@ export function DisplaySettingsProvider({ enabled, children }) {
 
   return (
     <DisplaySettingsContext.Provider value={{ applyDisplaySettings }}>
-      {ready ? children : <LoadingState label="Loading…" />}
+      {ready ? children : <LoadingState label={t('Loading…')} />}
     </DisplaySettingsContext.Provider>
   );
 }

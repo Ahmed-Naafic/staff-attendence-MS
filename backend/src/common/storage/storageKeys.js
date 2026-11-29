@@ -8,6 +8,7 @@ import { HttpError } from '../httpError.js';
  *   schools/{schoolId}/examinations/attachments/{fileId}.{ext}
  *   schools/{schoolId}/student-documents/{studentId}/{fileId}.{ext}
  *   schools/{schoolId}/staff-documents/{staffId}/{fileId}.{ext}
+ *   schools/{schoolId}/branding/logos|favicon|app-icon/{fileId}.{ext}   (school branding, Super Admin)
  *
  * Every part is a server-side id (UUIDs) or a fixed word; nothing comes from the user, so a key can
  * never escape its school's prefix. Every storage operation re-checks the key against the school
@@ -24,6 +25,9 @@ export const STORAGE_AREAS = {
   examAttachments: { path: () => 'examinations/attachments' },
   studentDocuments: { path: (ownerId) => `student-documents/${ownerId}`, owner: 'studentId' },
   staffDocuments: { path: (ownerId) => `staff-documents/${ownerId}`, owner: 'staffId' },
+  brandingLogos: { path: () => 'branding/logos' },
+  brandingFavicon: { path: () => 'branding/favicon' },
+  brandingAppIcon: { path: () => 'branding/app-icon' },
 };
 
 const invalid = () => new HttpError(500, 'STORAGE_KEY_INVALID', 'The file location is not valid.');

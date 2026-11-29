@@ -14,7 +14,8 @@ import { formatDayTime } from '../../lib/format';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { useFeeWorkspace } from './feeCommon';
-
+
+import { t } from '../../i18n/index.js';
 export default function FeeStudentScreen({ navigation, route }) {
   const { studentId, name } = route.params;
   const { api } = useSession();
@@ -41,22 +42,22 @@ export default function FeeStudentScreen({ navigation, route }) {
   const cur = p?.currency ?? 'USD';
   return (
     <Screen>
-      <ScreenHeader title={p?.student?.name ?? name ?? 'Student'} subtitle={p?.student?.studentNumber} onBack={() => navigation.goBack()} />
+      <ScreenHeader title={p?.student?.name ?? name ?? t('Student')} subtitle={p?.student?.studentNumber} onBack={() => navigation.goBack()} />
       {!p && state.loading ? <LoadingView /> : null}
       <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }} refreshControl={<RefreshControl refreshing={state.loading && Boolean(p)} onRefresh={load} />}>
-        {state.error ? <Notice title="Could not load from the server" message={`${userMessage(state.error)} Fee information is not kept on this phone.`} onRetry={load} /> : null}
+        {state.error ? <Notice title={t('Could not load from the server')} message={t('{userMessage} Fee information is not kept on this phone.', { userMessage: userMessage(state.error) })} onRetry={load} /> : null}
         {p ? (
           <>
             <Card style={{ gap: space(1) }}>
               <AppText variant="label" color={colors.fgSecondary}>
-                Outstanding
+               {t('Outstanding')}
               </AppText>
               <AppText variant="section">{formatMoney(p.totals.outstanding, cur)}</AppText>
-              {p.totals.overdue ? <AppText variant="small" color={colors.errorFg}>{`Overdue ${formatMoney(p.totals.overdue, cur)}`}</AppText> : null}
+              {p.totals.overdue ? <AppText variant="small" color={colors.errorFg}>{t('Overdue {formatMoney}', { formatMoney: formatMoney(p.totals.overdue, cur) })}</AppText> : null}
             </Card>
-            {p.items.length ? <Button testID="record-payment" title="Record payment" icon="add-circle-outline" onPress={() => navigation.navigate('RecordPayment', { studentId })} /> : <Notice tone="success" message="Nothing is owed." />}
+            {p.items.length ? <Button testID="record-payment" title={t('Record payment')} icon="add-circle-outline" onPress={() => navigation.navigate('RecordPayment', { studentId })} /> : <Notice tone="success" message={t('Nothing is owed.')} />}
             <AppText variant="label" color={colors.fgSecondary}>
-              Open fees
+             {t('Open fees')}
             </AppText>
             {p.items.map((o) => (
               <Card key={o.id}>
@@ -64,18 +65,18 @@ export default function FeeStudentScreen({ navigation, route }) {
                   <AppText variant="cardTitle" style={{ flex: 1 }}>
                     {o.period}
                   </AppText>
-                  {o.overdue ? <Badge label="Overdue" tone="error" /> : null}
+                  {o.overdue ? <Badge label={t('Overdue')} tone="error" /> : null}
                 </View>
                 <AppText variant="small" color={colors.fgSecondary}>
-                  {`Due ${o.dueDate} · ${formatMoney(o.netAmount, cur)} · paid ${formatMoney(o.paidAmount, cur)}`}
+                  {t('Due {dueDate} · {formatMoney} · paid {formatMoney3}', { dueDate: o.dueDate, formatMoney: formatMoney(o.netAmount, cur), formatMoney3: formatMoney(o.paidAmount, cur) })}
                 </AppText>
-                <AppText variant="small" style={{ fontWeight: '600' }}>{`Balance ${formatMoney(o.balance, cur)}`}</AppText>
+                <AppText variant="small" style={{ fontWeight: '600' }}>{t('Balance {formatMoney}', { formatMoney: formatMoney(o.balance, cur) })}</AppText>
               </Card>
             ))}
             {state.payments?.items?.length ? (
               <>
                 <AppText variant="label" color={colors.fgSecondary}>
-                  Recent payments
+                 {t('Recent payments')}
                 </AppText>
                 {state.payments.items.map((pay) => (
                   <Card key={pay.id}>

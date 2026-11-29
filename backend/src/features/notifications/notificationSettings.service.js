@@ -101,7 +101,9 @@ export function readPlatformSettings(body, current) {
     for (const kind of ['checkIn', 'checkOut']) {
       if (next[`${kind}LeadMin`] > next[`${kind}LeadMax`]) errors[`${kind}LeadMin`] = 'The minimum cannot be more than the maximum.';
       else if (next[`${kind}LeadDefault`] < next[`${kind}LeadMin`] || next[`${kind}LeadDefault`] > next[`${kind}LeadMax`]) {
-        errors[`${kind}LeadDefault`] = `The default must be from ${next[`${kind}LeadMin`]} to ${next[`${kind}LeadMax`]} minutes.`;
+        const lo = next[`${kind}LeadMin`];
+        const hi = next[`${kind}LeadMax`];
+        errors[`${kind}LeadDefault`] = `The default must be from ${lo} to ${hi} minutes.`;
       }
     }
   }

@@ -2,7 +2,8 @@ import { AlertTriangle, ArrowLeftRight, BarChart3, Bell, CalendarClock, Clipboar
 import { formatDateTime, formatRelative } from '../../../lib/format.js';
 import { cn } from '../../../lib/cn.js';
 import { CATEGORY_LABELS, utcLabel } from '../utils/notificationRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const ICONS = {
   ATTENDANCE: Clock,
   MISSING_CHECK_OUT: ClipboardCheck,
@@ -24,7 +25,7 @@ export function NotificationRow({ item, onOpen, compact = false }) {
     <button
       type="button"
       onClick={onOpen}
-      className={cn('flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-muted focus-visible:bg-muted', unread && 'bg-info-soft/40')}
+      className={cn('flex w-full items-start gap-3 px-4 py-3 text-start hover:bg-muted focus-visible:bg-muted', unread && 'bg-info-soft/40')}
     >
       <span className={cn('mt-0.5 grid size-8 shrink-0 place-items-center rounded-md', unread ? 'bg-accent-soft text-accent-fg' : 'bg-muted text-fg-muted')}>
         <Icon aria-hidden="true" className="size-4" />
@@ -36,7 +37,7 @@ export function NotificationRow({ item, onOpen, compact = false }) {
           </span>
           {unread && (
             <span className="mt-1.5 size-2 shrink-0 rounded-pill bg-accent">
-              <span className="sr-only">Unread</span>
+              <span className="sr-only">{t('Unread')}</span>
             </span>
           )}
         </span>

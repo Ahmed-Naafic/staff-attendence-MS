@@ -3,7 +3,8 @@ import { KeyRound } from 'lucide-react';
 import { Badge, Button, Card, CardHeader, ConfirmModal, ErrorState, Input, Select, Table, TableActions, TableBody, TableCell, TableEmpty, TableHead, TableHeaderCell, TableLoading, TableRow } from '../../../components/ui';
 import { useApiData } from '../../../hooks/useApiData.js';
 import { loadStaffFeeAccess, setStaffFeeAccess } from '../data/feeApi.js';
-
+
+import { t } from '../../../i18n/index.js';
 /**
  * School Owner (Fees → Settings → Accountants): staff members given Fee Management access. They sign in
  * with their usual staff sign-in and get the Accountant workspace of their branch (payments, receipts,
@@ -31,37 +32,37 @@ export function StaffFeeAccess({ onNotice }) {
     setVersion((n) => n + 1);
   };
 
-  if (data.status === 'error' && !data.data) return <ErrorState title="Staff access could not be loaded" onRetry={data.retry} />;
+  if (data.status === 'error' && !data.data) return <ErrorState title={t('Staff access could not be loaded')} onRetry={data.retry} />;
   return (
     <Card className="overflow-hidden">
       <CardHeader
-        title="Staff with Fee Management access"
-        description="Instead of a separate Accountant account, give a staff member access: they keep their staff sign-in and attendance, and also get the Accountant workspace of their branch with the same limits."
-        action={data.data && <Button size="sm" leftIcon={KeyRound} onClick={() => setDialog({ type: 'grant' })}>Give access</Button>}
+        title={t('Staff with Fee Management access')}
+        description={t('Instead of a separate Accountant account, give a staff member access: they keep their staff sign-in and attendance, and also get the Accountant workspace of their branch with the same limits.')}
+        action={data.data && <Button size="sm" leftIcon={KeyRound} onClick={() => setDialog({ type: 'grant' })}>{t('Give access')}</Button>}
       />
       <div className="mt-3 overflow-x-auto">
-        <Table caption="Staff members with Fee Management access">
+        <Table caption={t('Staff members with Fee Management access')}>
           <TableHead>
             <TableRow interactive={false}>
-              <TableHeaderCell>Staff member</TableHeaderCell>
-              <TableHeaderCell>Job title</TableHeaderCell>
-              <TableHeaderCell>Branch</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell align="right">Actions</TableHeaderCell>
+              <TableHeaderCell>{t('Staff member')}</TableHeaderCell>
+              <TableHeaderCell>{t('Job title')}</TableHeaderCell>
+              <TableHeaderCell>{t('Branch')}</TableHeaderCell>
+              <TableHeaderCell>{t('Status')}</TableHeaderCell>
+              <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {!data.data && <TableLoading columns={5} />}
-            {data.data && !withAccess.length && <TableEmpty columns={5} icon={KeyRound} title="No staff members have access" description="Give access to the staff member who takes fees in a branch." />}
+            {data.data && !withAccess.length && <TableEmpty columns={5} icon={KeyRound} title={t('No staff members have access')} description={t('Give access to the staff member who takes fees in a branch.')} />}
             {withAccess.map((s) => (
               <TableRow key={s.id}>
                 <TableCell className="font-medium">{s.name}<span className="block text-caption text-fg-muted">{s.staffId}</span></TableCell>
                 <TableCell>{s.jobTitle || '—'}</TableCell>
                 <TableCell>{s.branch.name}</TableCell>
-                <TableCell><Badge variant={s.status === 'active' ? 'success' : 'error'}>{s.status === 'active' ? 'Active' : 'Suspended'}</Badge></TableCell>
+                <TableCell><Badge variant={s.status === 'active' ? 'success' : 'error'}>{s.status === 'active' ? t('Active') : t('Suspended')}</Badge></TableCell>
                 <TableCell align="right">
                   <TableActions>
-                    <Button size="sm" variant="danger" onClick={() => setDialog({ type: 'revoke', staff: s })}>Take back access</Button>
+                    <Button size="sm" variant="danger" onClick={() => setDialog({ type: 'revoke', staff: s })}>{t('Take back access')}</Button>
                   </TableActions>
                 </TableCell>
               </TableRow>
@@ -73,9 +74,9 @@ export function StaffFeeAccess({ onNotice }) {
       <ConfirmModal
         open={dialog?.type === 'grant'}
         onClose={() => setDialog(null)}
-        title="Give Fee Management access"
-        description="The staff member signs in to the web app with their usual phone number or email and password."
-        confirmLabel="Give access"
+        title={t('Give Fee Management access')}
+        description={t('The staff member signs in to the web app with their usual phone number or email and password.')}
+        confirmLabel={t('Give access')}
         variant="primary"
         run={() => {
           if (!chosen) return Promise.reject(Object.assign(new Error('Choose a staff member.'), { status: 409 }));
@@ -84,25 +85,25 @@ export function StaffFeeAccess({ onNotice }) {
         onDone={() => done(`${chosen?.name ?? 'The staff member'} now has Fee Management access for ${chosen?.branch.name ?? 'their branch'}.`)}
       >
         <div className="flex flex-col gap-3">
-          <Input label="Find a staff member" size="sm" placeholder="Name, Staff ID, job title or branch" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Input label={t('Find a staff member')} size="sm" placeholder={t('Name, Staff ID, job title or branch')} value={search} onChange={(e) => setSearch(e.target.value)} />
           <Select
-            label="Staff member"
+            label={t('Staff member')}
             required
             value={choice}
             onChange={(e) => setChoice(e.target.value)}
-            placeholder={candidates.length ? 'Choose a staff member' : 'No staff members match'}
+            placeholder={candidates.length ? t('Choose a staff member') : t('No staff members match')}
             options={candidates.slice(0, 200).map((s) => ({ value: s.id, label: `${s.name} · ${s.jobTitle || 'Staff'} · ${s.branch.name}` }))}
           />
-          <p className="text-caption text-fg-muted">They can record payments, print receipts, make invoices, close their own cash and see reports for their branch. They cannot change fee structures, settings or discount policies, give discounts or adjust fees.</p>
+          <p className="text-caption text-fg-muted">{t('They can record payments, print receipts, make invoices, close their own cash and see reports for their branch. They cannot change fee structures, settings or discount policies, give discounts or adjust fees.')}</p>
         </div>
       </ConfirmModal>
 
       <ConfirmModal
         open={dialog?.type === 'revoke'}
         onClose={() => setDialog(null)}
-        title={`Take back access from ${dialog?.staff?.name ?? ''}?`}
-        description="They can no longer open Fee Management. Their payments, receipts and cash closings stay. If they still hold cash, ask them to close it first."
-        confirmLabel="Take back access"
+        title={t('Take back access from {v1}?', { v1: dialog?.staff?.name ?? '' })}
+        description={t('They can no longer open Fee Management. Their payments, receipts and cash closings stay. If they still hold cash, ask them to close it first.')}
+        confirmLabel={t('Take back access')}
         run={() => setStaffFeeAccess(dialog.staff.id, false)}
         onDone={() => done(`Fee Management access taken back from ${dialog?.staff?.name ?? 'the staff member'}.`)}
       />

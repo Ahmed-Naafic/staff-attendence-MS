@@ -3,10 +3,11 @@ import { Button, Modal } from '../../../components/ui';
 import { formatFullDay } from '../../../lib/format.js';
 import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { closeAcademicYear, deleteAcademicYear, startAcademicYear } from '../data/academicYears.js';
-
+
+import { t } from '../../../i18n/index.js';
 const KNOWN = ['INVALID_STATUS', 'OUT_OF_ORDER', 'CURRENT_EXISTS', 'SCHOOL_SUSPENDED', 'YEAR_CLOSED'];
 const failure = (error, verb) =>
-  KNOWN.includes(error.code) || error.status === 404 || error.status === 0 ? error.message : `The academic year could not be ${verb}. Try again.`;
+  KNOWN.includes(error.code) || error.status === 404 || error.status === 0 ? error.message : t('The academic year could not be {verb}. Try again.', { verb });
 const range = (year) => year && `${formatFullDay(year.startDate)} – ${formatFullDay(year.endDate)}`;
 
 /** A confirmation dialog that runs `action()` once and reports `onDone(result)`. */
@@ -47,7 +48,7 @@ function Confirm({ open, onClose, onDone, title, description, confirmLabel, busy
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button variant={variant} onClick={run} loading={saving}>
             {confirmLabel}
@@ -68,20 +69,19 @@ export function StartAcademicYearModal({ year, current, open, onClose, onDone })
       open={open}
       onClose={onClose}
       onDone={onDone}
-      title="Start Academic Year"
+      title={t('Start Academic Year')}
       description={range(year)}
-      confirmLabel={replacing ? `Close ${replacing.name} and Start` : 'Start Year'}
-      busyLabel="Starting…"
+      confirmLabel={replacing ? t('Close {name} and Start', { name: replacing.name }) : t('Start Year')}
+      busyLabel={t('Starting…')}
       verb="started"
       action={() => startAcademicYear(year.id, Boolean(replacing))}
     >
       <p>
-        <strong className="text-fg">{year?.name}</strong> becomes your school’s current academic year for every branch. Branch Managers see it at once.
+        <strong className="text-fg">{year?.name}</strong> {t('becomes your school’s current academic year for every branch. Branch Managers see it at once.')}
       </p>
       {replacing && (
         <p className="rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-small text-warning-fg">
-          <strong>{replacing.name}</strong> is the current year now. Starting {year?.name} closes it. A closed year is kept as it is and cannot be
-          changed, restarted or deleted.
+          <strong>{replacing.name}</strong> {t('is the current year now. Starting')} {year?.name} {t('closes it. A closed year is kept as it is and cannot be changed, restarted or deleted.')}
         </p>
       )}
     </Confirm>
@@ -95,16 +95,16 @@ export function CloseAcademicYearModal({ year, open, onClose, onDone }) {
       open={open}
       onClose={onClose}
       onDone={onDone}
-      title="Close Academic Year"
+      title={t('Close Academic Year')}
       description={range(year)}
-      confirmLabel="Close Year"
-      busyLabel="Closing…"
+      confirmLabel={t('Close Year')}
+      busyLabel={t('Closing…')}
       variant="danger"
       verb="closed"
       action={() => closeAcademicYear(year.id)}
     >
       <p className="rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-small text-warning-fg">
-        <strong>{year?.name}</strong> will be closed, and your school will have no current year until you start another. Closing cannot be undone.
+        <strong>{year?.name}</strong> {t('will be closed, and your school will have no current year until you start another. Closing cannot be undone.')}
       </p>
     </Confirm>
   );
@@ -117,16 +117,16 @@ export function DeleteAcademicYearModal({ year, open, onClose, onDone }) {
       open={open}
       onClose={onClose}
       onDone={onDone}
-      title="Delete Planned Year"
+      title={t('Delete Planned Year')}
       description={range(year)}
-      confirmLabel="Delete Year"
-      busyLabel="Deleting…"
+      confirmLabel={t('Delete Year')}
+      busyLabel={t('Deleting…')}
       variant="danger"
       verb="deleted"
       action={() => deleteAcademicYear(year.id)}
     >
       <p>
-        <strong className="text-fg">{year?.name}</strong> was never started, so it can be deleted. The audit log keeps a record of it.
+        <strong className="text-fg">{year?.name}</strong> {t('was never started, so it can be deleted. The audit log keeps a record of it.')}
       </p>
     </Confirm>
   );

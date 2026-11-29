@@ -28,9 +28,10 @@ import { AnnouncementFormModal } from '../components/AnnouncementFormModal.jsx';
 import { loadAnnouncements, publishAnnouncement, withdrawAnnouncement } from '../data/announcementsApi.js';
 import { actionsFor, audienceText, kindLabel, statusBadge, STATUS_FILTERS } from '../utils/announcementRules.js';
 
+import { t } from '../../../i18n/index.js';
 const PAGE_SIZE = 10;
 const COLUMNS = 7;
-const DONE = { publish: 'Announcement published.', schedule: 'Announcement scheduled.', draft: 'Draft saved.', edit: 'Announcement saved.' };
+const DONE = { publish: t('Announcement published.'), schedule: t('Announcement scheduled.'), draft: t('Draft saved.'), edit: t('Announcement saved.') };
 
 /**
  * Super Admin: platform announcements (N17). Create, edit, publish now or schedule, withdraw, with
@@ -68,7 +69,7 @@ export default function AnnouncementsPage() {
     try {
       if (confirm.kind === 'withdraw') await withdrawAnnouncement(confirm.announcement.id);
       else await publishAnnouncement(confirm.announcement.id);
-      setNotice({ variant: 'success', text: confirm.kind === 'withdraw' ? 'Announcement withdrawn. It is no longer shown.' : 'Announcement published.' });
+      setNotice({ variant: 'success', text: confirm.kind === 'withdraw' ? t('Announcement withdrawn. It is no longer shown.') : t('Announcement published.') });
       setConfirm(null);
       reload();
     } catch (error) {
@@ -83,11 +84,11 @@ export default function AnnouncementsPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Announcements"
-        description="Messages to School Owners, Managers and Staff in their notification centres. Write them in Somali."
+        title={t('Announcements')}
+        description={t('Messages to School Owners, Managers and Staff in their notification centres. Write them in Somali.')}
         primaryAction={
           <Button leftIcon={Plus} onClick={() => setEditing('new')}>
-            New announcement
+            {t('New announcement')}
           </Button>
         }
       />
@@ -98,29 +99,29 @@ export default function AnnouncementsPage() {
       )}
       <Card className="overflow-hidden p-0">
         <div className="flex flex-col gap-3 border-b border-border-subtle p-4 sm:flex-row sm:items-end">
-          <Input label="Search" type="search" value={filters.q} onChange={(e) => setFilters({ ...filters, q: e.target.value, page: 1 })} fieldClassName="sm:w-72" />
-          <Select label="Status" options={STATUS_FILTERS} value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value, page: 1 })} fieldClassName="sm:w-48" />
+          <Input label={t('Search')} type="search" value={filters.q} onChange={(e) => setFilters({ ...filters, q: e.target.value, page: 1 })} fieldClassName="sm:w-72" />
+          <Select label={t('Status')} options={STATUS_FILTERS} value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value, page: 1 })} fieldClassName="sm:w-48" />
         </div>
-        <TableContainer label="Announcements">
-          <Table caption="Announcements">
+        <TableContainer label={t('Announcements')}>
+          <Table caption={t('Announcements')}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>Title</TableHeaderCell>
-                <TableHeaderCell>Type</TableHeaderCell>
-                <TableHeaderCell>Audience</TableHeaderCell>
-                <TableHeaderCell>Status</TableHeaderCell>
-                <TableHeaderCell>Publish</TableHeaderCell>
-                <TableHeaderCell>Expires</TableHeaderCell>
+                <TableHeaderCell>{t('Title')}</TableHeaderCell>
+                <TableHeaderCell>{t('Type')}</TableHeaderCell>
+                <TableHeaderCell>{t('Audience')}</TableHeaderCell>
+                <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                <TableHeaderCell>{t('Publish')}</TableHeaderCell>
+                <TableHeaderCell>{t('Expires')}</TableHeaderCell>
                 <TableHeaderCell align="right">
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{t('Actions')}</span>
                 </TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {state.status === 'loading' && !data && <TableLoading columns={COLUMNS} />}
-              {state.status === 'error' && <TableError columns={COLUMNS} title="Announcements could not be loaded" onRetry={() => reload()} />}
+              {state.status === 'error' && <TableError columns={COLUMNS} title={t('Announcements could not be loaded')} onRetry={() => reload()} />}
               {data && state.status !== 'error' && data.items.length === 0 && (
-                <TableEmpty columns={COLUMNS} icon={Megaphone} title="No announcements" description={filters.status || filters.q ? 'Nothing matches these filters.' : 'Create the first announcement.'} />
+                <TableEmpty columns={COLUMNS} icon={Megaphone} title={t('No announcements')} description={filters.status || filters.q ? t('Nothing matches these filters.') : t('Create the first announcement.')} />
               )}
               {data &&
                 state.status !== 'error' &&
@@ -144,12 +145,12 @@ export default function AnnouncementsPage() {
                       <TableCell align="right">
                         <TableActions>
                           <DropdownMenu
-                            label={`Actions for ${a.title}`}
+                            label={t('Actions for {title}', { title: a.title })}
                             items={[
-                              { label: 'Edit', onSelect: () => setEditing(a), disabled: !can.edit },
-                              { label: 'Publish now', onSelect: () => setConfirm({ kind: 'publish', announcement: a }), disabled: !can.publish },
+                              { label: t('Edit'), onSelect: () => setEditing(a), disabled: !can.edit },
+                              { label: t('Publish now'), onSelect: () => setConfirm({ kind: 'publish', announcement: a }), disabled: !can.publish },
                               { type: 'separator' },
-                              { label: 'Withdraw', destructive: true, onSelect: () => setConfirm({ kind: 'withdraw', announcement: a }), disabled: !can.withdraw },
+                              { label: t('Withdraw'), destructive: true, onSelect: () => setConfirm({ kind: 'withdraw', announcement: a }), disabled: !can.withdraw },
                             ]}
                           />
                         </TableActions>
@@ -160,7 +161,7 @@ export default function AnnouncementsPage() {
             </TableBody>
           </Table>
         </TableContainer>
-        {data && data.total > 0 && <Pagination page={data.page} pageSize={PAGE_SIZE} total={data.total} onPageChange={(page) => setFilters({ ...filters, page })} itemLabel="announcements" />}
+        {data && data.total > 0 && <Pagination page={data.page} pageSize={PAGE_SIZE} total={data.total} onPageChange={(page) => setFilters({ ...filters, page })} itemLabel={t('announcements')} />}
       </Card>
 
       {editing && (
@@ -180,20 +181,20 @@ export default function AnnouncementsPage() {
           size="sm"
           onClose={() => setConfirm(null)}
           loading={busy}
-          loadingLabel={confirm.kind === 'withdraw' ? 'Withdrawing…' : 'Publishing…'}
-          title={confirm.kind === 'withdraw' ? 'Withdraw announcement?' : 'Publish announcement now?'}
+          loadingLabel={confirm.kind === 'withdraw' ? t('Withdrawing…') : t('Publishing…')}
+          title={confirm.kind === 'withdraw' ? t('Withdraw announcement?') : t('Publish announcement now?')}
           description={
             confirm.kind === 'withdraw'
-              ? 'It disappears from every notification centre at once and cannot be shown again.'
-              : 'It is shown at once to everyone in its audience until it expires.'
+              ? t('It disappears from every notification centre at once and cannot be shown again.')
+              : t('It is shown at once to everyone in its audience until it expires.')
           }
           footer={
             <>
               <Button variant="outline" onClick={() => setConfirm(null)} disabled={busy}>
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button variant={confirm.kind === 'withdraw' ? 'danger' : 'primary'} onClick={runConfirmed} loading={busy}>
-                {confirm.kind === 'withdraw' ? 'Withdraw' : 'Publish'}
+                {confirm.kind === 'withdraw' ? t('Withdraw') : t('Publish')}
               </Button>
             </>
           }

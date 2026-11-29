@@ -2,9 +2,24 @@ import { useRef, useState } from 'react';
 import { BookOpen, ImageUp, Trash2 } from 'lucide-react';
 import { Alert, Button, Card, CardContent, CardHeader } from '../../../components/ui';
 import { IMAGE_ACCEPT, prepareBrandingImage, useBranding } from '../../branding';
+import { t } from '../../../i18n/index.js';
 import { saveBrandingImage } from '../data/saveBranding.js';
 
-const LABELS = { logo: 'Logo', favicon: 'Favicon' };
+// Whole sentences per kind, so each language can word them itself.
+const TEXTS = {
+  logo: {
+    removed: () => t('Logo removed.'),
+    saved: () => t('Logo saved. It is now shown across the platform.'),
+    forbidden: () => t('Only a Super Admin can change the logo.'),
+    failed: () => t('The logo could not be saved. Try again.'),
+  },
+  favicon: {
+    removed: () => t('Favicon removed.'),
+    saved: () => t('Favicon saved. It is now shown across the platform.'),
+    forbidden: () => t('Only a Super Admin can change the favicon.'),
+    failed: () => t('The favicon could not be saved. Try again.'),
+  },
+};
 
 /**
  * Platform logo and favicon (Super Admin). Picking a file shrinks it in the browser (logo: at most
@@ -26,13 +41,13 @@ export function PlatformLogoCard() {
     try {
       const image = await work();
       setBrandingImages(await saveBrandingImage(kind, image));
-      setNotice({ variant: 'success', text: image === null ? `${LABELS[kind]} removed.` : `${LABELS[kind]} saved. It is now shown across the platform.` });
+      setNotice({ variant: 'success', text: image === null ? TEXTS[kind].removed() : TEXTS[kind].saved() });
     } catch (failure) {
       if (failure.status === 401) return; // The session ended: the app returns to the sign-in page.
       const text =
         failure.status === 403
-          ? `Only a Super Admin can change the ${kind}.`
-          : (failure.details?.image ?? (failure.status === undefined || failure.status === 0 ? failure.message : `The ${kind} could not be saved. Try again.`));
+          ? TEXTS[kind].forbidden()
+          : (failure.details?.image ?? (failure.status === undefined || failure.status === 0 ? failure.message : TEXTS[kind].failed()));
       setNotice({ variant: 'error', text });
     } finally {
       setBusy(null);
@@ -46,8 +61,8 @@ export function PlatformLogoCard() {
     <Card as="section" aria-labelledby="settings-logo">
       <CardHeader
         titleAs="h2"
-        title={<span id="settings-logo">Platform Logo</span>}
-        description="Shown in the sidebar, on the landing page and in the sign-in dialog."
+        title={<span id="settings-logo">{t('Platform Logo')}</span>}
+        description={t('Shown in the sidebar, on the landing page and in the sign-in dialog.')}
       />
       <CardContent className="flex flex-col gap-5">
         {notice && (
@@ -57,16 +72,16 @@ export function PlatformLogoCard() {
         )}
 
         <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border-strong bg-muted/40 px-4 py-6 text-center">
-          <ImageTile src={logoUrl} alt="Current platform logo" />
+          <ImageTile src={logoUrl} alt={t('Current platform logo')} />
           <p className="text-caption text-fg-muted">
-            {logoUrl ? 'PNG, JPEG or WebP. Shrunk to at most 320 px.' : 'No logo uploaded: the built-in mark is shown. PNG, JPEG or WebP; a square image works best.'}
+            {logoUrl ? t('PNG, JPEG or WebP. Shrunk to at most 320 px.') : t('No logo uploaded: the built-in mark is shown. PNG, JPEG or WebP; a square image works best.')}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <PickButton label={logoUrl ? 'Change Logo' : 'Upload Logo'} loading={busy === 'logo:upload'} disabled={Boolean(busy)} onPick={(file) => upload('logo', file)} />
+          <PickButton label={logoUrl ? t('Change Logo') : t('Upload Logo')} loading={busy === 'logo:upload'} disabled={Boolean(busy)} onPick={(file) => upload('logo', file)} />
           {logoUrl && (
-            <Button variant="danger" leftIcon={Trash2} loading={busy === 'logo:remove'} disabled={Boolean(busy)} onClick={() => remove('logo')} aria-label="Remove logo">
-              Remove
+            <Button variant="danger" leftIcon={Trash2} loading={busy === 'logo:remove'} disabled={Boolean(busy)} onClick={() => remove('logo')} aria-label={t('Remove logo')}>
+              {t('Remove')}
             </Button>
           )}
         </div>
@@ -74,16 +89,16 @@ export function PlatformLogoCard() {
         <section aria-labelledby="settings-favicon" className="flex flex-col gap-3 border-t border-border-subtle pt-5">
           <div className="flex flex-col gap-0.5">
             <h3 id="settings-favicon" className="text-card-title text-fg">
-              Favicon
+              {t('Favicon')}
             </h3>
-            <p className="text-small text-fg-muted">The icon shown in the browser tab. Saved as a 64×64 PNG; a square image works best.</p>
+            <p className="text-small text-fg-muted">{t('The icon shown in the browser tab. Saved as a 64×64 PNG; a square image works best.')}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <ImageTile src={faviconUrl} alt="Current favicon" size="sm" />
-            <PickButton label={faviconUrl ? 'Change Favicon' : 'Upload Favicon'} loading={busy === 'favicon:upload'} disabled={Boolean(busy)} onPick={(file) => upload('favicon', file)} />
+            <ImageTile src={faviconUrl} alt={t('Current favicon')} size="sm" />
+            <PickButton label={faviconUrl ? t('Change Favicon') : t('Upload Favicon')} loading={busy === 'favicon:upload'} disabled={Boolean(busy)} onPick={(file) => upload('favicon', file)} />
             {faviconUrl && (
-              <Button variant="danger" leftIcon={Trash2} loading={busy === 'favicon:remove'} disabled={Boolean(busy)} onClick={() => remove('favicon')} aria-label="Remove favicon">
-                Remove
+              <Button variant="danger" leftIcon={Trash2} loading={busy === 'favicon:remove'} disabled={Boolean(busy)} onClick={() => remove('favicon')} aria-label={t('Remove favicon')}>
+                {t('Remove')}
               </Button>
             )}
           </div>

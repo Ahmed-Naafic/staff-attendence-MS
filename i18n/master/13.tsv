@@ -1,0 +1,301 @@
+# English	Somali	Arabic — batch 13: fees.
+· Balance	· Hadhaaga	· الرصيد
+Amount for {period}	Qadarka {period}	المبلغ لـ {period}
+Amount received (cash)	Qadarka la helay (caddaan)	المبلغ المستلم (نقدًا)
+Use the total chosen (	Isticmaal wadarta la doortay (	استخدام الإجمالي المختار (
+Chosen	La doortay	المختار
+Payment method	Habka lacag-bixinta	طريقة الدفع
+Cash	Caddaan	نقدًا
+Part payments are accepted.	Lacag-bixin qayb ah waa la aqbalaa.	تُقبل الدفعات الجزئية.
+Each chosen fee is paid in full.	Lacag kasta oo la doortay si buuxda ayaa loo bixiyaa.	تُسدَّد كل رسوم مختارة بالكامل.
+Receipt {number} was issued.	Rasiidhka {number} waa la soo saaray.	صدر الإيصال {number}.
+Skip printing	Ka bood daabacaadda	تخطي الطباعة
+Print receipt	Daabac rasiidhka	طباعة الإيصال
+The receipt can be printed or downloaded again later from the payment.	Rasiidhka mar kale ayaa la daabici karaa ama la soo dejin karaa goor dambe lacag-bixinta.	يمكن طباعة الإيصال أو تنزيله لاحقًا من الدفعة.
+Staff access could not be loaded	Gelitaanka shaqaalaha lama soo rari karin	تعذّر تحميل صلاحيات الموظفين
+Staff with Fee Management access	Shaqaalaha leh gelitaanka Maaraynta Lacagaha	الموظفون الذين لديهم صلاحية إدارة الرسوم
+Instead of a separate Accountant account, give a staff member access: they keep their staff sign-in and attendance, and also get the Accountant workspace of their branch with the same limits.	Halkii akoon Xisaabiye gooni ah, shaqaale sii gelitaan: wuxuu haysanayaa soo gelitaankiisa iyo imaanshihiisa shaqaalaha, wuxuuna sidoo kale helayaa goobta shaqada xisaabiyaha ee laantiisa isla xadka.	بدلًا من حساب محاسب منفصل، امنح موظفًا الصلاحية: يحتفظ بتسجيل دخوله وحضوره كموظف، ويحصل أيضًا على مساحة عمل المحاسب في فرعه بالحدود نفسها.
+Give access	Sii gelitaan	منح الصلاحية
+Staff members with Fee Management access	Shaqaalaha leh gelitaanka Maaraynta Lacagaha	الموظفون الذين لديهم صلاحية إدارة الرسوم
+Job title	Magaca shaqada	المسمى الوظيفي
+No staff members have access	Shaqaale gelitaan leh ma jiro	لا يوجد موظفون لديهم صلاحية
+Give access to the staff member who takes fees in a branch.	Sii gelitaan shaqaalaha laanta lacagaha ka qaada.	امنح الصلاحية للموظف الذي يحصّل الرسوم في الفرع.
+Take back access	Ka qaad gelitaanka	سحب الصلاحية
+Give Fee Management access	Sii gelitaanka Maaraynta Lacagaha	منح صلاحية إدارة الرسوم
+The staff member signs in to the web app with their usual phone number or email and password.	Shaqaaluhu wuxuu ku soo galaa app-ka shabakadda lambarkiisa taleefanka ama iimaylka iyo furaha sirta caadiga ah.	يسجّل الموظف الدخول إلى تطبيق الويب برقم هاتفه أو بريده المعتاد وكلمة مروره.
+Find a staff member	Raadi shaqaale	البحث عن موظف
+Name, Staff ID, job title or branch	Magac, aqoonsiga shaqaalaha, magaca shaqada ama laan	الاسم أو رقم الموظف أو المسمى الوظيفي أو الفرع
+Choose a staff member	Dooro shaqaale	اختر موظفًا
+No staff members match	Shaqaale ku habboon ma jiro	لا يوجد موظفون مطابقون
+They can record payments, print receipts, make invoices, close their own cash and see reports for their branch. They cannot change fee structures, settings or discount policies, give discounts or adjust fees.	Waxay diiwaangelin karaan lacag-bixinno, daabici karaan rasiidhyo, samayn karaan qaansheegyo, xiri karaan lacagtooda oo arki karaan warbixinnada laantooda. Ma beddeli karaan qaab-dhismeedka lacagaha, dejinta ama siyaasadaha dhimista, ma bixin karaan dhimis mana hagaajin karaan lacagaha.	يمكنهم تسجيل المدفوعات وطباعة الإيصالات وإنشاء الفواتير وإقفال صناديقهم والاطلاع على تقارير فرعهم. لا يمكنهم تغيير هياكل الرسوم أو الإعدادات أو سياسات الخصم أو منح الخصومات أو تعديل الرسوم.
+Take back access from {v1}?	Ma ka qaadaysaa gelitaanka {v1}?	سحب الصلاحية من {v1}؟
+They can no longer open Fee Management. Their payments, receipts and cash closings stay. If they still hold cash, ask them to close it first.	Mar dambe ma furi karaan Maaraynta Lacagaha. Lacag-bixinnadooda, rasiidhadooda iyo xiritaannadooda lacagtu way sii jiraan. Haddii ay weli lacag hayaan, weydii inay marka hore xiraan.	لن يتمكنوا من فتح إدارة الرسوم. تبقى مدفوعاتهم وإيصالاتهم وإقفالاتهم. إذا كانوا لا يزالون يحملون نقدًا، اطلب منهم إقفاله أولًا.
+Loading your cash…	Lacagtaada ayaa la soo rarayaa…	جارٍ تحميل صندوقك…
+Enter the cash you counted.	Geli lacagta aad tirisay.	أدخل النقد الذي عددته.
+Explain the {v1} of {money}.	Sharax {v1} ee {money}.	اشرح {v1} البالغ {money}.
+Since your last closing ({dateTimeText})	Tan iyo xiritaankaagii ugu dambeeyay ({dateTimeText})	منذ آخر إقفال لك ({dateTimeText})
+Since your first payment	Tan iyo lacag-bixintaadii koowaad	منذ أول دفعة لك
+Closing date	Taariikhda xiritaanka	تاريخ الإقفال
+Total collected ({paymentsCount} payments)	Wadarta la ururiyay ({paymentsCount} lacag-bixin)	إجمالي المحصّل ({paymentsCount} دفعة)
+Reversed ({reversalsCount})	La celiyay ({reversalsCount})	المستردّ ({reversalsCount})
+Closing details	Faahfaahinta xiritaanka	تفاصيل الإقفال
+Payments you recorded and reversals that come out of your cash since your last closing.	Lacag-bixinnada aad diiwaangelisay iyo celinnada ka baxa lacagtaada tan iyo xiritaankaagii ugu dambeeyay.	المدفوعات التي سجّلتها والاستردادات الخارجة من صندوقك منذ آخر إقفال.
+Open cash	Lacag furan	النقد المفتوح
+System total	Wadarta nidaamka	إجمالي النظام
+Physical total	Wadarta dhabta ah	الإجمالي الفعلي
+Difference	Faraq	الفرق
+Payments in this closing ({paymentsCount}) and reversals ({reversalsCount})	Lacag-bixinnada xiritaankan ({paymentsCount}) iyo celinnada ({reversalsCount})	المدفوعات في هذا الإقفال ({paymentsCount}) والاستردادات ({reversalsCount})
+ (reversed)	 (la celiyay)	 (مستردّة)
+Reversal of {receipt} ·	Celinta {receipt} ·	استرداد {receipt} ·
+Nothing since your last closing.	Waxba tan iyo xiritaankaagii ugu dambeeyay.	لا شيء منذ آخر إقفال لك.
+Close my cash	Xir lacagtayda	إقفال صندوقي
+Count the cash in your drawer. A shortage or surplus is allowed with an explanation.	Tiri lacagta khaanaddaada ku jirta. Yaraan ama dheeraad waa la oggol yahay haddii la sharxo.	عُدّ النقد في درجك. يُسمح بالعجز أو الزيادة مع توضيح.
+Physical cash counted ({currency})	Lacagta dhabta ah ee la tiriyay ({currency})	النقد الفعلي المعدود ({currency})
+Counted exactly	Si sax ah ayaa loo tiriyay	معدود بالضبط
+{v1} of {money}	{v1} oo ah {money}	{v1} بقيمة {money}
+An explanation is required.	Sharraxaad ayaa loo baahan yahay.	التوضيح مطلوب.
+You already closed today; this adds another closing for what came in since.	Maanta horey ayaad u xirtay; tani waxay ku daraysaa xiritaan kale wixii soo galay tan iyo markaas.	أقفلت اليوم بالفعل؛ يضيف هذا إقفالًا آخر لما ورد منذ ذلك.
+My recent closings	Xiritaannadaydii dhowaan	آخر إقفالاتي
+Closings	Xiritaannada	الإقفالات
+Closed by	Waxaa xiray	أقفله
+Recorded	La diiwaangeliyay	المسجّل
+Counted	La tiriyay	المعدود
+No closings	Xiritaan ma jiro	لا توجد إقفالات
+Corrected	La saxay	مُصحّح
+Correct the count	Sax tirinta	تصحيح العدّ
+Revisions	Dib u eegisyada	المراجعات
+by {by} ·	waxaa sameeyay {by} ·	بواسطة {by} ·
+· counted	· la tiriyay	· معدود
+(difference	(faraq	(الفرق
+Reversal of	Celinta	استرداد
+No payments.	Lacag-bixin ma jirto.	لا توجد مدفوعات.
+Correct the cash count	Sax tirinta lacagta	تصحيح عدّ النقد
+The closing keeps its first values as a revision; the correction is in the audit log.	Xiritaanku wuxuu haystaa qiimayaashiisii koowaad dib u eegis ahaan; sixitaanku wuxuu ku jiraa diiwaanka hubinta.	يحتفظ الإقفال بقيمه الأولى كمراجعة؛ والتصحيح في سجل التدقيق.
+Save correction	Kaydi sixitaanka	حفظ التصحيح
+Everyone	Qof kasta	الجميع
+Accountants	Xisaabiyeyaasha	المحاسبون
+All results	Dhammaan natiijooyinka	كل النتائج
+Closings could not be loaded	Xiritaannada lama soo rari karin	تعذّر تحميل الإقفالات
+Net difference	Faraqa saafiga ah	صافي الفرق
+Shortages {money} · surpluses {money2}	Yaraanta {money} · dheeraadka {money2}	العجز {money} · الزيادة {money2}
+Combined financial summary	Soo koobid maaliyadeed oo isku dhafan	الملخص المالي المجمّع
+Totals per day across everyone who closed. It never replaces the individual closings above.	Wadarta maalin kasta ee qof kasta oo xiray. Weligeed ma beddesho xiritaannada gaarka ah ee kor ku xusan.	الإجماليات اليومية لكل من أقفل. لا تحل أبدًا محل الإقفالات الفردية أعلاه.
+Combined summary per day	Soo koobidda isku dhafan maalin kasta	الملخص المجمّع يوميًا
+No closings in this period	Xilligan xiritaan ma jiro	لا توجد إقفالات في هذه الفترة
+Accountants and Managers each close their own cash; a shortage or surplus is kept with its explanation.	Xisaabiyeyaasha iyo maamulayaasha mid kastaa wuxuu xiraa lacagtiisa; yaraanta ama dheeraadka waxaa lala hayaa sharraxaaddiisa.	يقفل كل محاسب ومدير صندوقه الخاص؛ ويُحفظ العجز أو الزيادة مع توضيحه.
+My Closing ({v1})	Xiritaankayga ({v1})	إقفالي ({v1})
+Accountant Closing	Xiritaanka Xisaabiyaha	إقفال المحاسب
+Manager Closing	Xiritaanka Maamulaha	إقفال المدير
+Closing History & Summary	Taariikhda Xiritaanka & Soo Koobid	سجل الإقفال والملخص
+Accountant closings	Xiritaannada xisaabiyeyaasha	إقفالات المحاسبين
+Manager closings	Xiritaannada maamulayaasha	إقفالات المديرين
+All closings	Dhammaan xiritaannada	كل الإقفالات
+Monthly fees	Lacagaha bishii	الرسوم الشهرية
+Examination fees	Lacagaha imtixaanka	رسوم الامتحانات
+Other charges	Lacagaha kale	رسوم أخرى
+Name the policy.	Magac u bixi siyaasadda.	سمِّ السياسة.
+Enter a percentage from 0.01 to 100.	Geli boqolley u dhaxaysa 0.01 ilaa 100.	أدخل نسبة من 0.01 إلى 100.
+Enter an amount.	Geli qadar.	أدخل مبلغًا.
+Choose the fees it reduces.	Dooro lacagaha ay dhimayso.	اختر الرسوم التي تخفضها.
+Add Policy	Ku dar Siyaasad	إضافة سياسة
+Managers give policies to eligible students within these limits. Discounts already applied keep their amounts.	Maamulayaashu waxay siiyaan siyaasadaha ardayda xaqa u leh xadkan gudihiisa. Dhimisyada horey loo dabaqay waxay haysanayaan qadarkooda.	يمنح المديرون السياسات للطلاب المؤهلين ضمن هذه الحدود. تحتفظ الخصومات المطبّقة سابقًا بمبالغها.
+Policy name	Magaca siyaasadda	اسم السياسة
+Scholarship	Deeq waxbarasho	منحة دراسية
+Percentage	Boqolley	نسبة مئوية
+Fixed amount	Qadar go'an	مبلغ ثابت
+Value (%) — 100 is a full scholarship	Qiimaha (%) — 100 waa deeq buuxda	القيمة (%) — 100 منحة كاملة
+Value ({currency})	Qiimaha ({currency})	القيمة ({currency})
+Reduces	Wuxuu dhimaa	يخفّض
+Classes (none ticked: every class)	Fasallada (haddii aan la calaamadin: fasal kasta)	الصفوف (بدون تحديد: كل الصفوف)
+Branches (none ticked: every branch)	Laamaha (haddii aan la calaamadin: laan kasta)	الفروع (بدون تحديد: كل الفروع)
+Most off one fee ({currency}, optional)	Ugu badnaan laga dhimayo hal lacag ({currency}, ikhtiyaari)	أقصى خصم من رسم واحد ({currency}، اختياري)
+Most students at once (optional)	Ardayda ugu badan hal mar (ikhtiyaari)	أقصى عدد طلاب في وقت واحد (اختياري)
+Eligibility rules	Xeerarka xaq u lahaanshaha	قواعد الأهلية
+Shown to Managers when they give it, e.g. 'Second and further children in the school'.	Waxaa loo muujiyaa maamulayaasha marka ay bixinayaan, tusaale 'Ilmaha labaad iyo kuwa ka dambeeya ee dugsiga'.	تُعرض للمديرين عند منحها، مثل «الأبناء الثاني فما بعده في المدرسة».
+Can be combined with other discounts	Waa lagu dari karaa dhimisyada kale	يمكن جمعه مع خصومات أخرى
+Used when your school adds discounts together (Settings).	Waxaa la isticmaalaa marka dugsigaagu isku daro dhimisyada (Dejinta).	يُستخدم عندما تجمع مدرستك الخصومات (الإعدادات).
+Managers may give it	Maamulayaashu way bixin karaan	يمكن للمديرين منحه
+Off: only the School Owner gives it.	Dansan: milkiilaha dugsiga oo keliya ayaa bixiya.	متوقف: يمنحه مالك المدرسة فقط.
+Combinable discounts are added together, up to {maxCombined}% of a fee.	Dhimisyada la isku dari karo waa la isku daraa, ilaa {maxCombined}% lacag.	تُجمع الخصومات القابلة للجمع حتى {maxCombined}% من الرسم.
+When a student holds several discounts, only the largest applies.	Marka ardaygu leeyahay dhimisyo badan, kan ugu weyn oo keliya ayaa dhaqan gala.	عندما يحمل الطالب عدة خصومات، يُطبَّق الأكبر فقط.
+Policies could not be loaded	Siyaasadaha lama soo rari karin	تعذّر تحميل السياسات
+Discount and scholarship policies	Siyaasadaha dhimista iyo deeqaha waxbarasho	سياسات الخصم والمنح
+Value	Qiime	القيمة
+Apply to	Ku dabaq	تُطبّق على
+Taken off	Laga dhimay	المخصوم
+No policies yet	Weli siyaasad ma jirto	لا توجد سياسات بعد
+Add sibling discounts, scholarships and others.	Ku dar dhimisyada walaalaha, deeqaha waxbarasho iyo kuwo kale.	أضف خصومات الإخوة والمنح وغيرها.
+Your School Owner has not created any.	Milkiilaha dugsigaagu weli mid ma samayn.	لم ينشئ مالك مدرستك أيًا منها.
+Owner only	Milkiilaha oo keliya	المالك فقط
+max	ugu badnaan	الحد الأقصى
+It stops reducing new fees. Fees already charged keep their discounts.	Wuu joojinayaa dhimista lacagaha cusub. Lacagaha horey loo dalacay waxay haysanayaan dhimisyadooda.	يتوقف عن تخفيض الرسوم الجديدة. تحتفظ الرسوم المفروضة سابقًا بخصوماتها.
+It reduces new fees again for the students who hold it.	Mar kale ayuu dhimayaa lacagaha cusub ee ardayda haysta.	يعود لتخفيض الرسوم الجديدة للطلاب الحاصلين عليه.
+Show	Muuji	عرض
+Active discounts	Dhimisyada firfircoon	الخصومات النشطة
+Revoked	Laga noqday	مُلغاة
+Student name or ID…	Magaca ardayga ama aqoonsiga…	اسم الطالب أو رقمه…
+Student discounts could not be loaded	Dhimisyada ardayda lama soo rari karin	تعذّر تحميل خصومات الطلاب
+Discounts given to students	Dhimisyada la siiyay ardayda	الخصومات الممنوحة للطلاب
+Months	Bilaha	الأشهر
+No student discounts	Dhimis arday ma jirto	لا توجد خصومات طلاب
+until revoked	ilaa laga noqdo	حتى الإلغاء
+Revoke {v1} for {v2}?	Ka noqo {v1} ee {v2}?	إلغاء {v1} لـ {v2}؟
+Fees not paid at all from this month lose it. Fees already paid keep their discount.	Lacagaha aan gabi ahaanba la bixin laga bilaabo bishan way waayayaan. Lacagaha horey loo bixiyay waxay haysanayaan dhimistooda.	تفقده الرسوم غير المدفوعة إطلاقًا من هذا الشهر. تحتفظ الرسوم المدفوعة بخصمها.
+Policies set by the School Owner, given to eligible students. Fees show the original amount, each discount and what is payable.	Siyaasado uu dejiyay milkiilaha dugsiga, oo la siiyo ardayda xaqa u leh. Lacaguhu waxay muujiyaan qadarka asalka ah, dhimis kasta iyo waxa la bixinayo.	سياسات يحددها مالك المدرسة وتُمنح للطلاب المؤهلين. تعرض الرسوم المبلغ الأصلي وكل خصم والمستحق.
+Give Discount	Bixi Dhimis	منح خصم
+Discount Policies	Siyaasadaha Dhimista	سياسات الخصم
+Student Discounts	Dhimisyada Ardayda	خصومات الطلاب
+Partially cleared	Qayb ahaan la oggolaaday	مُسدّد جزئيًا
+Not cleared	Lama oggolaan	غير مُسدّد
+Search student…	Raadi arday…	البحث عن طالب…
+Fee clearance could not be loaded	Oggolaanshaha lacagta lama soo rari karin	تعذّر تحميل براءة الذمة المالية
+Student clearance	Oggolaanshaha ardayga	براءة ذمة الطالب
+Fee clearance of students	Oggolaanshaha lacagta ardayda	براءة الذمة المالية للطلاب
+Exam fees	Lacagaha imtixaanka	رسوم الامتحانات
+Total due	Wadarta la bixinayo	إجمالي المستحق
+Clearance	Oggolaansho	براءة الذمة
+No students match	Arday ku habboon ma jiro	لا يوجد طلاب مطابقون
+Examination clearance appears once an examination is scheduled. Its students are charged the examination fee then.	Oggolaanshaha imtixaanku wuxuu muuqdaa marka imtixaan la qorsheeyo. Ardaydiisa markaas ayaa lagu dalacaa lacagta imtixaanka.	تظهر براءة ذمة الامتحان بعد جدولة امتحان. تُفرض حينها رسوم الامتحان على طلابه.
+The examination fee must be paid	Lacagta imtixaanka waa in la bixiyaa	يجب دفع رسوم الامتحان
+The examination fee is not required	Lacagta imtixaanka looma baahna	رسوم الامتحان غير مطلوبة
+Clearance deadline	Waqtiga ugu dambeeya ee oggolaanshaha	الموعد النهائي لبراءة الذمة
+(judged on	(lagu qiimeeyay	(يُحكم عليها في
+Examination clearance could not be loaded	Oggolaanshaha imtixaanka lama soo rari karin	تعذّر تحميل براءة ذمة الامتحان
+Examination clearance	Oggolaanshaha imtixaanka	براءة ذمة الامتحان
+Exam fee	Lacagta imtixaanka	رسوم الامتحان
+Monthly overdue	Bishii dib u dhacay	المتأخر الشهري
+Required	Loo baahan yahay	مطلوب
+Eligible	Xaq u leh	مؤهل
+No examination fees are charged for this examination yet. Set its fee under Fee Structures.	Imtixaankan weli lacag imtixaan laguma dalacin. Ku deji lacagtiisa Qaab-dhismeedka Lacagaha.	لم تُفرض رسوم لهذا الامتحان بعد. حدّد رسومه في هياكل الرسوم.
+{money} paid	{money} la bixiyay	{money} مدفوع
+By exception	Ka reebis ahaan	باستثناء
+Clearance actions for {name}	Ficillada oggolaanshaha {name}	إجراءات براءة الذمة لـ {name}
+Grant exception	Bixi ka reebis	منح استثناء
+Revoke exception	Ka noqo ka reebista	إلغاء الاستثناء
+Open clearance details	Fur faahfaahinta oggolaanshaha	فتح تفاصيل براءة الذمة
+Removed from the examination ({length}):	Laga saaray imtixaanka ({length}):	أُزيلوا من الامتحان ({length}):
+. Their unpaid examination fees were cancelled.	. Lacagahoodii imtixaanka ee aan la bixin waa la joojiyay.	. أُلغيت رسوم امتحانهم غير المدفوعة.
+Grant a clearance exception to {v1}?	Ma siinaysaa {v1} ka reebis oggolaansho?	منح استثناء براءة ذمة لـ {v1}؟
+They are cleared for {v1} whatever they owe ({money} outstanding). Recorded in the audit log.	Waa loo oggolaaday {v1} wax kasta oo lagu leeyahay ({money} la sugayo). Waxaa lagu diiwaangeliyay diiwaanka hubinta.	يُعتبرون مستوفين لـ {v1} مهما كان المستحق عليهم ({money} مستحق). يُسجَّل في سجل التدقيق.
+Revoke the exception of {v1}?	Ma ka noqonaysaa ka reebista {v1}?	إلغاء استثناء {v1}؟
+Whether students' fees allow them to sit examinations. Not related to graduation; monthly and examination fees stay separate.	Haddii lacagaha ardaydu u oggolaanayaan inay galaan imtixaannada. Xiriir lama laha qalinjabinta; lacagaha bishii iyo kuwa imtixaanku way kala gooni yihiin.	ما إذا كانت رسوم الطلاب تسمح لهم بدخول الامتحانات. لا علاقة لها بالتخرج؛ وتبقى الرسوم الشهرية ورسوم الامتحانات منفصلة.
+Fee clearance	Oggolaanshaha lacagta	براءة الذمة المالية
+Students Clearance	Oggolaanshaha Ardayda	براءة ذمة الطلاب
+Examination Clearance	Oggolaanshaha Imtixaanka	براءة ذمة الامتحان
+Clearance could not be loaded	Oggolaanshaha lama soo rari karin	تعذّر تحميل براءة الذمة
+Loading clearance…	Oggolaanshaha ayaa la soo rarayaa…	جارٍ تحميل براءة الذمة…
+Student Clearance	Oggolaanshaha Ardayga	براءة ذمة الطالب
+Student ID: {studentNumber} ·	Aqoonsiga ardayga: {studentNumber} ·	رقم الطالب: {studentNumber} ·
+Obligations	Waajibaadka	الالتزامات
+Clearance status	Xaaladda oggolaanshaha	حالة براءة الذمة
+Fee summary	Soo koobidda lacagaha	ملخص الرسوم
+Monthly fee status	Xaaladda lacagta bishii	حالة الرسوم الشهرية
+Examination fees and clearance	Lacagaha imtixaanka iyo oggolaanshaha	رسوم الامتحانات وبراءة الذمة
+Fees are due {deadlineDays} days before each examination.	Lacagaha waa in la bixiyaa {deadlineDays} maalmood ka hor imtixaan kasta.	تستحق الرسوم قبل {deadlineDays} يومًا من كل امتحان.
+Fees are due on the first day of each examination.	Lacagaha waa in la bixiyaa maalinta koowaad ee imtixaan kasta.	تستحق الرسوم في اليوم الأول من كل امتحان.
+No scheduled examination charges this student.	Imtixaan la qorsheeyay lacag kuma dalaco ardaygan.	لا يفرض أي امتحان مجدول رسومًا على هذا الطالب.
+· fee	· lacag	· الرسوم
+none	midna	لا شيء
+Exception: {reason} ·	Ka reebis: {reason} ·	استثناء: {reason} ·
+Exception	Ka reebis	استثناء
+Receipt	Rasiidh	الإيصال
+Payable	La bixinayo	المستحق
+Open the full financial account →	Fur akoonka maaliyadeed oo dhan →	فتح الحساب المالي الكامل ←
+Clearance exception for {v1}	Ka reebista oggolaanshaha {v1}	استثناء براءة الذمة لـ {v1}
+The student is cleared for this examination whatever they owe. Recorded in the audit log.	Ardayga waa loo oggolaaday imtixaankan wax kasta oo lagu leeyahay. Waxaa lagu diiwaangeliyay diiwaanka hubinta.	يُعتبر الطالب مستوفيًا لهذا الامتحان مهما كان المستحق عليه. يُسجَّل في سجل التدقيق.
+Revoke this exception?	Ma ka noqonaysaa ka reebistan?	إلغاء هذا الاستثناء؟
+A student's clearance decision and why.	Go'aanka oggolaanshaha ardayga iyo sababta.	قرار براءة ذمة الطالب وسببه.
+{label}: expected {money}, collected {money3}	{label}: la filayay {money}, la ururiyay {money3}	{label}: المتوقع {money}، المحصّل {money3}
+Monthly collection trend	Isbeddelka ururinta bishii	اتجاه التحصيل الشهري
+Monthly fees generated: {created} new.	Lacagaha bishii waa la sameeyay: {created} cusub.	تم إنشاء الرسوم الشهرية: {created} جديدة.
+Generation failed: {error}. EduTrack retries automatically.	Samayntu way fashilantay: {error}. EduTrack si toos ah ayuu mar kale isugu dayaa.	فشل الإنشاء: {error}. يعيد EduTrack المحاولة تلقائيًا.
+The overview could not be loaded	Guudmarka lama soo rari karin	تعذّر تحميل النظرة العامة
+Loading the overview…	Guudmarka ayaa la soo rarayaa…	جارٍ تحميل النظرة العامة…
+Fees are charged within an academic year. Start one under Academic Years.	Lacagaha waxaa lagu dalacaa sanad dugsiyeed gudihiisa. Mid ka bilow Sannadaha Dugsiga.	تُفرض الرسوم ضمن عام دراسي. ابدأ واحدًا في الأعوام الدراسية.
+Total expected	Wadarta la filayo	إجمالي المتوقع
+{students} students · {name}	{students} arday · {name}	{students} طالب · {name}
+{money} received today	{money} ayaa maanta la helay	{money} مستلم اليوم
+{money} overdue	{money} dib u dhacay	{money} متأخر
+Collection rate	Heerka ururinta	نسبة التحصيل
+{money} in discounts	{money} dhimisyo	{money} خصومات
+Retry now	Hadda isku day mar kale	إعادة المحاولة الآن
+EduTrack generates monthly fees on the first day of each month and retries automatically.	EduTrack wuxuu sameeyaa lacagaha bishii maalinta koowaad ee bil kasta wuxuuna si toos ah mar kale isugu dayaa.	ينشئ EduTrack الرسوم الشهرية في اليوم الأول من كل شهر ويعيد المحاولة تلقائيًا.
+What each month charged against what has been collected for it.	Waxa bil kasta la dalacay iyo waxa loo ururiyay.	ما فُرض كل شهر مقابل ما حُصّل عنه.
+No fees yet.	Weli lacag ma jirto.	لا توجد رسوم بعد.
+Fee status (students)	Xaaladda lacagaha (ardayda)	حالة الرسوم (الطلاب)
+Students by what they owe this year.	Ardayda iyadoo loo eegayo waxa lagu leeyahay sanadkan.	الطلاب حسب المستحق عليهم هذا العام.
+Partially paid	Qayb ahaan la bixiyay	مدفوع جزئيًا
+No payments yet.	Weli lacag-bixin ma jirto.	لا توجد مدفوعات بعد.
+Overdue balances	Hadhaaga dib u dhacay	الأرصدة المتأخرة
+{overdueCount} student{v2} with overdue fees.	{overdueCount} arday{v2} oo leh lacago dib u dhacay.	{overdueCount} طالب{v2} لديهم رسوم متأخرة.
+Nobody is overdue.	Cidna dib uma dhicin.	لا يوجد متأخرون.
+· {daysOverdue} days · since	· {daysOverdue} maalmood · laga bilaabo	· {daysOverdue} يومًا · منذ
+· {payments} payment	· {payments} lacag-bixin	· {payments} دفعة
+not closed	lama xirin	غير مقفل
+No cash taken yet.	Weli lacag lama qaadin.	لم يُحصّل نقد بعد.
+Quick actions	Ficillo degdeg ah	إجراءات سريعة
+Fee Management · Overview	Maaraynta Lacagaha · Guudmar	إدارة الرسوم · نظرة عامة
+Expected, collected, outstanding and overdue fees, recent payments and today's cash closing.	Lacagaha la filayo, la ururiyay, la sugayo iyo kuwa dib u dhacay, lacag-bixinnadii dhowaan iyo xiritaanka lacagta maanta.	الرسوم المتوقعة والمحصّلة والمستحقة والمتأخرة، وآخر المدفوعات، وإقفال الصندوق اليوم.
+Report groups	Kooxaha warbixinnada	مجموعات التقارير
+Basic reports	Warbixinnada aasaasiga ah	التقارير الأساسية
+Advanced reports	Warbixinnada horumarsan	التقارير المتقدمة
+Payment status	Xaaladda lacag-bixinta	حالة الدفع
+Fee kind	Nooca lacagta	نوع الرسوم
+All fees	Dhammaan lacagaha	كل الرسوم
+Dates are the days payments were received.	Taariikhuhu waa maalmaha lacag-bixinnada la helay.	التواريخ هي أيام استلام المدفوعات.
+Monthly fees only, one column per month. Dates filter by due date: choose the first and last day of the months you want, or leave them empty for the whole year.	Lacagaha bishii oo keliya, hal tiir bil kasta. Taariikhuhu waxay ku shaandheeyaan taariikhda bixinta: dooro maalinta koowaad iyo tan ugu dambeysa ee bilaha aad rabto, ama bannaan uga tag sanadka oo dhan.	الرسوم الشهرية فقط، عمود لكل شهر. تُرشَّح التواريخ حسب تاريخ الاستحقاق: اختر أول يوم وآخر يوم من الأشهر المطلوبة، أو اتركها فارغة للعام كاملًا.
+Dates filter fees by their due date.	Taariikhuhu waxay lacagaha ku shaandheeyaan taariikhda bixintooda.	تُرشَّح الرسوم حسب تاريخ استحقاقها.
+No records match these filters	Diiwaanno ku habboon shaandhooyinkan ma jiraan	لا توجد سجلات تطابق هذه المرشحات
+· generated	· la sameeyay	· أُنشئ
+· from payments, allocations, reversals, discounts and the amounts charged.	· laga soo qaatay lacag-bixinnada, qaybinta, celinnada, dhimisyada iyo qadarrada la dalacay.	· من المدفوعات والتوزيعات والاستردادات والخصومات والمبالغ المفروضة.
+Fee collection, outstanding and overdue fees, payments and cash closing; trends, comparisons and discount analysis.	Ururinta lacagaha, lacagaha la sugayo iyo kuwa dib u dhacay, lacag-bixinnada iyo xiritaanka lacagta; isbeddellada, isbarbardhigga iyo falanqaynta dhimista.	تحصيل الرسوم، والمستحقة والمتأخرة، والمدفوعات وإقفال الصندوق؛ والاتجاهات والمقارنات وتحليل الخصومات.
+General	Guud	عام
+Payments and receipts	Lacag-bixinnada iyo rasiidhada	المدفوعات والإيصالات
+Cash only in this version. Every payment issues a receipt; printing is optional.	Lacag caddaan ah oo keliya noocan. Lacag-bixin kastaa waxay soo saartaa rasiidh; daabacaaddu waa ikhtiyaari.	نقدًا فقط في هذا الإصدار. تُصدر كل دفعة إيصالًا؛ والطباعة اختيارية.
+Generated on the 1st of every month for enrolled students, from their enrollment month.	Waxaa la sameeyaa 1-da bil kasta ardayda la qoray, laga bilaabo bisha qoritaankooda.	تُنشأ في الأول من كل شهر للطلاب المقيدين، ابتداءً من شهر قيدهم.
+Adjustments and discounts	Hagaajinta iyo dhimisyada	التعديلات والخصومات
+Examination fees are charged when students are assigned to a scheduled examination.	Lacagaha imtixaanka waxaa la dalacaa marka ardayda loo qoondeeyo imtixaan la qorsheeyay.	تُفرض رسوم الامتحان عند تعيين الطلاب لامتحان مجدول.
+Invoices have no payment deadline.	Qaansheegyadu ma laha waqti bixin.	لا يوجد موعد نهائي لسداد الفواتير.
+Fee policies saved.	Siyaasadaha lacagaha waa la kaydiyay.	تم حفظ سياسات الرسوم.
+Your School Owner sets these policies. You can read them here.	Milkiilaha dugsigaaga ayaa dejiya siyaasadahan. Halkan ayaad ka akhrin kartaa.	يحدد مالك مدرستك هذه السياسات. يمكنك قراءتها هنا.
+Late payment penalties	Ganaaxyada bixinta daahda	غرامات التأخر في السداد
+Last changed by {updatedBy} ·	Waxaa ugu dambeyntii beddelay {updatedBy} ·	آخر تغيير بواسطة {updatedBy} ·
+Save policies	Kaydi siyaasadaha	حفظ السياسات
+The design could not be loaded	Naqshadda lama soo rari karin	تعذّر تحميل التصميم
+Receipt and invoice design saved. Receipts already issued keep their design.	Naqshadda rasiidhka iyo qaansheegga waa la kaydiyay. Rasiidhada horey loo soo saaray waxay haysanayaan naqshaddooda.	تم حفظ تصميم الإيصال والفاتورة. تحتفظ الإيصالات الصادرة سابقًا بتصميمها.
+Receipts and invoices	Rasiidhada iyo qaansheegyada	الإيصالات والفواتير
+Design version {version}{v2}. Each school has its own; issued documents keep the version they were issued with.	Nooca naqshadda {version}{v2}. Dugsi kastaa wuxuu leeyahay mid u gaar ah; dukumentiyada la soo saaray waxay haysanayaan noocii lagu soo saaray.	إصدار التصميم {version}{v2}. لكل مدرسة تصميمها؛ وتحتفظ المستندات الصادرة بالإصدار الذي صدرت به.
+School logo	Astaanta dugsiga	شعار المدرسة
+The name and logo come from the school's branding, managed by EduTrack.	Magaca iyo astaantu waxay ka yimaadaan astaanta dugsiga, oo EduTrack maareeyo.	يأتي الاسم والشعار من هوية المدرسة التي يديرها EduTrack.
+The name and logo printed on documents are managed by EduTrack (school branding). Ask EduTrack support to change them.	Magaca iyo astaanta lagu daabaco dukumentiyada waxaa maareeya EduTrack (astaanta dugsiga). Weydii taageerada EduTrack si loo beddelo.	يدير EduTrack الاسم والشعار المطبوعين على المستندات (هوية المدرسة). اطلب من دعم EduTrack تغييرهما.
+Website	Bogga internetka	الموقع الإلكتروني
+Signature label	Calaamadda saxiixa	تسمية التوقيع
+Footer message	Farriinta hoose	رسالة التذييل
+Show a signature line on receipts	Muuji xariiqda saxiixa rasiidhada	إظهار سطر التوقيع على الإيصالات
+Save design	Kaydi naqshadda	حفظ التصميم
+Receipt preview	Hordhaca rasiidhka	معاينة الإيصال
+PAYMENT RECEIPT · RCP-2026-00001	RASIIDHKA LACAG-BIXINTA · RCP-2026-00001	إيصال دفع · RCP-2026-00001
+Monthly fee · November 2026	Lacagta bishii · Noofembar 2026	الرسوم الشهرية · نوفمبر 2026
+Amount received	Qadarka la helay	المبلغ المستلم
+Signature	Saxiix	التوقيع
+Generation finished: {created} new fee{v2} (fees already charged are never charged twice).	Samayntu way dhammaatay: {created} lacag{v2} cusub (lacagaha horey loo dalacay weligood laba jeer lama dalaco).	اكتمل الإنشاء: {created} رسم{v2} جديد (لا تُفرض الرسوم المفروضة سابقًا مرتين أبدًا).
+Generation failed: {error}	Samayntu way fashilantay: {error}	فشل الإنشاء: {error}
+Generation status could not be loaded	Xaaladda samaynta lama soo rari karin	تعذّر تحميل حالة الإنشاء
+Monthly fee generation	Samaynta lacagta bishii	إنشاء الرسوم الشهرية
+Run now	Hadda wad	تشغيل الآن
+Retry	Isku day mar kale	إعادة المحاولة
+No month to charge yet.	Weli bil la dalaco ma jirto.	لا يوجد شهر لفرض رسومه بعد.
+Attempts	Isku dayo	المحاولات
+Every generation attempt, automatic or by hand, with what it did.	Isku day kasta oo samayn ah, toos ama gacan, iyo waxa uu sameeyay.	كل محاولة إنشاء، تلقائية أو يدوية، مع ما فعلته.
+Generation attempts	Isku dayada samaynta	محاولات الإنشاء
+Trigger	Kiciye	المُشغّل
+No attempts yet	Weli isku day ma jiro	لا توجد محاولات بعد
+By hand{v1}	Gacan ahaan{v1}	يدويًا{v1}
+Automatic	Toos	تلقائي
+Accountant updated.	Xisaabiyaha waa la cusboonaysiiyay.	تم تحديث المحاسب.
+Accountant created. Give {name} the temporary password; they change it at first sign-in.	Xisaabiyaha waa la sameeyay. Sii {name} furaha sirta ku meel gaarka ah; wuu beddelayaa soo gelitaanka koowaad.	تم إنشاء المحاسب. أعطِ {name} كلمة المرور المؤقتة؛ يغيّرها عند أول تسجيل دخول.
+Accountants could not be loaded	Xisaabiyeyaasha lama soo rari karin	تعذّر تحميل المحاسبين
+They sign in to the web app with their email and work only in Fee Management for their branch: payments, receipts, invoices, cash closing and reports.	Waxay ku soo galaan app-ka shabakadda iimaylkooda waxayna ka shaqeeyaan oo keliya Maaraynta Lacagaha laantooda: lacag-bixinno, rasiidhyo, qaansheegyo, xiritaanka lacagta iyo warbixinno.	يسجّلون الدخول إلى تطبيق الويب ببريدهم ويعملون فقط في إدارة الرسوم لفرعهم: المدفوعات والإيصالات والفواتير وإقفال الصندوق والتقارير.
+Add Accountant	Ku dar Xisaabiye	إضافة محاسب
+Accountant accounts	Akoonnada xisaabiyeyaasha	حسابات المحاسبين
+Last sign-in	Soo gelitaankii ugu dambeeyay	آخر تسجيل دخول

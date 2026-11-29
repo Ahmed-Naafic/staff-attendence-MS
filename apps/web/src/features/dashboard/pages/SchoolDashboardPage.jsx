@@ -21,7 +21,8 @@ import {
   SchoolDashboardSkeleton,
 } from '../components/school/SchoolCards.jsx';
 import { dashboardRequest, quickActions, STUDENT_STATUS } from '../utils/schoolDashboard.js';
-
+
+import { t } from '../../../i18n/index.js';
 /**
  * The School Owner's dashboard (the school, or one branch of it) and the Manager's (their branch).
  * Every figure comes from GET /owner/dashboard or /manager/dashboard; the API decides the scope, so
@@ -38,14 +39,14 @@ export default function SchoolDashboardPage() {
   return (
     <PageContainer>
       <PageHeader
-        title={owner ? 'Owner Dashboard' : 'Manager Dashboard'}
-        description={owner ? (data?.branch ? `${data.branch.name}: branch overview and performance.` : 'School-wide overview and performance.') : 'Branch overview and daily operations.'}
+        title={owner ? t('Owner Dashboard') : t('Manager Dashboard')}
+        description={owner ? (data?.branch ? t('{name}: branch overview and performance.', { name: data.branch.name }) : t('School-wide overview and performance.')) : t('Branch overview and daily operations.')}
         secondaryActions={<DashboardFilters role={role} data={data} filters={filters} onChange={setFilters} />}
       />
 
       {status === 'error' && (
         <Card>
-          <ErrorState title="The dashboard could not be loaded" description={error?.message ?? 'Check your connection and try again.'} onRetry={retry} />
+          <ErrorState title={t('The dashboard could not be loaded')} description={error?.message ?? t('Check your connection and try again.')} onRetry={retry} />
         </Card>
       )}
       {status === 'loading' && !data && <SchoolDashboardSkeleton />}
@@ -53,7 +54,7 @@ export default function SchoolDashboardPage() {
         <div aria-busy={status === 'loading' || undefined} className="flex flex-col gap-4 transition-opacity aria-busy:opacity-60">
           {!data.kpis ? (
             <Card>
-              <EmptyState icon={CalendarRange} title="No academic year yet" description="Start the school’s academic year to see its figures here." />
+              <EmptyState icon={CalendarRange} title={t('No academic year yet')} description={t('Start the school’s academic year to see its figures here.')} />
             </Card>
           ) : owner ? (
             <OwnerDashboard data={data} />
@@ -78,12 +79,12 @@ function OwnerDashboard({ data }) {
         </div>
         <div className="xl:col-span-4">
           <DistributionCard
-            title="Students by Branch"
+            title={t('Students by Branch')}
             description={data.academicYear?.name}
             total={byBranch.reduce((n, b) => n + b.students, 0)}
-            centerLabel="Students"
+            centerLabel={t('Students')}
             items={byBranch.map((b, i) => ({ key: b.id, label: b.name, value: b.students, percent: b.percent, color: BRANCH_COLORS[i % BRANCH_COLORS.length] }))}
-            empty={<EmptyState compact icon={Backpack} title="No students enrolled" description="Enrolled students appear here by branch." />}
+            empty={<EmptyState compact icon={Backpack} title={t('No students enrolled')} description={t('Enrolled students appear here by branch.')} />}
           />
         </div>
         <div className="xl:col-span-3">
@@ -143,20 +144,20 @@ function ManagerDashboard({ data }) {
       </div>
       <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-12">
         <div className="xl:col-span-4">
-          <FeeTrendCard title="Branch Fee Collection Trend" trend={data.feeTrend} currency={currency} feesEnabled={data.modules.fees} />
+          <FeeTrendCard title={t('Branch Fee Collection Trend')} trend={data.feeTrend} currency={currency} feesEnabled={data.modules.fees} />
         </div>
         <div className="xl:col-span-4">
           <DistributionCard
-            title="Student Status"
-            description="Students of the branch by where they are in their school life"
+            title={t('Student Status')}
+            description={t('Students of the branch by where they are in their school life')}
             total={statuses.total}
-            centerLabel="Students"
+            centerLabel={t('Students')}
             items={statuses.items.map((s) => ({ key: s.status, label: STUDENT_STATUS[s.status]?.label ?? s.status, value: s.count, percent: s.percent, color: STUDENT_STATUS[s.status]?.color ?? 'var(--color-brand-steel)' }))}
-            empty={<EmptyState compact icon={Backpack} title="No students yet" description="Registered students appear here by status." />}
+            empty={<EmptyState compact icon={Backpack} title={t('No students yet')} description={t('Registered students appear here by status.')} />}
           />
         </div>
         <div className="flex flex-col gap-4 lg:col-span-2 xl:col-span-4">
-          <AlertsCard title="Upcoming & Pending Tasks" alerts={data.alerts} />
+          <AlertsCard title={t('Upcoming & Pending Tasks')} alerts={data.alerts} />
           <DailySummaryCard summary={data.dailySummary} enabled={data.modules.fees} />
         </div>
       </div>

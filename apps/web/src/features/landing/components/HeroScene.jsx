@@ -2,7 +2,8 @@ import { useRef } from 'react';
 import { Bell, CalendarCheck, CircleCheck, LayoutDashboard } from 'lucide-react';
 import { usePointerTilt } from '../useLandingMotion.js';
 import { BookStack, EduTrackMark, GraduationCap, SchoolBuilding } from './LandingArt.jsx';
-
+
+import { t } from '../../../i18n/index.js';
 const BARS = [42, 58, 50, 72, 64, 80, 55, 88, 70, 92, 76, 84];
 
 /**
@@ -45,13 +46,13 @@ export function HeroScene() {
         <div className="lp-chip lp-chip--a">
           <CircleCheck />
           <span>
-            <b>Attendance</b> taken
+            <b>{t('Attendance')}</b> {t('taken')}
           </span>
         </div>
         <div className="lp-chip lp-chip--b">
           <CalendarCheck />
           <span>
-            <b>Mid-Term</b> scheduled
+            <b>{t('Mid-Term')}</b> {t('scheduled')}
           </span>
         </div>
       </div>
@@ -66,7 +67,7 @@ function MiniDashboard() {
       <div className="lp-dash__side">
         <div className="lp-dash__brand">
           <EduTrackMark />
-          <span>EduTrack</span>
+          <span>{t('EduTrack')}</span>
         </div>
         <div className="lp-dash__nav">
           {Array.from({ length: 7 }, (_, i) => (
@@ -78,7 +79,7 @@ function MiniDashboard() {
         <div className="lp-dash__top">
           <span className="lp-dash__title">
             <LayoutDashboard style={{ width: '1em', height: '1em', marginRight: '0.4em', verticalAlign: '-0.1em' }} />
-            Dashboard
+           {t('Dashboard')}
           </span>
           <span className="lp-dash__user">
             <Bell />
@@ -88,25 +89,25 @@ function MiniDashboard() {
         <div className="lp-dash__kpis">
           <div className="lp-kpi lp-kpi--blue">
             <b>1,248</b>
-            <small>Students</small>
+            <small>{t('Students')}</small>
           </div>
           <div className="lp-kpi lp-kpi--purple">
             <b>86</b>
-            <small>Staff</small>
+            <small>{t('Staff')}</small>
           </div>
           <div className="lp-kpi lp-kpi--teal">
             <b>24</b>
-            <small>Classes</small>
+            <small>{t('Classes')}</small>
           </div>
           <div className="lp-kpi lp-kpi--gold">
             <b>$12,560</b>
-            <small>Fees (month)</small>
+            <small>{t('Fees (month)')}</small>
           </div>
         </div>
         <div className="lp-dash__panels">
           <div className="lp-dash__panel">
             <header>
-              <span>Student Attendance</span>
+              <span>{t('Student Attendance')}</span>
               <em>92%</em>
             </header>
             <div className="lp-bars">
@@ -117,7 +118,7 @@ function MiniDashboard() {
           </div>
           <div className="lp-dash__panel">
             <header>
-              <span>Fee Collection</span>
+              <span>{t('Fee Collection')}</span>
             </header>
             <div className="lp-donut">
               <svg viewBox="0 0 42 42">

@@ -1,6 +1,8 @@
 // Platform logo and favicon: checks on the picked file and shrinking it before upload. The API
 // checks again (backend/src/features/platform-settings/brandingInput.js) and has the final say.
 
+import { t } from '../../i18n/index.js';
+
 export const IMAGE_ACCEPT = 'image/png,image/jpeg,image/webp';
 const PICKABLE = IMAGE_ACCEPT.split(',');
 /** Largest file accepted from the picker (it is shrunk before upload). */
@@ -13,9 +15,9 @@ const FAVICON_SIDE = 64;
 
 /** Problem with a picked file before reading it, or null. */
 export function pickedFileProblem(file) {
-  if (!file) return 'Choose an image.';
-  if (!PICKABLE.includes(file.type)) return 'Choose a PNG, JPEG or WebP image.';
-  if (file.size > MAX_PICK_BYTES) return 'The image is too large to use (at most 5 MB).';
+  if (!file) return t('Choose an image.');
+  if (!PICKABLE.includes(file.type)) return t('Choose a PNG, JPEG or WebP image.');
+  if (file.size > MAX_PICK_BYTES) return t('The image is too large to use (at most 5 MB).');
   return null;
 }
 
@@ -42,7 +44,7 @@ function loadImage(file) {
     };
     img.onerror = () => {
       URL.revokeObjectURL(src);
-      reject(new Error('That file could not be read as an image.'));
+      reject(new Error(t('That file could not be read as an image.')));
     };
     img.src = src;
   });
@@ -58,7 +60,7 @@ export async function prepareBrandingImage(kind, file) {
   const problem = pickedFileProblem(file);
   if (problem) throw new Error(problem);
   const img = await loadImage(file);
-  if (!img.naturalWidth || !img.naturalHeight) throw new Error('That file could not be read as an image.');
+  if (!img.naturalWidth || !img.naturalHeight) throw new Error(t('That file could not be read as an image.'));
 
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
@@ -82,7 +84,7 @@ export async function prepareBrandingImage(kind, file) {
     dataUrl = canvas.toDataURL('image/webp', 0.92);
   }
   if (dataUrlBytes(dataUrl) > MAX_UPLOAD_BYTES[kind]) {
-    throw new Error(`The image is still too large after resizing (at most ${MAX_UPLOAD_BYTES[kind] / 1024} KB). Try a simpler image.`);
+    throw new Error(t('The image is still too large after resizing (at most {kb} KB). Try a simpler image.', { kb: MAX_UPLOAD_BYTES[kind] / 1024 }));
   }
   return dataUrl;
 }

@@ -12,7 +12,8 @@ import { AppText, Badge, Card, EmptyState, LoadingView, Notice, Screen, ScreenHe
 import { SHEET_LABELS, SHEET_TONES } from '../../exams/examRules';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
-
+
+import { t } from '../../i18n/index.js';
 export default function ExamMarksScreen({ navigation }) {
   const { api } = useSession();
   const { colors } = useTheme();
@@ -35,10 +36,10 @@ export default function ExamMarksScreen({ navigation }) {
       load().catch(() => {});
     }, [load]),
   );
-  if (!data && loading) return <LoadingView label="Loading your marks…" />;
+  if (!data && loading) return <LoadingView label={t('Loading your marks…')} />;
   return (
     <Screen>
-      <ScreenHeader title="Examination marks" subtitle="Your papers" onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('Examination marks')} subtitle={t('Your papers')} onBack={() => navigation.goBack()} />
       <FlatList
         testID="mark-sheets"
         data={data?.items ?? []}
@@ -46,8 +47,8 @@ export default function ExamMarksScreen({ navigation }) {
         refreshing={loading}
         onRefresh={load}
         contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3), flexGrow: 1 }}
-        ListHeaderComponent={error ? <Notice title="Your marks could not be loaded" message={userMessage(error)} onRetry={load} /> : null}
-        ListEmptyComponent={data ? <EmptyState icon="create-outline" title="No papers to mark" message="Papers of your subjects in your classes appear here." /> : null}
+        ListHeaderComponent={error ? <Notice title={t('Your marks could not be loaded')} message={userMessage(error)} onRetry={load} /> : null}
+        ListEmptyComponent={data ? <EmptyState icon="create-outline" title={t('No papers to mark')} message={t('Papers of your subjects in your classes appear here.')} /> : null}
         renderItem={({ item }) => (
           <Pressable
             testID={`sheet-${item.paper.id}-${item.section.id}`}
@@ -58,11 +59,11 @@ export default function ExamMarksScreen({ navigation }) {
             <Card>
               <View style={styles.row}>
                 <AppText variant="cardTitle">{item.paper.subject.name} · {item.section.name}</AppText>
-                <Badge tone={item.opened ? SHEET_TONES[item.status] : 'neutral'} label={item.opened ? SHEET_LABELS[item.status] : 'Not sat yet'} />
+                <Badge tone={item.opened ? SHEET_TONES[item.status] : 'neutral'} label={item.opened ? SHEET_LABELS[item.status] : t('Not sat yet')} />
               </View>
-              <AppText variant="small" color={colors.fgSecondary} style={{ marginTop: space(1) }}>{item.examination.name} · out of {item.paper.maxMarks}</AppText>
+              <AppText variant="small" color={colors.fgSecondary} style={{ marginTop: space(1) }}>{item.examination.name} {t('· out of')} {item.paper.maxMarks}</AppText>
               <AppText variant="caption" color={item.canEdit ? colors.fgMuted : colors.fgSecondary} style={{ marginTop: space(1) }}>
-                {item.entered}/{item.students} entered · due {item.deadline}
+               {t('{entered}/{students} entered · due {deadline}', { entered: item.entered, students: item.students, deadline: item.deadline })}
               </AppText>
             </Card>
           </Pressable>

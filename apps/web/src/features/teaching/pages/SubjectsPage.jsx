@@ -25,7 +25,8 @@ import { useSession } from '../../auth';
 import { StatusBadge } from '../../classes/components/ClassModals.jsx';
 import { SubjectModal } from '../components/TeachingModals.jsx';
 import { loadSubjects, setSubjectActive } from '../data/teachingApi.js';
-
+
+import { t } from '../../../i18n/index.js';
 const COLUMNS = 6;
 
 /**
@@ -43,7 +44,7 @@ export default function SubjectsPage() {
   const list = useApiData(() => loadSubjects(role, filters), JSON.stringify([role, filters, version]), { delayMs: 200 });
   const school = useApiData(() => (owner ? loadOwnerSchoolStatus() : Promise.resolve(null)), `school|${version}`);
   const readOnly = school.data === 'suspended';
-  const unavailable = readOnly ? 'Your school is suspended: subjects cannot be changed until it is reactivated.' : undefined;
+  const unavailable = readOnly ? t('Your school is suspended: subjects cannot be changed until it is reactivated.') : undefined;
   const done = (message) => (subject) => {
     setDialog(null);
     setNotice(message(subject));
@@ -54,31 +55,31 @@ export default function SubjectsPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Subjects"
-        description={owner ? 'Your school’s subjects, used every academic year in every branch. Choose each class’s subjects on its class page.' : 'Your school’s subjects. They are managed by your School Owner.'}
+        title={t('Subjects')}
+        description={owner ? t('Your school’s subjects, used every academic year in every branch. Choose each class’s subjects on its class page.') : t('Your school’s subjects. They are managed by your School Owner.')}
         primaryAction={
           owner && (
             <Button leftIcon={Plus} onClick={() => setDialog({ type: 'form' })} unavailableReason={unavailable}>
-              Add Subject
+             {t('Add Subject')}
             </Button>
           )
         }
       />
-      {readOnly && <Alert variant="warning" title="Your school is suspended">You can view subjects but not change them until the school is reactivated.</Alert>}
+      {readOnly && <Alert variant="warning" title={t('Your school is suspended')}>{t('You can view subjects but not change them until the school is reactivated.')}</Alert>}
       {notice && (
         <Alert variant="success" onDismiss={() => setNotice('')}>
           {notice}
         </Alert>
       )}
-      <Card as="section" aria-label="Subject filters" className="p-4">
+      <Card as="section" aria-label={t('Subject filters')} className="p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Input type="search" label="Search subjects" placeholder="Name or code…" value={filters.q} onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))} />
+          <Input type="search" label={t('Search subjects')} placeholder={t('Name or code…')} value={filters.q} onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))} />
           <Select
-            label="Status"
+            label={t('Status')}
             options={[
-              { value: '', label: 'All statuses' },
-              { value: 'active', label: 'Active' },
-              { value: 'inactive', label: 'Inactive' },
+              { value: '', label: t('All statuses') },
+              { value: 'active', label: t('Active') },
+              { value: 'inactive', label: t('Inactive') },
             ]}
             value={filters.status}
             onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value }))}
@@ -87,18 +88,18 @@ export default function SubjectsPage() {
       </Card>
       <Card className="overflow-hidden">
         {list.status === 'error' && !list.data ? (
-          <ErrorState title="Subjects could not be loaded" description="Check your connection and try again." onRetry={list.retry} />
+          <ErrorState title={t('Subjects could not be loaded')} description={t('Check your connection and try again.')} onRetry={list.retry} />
         ) : (
-          <div role="region" aria-label="Subjects" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-            <Table caption="Subjects of your school by name">
+          <div role="region" aria-label={t('Subjects')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+            <Table caption={t('Subjects of your school by name')}>
               <TableHead>
                 <TableRow interactive={false}>
-                  <TableHeaderCell>Subject</TableHeaderCell>
-                  <TableHeaderCell>Code</TableHeaderCell>
-                  <TableHeaderCell>Classes</TableHeaderCell>
-                  <TableHeaderCell>Teaching now</TableHeaderCell>
-                  <TableHeaderCell>Status</TableHeaderCell>
-                  <TableHeaderCell align="right">{owner ? 'Actions' : ''}</TableHeaderCell>
+                  <TableHeaderCell>{t('Subject')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Code')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Classes')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Teaching now')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                  <TableHeaderCell align="right">{owner ? t('Actions') : ''}</TableHeaderCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -107,8 +108,8 @@ export default function SubjectsPage() {
                   <TableEmpty
                     columns={COLUMNS}
                     icon={BookOpen}
-                    title={filters.q || filters.status ? 'No subjects found' : 'No subjects yet'}
-                    description={owner ? 'Add the subjects your school teaches, e.g. Mathematics, English, Science.' : 'Your School Owner has not added subjects yet.'}
+                    title={filters.q || filters.status ? t('No subjects found') : t('No subjects yet')}
+                    description={owner ? t('Add the subjects your school teaches, e.g. Mathematics, English, Science.') : t('Your School Owner has not added subjects yet.')}
                   />
                 )}
                 {items.map((s) => (
@@ -129,10 +130,10 @@ export default function SubjectsPage() {
                       {owner && (
                         <TableActions>
                           <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'form', subject: s })} unavailableReason={unavailable}>
-                            Edit
+                           {t('Edit')}
                           </Button>
                           <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'status', subject: s })} unavailableReason={unavailable}>
-                            {s.status === 'active' ? 'Deactivate' : 'Reactivate'}
+                            {s.status === 'active' ? t('Deactivate') : t('Reactivate')}
                           </Button>
                         </TableActions>
                       )}
@@ -150,13 +151,13 @@ export default function SubjectsPage() {
           <ConfirmModal
             open={dialog?.type === 'status'}
             onClose={() => setDialog(null)}
-            title={dialog?.subject?.status === 'active' ? `Deactivate ${dialog?.subject?.name}?` : `Reactivate ${dialog?.subject?.name}?`}
+            title={dialog?.subject?.status === 'active' ? t('Deactivate {v1}?', { v1: dialog?.subject?.name }) : t('Reactivate {v1}?', { v1: dialog?.subject?.name })}
             description={
               dialog?.subject?.status === 'active'
-                ? 'It can no longer be given to teachers or added to classes. Not possible while it is still taught.'
-                : 'It can be given to teachers and added to classes again.'
+                ? t('It can no longer be given to teachers or added to classes. Not possible while it is still taught.')
+                : t('It can be given to teachers and added to classes again.')
             }
-            confirmLabel={dialog?.subject?.status === 'active' ? 'Deactivate' : 'Reactivate'}
+            confirmLabel={dialog?.subject?.status === 'active' ? t('Deactivate') : t('Reactivate')}
             variant={dialog?.subject?.status === 'active' ? 'danger' : 'secondary'}
             run={() => setSubjectActive(dialog.subject.id, dialog.subject.status !== 'active')}
             onDone={done((s) => `${s.name} is now ${s.status}.`)}

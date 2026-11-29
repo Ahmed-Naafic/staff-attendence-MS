@@ -24,7 +24,8 @@ import { AcademicYearFormModal } from '../components/AcademicYearFormModal.jsx';
 import { AcademicYearStatusBadge } from '../components/AcademicYearStatusBadge.jsx';
 import { loadAcademicYears, loadOwnerSchoolStatus } from '../data/academicYears.js';
 import { yearProgress } from '../utils/academicYearRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const COLUMNS = 5;
 
 /** The current year with how far through it the school is (by this device's date). */
@@ -34,9 +35,9 @@ function CurrentYearCard({ year, isOwner }) {
       <Card className="flex items-start gap-3 p-6">
         <CalendarClock aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-fg-muted" />
         <div className="flex flex-col gap-1">
-          <h2 className="text-card-title text-fg">No current academic year</h2>
+          <h2 className="text-card-title text-fg">{t('No current academic year')}</h2>
           <p className="text-body text-fg-secondary">
-            {isOwner ? 'Plan a year and start it to make it current for every branch.' : 'Your School Owner has not started an academic year yet.'}
+            {isOwner ? t('Plan a year and start it to make it current for every branch.') : t('Your School Owner has not started an academic year yet.')}
           </p>
         </div>
       </Card>
@@ -45,9 +46,9 @@ function CurrentYearCard({ year, isOwner }) {
   const progress = yearProgress(year);
   const note =
     progress.phase === 'upcoming'
-      ? `Starts in ${progress.startsIn} day${progress.startsIn === 1 ? '' : 's'}.`
+      ? t('Starts in {startsIn} day{v2}.', { startsIn: progress.startsIn, v2: progress.startsIn === 1 ? '' : 's' })
       : progress.phase === 'ended'
-        ? 'The end date has passed. The year stays current until it is closed.'
+        ? t('The end date has passed. The year stays current until it is closed.')
         : `${progress.daysLeft} day${progress.daysLeft === 1 ? '' : 's'} left.`;
   return (
     <Card as="section" aria-labelledby="current-year" className="flex flex-col gap-4 p-6">
@@ -59,12 +60,12 @@ function CurrentYearCard({ year, isOwner }) {
         <AcademicYearStatusBadge status="current" />
       </div>
       <p className="text-body text-fg-secondary">
-        {formatFullDay(year.startDate)} – {formatFullDay(year.endDate)} · {year.days} days
+        {formatFullDay(year.startDate)} – {formatFullDay(year.endDate)} {t('· {days} days', { days: year.days })}
       </p>
       <div className="flex flex-col gap-2">
         <div
           role="progressbar"
-          aria-label={`Progress through ${year.name}`}
+          aria-label={t('Progress through {name}', { name: year.name })}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress.percent}
@@ -73,7 +74,7 @@ function CurrentYearCard({ year, isOwner }) {
           <div className="h-full rounded-full bg-success" style={{ width: `${progress.percent}%` }} />
         </div>
         <p className="text-small text-fg-muted">
-          {progress.percent}% through the year. {note}
+         {t('{percent}% through the year. {note}', { percent: progress.percent, note })}
         </p>
       </div>
     </Card>
@@ -109,30 +110,30 @@ export default function AcademicYearsPage() {
     setVersion((n) => n + 1);
   };
 
-  const unavailable = readOnly ? 'Your school is suspended: academic years cannot be changed until it is reactivated.' : undefined;
+  const unavailable = readOnly ? t('Your school is suspended: academic years cannot be changed until it is reactivated.') : undefined;
   const years = data?.items ?? [];
 
   return (
     <PageContainer>
       <PageHeader
-        title="Academic Years"
+        title={t('Academic Years')}
         description={
           isOwner
-            ? 'Your school’s academic years. They apply to every branch; Branch Managers can see them.'
-            : 'Your school’s academic years. They are managed by your School Owner and apply to every branch.'
+            ? t('Your school’s academic years. They apply to every branch; Branch Managers can see them.')
+            : t('Your school’s academic years. They are managed by your School Owner and apply to every branch.')
         }
         primaryAction={
           isOwner && (
             <Button leftIcon={Plus} onClick={() => open('create')} unavailableReason={unavailable}>
-              Plan Year
+             {t('Plan Year')}
             </Button>
           )
         }
       />
 
       {readOnly && (
-        <Alert variant="warning" title="Your school is suspended">
-          You can view your academic years but not change them until the school is reactivated.
+        <Alert variant="warning" title={t('Your school is suspended')}>
+         {t('You can view your academic years but not change them until the school is reactivated.')}
         </Alert>
       )}
       {notice && (
@@ -143,11 +144,11 @@ export default function AcademicYearsPage() {
 
       {status === 'error' && !data && (
         <Card>
-          <ErrorState title="Academic years could not be loaded" description="Check your connection and try again." onRetry={retry} />
+          <ErrorState title={t('Academic years could not be loaded')} description={t('Check your connection and try again.')} onRetry={retry} />
         </Card>
       )}
       {!data && status !== 'error' && (
-        <div aria-busy="true" aria-label="Loading academic years" className="flex flex-col gap-4">
+        <div aria-busy="true" aria-label={t('Loading academic years')} className="flex flex-col gap-4">
           <Skeleton className="h-36" />
           <Skeleton className="h-64" />
         </div>
@@ -157,15 +158,15 @@ export default function AcademicYearsPage() {
         <>
           <CurrentYearCard year={data.current} isOwner={isOwner} />
           <Card className="overflow-hidden">
-            <div role="region" aria-label="Academic years" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-              <Table caption="Academic years of your school, newest first">
+            <div role="region" aria-label={t('Academic years')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+              <Table caption={t('Academic years of your school, newest first')}>
                 <TableHead>
                   <TableRow interactive={false}>
-                    <TableHeaderCell>Name</TableHeaderCell>
-                    <TableHeaderCell>Start date</TableHeaderCell>
-                    <TableHeaderCell>End date</TableHeaderCell>
-                    <TableHeaderCell>Status</TableHeaderCell>
-                    <TableHeaderCell align="right">{isOwner ? 'Actions' : 'Days'}</TableHeaderCell>
+                    <TableHeaderCell>{t('Name')}</TableHeaderCell>
+                    <TableHeaderCell>{t('Start date')}</TableHeaderCell>
+                    <TableHeaderCell>{t('End date')}</TableHeaderCell>
+                    <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                    <TableHeaderCell align="right">{isOwner ? t('Actions') : t('Days')}</TableHeaderCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -173,13 +174,13 @@ export default function AcademicYearsPage() {
                     <TableEmpty
                       columns={COLUMNS}
                       icon={CalendarRange}
-                      title="No academic years yet"
-                      description={isOwner ? 'Plan your school’s first academic year.' : 'Your School Owner has not planned any academic years yet.'}
+                      title={t('No academic years yet')}
+                      description={isOwner ? t('Plan your school’s first academic year.') : t('Your School Owner has not planned any academic years yet.')}
                       action={
                         isOwner &&
                         !readOnly && (
                           <Button size="sm" onClick={() => open('create')}>
-                            Plan Year
+                           {t('Plan Year')}
                           </Button>
                         )
                       }
@@ -197,25 +198,25 @@ export default function AcademicYearsPage() {
                         {!isOwner ? (
                           <span className="tabular-nums text-fg-secondary">{year.days}</span>
                         ) : year.status === 'closed' ? (
-                          <span className="text-small text-fg-muted">Read only</span>
+                          <span className="text-small text-fg-muted">{t('Read only')}</span>
                         ) : (
                           <TableActions>
-                            <Button size="sm" variant="outline" onClick={() => open('edit', year)} unavailableReason={unavailable} aria-label={`Edit ${year.name}`}>
-                              Edit
+                            <Button size="sm" variant="outline" onClick={() => open('edit', year)} unavailableReason={unavailable} aria-label={t('Edit {name}', { name: year.name })}>
+                             {t('Edit')}
                             </Button>
                             {year.status === 'planned' && (
                               <>
-                                <Button size="sm" variant="secondary" onClick={() => open('start', year)} unavailableReason={unavailable} aria-label={`Start ${year.name}`}>
-                                  Start
+                                <Button size="sm" variant="secondary" onClick={() => open('start', year)} unavailableReason={unavailable} aria-label={t('Start {name}', { name: year.name })}>
+                                 {t('Start')}
                                 </Button>
-                                <Button size="sm" variant="ghost" onClick={() => open('delete', year)} unavailableReason={unavailable} aria-label={`Delete ${year.name}`}>
-                                  Delete
+                                <Button size="sm" variant="ghost" onClick={() => open('delete', year)} unavailableReason={unavailable} aria-label={t('Delete {name}', { name: year.name })}>
+                                 {t('Delete')}
                                 </Button>
                               </>
                             )}
                             {year.status === 'current' && (
-                              <Button size="sm" variant="danger" onClick={() => open('close', year)} unavailableReason={unavailable} aria-label={`Close ${year.name}`}>
-                                Close
+                              <Button size="sm" variant="danger" onClick={() => open('close', year)} unavailableReason={unavailable} aria-label={t('Close {name}', { name: year.name })}>
+                               {t('Close')}
                               </Button>
                             )}
                           </TableActions>

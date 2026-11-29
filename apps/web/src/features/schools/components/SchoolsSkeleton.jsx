@@ -1,10 +1,11 @@
 import { Card, Skeleton, Table, TableBody, TableHead, TableHeaderCell, TableLoading, TableRow } from '../../../components/ui';
 
+import { t } from '../../../i18n/index.js';
 /** Loading placeholder matching the Schools page layout. */
 export function SchoolsSkeleton() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-6">
-      <span className="sr-only">Loading schools</span>
+      <span className="sr-only">{t('Loading schools')}</span>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {Array.from({ length: 3 }, (_, i) => (
           <Card key={i} as="li" className="flex-row gap-3 p-4">
@@ -27,16 +28,16 @@ export function SchoolsSkeleton() {
       </Card>
       <Card className="overflow-hidden">
         <div className="relative overflow-x-auto">
-          <Table caption="Loading schools">
+          <Table caption={t('Loading schools')}>
             <TableHead>
               <TableRow interactive={false}>
-                {['#', 'School name', 'Owner', 'Location', 'Status', 'Registered', 'Actions'].map((h) => (
+                {['#', t('School name'), 'Owner', 'Location', 'Status', 'Registered', 'Actions'].map((h) => (
                   <TableHeaderCell key={h}>{h}</TableHeaderCell>
                 ))}
               </TableRow>
             </TableHead>
             <TableBody>
-              <TableLoading columns={7} rows={8} label="Loading schools" />
+              <TableLoading columns={7} rows={8} label={t('Loading schools')} />
             </TableBody>
           </Table>
         </div>

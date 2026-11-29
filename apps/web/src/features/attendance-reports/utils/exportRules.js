@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 /*
  * Report exports in the web app (PDF, Excel, CSV; docs/reports/). The server decides scope, filters
  * and the 10,000-row limit; these helpers decide what the messages say and how a received file is
@@ -9,14 +10,14 @@ export const EXPORT_MAX_ROWS = 10_000;
 
 /** The message shown for a failed export (ApiError from apiDownload). */
 export function exportErrorMessage(error) {
-  if (!error) return 'The export could not be created. Try again.';
+  if (!error) return t('The export could not be created. Try again.');
   if (error.code === 'EXPORT_TOO_LARGE') return error.message;
   if (error.status === 400) return Object.values(error.details ?? {})[0] ?? error.message;
-  if (error.status === 401) return 'Your session has ended. Sign in again to export.';
-  if (error.status === 403) return 'You do not have access to this export.';
-  if (error.status === 404) return 'The selected branch or staff member is not part of your reports. Clear that filter and try again.';
+  if (error.status === 401) return t('Your session has ended. Sign in again to export.');
+  if (error.status === 403) return t('You do not have access to this export.');
+  if (error.status === 404) return t('The selected branch or staff member is not part of your reports. Clear that filter and try again.');
   if (error.code === 'NETWORK_ERROR' || error.code === 'DOWNLOAD_INTERRUPTED') return error.message;
-  return 'The export could not be created. Try again.';
+  return t('The export could not be created. Try again.');
 }
 
 export const successMessage = ({ filename, rows }) =>

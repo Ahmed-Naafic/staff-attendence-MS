@@ -5,10 +5,11 @@ import { dayList, earliestText, effectiveTimeHint, effectiveTimeProblem, nextQua
 import { TeachingList } from '../../teaching';
 import { loadBranchShifts, scheduleTransfer } from '../data/transfersApi.js';
 import { destinationOptions, emptyTransfer, overlapProblems, shiftSummary, toggleDay, toggleShift, toTransferBody, validateTransfer } from '../utils/transferRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 /** The destination's shifts on the transfer date, each with its working days to keep or drop. */
 function ShiftPicker({ shifts, chosen, problems, onChange, disabled }) {
-  if (!shifts.length) return <p className="text-small text-fg-muted">The destination branch has no shifts on this date.</p>;
+  if (!shifts.length) return <p className="text-small text-fg-muted">{t('The destination branch has no shifts on this date.')}</p>;
   return (
     <ul className="flex flex-col gap-3">
       {shifts.map((s) => (
@@ -21,13 +22,13 @@ function ShiftPicker({ shifts, chosen, problems, onChange, disabled }) {
             onChange={(e) => onChange(toggleShift(chosen, s, e.target.checked))}
           />
           {chosen[s.key] && (
-            <div className="flex flex-wrap gap-x-4 gap-y-2 pl-7" role="group" aria-label={`Days of ${s.name}`}>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 ps-7" role="group" aria-label={t('Days of {name}', { name: s.name })}>
               {WEEKDAYS.filter((d) => s.days.includes(d.value)).map((d) => (
                 <Checkbox key={d.value} label={d.label} checked={chosen[s.key].includes(d.value)} disabled={disabled} onChange={(e) => onChange(toggleDay(chosen, s.key, d.value, e.target.checked))} />
               ))}
             </div>
           )}
-          {problems[s.key] && <p className="pl-7 text-small text-error-fg">{problems[s.key]}</p>}
+          {problems[s.key] && <p className="ps-7 text-small text-error-fg">{problems[s.key]}</p>}
         </li>
       ))}
     </ul>
@@ -95,7 +96,7 @@ export function TransferModal({ staff, branches, onClose, onDone }) {
         setErrors(error.details);
         setStep('edit');
       }
-      if (error.status !== 401) setFormError(error.code === 'TRANSFER_SCHEDULED' ? error.message : error.details ? 'Check the highlighted fields.' : error.message);
+      if (error.status !== 401) setFormError(error.code === 'TRANSFER_SCHEDULED' ? error.message : error.details ? t('Check the highlighted fields.') : error.message);
     } finally {
       setSaving(false);
     }
@@ -108,27 +109,27 @@ export function TransferModal({ staff, branches, onClose, onDone }) {
       size="lg"
       onClose={onClose}
       loading={saving}
-      loadingLabel="Scheduling the transfer…"
-      title={`Transfer ${staff.name}`}
-      description={step === 'edit' ? 'Choose the branch, the date and the shifts at the new branch.' : 'Check the transfer, then confirm it.'}
+      loadingLabel={t('Scheduling the transfer…')}
+      title={t('Transfer {name}', { name: staff.name })}
+      description={step === 'edit' ? t('Choose the branch, the date and the shifts at the new branch.') : t('Check the transfer, then confirm it.')}
       error={formError}
       footer={
         step === 'edit' ? (
           <>
             <Button variant="outline" onClick={onClose}>
-              Cancel
+             {t('Cancel')}
             </Button>
             <Button type="submit" form="transfer-form" disabled={!options.length}>
-              Review Transfer
+             {t('Review Transfer')}
             </Button>
           </>
         ) : (
           <>
             <Button variant="outline" onClick={() => setStep('edit')} disabled={saving}>
-              Back
+             {t('Back')}
             </Button>
             <Button onClick={confirm} loading={saving}>
-              Confirm Transfer
+             {t('Confirm Transfer')}
             </Button>
           </>
         )
@@ -137,29 +138,29 @@ export function TransferModal({ staff, branches, onClose, onDone }) {
       {step === 'edit' ? (
         <form id="transfer-form" noValidate onSubmit={review} className="flex flex-col gap-5">
           <div className="rounded-md border border-border-subtle bg-muted px-4 py-3 text-small">
-            <span className="text-fg-muted">Current branch: </span>
+            <span className="text-fg-muted">{t('Current branch:')} </span>
             <span className="font-medium text-fg">
               {staff.branch.name} ({staff.branch.code})
             </span>
           </div>
           {staff.teaching?.length > 0 && (
-            <Alert variant="warning" title={`${staff.name} teaches ${staff.teaching.length} class${staff.teaching.length === 1 ? '' : 'es'}`}>
-              <p className="mb-2">A transfer does not change their teaching: they keep these assignments in every branch. Review them under Teaching if they should end.</p>
+            <Alert variant="warning" title={t('{name} teaches {length} class{v3}', { name: staff.name, length: staff.teaching.length, v3: staff.teaching.length === 1 ? '' : 'es' })}>
+              <p className="mb-2">{t('A transfer does not change their teaching: they keep these assignments in every branch. Review them under Teaching if they should end.')}</p>
               <TeachingList items={staff.teaching} />
             </Alert>
           )}
-          {!options.length && <Alert variant="warning">Your school has no other active branch to transfer to.</Alert>}
+          {!options.length && <Alert variant="warning">{t('Your school has no other active branch to transfer to.')}</Alert>}
           <Select
-            label="Destination branch"
+            label={t('Destination branch')}
             required
-            placeholder="Choose a branch"
+            placeholder={t('Choose a branch')}
             options={options}
             value={form.branchId}
             onChange={(e) => set('branchId', e.target.value)}
             error={errors.branchId}
           />
           <Input
-            label="Takes effect on"
+            label={t('Takes effect on')}
             type="date"
             required
             min={staff.earliestTransferDate}
@@ -169,13 +170,13 @@ export function TransferModal({ staff, branches, onClose, onDone }) {
             error={errors.effectiveFrom}
             hint={
               staff.timedChanges
-                ? `Today or later. Until then the staff member works at the current branch; an open check-in can still be checked out there.`
-                : `${earliestText(staff.earliestTransferDate, staff.effectiveDelayDays)} at the earliest. From 00:00 (${staff.timeZone}). Until then the staff member works at the current branch; an open check-in can still be checked out there that day.`
+                ? t('Today or later. Until then the staff member works at the current branch; an open check-in can still be checked out there.')
+                : t('{earliestText} at the earliest. From 00:00 ({timeZone}). Until then the staff member works at the current branch; an open check-in can still be checked out there that day.', { earliestText: earliestText(staff.earliestTransferDate, staff.effectiveDelayDays), timeZone: staff.timeZone })
             }
           />
           {staff.timedChanges && (
             <Input
-              label="Effective time"
+              label={t('Effective time')}
               type="time"
               required
               value={form.effectiveTime ?? ''}
@@ -186,15 +187,15 @@ export function TransferModal({ staff, branches, onClose, onDone }) {
           )}
           {form.branchId && (
             <fieldset className="flex flex-col gap-3">
-              <legend className="mb-1 text-label text-fg">Shifts at the new branch</legend>
-              {shifts.status === 'loading' && <Spinner size="sm" label="Loading the branch's shifts" />}
-              {shifts.status === 'error' && <p className="text-small text-error-fg">The branch's shifts could not be loaded. Try again.</p>}
+              <legend className="mb-1 text-label text-fg">{t('Shifts at the new branch')}</legend>
+              {shifts.status === 'loading' && <Spinner size="sm" label={t('Loading the branch\'s shifts')} />}
+              {shifts.status === 'error' && <p className="text-small text-error-fg">{t('The branch\'s shifts could not be loaded. Try again.')}</p>}
               {shifts.status === 'ready' && !shifts.schedule && (
-                <p className="text-small text-fg-muted">This branch has no schedule in effect on this date. The staff member starts with no shifts; its Manager can assign them later.</p>
+                <p className="text-small text-fg-muted">{t('This branch has no schedule in effect on this date. The staff member starts with no shifts; its Manager can assign them later.')}</p>
               )}
               {shifts.status === 'ready' && shifts.schedule && (
                 <>
-                  <p className="text-small text-fg-muted">Choose none to let the branch's Manager assign shifts later (until then the staff member cannot check in there).</p>
+                  <p className="text-small text-fg-muted">{t('Choose none to let the branch\'s Manager assign shifts later (until then the staff member cannot check in there).')}</p>
                   <ShiftPicker shifts={shifts.list} chosen={form.shifts} problems={{ ...problems, ...Object.fromEntries(Object.entries(errors).filter(([k]) => k.startsWith('shifts.'))) }} onChange={(v) => set('shifts', v)} />
                 </>
               )}
@@ -207,26 +208,25 @@ export function TransferModal({ staff, branches, onClose, onDone }) {
             <span className="font-medium text-fg">
               {staff.branch.name} ({staff.branch.code})
             </span>
-            <ArrowRight aria-label="to" className="size-4 text-fg-muted" />
+            <ArrowRight aria-label={t('to')} className="size-4 text-fg-muted rtl:-scale-x-100" />
             <span className="font-medium text-fg">
               {destination?.name} ({destination?.code})
             </span>
           </div>
           <dl className="grid grid-cols-1 gap-3 text-small sm:grid-cols-[10rem_1fr]">
-            <dt className="text-fg-muted">Staff member</dt>
+            <dt className="text-fg-muted">{t('Staff member')}</dt>
             <dd className="text-fg">
-              {staff.name} · {staff.staffId} (the Staff ID does not change)
+             {t('{name} · {staffId} (the Staff ID does not change)', { name: staff.name, staffId: staff.staffId })}
             </dd>
-            <dt className="text-fg-muted">Takes effect</dt>
+            <dt className="text-fg-muted">{t('Takes effect')}</dt>
             <dd className="text-fg">
-              {form.effectiveFrom} at {staff.timedChanges ? form.effectiveTime : '00:00'} ({staff.timeZone})
+             {t('{effectiveFrom} at', { effectiveFrom: form.effectiveFrom })} {staff.timedChanges ? form.effectiveTime : '00:00'} ({staff.timeZone})
             </dd>
-            <dt className="text-fg-muted">Shifts at the new branch</dt>
-            <dd className="text-fg">{summary.length ? summary.map((line) => <div key={line}>{line}</div>) : 'None yet (the branch’s Manager assigns them)'}</dd>
+            <dt className="text-fg-muted">{t('Shifts at the new branch')}</dt>
+            <dd className="text-fg">{summary.length ? summary.map((line) => <div key={line}>{line}</div>) : t('None yet (the branch’s Manager assigns them)')}</dd>
           </dl>
           <Alert variant="info">
-            Past attendance stays with the branch where it was recorded. Assignment changes scheduled from this date are cancelled. The staff member and the new branch’s
-            Managers are notified.
+           {t('Past attendance stays with the branch where it was recorded. Assignment changes scheduled from this date are cancelled. The staff member and the new branch’s Managers are notified.')}
           </Alert>
         </div>
       )}

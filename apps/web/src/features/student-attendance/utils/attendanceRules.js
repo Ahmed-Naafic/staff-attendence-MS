@@ -1,34 +1,35 @@
+import { t } from '../../../i18n/index.js';
 /*
  * Student attendance screen rules (the server decides; these keep the screens consistent and
  * catch mistakes before sending).
  */
 
 export const STATUS_OPTIONS = [
-  { value: 'present', label: 'Present', short: 'P' },
-  { value: 'absent', label: 'Absent', short: 'A' },
-  { value: 'late', label: 'Late', short: 'L' },
-  { value: 'excused', label: 'Excused', short: 'E' },
+  { value: 'present', label: t('Present'), short: 'P' },
+  { value: 'absent', label: t('Absent'), short: 'A' },
+  { value: 'late', label: t('Late'), short: 'L' },
+  { value: 'excused', label: t('Excused'), short: 'E' },
 ];
-export const EFFECTIVE_LABELS = { present: 'Present', absent: 'Absent', late: 'Late', excused: 'Excused', not_marked: 'Not marked', pending: 'Not marked yet' };
+export const EFFECTIVE_LABELS = { present: t('Present'), absent: t('Absent'), late: t('Late'), excused: t('Excused'), not_marked: t('Not marked'), pending: t('Not marked yet') };
 export const EFFECTIVE_VARIANTS = { present: 'success', absent: 'error', late: 'warning', excused: 'info', not_marked: 'neutral', pending: 'neutral' };
 
-export const STATE_LABELS = { upcoming: 'Not open yet', open: 'Open', overdue: 'Past due', locked: 'Closed', suspended: 'Branch suspended' };
+export const STATE_LABELS = { upcoming: t('Not open yet'), open: t('Open'), overdue: t('Past due'), locked: t('Closed'), suspended: t('Branch suspended') };
 export const HALF_OPTIONS = [
-  { value: '', label: 'Whole day' },
-  { value: 'before_break', label: 'Before the break' },
-  { value: 'after_break', label: 'After the break' },
+  { value: '', label: t('Whole day') },
+  { value: 'before_break', label: t('Before the break') },
+  { value: 'after_break', label: t('After the break') },
 ];
 
 /** Badge for a session cell of the day overview. */
 export function sessionBadge(half) {
   const { state, session } = half;
   if (state === 'suspended') return { variant: 'neutral', label: STATE_LABELS.suspended };
-  if (session?.complete) return { variant: 'success', label: 'Complete' };
-  if (session) return { variant: state === 'open' ? 'info' : 'warning', label: `${session.counts.notMarked} not marked` };
+  if (session?.complete) return { variant: 'success', label: t('Complete') };
+  if (session) return { variant: state === 'open' ? 'info' : 'warning', label: t('{notMarked} not marked', { notMarked: session.counts.notMarked }) };
   if (state === 'upcoming') return { variant: 'neutral', label: STATE_LABELS.upcoming };
-  if (state === 'open') return { variant: 'info', label: 'Not taken yet' };
-  if (state === 'overdue') return { variant: 'warning', label: 'Missing' };
-  return { variant: 'error', label: 'Missed' };
+  if (state === 'open') return { variant: 'info', label: t('Not taken yet') };
+  if (state === 'overdue') return { variant: 'warning', label: t('Missing') };
+  return { variant: 'error', label: t('Missed') };
 }
 
 /** `draft`: { studentId: { status, reason, note } } over `students` (from the server). The marks to send: only real changes. */
@@ -53,8 +54,8 @@ export function markProblems(students, draft, { reasonRequiredForChanges }) {
     const d = draft[s.student.id];
     if (!d?.status) continue;
     const reason = (d.reason ?? '').trim();
-    if (d.status === 'excused' && !reason) problems[s.student.id] = 'Give the reason for the excuse.';
-    else if (reasonRequiredForChanges && s.status && d.status !== s.status && !reason) problems[s.student.id] = 'Give the reason for changing this mark.';
+    if (d.status === 'excused' && !reason) problems[s.student.id] = t('Give the reason for the excuse.');
+    else if (reasonRequiredForChanges && s.status && d.status !== s.status && !reason) problems[s.student.id] = t('Give the reason for changing this mark.');
   }
   return problems;
 }
@@ -76,7 +77,7 @@ export const draftFrom = (students) => Object.fromEntries(students.map((s) => [s
 export function countsText(counts) {
   const parts = [];
   for (const [key, label] of [['present', 'present'], ['late', 'late'], ['absent', 'absent'], ['excused', 'excused'], ['notMarked', 'not marked']]) if (counts[key]) parts.push(`${counts[key]} ${label}`);
-  return parts.join(' · ') || 'No students';
+  return parts.join(' · ') || t('No students');
 }
 
 /** Settings form: values that differ from what is stored at this level → the request body. */

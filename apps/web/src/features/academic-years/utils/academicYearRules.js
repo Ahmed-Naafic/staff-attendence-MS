@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 // Academic year rules in the web app (immediate feedback; the API checks again).
 // Rules: docs/business-rules.md → Academic years.
 
@@ -17,13 +18,13 @@ export const cleanName = (name) => (name ?? '').trim().replace(/\s+/g, ' ');
 export function validateAcademicYear({ name, startDate, endDate }) {
   const problems = {};
   const cleaned = cleanName(name);
-  if (!cleaned) problems.name = 'Name is required, e.g. 2026/2027.';
-  else if (cleaned.length > NAME_MAX) problems.name = `Name must be at most ${NAME_MAX} characters.`;
-  if (!isDay(startDate)) problems.startDate = 'Choose the start date.';
-  if (!isDay(endDate)) problems.endDate = 'Choose the end date.';
+  if (!cleaned) problems.name = t('Name is required, e.g. 2026/2027.');
+  else if (cleaned.length > NAME_MAX) problems.name = t('Name must be at most {NAME_MAX} characters.', { NAME_MAX });
+  if (!isDay(startDate)) problems.startDate = t('Choose the start date.');
+  if (!isDay(endDate)) problems.endDate = t('Choose the end date.');
   if (!problems.startDate && !problems.endDate) {
-    if (endDate <= startDate) problems.endDate = 'End date must be after the start date.';
-    else if (daysBetween(startDate, endDate) > MAX_DAYS) problems.endDate = `An academic year can last at most ${MAX_DAYS} days.`;
+    if (endDate <= startDate) problems.endDate = t('End date must be after the start date.');
+    else if (daysBetween(startDate, endDate) > MAX_DAYS) problems.endDate = t('An academic year can last at most {MAX_DAYS} days.', { MAX_DAYS });
   }
   return problems;
 }

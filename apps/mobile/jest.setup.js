@@ -37,6 +37,7 @@ global.__secureStore = secure;
 jest.mock('expo-secure-store', () => ({
   WHEN_UNLOCKED_THIS_DEVICE_ONLY: 6,
   getItemAsync: jest.fn(async (key) => (global.__secureStore.has(key) ? global.__secureStore.get(key) : null)),
+  getItem: jest.fn((key) => (global.__secureStore?.has(key) ? global.__secureStore.get(key) : null)),
   setItemAsync: jest.fn(async (key, value) => void global.__secureStore.set(key, value)),
   deleteItemAsync: jest.fn(async (key) => void global.__secureStore.delete(key)),
 }));

@@ -14,6 +14,9 @@ import { AuditLogsPage } from '../../features/audit-logs';
 import { BranchesPage } from '../../features/branches';
 import { RequireSession, safeNext, useSession } from '../../features/auth';
 import { LandingPage } from '../../features/landing';
+import HandoffPage from '../../features/auth/HandoffPage.jsx';
+import { SchoolSignInPage } from '../../features/auth/SchoolSignInPage.jsx';
+import { useBranding } from '../../features/branding';
 import { DashboardPage, SchoolDashboardPage } from '../../features/dashboard';
 import { ManagersPage } from '../../features/managers';
 import { MyBranchPage } from '../../features/my-branch';
@@ -31,7 +34,8 @@ import { SchoolsPage } from '../../features/schools';
 import { getRoleProfile } from '../config/navigation.js';
 import RoleLayout from '../layouts/RoleLayout.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
-
+
+import { t } from '../../i18n/index.js';
 // /staff: the Manager manages their branch's staff; the Owner sees the school's staff and transfers them.
 function StaffRoute() {
   const { user } = useSession();
@@ -55,12 +59,16 @@ function RoleHome() {
 // Signed in: "next" or the role's start page (through RequireSession, which handles a temporary password).
 function PublicHome({ signIn = false }) {
   const { status } = useSession();
+  const { school, loaded } = useBranding();
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
-  if (status === 'checking') return <div className="min-h-dvh bg-page" />;
+  if ((status === 'checking' || status === 'moving')) return <div className="min-h-dvh bg-page" />;
   if (status === 'signed-in') {
     return <RequireSession>{next ? <Navigate to={next} replace /> : <RoleHome />}</RequireSession>;
   }
+  if (!loaded) return <div className="min-h-dvh bg-page" />;
+  // A school's own address shows the school's sign-in page; the central address EduTrack's landing page.
+  if (school) return <SchoolSignInPage next={next} />;
   return (
     <Suspense fallback={<div className="min-h-dvh bg-page" />}>
       <LandingPage signIn={signIn} next={next} />
@@ -80,6 +88,8 @@ const routes = [
   // Public: the landing page ("/" signed out; "/login" with its Sign In dialog open). Everything else requires a session.
   { path: '/', element: <PublicHome /> },
   { path: '/login', element: <PublicHome signIn /> },
+  // The end of a one-time sign-in hand-off from another EduTrack address (docs/branding/domains.md).
+  { path: '/auth/continue', element: <HandoffPage /> },
   {
     // The signed-in application (no path of its own: its pages keep their URLs).
     element: (
@@ -89,119 +99,121 @@ const routes = [
     ),
     children: [
       // SUPER_ADMIN — platform scope
-      { path: 'dashboard', element: <DashboardRoute />, handle: { title: 'Dashboard', roles: ['SUPER_ADMIN', 'OWNER', 'MANAGER'] } },
+      { path: 'dashboard', element: <DashboardRoute />, handle: { title: t('Dashboard'), roles: ['SUPER_ADMIN', 'OWNER', 'MANAGER'] } },
       {
         path: 'schools',
         element: <SchoolsPage />,
-        handle: { title: 'Schools', roles: SUPER_ADMIN },
+        handle: { title: t('Schools'), roles: SUPER_ADMIN },
         // /schools/:schoolId opens the details panel over the list (the page stays mounted).
         // The panel itself is rendered by SchoolsPage, so the child route renders nothing.
         children: [{ path: ':schoolId', element: <></> }],
       },
+      // Platform → Schools → school → Branding (docs/branding/).
+      { path: 'schools/:schoolId/branding', lazy: async () => ({ Component: (await import('../../features/school-branding/pages/SchoolBrandingPage.jsx')).default }), handle: { title: t('School branding'), roles: SUPER_ADMIN } },
       {
         path: 'school-owners',
         element: <SchoolOwnersPage />,
-        handle: { title: 'School Owners', roles: SUPER_ADMIN },
+        handle: { title: t('School Owners'), roles: SUPER_ADMIN },
         // /school-owners/:ownerId opens the details panel over the list (rendered by the page).
         children: [{ path: ':ownerId', element: <></> }],
       },
-      { path: 'platform-reports', element: <PlatformReportsPage />, handle: { title: 'Platform Reports', roles: SUPER_ADMIN } },
+      { path: 'platform-reports', element: <PlatformReportsPage />, handle: { title: t('Platform Reports'), roles: SUPER_ADMIN } },
       {
         path: 'audit-logs',
         element: <AuditLogsPage />,
-        handle: { title: 'Audit Logs', roles: SUPER_ADMIN },
+        handle: { title: t('Audit Logs'), roles: SUPER_ADMIN },
         // /audit-logs/:logId opens the event's details panel over the list (rendered by the page).
         children: [{ path: ':logId', element: <></> }],
       },
-      { path: 'platform-settings', element: <PlatformSettingsPage />, handle: { title: 'Platform Settings', roles: SUPER_ADMIN } },
-      { path: 'announcements', element: <AnnouncementsPage />, handle: { title: 'Announcements', roles: SUPER_ADMIN } },
+      { path: 'platform-settings', element: <PlatformSettingsPage />, handle: { title: t('Platform Settings'), roles: SUPER_ADMIN } },
+      { path: 'announcements', element: <AnnouncementsPage />, handle: { title: t('Announcements'), roles: SUPER_ADMIN } },
 
       // OWNER — school scope
       {
         path: 'branches',
         element: <BranchesPage />,
-        handle: { title: 'Branches', roles: OWNER },
+        handle: { title: t('Branches'), roles: OWNER },
         // /branches/:branchId opens the branch details panel over the list (rendered by the page).
         children: [{ path: ':branchId', element: <></> }],
       },
       {
         path: 'managers',
         element: <ManagersPage />,
-        handle: { title: 'Managers', roles: OWNER },
+        handle: { title: t('Managers'), roles: OWNER },
         // /managers/:managerId opens the Manager details panel over the list (rendered by the page).
         children: [{ path: ':managerId', element: <></> }],
       },
 
       // MANAGER — branch scope
-      { path: 'my-branch', element: <MyBranchPage />, handle: { title: 'My Branch', roles: MANAGER } },
-      { path: 'schedule', element: <SchedulePage />, handle: { title: 'Schedule', roles: MANAGER } },
+      { path: 'my-branch', element: <MyBranchPage />, handle: { title: t('My Branch'), roles: MANAGER } },
+      { path: 'schedule', element: <SchedulePage />, handle: { title: t('Schedule'), roles: MANAGER } },
       {
         path: 'staff',
         element: <StaffRoute />,
-        handle: { title: 'Staff', roles: OWNER_OR_MANAGER },
+        handle: { title: t('Staff'), roles: OWNER_OR_MANAGER },
         // /staff/:staffId opens the staff details panel over the list (rendered by the Manager's page).
         children: [{ path: ':staffId', element: <></> }],
       },
 
       // OWNER and MANAGER — academic years (school level: the Owner manages them, Managers read them; enforced by the API)
-      { path: 'academic-years', element: <AcademicYearsPage />, handle: { title: 'Academic Years', roles: OWNER_OR_MANAGER } },
-      { path: 'academic-calendar', element: <AcademicCalendarPage />, handle: { title: 'Academic Calendar', roles: OWNER_OR_MANAGER } },
-      { path: 'subjects', element: <SubjectsPage />, handle: { title: 'Subjects', roles: OWNER_OR_MANAGER } },
-      { path: 'teaching', element: <TeachingPage />, handle: { title: 'Teaching', roles: OWNER_OR_MANAGER } },
-      { path: 'bell-schedules', element: <BellSchedulesPage />, handle: { title: 'Bell Schedules', roles: OWNER_OR_MANAGER } },
-      { path: 'timetables', element: <TimetablesPage />, handle: { title: 'Timetables', roles: OWNER_OR_MANAGER } },
+      { path: 'academic-years', element: <AcademicYearsPage />, handle: { title: t('Academic Years'), roles: OWNER_OR_MANAGER } },
+      { path: 'academic-calendar', element: <AcademicCalendarPage />, handle: { title: t('Academic Calendar'), roles: OWNER_OR_MANAGER } },
+      { path: 'subjects', element: <SubjectsPage />, handle: { title: t('Subjects'), roles: OWNER_OR_MANAGER } },
+      { path: 'teaching', element: <TeachingPage />, handle: { title: t('Teaching'), roles: OWNER_OR_MANAGER } },
+      { path: 'bell-schedules', element: <BellSchedulesPage />, handle: { title: t('Bell Schedules'), roles: OWNER_OR_MANAGER } },
+      { path: 'timetables', element: <TimetablesPage />, handle: { title: t('Timetables'), roles: OWNER_OR_MANAGER } },
       // School Schedule → Timetable: every page needed to build a timetable, as steps in tabs.
-      { path: 'timetable', element: <Navigate to="/timetable/year" replace />, handle: { title: 'Timetable', roles: OWNER_OR_MANAGER } },
-      { path: 'timetable/:step', element: <TimetableStepsPage />, handle: { title: 'Timetable', roles: OWNER_OR_MANAGER } },
-      { path: 'timetable-builder', element: <TimetableBuilderPage />, handle: { title: 'Timetable Builder', roles: OWNER_OR_MANAGER } },
-      { path: 'timetable-views', element: <TimetableViewsPage />, handle: { title: 'Timetable Views', roles: OWNER_OR_MANAGER } },
+      { path: 'timetable', element: <Navigate to="/timetable/year" replace />, handle: { title: t('Timetable'), roles: OWNER_OR_MANAGER } },
+      { path: 'timetable/:step', element: <TimetableStepsPage />, handle: { title: t('Timetable'), roles: OWNER_OR_MANAGER } },
+      { path: 'timetable-builder', element: <TimetableBuilderPage />, handle: { title: t('Timetable Builder'), roles: OWNER_OR_MANAGER } },
+      { path: 'timetable-views', element: <TimetableViewsPage />, handle: { title: t('Timetable Views'), roles: OWNER_OR_MANAGER } },
       // OWNER and MANAGER — Examinations (switched on per school by the Super Admin; the pages say when it is off)
-      { path: 'examinations', element: <ExamOverviewPage />, handle: { title: 'Examinations', roles: OWNER_OR_MANAGER } },
-      { path: 'examinations/list', element: <ExaminationsListPage />, handle: { title: 'Examinations', roles: OWNER_OR_MANAGER } },
-      { path: 'examinations/list/:examId', element: <ExaminationDetailPage />, handle: { title: 'Examination', roles: OWNER_OR_MANAGER } },
-      { path: 'examinations/setup', element: <ExamSetupPage />, handle: { title: 'Types & Periods', roles: OWNER_OR_MANAGER } },
-      { path: 'examinations/rooms', element: <ExamRoomsPage />, handle: { title: 'Examination Rooms', roles: OWNER_OR_MANAGER } },
-      { path: 'examinations/timetable', element: <ExamTimetablePage />, handle: { title: 'Timetable & Allocation', roles: OWNER_OR_MANAGER } },
-      { path: 'examinations/marks', element: <ExamMarksPage />, handle: { title: 'Marks Entry', roles: OWNER_OR_MANAGER } },
-      { path: 'examinations/results', element: <ExamResultsPage />, handle: { title: 'Results & Report Cards', roles: OWNER_OR_MANAGER } },
-      { path: 'examinations/analytics', element: <ExamAnalyticsPage />, handle: { title: 'Examination Analytics', roles: OWNER_OR_MANAGER } },
-      { path: 'examinations/settings', element: <ExamSettingsPage />, handle: { title: 'Examination Settings', roles: OWNER_OR_MANAGER } },
+      { path: 'examinations', element: <ExamOverviewPage />, handle: { title: t('Examinations'), roles: OWNER_OR_MANAGER } },
+      { path: 'examinations/list', element: <ExaminationsListPage />, handle: { title: t('Examinations'), roles: OWNER_OR_MANAGER } },
+      { path: 'examinations/list/:examId', element: <ExaminationDetailPage />, handle: { title: t('Examination'), roles: OWNER_OR_MANAGER } },
+      { path: 'examinations/setup', element: <ExamSetupPage />, handle: { title: t('Types & Periods'), roles: OWNER_OR_MANAGER } },
+      { path: 'examinations/rooms', element: <ExamRoomsPage />, handle: { title: t('Examination Rooms'), roles: OWNER_OR_MANAGER } },
+      { path: 'examinations/timetable', element: <ExamTimetablePage />, handle: { title: t('Timetable & Allocation'), roles: OWNER_OR_MANAGER } },
+      { path: 'examinations/marks', element: <ExamMarksPage />, handle: { title: t('Marks Entry'), roles: OWNER_OR_MANAGER } },
+      { path: 'examinations/results', element: <ExamResultsPage />, handle: { title: t('Results & Report Cards'), roles: OWNER_OR_MANAGER } },
+      { path: 'examinations/analytics', element: <ExamAnalyticsPage />, handle: { title: t('Examination Analytics'), roles: OWNER_OR_MANAGER } },
+      { path: 'examinations/settings', element: <ExamSettingsPage />, handle: { title: t('Examination Settings'), roles: OWNER_OR_MANAGER } },
       // OWNER and MANAGER — classes (Owner manages; Managers read) and sections (Owner: any branch; Manager: own branch)
-      { path: 'classes', element: <ClassesPage />, handle: { title: 'Class Management', roles: OWNER_OR_MANAGER } },
-      { path: 'classes/:classId', element: <ClassDetailsPage />, handle: { title: 'Class', roles: OWNER_OR_MANAGER } },
+      { path: 'classes', element: <ClassesPage />, handle: { title: t('Class Management'), roles: OWNER_OR_MANAGER } },
+      { path: 'classes/:classId', element: <ClassDetailsPage />, handle: { title: t('Class'), roles: OWNER_OR_MANAGER } },
       // OWNER and MANAGER — students (Owner: every branch; Manager: own branch, enrollment) and promotions (Manager prepares; Owner reads)
-      { path: 'students', element: <StudentsPage />, handle: { title: 'Students', roles: OWNER_OR_MANAGER } },
-      { path: 'students/:studentId', element: <StudentProfilePage />, handle: { title: 'Student', roles: OWNER_OR_MANAGER } },
-      { path: 'promotions', element: <PromotionsPage />, handle: { title: 'Promotion', roles: OWNER_OR_MANAGER } },
-      { path: 'promotions/:batchId', element: <PromotionPage />, handle: { title: 'Promotion', roles: OWNER_OR_MANAGER } },
+      { path: 'students', element: <StudentsPage />, handle: { title: t('Students'), roles: OWNER_OR_MANAGER } },
+      { path: 'students/:studentId', element: <StudentProfilePage />, handle: { title: t('Student'), roles: OWNER_OR_MANAGER } },
+      { path: 'promotions', element: <PromotionsPage />, handle: { title: t('Promotion'), roles: OWNER_OR_MANAGER } },
+      { path: 'promotions/:batchId', element: <PromotionPage />, handle: { title: t('Promotion'), roles: OWNER_OR_MANAGER } },
       // OWNER and MANAGER — attendance reports (read only; each role sees its own scope, decided by the API)
-      { path: 'attendance', element: <AttendanceReportsPage />, handle: { title: 'Staff Attendance', roles: OWNER_OR_MANAGER } },
-      { path: 'student-attendance', element: <StudentAttendancePage />, handle: { title: 'Student Attendance', roles: OWNER_OR_MANAGER } },
-      { path: 'student-attendance/reports', element: <StudentAttendanceReportsPage />, handle: { title: 'Student Attendance Reports', roles: OWNER_OR_MANAGER } },
-      { path: 'student-attendance/completion', element: <AttendanceCompletionPage />, handle: { title: 'Attendance Completion', roles: OWNER_OR_MANAGER } },
-      { path: 'student-attendance/settings', element: <AttendanceSettingsPage />, handle: { title: 'Attendance Settings', roles: OWNER_OR_MANAGER } },
-      { path: 'student-attendance/sessions/:sessionId', element: <AttendanceSessionPage />, handle: { title: 'Student Attendance', roles: OWNER_OR_MANAGER } },
-      { path: 'student-excuses', element: <StudentExcusesPage />, handle: { title: 'Student Excuses', roles: OWNER_OR_MANAGER } },
+      { path: 'attendance', element: <AttendanceReportsPage />, handle: { title: t('Staff Attendance'), roles: OWNER_OR_MANAGER } },
+      { path: 'student-attendance', element: <StudentAttendancePage />, handle: { title: t('Student Attendance'), roles: OWNER_OR_MANAGER } },
+      { path: 'student-attendance/reports', element: <StudentAttendanceReportsPage />, handle: { title: t('Student Attendance Reports'), roles: OWNER_OR_MANAGER } },
+      { path: 'student-attendance/completion', element: <AttendanceCompletionPage />, handle: { title: t('Attendance Completion'), roles: OWNER_OR_MANAGER } },
+      { path: 'student-attendance/settings', element: <AttendanceSettingsPage />, handle: { title: t('Attendance Settings'), roles: OWNER_OR_MANAGER } },
+      { path: 'student-attendance/sessions/:sessionId', element: <AttendanceSessionPage />, handle: { title: t('Student Attendance'), roles: OWNER_OR_MANAGER } },
+      { path: 'student-excuses', element: <StudentExcusesPage />, handle: { title: t('Student Excuses'), roles: OWNER_OR_MANAGER } },
       // OWNER and MANAGER — phones of the mobile app (the API decides the scope)
-      { path: 'staff-devices', element: <StaffDevicesPage />, handle: { title: 'Staff Devices', roles: OWNER_OR_MANAGER } },
+      { path: 'staff-devices', element: <StaffDevicesPage />, handle: { title: t('Staff Devices'), roles: OWNER_OR_MANAGER } },
       // OWNER and MANAGER — notification centre (each sees only their own notifications, decided by the API)
-      { path: 'notifications', element: <NotificationsPage />, handle: { title: 'Notifications', roles: FEE_ROLES } },
+      { path: 'notifications', element: <NotificationsPage />, handle: { title: t('Notifications'), roles: FEE_ROLES } },
 
       // Fee Management (OWNER, MANAGER, ACCOUNTANT)
-      { path: 'fees', element: <FeeOverviewPage />, handle: { title: 'Fee Management', roles: FEE_ROLES } },
-      { path: 'fees/structures', element: <FeeStructuresPage />, handle: { title: 'Fee Structures', roles: FEE_ROLES } },
-      { path: 'fees/students', element: <StudentFeesPage />, handle: { title: 'Student Fees', roles: FEE_ROLES } },
-      { path: 'fees/students/:studentId', element: <StudentFeeAccountPage />, handle: { title: 'Student Fees', roles: FEE_ROLES } },
-      { path: 'fees/invoices', element: <InvoicesPage />, handle: { title: 'Invoices', roles: FEE_ROLES } },
-      { path: 'fees/payments', element: <PaymentsPage />, handle: { title: 'Payments', roles: FEE_ROLES } },
-      { path: 'fees/discounts', element: <DiscountsPage />, handle: { title: 'Discounts & Scholarships', roles: FEE_ROLES } },
-      { path: 'fees/clearance', element: <FeeClearancePage />, handle: { title: 'Fee Clearance', roles: FEE_ROLES } },
-      { path: 'fees/clearance/:studentId', element: <StudentClearancePage />, handle: { title: 'Fee Clearance', roles: FEE_ROLES } },
-      { path: 'fees/cash-closing', element: <CashClosingPage />, handle: { title: 'Cash Closing', roles: FEE_ROLES } },
-      { path: 'fees/reports', element: <FeeReportsPage />, handle: { title: 'Fee Reports', roles: FEE_ROLES } },
-      { path: 'fees/settings', element: <FeeSettingsPage />, handle: { title: 'Fee Settings', roles: FEE_ROLES } },
+      { path: 'fees', element: <FeeOverviewPage />, handle: { title: t('Fee Management'), roles: FEE_ROLES } },
+      { path: 'fees/structures', element: <FeeStructuresPage />, handle: { title: t('Fee Structures'), roles: FEE_ROLES } },
+      { path: 'fees/students', element: <StudentFeesPage />, handle: { title: t('Student Fees'), roles: FEE_ROLES } },
+      { path: 'fees/students/:studentId', element: <StudentFeeAccountPage />, handle: { title: t('Student Fees'), roles: FEE_ROLES } },
+      { path: 'fees/invoices', element: <InvoicesPage />, handle: { title: t('Invoices'), roles: FEE_ROLES } },
+      { path: 'fees/payments', element: <PaymentsPage />, handle: { title: t('Payments'), roles: FEE_ROLES } },
+      { path: 'fees/discounts', element: <DiscountsPage />, handle: { title: t('Discounts & Scholarships'), roles: FEE_ROLES } },
+      { path: 'fees/clearance', element: <FeeClearancePage />, handle: { title: t('Fee Clearance'), roles: FEE_ROLES } },
+      { path: 'fees/clearance/:studentId', element: <StudentClearancePage />, handle: { title: t('Fee Clearance'), roles: FEE_ROLES } },
+      { path: 'fees/cash-closing', element: <CashClosingPage />, handle: { title: t('Cash Closing'), roles: FEE_ROLES } },
+      { path: 'fees/reports', element: <FeeReportsPage />, handle: { title: t('Fee Reports'), roles: FEE_ROLES } },
+      { path: 'fees/settings', element: <FeeSettingsPage />, handle: { title: t('Fee Settings'), roles: FEE_ROLES } },
 
-      { path: '*', element: <NotFoundPage />, handle: { title: 'Page not found' } },
+      { path: '*', element: <NotFoundPage />, handle: { title: t('Page not found') } },
     ],
   },
 ];

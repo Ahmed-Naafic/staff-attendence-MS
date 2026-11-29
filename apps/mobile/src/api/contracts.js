@@ -4,7 +4,8 @@
  * reported as an invalid response instead of failing later on a missing field.
  */
 import { ApiError } from './client';
-
+
+import { t } from '../i18n/index.js';
 const isString = (v) => typeof v === 'string';
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -13,7 +14,7 @@ const isDay = (v) => isString(v) && /^\d{4}-\d{2}-\d{2}$/.test(v);
 const isInstant = (v) => isString(v) && !Number.isNaN(Date.parse(v));
 
 function check(ok, what) {
-  if (!ok) throw new ApiError({ kind: 'invalid_response', message: `The server sent an unexpected answer (${what}).` });
+  if (!ok) throw new ApiError({ kind: 'invalid_response', message: t('The server sent an unexpected answer ({what}).', { what }) });
 }
 
 export function checkUser(user) {

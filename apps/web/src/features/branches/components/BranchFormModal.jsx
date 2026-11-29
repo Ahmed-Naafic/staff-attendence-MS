@@ -6,6 +6,7 @@ import { useCurrentPosition } from '../hooks/useCurrentPosition.js';
 import { cleanBranchValues, positionProblem, validateBranch } from '../utils/branchRules.js';
 import { LocationCapture } from './LocationCapture.jsx';
 
+import { t } from '../../../i18n/index.js';
 const FIELDS = ['name', 'address', 'city', 'phone'];
 const EMPTY = { name: '', address: '', city: '', phone: '' };
 const fromBranch = (branch) => ({ name: branch.name, address: branch.address, city: branch.city, phone: branch.phone });
@@ -63,7 +64,7 @@ export function BranchFormModal({ mode, branch, open, onClose, onSaved, cities =
     const cleaned = cleanBranchValues(values, FIELDS);
     const problems = validateBranch(cleaned, FIELDS);
     if (isCreate) {
-      const locationProblem = positionProblem(position.position) ?? (confirmed ? null : 'Confirm that this is the branch location.');
+      const locationProblem = positionProblem(position.position) ?? (confirmed ? null : t('Confirm that this is the branch location.'));
       if (locationProblem) problems.location = locationProblem;
     }
     setErrors(problems);
@@ -86,9 +87,9 @@ export function BranchFormModal({ mode, branch, open, onClose, onSaved, cities =
         const details = Object.fromEntries(Object.entries(error.details).map(([key, message]) => [key.startsWith('location') ? 'location' : key, message]));
         setErrors(details);
         focusFirst(details);
-      } else if (error.status === 404) setFormError('This branch no longer exists.');
+      } else if (error.status === 404) setFormError(t('This branch no longer exists.'));
       else if (error.code === 'SCHOOL_SUSPENDED') setFormError(error.message);
-      else setFormError(error.status === 0 ? error.message : 'The branch could not be saved. Try again.');
+      else setFormError(error.status === 0 ? error.message : t('The branch could not be saved. Try again.'));
     }
   }
 
@@ -99,32 +100,32 @@ export function BranchFormModal({ mode, branch, open, onClose, onSaved, cities =
       open={open}
       onClose={onClose}
       size="lg"
-      title={isCreate ? 'Add Branch' : 'Edit Branch'}
-      description={isCreate ? 'The branch is active once it is added. Its code is generated automatically.' : `Branch code ${branch?.code ?? ''} cannot be changed.`}
+      title={isCreate ? t('Add Branch') : t('Edit Branch')}
+      description={isCreate ? t('The branch is active once it is added. Its code is generated automatically.') : t('Branch code {v1} cannot be changed.', { v1: branch?.code ?? '' })}
       loading={saving}
-      loadingLabel={isCreate ? 'Adding…' : 'Saving…'}
+      loadingLabel={isCreate ? t('Adding…') : t('Saving…')}
       error={formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={saving}>
-            {isCreate ? 'Add Branch' : 'Save Changes'}
+            {isCreate ? t('Add Branch') : t('Save Changes')}
           </Button>
         </>
       }
     >
       <form id={formId} onSubmit={submit} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Input label="Branch name" required autoComplete="off" hint="Unique in your school, whatever the capitalization." {...field('name')} fieldClassName="sm:col-span-2" />
-        <Input label="Address" required autoComplete="off" {...field('address')} fieldClassName="sm:col-span-2" />
-        <Input label="City" required autoComplete="off" list={citiesId} {...field('city')} />
+        <Input label={t('Branch name')} required autoComplete="off" hint={t('Unique in your school, whatever the capitalization.')} {...field('name')} fieldClassName="sm:col-span-2" />
+        <Input label={t('Address')} required autoComplete="off" {...field('address')} fieldClassName="sm:col-span-2" />
+        <Input label={t('City')} required autoComplete="off" list={citiesId} {...field('city')} />
         <datalist id={citiesId}>
           {cities.map((city) => (
             <option key={city} value={city} />
           ))}
         </datalist>
-        <Input label="Phone" type="tel" autoComplete="off" placeholder="+252 61 2345678" hint="Optional." {...field('phone')} />
+        <Input label={t('Phone')} type="tel" autoComplete="off" placeholder="+252 61 2345678" hint={t('Optional.')} {...field('phone')} />
         {isCreate && (
           <div className="sm:col-span-2">
             <LocationCapture id={`${formId}-location`} capture={position} confirmed={confirmed} onConfirmedChange={setConfirmed} error={errors.location} disabled={saving} />

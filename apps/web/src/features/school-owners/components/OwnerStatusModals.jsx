@@ -4,10 +4,11 @@ import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { reactivateOwner, suspendOwner } from '../data/ownerActions.js';
 import { validateOwnerReason } from '../utils/ownerValidation.js';
 
+import { t } from '../../../i18n/index.js';
 const failure = (error, verb) =>
   error.code === 'INVALID_STATUS' || error.status === 404 || error.status === 0
     ? error.message
-    : `The school owner could not be ${verb}. Try again.`;
+    : t('The school owner could not be {verb}. Try again.', { verb });
 
 /** Confirm suspension: the reason is required. ACTIVE → SUSPENDED; the school is not changed. */
 export function SuspendOwnerModal({ owner, open, onClose, onDone }) {
@@ -56,35 +57,35 @@ export function SuspendOwnerModal({ owner, open, onClose, onDone }) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Suspend Owner"
+      title={t('Suspend Owner')}
       description={owner?.name}
       loading={saving}
-      loadingLabel="Suspending…"
+      loadingLabel={t('Suspending…')}
       error={formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} variant="danger" loading={saving}>
-            Suspend Owner
+            {t('Suspend Owner')}
           </Button>
         </>
       }
     >
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
         <p className="rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-small text-warning-fg">
-          <strong>{owner?.name}</strong> will be signed out and cannot sign in while suspended. The account is kept
+          <strong>{owner?.name}</strong> {t('will be signed out and cannot sign in while suspended. The account is kept')}
           {owner?.school ? (
             <>
-              , and <strong>{owner.school.name}</strong> is not changed
+              {t(', and')} <strong>{owner.school.name}</strong> {t('is not changed')}
             </>
           ) : null}
-          . You can reactivate the owner later.
+          {t('. You can reactivate the owner later.')}
         </p>
         <Textarea
           id={`${formId}-reason`}
-          label="Reason for suspension"
+          label={t('Reason for suspension')}
           required
           rows={3}
           value={reason}
@@ -93,7 +94,7 @@ export function SuspendOwnerModal({ owner, open, onClose, onDone }) {
             if (error) setError('');
           }}
           error={error}
-          hint="Recorded with the account and in the audit log."
+          hint={t('Recorded with the account and in the audit log.')}
         />
       </form>
     </Modal>
@@ -135,26 +136,26 @@ export function ReactivateOwnerModal({ owner, open, onClose, onDone }) {
       open={open}
       onClose={onClose}
       size="sm"
-      title="Reactivate Owner"
+      title={t('Reactivate Owner')}
       description={owner?.name}
       loading={saving}
-      loadingLabel="Reactivating…"
+      loadingLabel={t('Reactivating…')}
       error={error}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button variant="secondary" onClick={confirm} loading={saving}>
-            Reactivate Owner
+            {t('Reactivate Owner')}
           </Button>
         </>
       }
     >
       <p className="text-body text-fg-secondary">
-        <strong className="text-fg">{owner?.name}</strong> will become active and can sign in again.
+        <strong className="text-fg">{owner?.name}</strong> {t('will become active and can sign in again.')}
       </p>
-      {owner?.suspensionReason && <p className="mt-3 text-small text-fg-muted">Suspended because: {owner.suspensionReason}</p>}
+      {owner?.suspensionReason && <p className="mt-3 text-small text-fg-muted">{t('Suspended because:')} {owner.suspensionReason}</p>}
     </Modal>
   );
 }

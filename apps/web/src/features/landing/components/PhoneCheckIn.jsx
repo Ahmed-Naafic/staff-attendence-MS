@@ -1,6 +1,7 @@
 import { Check, Smartphone } from 'lucide-react';
 import { EduTrackMark, FingerprintArt } from './LandingArt.jsx';
-
+
+import { t } from '../../../i18n/index.js';
 /**
  * Promotional illustration of a teacher checking in with the EduTrack mobile app: a phone in 3D with a
  * gold orbit, a scanning fingerprint and the success message. Only a picture: no biometric feature is
@@ -15,11 +16,11 @@ export function PhoneCheckIn() {
           <div className="lp-phone__screen">
             <div className="lp-phone__brand">
               <EduTrackMark />
-              EduTrack
+             {t('EduTrack')}
             </div>
             <div className="lp-phone__label">
               <Smartphone />
-              Teacher Check-In
+             {t('Teacher Check-In')}
             </div>
             <div className="lp-finger">
               <FingerprintArt />
@@ -30,9 +31,9 @@ export function PhoneCheckIn() {
                 <Check />
               </i>
               <span>
-                Check-In
+               {t('Check-In')}
                 <br />
-                Successful!
+               {t('Successful!')}
               </span>
             </div>
             <span className="lp-phone__home" />
@@ -40,7 +41,7 @@ export function PhoneCheckIn() {
         </div>
         <span className="lp-orbit lp-orbit--front" />
       </div>
-      <figcaption className="lp-illustration-note">Staff check in from the EduTrack mobile app (illustration).</figcaption>
+      <figcaption className="lp-illustration-note">{t('Staff check in from the EduTrack mobile app (illustration).')}</figcaption>
     </figure>
   );
 }

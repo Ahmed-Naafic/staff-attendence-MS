@@ -4,18 +4,19 @@
 // exact instants.
 import { platformDayStart, platformMidnight } from '../../../lib/format.js';
 
+import { t } from '../../../i18n/index.js';
 export const PAGE_SIZES = [10, 25, 50];
 export const DEFAULT_PAGE_SIZE = PAGE_SIZES[0];
 
 const DAY = 24 * 60 * 60 * 1000;
 
 export const dateRanges = [
-  { value: '', label: 'Any date' },
-  { value: 'today', label: 'Today' },
-  { value: '7d', label: 'Last 7 days', days: 7 },
-  { value: '30d', label: 'Last 30 days', days: 30 },
-  { value: '90d', label: 'Last 90 days', days: 90 },
-  { value: 'custom', label: 'Custom range…' },
+  { value: '', label: t('Any date') },
+  { value: 'today', label: t('Today') },
+  { value: '7d', label: t('Last 7 days'), days: 7 },
+  { value: '30d', label: t('Last 30 days'), days: 30 },
+  { value: '90d', label: t('Last 90 days'), days: 90 },
+  { value: 'custom', label: t('Custom range…') },
 ];
 
 // 'YYYY-MM-DD' (date input value) → midnight in the platform time zone, or null.

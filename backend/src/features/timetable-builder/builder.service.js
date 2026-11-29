@@ -68,6 +68,7 @@ const RULE_LABELS = {
   defaultBellScheduleId: 'Default bell schedule',
   sectionBells: 'Bell schedules of classes',
   excludedSectionIds: 'Classes left out',
+  noTeacherKeys: 'Subjects without a teacher',
 };
 
 const STALE = () => conflict('STALE_DRAFT', 'The draft was changed since you loaded it. Reload it and try again.');
@@ -142,6 +143,8 @@ export async function buildModel(client, scope, { year, branch, planDate, setup 
   const block = (code, message, fix, extra = {}) => blockers.push({ code, message, fix, ...extra });
   const warn = (code, message, fix, extra = {}) => warnings.push({ code, message, fix, ...extra });
   const excluded = new Set(setup?.excludedSectionIds ?? []);
+  const noTeacher = new Set(setup?.noTeacherKeys ?? []);
+  const withoutTeacher = [];
   const sectionBells = setup?.sectionBells && typeof setup.sectionBells === 'object' ? setup.sectionBells : {};
 
   if (year.status === 'CLOSED') block('YEAR_CLOSED', `${year.name} is closed.`, 'academic-years');
@@ -270,8 +273,12 @@ export async function buildModel(client, scope, { year, branch, planDate, setup 
       const ids = (teachersOf.get(`${s.id}|${c.subjectId}`) ?? []).filter((id) => teacherRows.get(id)?.status === 'ACTIVE');
       const inactive = (teachersOf.get(`${s.id}|${c.subjectId}`) ?? []).filter((id) => teacherRows.get(id)?.status !== 'ACTIVE');
       for (const id of inactive) warn('TEACHER_INACTIVE', `${teacherRows.get(id).name} (${c.subject.name} in ${s.name}) is suspended and is left out.`, 'teaching', { sectionId: s.id, teacherId: id });
-      if (!ids.length) {
-        block('SUBJECT_NO_TEACHER', `${c.subject.name} in ${s.name} has no teacher on ${planDate}.`, 'teaching', { sectionId: s.id, subjectId: c.subjectId });
+      if (!ids.length && noTeacher.has(`${s.id}|${c.subjectId}`)) {
+        // "None" was chosen: the lessons are placed with no teacher.
+        withoutTeacher.push(`${c.subject.name} in ${s.name}`);
+        units.push({ sectionId: s.id, subjectId: c.subjectId, teacherId: null, count: c.weeklyLessons });
+      } else if (!ids.length) {
+        block('SUBJECT_NO_TEACHER', `${c.subject.name} in ${s.name} has no teacher on ${planDate}. Choose a teacher, or None to leave it without one.`, 'teaching', { sectionId: s.id, subjectId: c.subjectId });
         continue;
       }
       if (ids.length > 1) shared.push(`${c.subject.name} in ${s.name} (${ids.map((id) => teacherRows.get(id).name).join(', ')})`);
@@ -297,12 +304,13 @@ export async function buildModel(client, scope, { year, branch, planDate, setup 
       } else s.free = s.lessonPeriods - total;
     }
   }
+  if (withoutTeacher.length) warn('SUBJECT_WITHOUT_TEACHER', `These subjects have no teacher (None was chosen); their lessons are placed without one: ${withoutTeacher.slice(0, 8).join('; ')}${withoutTeacher.length > 8 ? '; …' : ''}.`, 'teaching');
   if (shared.length) warn('SHARED_SUBJECT', `Lessons are shared equally between the teachers of: ${shared.slice(0, 8).join('; ')}${shared.length > 8 ? '; …' : ''}.`, 'teaching');
   const withFree = shapedSections.filter((s) => s.free);
   if (withFree.length) warn('FREE_PERIODS', `Free periods remain in ${withFree.length} class${withFree.length === 1 ? '' : 'es'} (e.g. ${withFree.slice(0, 3).map((s) => `${s.name}: ${s.free}`).join(', ')}); they go at the end of days where possible.`, 'classes');
 
   // Teachers: limits, unavailable times, and their lessons elsewhere on the plan date (busy).
-  const teacherIds = [...new Set(units.map((u) => u.teacherId))];
+  const teacherIds = [...new Set(units.map((u) => u.teacherId).filter(Boolean))];
   const [profiles, elsewhere] = await Promise.all([
     teacherIds.length ? client.teacherTimetableProfile.findMany({ where: { academicYearId: year.id, teacherId: { in: teacherIds } } }) : [],
     teacherIds.length
@@ -485,6 +493,7 @@ function toSetup(setup) {
     defaultBellSchedule: setup?.defaultBellScheduleId ?? null,
     sectionBells: setup?.sectionBells ?? {},
     excludedSections: setup?.excludedSectionIds ?? [],
+    noTeacher: setup?.noTeacherKeys ?? [],
     updatedAt: setup?.updatedAt?.toISOString() ?? null,
   };
 }
@@ -595,7 +604,8 @@ export async function saveSetup(scope, input, user, req) {
       else if (c.defaultBellScheduleId && ok.get(c.defaultBellScheduleId).status !== 'ACTIVE') errors.defaultBellSchedule = `${ok.get(c.defaultBellScheduleId).name} is inactive.`;
       for (const id of Object.values(c.sectionBells ?? {})) if (id && !ok.has(id)) errors.sectionBells = 'A bell schedule was not found.';
     }
-    const sectionIds = [...Object.keys(c.sectionBells ?? {}), ...(c.excludedSectionIds ?? [])];
+    const noTeacherPairs = Object.keys(c.noTeacher ?? {}).map((k) => k.split('|'));
+    const sectionIds = [...Object.keys(c.sectionBells ?? {}), ...(c.excludedSectionIds ?? []), ...noTeacherPairs.map(([sid]) => sid)];
     if (sectionIds.length) {
       const n = await tx.section.count({ where: { id: { in: [...new Set(sectionIds)] }, branchId: branch.id, academicYearId: year.id } });
       if (n !== new Set(sectionIds).size) errors.sectionBells = errors.sectionBells ?? `A class is not one of ${branch.name}'s in ${year.name}.`;
@@ -604,9 +614,20 @@ export async function saveSetup(scope, input, user, req) {
       const n = await tx.subject.count({ where: { id: { in: c.morningSubjectIds }, schoolId: scope.school.id } });
       if (n !== c.morningSubjectIds.length) errors.morningSubjects = 'A subject was not found.';
     }
+    const noTeacherSubjects = [...new Set(noTeacherPairs.map(([, sub]) => sub))];
+    if (noTeacherSubjects.length && (await tx.subject.count({ where: { id: { in: noTeacherSubjects }, schoolId: scope.school.id } })) !== noTeacherSubjects.length) errors.noTeacher = 'A subject was not found.';
     if (Object.keys(errors).length) throw badRequest('Check the highlighted fields.', errors);
 
     const data = { ...c };
+    if (c.noTeacher) {
+      const keys = new Set(before?.noTeacherKeys ?? []);
+      for (const [k, on] of Object.entries(c.noTeacher)) {
+        if (on) keys.add(k);
+        else keys.delete(k);
+      }
+      delete data.noTeacher;
+      data.noTeacherKeys = [...keys].sort();
+    }
     if (c.sectionBells) {
       const merged = { ...(before?.sectionBells ?? {}) };
       for (const [k, v] of Object.entries(c.sectionBells)) {
@@ -618,7 +639,7 @@ export async function saveSetup(scope, input, user, req) {
     const after = before
       ? await tx.timetableSetup.update({ where: { id: before.id }, data })
       : await tx.timetableSetup.create({ data: { schoolId: scope.school.id, academicYearId: year.id, branchId: branch.id, ...data } });
-    const fields = Object.keys(c)
+    const fields = Object.keys(data)
       .map((k) => ({ field: RULE_LABELS[k] ?? k, from: show(before ? before[k] : DEFAULT_RULES[k] ?? null), to: show(after[k]) }))
       .filter((f) => f.from !== f.to);
     if (!fields.length) return;
@@ -709,7 +730,7 @@ export async function listTeachers(scope, query) {
   const planDate = query.date ?? defaultPlanDate(today, yearStart, yearEnd, await schedulingPolicy(prisma)) ?? yearEnd;
   const setup = await loadSetup(prisma, branch.id, year.id);
   const model = await buildModel(prisma, scope, { year, branch, planDate, setup });
-  const ids = model.loads.map((l) => l.teacherId);
+  const ids = model.loads.map((l) => l.teacherId).filter(Boolean);
   const profiles = ids.length ? await prisma.teacherTimetableProfile.findMany({ where: { academicYearId: year.id, teacherId: { in: ids } } }) : [];
   return {
     planDate,

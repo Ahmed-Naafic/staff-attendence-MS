@@ -1,0 +1,251 @@
+# English	Somali	Arabic — EduTrack master translations (docs/i18n.md). Batch 01: mobile app core.
+The app has no server address. Set EXPO_PUBLIC_API_URL and restart it.	App-ku ma laha cinwaanka server-ka. Deji EXPO_PUBLIC_API_URL kadibna dib u bilow.	لا يحتوي التطبيق على عنوان الخادم. اضبط EXPO_PUBLIC_API_URL ثم أعد تشغيله.
+The server took too long to answer.	Server-ku wuu raagay intuu jawaabayay.	استغرق الخادم وقتًا طويلًا للرد.
+The request was cancelled.	Codsiga waa la joojiyay.	تم إلغاء الطلب.
+No connection to the server.	Xiriir lama haysto server-ka.	لا يوجد اتصال بالخادم.
+The server sent an answer the app cannot read.	Server-ku wuxuu soo diray jawaab uusan app-ku akhriyi karin.	أرسل الخادم ردًا لا يستطيع التطبيق قراءته.
+The server answered with an error ({status}).	Server-ku wuxuu ku jawaabay qalad ({status}).	ردّ الخادم بخطأ ({status}).
+The server sent an unexpected answer ({what}).	Server-ku wuxuu soo diray jawaab aan la filayn ({what}).	أرسل الخادم ردًا غير متوقع ({what}).
+Something went wrong. Try again.	Wax baa khaldamay. Isku day mar kale.	حدث خطأ ما. حاول مرة أخرى.
+No connection to the EduTrack server. Check your internet connection and try again.	Xiriir lalama haysto server-ka EduTrack. Hubi internetkaaga kadibna isku day mar kale.	لا يوجد اتصال بخادم EduTrack. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.
+The server took too long to answer. Try again.	Server-ku wuu raagay intuu jawaabayay. Isku day mar kale.	استغرق الخادم وقتًا طويلًا للرد. حاول مرة أخرى.
+The server sent an answer the app could not read. Try again later.	Server-ku wuxuu soo diray jawaab uusan app-ku akhriyi karin. Isku day goor dambe.	أرسل الخادم ردًا تعذّر على التطبيق قراءته. حاول لاحقًا.
+Something went wrong on the server. Try again in a moment.	Wax baa ka khaldamay server-ka. Isku day wax yar kadib.	حدث خطأ في الخادم. حاول بعد لحظات.
+Your session has ended. Sign in again.	Fadhigaagii wuu dhammaaday. Mar kale soo gal.	انتهت جلستك. سجّل الدخول مرة أخرى.
+The request was refused.	Codsiga waa la diiday.	تم رفض الطلب.
+Check your phone’s clock	Hubi saacadda taleefankaaga	تحقق من ساعة هاتفك
+Too late to upload	Waqtigii dirista wuu dhaafay	فات وقت الرفع
+Event time is not valid	Waqtiga dhacdadu sax ma aha	وقت الحدث غير صالح
+No shift today	Maanta wareeg ma lihid	لا توجد نوبة اليوم
+Check-in is not open	Imaanshuhu weli ma furna	تسجيل الحضور غير مفتوح
+No check-in to close	Imaansho la xiro ma jiro	لا يوجد حضور لإغلاقه
+Check-out is not used	Bixitaanka lama isticmaalo	تسجيل الانصراف غير مستخدم
+Branch suspended	Laanta waa la hakiyay	الفرع موقوف
+Location not accepted	Goobta lama aqbalin	الموقع غير مقبول
+Already checked in	Horey ayaad u diiwaangelisay imaanshaha	سبق تسجيل الحضور
+Already checked out	Horey ayaad u diiwaangelisay bixitaanka	سبق تسجيل الانصراف
+Event not accepted	Dhacdada lama aqbalin	لم يُقبل الحدث
+Not accepted	Lama aqbalin	غير مقبول
+Check-out is not used at your branch.	Bixitaanka lagama isticmaalo laantaada.	لا يُستخدم تسجيل الانصراف في فرعك.
+Check-in opens at {checkInOpensAt}.	Imaanshuhu wuxuu furmayaa {checkInOpensAt}.	يُفتح تسجيل الحضور في {checkInOpensAt}.
+You have no assigned shift today.	Maanta laguuma qoondeyn wareeg.	ليست لديك نوبة مخصصة اليوم.
+Your attendance for today is complete.	Imaanshahaaga maanta waa dhammaystiran yahay.	اكتمل حضورك لهذا اليوم.
+Today’s shifts have ended.	Wareegyada maanta way dhammaadeen.	انتهت نوبات اليوم.
+Your location is needed. Turn on location services and try again.	Goobtaada waa loo baahan yahay. Shid adeegga goobta kadibna isku day mar kale.	موقعك مطلوب. شغّل خدمات الموقع وحاول مرة أخرى.
+Your location could not be read. Try again.	Goobtaada lama akhrin karin. Isku day mar kale.	تعذّرت قراءة موقعك. حاول مرة أخرى.
+Your location is not accurate enough (it must be 50 m or better). Move to an open spot and try again.	Goobtaadu kuma filna saxnaan (waa inay noqotaa 50 m ama ka wanaagsan). U dhaqaaq meel bannaan kadibna isku day mar kale.	موقعك غير دقيق بما يكفي (يجب أن يكون 50 م أو أفضل). انتقل إلى مكان مفتوح وحاول مرة أخرى.
+Your branch location is not available on this phone. Connect to the internet and refresh, then try again.	Goobta laantaadu kuma jirto taleefankan. Ku xir internetka, cusboonaysii, kadibna isku day mar kale.	موقع فرعك غير متاح على هذا الهاتف. اتصل بالإنترنت وحدّث، ثم حاول مرة أخرى.
+You are more than 100 m from your branch. Move closer and try again.	Waxaad laantaada u jirtaa in ka badan 100 m. U dhowow kadibna isku day mar kale.	أنت على بُعد أكثر من 100 م من فرعك. اقترب وحاول مرة أخرى.
+This account uses the EduTrack web app. The mobile app is for staff, Managers and Accountants.	Akoonkan wuxuu isticmaalaa app-ka shabakadda EduTrack. App-ka taleefanku waa shaqaalaha, maamulayaasha iyo xisaabiyeyaasha.	يستخدم هذا الحساب تطبيق الويب EduTrack. تطبيق الهاتف مخصص للموظفين والمديرين والمحاسبين.
+This phone was reported lost or stolen, so its EduTrack data was deleted. Sign in again to register it as a new phone.	Taleefankan waxaa la sheegay inuu lumay ama la xaday, sidaas darteed xogtiisii EduTrack waa la tirtiray. Mar kale soo gal si aad ugu diiwaangeliso taleefan cusub.	أُبلغ عن فقدان هذا الهاتف أو سرقته، لذلك حُذفت بيانات EduTrack منه. سجّل الدخول مرة أخرى لتسجيله كهاتف جديد.
+No connection to the EduTrack server. Try again.	Xiriir lalama haysto server-ka EduTrack. Isku day mar kale.	لا يوجد اتصال بخادم EduTrack. حاول مرة أخرى.
+Open {label}?	Ma furaysaa {label}?	فتح {label}؟
+{waiting} {v2} still waiting to upload. {v3} on this phone and upload as usual.	{waiting} {v2} weli waxay sugayaan in la diro. {v3} taleefankan oo sida caadiga ah ayaa loo diri doonaa.	{waiting} {v2} لا تزال بانتظار الرفع. {v3} على هذا الهاتف وتُرفع كالمعتاد.
+Switch to {name}?	U beddel {name}?	التبديل إلى {name}؟
+Notifications, {unreadCount} unread	Ogeysiisyo, {unreadCount} aan la akhrin	الإشعارات، {unreadCount} غير مقروءة
+Notifications	Ogeysiisyo	الإشعارات
+Profile and settings	Muuqaalka iyo dejinta	الملف الشخصي والإعدادات
+Close	Xir	إغلاق
+Workspace	Goobta shaqada	مساحة العمل
+Branch	Laan	الفرع
+Home branch	Laanta guriga	الفرع الأساسي
+Switch	Beddel	تبديل
+Today’s shift	Wareegga maanta	نوبة اليوم
+{start} to {end}	{start} ilaa {end}	من {start} إلى {end}
+No shift	Wareeg ma jiro	لا توجد نوبة
+You are {v1} metres from your branch. The allowed radius is 100 metres.	Waxaad laantaada u jirtaa {v1} mitir. Fogaanta la oggol yahay waa 100 mitir.	أنت على بُعد {v1} مترًا من فرعك. نصف القطر المسموح به 100 متر.
+Location diagram	Sawirka goobta	مخطط الموقع
+Your location	Goobtaada	موقعك
+Distance to branch	Masaafada laanta	المسافة إلى الفرع
+Location accuracy	Saxnaanta goobta	دقة الموقع
+Coordinates	Isku-duwayaasha	الإحداثيات
+You’re offline	Internet kuma xirnid	أنت غير متصل
+Attendance is saved on this phone and uploaded when you’re back online.	Imaanshaha waxaa lagu kaydiyaa taleefankan waxaana la diraa marka aad internetka ku soo laabato.	يُحفظ الحضور على هذا الهاتف ويُرفع عند عودتك للاتصال.
+Open sync status to see why.	Fur xaaladda isku-xidhka si aad u aragto sababta.	افتح حالة المزامنة لمعرفة السبب.
+{title}. {message} Open sync status.	{title}. {message} Fur xaaladda isku-xidhka.	{title}. {message} افتح حالة المزامنة.
+Present	Xadirey	حاضر
+Late	Daahay	متأخر
+Offline · {updatedText}	Internet la'aan · {updatedText}	غير متصل · {updatedText}
+Saved figures, not live and not confirmed. Payments and balances may have changed.	Tirooyin kaydsan, ma aha kuwo hadda ah mana la xaqiijin. Lacag-bixinnada iyo hadhaagu waxay noqon karaan kuwo isbeddelay.	أرقام محفوظة، غير مباشرة وغير مؤكدة. قد تكون المدفوعات والأرصدة قد تغيّرت.
+Saved figures. Pull down to update when you’re back online.	Tirooyin kaydsan. Hoos u jiid si aad u cusboonaysiiso marka aad internetka ku soo laabato.	أرقام محفوظة. اسحب للأسفل للتحديث عند عودتك للاتصال.
+Live · {updatedText}	Hadda · {updatedText}	مباشر · {updatedText}
+Loading	Waa la soo rarayaa	جارٍ التحميل
+Opening	Waa la furayaa	جارٍ الفتح
+Checking your location…	Goobtaada ayaa la hubinayaa…	جارٍ التحقق من موقعك…
+This takes a few seconds.	Tani waxay qaadanaysaa dhowr ilbiriqsi.	يستغرق ذلك بضع ثوانٍ.
+Location permission needed	Oggolaanshaha goobta ayaa loo baahan yahay	مطلوب إذن الموقع
+You’ll be asked when you tap Check In.	Waa lagu weydiin doonaa marka aad riixdo Imaansho.	سيُطلب منك ذلك عند الضغط على تسجيل الحضور.
+Location access is off	Gelitaanka goobta waa dansan yahay	الوصول إلى الموقع متوقف
+Allow location for EduTrack in the phone’s settings.	U oggolow EduTrack goobta dejinta taleefanka.	اسمح لـ EduTrack بالوصول إلى الموقع من إعدادات الهاتف.
+Location is off	Goobtu waa dansan tahay	الموقع متوقف
+Turn on location services on your phone.	Ka shid adeegga goobta taleefankaaga.	شغّل خدمات الموقع على هاتفك.
+Location not available	Goobtu lama heli karo	الموقع غير متاح
+Your location could not be read. Tap to try again.	Goobtaada lama akhrin karin. Riix si aad mar kale isugu daydo.	تعذّرت قراءة موقعك. اضغط للمحاولة مرة أخرى.
+Check your location again	Mar kale hubi goobtaada	تحقق من موقعك مرة أخرى
+The last reading is more than 2 minutes old. Tap to check again.	Akhrintii ugu dambaysay waxay ka badan tahay 2 daqiiqo. Riix si aad mar kale u hubiso.	مضى على آخر قراءة أكثر من دقيقتين. اضغط للتحقق مرة أخرى.
+Location ready	Goobtu waa diyaar	الموقع جاهز
+You are {formatMeters} from your branch (within {GEOFENCE_RADIUS_M} m){v3}	Waxaad laantaada u jirtaa {formatMeters} (gudaha {GEOFENCE_RADIUS_M} m){v3}	أنت على بُعد {formatMeters} من فرعك (ضمن {GEOFENCE_RADIUS_M} م){v3}
+Outside your school	Dugsigaaga ka baxsan	خارج مدرستك
+You are {formatMeters} from your branch; it must be {GEOFENCE_RADIUS_M} m or less.{v3}	Waxaad laantaada u jirtaa {formatMeters}; waa inay noqotaa {GEOFENCE_RADIUS_M} m ama ka yar.{v3}	أنت على بُعد {formatMeters} من فرعك؛ يجب أن تكون {GEOFENCE_RADIUS_M} م أو أقل.{v3}
+Location not accurate enough	Goobtu kuma filna saxnaan	الموقع غير دقيق بما يكفي
+{v1} must be {ACCURACY_MAX_M} m or better. Move to an open spot.	{v1} waa inay noqotaa {ACCURACY_MAX_M} m ama ka wanaagsan. U dhaqaaq meel bannaan.	يجب أن تكون {v1} {ACCURACY_MAX_M} م أو أفضل. انتقل إلى مكان مفتوح.
+Branch location unavailable	Goobta laanta lama heli karo	موقع الفرع غير متاح
+Checks your location again	Mar kale ayuu hubinayaa goobtaada	يتحقق من موقعك مرة أخرى
+Check out	Bixitaan	تسجيل الانصراف
+Verifies your location and records your check-out	Wuxuu xaqiijinayaa goobtaada wuxuuna diiwaangelinayaa bixitaankaaga	يتحقق من موقعك ويسجّل انصرافك
+When you finish	Marka aad dhammayso	عند الانتهاء
+Check Out	Bixitaan	تسجيل الانصراف
+Lessons today	Casharrada maanta	حصص اليوم
+Attendance taken	Imaanshaha waa la qaaday	تم تسجيل الحضور
+Exam duties (2 weeks)	Ilaalinta imtixaanka (2 toddobaad)	مهام مراقبة الامتحانات (أسبوعان)
+Unread notifications	Ogeysiisyo aan la akhrin	إشعارات غير مقروءة
+Take attendance	Qaad imaanshaha	تسجيل الحضور
+Timetable	Jadwalka casharrada	الجدول الدراسي
+Marks entry	Gelinta dhibcaha	إدخال الدرجات
+Today’s teaching	Waxbarashada maanta	حصص التدريس اليوم
+Show {v1}	Muuji {v1}	إظهار {v1}
+Hide {v1}	Qari {v1}	إخفاء {v1}
+Try again	Isku day mar kale	حاول مرة أخرى
+Back	Dib u noqo	رجوع
+Android phone	Taleefan Android	هاتف أندرويد
+Absent	Maqan	غائب
+Excused	Fasax	بعذر
+In progress	Socda	قيد التنفيذ
+Submitted	La gudbiyay	مُرسل
+Approved	La ansixiyay	معتمد
+Returned	Dib loo celiyay	مُعاد
+No students	Arday ma jiraan	لا يوجد طلاب
+A number from 0	Tiro ka bilaabanta 0	رقم من 0
+At most {max}	Ugu badnaan {max}	بحد أقصى {max}
+Two decimals at most	Ugu badnaan laba jajab tobanle	منزلتان عشريتان بحد أقصى
+Fee collection	Ururinta lacagaha	تحصيل الرسوم
+Monthly fee sheet	Xaashida lacagta bishii	كشف الرسوم الشهرية
+Outstanding fees	Lacagaha la sugayo	الرسوم المستحقة
+Overdue fees	Lacagaha dib u dhacay	الرسوم المتأخرة
+Daily payments	Lacag-bixinnada maalinlaha ah	المدفوعات اليومية
+Payment history	Taariikhda lacag-bixinta	سجل المدفوعات
+Cash closing	Xiritaanka lacagta caddaanka ah	إقفال الصندوق
+Monthly collection trends	Isbeddelka ururinta bishii	اتجاهات التحصيل الشهري
+Class comparison	Isbarbardhigga fasallada	مقارنة الصفوف
+Discount analysis	Falanqaynta dhimista	تحليل الخصومات
+Payment performance	Waxqabadka lacag-bixinta	أداء السداد
+Expected vs actual	La filayo iyo dhab ahaan	المتوقع مقابل الفعلي
+Not marked	Lama calaamadin	غير مسجّل
+Not marked yet	Weli lama calaamadin	لم يُسجّل بعد
+Not open yet	Weli ma furna	لم يُفتح بعد
+Open	Furan	مفتوح
+Closed	Xiran	مغلق
+Not accepted.	Lama aqbalin.	غير مقبول.
+Class teacher	Macallinka fasalka	معلم الصف
+Saturday	Sabti	السبت
+Sunday	Axad	الأحد
+Monday	Isniin	الاثنين
+Tuesday	Talaado	الثلاثاء
+Wednesday	Arbaco	الأربعاء
+Thursday	Khamiis	الخميس
+Friday	Jimce	الجمعة
+Good morning	Subax wanaagsan	صباح الخير
+Good afternoon	Galab wanaagsan	مساء الخير
+Good evening	Fiid wanaagsan	مساء الخير
+Unlock EduTrack	Fur EduTrack	فتح قفل EduTrack
+Use PIN	Isticmaal PIN	استخدام رمز PIN
+Not recognised. Try again.	Lama aqoonsan. Isku day mar kale.	لم يتم التعرّف. حاول مرة أخرى.
+Fingerprint or face unlock is not available. Use your PIN.	Furitaanka faraha ama wejiga lama heli karo. Isticmaal PIN-kaaga.	فتح القفل بالبصمة أو الوجه غير متاح. استخدم رمز PIN.
+Too many attempts. Enter your EduTrack password.	Isku dayo aad u badan. Geli furaha sirta EduTrack.	محاولات كثيرة جدًا. أدخل كلمة مرور EduTrack.
+That is not your password.	Kaasi ma aha furahaaga sirta.	هذه ليست كلمة مرورك.
+EduTrack is locked	EduTrack waa xiran yahay	EduTrack مقفل
+EduTrack password	Furaha sirta EduTrack	كلمة مرور EduTrack
+Unlock	Fur	فتح القفل
+PIN	PIN	رمز PIN
+Use fingerprint or face	Isticmaal faraha ama wejiga	استخدام البصمة أو الوجه
+Sign out	Ka bax	تسجيل الخروج
+A PIN is 4 to 6 digits.	PIN-ku waa 4 ilaa 6 god.	رمز PIN من 4 إلى 6 أرقام.
+The two PINs are different.	Labada PIN way kala duwan yihiin.	رمزا PIN مختلفان.
+PIN saved. EduTrack locks after a minute in the background.	PIN-ka waa la kaydiyay. EduTrack wuu xirmaa daqiiqad kadib marka uu gadaal ku jiro.	تم حفظ رمز PIN. يُقفل EduTrack بعد دقيقة في الخلفية.
+Change PIN	Beddel PIN-ka	تغيير رمز PIN
+Unlock with a PIN	Ku fur PIN	فتح القفل برمز PIN
+Fingerprint or face unlock	Ku furitaanka faraha ama wejiga	فتح القفل بالبصمة أو الوجه
+Turn the app lock off	Dami qufulka app-ka	إيقاف قفل التطبيق
+App lock is off.	Qufulka app-ka waa dansan yahay.	قفل التطبيق متوقف.
+New PIN (4–6 digits)	PIN cusub (4–6 god)	رمز PIN جديد (4–6 أرقام)
+Type it again	Mar kale qor	اكتبه مرة أخرى
+Save PIN	Kaydi PIN-ka	حفظ رمز PIN
+Fingerprint or face unlock needs one set up in the phone’s settings.	Furitaanka faraha ama wejiga waxay u baahan yihiin in mid laga dejiyo dejinta taleefanka.	يتطلب فتح القفل بالبصمة أو الوجه إعداده في إعدادات الهاتف.
+Opening your workspace…	Goobtaada shaqada ayaa la furayaa…	جارٍ فتح مساحة عملك…
+Reminder: record your check-in	Xasuusin: diiwaangeli imaanshahaaga	تذكير: سجّل حضورك
+You have arrived at your branch. The {name} shift starts at {start}. Your check-in is recorded only when you send it yourself.	Waxaad timid laantaada. Wareegga {name} wuxuu bilaabmayaa {start}. Imaanshaha waxaa diiwaangeliya oo keliya markaad adigu gudbiso.	وصلت إلى فرعك. تبدأ نوبة {name} في {start}. لا يُسجَّل حضورك إلا عندما ترسله بنفسك.
+Reminder: record your check-out	Xasuusin: diiwaangeli bixitaankaaga	تذكير: سجّل انصرافك
+The {name} shift ends at {end}. Do not forget to record your check-out.	Wareegga {name} wuxuu dhammaanayaa {end}. Ha illoobin inaad diiwaangeliso bixitaanka.	تنتهي نوبة {name} في {end}. لا تنسَ تسجيل انصرافك.
+Records waiting to be sent	Dhacdooyin sugaya in la diro	سجلات بانتظار الإرسال
+Connect to the internet so your records are sent before the 24-hour limit.	Ku xir internetka si dhacdooyinkaaga loo diro ka hor xadka 24-ka saac.	اتصل بالإنترنت لإرسال سجلاتك قبل انتهاء مهلة 24 ساعة.
+Home	Hoyga	الرئيسية
+Students	Ardayda	الطلاب
+Payments	Lacag-bixinnada	المدفوعات
+Checked in	Imaanshuhu waa la diiwaangeliyay	تم تسجيل الحضور
+Checked out	Bixitaanku waa la diiwaangeliyay	تم تسجيل الانصراف
+Saved on this phone	Waxaa lagu kaydiyay taleefankan	محفوظ على هذا الهاتف
+Waiting to upload	Sugaya in la diro	بانتظار الرفع
+Your {v1} is saved on this phone and will be sent automatically when you’re online. It must reach the server within 24 hours ({formatDuration} left). It is not recorded until then.{v3}	{v1}-gaaga waxaa lagu kaydiyay taleefankan waxaana si toos ah loo diri doonaa marka aad internetka ku xirantahay. Waa inuu server-ka gaaraa 24 saac gudahood ({formatDuration} ayaa haray). Lama diiwaangelin ilaa intaas.{v3}	تم حفظ {v1} على هذا الهاتف وسيُرسل تلقائيًا عند اتصالك. يجب أن يصل إلى الخادم خلال 24 ساعة (متبقٍ {formatDuration}). لا يُسجَّل حتى ذلك الحين.{v3}
+Shift	Wareeg	النوبة
+Location	Goob	الموقع
+Distance	Masaafo	المسافة
+Accuracy	Saxnaan	الدقة
+View sync status	Eeg xaaladda isku-xidhka	عرض حالة المزامنة
+Back to home	Ku noqo hoyga	العودة إلى الرئيسية
+Check in	Imaansho	تسجيل الحضور
+We’ll verify your location to record your attendance.	Waxaan xaqiijin doonnaa goobtaada si aan u diiwaangelinno imaanshahaaga.	سنتحقق من موقعك لتسجيل حضورك.
+Finding your location…	Goobtaada ayaa la raadinayaa…	جارٍ تحديد موقعك…
+Turn on location services on your phone, then try again.	Ka shid adeegga goobta taleefankaaga, kadibna isku day mar kale.	شغّل خدمات الموقع على هاتفك، ثم حاول مرة أخرى.
+Your location could not be read. Move to an open spot and try again.	Goobtaada lama akhrin karin. U dhaqaaq meel bannaan kadibna isku day mar kale.	تعذّرت قراءة موقعك. انتقل إلى مكان مفتوح وحاول مرة أخرى.
+Confirm {v1}	Xaqiiji {v1}	تأكيد {v1}
+Refresh location	Cusboonaysii goobta	تحديث الموقع
+Cancel	Jooji	إلغاء
+Used only for attendance	Waxaa loo isticmaalaa oo keliya imaanshaha	يُستخدم للحضور فقط
+Read only when you check in or out, not tracked	Waxaa la akhriyaa oo keliya marka aad gasho ama baxdo, lama raadraaco	يُقرأ فقط عند تسجيل الحضور أو الانصراف، ولا يُتتبّع
+Required for check-in and check-out	Waxaa loo baahan yahay imaanshaha iyo bixitaanka	مطلوب لتسجيل الحضور والانصراف
+Allow location access	Oggolow gelitaanka goobta	السماح بالوصول إلى الموقع
+EduTrack needs your location to verify that you are at your school when checking in and out.	EduTrack wuxuu u baahan yahay goobtaada si uu u xaqiijiyo inaad dugsigaaga joogto marka aad gasho iyo marka aad baxdo.	يحتاج EduTrack إلى موقعك للتحقق من وجودك في مدرستك عند تسجيل الحضور والانصراف.
+Location access was turned off for EduTrack. Open the app settings and allow location.	Gelitaanka goobta waa laga damiyay EduTrack. Fur dejinta app-ka oo oggolow goobta.	تم إيقاف الوصول إلى الموقع لـ EduTrack. افتح إعدادات التطبيق واسمح بالموقع.
+Open settings	Fur dejinta	فتح الإعدادات
+Not now	Hadda maya	ليس الآن
+Change password	Beddel furaha sirta	تغيير كلمة المرور
+Create a new password	Samee furaha sirta cusub	أنشئ كلمة مرور جديدة
+You’re using a temporary password. Please create a new password to continue.	Waxaad isticmaalaysaa furaha sirta ku meel gaarka ah. Fadlan samee mid cusub si aad u sii wadato.	أنت تستخدم كلمة مرور مؤقتة. يُرجى إنشاء كلمة مرور جديدة للمتابعة.
+Temporary password	Furaha sirta ku meel gaarka ah	كلمة المرور المؤقتة
+New password	Furaha sirta cusub	كلمة المرور الجديدة
+Confirm new password	Xaqiiji furaha sirta cusub	تأكيد كلمة المرور الجديدة
+Password requirements:	Shuruudaha furaha sirta:	متطلبات كلمة المرور:
+Update password	Cusboonaysii furaha sirta	تحديث كلمة المرور
+Enter a new password.	Geli furaha sirta cusub.	أدخل كلمة مرور جديدة.
+The password cannot be only spaces.	Furaha sirtu ma noqon karo meelo bannaan oo keliya.	لا يمكن أن تتكون كلمة المرور من مسافات فقط.
+Use at least {PASSWORD_MIN} characters.	Isticmaal ugu yaraan {PASSWORD_MIN} xaraf.	استخدم {PASSWORD_MIN} أحرف على الأقل.
+Use at most {PASSWORD_MAX} characters.	Isticmaal ugu badnaan {PASSWORD_MAX} xaraf.	استخدم {PASSWORD_MAX} حرفًا على الأكثر.
+Enter your temporary password.	Geli furahaaga sirta ku meel gaarka ah.	أدخل كلمة المرور المؤقتة.
+Choose a password different from the temporary one.	Dooro furaha sirta ka duwan kan ku meel gaarka ah.	اختر كلمة مرور مختلفة عن المؤقتة.
+The passwords do not match.	Furayaasha sirtu isma mid aha.	كلمتا المرور غير متطابقتين.
+{PASSWORD_MIN} to {PASSWORD_MAX} characters	{PASSWORD_MIN} ilaa {PASSWORD_MAX} xaraf	من {PASSWORD_MIN} إلى {PASSWORD_MAX} حرفًا
+Not only spaces	Ma aha meelo bannaan oo keliya	ليست مسافات فقط
+Different from your temporary password	Ka duwan furahaaga sirta ku meel gaarka ah	مختلفة عن كلمة المرور المؤقتة
+Both new passwords match	Labada furaha sirta cusub way isku mid yihiin	كلمتا المرور الجديدتان متطابقتان
+Enter your phone number or email.	Geli lambarka taleefankaaga ama iimaylkaaga.	أدخل رقم هاتفك أو بريدك الإلكتروني.
+Enter your password.	Geli furahaaga sirta.	أدخل كلمة المرور.
+EduTrack	EduTrack	EduTrack
+Staff Attendance	Imaanshaha shaqaalaha	حضور الموظفين
+Server not set	Server-ka lama dejin	لم يُضبط الخادم
+Phone number or email	Lambarka taleefanka ama iimaylka	رقم الهاتف أو البريد الإلكتروني
+Staff: phone number · Managers: email	Shaqaalaha: lambarka taleefanka · Maamulayaasha: iimaylka	الموظفون: رقم الهاتف · المديرون: البريد الإلكتروني
+Password	Furaha sirta	كلمة المرور
+Sign in	Soo gal	تسجيل الدخول
+Forgot password?	Ma ilowday furaha sirta?	نسيت كلمة المرور؟
+Forgot your password?	Ma ilowday furahaaga sirta?	هل نسيت كلمة المرور؟
+Ask your branch Manager to set a new temporary password for you. Then sign in with it and choose a new password.	Weydii maamulaha laantaada inuu kuu dejiyo furaha sirta ku meel gaarka ah oo cusub. Kadib ku soo gal oo dooro furaha sirta cusub.	اطلب من مدير فرعك تعيين كلمة مرور مؤقتة جديدة لك. ثم سجّل الدخول بها واختر كلمة مرور جديدة.
+OK	Hagaag	موافق
+EduTrack Staff Attendance is starting	EduTrack Imaanshaha Shaqaalaha wuu bilaabmayaa	جارٍ تشغيل EduTrack لحضور الموظفين
+EduTrack School Attendance	EduTrack Imaanshaha Dugsiga	EduTrack لحضور المدرسة
+Build a brighter tomorrow	Dhis berri ifaya	ابنِ غدًا أكثر إشراقًا
+through better education	adigoo adeegsanaya waxbarasho wanaagsan	من خلال تعليم أفضل
+Lost or stolen	Lumay ama la xaday	مفقود أو مسروق
+Wipe requested	Tirtiridda waa la codsaday	طُلب المسح
+Wipe delivered	Tirtiridda waa la gaarsiiyay	تم إيصال طلب المسح
+Wiped	Waa la tirtiray	تم المسح
+This phone	Taleefankan	هذا الهاتف

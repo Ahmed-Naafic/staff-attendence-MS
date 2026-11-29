@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createSingleFlight } from '../lib/singleFlight.js';
-
+
+import { t } from '../i18n/index.js';
 /**
  * Form state for one dialog: values, field errors, a form-level error, saving, and one request at a
  * time (a second Enter or click during a save sends nothing). Reset each time the dialog opens.
@@ -51,8 +52,8 @@ export function useDialogForm(open, initial, failureMessage) {
 }
 
 /** The usual message for a failed request: the server's own for business conflicts and access, else a generic one. */
-export function requestFailure(error, { codes = [], notFound = 'This item no longer exists, or is not part of your school.' } = {}) {
+export function requestFailure(error, { codes = [], notFound = t('This item no longer exists, or is not part of your school.') } = {}) {
   if (error.status === 0 || error.status === 403 || error.status === 409 || codes.includes(error.code)) return error.message;
   if (error.status === 404) return notFound;
-  return 'The change could not be saved. Try again.';
+  return t('The change could not be saved. Try again.');
 }

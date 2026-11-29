@@ -5,7 +5,8 @@ import { useApiData } from '../../../hooks/useApiData.js';
 import { useSession } from '../../auth';
 import { loadExamOverview } from '../data/examApi.js';
 import { EXAM_STATES } from '../utils/examRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 /** An examination's state (draft, planned, active, completed, cancelled). */
 export const ExamStateBadge = ({ state }) => <Badge variant={EXAM_STATES[state]?.variant}>{EXAM_STATES[state]?.label ?? state}</Badge>;
 
@@ -27,15 +28,15 @@ export function ExamPage({ title, description, primaryAction, children }) {
     <PageContainer>
       <PageHeader title={title} description={description} primaryAction={overview.data?.featureEnabled ? primaryAction : undefined} />
       {overview.status === 'error' && !overview.data ? (
-        <ErrorState title="Examinations could not be loaded" description="Check your connection and try again." onRetry={overview.retry} />
+        <ErrorState title={t('Examinations could not be loaded')} description={t('Check your connection and try again.')} onRetry={overview.retry} />
       ) : !overview.data ? (
-        <LoadingState label="Loading examinations…" />
+        <LoadingState label={t('Loading examinations…')} />
       ) : off ? (
         <Card className="p-2">
           <EmptyState
             icon={GraduationCap}
-            title="Examinations are not switched on for your school"
-            description="Examination timetables, marks, results and report cards become available once EduTrack support switches them on for your school."
+            title={t('Examinations are not switched on for your school')}
+            description={t('Examination timetables, marks, results and report cards become available once EduTrack support switches them on for your school.')}
           />
         </Card>
       ) : (

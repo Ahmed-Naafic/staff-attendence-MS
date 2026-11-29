@@ -15,7 +15,8 @@ import { useSession } from '../auth/SessionProvider';
 import { AppText, Button, Logo, Notice, Screen, TextField } from '../components/ui';
 import { space } from '../theme/tokens';
 import { checkPin, lockFor, MAX_FAILURES, shouldLock } from './lockStore';
-
+
+import { t as tr } from '../i18n/index.js';
 const LockContext = createContext({ reloadLock: async () => {} });
 export const useAppLock = () => useContext(LockContext);
 
@@ -90,11 +91,11 @@ function LockScreen({ lock, onUnlock }) {
 
   async function biometric() {
     try {
-      const result = await LocalAuthentication.authenticateAsync({ promptMessage: 'Unlock EduTrack', disableDeviceFallback: true, cancelLabel: 'Use PIN' });
+      const result = await LocalAuthentication.authenticateAsync({ promptMessage: tr('Unlock EduTrack'), disableDeviceFallback: true, cancelLabel: tr('Use PIN') });
       if (result.success) return onUnlock();
-      if (result.error !== 'user_cancel' && result.error !== 'system_cancel') fail('Not recognised. Try again.');
+      if (result.error !== 'user_cancel' && result.error !== 'system_cancel') fail(tr('Not recognised. Try again.'));
     } catch {
-      fail('Fingerprint or face unlock is not available. Use your PIN.');
+      fail(tr('Fingerprint or face unlock is not available. Use your PIN.'));
     }
   }
 
@@ -108,7 +109,7 @@ function LockScreen({ lock, onUnlock }) {
   async function enterPin() {
     if (await checkPin(lock, pin)) return onUnlock();
     setPin('');
-    fail(failures + 1 >= MAX_FAILURES ? 'Too many attempts. Enter your EduTrack password.' : 'Wrong PIN.');
+    fail(failures + 1 >= MAX_FAILURES ? tr('Too many attempts. Enter your EduTrack password.') : 'Wrong PIN.');
   }
 
   async function enterPassword() {
@@ -119,7 +120,7 @@ function LockScreen({ lock, onUnlock }) {
       onUnlock();
     } catch (e) {
       setPassword('');
-      setMessage(e?.code === 'WRONG_PASSWORD' ? 'That is not your password.' : userMessage(e));
+      setMessage(e?.code === 'WRONG_PASSWORD' ? tr('That is not your password.') : userMessage(e));
     } finally {
       setBusy(false);
     }
@@ -130,7 +131,7 @@ function LockScreen({ lock, onUnlock }) {
       <View style={styles.wrap}>
         <Logo size={56} />
         <AppText variant="section" style={{ marginTop: space(4) }}>
-          EduTrack is locked
+         {tr('EduTrack is locked')}
         </AppText>
         <AppText variant="small" style={{ marginBottom: space(5) }}>
           {user?.name}
@@ -138,17 +139,17 @@ function LockScreen({ lock, onUnlock }) {
         {message ? <Notice tone="error" message={message} /> : null}
         {needPassword ? (
           <View style={styles.form}>
-            <TextField testID="unlock-password" label="EduTrack password" icon="lock-closed-outline" value={password} onChangeText={setPassword} secure />
-            <Button testID="unlock-with-password" title="Unlock" loading={busy} disabled={!password || busy} onPress={enterPassword} />
+            <TextField testID="unlock-password" label={tr('EduTrack password')} icon="lock-closed-outline" value={password} onChangeText={setPassword} secure />
+            <Button testID="unlock-with-password" title={tr('Unlock')} loading={busy} disabled={!password || busy} onPress={enterPassword} />
           </View>
         ) : (
           <View style={styles.form}>
-            {lock.pin ? <TextField testID="unlock-pin" label="PIN" icon="keypad-outline" value={pin} onChangeText={(t) => setPin(t.replace(/\D/g, '').slice(0, 6))} keyboardType="number-pad" secure /> : null}
-            {lock.pin ? <Button testID="unlock-with-pin" title="Unlock" disabled={pin.length < 4} onPress={enterPin} /> : null}
-            {lock.biometric ? <Button testID="unlock-biometric" title="Use fingerprint or face" variant="secondary" icon="finger-print" onPress={biometric} /> : null}
+            {lock.pin ? <TextField testID="unlock-pin" label={tr('PIN')} icon="keypad-outline" value={pin} onChangeText={(t) => setPin(t.replace(/\D/g, '').slice(0, 6))} keyboardType="number-pad" secure /> : null}
+            {lock.pin ? <Button testID="unlock-with-pin" title={tr('Unlock')} disabled={pin.length < 4} onPress={enterPin} /> : null}
+            {lock.biometric ? <Button testID="unlock-biometric" title={tr('Use fingerprint or face')} variant="secondary" icon="finger-print" onPress={biometric} /> : null}
           </View>
         )}
-        <Button testID="lock-sign-out" title="Sign out" variant="ghost" onPress={() => signOut()} style={{ marginTop: space(6) }} />
+        <Button testID="lock-sign-out" title={tr('Sign out')} variant="ghost" onPress={() => signOut()} style={{ marginTop: space(6) }} />
       </View>
     </Screen>
   );

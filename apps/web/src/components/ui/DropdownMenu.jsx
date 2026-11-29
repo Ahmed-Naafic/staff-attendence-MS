@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Check, EllipsisVertical } from 'lucide-react';
 import { cn } from '../../lib/cn.js';
 
+import { t } from '../../i18n/index.js';
 /**
  * Action menu (WAI-ARIA menu button pattern).
  * items: [
@@ -13,7 +14,7 @@ import { cn } from '../../lib/cn.js';
  * `renderTrigger(props)` renders a custom trigger; spread `props` onto a <button>.
  * The default trigger is a "more actions" (⋮) icon button labelled by `label`.
  */
-export function DropdownMenu({ label = 'More actions', items, align = 'end', renderTrigger, className }) {
+export function DropdownMenu({ label = t('More actions'), items, align = 'end', renderTrigger, className }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
@@ -161,7 +162,7 @@ export function DropdownMenu({ label = 'More actions', items, align = 'end', ren
                   item.onSelect?.();
                 }}
                 className={cn(
-                  'flex h-9 w-full items-center gap-2.5 rounded-sm px-2.5 text-left text-body transition-colors',
+                  'flex h-9 w-full items-center gap-2.5 rounded-sm px-2.5 text-start text-body transition-colors',
                   'focus-visible:outline-offset-[-2px] focus:bg-muted',
                   item.disabled
                     ? 'cursor-not-allowed text-fg-disabled'

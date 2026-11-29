@@ -4,6 +4,7 @@ import { Alert, Card, CardContent, CardHeader, ErrorState, LoadingState, Switch 
 import { loadPreferences, savePreferences } from '../data/notificationsApi.js';
 import { preferenceRows, toggledCategories } from '../utils/notificationRules.js';
 
+import { t } from '../../../i18n/index.js';
 /**
  * The signed-in user's notification categories (N12): optional ones can be turned off; mandatory
  * ones (suspensions and reactivations, transfers, platform announcements) stay on. Each change is
@@ -29,7 +30,7 @@ export function PreferencesPanel() {
     try {
       const data = await savePreferences({ disabledCategories: toggledCategories(state.data.categories, key, enabled) });
       setState({ status: 'ready', data });
-      setMessage({ variant: 'success', text: 'Preferences saved.' });
+      setMessage({ variant: 'success', text: t('Preferences saved.') });
     } catch (error) {
       if (error.status !== 401) setMessage({ variant: 'error', text: error.details?.disabledCategories ?? error.message });
     } finally {
@@ -40,12 +41,12 @@ export function PreferencesPanel() {
   return (
     <Card as="section" aria-labelledby="notification-preferences">
       <CardHeader
-        title={<span id="notification-preferences">Notification preferences</span>}
-        description="Choose which notifications you receive. Mandatory notices cannot be turned off."
+        title={<span id="notification-preferences">{t('Notification preferences')}</span>}
+        description={t('Choose which notifications you receive. Mandatory notices cannot be turned off.')}
       />
       <CardContent className="flex flex-col gap-4">
-        {state.status === 'loading' && <LoadingState label="Loading preferences…" />}
-        {state.status === 'error' && <ErrorState title="Preferences could not be loaded" description="Check your connection and try again." onRetry={() => setAttempt((a) => a + 1)} />}
+        {state.status === 'loading' && <LoadingState label={t('Loading preferences…')} />}
+        {state.status === 'error' && <ErrorState title={t('Preferences could not be loaded')} description={t('Check your connection and try again.')} onRetry={() => setAttempt((a) => a + 1)} />}
         {message && (
           <Alert variant={message.variant} onDismiss={() => setMessage(null)}>
             {message.text}
@@ -57,7 +58,7 @@ export function PreferencesPanel() {
               <li key={row.key} className="flex items-start justify-between gap-4 py-3">
                 <Switch
                   label={row.label}
-                  description={row.locked ? `${row.description} Mandatory.` : row.description}
+                  description={row.locked ? t('{description} Mandatory.', { description: row.description }) : row.description}
                   checked={row.enabled}
                   disabled={row.locked || saving !== null}
                   onChange={(next) => toggle(row.key, next)}
@@ -67,7 +68,7 @@ export function PreferencesPanel() {
             ))}
           </ul>
         )}
-        <p className="text-small text-fg-muted">Notifications are written in Somali and kept for 90 days.</p>
+        <p className="text-small text-fg-muted">{t('Notifications are shown in your language and kept for 90 days.')}</p>
       </CardContent>
     </Card>
   );

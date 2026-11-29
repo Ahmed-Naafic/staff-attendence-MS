@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 /*
  * Display rules of the School Owner's and the Managers' dashboards: the API path and query for the
  * filters, compact amounts for chart axes, the student lifecycle words, and the quick actions of each
@@ -16,7 +17,7 @@ export function dashboardRequest(role, { academicYear, branch, from, to } = {}) 
   return { path: `${PREFIX[role] ?? '/manager'}/dashboard`, query };
 }
 
-const CURRENCY_SYMBOL = { USD: '$', SOS: 'Sh', KES: 'KSh', ETB: 'Br', DJF: 'Fdj', EUR: '€', GBP: '£' };
+const CURRENCY_SYMBOL = { USD: '$', SOS: t('Sh'), KES: 'KSh', ETB: t('Br'), DJF: t('Fdj'), EUR: '€', GBP: '£' };
 
 /** Cents → a short amount for axes and tight places: 5670000 → '$56.7K', 120000000 → '$1.2M', 4500 → '$45'. */
 export function compactMoney(cents, currency = 'USD') {
@@ -35,18 +36,18 @@ export const percentText = (value) => `${Number((value ?? 0).toFixed(1)).toLocal
 
 /** The student lifecycle (Student.status), in the order the school sees it. */
 export const STUDENT_STATUS = {
-  enrolled: { label: 'Enrolled', color: 'var(--color-brand-navy)' },
-  pending_enrollment: { label: 'Waiting for enrollment', color: 'var(--color-brand-gold)' },
-  transferred_out: { label: 'Transferred out', color: 'var(--color-brand-steel)' },
-  graduated: { label: 'Graduated', color: 'var(--color-success)' },
+  enrolled: { label: t('Enrolled'), color: 'var(--color-brand-navy)' },
+  pending_enrollment: { label: t('Waiting for enrollment'), color: 'var(--color-brand-gold)' },
+  transferred_out: { label: t('Transferred out'), color: 'var(--color-brand-steel)' },
+  graduated: { label: t('Graduated'), color: 'var(--color-success)' },
 };
 
 /** Examination states as words and badge variants. */
 export const EXAM_STATE = {
-  active: { label: 'Ongoing', variant: 'success' },
-  planned: { label: 'Upcoming', variant: 'info' },
-  completed: { label: 'Completed', variant: 'neutral' },
-  draft: { label: 'Draft', variant: 'warning' },
+  active: { label: t('Ongoing'), variant: 'success' },
+  planned: { label: t('Upcoming'), variant: 'info' },
+  completed: { label: t('Completed'), variant: 'neutral' },
+  draft: { label: t('Draft'), variant: 'warning' },
 };
 
 /**
@@ -56,20 +57,20 @@ export const EXAM_STATE = {
 export function quickActions(role, { fees = true, examinations = true } = {}) {
   if (role === 'OWNER') {
     return [
-      { key: 'branch', label: 'Add Branch', to: '/branches?new=1', icon: 'building' },
-      { key: 'student', label: 'Add Student', to: '/students?new=1', icon: 'student' },
-      examinations && { key: 'exam', label: 'Create Examination', to: '/examinations/list?new=1', icon: 'exam' },
-      fees && { key: 'structures', label: 'Fee Structures', to: '/fees/structures', icon: 'structures' },
-      fees && { key: 'invoice', label: 'Generate Invoice', to: '/fees/invoices?new=single', icon: 'invoice' },
-      fees && { key: 'clearance', label: 'Fee Clearance', to: '/fees/clearance', icon: 'clearance' },
-      { key: 'reports', label: 'View Reports', to: fees ? '/fees/reports' : '/student-attendance/reports', icon: 'reports' },
+      { key: 'branch', label: t('Add Branch'), to: '/branches?new=1', icon: 'building' },
+      { key: 'student', label: t('Add Student'), to: '/students?new=1', icon: 'student' },
+      examinations && { key: 'exam', label: t('Create Examination'), to: '/examinations/list?new=1', icon: 'exam' },
+      fees && { key: 'structures', label: t('Fee Structures'), to: '/fees/structures', icon: 'structures' },
+      fees && { key: 'invoice', label: t('Generate Invoice'), to: '/fees/invoices?new=single', icon: 'invoice' },
+      fees && { key: 'clearance', label: t('Fee Clearance'), to: '/fees/clearance', icon: 'clearance' },
+      { key: 'reports', label: t('View Reports'), to: fees ? '/fees/reports' : '/student-attendance/reports', icon: 'reports' },
     ].filter(Boolean);
   }
   return [
-    { key: 'student', label: 'Add Student', to: '/students?new=1', icon: 'student' },
-    fees && { key: 'payment', label: 'Record Payment', to: '/fees/payments?record=1', icon: 'payment' },
-    fees && { key: 'invoice', label: 'Generate Invoice', to: '/fees/invoices?new=single', icon: 'invoice' },
-    fees && { key: 'clearance', label: 'Fee Clearance', to: '/fees/clearance', icon: 'clearance' },
+    { key: 'student', label: t('Add Student'), to: '/students?new=1', icon: 'student' },
+    fees && { key: 'payment', label: t('Record Payment'), to: '/fees/payments?record=1', icon: 'payment' },
+    fees && { key: 'invoice', label: t('Generate Invoice'), to: '/fees/invoices?new=single', icon: 'invoice' },
+    fees && { key: 'clearance', label: t('Fee Clearance'), to: '/fees/clearance', icon: 'clearance' },
   ].filter(Boolean);
 }
 

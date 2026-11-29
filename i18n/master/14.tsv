@@ -1,0 +1,298 @@
+# English	Somali	Arabic — batch 14: fees pages, landing, managers.
+No Accountants yet	Weli xisaabiye ma jiro	لا يوجد محاسبون بعد
+Add one for each branch that takes fees.	Ku dar mid laan kasta oo lacagaha qaadata.	أضف واحدًا لكل فرع يحصّل الرسوم.
+Temporary password not changed yet	Furaha sirta ku meel gaarka ah weli lama beddelin	لم تُغيَّر كلمة المرور المؤقتة بعد
+Never	Weligeed	أبدًا
+Suspend	Hakad geli	تعليق
+Full name	Magaca oo buuxa	الاسم الكامل
+Email (sign-in)	Iimayl (soo gelitaan)	البريد الإلكتروني (لتسجيل الدخول)
+They must change it at first sign-in.	Waa inay beddelaan soo gelitaanka koowaad.	يجب تغييرها عند أول تسجيل دخول.
+Suspend {v1}?	Ma hakad gelinaysaa {v1}?	تعليق {v1}؟
+They are signed out and cannot sign in until reactivated. Their payments and closings stay.	Waa laga saarayaa mana soo geli karaan ilaa dib loo hawlgeliyo. Lacag-bixinnadooda iyo xiritaannadoodu way sii jiraan.	يُسجَّل خروجهم ولا يمكنهم الدخول حتى إعادة التفعيل. تبقى مدفوعاتهم وإقفالاتهم.
+New temporary password for {v1}	Furaha sirta ku meel gaarka ah ee cusub ee {v1}	كلمة مرور مؤقتة جديدة لـ {v1}
+Their sessions end; they change it at the next sign-in.	Fadhiyadooda waa dhammaanayaan; waxay beddelayaan soo gelitaanka xiga.	تنتهي جلساتهم؛ ويغيّرونها عند تسجيل الدخول التالي.
+Set password	Deji furaha sirta	تعيين كلمة المرور
+School fee policies, receipts and invoices, monthly generation and Accountant accounts.	Siyaasadaha lacagaha dugsiga, rasiidhada iyo qaansheegyada, samaynta bishii iyo akoonnada xisaabiyeyaasha.	سياسات رسوم المدرسة، والإيصالات والفواتير، والإنشاء الشهري، وحسابات المحاسبين.
+Fee settings	Dejinta lacagaha	إعدادات الرسوم
+Receipts & Invoices	Rasiidhada & Qaansheegyada	الإيصالات والفواتير
+Monthly Generation	Samaynta Bishii	الإنشاء الشهري
+Enter the monthly fee.	Geli lacagta bishii.	أدخل الرسوم الشهرية.
+Fee structure added. Monthly fees are generated for its students.	Qaab-dhismeedka lacagta waa la daray. Lacagaha bishii waxaa loo sameeyaa ardaydiisa.	تمت إضافة هيكل الرسوم. تُنشأ الرسوم الشهرية لطلابه.
+Edit fee structure · {name}	Wax ka beddel qaab-dhismeedka lacagta · {name}	تعديل هيكل الرسوم · {name}
+Add Fee Structure	Ku dar Qaab-dhismeedka Lacagta	إضافة هيكل رسوم
+{v1}. Fees already generated keep their amounts.	{v1}. Lacagaha horey loo sameeyay waxay haysanayaan qadarkooda.	{v1}. تحتفظ الرسوم المنشأة سابقًا بمبالغها.
+Monthly fee ({currency})	Lacagta bishii ({currency})	الرسوم الشهرية ({currency})
+New amount applies from	Qadarka cusub wuxuu dhaqan galayaa laga bilaabo	يُطبَّق المبلغ الجديد من
+Charged from	Laga dalacay	تُفرض من
+Months already charged keep their amount.	Bilaha horey loo dalacay waxay haysanayaan qadarkooda.	تحتفظ الأشهر المفروضة سابقًا بمبالغها.
+Students are charged from their own enrollment month.	Ardayda waxaa laga dalacaa bisha ay is diiwaangeliyeen.	تُفرض الرسوم على الطلاب من شهر قيدهم.
+Reason for the change (optional)	Sababta isbeddelka (ikhtiyaari)	سبب التغيير (اختياري)
+Months without a monthly fee	Bilaha aan lahayn lacag bishii	أشهر بلا رسوم شهرية
+Active: monthly fees are generated	Firfircoon: lacagaha bishii waa la sameeyaa	نشط: تُنشأ الرسوم الشهرية
+Inactive: no new monthly fees	Aan firfircoonayn: lacago bishii cusub ma jiraan	غير نشط: لا رسوم شهرية جديدة
+Notes	Qoraallo	ملاحظات
+Amount history	Taariikhda qadarka	سجل المبلغ
+Examination fees could not be loaded	Lacagaha imtixaanka lama soo rari karin	تعذّر تحميل رسوم الامتحانات
+Examination fees saved. Students assigned to scheduled examinations are charged.	Lacagaha imtixaanka waa la kaydiyay. Ardayda loo qoondeeyay imtixaannada la qorsheeyay waa lagu dalacayaa.	تم حفظ رسوم الامتحانات. تُفرض على الطلاب المعيّنين للامتحانات المجدولة.
+Charged to each student when they are assigned to a scheduled examination of the type. Separate from monthly fees.	Waxaa lagu dalacaa arday kasta marka loo qoondeeyo imtixaan la qorsheeyay oo noocaas ah. Waa ka gooni lacagaha bishii.	تُفرض على كل طالب عند تعيينه لامتحان مجدول من هذا النوع. منفصلة عن الرسوم الشهرية.
+Save examination fees	Kaydi lacagaha imtixaanka	حفظ رسوم الامتحانات
+Add examination types under Examinations → Types & Periods first.	Marka hore ku dar noocyada imtixaanka Imtixaannada → Noocyada & Xilliyada.	أضف أنواع الامتحانات أولًا في الامتحانات ← الأنواع والفترات.
+{name} {name2} fee	Lacagta {name} {name2}	رسوم {name} {name2}
+No fee	Lacag ma jirto	بلا رسوم
+Monthly fees by class	Lacagaha bishii fasal kasta	الرسوم الشهرية حسب الصف
+{name} · a change applies from the month you choose; months already charged keep their amounts.	{name} · isbeddelku wuxuu dhaqan galayaa bisha aad doorato; bilaha horey loo dalacay waxay haysanayaan qadarkooda.	{name} · يُطبَّق التغيير من الشهر الذي تختاره؛ وتحتفظ الأشهر المفروضة سابقًا بمبالغها.
+Fee structures belong to an academic year.	Qaab-dhismeedyada lacagaha waxay ka tirsan yihiin sanad dugsiyeed.	تنتمي هياكل الرسوم إلى عام دراسي.
+Fee structures could not be loaded	Qaab-dhismeedyada lacagaha lama soo rari karin	تعذّر تحميل هياكل الرسوم
+Fee structures	Qaab-dhismeedyada lacagaha	هياكل الرسوم
+Monthly fee per class	Lacagta bishii fasal kasta	الرسوم الشهرية لكل صف
+Monthly fee	Lacagta bishii	الرسوم الشهرية
+Examination fee	Lacagta imtixaanka	رسوم الامتحان
+Months without fee	Bilaha aan lacag lahayn	أشهر بلا رسوم
+No fee structures yet	Weli qaab-dhismeed lacag ma jiro	لا توجد هياكل رسوم بعد
+Add the monthly fee of each class. Monthly fees are then generated on the 1st of every month.	Ku dar lacagta bishii ee fasal kasta. Kadib lacagaha bishii waxaa la sameeyaa 1-da bil kasta.	أضف الرسوم الشهرية لكل صف. تُنشأ بعدها الرسوم الشهرية في الأول من كل شهر.
+Your School Owner has not set the fees yet.	Milkiilaha dugsigaagu weli ma dejin lacagaha.	لم يحدد مالك مدرستك الرسوم بعد.
+Charged	La dalacay	مفروض
+· students are charged from their enrollment month; individual adjustments are made on a student's account.	· ardayda waxaa laga dalacaa bisha qoritaankooda; hagaajinta gaarka ah waxaa lagu sameeyaa akoonka ardayga.	· تُفرض الرسوم على الطلاب من شهر قيدهم؛ وتُجرى التعديلات الفردية في حساب الطالب.
+The monthly fee of each class for the academic year, and examination fees by class and examination type.	Lacagta bishii ee fasal kasta sanad dugsiyeedka, iyo lacagaha imtixaanka fasal iyo nooc imtixaan kasta.	الرسوم الشهرية لكل صف للعام الدراسي، ورسوم الامتحانات حسب الصف ونوع الامتحان.
+Total invoices	Wadarta qaansheegyada	إجمالي الفواتير
+{draft} draft · {cancelled} cancelled	{draft} qabyo · {cancelled} la joojiyay	{draft} مسودة · {cancelled} ملغاة
+Unpaid (issued)	Aan la bixin (la soo saaray)	غير مدفوعة (صادرة)
+Invoice no. or student…	Lambarka qaansheegga ama ardayga…	رقم الفاتورة أو الطالب…
+Invoices have no payment deadline and are never overdue. Overdue applies to monthly fees, shown on Student Fees.	Qaansheegyadu ma laha waqti bixin weligoodna dib uma dhacaan. Dib u dhaca wuxuu khuseeyaa lacagaha bishii, oo lagu muujiyo Lacagaha Ardayda.	لا موعد نهائي لسداد الفواتير ولا تتأخر أبدًا. ينطبق التأخر على الرسوم الشهرية، ويظهر في رسوم الطلاب.
+Invoices could not be loaded	Qaansheegyada lama soo rari karin	تعذّر تحميل الفواتير
+Invoices, newest first	Qaansheegyada, kuwa ugu cusub marka hore	الفواتير، الأحدث أولًا
+Create an invoice for a student, or invoices for a whole class.	Samee qaansheeg arday, ama qaansheegyo fasal dhan.	أنشئ فاتورة لطالب، أو فواتير لصف كامل.
+Actions for {v1}	Ficillada {v1}	إجراءات لـ {v1}
+Preview	Hordhac	معاينة
+Download its bulk batch (PDF)	Soo deji kooxdeeda badan (PDF)	تنزيل دفعتها الجماعية (PDF)
+invoices	qaansheegyo	فواتير
+Invoices made when needed, one per student, with discounts, previous payments and the balance.	Qaansheegyo la sameeyo marka loo baahdo, mid arday kasta, oo leh dhimisyada, lacag-bixinnadii hore iyo hadhaaga.	فواتير تُنشأ عند الحاجة، واحدة لكل طالب، مع الخصومات والمدفوعات السابقة والرصيد.
+Bulk Invoice	Qaansheeg Badan	فاتورة جماعية
+Received ({recordedCount} payments)	La helay ({recordedCount} lacag-bixin)	المستلم ({recordedCount} دفعة)
+Reversed ({reversedCount})	La celiyay ({reversedCount})	المستردّ ({reversedCount})
+Version 1 records cash payments only.	Nooca 1 wuxuu diiwaangeliyaa lacag-bixinnada caddaanka ah oo keliya.	يسجّل الإصدار 1 المدفوعات النقدية فقط.
+Received by	Waxaa helay	استلمها
+Anyone	Qof kasta	أي شخص
+Receipt no., name or ID…	Lambarka rasiidhka, magac ama aqoonsi…	رقم الإيصال أو الاسم أو الرقم…
+Payments could not be loaded	Lacag-bixinnada lama soo rari karin	تعذّر تحميل المدفوعات
+Payments, newest first	Lacag-bixinnada, kuwa ugu cusub marka hore	المدفوعات، الأحدث أولًا
+Covers	Wuxuu daboolaa	تغطي
+Received	La helay	مستلم
+Record a payment to start.	Diiwaangeli lacag-bixin si aad u bilowdo.	سجّل دفعة للبدء.
+VOID	BURAY	ملغى
+In a cash closing	Xiritaan lacageed ku jira	في إقفال صندوق
+Print receipt {v1}	Daabac rasiidhka {v1}	طباعة الإيصال {v1}
+Download receipt {v1}	Soo deji rasiidhka {v1}	تنزيل الإيصال {v1}
+Reverse	Celi	استرداد
+payments	lacag-bixinno	مدفوعات
+Reverse payment {v1}?	Ma celinaysaa lacag-bixinta {v1}?	استرداد الدفعة {v1}؟
+{money} goes back onto the fees it paid. The payment stays on record and its receipt is marked VOID. This cannot be undone.	{money} wuxuu dib ugu noqonayaa lacagihii uu bixiyay. Lacag-bixintu diiwaanka ayay ku sii jiraysaa, rasiidhkeedana waxaa lagu calaamadinayaa BURAY. Tan dib looma celin karo.	يعود {money} إلى الرسوم التي سدّدها. تبقى الدفعة مسجّلة ويُوسم إيصالها «ملغى». لا يمكن التراجع عن ذلك.
+Reverse payment	Celi lacag-bixinta	استرداد الدفعة
+Cash payments, each allocated to the exact fees it pays, with its receipt.	Lacag-bixinno caddaan ah, mid kastaa loo qoondeeyay lacagaha saxda ah ee uu bixiyo, oo leh rasiidhkiisa.	مدفوعات نقدية، كل منها موزّع على الرسوم التي يسددها بالضبط، مع إيصالها.
+This account could not be loaded	Akoonkan lama soo rari karin	تعذّر تحميل هذا الحساب
+The student is not in your branch, or does not exist.	Ardaygu kuma jiro laantaada, ama ma jiro.	الطالب ليس في فرعك، أو غير موجود.
+Loading the account…	Akoonka ayaa la soo rarayaa…	جارٍ تحميل الحساب…
+Not enrolled this year	Sanadkan lama qorin	غير مقيد هذا العام
+Guardian: {guardianName} ·	Waalidka: {guardianName} ·	ولي الأمر: {guardianName} ·
+More account actions	Ficillo kale oo akoonka	إجراءات أخرى للحساب
+New invoice	Qaansheeg cusub	فاتورة جديدة
+Adjust monthly fee	Hagaaji lacagta bishii	تعديل الرسوم الشهرية
+Add a charge	Ku dar lacag	إضافة رسم
+Clearance details	Faahfaahinta oggolaanshaha	تفاصيل براءة الذمة
+Move to another branch	U wareeji laan kale	نقل إلى فرع آخر
+Account	Akoon	الحساب
+Obligations ({length})	Waajibaadka ({length})	الالتزامات ({length})
+Payments ({length})	Lacag-bixinnada ({length})	المدفوعات ({length})
+Invoices ({length})	Qaansheegyada ({length})	الفواتير ({length})
+Discounts & adjustments	Dhimisyada & hagaajinta	الخصومات والتعديلات
+Total obligations ({count})	Wadarta waajibaadka ({count})	إجمالي الالتزامات ({count})
+Nothing overdue	Waxba dib uma dhicin	لا شيء متأخر
+Fee breakdown	Faahfaahinta lacagaha	تفصيل الرسوم
+All years:	Dhammaan sannadaha:	كل الأعوام:
+still owed.	weli lagu leeyahay.	ما زال مستحقًا.
+Monthly status	Xaaladda bishii	الحالة الشهرية
+Each month's fee this year.	Lacagta bil kasta sanadkan.	رسوم كل شهر هذا العام.
+Green: paid · amber: part paid · red: overdue · dashed: not charged.	Cagaar: la bixiyay · huruud: qayb la bixiyay · casaan: dib u dhacay · xarriiq go'an: lama dalacin.	أخضر: مدفوع · كهرماني: مدفوع جزئيًا · أحمر: متأخر · متقطع: غير مفروض.
+Original	Asalka	الأصلي
+No fees yet	Weli lacag ma jirto	لا توجد رسوم بعد
+Monthly fees appear on the 1st of each month once the class has a fee structure.	Lacagaha bishii waxay muuqdaan 1-da bil kasta marka fasalku leeyahay qaab-dhismeed lacag.	تظهر الرسوم الشهرية في الأول من كل شهر بعد أن يكون للصف هيكل رسوم.
+adjusted	la hagaajiyay	معدّل
+Adjust amount	Hagaaji qadarka	تعديل المبلغ
+Cancel fee	Jooji lacagta	إلغاء الرسم
+Reinstate fee	Soo celi lacagta	إعادة الرسم
+Charged {dayText}	La dalacay {dayText}	فُرض {dayText}
+No invoices yet.	Weli qaansheeg ma jiro.	لا توجد فواتير بعد.
+Draft invoice	Qaansheeg qabyo ah	فاتورة مسودة
+Discounts & scholarships	Dhimisyada & deeqaha waxbarasho	الخصومات والمنح
+Give	Bixi	منح
+No discounts.	Dhimis ma jirto.	لا توجد خصومات.
+· {reason} · by	· {reason} · waxaa sameeyay	· {reason} · بواسطة
+Taken off so far:	Ilaa hadda laga dhimay:	المخصوم حتى الآن:
+ · revoked {dayText}: {revokeReason}	 · laga noqday {dayText}: {revokeReason}	 · أُلغي {dayText}: {revokeReason}
+Individual fee adjustments	Hagaajinta lacagaha gaarka ah	تعديلات الرسوم الفردية
+Adjust	Hagaaji	تعديل
+No adjustments: the class fee applies.	Hagaajin ma jirto: lacagta fasalka ayaa dhaqan gasha.	لا تعديلات: تُطبَّق رسوم الصف.
+a month	bishii	شهريًا
+end of year	dhammaadka sanadka	نهاية العام
+By {createdBy} (	Waxaa sameeyay {createdBy} (	بواسطة {createdBy} (
+) on	) maalinta	) في
+ · ended: {endReason}	 · la dhammeeyay: {endReason}	 · انتهى: {endReason}
+End	Dhammee	إنهاء
+Ended	La dhammeeyay	منتهٍ
+Financial history	Taariikhda maaliyadeed	السجل المالي
+Every change to this account, newest first.	Isbeddel kasta oo akoonkan ku dhacay, kuwa ugu cusub marka hore.	كل تغيير على هذا الحساب، الأحدث أولًا.
+{money} goes back onto the fees it paid. The payment stays on record and its receipt is marked VOID.	{money} wuxuu dib ugu noqonayaa lacagihii uu bixiyay. Lacag-bixintu diiwaanka ayay ku sii jiraysaa, rasiidhkeedana waxaa lagu calaamadinayaa BURAY.	يعود {money} إلى الرسوم التي سدّدها. تبقى الدفعة مسجّلة ويُوسم إيصالها «ملغى».
+Adjust {v1}	Hagaaji {v1}	تعديل {v1}
+Original {money}. Discounts stay as they are; the change is recorded with your reason.	Asalka {money}. Dhimisyadu sidooda ayay ahaanayaan; isbeddelka waxaa lagu diiwaangelinayaa sababtaada.	الأصلي {money}. تبقى الخصومات كما هي؛ ويُسجَّل التغيير مع سببك.
+It is no longer owed. It stays on record; anything already paid towards it is kept.	Hadda lama lagu leeyahay. Diiwaanka ayuu ku sii jiraa; wixii horey loogu bixiyay waa la hayaa.	لم يعد مستحقًا. يبقى مسجّلًا؛ ويُحتفظ بأي مبلغ سُدّد عنه.
+Reinstate {v1}?	Ma soo celinaysaa {v1}?	إعادة {v1}؟
+Reinstate	Soo celi	إعادة
+Fees not paid at all from the current month lose it. Fees already paid keep their discount.	Lacagaha aan gabi ahaanba la bixin laga bilaabo bishan way waayayaan. Lacagaha horey loo bixiyay waxay haysanayaan dhimistooda.	تفقده الرسوم غير المدفوعة إطلاقًا من الشهر الحالي. تحتفظ الرسوم المدفوعة بخصمها.
+End this adjustment?	Ma dhammaynaysaa hagaajintan?	إنهاء هذا التعديل؟
+Monthly fees generated from now on use the class fee. Fees already charged keep their amounts.	Lacagaha bishii ee hadda laga bilaabo la sameeyo waxay isticmaalayaan lacagta fasalka. Lacagaha horey loo dalacay waxay haysanayaan qadarkooda.	تستخدم الرسوم الشهرية المنشأة من الآن رسوم الصف. تحتفظ الرسوم المفروضة سابقًا بمبالغها.
+End adjustment	Dhammee hagaajinta	إنهاء التعديل
+A student's financial account.	Akoonka maaliyadeed ee ardayga.	الحساب المالي للطالب.
+Name or Student ID…	Magac ama aqoonsiga ardayga…	الاسم أو رقم الطالب…
+Fee status	Xaaladda lacagaha	حالة الرسوم
+Student fees could not be loaded	Lacagaha ardayda lama soo rari karin	تعذّر تحميل رسوم الطلاب
+Student fee accounts	Akoonnada lacagaha ardayda	حسابات رسوم الطلاب
+Students and their fees for the year	Ardayda iyo lacagahooda sanadka	الطلاب ورسومهم للعام
+Change the filters, or enroll students in the academic year.	Beddel shaandhooyinka, ama arday ku qor sanad dugsiyeedka.	غيّر المرشحات، أو قيّد الطلاب في العام الدراسي.
+overdue	dib u dhacay	متأخر
+Reminders could not be loaded	Xasuusinta lama soo rari karin	تعذّر تحميل التذكيرات
+Parent reminders are off	Xasuusinta waalidiinta waa dansan tahay	تذكيرات أولياء الأمور متوقفة
+Your School Owner can turn them on under Fees → Settings. The list below still shows guardians of students with overdue fees.	Milkiilaha dugsigaagu wuu ku shidi karaa Lacagaha → Dejinta. Liiska hoose wuxuu weli muujinayaa waalidiinta ardayda leh lacagaha dib u dhacay.	يمكن لمالك مدرستك تشغيلها من الرسوم ← الإعدادات. ما زالت القائمة أدناه تعرض أولياء أمور الطلاب ذوي الرسوم المتأخرة.
+First reminder after {firstAfterDays} days overdue, then every {repeatDays} days. EduTrack has no direct WhatsApp or SMS service: send from your phone, then mark it sent.	Xasuusinta koowaad kadib {firstAfterDays} maalmood oo dib u dhac ah, kadibna {repeatDays} maalmood kasta. EduTrack ma laha adeeg toos ah oo WhatsApp ama SMS: ka dir taleefankaaga, kadib calaamadee in la diray.	التذكير الأول بعد {firstAfterDays} يومًا من التأخر، ثم كل {repeatDays} يومًا. لا يملك EduTrack خدمة واتساب أو رسائل مباشرة: أرسل من هاتفك ثم ضع علامة «أُرسل».
+Guardians to remind	Waalidiinta la xasuusinayo	أولياء الأمور المطلوب تذكيرهم
+Last reminder	Xasuusintii ugu dambeysay	آخر تذكير
+Send	Dir	إرسال
+Nobody to remind	Cid la xasuusiyo ma jirto	لا أحد لتذكيره
+No student is overdue long enough for a reminder.	Arday dib u dhacay muddo ku filan oo xasuusin ah ma jiro.	لا يوجد طالب متأخر بما يكفي لتذكير.
+WhatsApp	WhatsApp	واتساب
+SMS	SMS	رسالة نصية
+Called	La wacay	تم الاتصال
+Every student's financial account: what they owe, what they paid, and what is overdue.	Akoonka maaliyadeed ee arday kasta: waxa lagu leeyahay, waxa uu bixiyay, iyo waxa dib u dhacay.	الحساب المالي لكل طالب: ما عليه، وما دفعه، وما تأخر.
+Student fees	Lacagaha ardayda	رسوم الطلاب
+Accounts	Akoonnada	الحسابات
+Parent reminders	Xasuusinta waalidiinta	تذكيرات أولياء الأمور
+Unpaid	Aan la bixin	غير مدفوع
+Not charged	Lama dalacin	غير مفروض
+Issued	La soo saaray	صادرة
+Balanced	Isku dheeli tiran	متوازن
+Shortage	Yaraan	عجز
+Surplus	Dheeraad	زيادة
+Other charge	Lacag kale	رسم آخر
+Enter the amount paid for {period}.	Geli qadarka loo bixiyay {period}.	أدخل المبلغ المدفوع عن {period}.
+Choose what this payment pays.	Dooro waxa lacag-bixintani bixinayso.	اختر ما تسدده هذه الدفعة.
+Your school does not accept part payments: pay each chosen fee in full.	Dugsigaagu ma aqbalo lacag-bixin qayb ah: si buuxda u bixi lacag kasta oo la doortay.	لا تقبل مدرستك الدفعات الجزئية: سدّد كل رسم مختار بالكامل.
+A part payment is at least {money}.	Lacag-bixinta qaybta ahi waa ugu yaraan {money}.	الدفعة الجزئية {money} على الأقل.
+The fees chosen add up to {money}, not the amount received.	Lacagaha la doortay waxay isku geynayaan {money}, ma aha qadarka la helay.	مجموع الرسوم المختارة {money}، وليس المبلغ المستلم.
+taken	la qaatay	مأخوذ
+scheduled	la qorsheeyay	مجدول
+Fees (month)	Lacagaha (bisha)	الرسوم (الشهر)
+Fee Collection	Ururinta Lacagaha	تحصيل الرسوم
+SCHOOL	DUGSI	المدرسة
+Teacher Check-In	Imaanshaha Macallinka	تسجيل حضور المعلم
+Check-In	Imaansho	تسجيل الحضور
+Successful!	Waa lagu guulaystay!	تم بنجاح!
+Staff check in from the EduTrack mobile app (illustration).	Shaqaaluhu waxay imaanshaha ka sameeyaan app-ka mobilka ee EduTrack (sawir tusaale ah).	يسجّل الموظفون حضورهم من تطبيق EduTrack للجوال (رسم توضيحي).
+{name} — school management	{name} — maaraynta dugsiga	{name} — إدارة المدرسة
+Staff Members	Shaqaalaha	الموظفون
+Uptime	Waqtiga shaqeynta	مدة التشغيل
+Connected modules	Qaybaha isku xiran	الوحدات المترابطة
+Roles, one platform	Doorar, hal madal	أدوار، منصة واحدة
+Office and staff apps	App-ka xafiiska iyo shaqaalaha	تطبيقات المكتب والموظفين
+Schools of any size	Dugsiyo cabbir kasta leh	مدارس بأي حجم
+EduTrack for our school	EduTrack dugsigayaga	EduTrack لمدرستنا
+Features	Astaamaha	المزايا
+How It Works	Sida uu u Shaqeeyo	كيف يعمل
+Pricing	Qiimaha	الأسعار
+About	Nagu saabsan	حول
+Manage student records and enrollments	Maaree diiwaannada ardayda iyo qoritaannada	إدارة سجلات الطلاب وقيدهم
+Staff profiles, roles and permissions	Xogta shaqaalaha, doorarka iyo oggolaanshaha	ملفات الموظفين وأدوارهم وصلاحياتهم
+Student and staff attendance tracking	La socodka imaanshaha ardayda iyo shaqaalaha	تتبع حضور الطلاب والموظفين
+Create exams, enter marks and results	Samee imtixaanno, geli dhibcaha iyo natiijooyinka	إنشاء الامتحانات وإدخال الدرجات والنتائج
+Fees, invoices, payments and reports	Lacagaha, qaansheegyada, lacag-bixinnada iyo warbixinnada	الرسوم والفواتير والمدفوعات والتقارير
+Class schedules and teaching plans	Jadwallada fasallada iyo qorshayaasha waxbarida	جداول الصفوف وخطط التدريس
+Academic, financial and operational reports	Warbixinno waxbarasho, maaliyadeed iyo hawlgal	تقارير أكاديمية ومالية وتشغيلية
+Set up the school and overall policies	Diyaari dugsiga iyo siyaasadaha guud	إعداد المدرسة والسياسات العامة
+Manage branches, classes and operations	Maaree laamaha, fasallada iyo hawlgallada	إدارة الفروع والصفوف والعمليات
+Take attendance, manage classes and enter marks	Qaado imaanshaha, maaree fasallada oo geli dhibcaha	تسجيل الحضور وإدارة الصفوف وإدخال الدرجات
+Handle fees, payments and cash closing	Maaree lacagaha, lacag-bixinnada iyo xiritaanka lacagta	إدارة الرسوم والمدفوعات وإقفال الصندوق
+{name} home	Bogga hore ee {name}	الصفحة الرئيسية لـ {name}
+Get Started	Bilow	ابدأ
+Close menu	Xir liiska	إغلاق القائمة
+Open menu	Fur liiska	فتح القائمة
+School Management System	Nidaamka Maaraynta Dugsiga	نظام إدارة المدارس
+One Platform.	Hal Madal.	منصة واحدة.
+Complete School	Maaraynta Dugsiga	إدارة مدرسية
+Management.	oo Dhammaystiran.	متكاملة.
+A modern and integrated system to manage students, staff, attendance, examinations, fees and school operations for schools of any size.	Nidaam casri ah oo isku dhafan oo lagu maareeyo ardayda, shaqaalaha, imaanshaha, imtixaannada, lacagaha iyo hawlgallada dugsiga, dugsiyo cabbir kasta leh.	نظام حديث ومتكامل لإدارة الطلاب والموظفين والحضور والامتحانات والرسوم وعمليات المدرسة لمدارس بأي حجم.
+Get Started Free	Bilow Bilaash	ابدأ مجانًا
+See How It Works	Eeg Sida uu u Shaqeeyo	شاهد كيف يعمل
+Secure & Reliable	Ammaan & La Isku Halleyn Karo	آمن وموثوق
+Key Features	Astaamaha Muhiimka ah	المزايا الرئيسية
+Powerful Modules for Modern Schools	Qaybo Awood leh oo Dugsiyada Casriga ah	وحدات قوية للمدارس الحديثة
+Everything your school needs, in one connected platform.	Wax kasta oo dugsigaagu u baahan yahay, hal madal oo isku xiran.	كل ما تحتاجه مدرستك في منصة واحدة مترابطة.
+How EduTrack Works	Sida EduTrack u Shaqeeyo	كيف يعمل EduTrack
+A connected platform for everyone in your school.	Madal isku xiran oo qof kasta oo dugsigaaga ah.	منصة مترابطة لكل من في مدرستك.
+EduTrack in numbers	EduTrack tirooyin ahaan	EduTrack بالأرقام
+EduTrack at a glance	EduTrack jaleecada koowaad	EduTrack في لمحة
+Ready to Digitize Your School?	Diyaar ma u tahay inaad Dugsigaaga Dijitaal ka dhigto?	هل أنت مستعد لرقمنة مدرستك؟
+Join schools that trust EduTrack to simplify management, improve efficiency and drive better learning outcomes.	Ku biir dugsiyada ku kalsoon EduTrack si ay u fududeeyaan maaraynta, u hagaajiyaan waxtarka oo ay u keenaan natiijooyin waxbarasho oo wanaagsan.	انضم إلى المدارس التي تثق بـ EduTrack لتبسيط الإدارة وتحسين الكفاءة وتحقيق نتائج تعلم أفضل.
+EduTrack sets up each school’s account. Already set up? Sign in with the details you were given.	EduTrack ayaa diyaariya akoonka dugsi kasta. Horey ma loo diyaariyay? Ku soo gal xogta lagu siiyay.	يُعدّ EduTrack حساب كل مدرسة. هل أُعدّ حسابك؟ سجّل الدخول بالبيانات التي حصلت عليها.
+Get Started Today	Maanta Bilow	ابدأ اليوم
+{name} brings a school’s students, staff, attendance, examinations, timetables and fees into one platform, with a web workspace for the office and a mobile app for staff.	{name} wuxuu isu keenaa ardayda dugsiga, shaqaalaha, imaanshaha, imtixaannada, jadwallada iyo lacagaha hal madal, oo leh goob shaqo shabakadeed xafiiska iyo app mobil ah shaqaalaha.	يجمع {name} طلاب المدرسة وموظفيها وحضورها وامتحاناتها وجداولها ورسومها في منصة واحدة، مع مساحة عمل على الويب للمكتب وتطبيق جوال للموظفين.
+Product	Alaab	المنتج
+Company	Shirkad	الشركة
+Contact	Xiriir	اتصل بنا
+Support	Taageero	الدعم
+EduTrack on social media	EduTrack baraha bulshada	EduTrack على وسائل التواصل
+{name}. All rights reserved.	{name}. Xuquuqda oo dhan way xifdisan tahay.	{name}. جميع الحقوق محفوظة.
+The Manager could not be {verb}. Try again.	Maamulaha lama {verb} karin. Isku day mar kale.	تعذّر {verb} المدير. حاول مرة أخرى.
+Choose the branch to move this Manager to.	Dooro laanta loo wareejinayo maamulahan.	اختر الفرع لنقل هذا المدير إليه.
+Transferring…	Waa la wareejinayaa…	جارٍ النقل…
+Currently at	Hadda wuxuu joogaa	حاليًا في
+. After the transfer the Manager works only in the new branch, from their next action. The earlier assignment is kept in the history.	. Wareejinta kadib maamuluhu wuxuu ka shaqeynayaa oo keliya laanta cusub, laga bilaabo ficilkiisa xiga. Qoondayntii hore waxaa lagu hayaa taariikhda.	. بعد النقل يعمل المدير في الفرع الجديد فقط، ابتداءً من إجرائه التالي. يُحفظ التعيين السابق في السجل.
+New branch	Laan cusub	الفرع الجديد
+Your school has no other branch to transfer to.	Dugsigaagu ma laha laan kale oo loo wareejiyo.	لا يوجد لمدرستك فرع آخر للنقل إليه.
+will be signed out at once and cannot sign in until reactivated. The account, branch assignment and history are kept.	isla markiiba waa laga saarayaa mana soo geli karo ilaa dib loo hawlgeliyo. Akoonka, qoondaynta laanta iyo taariikhda waa la hayaa.	سيُسجَّل خروجه فورًا ولن يتمكن من الدخول حتى إعادة التفعيل. يُحتفظ بالحساب وتعيين الفرع والسجل.
+Recorded with the account and in the audit log.	Waxaa lagu diiwaangeliyay akoonka iyo diiwaanka hubinta.	يُسجَّل مع الحساب وفي سجل التدقيق.
+will be able to sign in again with their password.	mar kale ayuu ku soo geli karaa furaha sirtiisa.	سيتمكن من الدخول مرة أخرى بكلمة مروره.
+Reset Password	Dib u deji Furaha Sirta	إعادة تعيين كلمة المرور
+Set Temporary Password	Deji Furaha Sirta Ku Meel Gaarka ah	تعيين كلمة مرور مؤقتة
+will be signed out and must choose a new password at the next sign-in. Their status does not change.	waa laga saarayaa waana inuu doortaa furaha sirta cusub soo gelitaanka xiga. Xaaladdiisu isma beddesho.	سيُسجَّل خروجه ويجب أن يختار كلمة مرور جديدة عند الدخول التالي. لا تتغير حالته.
+New temporary password	Furaha sirta ku meel gaarka ah ee cusub	كلمة مرور مؤقتة جديدة
+At least {PASSWORD_MIN} characters. Give it to the Manager yourself; it is not shown again.	Ugu yaraan {PASSWORD_MIN} xaraf. Adiga qudhaadu sii maamulaha; mar kale lama muujinayo.	{PASSWORD_MIN} أحرف على الأقل. أعطها للمدير بنفسك؛ لن تُعرض مرة أخرى.
+Manager created	Maamulaha waa la sameeyay	تم إنشاء المدير
+Transferred	La wareejiyay	تم النقل
+Manager suspended	Maamulaha waa la hakiyay	تم تعليق المدير
+Manager reactivated	Maamulaha dib ayaa loo hawlgeliyay	تمت إعادة تفعيل المدير
+New temporary password set	Furaha sirta ku meel gaarka ah ee cusub waa la dejiyay	تم تعيين كلمة مرور مؤقتة جديدة
+Temporary password changed by the Manager	Furaha sirta ku meel gaarka ah waxaa beddelay maamulaha	غيّر المدير كلمة المرور المؤقتة
+From {formatUtc} until {formatUtc2}.	Laga bilaabo {formatUtc} ilaa {formatUtc2}.	من {formatUtc} حتى {formatUtc2}.
+Since {formatUtc}.	Tan iyo {formatUtc}.	منذ {formatUtc}.
+Could not load history.	Taariikhda lama soo rari karin.	تعذّر تحميل السجل.
+Your school is suspended: Managers cannot be changed until it is reactivated.	Dugsigaaga waa la hakiyay: maamulayaasha lama beddeli karo ilaa dib loo hawlgeliyo.	مدرستك معلّقة: لا يمكن تغيير المديرين حتى إعادة تفعيلها.
+Edit Manager	Wax ka beddel Maamulaha	تعديل المدير
+Transfer	Wareeji	نقل
+This Manager is suspended	Maamulahan waa la hakiyay	هذا المدير معلّق
+Reason: {suspensionReason}. They cannot sign in; the account and history are kept.	Sababta: {suspensionReason}. Ma soo geli karaan; akoonka iyo taariikhda waa la hayaa.	السبب: {suspensionReason}. لا يمكنه تسجيل الدخول؛ ويُحتفظ بالحساب والسجل.
+The Manager must choose a new password at their next sign-in before they can do anything else.	Maamuluhu waa inuu doortaa furaha sirta cusub soo gelitaankiisa xiga ka hor inta uusan samayn wax kale.	يجب على المدير اختيار كلمة مرور جديدة عند دخوله التالي قبل أن يتمكن من فعل أي شيء آخر.
+· suspended branch	· laan la hakiyay	· فرع معلّق
+Branch assignments	Qoondaynta laamaha	تعيينات الفروع
+This Manager no longer exists in your school.	Maamulahan hadda kuma jiro dugsigaaga.	لم يعد هذا المدير موجودًا في مدرستك.
+The Manager could not be saved. Try again.	Maamulaha lama kaydin karin. Isku day mar kale.	تعذّر حفظ المدير. حاول مرة أخرى.
+Add Manager	Ku dar Maamule	إضافة مدير
+The Manager is active once added and must change the temporary password at first sign-in.	Maamuluhu wuu firfircoon yahay marka la daro waana inuu beddelaa furaha sirta ku meel gaarka ah soo gelitaanka koowaad.	يصبح المدير نشطًا بمجرد إضافته ويجب أن يغيّر كلمة المرور المؤقتة عند أول دخول.
+The Manager signs in with this email.	Maamuluhu wuxuu ku soo galaa iimaylkan.	يسجّل المدير الدخول بهذا البريد.
+Your school has no branches yet	Dugsigaagu weli ma laha laamo	لا توجد فروع لمدرستك بعد
+At least {PASSWORD_MIN} characters. Give it to the Manager yourself; it is not shown again. They must change it at first sign-in.	Ugu yaraan {PASSWORD_MIN} xaraf. Adiga qudhaadu sii maamulaha; mar kale lama muujinayo. Waa inuu beddelaa soo gelitaanka koowaad.	{PASSWORD_MIN} أحرف على الأقل. أعطها للمدير بنفسك؛ لن تُعرض مرة أخرى. يجب تغييرها عند أول دخول.
+Managers of your school	Maamulayaasha dugsigaaga	مديرو مدرستك
+No Managers found	Maamule lama helin	لم يُعثر على مديرين
+No Managers match your search and filters.	Maamule ku habboon raadintaada iyo shaandhooyinka ma jiro.	لا يوجد مديرون يطابقون بحثك ومرشحاتك.
+No Managers yet	Weli maamule ma jiro	لا يوجد مديرون بعد
+Add a Manager for one of your branches. You set a temporary password that they change at first sign-in.	Ku dar maamule mid ka mid ah laamahaaga. Waxaad dejinaysaa furaha sirta ku meel gaar ah oo uu beddelo soo gelitaanka koowaad.	أضف مديرًا لأحد فروعك. تعيّن كلمة مرور مؤقتة يغيّرها عند أول دخول.
+Temporary	Ku meel gaar	مؤقتة
+Changed	La beddelay	مُغيّرة
+Total Managers	Wadarta Maamulayaasha	إجمالي المديرين

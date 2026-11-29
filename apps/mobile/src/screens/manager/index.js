@@ -15,11 +15,12 @@ import {
   SessionMarksScreen,
 } from './ManagerScreens';
 import ManagerDevicesScreen from '../devices/ManagerDevicesScreen';
-
+
+import { t } from '../../i18n/index.js';
 export const managerTabs = [
-  { name: 'ManagerHome', label: 'Home', component: ManagerHomeScreen, icon: 'home' },
-  { name: 'ManagerStudentsTab', label: 'Students', component: ManagerStudentsScreen, icon: 'school' },
-  { name: 'ManagerAttendanceTab', label: 'Attendance', component: ManagerAttendanceScreen, icon: 'checkbox' },
+  { name: 'ManagerHome', label: t('Home'), component: ManagerHomeScreen, icon: 'home' },
+  { name: 'ManagerStudentsTab', label: t('Students'), component: ManagerStudentsScreen, icon: 'school' },
+  { name: 'ManagerAttendanceTab', label: t('Attendance'), component: ManagerAttendanceScreen, icon: 'checkbox' },
   { name: 'More', component: MoreScreen, icon: 'grid' },
 ];
 

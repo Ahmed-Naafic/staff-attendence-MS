@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.js';
 /*
  * The teacher's classes and subjects (GET /api/teacher/teaching): their live teaching assignments,
  * grouped by class, with the lessons a week and how many are in the published timetable.
@@ -23,7 +24,7 @@ export function teachingSections(view) {
 }
 
 /** "Mathematics" or "Class teacher". */
-export const assignmentTitle = (a) => (a.role === 'class' ? 'Class teacher' : a.subject?.name ?? 'Subject');
+export const assignmentTitle = (a) => (a.role === 'class' ? t('Class teacher') : a.subject?.name ?? 'Subject');
 
 /** "4 lessons a week · 4 in your timetable", "… · not in the timetable yet", or '' (class teacher). */
 export function lessonsText(a) {

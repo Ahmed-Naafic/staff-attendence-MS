@@ -2,18 +2,19 @@ import { Activity, Database, Download, Eraser, RotateCcw, RotateCw, TriangleAler
 import { Badge, Button, Card, CardContent, CardHeader } from '../../../components/ui';
 import { UNAVAILABLE } from '../utils/settingsOptions.js';
 
-const NOT_CONNECTED = 'Not connected yet';
+import { t } from '../../../i18n/index.js';
+const NOT_CONNECTED = t('Not connected yet');
 
 /** Live service status needs the backend; until then the card says so instead of claiming a status. */
 export function PlatformStatusCard() {
   return (
     <Card as="section" aria-labelledby="settings-status">
-      <CardHeader titleAs="h2" title={<span id="settings-status">Platform Status</span>} />
+      <CardHeader titleAs="h2" title={<span id="settings-status">{t('Platform Status')}</span>} />
       <CardContent className="flex flex-col items-start gap-2">
         <Badge variant="neutral" dot>
-          Not monitored yet
+          {t('Not monitored yet')}
         </Badge>
-        <p className="text-small text-fg-muted">Live service status appears once the platform is connected to its services.</p>
+        <p className="text-small text-fg-muted">{t('Live service status appears once the platform is connected to its services.')}</p>
       </CardContent>
     </Card>
   );
@@ -22,16 +23,16 @@ export function PlatformStatusCard() {
 /** Version and database from the project; live figures (storage, uptime, backups) need the backend. */
 export function SystemInfoCard({ system }) {
   const rows = [
-    ['Platform version', system.version],
-    ['Web app build', import.meta.env.PROD ? 'Production' : 'Development'],
+    [t('Platform version'), system.version],
+    [t('Web app build'), import.meta.env.PROD ? 'Production' : 'Development'],
     ['Database', system.database],
-    ['Storage usage', NOT_CONNECTED],
+    [t('Storage usage'), NOT_CONNECTED],
     ['Uptime', NOT_CONNECTED],
-    ['Last backup', NOT_CONNECTED],
+    [t('Last backup'), NOT_CONNECTED],
   ];
   return (
     <Card as="section" aria-labelledby="settings-system">
-      <CardHeader titleAs="h2" title={<span id="settings-system">System Information</span>} />
+      <CardHeader titleAs="h2" title={<span id="settings-system">{t('System Information')}</span>} />
       <CardContent>
         <dl className="flex flex-col divide-y divide-border-subtle">
           {rows.map(([label, value]) => (
@@ -49,15 +50,15 @@ export function SystemInfoCard({ system }) {
 /** Maintenance shortcuts from the reference. None exist yet, so all are unavailable. */
 export function QuickActionsCard() {
   const actions = [
-    { label: 'Clear System Cache', icon: Eraser },
-    { label: 'Rebuild Search Index', icon: Database },
-    { label: 'View System Health', icon: Activity },
-    { label: 'Download System Logs', icon: Download },
-    { label: 'Restart Services', icon: RotateCw, variant: 'danger' },
+    { label: t('Clear System Cache'), icon: Eraser },
+    { label: t('Rebuild Search Index'), icon: Database },
+    { label: t('View System Health'), icon: Activity },
+    { label: t('Download System Logs'), icon: Download },
+    { label: t('Restart Services'), icon: RotateCw, variant: 'danger' },
   ];
   return (
     <Card as="section" aria-labelledby="settings-quick-actions">
-      <CardHeader titleAs="h2" title={<span id="settings-quick-actions">Quick Actions</span>} />
+      <CardHeader titleAs="h2" title={<span id="settings-quick-actions">{t('Quick Actions')}</span>} />
       <CardContent>
         <ul className="flex flex-col gap-2.5">
           {actions.map((action) => (
@@ -87,17 +88,17 @@ export function DangerZoneCard() {
         title={
           <span id="settings-danger" className="flex items-center gap-2 text-error-fg">
             <TriangleAlert aria-hidden="true" className="size-[1.125rem]" />
-            Danger Zone
+            {t('Danger Zone')}
           </span>
         }
-        description="These actions affect the whole platform and cannot be undone."
+        description={t('These actions affect the whole platform and cannot be undone.')}
       />
       <CardContent className="flex flex-col gap-2.5">
         <Button variant="outline" leftIcon={Wrench} unavailableReason={UNAVAILABLE.operations} className="w-full justify-start">
-          Maintenance Mode
+          {t('Maintenance Mode')}
         </Button>
         <Button variant="danger" leftIcon={RotateCcw} unavailableReason={UNAVAILABLE.operations} className="w-full justify-start">
-          Reset Platform
+          {t('Reset Platform')}
         </Button>
       </CardContent>
     </Card>

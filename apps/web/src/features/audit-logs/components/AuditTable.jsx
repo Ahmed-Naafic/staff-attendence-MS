@@ -20,6 +20,7 @@ import { actionOf, targetTypes } from '../utils/auditTypes.js';
 import { PAGE_SIZES } from '../utils/filterAuditLogs.js';
 import { AuditAction, ResultBadge, RoleBadge } from './AuditBadges.jsx';
 
+import { t } from '../../../i18n/index.js';
 const COLUMNS = 10;
 
 /**
@@ -29,22 +30,22 @@ const COLUMNS = 10;
 export function AuditTable({ rows, total, page, pageSize, offset, onPageChange, onPageSizeChange, selectedId, search, isFiltered, onReset }) {
   return (
     <Card className="overflow-hidden">
-      <div role="region" aria-label="Audit events" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+      <div role="region" aria-label={t('Audit events')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
         {/* Tighter cell padding so all ten columns fit from 1536px; Target Type and IP Address
             (also in the details panel) show from 1536px. */}
-        <Table caption="Audit events, newest first" className="[&_td]:px-2.5 [&_th]:px-2.5">
+        <Table caption={t('Audit events, newest first')} className="[&_td]:px-2.5 [&_th]:px-2.5">
           <TableHead>
             <TableRow interactive={false}>
               <TableHeaderCell className="w-12">#</TableHeaderCell>
-              <TableHeaderCell>Date &amp; Time</TableHeaderCell>
-              <TableHeaderCell>User</TableHeaderCell>
-              <TableHeaderCell>Role</TableHeaderCell>
-              <TableHeaderCell>Action</TableHeaderCell>
-              <TableHeaderCell className="hidden 2xl:table-cell">Target Type</TableHeaderCell>
-              <TableHeaderCell>Target</TableHeaderCell>
-              <TableHeaderCell className="hidden 2xl:table-cell">IP Address</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell align="right">Details</TableHeaderCell>
+              <TableHeaderCell>{t('Date & Time')}</TableHeaderCell>
+              <TableHeaderCell>{t('User')}</TableHeaderCell>
+              <TableHeaderCell>{t('Role')}</TableHeaderCell>
+              <TableHeaderCell>{t('Action')}</TableHeaderCell>
+              <TableHeaderCell className="hidden 2xl:table-cell">{t('Target Type')}</TableHeaderCell>
+              <TableHeaderCell>{t('Target')}</TableHeaderCell>
+              <TableHeaderCell className="hidden 2xl:table-cell">{t('IP Address')}</TableHeaderCell>
+              <TableHeaderCell>{t('Status')}</TableHeaderCell>
+              <TableHeaderCell align="right">{t('Details')}</TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -53,11 +54,11 @@ export function AuditTable({ rows, total, page, pageSize, offset, onPageChange, 
                 <TableEmpty
                   columns={COLUMNS}
                   icon={SearchX}
-                  title="No audit events found"
-                  description="No audit events match your search and filters."
+                  title={t('No audit events found')}
+                  description={t('No audit events match your search and filters.')}
                   action={
                     <Button variant="outline" size="sm" onClick={onReset}>
-                      Clear search and filters
+                      {t('Clear search and filters')}
                     </Button>
                   }
                 />
@@ -65,13 +66,13 @@ export function AuditTable({ rows, total, page, pageSize, offset, onPageChange, 
                 <TableEmpty
                   columns={COLUMNS}
                   icon={History}
-                  title="No audit activity yet"
-                  description="Important platform actions will be recorded here."
+                  title={t('No audit activity yet')}
+                  description={t('Important platform actions will be recorded here.')}
                 />
               ))}
             {rows.map((event, index) => {
               const when = formatDateTime(event.occurredAt);
-              const label = `View details: ${actionOf(event.action).label} by ${event.actor.name}, ${when}`;
+              const label = t('View details: {label} by {name}, {when}', { label: actionOf(event.action).label, name: event.actor.name, when });
               return (
                 <TableRow key={event.id} selected={event.id === selectedId}>
                   <TableCell className="text-fg-muted tabular-nums">{offset + index + 1}</TableCell>
@@ -119,7 +120,7 @@ export function AuditTable({ rows, total, page, pageSize, offset, onPageChange, 
           pageSize={pageSize}
           total={total}
           onPageChange={onPageChange}
-          itemLabel="events"
+          itemLabel={t('events')}
           pageSizeOptions={PAGE_SIZES}
           onPageSizeChange={onPageSizeChange}
         />

@@ -12,7 +12,7 @@ export const RETENTION_DAYS = 90;
 export const RETENTION_MS = RETENTION_DAYS * 24 * 60 * 60 * 1000;
 
 /** The only approved notification language (N24). Templates exist per language; nothing falls back to English. */
-export const LANGUAGES = ['so'];
+export const LANGUAGES = ['so', 'en', 'ar'];
 export const DEFAULT_LANGUAGE = 'so';
 
 export const CATEGORIES = [

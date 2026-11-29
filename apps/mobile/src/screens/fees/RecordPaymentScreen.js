@@ -18,7 +18,8 @@ import { allocate, formatMoney, parseAmount } from '../../fees/feeFormat';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { useFeeWorkspace, useOnlineOnly } from './feeCommon';
-
+
+import { t } from '../../i18n/index.js';
 export default function RecordPaymentScreen({ navigation, route }) {
   const { studentId } = route.params;
   const { api } = useSession();
@@ -80,10 +81,10 @@ export default function RecordPaymentScreen({ navigation, route }) {
   if (done) {
     return (
       <Screen>
-        <ScreenHeader title="Payment recorded" onBack={() => navigation.goBack()} />
+        <ScreenHeader title={t('Payment recorded')} onBack={() => navigation.goBack()} />
         <View style={{ padding: space(5), gap: space(3) }}>
-          <Notice tone="success" title={`Receipt ${done.receipt?.number ?? ''}`} message={`${formatMoney(done.amount, cur)} recorded by the server for ${payable.student.name}.`} />
-          <Button title="Done" onPress={() => navigation.goBack()} />
+          <Notice tone="success" title={t('Receipt {v1}', { v1: done.receipt?.number ?? '' })} message={t('{formatMoney} recorded by the server for {name}.', { formatMoney: formatMoney(done.amount, cur), name: payable.student.name })} />
+          <Button title={t('Done')} onPress={() => navigation.goBack()} />
         </View>
       </Screen>
     );
@@ -91,23 +92,23 @@ export default function RecordPaymentScreen({ navigation, route }) {
 
   return (
     <Screen>
-      <ScreenHeader title="Record payment" subtitle={payable?.student?.name} onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('Record payment')} subtitle={payable?.student?.name} onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }} keyboardShouldPersistTaps="handled">
-        {loadError ? <Notice title="Could not load the open fees" message={userMessage(loadError)} onRetry={load} /> : null}
+        {loadError ? <Notice title={t('Could not load the open fees')} message={userMessage(loadError)} onRetry={load} /> : null}
         {payable ? (
           <>
             <Card>
               <AppText variant="small" color={colors.fgSecondary}>
-                Outstanding
+               {t('Outstanding')}
               </AppText>
               <AppText variant="section">{formatMoney(payable.totals.outstanding, cur)}</AppText>
             </Card>
-            <TextField testID="payment-amount" label="Cash received" icon="cash-outline" value={amountText} onChangeText={setAmountText} keyboardType="decimal-pad" error={amountText && !amount ? 'Enter an amount, e.g. 25.00' : tooMuch ? 'More than the outstanding fees.' : null} />
-            <TextField testID="payment-note" label="Note (optional)" icon="create-outline" value={note} onChangeText={setNote} />
+            <TextField testID="payment-amount" label={t('Cash received')} icon="cash-outline" value={amountText} onChangeText={setAmountText} keyboardType="decimal-pad" error={amountText && !amount ? t('Enter an amount, e.g. 25.00') : tooMuch ? t('More than the outstanding fees.') : null} />
+            <TextField testID="payment-note" label={t('Note (optional)')} icon="create-outline" value={note} onChangeText={setNote} />
             {plan && !tooMuch ? (
               <Card style={{ gap: space(1) }}>
                 <AppText variant="label" color={colors.fgSecondary}>
-                  Pays
+                 {t('Pays')}
                 </AppText>
                 {plan.allocations.map((a) => {
                   const o = payable.items.find((x) => x.id === a.obligationId);
@@ -115,10 +116,10 @@ export default function RecordPaymentScreen({ navigation, route }) {
                 })}
               </Card>
             ) : null}
-            {problem ? <Notice title="Not recorded" message={problem} /> : null}
-            <Button testID="confirm-payment" title="Record payment" icon="checkmark" loading={busy} disabled={!plan || tooMuch || busy} onPress={submit} />
+            {problem ? <Notice title={t('Not recorded')} message={problem} /> : null}
+            <Button testID="confirm-payment" title={t('Record payment')} icon="checkmark" loading={busy} disabled={!plan || tooMuch || busy} onPress={submit} />
             <AppText variant="caption" color={colors.fgMuted}>
-              Payments are recorded only with a connection and are never saved on this phone to send later.
+             {t('Payments are recorded only with a connection and are never saved on this phone to send later.')}
             </AppText>
           </>
         ) : null}

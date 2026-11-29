@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 /**
  * Dashboard grid, shared by the page and its loading skeleton so both line up.
  *
@@ -12,7 +13,7 @@ export function DashboardLayout({ kpis, growth, status, newSchools, recentSchool
     <div className="flex flex-col gap-6">
       <section aria-labelledby="dashboard-kpis">
         <h2 id="dashboard-kpis" className="sr-only">
-          Key figures
+          {t('Key figures')}
         </h2>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">{kpis}</ul>
       </section>

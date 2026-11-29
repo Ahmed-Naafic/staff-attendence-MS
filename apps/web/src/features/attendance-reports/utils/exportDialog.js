@@ -5,10 +5,11 @@
  */
 import { EXPORT_MAX_ROWS } from './exportRules.js';
 
+import { t } from '../../../i18n/index.js';
 export const FORMATS = [
-  { id: 'pdf', label: 'PDF', extension: '.pdf', title: 'PDF report', description: 'Formatted and printable: A4 landscape pages with the summary, the records table and page numbers.' },
-  { id: 'xlsx', label: 'Excel', extension: '.xlsx', title: 'Excel workbook', description: 'An Overview sheet and an Attendance Records sheet with filters and a frozen header.' },
-  { id: 'csv', label: 'CSV', extension: '.csv', title: 'CSV data', description: 'Data only, one row per record, for importing into other systems.' },
+  { id: 'pdf', label: 'PDF', extension: '.pdf', title: t('PDF report'), description: t('Formatted and printable: A4 landscape pages with the summary, the records table and page numbers.') },
+  { id: 'xlsx', label: t('Excel'), extension: '.xlsx', title: t('Excel workbook'), description: t('An Overview sheet and an Attendance Records sheet with filters and a frozen header.') },
+  { id: 'csv', label: 'CSV', extension: '.csv', title: t('CSV data'), description: t('Data only, one row per record, for importing into other systems.') },
 ];
 export const formatById = (id) => FORMATS.find((f) => f.id === id) ?? FORMATS[0];
 
@@ -37,16 +38,16 @@ export function dialogReducer(state, action) {
 
 /** Under the preview: how much of the report it shows. */
 export function previewNote({ total, shown }) {
-  if (!total) return 'No attendance records match these filters. The download is a valid, empty report.';
-  if (total > shown) return `Showing the first ${shown.toLocaleString('en')} of ${total.toLocaleString('en')} records. The download contains all ${total.toLocaleString('en')}.`;
-  return `Showing all ${total.toLocaleString('en')} ${total === 1 ? 'record' : 'records'}.`;
+  if (!total) return t('No attendance records match these filters. The download is a valid, empty report.');
+  if (total > shown) return t('Showing the first {v1} of {v2} records. The download contains all {v3}.', { v1: shown.toLocaleString('en'), v2: total.toLocaleString('en'), v3: total.toLocaleString('en') });
+  return t('Showing all {v1} {v2}.', { v1: total.toLocaleString('en'), v2: total === 1 ? 'record' : 'records' });
 }
 
 /** Whether the report can be downloaded (from the records total or the preview): { disabled, reason }. */
 export function downloadAvailability(total) {
-  if (total === null || total === undefined) return { disabled: true, reason: 'Loading the records…' };
+  if (total === null || total === undefined) return { disabled: true, reason: t('Loading the records…') };
   if (total > EXPORT_MAX_ROWS) {
-    return { disabled: true, reason: `These filters match ${total.toLocaleString('en')} records; a report can contain at most ${EXPORT_MAX_ROWS.toLocaleString('en')}. Narrow the dates or filters.` };
+    return { disabled: true, reason: t('These filters match {v1} records; a report can contain at most {v2}. Narrow the dates or filters.', { v1: total.toLocaleString('en'), v2: EXPORT_MAX_ROWS.toLocaleString('en') }) };
   }
   return { disabled: false, reason: null };
 }

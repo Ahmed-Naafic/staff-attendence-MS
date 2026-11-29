@@ -1,12 +1,13 @@
 import { Card, Skeleton, Table, TableBody, TableHead, TableHeaderCell, TableLoading, TableRow } from '../../../components/ui';
 
-const HEADERS = ['#', 'Date & Time', 'User', 'Role', 'Action', 'Target Type', 'Target', 'IP Address', 'Status', 'Details'];
+import { t } from '../../../i18n/index.js';
+const HEADERS = ['#', t('Date & Time'), 'User', 'Role', 'Action', t('Target Type'), 'Target', t('IP Address'), 'Status', 'Details'];
 
 /** Loading placeholder matching the Audit Logs page layout. */
 export function AuditSkeleton() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-6">
-      <span className="sr-only">Loading audit logs</span>
+      <span className="sr-only">{t('Loading audit logs')}</span>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
         {Array.from({ length: 6 }, (_, i) => (
           <Card key={i} as="li" className="flex-row gap-3 p-4">
@@ -29,7 +30,7 @@ export function AuditSkeleton() {
       </Card>
       <Card className="overflow-hidden">
         <div className="relative overflow-x-auto">
-          <Table caption="Loading audit events">
+          <Table caption={t('Loading audit events')}>
             <TableHead>
               <TableRow interactive={false}>
                 {HEADERS.map((h) => (
@@ -38,7 +39,7 @@ export function AuditSkeleton() {
               </TableRow>
             </TableHead>
             <TableBody>
-              <TableLoading columns={HEADERS.length} rows={10} label="Loading audit events" />
+              <TableLoading columns={HEADERS.length} rows={10} label={t('Loading audit events')} />
             </TableBody>
           </Table>
         </div>

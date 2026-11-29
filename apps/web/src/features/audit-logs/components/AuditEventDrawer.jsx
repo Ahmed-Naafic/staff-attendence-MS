@@ -5,6 +5,7 @@ import { formatDateTime } from '../../../lib/format.js';
 import { actionOf, outcomeOf, targetTypes } from '../utils/auditTypes.js';
 import { AuditAction, ResultBadge, RoleBadge } from './AuditBadges.jsx';
 
+import { t } from '../../../i18n/index.js';
 const targetIcons = { school: Building2, owner: UserRound, system: Settings };
 
 function Section({ id, title, hideTitle = false, children }) {
@@ -43,7 +44,7 @@ export function AuditEventDrawer({ event, open, onClose }) {
     <Drawer
       open={open}
       onClose={onClose}
-      title="Log Details"
+      title={t('Log Details')}
       header={
         <div className="flex items-start gap-3">
           <span
@@ -62,78 +63,78 @@ export function AuditEventDrawer({ event, open, onClose }) {
       }
     >
       <div className="flex flex-col gap-5">
-        <Section id="audit-event" title="Event" hideTitle>
+        <Section id="audit-event" title={t('Event')} hideTitle>
           <dl className="flex flex-col gap-3">
-            <Detail label="Date & Time">
+            <Detail label={t('Date & Time')}>
               <time dateTime={event.occurredAt} className="tabular-nums">
                 {formatDateTime(event.occurredAt)}
               </time>
             </Detail>
-            <Detail label="User">
+            <Detail label={t('User')}>
               <span className="inline-flex items-center gap-2">
                 <Avatar name={event.actor.name} size="sm" decorative />
                 {event.actor.name}
               </span>
             </Detail>
-            <Detail label="Role">
+            <Detail label={t('Role')}>
               <RoleBadge role={event.actor.role} />
             </Detail>
-            <Detail label="IP Address">
+            <Detail label={t('IP Address')}>
               <span className="tabular-nums">{event.context.ipAddress}</span>
             </Detail>
-            <Detail label="Status">
+            <Detail label={t('Status')}>
               <ResultBadge result={event.result} />
             </Detail>
           </dl>
         </Section>
 
-        <Section id="audit-target" title="Target Information">
+        <Section id="audit-target" title={t('Target Information')}>
           <div className="flex items-start gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-md bg-info-soft text-info-fg">
               <TargetIcon aria-hidden="true" className="size-5" />
             </span>
             <dl className="flex min-w-0 flex-1 flex-col gap-3">
-              <Detail label="Type">{targetTypes[target.type] ?? target.type}</Detail>
-              <Detail label="Name">{target.name}</Detail>
+              <Detail label={t('Type')}>{targetTypes[target.type] ?? target.type}</Detail>
+              <Detail label={t('Name')}>{target.name}</Detail>
               {target.code && (
-                <Detail label="School code">
+                <Detail label={t('School code')}>
                   <span className="tabular-nums">{target.code}</span>
                 </Detail>
               )}
-              {target.location && <Detail label="Location">{target.location}, Somalia</Detail>}
-              {target.schoolName && <Detail label="School">{target.schoolName}</Detail>}
+              {target.location && <Detail label={t('Location')}>{target.location}{t(', Somalia')}</Detail>}
+              {target.schoolName && <Detail label={t('School')}>{target.schoolName}</Detail>}
             </dl>
           </div>
         </Section>
 
-        <Section id="audit-details" title="Details">
+        <Section id="audit-details" title={t('Details')}>
           <dl className="flex flex-col gap-3">
-            <Detail label="Action">
+            <Detail label={t('Action')}>
               <AuditAction event={event} />
             </Detail>
-            <Detail label="Description">{event.description}</Detail>
+            <Detail label={t('Description')}>{event.description}</Detail>
             {/* Settings and branch changes list each changed field; status and name changes have one. */}
             {change?.fields?.map((item) => (
               <Detail key={item.field} label={item.field}>
                 <span className="wrap-anywhere whitespace-pre-line">
-                  {item.from ?? 'None (new record)'} <span aria-hidden="true">→</span>
-                  <span className="sr-only">changed to</span> {item.to}
+                  {item.from ?? t('None (new record)')} <span aria-hidden="true">→</span>
+                  <span className="sr-only">{t('changed to')}</span> {item.to}
                 </span>
               </Detail>
             ))}
             {change?.field && (
               <>
-                <Detail label={`Previous ${change.field.toLowerCase()}`}>{change.from ?? 'None (new record)'}</Detail>
-                <Detail label={`New ${change.field.toLowerCase()}`}>{change.to}</Detail>
+                <Detail label={t('Previous {v1}', { v1: change.field.toLowerCase() })}>{change.from ?? t('None (new record)')}</Detail>
+                <Detail label={t('New {v1}', { v1: change.field.toLowerCase() })}>{change.to}</Detail>
               </>
             )}
           </dl>
         </Section>
 
-        <Section id="audit-context" title="Additional Information">
+        <Section id="audit-context" title={t('Additional Information')}>
           <dl className="flex flex-col gap-3">
-            <Detail label="Browser">{event.context.browser}</Detail>
-            <Detail label="Device">{event.context.device}</Detail>
+            <Detail label={t('Browser')}>{event.context.browser}</Detail>
+            <Detail label={t('Device')}>{event.context.device}</Detail>
           </dl>
         </Section>
       </div>

@@ -1,0 +1,297 @@
+# English	Somali	Arabic — batch 15: managers, my branch, notifications, platform settings.
+Active Managers	Maamulayaasha Firfircoon	المديرون النشطون
+Suspended Managers	Maamulayaasha la Hakiyay	المديرون المعلّقون
+Your school is suspended: Managers cannot be added until it is reactivated.	Dugsigaaga waa la hakiyay: maamulayaal lama dari karo ilaa dib loo hawlgeliyo.	مدرستك معلّقة: لا يمكن إضافة مديرين حتى إعادة تفعيلها.
+Add a branch first: every Manager is assigned to a branch.	Marka hore ku dar laan: maamule kastaa waxaa loo qoondeeyaa laan.	أضف فرعًا أولًا: يُعيَّن كل مدير لفرع.
+Managers of {name} ({code}).	Maamulayaasha {name} ({code}).	مديرو {name} ({code}).
+Managers of your school.	Maamulayaasha dugsigaaga.	مديرو مدرستك.
+You can view your Managers and their history, but not change them until the school is reactivated.	Waad arki kartaa maamulayaashaada iyo taariikhdooda, laakiin ma beddeli kartid ilaa dugsiga dib loo hawlgeliyo.	يمكنك عرض مديريك وسجلهم، لكن لا يمكنك تغييرهم حتى إعادة تفعيل المدرسة.
+Managers could not be loaded	Maamulayaasha lama soo rari karin	تعذّر تحميل المديرين
+The Manager list is unavailable right now. Check your connection and try again.	Liiska maamulayaasha hadda lama heli karo. Hubi xiriirkaaga oo isku day mar kale.	قائمة المديرين غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.
+Loading Managers	Maamulayaasha ayaa la soo rarayaa	جارٍ تحميل المديرين
+Manager not found	Maamulaha lama helin	لم يُعثر على المدير
+That Manager does not exist in your school.	Maamulahaasi kuma jiro dugsigaaga.	هذا المدير غير موجود في مدرستك.
+Back to all Managers	Ku noqo dhammaan maamulayaasha	العودة إلى كل المديرين
+Manager could not be loaded	Maamulaha lama soo rari karin	تعذّر تحميل المدير
+The Manager details are unavailable right now.	Faahfaahinta maamulaha hadda lama heli karo.	تفاصيل المدير غير متاحة الآن.
+Search and filter Managers	Raadi oo shaandhee maamulayaasha	البحث في المديرين وتصفيتهم
+Search Managers	Raadi maamulayaasha	البحث في المديرين
+Search by name, email, phone or branch…	Ku raadi magac, iimayl, taleefan ama laan…	ابحث بالاسم أو البريد أو الهاتف أو الفرع…
+Enter a valid email address.	Geli cinwaan iimayl oo sax ah.	أدخل بريدًا إلكترونيًا صالحًا.
+Enter the reason for suspending this Manager.	Geli sababta loo hakinayo maamulahan.	أدخل سبب تعليق هذا المدير.
+Your branch is suspended by the School Owner.	Laantaada waxaa hakiyay milkiilaha dugsiga.	علّق مالك المدرسة فرعك.
+The branch you manage. Its details and location are managed by your School Owner.	Laanta aad maamusho. Faahfaahinteeda iyo goobteeda waxaa maareeya milkiilaha dugsigaaga.	الفرع الذي تديره. يدير مالك مدرستك تفاصيله وموقعه.
+Your branch could not be loaded	Laantaada lama soo rari karin	تعذّر تحميل فرعك
+Loading your branch	Laantaada ayaa la soo rarayaa	جارٍ تحميل فرعك
+Your branch is not operating	Laantaadu ma shaqeyso	فرعك لا يعمل
+Shifts and check-out are set under Schedule, and staff under Staff. Attendance will follow in a later version.	Wareegyada iyo bixitaanka waxaa lagu dejiyaa Jadwalka, shaqaalahana Shaqaalaha. Imaanshuhu wuxuu iman doonaa nooc dambe.	تُضبط النوبات والانصراف في الجدول، والموظفون في الموظفين. سيأتي الحضور في إصدار لاحق.
+Loading reminder settings…	Dejinta xasuusinta ayaa la soo rarayaa…	جارٍ تحميل إعدادات التذكير…
+Reminder settings could not be loaded	Dejinta xasuusinta lama soo rari karin	تعذّر تحميل إعدادات التذكير
+Reminder settings saved.	Dejinta xasuusinta waa la kaydiyay.	تم حفظ إعدادات التذكير.
+Reminders for your staff	Xasuusinta shaqaalahaaga	تذكيرات لموظفيك
+Phone reminders to check in and check out. A reminder never records attendance: only an accepted check-in does.	Xasuusin taleefan oo imaansho iyo bixitaan ah. Xasuusintu weligeed ma diiwaangeliso imaanshaha: imaansho la aqbalay oo keliya ayaa sameeya.	تذكيرات على الهاتف لتسجيل الحضور والانصراف. لا يسجّل التذكير الحضور أبدًا: يسجّله فقط تسجيل حضور مقبول.
+Your branch or school is suspended. These settings can be viewed but not changed until it is reactivated.	Laantaada ama dugsigaaga waa la hakiyay. Dejintan waa la arki karaa laakiin lama beddeli karo ilaa dib loo hawlgeliyo.	فرعك أو مدرستك معلّق. يمكن عرض هذه الإعدادات دون تغييرها حتى إعادة التفعيل.
+Check-in reminders	Xasuusinta imaanshaha	تذكيرات الحضور
+When a staff member arrives at the branch (geofence) and has not checked in, with their consent.	Marka shaqaale yimaado laanta (xadka juqraafi) oo uusan imaansho samayn, oggolaanshihiisa.	عندما يصل موظف إلى الفرع (السياج الجغرافي) ولم يسجّل حضوره، بموافقته.
+Turned off for the whole platform.	Waa loo damiyay madasha oo dhan.	متوقف على المنصة بأكملها.
+Earliest check-in reminder (minutes before the shift starts)	Xasuusinta imaanshaha ugu horreysa (daqiiqado ka hor bilowga wareegga)	أبكر تذكير بالحضور (دقائق قبل بدء النوبة)
+Platform default: {default}	Caadiga madasha: {default}	افتراضي المنصة: {default}
+From {min} to {max}. Empty: the platform default.	Laga bilaabo {min} ilaa {max}. Bannaan: caadiga madasha.	من {min} إلى {max}. فارغ: افتراضي المنصة.
+Check-out reminders	Xasuusinta bixitaanka	تذكيرات الانصراف
+Before the shift ends, on days when check-out is used, after a recorded check-in.	Ka hor dhammaadka wareegga, maalmaha bixitaanka la isticmaalo, kadib imaansho la diiwaangeliyay.	قبل انتهاء النوبة، في الأيام التي يُستخدم فيها الانصراف، بعد تسجيل حضور.
+Check-out reminder (minutes before the shift ends)	Xasuusinta bixitaanka (daqiiqado ka hor dhammaadka wareegga)	تذكير الانصراف (دقائق قبل انتهاء النوبة)
+Save reminder settings	Kaydi dejinta xasuusinta	حفظ إعدادات التذكير
+Latest notifications	Ogeysiisyadii ugu dambeeyay	أحدث الإشعارات
+Loading notifications	Ogeysiisyada ayaa la soo rarayaa	جارٍ تحميل الإشعارات
+Notifications could not be loaded. Try again.	Ogeysiisyada lama soo rari karin. Isku day mar kale.	تعذّر تحميل الإشعارات. حاول مرة أخرى.
+You have no notifications.	Ogeysiis ma lihid.	ليست لديك إشعارات.
+View all notifications	Eeg dhammaan ogeysiisyada	عرض كل الإشعارات
+Digest figures	Tirooyinka soo koobidda	أرقام الملخص
+(final)	(kama dambays)	(نهائي)
+Branches on {date}	Laamaha {date}	الفروع في {date}
+No check-out (day before)	Bixitaan ma jiro (maalintii hore)	لا انصراف (اليوم السابق)
+Counts only. Absence is not calculated.	Tirooyin oo keliya. Maqnaanshaha lama xisaabiyo.	أعداد فقط. لا يُحتسب الغياب.
+Platform announcement	Ogeysiiska madasha	إعلان المنصة
+(opens in a new tab)	(wuxuu ka furmaa tab cusub)	(يُفتح في علامة تبويب جديدة)
+Kept until	La hayaa ilaa	محفوظ حتى
+Unread	Aan la akhrin	غير مقروء
+Preferences saved.	Doorbidyada waa la kaydiyay.	تم حفظ التفضيلات.
+Notification preferences	Doorbidyada ogeysiisyada	تفضيلات الإشعارات
+Choose which notifications you receive. Mandatory notices cannot be turned off.	Dooro ogeysiisyada aad helayso. Ogeysiisyada qasabka ah lama demin karo.	اختر الإشعارات التي تتلقاها. لا يمكن إيقاف الإشعارات الإلزامية.
+Loading preferences…	Doorbidyada ayaa la soo rarayaa…	جارٍ تحميل التفضيلات…
+Preferences could not be loaded	Doorbidyada lama soo rari karin	تعذّر تحميل التفضيلات
+{description} Mandatory.	{description} Qasab.	{description} إلزامي.
+Preferences	Doorbidyada	التفضيلات
+Staff reminders	Xasuusinta shaqaalaha	تذكيرات الموظفين
+All notifications are marked as read.	Dhammaan ogeysiisyada waxaa loo calaamadiyay la akhriyay.	وُسمت كل الإشعارات كمقروءة.
+Notification sections	Qaybaha ogeysiisyada	أقسام الإشعارات
+Category	Qayb	الفئة
+unread	aan la akhrin	غير مقروءة
+Notifications could not be loaded	Ogeysiisyada lama soo rari karin	تعذّر تحميل الإشعارات
+No unread notifications	Ogeysiis aan la akhrin ma jiro	لا توجد إشعارات غير مقروءة
+New notifications will appear here.	Ogeysiisyada cusub halkan ayay ka muuqan doonaan.	ستظهر الإشعارات الجديدة هنا.
+notifications	ogeysiisyo	إشعارات
+Late arrivals	Kuwa daahay	المتأخرون
+Daily attendance digests	Soo koobidda imaanshaha maalinlaha ah	ملخصات الحضور اليومية
+Shift assignments	Qoondaynta wareegyada	تعيينات النوبات
+Schedule changes	Isbeddellada jadwalka	تغييرات الجدول
+Branch setup warnings	Digniinaha diyaarinta laanta	تحذيرات إعداد الفرع
+Transfers	Wareejinta	التنقلات
+Suspensions and reactivations	Hakinta iyo dib u hawlgelinta	التعليق وإعادة التفعيل
+Platform announcements	Ogeysiisyada madasha	إعلانات المنصة
+Staff transfers	Wareejinta shaqaalaha	تنقلات الموظفين
+A staff member of your branch checked in late during the work day.	Shaqaale laantaada ah ayaa daahay imaanshihiisa maalinta shaqada.	سجّل موظف من فرعك حضوره متأخرًا خلال يوم العمل.
+A check-out was not recorded within 24 hours of the end of the work day.	Bixitaan lama diiwaangelin 24 saacadood gudahood dhammaadka maalinta shaqada.	لم يُسجَّل انصراف خلال 24 ساعة من نهاية يوم العمل.
+Each morning: check-ins, late arrivals and check-outs of the previous day (counts only).	Subax kasta: imaanshaha, kuwa daahay iyo bixitaannada maalintii hore (tirooyin oo keliya).	كل صباح: الحضور والتأخر والانصراف في اليوم السابق (أعداد فقط).
+Your shift assignments were changed or a scheduled change was cancelled.	Qoondaynta wareegyadaada waa la beddelay ama isbeddel la qorsheeyay waa la joojiyay.	تغيّرت تعيينات نوباتك أو أُلغي تغيير مجدول.
+A branch schedule change affects your shifts.	Isbeddel jadwalka laanta ayaa saameynaya wareegyadaada.	يؤثر تغيير في جدول الفرع على نوباتك.
+A branch has no schedule in effect or no active Manager.	Laan ma laha jadwal dhaqan gal ah ama maamule firfircoon.	فرع ليس له جدول ساري أو مدير نشط.
+You were transferred to another branch.	Waxaa laguu wareejiyay laan kale.	نُقلت إلى فرع آخر.
+Your school or branch was suspended or reactivated.	Dugsigaaga ama laantaada waa la hakiyay ama dib ayaa loo hawlgeliyay.	عُلّقت مدرستك أو فرعك أو أُعيد تفعيلهما.
+Messages from the EduTrack platform team.	Farriimo ka yimid kooxda madasha EduTrack.	رسائل من فريق منصة EduTrack.
+A staff member is joining your branch, or a transfer was cancelled.	Shaqaale ayaa ku soo biiraya laantaada, ama wareejin ayaa la joojiyay.	موظف ينضم إلى فرعك، أو أُلغي نقل.
+Student attendance not taken or incomplete (Managers), and each day’s summary across branches (Owners).	Imaanshaha ardayda aan la qaadin ama aan dhammaystirnayn (maamulayaasha), iyo soo koobidda maalin kasta ee laamaha (milkiilayaasha).	حضور الطلاب غير المسجّل أو غير المكتمل (المديرون)، وملخص كل يوم عبر الفروع (المالكون).
+Invigilation duties and returned marks (staff); results waiting for publication (Owners) or published (Managers).	Hawlaha ilaalinta iyo dhibcaha dib loo celiyay (shaqaalaha); natiijooyinka sugaya daabacaad (milkiilayaasha) ama la daabacay (maamulayaasha).	مهام المراقبة والدرجات المُعادة (الموظفون)؛ والنتائج بانتظار النشر (المالكون) أو المنشورة (المديرون).
+All categories	Dhammaan qaybaha	كل الفئات
+Enter a whole number from {min} to {max}, or leave it empty for the platform default.	Geli tiro dhan oo u dhaxaysa {min} ilaa {max}, ama bannaan uga tag caadiga madasha.	أدخل عددًا صحيحًا من {min} إلى {max}، أو اتركه فارغًا لافتراضي المنصة.
+Saved in Platform Settings.	Waxaa lagu kaydiyay Dejinta Madasha.	محفوظ في إعدادات المنصة.
+Not saved here yet: the server configuration value is used.	Weli halkan laguma kaydin: qiimaha dejinta server-ka ayaa la isticmaalaa.	لم يُحفظ هنا بعد: تُستخدم قيمة إعداد الخادم.
+Not saved here yet: the default of 12 hours is used.	Weli halkan laguma kaydin: caadiga 12 saacadood ayaa la isticmaalaa.	لم يُحفظ هنا بعد: يُستخدم الافتراضي 12 ساعة.
+Only a Super Admin can change authentication settings.	Super Admin oo keliya ayaa beddeli kara dejinta xaqiijinta.	يمكن للمشرف العام فقط تغيير إعدادات المصادقة.
+Discard Changes	Iska tuur Isbeddellada	تجاهل التغييرات
+The session lifetime could not be saved. Try again.	Muddada fadhiga lama kaydin karin. Isku day mar kale.	تعذّر حفظ مدة الجلسة. حاول مرة أخرى.
+Changes discarded.	Isbeddellada waa la iska tuuray.	تم تجاهل التغييرات.
+Session lifetime saved: {hoursText}. It applies to new sign-ins; signed-in users keep their current expiry.	Muddada fadhiga waa la kaydiyay: {hoursText}. Waxay khusaysaa soo gelitaannada cusub; isticmaalayaasha soo galay waxay haysanayaan dhicitaankooda hadda.	تم حفظ مدة الجلسة: {hoursText}. تنطبق على عمليات الدخول الجديدة؛ ويحتفظ المستخدمون المسجّلون بموعد انتهائهم الحالي.
+Session Lifetime	Muddada Fadhiga	مدة الجلسة
+How long a sign-in lasts, measured from sign-in. Activity does not extend it.	Inta soo gelitaanku socdo, laga bilaabo soo gelitaanka. Firfircoonidu ma dheereyso.	مدة بقاء تسجيل الدخول محسوبة من وقت الدخول. لا يمددها النشاط.
+Session lifetime (hours)	Muddada fadhiga (saacado)	مدة الجلسة (ساعات)
+Whole hours from {SESSION_LIFETIME_MIN} to {SESSION_LIFETIME_MAX}. {v3}	Saacado dhan oo u dhaxeeya {SESSION_LIFETIME_MIN} ilaa {SESSION_LIFETIME_MAX}. {v3}	ساعات كاملة من {SESSION_LIFETIME_MIN} إلى {SESSION_LIFETIME_MAX}. {v3}
+A change applies to new sign-ins only. Users who are signed in keep their current expiry.	Isbeddelku wuxuu khuseeyaa soo gelitaannada cusub oo keliya. Isticmaalayaasha soo galay waxay haysanayaan dhicitaankooda hadda.	ينطبق التغيير على عمليات الدخول الجديدة فقط. يحتفظ المستخدمون المسجّلون بموعد انتهائهم الحالي.
+Save Session Lifetime	Kaydi Muddada Fadhiga	حفظ مدة الجلسة
+The inactivity timeout could not be saved. Try again.	Waqtiga firfircooni la'aanta lama kaydin karin. Isku day mar kale.	تعذّر حفظ مهلة عدم النشاط. حاول مرة أخرى.
+Disabled	La damiyay	معطّل
+Inactivity timeout saved: {minutesText}. It applies now to every session, including users who are signed in.	Waqtiga firfircooni la'aanta waa la kaydiyay: {minutesText}. Hadda wuxuu khuseeyaa fadhi kasta, oo ay ku jiraan isticmaalayaasha soo galay.	تم حفظ مهلة عدم النشاط: {minutesText}. تنطبق الآن على كل جلسة، بما في ذلك المستخدمون المسجّلون.
+Inactivity timeout disabled. Sessions end only at their session lifetime.	Waqtiga firfircooni la'aanta waa la damiyay. Fadhiyadu waxay dhammaadaan oo keliya muddadooda fadhiga.	تم تعطيل مهلة عدم النشاط. تنتهي الجلسات عند انتهاء مدتها فقط.
+Inactivity Timeout	Waqtiga Firfircooni La'aanta	مهلة عدم النشاط
+Ends a session that has had no activity for the chosen time.	Wuxuu dhammeeyaa fadhi aan firfircooni lahayn waqtiga la doortay.	تنهي الجلسة التي لم يكن فيها نشاط خلال المدة المختارة.
+Inactivity timeout	Waqtiga firfircooni la'aanta	مهلة عدم النشاط
+Disabled by default. Activity is any action in the app; it is recorded about once a minute, so a session can end up to a minute early.	Caadi ahaan waa dansan yahay. Firfircoonidu waa ficil kasta oo app-ka ah; waxaa la diiwaangeliyaa qiyaastii daqiiqaddii mar, sidaas darteed fadhigu wuxuu dhammaan karaa ilaa daqiiqad ka hor.	معطّلة افتراضيًا. النشاط هو أي إجراء في التطبيق؛ يُسجَّل تقريبًا مرة كل دقيقة، لذا قد تنتهي الجلسة قبل موعدها بدقيقة.
+A change applies at once to every session, including users who are signed in.	Isbeddelku isla markiiba wuxuu khuseeyaa fadhi kasta, oo ay ku jiraan isticmaalayaasha soo galay.	ينطبق التغيير فورًا على كل جلسة، بما في ذلك المستخدمون المسجّلون.
+Save Inactivity Timeout	Kaydi Waqtiga Firfircooni La'aanta	حفظ مهلة عدم النشاط
+Sign-in Security	Ammaanka Soo Gelitaanka	أمان تسجيل الدخول
+Protection the server applies to every sign-in.	Ilaalinta server-ku ku dabaqo soo gelitaan kasta.	الحماية التي يطبقها الخادم على كل تسجيل دخول.
+Read only. These values are set by the platform.	Akhris oo keliya. Qiimayaashan waxaa dejiya madasha.	للقراءة فقط. تحدد المنصة هذه القيم.
+Failed sign-in limit	Xadka soo gelitaanka fashilmay	حد محاولات الدخول الفاشلة
+Counted per {per}. Further attempts are refused until the period has passed.	Waxaa la tiriyaa {per} kasta. Isku dayada dambe waa la diidaa ilaa muddadu dhaafto.	تُحتسب لكل {per}. تُرفض المحاولات الإضافية حتى تنقضي المدة.
+Minimum password length	Dhererka ugu yar ee furaha sirta	الحد الأدنى لطول كلمة المرور
+Applies when an account's password is set.	Wuxuu khuseeyaa marka furaha sirta akoon la dejiyo.	ينطبق عند تعيين كلمة مرور الحساب.
+Multi-factor authentication	Xaqiijinta tallaabooyinka badan	المصادقة متعددة العوامل
+Available	Diyaar	متاح
+Platform name saved. "{saved}" is now shown across the platform.	Magaca madasha waa la kaydiyay. "{saved}" hadda waxaa lagu muujiyaa madasha oo dhan.	تم حفظ اسم المنصة. يظهر «{saved}» الآن في كل المنصة.
+Only a Super Admin can change the platform name.	Super Admin oo keliya ayaa beddeli kara magaca madasha.	يمكن للمشرف العام فقط تغيير اسم المنصة.
+The platform name could not be saved. Try again.	Magaca madasha lama kaydin karin. Isku day mar kale.	تعذّر حفظ اسم المنصة. حاول مرة أخرى.
+Platform Name	Magaca Madasha	اسم المنصة
+The name shown in the sidebar, the browser tab and the sign-in page.	Magaca lagu muujiyo dhinaca, tab-ka biraawsarka iyo bogga soo gelitaanka.	الاسم الظاهر في الشريط الجانبي وعلامة تبويب المتصفح وصفحة الدخول.
+Platform name	Magaca madasha	اسم المنصة
+{length} of {PLATFORM_NAME_MAX} characters.{v3}	{length} ka mid ah {PLATFORM_NAME_MAX} xaraf.{v3}	{length} من {PLATFORM_NAME_MAX} حرفًا.{v3}
+Logo and favicon uploads are not available yet.	Soo gelinta astaanta iyo favicon weli lama heli karo.	رفع الشعار وأيقونة الموقع غير متاح بعد.
+Save Branding	Kaydi Astaanta	حفظ الهوية
+Loading notification settings…	Dejinta ogeysiisyada ayaa la soo rarayaa…	جارٍ تحميل إعدادات الإشعارات…
+Notification settings could not be loaded	Dejinta ogeysiisyada lama soo rari karin	تعذّر تحميل إعدادات الإشعارات
+Notification settings saved.	Dejinta ogeysiisyada waa la kaydiyay.	تم حفظ إعدادات الإشعارات.
+Channels and digests	Kanaallada iyo soo koobidda	القنوات والملخصات
+In-app notifications are always on. Email and SMS are not available.	Ogeysiisyada app-ka gudihiisa had iyo jeer way shidan yihiin. Iimaylka iyo SMS lama heli karo.	إشعارات التطبيق مفعّلة دائمًا. البريد والرسائل النصية غير متاحة.
+Push notifications (Staff app)	Ogeysiisyada riixista (app-ka shaqaalaha)	الإشعارات الفورية (تطبيق الموظفين)
+A generic lock-screen message; the details are read in the app.	Farriin guud oo shaashadda qufulka ah; faahfaahinta waxaa lagu akhriyaa app-ka.	رسالة عامة على شاشة القفل؛ تُقرأ التفاصيل في التطبيق.
+Daily digest hour	Saacadda soo koobidda maalinlaha ah	ساعة الملخص اليومي
+{min}–{max}, in the platform time zone. The previous day's digest is created from this hour.	{min}–{max}, waqtiga aagga madasha. Soo koobidda maalintii hore waxaa la sameeyaa saacaddan laga bilaabo.	{min}–{max}، بتوقيت المنصة. يُنشأ ملخص اليوم السابق ابتداءً من هذه الساعة.
+Phone reminders	Xasuusinta taleefanka	تذكيرات الهاتف
+Defaults and limits for branches and staff. A reminder never records attendance.	Caadiyada iyo xadka laamaha iyo shaqaalaha. Xasuusintu weligeed ma diiwaangeliso imaanshaha.	الافتراضيات والحدود للفروع والموظفين. لا يسجّل التذكير الحضور أبدًا.
+When a staff member arrives at their branch (OS geofence, with consent) and has not checked in. At most one per shift per day.	Marka shaqaale yimaado laantiisa (xadka juqraafi ee nidaamka, oggolaansho) oo uusan imaansho samayn. Ugu badnaan mid wareeg kasta maalintii.	عندما يصل موظف إلى فرعه (السياج الجغرافي للنظام، بموافقته) ولم يسجّل حضوره. واحد على الأكثر لكل نوبة يوميًا.
+Default (min before start)	Caadi (daq ka hor bilowga)	الافتراضي (دقائق قبل البدء)
+Minimum	Ugu yaraan	الحد الأدنى
+Maximum	Ugu badnaan	الحد الأقصى
+Before the shift ends, after a recorded check-in, on days when check-out is used.	Ka hor dhammaadka wareegga, kadib imaansho la diiwaangeliyay, maalmaha bixitaanka la isticmaalo.	قبل انتهاء النوبة، بعد تسجيل حضور، في الأيام التي يُستخدم فيها الانصراف.
+Default (min before end)	Caadi (daq ka hor dhammaadka)	الافتراضي (دقائق قبل النهاية)
+Upload reminders	Xasuusinta soo gelinta	تذكيرات الرفع
+When an event saved offline is close to the 24-hour upload limit.	Marka dhacdo offline lagu kaydiyay ay ku dhowdahay xadka soo gelinta 24-ka saacadood.	عندما يقترب حدث محفوظ دون اتصال من حد الرفع البالغ 24 ساعة.
+Staff can adjust their reminder timing	Shaqaaluhu way hagaajin karaan waqtiga xasuusintooda	يمكن للموظفين ضبط توقيت تذكيراتهم
+Within the limits above.	Xadka kor ku xusan gudihiisa.	ضمن الحدود أعلاه.
+Save Notification Settings	Kaydi Dejinta Ogeysiisyada	حفظ إعدادات الإشعارات
+Account Creation	Samaynta Akoonka	إنشاء الحسابات
+How schools and accounts are added to the platform.	Sida dugsiyada iyo akoonnada loogu daro madasha.	كيفية إضافة المدارس والحسابات إلى المنصة.
+Read only. These rules are set by the platform.	Akhris oo keliya. Xeerarkan waxaa dejiya madasha.	للقراءة فقط. تحدد المنصة هذه القواعد.
+Public registration	Diiwaangelinta dadweynaha	التسجيل العام
+Nobody can create an account or register a school without a Super Admin.	Cidna ma samayn karto akoon ama ma diiwaangelin karto dugsi Super Admin la'aan.	لا يمكن لأحد إنشاء حساب أو تسجيل مدرسة دون مشرف عام.
+Active as soon as they are registered; there is no approval step. Registering a school does not create its owner.	Waa firfircoon yihiin isla marka la diiwaangeliyo; tallaabo ansixin ma jirto. Diiwaangelinta dugsigu ma samayso milkiilihiisa.	تصبح نشطة فور تسجيلها؛ لا توجد خطوة اعتماد. تسجيل المدرسة لا ينشئ مالكها.
+School owners	Milkiilayaasha dugsiyada	مالكو المدارس
+One owner per school, active straight away with no approval step. The Super Admin sets an initial password of at least	Hal milkiile dugsi kasta, isla markiiba firfircoon, tallaabo ansixin la'aan. Super Admin-ku wuxuu dejiyaa furaha sirta bilowga ah oo ugu yaraan ah	مالك واحد لكل مدرسة، نشط فورًا دون خطوة اعتماد. يعيّن المشرف العام كلمة مرور أولية من
+{minPasswordLength} characters and gives it to the owner outside the app.	{minPasswordLength} xaraf wuxuuna siiyaa milkiilaha app-ka dibaddiisa.	{minPasswordLength} أحرف على الأقل ويعطيها للمالك خارج التطبيق.
+Super Admins	Super Admin-yada	المشرفون العامون
+Created with a command on the server. They cannot be added from the web app.	Waxaa lagu sameeyaa amar server-ka. Lagama dari karo app-ka shabakadda.	يُنشؤون بأمر على الخادم. لا يمكن إضافتهم من تطبيق الويب.
+Managers and staff	Maamulayaasha iyo shaqaalaha	المديرون والموظفون
+Not available yet	Weli lama heli karo	غير متاح بعد
+School owners will add managers, and managers will add staff. Staff never register themselves.	Milkiilayaasha dugsiyada ayaa ku dari doona maamulayaasha, maamulayaashuna shaqaalaha. Shaqaaluhu weligood iskood ma is diiwaangeliyaan.	يضيف مالكو المدارس المديرين، ويضيف المديرون الموظفين. لا يسجّل الموظفون أنفسهم أبدًا.
+No unsaved changes.	Isbeddel aan la kaydin ma jiro.	لا توجد تغييرات غير محفوظة.
+Discard changes?	Ma iska tuuraysaa isbeddellada?	تجاهل التغييرات؟
+Keep Editing	Sii wad Wax ka beddelka	متابعة التعديل
+Your unsaved change	Isbeddelkaaga aan la kaydin	تغييرك غير المحفوظ
+Your {changedCount} unsaved changes	{changedCount} isbeddel oo aadan kaydin	تغييراتك غير المحفوظة ({changedCount})
+will be lost. The settings return to their last saved values.	way lumi doonaan. Dejintu waxay ku noqonaysaa qiimayaashii ugu dambeeyay ee la kaydiyay.	ستضيع. تعود الإعدادات إلى آخر قيم محفوظة.
+Scheduling settings saved. Changes saved from now on take effect at the date and time chosen (today or later, never in the past); changes already saved keep their dates.	Dejinta qorsheynta waa la kaydiyay. Isbeddellada hadda laga bilaabo la kaydiyo waxay dhaqan galayaan taariikhda iyo waqtiga la doortay (maanta ama ka dambe, weligeed ma aha wakhti hore); isbeddellada horey loo kaydiyay waxay haysanayaan taariikhahooda.	تم حفظ إعدادات الجدولة. تسري التغييرات المحفوظة من الآن في التاريخ والوقت المختارين (اليوم أو لاحقًا، وليس في الماضي)؛ وتحتفظ التغييرات المحفوظة سابقًا بتواريخها.
+Scheduling settings saved. Changes saved from now on start {delayExample} at the earliest; changes already saved keep their dates.	Dejinta qorsheynta waa la kaydiyay. Isbeddellada hadda laga bilaabo la kaydiyo waxay bilaabmayaan {delayExample} ugu horrayn; isbeddellada horey loo kaydiyay waxay haysanayaan taariikhahooda.	تم حفظ إعدادات الجدولة. تبدأ التغييرات المحفوظة من الآن {delayExample} على أقرب تقدير؛ وتحتفظ التغييرات المحفوظة سابقًا بتواريخها.
+Only a Super Admin can change scheduling settings.	Super Admin oo keliya ayaa beddeli kara dejinta qorsheynta.	يمكن للمشرف العام فقط تغيير إعدادات الجدولة.
+The scheduling settings could not be saved. Try again.	Dejinta qorsheynta lama kaydin karin. Isku day mar kale.	تعذّر حفظ إعدادات الجدولة. حاول مرة أخرى.
+Scheduling & Assignments	Qorsheynta & Qoondaynta	الجدولة والتعيينات
+When schedule changes, staff assignment changes and staff transfers take effect.	Goorta isbeddellada jadwalka, isbeddellada qoondaynta shaqaalaha iyo wareejinta shaqaaluhu dhaqan galaan.	متى تسري تغييرات الجدول وتغييرات تعيين الموظفين وتنقلاتهم.
+Allow Changes to Take Effect at Their Scheduled Time	U oggolow Isbeddellada inay Dhaqan galaan Waqtigooda la Qorsheeyay	السماح بسريان التغييرات في وقتها المجدول
+ON: schedule changes, staff assignments and transfers can be scheduled for today or any later date at a chosen time (not in the past). School days, bell times and timetables can also start today. The effective delay below does not apply.	SHIDAN: isbeddellada jadwalka, qoondaynta shaqaalaha iyo wareejinta waxaa loo qorsheyn karaa maanta ama taariikh kasta oo ka dambeysa waqti la doortay (ma aha wakhti hore). Maalmaha dugsiga, waqtiyada gambaleelka iyo jadwalladu sidoo kale maanta ayay bilaaban karaan. Dib u dhigista hoose ma khusayso.	مفعّل: يمكن جدولة تغييرات الجدول وتعيينات الموظفين وتنقلاتهم لليوم أو أي تاريخ لاحق في وقت مختار (ليس في الماضي). يمكن أيضًا أن تبدأ أيام الدراسة وأوقات الجرس والجداول اليوم. لا ينطبق التأخير أدناه.
+OFF: the effective delay below applies, and changes start at 00:00 of their date.	DANSAN: dib u dhigista hoose ayaa khusaysa, isbeddelladuna waxay bilaabmayaan 00:00 taariikhdooda.	متوقف: ينطبق التأخير أدناه، وتبدأ التغييرات الساعة 00:00 من تاريخها.
+Effective delay (days)	Dib u dhigista dhaqan galka (maalmo)	تأخير السريان (أيام)
+Whole calendar days from {EFFECTIVE_DELAY_MIN} to {EFFECTIVE_DELAY_MAX}, in the platform time zone (not 24-hour periods). Default: 1 day. Managers and School Owners may still choose a later date.	Maalmo jadwal oo dhan oo u dhaxeeya {EFFECTIVE_DELAY_MIN} ilaa {EFFECTIVE_DELAY_MAX}, waqtiga aagga madasha (ma aha muddooyin 24 saacadood ah). Caadi: 1 maalin. Maamulayaasha iyo milkiilayaasha dugsigu weli way dooran karaan taariikh ka dambeysa.	أيام تقويمية كاملة من {EFFECTIVE_DELAY_MIN} إلى {EFFECTIVE_DELAY_MAX}، بتوقيت المنصة (وليست فترات 24 ساعة). الافتراضي: يوم واحد. ما زال بإمكان المديرين ومالكي المدارس اختيار تاريخ لاحق.
+First schedule may start today	Jadwalka koowaad maanta ayuu bilaaban karaa	يمكن أن يبدأ الجدول الأول اليوم
+ON: a branch with no schedule in effect can start its first schedule today.	SHIDAN: laan aan lahayn jadwal dhaqan gal ah waxay bilaabi kartaa jadwalkeeda koowaad maanta.	مفعّل: يمكن لفرع ليس له جدول ساري أن يبدأ جدوله الأول اليوم.
+OFF: a branch's first schedule also waits {daysText}.	DANSAN: jadwalka koowaad ee laantu sidoo kale wuxuu sugayaa {daysText}.	متوقف: ينتظر الجدول الأول للفرع أيضًا {daysText}.
+First assignments may start today	Qoondaynta koowaad maanta ayay bilaaban kartaa	يمكن أن تبدأ التعيينات الأولى اليوم
+ON: a staff member with no assignments in effect can be assigned from today.	SHIDAN: shaqaale aan lahayn qoondayn dhaqan gal ah waa la qoondeyn karaa maanta laga bilaabo.	مفعّل: يمكن تعيين موظف ليس له تعيينات سارية من اليوم.
+OFF: a staff member's first assignments also wait {daysText}.	DANSAN: qoondaynta koowaad ee shaqaaluhu sidoo kale waxay sugaysaa {daysText}.	متوقف: تنتظر التعيينات الأولى للموظف أيضًا {daysText}.
+School days follow the effective delay	Maalmaha dugsigu waxay raacaan dib u dhigista dhaqan galka	تتبع أيام الدراسة تأخير السريان
+With timed changes on, the delay does not apply: a change of school days (Academic Calendar) can start today.	Marka isbeddellada waqtiyeysan shidan yihiin, dib u dhigistu ma khusayso: isbeddelka maalmaha dugsiga (Jadwalka Sanad Dugsiyeedka) maanta ayuu bilaaban karaa.	مع تفعيل التغييرات الموقوتة، لا ينطبق التأخير: يمكن أن يبدأ تغيير أيام الدراسة (التقويم الدراسي) اليوم.
+ON: a change of school days (Academic Calendar) also waits {daysText} when school days already apply today. The first school days of a year can start today.	SHIDAN: isbeddelka maalmaha dugsiga (Jadwalka Sanad Dugsiyeedka) sidoo kale wuxuu sugayaa {daysText} marka maalmo dugsi ay horey maanta u khuseeyaan. Maalmaha dugsiga ee ugu horreeya sanadka maanta ayay bilaaban karaan.	مفعّل: ينتظر تغيير أيام الدراسة (التقويم الدراسي) أيضًا {daysText} عندما تكون أيام الدراسة سارية اليوم. يمكن أن تبدأ أيام الدراسة الأولى للعام اليوم.
+OFF: a change of school days (Academic Calendar) can start tomorrow at the earliest.	DANSAN: isbeddelka maalmaha dugsiga (Jadwalka Sanad Dugsiyeedka) wuxuu bilaaban karaa berri ugu horrayn.	متوقف: يمكن أن يبدأ تغيير أيام الدراسة (التقويم الدراسي) غدًا على أقرب تقدير.
+Changes are saved at once and shown as scheduled with their date. A change saved today starts	Isbeddellada isla markiiba waa la kaydiyaa waxaana loo muujiyaa kuwo la qorsheeyay iyo taariikhdooda. Isbeddel maanta la kaydiyay wuxuu bilaabmayaa	تُحفظ التغييرات فورًا وتظهر مجدولة بتاريخها. يبدأ التغيير المحفوظ اليوم
+at the earliest; until then the current schedule and assignments stay in effect. Changes already saved keep their dates, and recorded attendance is never re-judged.	ugu horrayn; ilaa markaas jadwalka hadda iyo qoondayntu way dhaqan gal ahaanayaan. Isbeddellada horey loo kaydiyay waxay haysanayaan taariikhahooda, imaanshaha la diiwaangeliyayna weligii dib looma qiimeeyo.	على أقرب تقدير؛ حتى ذلك الحين يبقى الجدول والتعيينات الحالية ساريين. تحتفظ التغييرات المحفوظة سابقًا بتواريخها، ولا يُعاد تقييم الحضور المسجّل أبدًا.
+Save Scheduling Settings	Kaydi Dejinta Qorsheynta	حفظ إعدادات الجدولة
+The saved value does not meet the current rules: {problem}	Qiimaha la kaydiyay ma buuxinayo xeerarka hadda: {problem}	القيمة المحفوظة لا تستوفي القواعد الحالية: {problem}
+Platform Information	Macluumaadka Madasha	معلومات المنصة
+Basic information about the platform.	Macluumaad aasaasi ah oo ku saabsan madasha.	معلومات أساسية عن المنصة.
+Not set: {DEFAULT_PLATFORM_NAME} is shown	Lama dejin: {DEFAULT_PLATFORM_NAME} ayaa la muujiyaa	غير محدد: يظهر {DEFAULT_PLATFORM_NAME}
+Read only here. The platform name is changed in Branding.	Halkan akhris oo keliya. Magaca madasha waxaa lagu beddelaa Astaanta.	للقراءة فقط هنا. يُغيَّر اسم المنصة في الهوية.
+Change in Branding	Ku beddel Astaanta	التغيير في الهوية
+Platform description	Sharraxaadda madasha	وصف المنصة
+Optional. {descriptionLength} of {DESCRIPTION_MAX} characters.	Ikhtiyaari. {descriptionLength} ka mid ah {DESCRIPTION_MAX} xaraf.	اختياري. {descriptionLength} من {DESCRIPTION_MAX} حرفًا.
+Support email	Iimaylka taageerada	بريد الدعم
+Optional. Saved in lower case.	Ikhtiyaari. Waxaa lagu kaydiyaa xarfo yaryar.	اختياري. يُحفظ بأحرف صغيرة.
+Support phone	Taleefanka taageerada	هاتف الدعم
+Optional. International format: + and up to 15 digits, no spaces.	Ikhtiyaari. Qaab caalami ah: + iyo ilaa 15 lambar, meel bannaan la'aan.	اختياري. الصيغة الدولية: + وحتى 15 رقمًا، دون مسافات.
+Website URL	Cinwaanka bogga internetka	رابط الموقع الإلكتروني
+Optional. A full https:// address.	Ikhtiyaari. Cinwaan https:// oo buuxa.	اختياري. عنوان https:// كامل.
+Platform Logo	Astaanta Madasha	شعار المنصة
+The logo shown for the platform.	Astaanta loo muujiyo madasha.	الشعار المعروض للمنصة.
+Logo upload is not available yet	Soo gelinta astaanta weli lama heli karo	رفع الشعار غير متاح بعد
+A placeholder logo is shown until a logo is supplied.	Astaan ku meel gaar ah ayaa la muujiyaa ilaa astaan la keeno.	يظهر شعار مؤقت حتى يُوفَّر شعار.
+Change Logo	Beddel Astaanta	تغيير الشعار
+Remove logo	Ka saar astaanta	إزالة الشعار
+Favicon	Favicon	أيقونة الموقع
+The icon shown in the browser tab.	Calaamadda lagu muujiyo tab-ka biraawsarka.	الأيقونة الظاهرة في علامة تبويب المتصفح.
+Change Favicon	Beddel Favicon	تغيير أيقونة الموقع
+Remove favicon	Ka saar favicon	إزالة أيقونة الموقع
+{saved} (no longer available)	{saved} (hadda lama heli karo)	{saved} (لم يعد متاحًا)
+Timezone & Localization	Aagga Waqtiga & Luqadda	المنطقة الزمنية والتوطين
+Default timezone and formats for the platform.	Aagga waqtiga caadiga ah iyo qaababka madasha.	المنطقة الزمنية والصيغ الافتراضية للمنصة.
+Default timezone	Aagga waqtiga caadiga ah	المنطقة الزمنية الافتراضية
+Used for dates and times across the platform, and for the days and months in Reports and the Dashboard. Not set: UTC.	Waxaa loo isticmaalaa taariikhaha iyo waqtiyada madasha oo dhan, iyo maalmaha iyo bilaha Warbixinnada iyo Dashboard-ka. Lama dejin: UTC.	يُستخدم للتواريخ والأوقات في كل المنصة، وللأيام والأشهر في التقارير ولوحة المعلومات. غير محدد: UTC.
+Default language	Luqadda caadiga ah	اللغة الافتراضية
+Date format	Qaabka taariikhda	صيغة التاريخ
+Used for dates shown in the app. Not set: Jan 12, 2026.	Waxaa loo isticmaalaa taariikhaha lagu muujiyo app-ka. Lama dejin: Jan 12, 2026.	يُستخدم للتواريخ الظاهرة في التطبيق. غير محدد: Jan 12, 2026.
+Time format	Qaabka waqtiga	صيغة الوقت
+Used for times shown in the app. Not set: 24-hour.	Waxaa loo isticmaalaa waqtiyada lagu muujiyo app-ka. Lama dejin: 24 saacadood.	يُستخدم للأوقات الظاهرة في التطبيق. غير محدد: 24 ساعة.
+First day of week	Maalinta koowaad ee toddobaadka	أول يوم في الأسبوع
+Saved for calendars; no calendar uses it yet.	Waxaa loo kaydiyay jadwallada; weli jadwal ma isticmaalo.	محفوظ للتقويمات؛ لا يستخدمه أي تقويم بعد.
+Platform Configuration	Habaynta Madasha	تكوين المنصة
+General platform options.	Doorashooyinka guud ee madasha.	خيارات المنصة العامة.
+Read only. {rules}	Akhris oo keliya. {rules}	للقراءة فقط. {rules}
+On	Shidan	مفعّل
+Off	Dansan	متوقف
+Loading platform settings	Dejinta madasha ayaa la soo rarayaa	جارٍ تحميل إعدادات المنصة
+Not connected yet	Weli lama xirin	غير متصل بعد
+Platform Status	Xaaladda Madasha	حالة المنصة
+Not monitored yet	Weli lama la socdo	غير مراقب بعد
+Live service status appears once the platform is connected to its services.	Xaaladda adeegga tooska ah waxay muuqataa marka madasha lagu xiro adeegyadeeda.	تظهر حالة الخدمة المباشرة بعد ربط المنصة بخدماتها.
+Platform version	Nooca madasha	إصدار المنصة
+Web app build	Dhismaha app-ka shabakadda	بناء تطبيق الويب
+Storage usage	Isticmaalka kaydka	استخدام التخزين
+Last backup	Kaydkii ugu dambeeyay	آخر نسخة احتياطية
+System Information	Macluumaadka Nidaamka	معلومات النظام
+Clear System Cache	Nadiifi Kaydka Ku-meel-gaarka ee Nidaamka	مسح ذاكرة النظام المؤقتة
+Rebuild Search Index	Dib u dhis Tusmada Raadinta	إعادة بناء فهرس البحث
+View System Health	Eeg Caafimaadka Nidaamka	عرض صحة النظام
+Download System Logs	Soo deji Diiwaannada Nidaamka	تنزيل سجلات النظام
+Restart Services	Dib u bilow Adeegyada	إعادة تشغيل الخدمات
+Danger Zone	Aagga Khatarta	منطقة الخطر
+These actions affect the whole platform and cannot be undone.	Ficilladani waxay saameeyaan madasha oo dhan dib loomana celin karo.	تؤثر هذه الإجراءات على المنصة بأكملها ولا يمكن التراجع عنها.
+Maintenance Mode	Habka Dayactirka	وضع الصيانة
+Reset Platform	Dib u deji Madasha	إعادة تعيين المنصة
+General settings saved.	Dejinta guud waa la kaydiyay.	تم حفظ الإعدادات العامة.
+Only a Super Admin can change platform settings.	Super Admin oo keliya ayaa beddeli kara dejinta madasha.	يمكن للمشرف العام فقط تغيير إعدادات المنصة.
+The settings could not be saved. Nothing was changed. Try again.	Dejinta lama kaydin karin. Waxba lama beddelin. Isku day mar kale.	تعذّر حفظ الإعدادات. لم يتغير شيء. حاول مرة أخرى.
+Changes discarded. The settings show their last saved values.	Isbeddellada waa la iska tuuray. Dejintu waxay muujinaysaa qiimayaashii ugu dambeeyay ee la kaydiyay.	تم تجاهل التغييرات. تعرض الإعدادات آخر قيم محفوظة.
+Configure platform-wide settings for all schools.	Habee dejinta madasha oo dhan ee dhammaan dugsiyada.	اضبط إعدادات المنصة لجميع المدارس.
+: sample settings, nothing is saved yet	: dejin tusaale ah, weli waxba lama kaydin	: إعدادات نموذجية، لم يُحفظ شيء بعد
+Settings sections	Qaybaha dejinta	أقسام الإعدادات
+Platform settings could not be loaded	Dejinta madasha lama soo rari karin	تعذّر تحميل إعدادات المنصة
+Settings are unavailable right now. Check your connection and try again.	Dejinta hadda lama heli karo. Hubi xiriirkaaga oo isku day mar kale.	الإعدادات غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.
+Some saved values do not meet the current rules	Qiimayaasha la kaydiyay qaarkood ma buuxinayaan xeerarka hadda	بعض القيم المحفوظة لا تستوفي القواعد الحالية
+. They are kept as saved until you change them; each field explains what is needed.	. Sidii loo kaydiyay ayaa loo hayaa ilaa aad beddesho; goob kastaa waxay sharxaysaa waxa loo baahan yahay.	. تبقى كما حُفظت حتى تغيّرها؛ يوضح كل حقل ما هو مطلوب.
+{label} settings	Dejinta {label}	إعدادات {label}
+{label} settings are not available yet	Dejinta {label} weli lama heli karo	إعدادات {label} غير متاحة بعد
+This section is waiting for approved business rules. Its settings will appear here once they are defined.	Qaybtani waxay sugaysaa xeerar ganacsi oo la ansixiyay. Dejinteeda halkan ayay ka muuqan doontaa marka la qeexo.	ينتظر هذا القسم قواعد عمل معتمدة. ستظهر إعداداته هنا بعد تحديدها.
+Enter the session lifetime in hours.	Geli muddada fadhiga saacado ahaan.	أدخل مدة الجلسة بالساعات.
+Session lifetime must be a whole number of hours from {SESSION_LIFETIME_MIN} to {SESSION_LIFETIME_MAX}.	Muddada fadhigu waa inay noqotaa saacado dhan oo u dhaxeeya {SESSION_LIFETIME_MIN} ilaa {SESSION_LIFETIME_MAX}.	يجب أن تكون مدة الجلسة عددًا صحيحًا من الساعات من {SESSION_LIFETIME_MIN} إلى {SESSION_LIFETIME_MAX}.
+Platform description must be at most {DESCRIPTION_MAX} characters.	Sharraxaadda madashu waa inay ahaataa ugu badnaan {DESCRIPTION_MAX} xaraf.	يجب ألا يتجاوز وصف المنصة {DESCRIPTION_MAX} حرفًا.
+Platform description cannot contain tabs or other control characters (line breaks are allowed).	Sharraxaadda madashu ma yeelan karto tab-yo ama xarfo kontorool kale (jebinta xariiqda waa la oggol yahay).	لا يمكن أن يحتوي وصف المنصة على علامات جدولة أو أحرف تحكم أخرى (فواصل الأسطر مسموحة).
+Support email must be a valid email address, such as support@example.com.	Iimaylka taageeradu waa inuu noqdaa cinwaan iimayl oo sax ah, sida support@example.com.	يجب أن يكون بريد الدعم عنوانًا صالحًا، مثل support@example.com.
+Support email must be at most {EMAIL_MAX} characters.	Iimaylka taageeradu waa inuu ahaadaa ugu badnaan {EMAIL_MAX} xaraf.	يجب ألا يتجاوز بريد الدعم {EMAIL_MAX} حرفًا.
+Support phone must be in international format: + and up to 15 digits, with no spaces, such as +252612345678.	Taleefanka taageeradu waa inuu ahaadaa qaab caalami ah: + iyo ilaa 15 lambar, meel bannaan la'aan, sida +252612345678.	يجب أن يكون هاتف الدعم بالصيغة الدولية: + وحتى 15 رقمًا دون مسافات، مثل +252612345678.
+Website URL must be a full https:// address, such as https://www.example.com.	Cinwaanka bogga internetku waa inuu noqdaa cinwaan https:// oo buuxa, sida https://www.example.com.	يجب أن يكون رابط الموقع عنوان https:// كاملًا، مثل https://www.example.com.
+Website URL must be at most {URL_MAX} characters.	Cinwaanka bogga internetku waa inuu ahaadaa ugu badnaan {URL_MAX} xaraf.	يجب ألا يتجاوز رابط الموقع {URL_MAX} حرفًا.
+Website URL cannot contain a user name or password.	Cinwaanka bogga internetku ma yeelan karo magac isticmaale ama furaha sirta.	لا يمكن أن يحتوي رابط الموقع على اسم مستخدم أو كلمة مرور.
+Choose a time zone.	Dooro aagga waqtiga.	اختر منطقة زمنية.
+Choose a language.	Dooro luqad.	اختر لغة.
+Choose a date format.	Dooro qaabka taariikhda.	اختر صيغة التاريخ.
+Choose a time format.	Dooro qaabka waqtiga.	اختر صيغة الوقت.
+Choose the first day of the week.	Dooro maalinta koowaad ee toddobaadka.	اختر أول يوم في الأسبوع.
+Enter a whole number from {min} to {max}.	Geli tiro dhan oo u dhaxaysa {min} ilaa {max}.	أدخل عددًا صحيحًا من {min} إلى {max}.
+The minimum cannot be more than the maximum.	Ugu yaraanta kama badnaan karto ugu badnaanta.	لا يمكن أن يكون الحد الأدنى أكبر من الأقصى.
+The default must be from {lo} to {hi} minutes.	Caadigu waa inuu ahaadaa {lo} ilaa {hi} daqiiqo.	يجب أن يكون الافتراضي من {lo} إلى {hi} دقيقة.
+Enter the effective delay in days.	Geli dib u dhigista dhaqan galka maalmo ahaan.	أدخل تأخير السريان بالأيام.

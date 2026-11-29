@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.js';
 /*
  * The existing Fee Management API (backend/src/features/fees/fees.routes.js), as the open workspace
  * may use it: /api/accountant/fees for the Accountant workspace (also staff with Fee Management
@@ -50,16 +51,16 @@ export const recordPayment = (api, ws, { studentId, amount, allocations, note, r
 export const closeCash = (api, ws, { counted, explanation, expected }) => post(api, ws, '/closings', { counted, ...(explanation ? { explanation } : {}), expected });
 
 export const REPORTS = [
-  ['collection', 'Fee collection'],
-  ['sheet', 'Monthly fee sheet'],
-  ['outstanding', 'Outstanding fees'],
-  ['overdue', 'Overdue fees'],
-  ['daily', 'Daily payments'],
-  ['history', 'Payment history'],
-  ['closings', 'Cash closing'],
-  ['trends', 'Monthly collection trends'],
-  ['classes', 'Class comparison'],
-  ['discounts', 'Discount analysis'],
-  ['performance', 'Payment performance'],
-  ['expected', 'Expected vs actual'],
+  ['collection', t('Fee collection')],
+  ['sheet', t('Monthly fee sheet')],
+  ['outstanding', t('Outstanding fees')],
+  ['overdue', t('Overdue fees')],
+  ['daily', t('Daily payments')],
+  ['history', t('Payment history')],
+  ['closings', t('Cash closing')],
+  ['trends', t('Monthly collection trends')],
+  ['classes', t('Class comparison')],
+  ['discounts', t('Discount analysis')],
+  ['performance', t('Payment performance')],
+  ['expected', t('Expected vs actual')],
 ];

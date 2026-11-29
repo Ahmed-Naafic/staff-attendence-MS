@@ -21,7 +21,9 @@ import { radius, space } from '../theme/tokens';
 import { useWorkspace } from '../workspace/WorkspaceProvider';
 import { WORKSPACES } from '../workspace/workspaces';
 import { AppText, ConfirmDialog, Icon, Logo } from './ui';
-
+import { useBranding } from '../branding/BrandingProvider';
+
+import { t } from '../i18n/index.js';
 const initials = (name = '') =>
   name
     .split(/\s+/)
@@ -41,6 +43,8 @@ export function waitingText({ events = 0, marks = 0, drafts = 0 }) {
 
 export function AppHeader({ navigation }) {
   const { colors } = useTheme();
+  // The school's short name (its published branding), else EduTrack.
+  const { shortName } = useBranding();
   const insets = useSafeAreaInsets();
   const { user } = useSession();
   const { unreadCount } = useNotifications();
@@ -64,8 +68,8 @@ export function AppHeader({ navigation }) {
     setConfirm({
       kind: 'workspace',
       value: next,
-      title: `Open ${WORKSPACES[next].label}?`,
-      message: `${waiting} ${total === 1 ? 'is' : 'are'} still waiting to upload. ${total === 1 ? 'It stays' : 'They stay'} on this phone and upload as usual.`,
+      title: t('Open {label}?', { label: WORKSPACES[next].label }),
+      message: t('{waiting} {v2} still waiting to upload. {v3} on this phone and upload as usual.', { waiting, v2: total === 1 ? 'is' : 'are', v3: total === 1 ? 'It stays' : 'They stay' }),
     });
   }
 
@@ -76,7 +80,7 @@ export function AppHeader({ navigation }) {
     setConfirm({
       kind: 'branch',
       value: next.id,
-      title: `Switch to ${next.name}?`,
+      title: t('Switch to {name}?', { name: next.name }),
       message:
         `The screens will show ${next.name}. ` +
         (waiting ? `${waiting} waiting to upload keep${total === 1 ? 's' : ''} the branch ${total === 1 ? 'it was' : 'they were'} made in. ` : '') +
@@ -107,12 +111,12 @@ export function AppHeader({ navigation }) {
       <View style={styles.row}>
         <Logo size={28} />
         <AppText variant="section" style={{ marginLeft: space(2), fontWeight: '700', flex: 1 }}>
-          EduTrack
+          {shortName}
         </AppText>
         <Pressable
           testID="notifications-bell"
           accessibilityRole="button"
-          accessibilityLabel={unreadCount ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+          accessibilityLabel={unreadCount ? t('Notifications, {unreadCount} unread', { unreadCount }) : t('Notifications')}
           onPress={() => navigation.navigate('Notifications')}
           hitSlop={8}
           style={styles.round}
@@ -126,7 +130,7 @@ export function AppHeader({ navigation }) {
             </View>
           ) : null}
         </Pressable>
-        <Pressable testID="header-profile" accessibilityRole="button" accessibilityLabel="Profile and settings" onPress={() => navigation.navigate('Profile')} hitSlop={8} style={[styles.avatar, { backgroundColor: colors.accentSoft }]}>
+        <Pressable testID="header-profile" accessibilityRole="button" accessibilityLabel={t('Profile and settings')} onPress={() => navigation.navigate('Profile')} hitSlop={8} style={[styles.avatar, { backgroundColor: colors.accentSoft }]}>
           <AppText variant="small" color={colors.accent} style={{ fontWeight: '700' }}>
             {initials(user?.name)}
           </AppText>
@@ -140,10 +144,10 @@ export function AppHeader({ navigation }) {
       ) : null}
 
       <Modal visible={Boolean(sheet)} transparent animationType="fade" onRequestClose={() => setSheet(null)}>
-        <Pressable accessibilityLabel="Close" style={styles.backdrop} onPress={() => setSheet(null)}>
+        <Pressable accessibilityLabel={t('Close')} style={styles.backdrop} onPress={() => setSheet(null)}>
           <View style={[styles.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + space(4) }]}>
             <AppText variant="cardTitle" style={{ marginBottom: space(2) }}>
-              {sheet === 'workspace' ? 'Workspace' : 'Branch'}
+              {sheet === 'workspace' ? t('Workspace') : t('Branch')}
             </AppText>
             <ScrollView>
               {sheet === 'workspace'
@@ -151,7 +155,7 @@ export function AppHeader({ navigation }) {
                     <Option key={key} testID={`workspace-${key}`} icon={WORKSPACES[key].icon} label={WORKSPACES[key].label} selected={key === workspace} onPress={() => chooseWorkspace(key)} />
                   ))
                 : branches.map((b) => (
-                    <Option key={b.id} testID={`branch-${b.id}`} icon="business-outline" label={b.name} hint={b.home ? 'Home branch' : null} selected={b.id === branch?.id} onPress={() => chooseBranch(b)} />
+                    <Option key={b.id} testID={`branch-${b.id}`} icon="business-outline" label={b.name} hint={b.home ? t('Home branch') : null} selected={b.id === branch?.id} onPress={() => chooseBranch(b)} />
                   ))}
             </ScrollView>
           </View>
@@ -162,7 +166,7 @@ export function AppHeader({ navigation }) {
         visible={Boolean(confirm)}
         title={confirm?.title ?? ''}
         message={confirm?.message ?? ''}
-        confirmLabel="Switch"
+        confirmLabel={t('Switch')}
         onConfirm={() => {
           const c = confirm;
           setConfirm(null);

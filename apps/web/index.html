@@ -17,6 +17,26 @@
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.dataset.theme = theme;
+        // Language and direction (keep the key in sync with src/i18n/index.js).
+        var lang;
+        try {
+          lang = localStorage.getItem('edutrack-language');
+        } catch (e) {}
+        if (lang === 'so' || lang === 'ar' || lang === 'en') {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        }
+        // The last school branding shown on this browser, so its colours paint first
+        // (src/features/school-branding/brandingTheme.js keeps it up to date).
+        try {
+          var cached = JSON.parse(localStorage.getItem('edutrack-branding') || 'null');
+          if (cached && typeof cached.css === 'string' && cached.css.indexOf('<') < 0) {
+            var style = document.createElement('style');
+            style.id = 'school-branding';
+            style.textContent = cached.css;
+            document.head.appendChild(style);
+          }
+        } catch (e) {}
       })();
     </script>
   </head>

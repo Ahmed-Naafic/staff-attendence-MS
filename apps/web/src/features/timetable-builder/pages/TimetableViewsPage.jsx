@@ -13,7 +13,8 @@ import { loadTeachers } from '../../teaching/data/teachingApi.js';
 import { ClassGrid, MasterGrid, TeacherGrid } from '../components/TimetableGrids.jsx';
 import { downloadView, loadMasterView, loadSectionView, loadTeacherView } from '../data/builderApi.js';
 import { DAY_NAMES, orderDays, timetableGaps, upcomingTimetable } from '../utils/builderRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const KINDS = ['section', 'teacher', 'master'];
 
 /**
@@ -72,7 +73,7 @@ export default function TimetableViewsPage() {
       const { blob, filename } = await downloadView(role, kind, kind === 'section' ? sectionId : teacherId, query, format);
       saveFile(blob, filename);
     } catch (e) {
-      setError(e.message || 'The file could not be downloaded.');
+      setError(e.message || tr('The file could not be downloaded.'));
     } finally {
       setDownloading('');
     }
@@ -87,16 +88,16 @@ export default function TimetableViewsPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Timetable Views"
-        description="The class, teacher and master timetables, as published or as the draft being prepared."
+        title={tr('Timetable Views')}
+        description={tr('The class, teacher and master timetables, as published or as the draft being prepared.')}
         secondaryActions={
           v && (
             <>
               <Button variant="outline" leftIcon={Sheet} loading={downloading === 'xlsx'} onClick={() => download('xlsx')}>
-                Excel
+               {tr('Excel')}
               </Button>
               <Button variant="outline" leftIcon={FileDown} loading={downloading === 'pdf'} onClick={() => download('pdf')}>
-                PDF
+               {tr('PDF')}
               </Button>
             </>
           )
@@ -109,58 +110,58 @@ export default function TimetableViewsPage() {
       )}
       <Tabs
         id={tabsId}
-        label="Timetable"
+        label={tr('Timetable')}
         tabs={[
-          { value: 'section', label: 'Class' },
-          { value: 'teacher', label: 'Teacher' },
-          { value: 'master', label: 'Master' },
+          { value: 'section', label: tr('Class') },
+          { value: 'teacher', label: tr('Teacher') },
+          { value: 'master', label: tr('Master') },
         ]}
         value={kind}
         onChange={(next) => set('view', next === 'section' ? '' : next)}
       />
-      <Card as="section" aria-label="Timetable filters" className="p-4">
+      <Card as="section" aria-label={tr('Timetable filters')} className="p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <Select label="Academic year" options={(years.data?.items ?? []).map((y) => ({ value: y.id, label: y.name }))} value={year?.id ?? ''} onChange={(e) => set('year', e.target.value)} />
+          <Select label={tr('Academic year')} options={(years.data?.items ?? []).map((y) => ({ value: y.id, label: y.name }))} value={year?.id ?? ''} onChange={(e) => set('year', e.target.value)} />
           {owner && kind !== 'teacher' && (
-            <Select label="Branch" options={(branches.data ?? []).map((x) => ({ value: x.id, label: x.name }))} value={branch} onChange={(e) => set('branch', e.target.value)} />
+            <Select label={tr('Branch')} options={(branches.data ?? []).map((x) => ({ value: x.id, label: x.name }))} value={branch} onChange={(e) => set('branch', e.target.value)} />
           )}
           {kind === 'section' && (
-            <Select label="Class" options={(sections.data?.items ?? []).map((s) => ({ value: s.id, label: s.displayName }))} value={sectionId} onChange={(e) => set('section', e.target.value)} />
+            <Select label={tr('Class')} options={(sections.data?.items ?? []).map((s) => ({ value: s.id, label: s.displayName }))} value={sectionId} onChange={(e) => set('section', e.target.value)} />
           )}
           {kind === 'teacher' && (
             <Select
-              label="Teacher"
+              label={tr('Teacher')}
               options={(teachers.data?.items ?? []).map((t) => ({ value: t.id, label: `${t.name} (${t.staffId})` }))}
               value={teacherId}
               onChange={(e) => set('teacher', e.target.value)}
             />
           )}
           <Select
-            label="Show"
+            label={tr('Show')}
             options={[
-              { value: 'published', label: 'Published' },
-              { value: 'draft', label: 'Draft (not published)' },
+              { value: 'published', label: tr('Published') },
+              { value: 'draft', label: tr('Draft (not published)') },
             ]}
             value={source}
             onChange={(e) => set('source', e.target.value === 'published' ? '' : e.target.value)}
           />
-          {source === 'published' && <Input label="On" type="date" value={date || v?.date || ''} onChange={(e) => set('date', e.target.value)} />}
+          {source === 'published' && <Input label={tr('On')} type="date" value={date || v?.date || ''} onChange={(e) => set('date', e.target.value)} />}
         </div>
       </Card>
       {noDraft && !v && (
         <Alert
           variant="info"
-          title="There is no draft right now"
+          title={tr('There is no draft right now')}
           action={
             <Button size="sm" variant="outline" onClick={() => set('source', '')}>
-              Show the published timetable
+             {tr('Show the published timetable')}
             </Button>
           }
         >
-          A draft is made in the Timetable Builder (Generate) and is gone once it is published or discarded.
+         {tr('A draft is made in the Timetable Builder (Generate) and is gone once it is published or discarded.')}
         </Alert>
       )}
-      {view.status === 'error' && !v && !noDraft && <ErrorState title="The timetable could not be loaded" description={view.error?.message} onRetry={view.retry} />}
+      {view.status === 'error' && !v && !noDraft && <ErrorState title={tr('The timetable could not be loaded')} description={view.error?.message} onRetry={view.retry} />}
       {!v && view.status !== 'error' && target && <Skeleton className="h-64" />}
       <TabPanel tabsId={tabsId} value={kind}>
         {v && (
@@ -171,46 +172,46 @@ export default function TimetableViewsPage() {
                   {kind === 'section' ? v.section.displayName : kind === 'teacher' ? `${v.teacher.name} (${v.teacher.staffId})` : v.branch.name}
                 </h2>
                 <p className="text-small text-fg-muted">
-                  {source === 'draft' ? `Draft planned for ${v.date} — not published.` : `In effect on ${v.date}.`}
-                  {kind === 'section' && v.bell ? ` Bell schedule: ${v.bell.name}.` : ''}
-                  {kind === 'teacher' ? ` ${v.total} lesson${v.total === 1 ? '' : 's'} a week.` : ''}
-                  {kind === 'master' ? ` ${v.sections.length} classes, ${v.teachers.length} teachers.` : ''}
+                  {source === 'draft' ? tr('Draft planned for {date} — not published.', { date: v.date }) : tr('In effect on {date}.', { date: v.date })}
+                  {kind === 'section' && v.bell ? tr(' Bell schedule: {name}.', { name: v.bell.name }) : ''}
+                  {kind === 'teacher' ? tr(' {total} lesson{v2} a week.', { total: v.total, v2: v.total === 1 ? '' : 's' }) : ''}
+                  {kind === 'master' ? tr(' {length} classes, {length2} teachers.', { length: v.sections.length, length2: v.teachers.length }) : ''}
                 </p>
               </div>
               {kind === 'master' && days.length > 0 && (
-                <Select label="Day" fieldClassName="w-48" options={days.map((d) => ({ value: d, label: DAY_NAMES[d] }))} value={activeDay} onChange={(e) => setDay(e.target.value)} />
+                <Select label={tr('Day')} fieldClassName="w-48" options={days.map((d) => ({ value: d, label: DAY_NAMES[d] }))} value={activeDay} onChange={(e) => setDay(e.target.value)} />
               )}
             </div>
             {upcoming && (
               <Alert
                 variant="info"
-                title={upcoming.kind === 'upcoming' ? `A new timetable starts on ${upcoming.date}` : kind === 'master' && days.length ? 'Some classes have no timetable on this day' : `No timetable on ${v.date}`}
+                title={upcoming.kind === 'upcoming' ? tr('A new timetable starts on {date}', { date: upcoming.date }) : kind === 'master' && days.length ? tr('Some classes have no timetable on this day') : tr('No timetable on {date}', { date: v.date })}
                 action={
                   <Button size="sm" variant="outline" onClick={() => set('date', upcoming.date)}>
-                    Show {upcoming.date}
+                   {tr('Show {date}', { date: upcoming.date })}
                   </Button>
                 }
               >
-                {upcoming.kind === 'upcoming' ? `This is the timetable in effect on ${v.date}. The new one applies from ${upcoming.date}.` : `The published timetable starts on ${upcoming.date}. Days before it keep the timetable they had.`}
+                {upcoming.kind === 'upcoming' ? tr('This is the timetable in effect on {date}. The new one applies from {date2}.', { date: v.date, date2: upcoming.date }) : tr('The published timetable starts on {date}. Days before it keep the timetable they had.', { date: upcoming.date })}
               </Alert>
             )}
             {gaps && (
               <Alert
                 variant="warning"
-                title="This published timetable no longer fits the school week"
+                title={tr('This published timetable no longer fits the school week')}
                 action={
                   <Link to="/timetable-builder" className="text-small font-medium text-interactive underline-offset-2 hover:underline">
-                    Open Timetable Builder
+                   {tr('Open Timetable Builder')}
                   </Link>
                 }
               >
-                {gaps.empty > 0 && `${gaps.empty} empty period${gaps.empty === 1 ? '' : 's'} in ${gaps.classes.length === 1 ? gaps.classes[0] : `${gaps.classes.length} classes`}. `}
-                {gaps.offDay > 0 && `${gaps.offDay} lesson${gaps.offDay === 1 ? ' is' : 's are'} on ${gaps.offDays.map((d) => DAY_NAMES[d]).join(', ')}, which ${gaps.offDays.length === 1 ? 'is' : 'are'} no longer a school day, and ${gaps.offDay === 1 ? 'is' : 'are'} not shown. `}
-                {upcoming ? `A new timetable starts on ${upcoming.date}; until then this one applies.` : 'It was published before the school days, bell times or lessons per week changed. Generate and publish a new timetable in the Timetable Builder.'}
+                {gaps.empty > 0 && tr('{empty} empty period{v2} in {v3}. ', { empty: gaps.empty, v2: gaps.empty === 1 ? '' : 's', v3: gaps.classes.length === 1 ? gaps.classes[0] : `${gaps.classes.length} classes` })}
+                {gaps.offDay > 0 && tr('{offDay} lesson{v2} on {v3}, which {v4} no longer a school day, and {v5} not shown. ', { offDay: gaps.offDay, v2: gaps.offDay === 1 ? ' is' : 's are', v3: gaps.offDays.map((d) => DAY_NAMES[d]).join(', '), v4: gaps.offDays.length === 1 ? 'is' : 'are', v5: gaps.offDay === 1 ? 'is' : 'are' })}
+                {upcoming ? tr('A new timetable starts on {date}; until then this one applies.', { date: upcoming.date }) : tr('It was published before the school days, bell times or lessons per week changed. Generate and publish a new timetable in the Timetable Builder.')}
               </Alert>
             )}
-            {!days.length && !v.nextStart && <p className="text-body text-fg-secondary">No timetable {source === 'draft' ? 'in the draft' : 'on this day'}. Generate and publish one in the Timetable Builder.</p>}
-            {days.length > 0 && kind === 'section' && <ClassGrid caption={`Timetable of ${v.section.displayName}`} days={days} periods={v.periods} lessons={v.lessons} />}
+            {!days.length && !v.nextStart && <p className="text-body text-fg-secondary">{tr('No timetable')} {source === 'draft' ? tr('in the draft') : tr('on this day')}{tr('. Generate and publish one in the Timetable Builder.')}</p>}
+            {days.length > 0 && kind === 'section' && <ClassGrid caption={tr('Timetable of {displayName}', { displayName: v.section.displayName })} days={days} periods={v.periods} lessons={v.lessons} />}
             {days.length > 0 && kind === 'teacher' && <TeacherGrid view={{ ...v, days }} />}
             {days.length > 0 && kind === 'master' && <MasterGrid sections={v.sections} day={activeDay} />}
           </Card>

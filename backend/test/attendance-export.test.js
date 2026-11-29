@@ -725,7 +725,8 @@ describe('size limit (10,000 rows) and read only', () => {
     const pages = readPdf(pdf.buffer).pages;
     assert.ok(pages.length > 100, `${pages.length} pages`);
     pages.forEach((page, i) => {
-      assert.ok(page.lines.includes('Staff ID'), `header on page ${i + 1}`);
+      // Every page with rows repeats the header; the notes may close the report on a page of their own.
+      assert.ok(page.lines.includes('Staff ID') || (i === pages.length - 1 && page.lines.includes('Notes')), `header on page ${i + 1}`);
       assert.ok(page.lines.includes(`Page ${i + 1} of ${pages.length}`), `page number on page ${i + 1}`);
     });
     // One date cell per row (a date never wraps).

@@ -3,6 +3,7 @@ import { cn } from '../../lib/cn.js';
 import { Button } from './Button.jsx';
 import { Spinner } from './Spinner.jsx';
 
+import { t } from '../../i18n/index.js';
 /** Nothing to show yet: icon, title, description and an optional action. */
 export function EmptyState({ icon: Icon = Inbox, title, description, action, compact = false, className }) {
   return (
@@ -21,10 +22,10 @@ export function EmptyState({ icon: Icon = Inbox, title, description, action, com
 
 /** Something failed: message, helpful description and an optional retry. */
 export function ErrorState({
-  title = 'Something went wrong',
-  description = 'The information could not be loaded. Check your connection and try again.',
+  title = t('Something went wrong'),
+  description = t('The information could not be loaded. Check your connection and try again.'),
   onRetry,
-  retryLabel = 'Try again',
+  retryLabel = t('Try again'),
   compact = false,
   className,
 }) {

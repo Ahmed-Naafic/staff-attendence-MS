@@ -1,0 +1,301 @@
+# English	Somali	Arabic — batch 17: school owners, schools, staff, transfers, student attendance.
+More actions for {name}	Ficillo kale oo {name}	إجراءات أخرى لـ {name}
+View school	Eeg dugsiga	عرض المدرسة
+Edit owner	Wax ka beddel milkiilaha	تعديل المالك
+Reactivate owner	Dib u hawlgeli milkiilaha	إعادة تفعيل المالك
+Suspend owner	Hakad geli milkiilaha	تعليق المالك
+owners	milkiilayaal	مالكون
+The school owner could not be {verb}. Try again.	Milkiilaha dugsiga lama {verb} karin. Isku day mar kale.	تعذّر {verb} مالك المدرسة. حاول مرة أخرى.
+will be signed out and cannot sign in while suspended. The account is kept	waa laga saarayaa mana soo geli karo inta la hakiyay. Akoonka waa la hayaa	سيُسجَّل خروجه ولن يتمكن من الدخول أثناء التعليق. يُحتفظ بالحساب
+, and	, iyo	، و
+is not changed	isma beddelo	لا يتغير
+. You can reactivate the owner later.	. Goor dambe ayaad dib u hawlgelin kartaa milkiilaha.	. يمكنك إعادة تفعيل المالك لاحقًا.
+will become active and can sign in again.	wuu firfircoonaanayaa wuxuuna mar kale soo geli karaa.	سيصبح نشطًا ويمكنه الدخول مرة أخرى.
+Manage school owners on the platform.	Maaree milkiilayaasha dugsiyada ee madasha.	إدارة مالكي المدارس على المنصة.
+: sample school owners, not connected to platform data yet	: milkiilayaal dugsi tusaale ah, weli kuma xirna xogta madasha	: مالكو مدارس نموذجيون، غير مرتبطين ببيانات المنصة بعد
+School owners could not be loaded	Milkiilayaasha dugsiyada lama soo rari karin	تعذّر تحميل مالكي المدارس
+The owner list is unavailable right now. Check your connection and try again.	Liiska milkiilayaasha hadda lama heli karo. Hubi xiriirkaaga oo isku day mar kale.	قائمة المالكين غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.
+School owner not found	Milkiilaha dugsiga lama helin	لم يُعثر على مالك المدرسة
+That school owner does not exist or is no longer available.	Milkiilahaas dugsigu ma jiro ama hadda lama heli karo.	مالك المدرسة هذا غير موجود أو لم يعد متاحًا.
+Back to all school owners	Ku noqo dhammaan milkiilayaasha dugsiyada	العودة إلى كل مالكي المدارس
+Any registration date	Taariikh diiwaangelin kasta	أي تاريخ تسجيل
+Registered in the last 7 days	La diiwaangeliyay 7-dii maalmood ee la soo dhaafay	مسجّل في آخر 7 أيام
+Registered in the last 30 days	La diiwaangeliyay 30-kii maalmood ee la soo dhaafay	مسجّل في آخر 30 يومًا
+Registered in the last 90 days	La diiwaangeliyay 90-kii maalmood ee la soo dhaafay	مسجّل في آخر 90 يومًا
+Registered in the last 12 months	La diiwaangeliyay 12-kii bilood ee la soo dhaafay	مسجّل في آخر 12 شهرًا
+Choose a school.	Dooro dugsi.	اختر مدرسة.
+Enter an initial password.	Geli furaha sirta bilowga ah.	أدخل كلمة مرور أولية.
+Use at least {MIN_PASSWORD_LENGTH} characters.	Isticmaal ugu yaraan {MIN_PASSWORD_LENGTH} xaraf.	استخدم {MIN_PASSWORD_LENGTH} أحرف على الأقل.
+Use at most {MAX_PASSWORD_LENGTH} characters.	Isticmaal ugu badnaan {MAX_PASSWORD_LENGTH} xaraf.	استخدم {MAX_PASSWORD_LENGTH} حرفًا على الأكثر.
+Full name must be at least 2 characters.	Magaca oo buuxa waa inuu ahaadaa ugu yaraan 2 xaraf.	يجب أن يتكون الاسم الكامل من حرفين على الأقل.
+Enter the reason for suspending this owner.	Geli sababta loo hakinayo milkiilahan.	أدخل سبب تعليق هذا المالك.
+School code {code}	Koodhka dugsiga {code}	رمز المدرسة {code}
+Edit School	Wax ka beddel Dugsiga	تعديل المدرسة
+This school is suspended	Dugsigan waa la hakiyay	هذه المدرسة معلّقة
+No owner linked yet	Weli milkiile laguma xirin	لم يُربط مالك بعد
+Logo, colours, fonts, names in Somali, Arabic and English, domains and version history.	Astaanta, midabada, farta, magacyada Soomaali, Carabi iyo Ingiriisi, domain-yada iyo taariikhda noocyada.	الشعار والألوان والخطوط والأسماء بالصومالية والعربية والإنجليزية والنطاقات وسجل الإصدارات.
+Open branding	Fur astaanta	فتح الهوية
+Lets the school take student attendance. Off by default; turning it off keeps everything already recorded.	Wuxuu u oggolaanayaa dugsiga inuu qaado imaanshaha ardayda. Caadi ahaan waa dansan yahay; damintu waxay haysaa wax kasta oo horey loo diiwaangeliyay.	يتيح للمدرسة تسجيل حضور الطلاب. متوقف افتراضيًا؛ ويحتفظ الإيقاف بكل ما سُجّل.
+Lets the school run examinations: timetables, marks, results and report cards. Off by default; turning it off keeps everything already recorded.	Wuxuu u oggolaanayaa dugsiga inuu qabto imtixaanno: jadwallo, dhibco, natiijooyin iyo shahaadooyin. Caadi ahaan waa dansan yahay; damintu waxay haysaa wax kasta oo horey loo diiwaangeliyay.	يتيح للمدرسة إدارة الامتحانات: الجداول والدرجات والنتائج والشهادات. متوقف افتراضيًا؛ ويحتفظ الإيقاف بكل ما سُجّل.
+Lets the school manage fees: monthly fees, payments and receipts, invoices, discounts, fee clearance, cash closing and reports. Off by default; turning it off keeps every financial record.	Wuxuu u oggolaanayaa dugsiga inuu maareeyo lacagaha: lacagaha bishii, lacag-bixinnada iyo rasiidhada, qaansheegyada, dhimisyada, oggolaanshaha lacagta, xiritaanka lacagta iyo warbixinnada. Caadi ahaan waa dansan yahay; damintu waxay haysaa diiwaan maaliyadeed kasta.	يتيح للمدرسة إدارة الرسوم: الرسوم الشهرية والمدفوعات والإيصالات والفواتير والخصومات وبراءة الذمة وإقفال الصندوق والتقارير. متوقف افتراضيًا؛ ويحتفظ الإيقاف بكل سجل مالي.
+This school no longer exists.	Dugsigan hadda ma jiro.	لم تعد هذه المدرسة موجودة.
+The school could not be saved. Try again.	Dugsiga lama kaydin karin. Isku day mar kale.	تعذّر حفظ المدرسة. حاول مرة أخرى.
+The school is active as soon as it is registered.	Dugsigu waa firfircoon yahay isla marka la diiwaangeliyo.	تصبح المدرسة نشطة فور تسجيلها.
+School code {v1} cannot be changed.	Koodhka dugsiga {v1} lama beddeli karo.	لا يمكن تغيير رمز المدرسة {v1}.
+Registering…	Waa la diiwaangelinayaa…	جارٍ التسجيل…
+Suggested from the name; you can change it. It cannot be changed later.	Waxaa laga soo jeediyay magaca; waad beddeli kartaa. Goor dambe lama beddeli karo.	مقترح من الاسم؛ يمكنك تغييره. لا يمكن تغييره لاحقًا.
+Search and filter schools	Raadi oo shaandhee dugsiyada	البحث في المدارس وتصفيتها
+Search schools	Raadi dugsiyada	البحث في المدارس
+Search schools by name, owner, or location…	Ku raadi dugsiyada magac, milkiile, ama goob…	ابحث عن المدارس بالاسم أو المالك أو الموقع…
+Loading schools	Dugsiyada ayaa la soo rarayaa	جارٍ تحميل المدارس
+Schools on the platform	Dugsiyada madasha	المدارس على المنصة
+No schools found	Dugsi lama helin	لم يُعثر على مدارس
+No schools match your search and filters.	Dugsi ku habboon raadintaada iyo shaandhooyinka ma jiro.	لا توجد مدارس تطابق بحثك ومرشحاتك.
+Schools will appear here once they are registered.	Dugsiyadu halkan ayay ka muuqan doonaan marka la diiwaangeliyo.	ستظهر المدارس هنا بعد تسجيلها.
+Edit school	Wax ka beddel dugsiga	تعديل المدرسة
+Reactivate school	Dib u hawlgeli dugsiga	إعادة تفعيل المدرسة
+Suspend school	Hakad geli dugsiga	تعليق المدرسة
+The school could not be {verb}. Try again.	Dugsiga lama {verb} karin. Isku day mar kale.	تعذّر {verb} المدرسة. حاول مرة أخرى.
+will become suspended. Its data is kept, and you can reactivate it later.	waa la hakinayaa. Xogtiisa waa la hayaa, goor dambena waad dib u hawlgelin kartaa.	ستُعلَّق. تُحفظ بياناتها، ويمكنك إعادة تفعيلها لاحقًا.
+Recorded with the school and in the audit log.	Waxaa lagu diiwaangeliyay dugsiga iyo diiwaanka hubinta.	يُسجَّل مع المدرسة وفي سجل التدقيق.
+The feature could not be changed. Try again.	Astaanta lama beddeli karin. Isku day mar kale.	تعذّر تغيير الميزة. حاول مرة أخرى.
+Turn on	Shid	تشغيل
+Turn off	Dami	إيقاف
+The school’s Owner and Managers can then use {v1}.	Milkiilaha iyo maamulayaasha dugsigu kadib way isticmaali karaan {v1}.	يمكن لمالك المدرسة ومديريها بعدها استخدام {v1}.
+The school can no longer use {v1}. Nothing already recorded is deleted, and turning it on again brings it back.	Dugsigu hadda ma isticmaali karo {v1}. Waxba oo horey loo diiwaangeliyay lama tirtirayo, mar kale shididduna way soo celinaysaa.	لم يعد بإمكان المدرسة استخدام {v1}. لا يُحذف شيء مسجّل، ويعيده التشغيل مرة أخرى.
+Manage all schools on the platform.	Maaree dhammaan dugsiyada madasha.	إدارة كل المدارس على المنصة.
+: sample schools, not connected to platform data yet	: dugsiyo tusaale ah, weli kuma xirna xogta madasha	: مدارس نموذجية، غير مرتبطة ببيانات المنصة بعد
+The school list is unavailable right now. Check your connection and try again.	Liiska dugsiyada hadda lama heli karo. Hubi xiriirkaaga oo isku day mar kale.	قائمة المدارس غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.
+School not found	Dugsiga lama helin	لم يُعثر على المدرسة
+That school does not exist or is no longer available.	Dugsigaasi ma jiro ama hadda lama heli karo.	هذه المدرسة غير موجودة أو لم تعد متاحة.
+Back to all schools	Ku noqo dhammaan dugsiyada	العودة إلى كل المدارس
+Use uppercase letters, digits and single hyphens, e.g. JHA-001.	Isticmaal xarfo waaweyn, lambarro iyo xarriiq-yar keli ah, tusaale JHA-001.	استخدم أحرفًا كبيرة وأرقامًا وشرطات مفردة، مثل JHA-001.
+Enter a full web address starting with https://.	Geli cinwaan shabakadeed oo buuxa oo ku bilaabma https://.	أدخل عنوان ويب كاملًا يبدأ بـ https://.
+Enter the reason for suspending this school.	Geli sababta loo hakinayo dugsigan.	أدخل سبب تعليق هذه المدرسة.
+The assignments could not be saved. Try again.	Qoondaynta lama kaydin karin. Isku day mar kale.	تعذّر حفظ التعيينات. حاول مرة أخرى.
+{name} · {staffId}. Times are in {timeZone}.	{name} · {staffId}. Waqtiyadu waxay ku jiraan {timeZone}.	{name} · {staffId}. الأوقات بتوقيت {timeZone}.
+Save Assignments	Kaydi Qoondaynta	حفظ التعيينات
+Choose at least one staff member.	Dooro ugu yaraan hal shaqaale.	اختر موظفًا واحدًا على الأقل.
+Nobody to assign: everyone chosen already has shifts.	Cid la qoondeeyo ma jirto: qof kasta oo la doortay horey ayuu u lahaa wareegyo.	لا أحد للتعيين: لكل من اخترتهم نوبات بالفعل.
+Tick the days of at least one shift.	Calaamadee maalmaha ugu yaraan hal wareeg.	حدّد أيام نوبة واحدة على الأقل.
+The shifts could not be assigned. Try again; staff already saved keep their shifts.	Wareegyada lama qoondeyn karin. Isku day mar kale; shaqaalaha horey loo kaydiyay waxay haysanayaan wareegyadooda.	تعذّر تعيين النوبات. حاول مرة أخرى؛ يحتفظ الموظفون المحفوظون بنوباتهم.
+Assign Shifts to Many Staff	U qoondee Wareegyo Shaqaale Badan	تعيين نوبات لعدة موظفين
+The same shifts and days for every staff member chosen. Times are in {timeZone}.	Isla wareegyada iyo maalmaha shaqaale kasta oo la doortay. Waqtiyadu waxay ku jiraan {timeZone}.	النوبات والأيام نفسها لكل موظف مختار. الأوقات بتوقيت {timeZone}.
+Saving {length} staff… this can take a minute.	{length} shaqaale ayaa la kaydinayaa… tani waxay qaadan kartaa daqiiqad.	جارٍ حفظ {length} موظف… قد يستغرق ذلك دقيقة.
+Assign to {length} Staff	U qoondee {length} Shaqaale	تعيين لـ {length} موظف
+Assign	Qoondee	تعيين
+The staff could not be loaded	Shaqaalaha lama soo rari karin	تعذّر تحميل الموظفين
+{saved} saved · {skipped} skipped · {failed} not saved	{saved} la kaydiyay · {skipped} laga booday · {failed} lama kaydin	{saved} محفوظ · {skipped} متخطى · {failed} غير محفوظ
+Saved staff are told about their new shifts. 	Shaqaalaha la kaydiyay waxaa loo sheegayaa wareegyadooda cusub. 	يُبلَّغ الموظفون المحفوظون بنوباتهم الجديدة.
+Skipped staff already had shifts (or are suspended) and were not changed.	Shaqaalaha laga booday horey ayay u lahaayeen wareegyo (ama waa la hakiyay) lamana beddelin.	الموظفون المتخطَّون لديهم نوبات بالفعل (أو معلّقون) ولم يتغيروا.
+All active staff ({length})	Dhammaan shaqaalaha firfircoon ({length})	كل الموظفين النشطين ({length})
+Choose staff	Dooro shaqaale	اختر الموظفين
+Find	Raadi	بحث
+Name, Staff ID or job title	Magac, aqoonsiga shaqaalaha ama magaca shaqada	الاسم أو رقم الموظف أو المسمى الوظيفي
+Untick all shown	Ka saar calaamadda dhammaan kuwa la muujiyay	إلغاء تحديد كل المعروض
+Tick all shown	Calaamadee dhammaan kuwa la muujiyay	تحديد كل المعروض
+Staff to assign	Shaqaalaha la qoondeynayo	الموظفون المطلوب تعيينهم
+No staff match.	Shaqaale ku habboon ma jiro.	لا يوجد موظفون مطابقون.
+chosen.	la doortay.	مختار.
+Only staff who have no shifts yet	Shaqaalaha aan weli wareeg lahayn oo keliya	فقط الموظفون الذين ليس لديهم نوبات بعد
+{length} staff already have shifts (now or scheduled). Untick to give everyone chosen these shifts instead (their own are replaced from the date; history is kept).	{length} shaqaale ayaa horey u leh wareegyo (hadda ama la qorsheeyay). Ka saar calaamadda si aad qof kasta oo la doortay u siiso wareegyadan halkii (kuwooda waa la beddelayaa laga bilaabo taariikhda; taariikhda waa la hayaa).	لدى {length} موظف نوبات بالفعل (حالية أو مجدولة). ألغِ التحديد لمنح كل المختارين هذه النوبات بدلًا منها (تُستبدل نوباتهم من التاريخ؛ ويُحفظ السجل).
+(branch schedule from	(jadwalka laanta laga bilaabo	(جدول الفرع من
+Your branch has no schedule in effect on this date. You can save no shifts, or set the schedule first.	Laantaadu ma laha jadwal dhaqan gal ah taariikhdan. Waxaad kaydin kartaa wareeg la'aan, ama marka hore deji jadwalka.	ليس لفرعك جدول ساري في هذا التاريخ. يمكنك الحفظ دون نوبات، أو ضبط الجدول أولًا.
+All days of {name}	Dhammaan maalmaha {name}	كل أيام {name}
+Days for {name}	Maalmaha {name}	أيام {name}
+No shifts ticked: {whom} will have no assigned shifts from this date.	Wareeg lama calaamadin: {whom} ma yeelan doono wareegyo la qoondeeyay taariikhdan laga bilaabo.	لم تُحدد نوبات: لن تكون لـ {whom} نوبات معيّنة من هذا التاريخ.
+The staff member could not be {verb}. Try again.	Shaqaalaha lama {verb} karin. Isku day mar kale.	تعذّر {verb} الموظف. حاول مرة أخرى.
+will be signed out at once and cannot sign in until reactivated. The account, Staff ID and assignments are kept.	isla markiiba waa laga saarayaa mana soo geli karo ilaa dib loo hawlgeliyo. Akoonka, aqoonsiga shaqaalaha iyo qoondaynta waa la hayaa.	سيُسجَّل خروجه فورًا ولن يتمكن من الدخول حتى إعادة التفعيل. يُحتفظ بالحساب ورقم الموظف والتعيينات.
+will be signed out and must choose a new password at the next sign-in.	waa laga saarayaa waana inuu doortaa furaha sirta cusub soo gelitaanka xiga.	سيُسجَّل خروجه ويجب أن يختار كلمة مرور جديدة عند الدخول التالي.
+At least {PASSWORD_MIN} characters. Give it to the staff member yourself; it is not shown again.	Ugu yaraan {PASSWORD_MIN} xaraf. Adiga qudhaadu sii shaqaalaha; mar kale lama muujinayo.	{PASSWORD_MIN} أحرف على الأقل. أعطها للموظف بنفسك؛ لن تُعرض مرة أخرى.
+The sample staff could not be added. Try again; staff already added are kept.	Shaqaalaha tusaalaha ah lama dari karin. Isku day mar kale; shaqaalaha horey loo daray waa la hayaa.	تعذّرت إضافة الموظفين النموذجيين. حاول مرة أخرى؛ يُحتفظ بالموظفين المضافين.
+Add Sample Staff	Ku dar Shaqaale Tusaale ah	إضافة موظفين نموذجيين
+For trying the system on a test system.	Si loo tijaabiyo nidaamka nidaam tijaabo ah.	لتجربة النظام على نظام اختباري.
+Adding staff… this can take a minute.	Shaqaale ayaa la darayaa… tani waxay qaadan kartaa daqiiqad.	جارٍ إضافة الموظفين… قد يستغرق ذلك دقيقة.
+Add {missing} Staff	Ku dar {missing} Shaqaale	إضافة {missing} موظف
+All Added	Dhammaan waa la daray	أُضيف الجميع
+staff members:	shaqaale:	موظفين:
+teachers	macallimiin	معلمين
+and	iyo	و
+others (Accountant, Secretary, Librarian, Security Guard, Cleaner). Each gets the next Staff ID, is active at once and signs in with their phone number and the temporary password below.	kuwo kale (Xisaabiye, Xoghaye, Kaydiyaha maktabadda, Ilaalada ammaanka, Nadiifiye). Mid kastaa wuxuu helayaa aqoonsiga shaqaalaha xiga, isla markiiba waa firfircoon yahay wuxuuna ku soo galaa lambarkiisa taleefanka iyo furaha sirta ku meel gaarka ah ee hoose.	آخرين (محاسب، سكرتير، أمين مكتبة، حارس أمن، عامل نظافة). يحصل كل منهم على رقم الموظف التالي، ويصبح نشطًا فورًا، ويسجّل الدخول برقم هاتفه وكلمة المرور المؤقتة أدناه.
+{existing} of them	{existing} ka mid ah	{existing} منهم
+is	wuu	هو
+are	way	هم
+already here;	horey halkan ugu jiraan;	موجودون بالفعل؛
+only the other {missing} will be added	kuwa kale ee {missing} oo keliya ayaa la dari doonaa	سيُضاف الـ {missing} الآخرون فقط
+nothing is left to add	wax la daro ma harin	لم يتبقَّ شيء للإضافة
+Temporary password for all of them	Furaha sirta ku meel gaarka ah ee dhammaantood	كلمة مرور مؤقتة للجميع
+They must choose their own password at the first sign-in.	Waa inay doortaan furaha sirtooda soo gelitaanka koowaad.	يجب أن يختاروا كلمات مرورهم عند أول دخول.
+No assigned shifts.	Wareeg la qoondeeyay ma jiro.	لا توجد نوبات معيّنة.
+Shift not in the schedule on this date	Wareeggu kuma jiro jadwalka taariikhdan	النوبة ليست في الجدول في هذا التاريخ
+Loading assignment history	Taariikhda qoondaynta ayaa la soo rarayaa	جارٍ تحميل سجل التعيينات
+No shift assignments yet.	Weli qoondayn wareeg ma jirto.	لا توجد تعيينات نوبات بعد.
+The assignment change from	Isbeddelka qoondaynta laga bilaabo	تغيير التعيين من
+Your branch or school is suspended: staff cannot be changed until it is reactivated.	Laantaada ama dugsigaaga waa la hakiyay: shaqaalaha lama beddeli karo ilaa dib loo hawlgeliyo.	فرعك أو مدرستك معلّق: لا يمكن تغيير الموظفين حتى إعادة التفعيل.
+Staff ID {staffId}	Aqoonsiga shaqaalaha {staffId}	رقم الموظف {staffId}
+Edit Staff	Wax ka beddel Shaqaalaha	تعديل الموظف
+Change Assignments	Beddel Qoondaynta	تغيير التعيينات
+This staff member is suspended	Shaqaalahan waa la hakiyay	هذا الموظف معلّق
+Phone (sign-in)	Taleefan (soo gelitaan)	الهاتف (لتسجيل الدخول)
+This staff member moves to another branch of the school on	Shaqaalahani wuxuu u wareegayaa laan kale oo dugsiga ah	ينتقل هذا الموظف إلى فرع آخر من المدرسة في
+(decided by the School Owner). Shift assignments here must start before that date. Their attendance at your branch stays in your reports.	(waxaa go'aamiyay milkiilaha dugsiga). Qoondaynta wareegyada halkan waa inay bilaabataa taariikhdaas ka hor. Imaanshihiisa laantaada wuxuu ku sii jiraa warbixinnadaada.	(بقرار مالك المدرسة). يجب أن تبدأ تعيينات النوبات هنا قبل ذلك التاريخ. يبقى حضوره في فرعك ضمن تقاريرك.
+Joined your branch on {whenText} (transfer).	Wuxuu ku soo biiray laantaada {whenText} (wareejin).	انضم إلى فرعك في {whenText} (نقل).
+Left your branch on {whenText} (transfer).	Wuxuu ka tagay laantaada {whenText} (wareejin).	غادر فرعك في {whenText} (نقل).
+No teaching assigned. Assign it under Teaching.	Waxbarid looma qoondeyn. Ku qoondee Waxbaridda.	لا يوجد تدريس معيّن. عيّنه في التدريس.
+Dates are in {timeZone}.	Taariikhuhu waxay ku jiraan {timeZone}.	التواريخ بتوقيت {timeZone}.
+In effect since	Dhaqan gal tan iyo	ساري منذ
+No assignments in effect.	Qoondayn dhaqan gal ah ma jirto.	لا توجد تعيينات سارية.
+Scheduled from	La qorsheeyay laga bilaabo	مجدول من
+Enter the job title.	Geli magaca shaqada.	أدخل المسمى الوظيفي.
+Choose a job title.	Dooro magaca shaqada.	اختر المسمى الوظيفي.
+This staff member no longer exists in your branch.	Shaqaalahan hadda kuma jiro laantaada.	لم يعد هذا الموظف موجودًا في فرعك.
+The staff member could not be saved. Try again.	Shaqaalaha lama kaydin karin. Isku day mar kale.	تعذّر حفظ الموظف. حاول مرة أخرى.
+Add Staff	Ku dar Shaqaale	إضافة موظف
+The account is active at once. Its Staff ID is generated automatically.	Akoonku isla markiiba waa firfircoon yahay. Aqoonsiga shaqaalaha si toos ah ayaa loo sameeyaa.	يصبح الحساب نشطًا فورًا. يُنشأ رقم الموظف تلقائيًا.
+Staff ID {v1} cannot be changed.	Aqoonsiga shaqaalaha {v1} lama beddeli karo.	لا يمكن تغيير رقم الموظف {v1}.
+Staff sign in with this number; it must be unique.	Shaqaaluhu waxay ku soo galaan lambarkan; waa inuu noqdaa mid gaar ah.	يسجّل الموظفون الدخول بهذا الرقم؛ يجب أن يكون فريدًا.
+Choose a job title	Dooro magaca shaqada	اختر المسمى الوظيفي
+Other job title	Magac shaqo kale	مسمى وظيفي آخر
+e.g. Guard	tusaale Ilaalo	مثل حارس
+At least {PASSWORD_MIN} characters. Give it to the staff member yourself; it is not shown again. They must change it at first sign-in.	Ugu yaraan {PASSWORD_MIN} xaraf. Adiga qudhaadu sii shaqaalaha; mar kale lama muujinayo. Waa inuu beddelaa soo gelitaanka koowaad.	{PASSWORD_MIN} أحرف على الأقل. أعطها للموظف بنفسك؛ لن تُعرض مرة أخرى. يجب تغييرها عند أول دخول.
+Staff of your branch	Shaqaalaha laantaada	موظفو فرعك
+No staff found	Shaqaale lama helin	لم يُعثر على موظفين
+No staff match your search and filter.	Shaqaale ku habboon raadintaada iyo shaandhada ma jiro.	لا يوجد موظفون يطابقون بحثك ومرشحك.
+No staff yet	Weli shaqaale ma jiro	لا يوجد موظفون بعد
+Add your branch’s staff. Each account is active at once; staff sign in with their phone number.	Ku dar shaqaalaha laantaada. Akoon kastaa isla markiiba waa firfircoon yahay; shaqaaluhu waxay ku soo galaan lambarkooda taleefanka.	أضف موظفي فرعك. يصبح كل حساب نشطًا فورًا؛ ويسجّل الموظفون الدخول بأرقام هواتفهم.
+staff	shaqaale	موظفون
+Total Staff	Wadarta Shaqaalaha	إجمالي الموظفين
+Active Staff	Shaqaalaha Firfircoon	الموظفون النشطون
+Suspended Staff	Shaqaalaha la Hakiyay	الموظفون المعلّقون
+Your branch or school is suspended: staff cannot be added until it is reactivated.	Laantaada ama dugsigaaga waa la hakiyay: shaqaale lama dari karo ilaa dib loo hawlgeliyo.	فرعك أو مدرستك معلّق: لا يمكن إضافة موظفين حتى إعادة التفعيل.
+Staff of {name} ({code}).	Shaqaalaha {name} ({code}).	موظفو {name} ({code}).
+Staff of your branch.	Shaqaalaha laantaada.	موظفو فرعك.
+Assign Shifts	Qoondee Wareegyada	تعيين النوبات
+You can view staff and their assignments, but not change them until it is reactivated.	Waad arki kartaa shaqaalaha iyo qoondayntooda, laakiin ma beddeli kartid ilaa dib loo hawlgeliyo.	يمكنك عرض الموظفين وتعييناتهم، لكن لا يمكنك تغييرها حتى إعادة التفعيل.
+Staff could not be loaded	Shaqaalaha lama soo rari karin	تعذّر تحميل الموظفين
+The staff list is unavailable right now. Check your connection and try again.	Liiska shaqaalaha hadda lama heli karo. Hubi xiriirkaaga oo isku day mar kale.	قائمة الموظفين غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.
+Loading staff	Shaqaalaha ayaa la soo rarayaa	جارٍ تحميل الموظفين
+Staff member not found	Shaqaalaha lama helin	لم يُعثر على الموظف
+That staff member does not exist in your branch.	Shaqaalahaasi kuma jiro laantaada.	هذا الموظف غير موجود في فرعك.
+Back to all staff	Ku noqo dhammaan shaqaalaha	العودة إلى كل الموظفين
+Staff member could not be loaded	Shaqaalaha lama soo rari karin	تعذّر تحميل الموظف
+The details are unavailable right now.	Faahfaahinta hadda lama heli karo.	التفاصيل غير متاحة الآن.
+Search and filter staff	Raadi oo shaandhee shaqaalaha	البحث في الموظفين وتصفيتهم
+Search staff	Raadi shaqaalaha	البحث في الموظفين
+Search by name, Staff ID, phone or job title…	Ku raadi magac, aqoonsiga shaqaalaha, taleefan ama magaca shaqada…	ابحث بالاسم أو رقم الموظف أو الهاتف أو المسمى الوظيفي…
+{total} staff found	{total} shaqaale ayaa la helay	تم العثور على {total} موظف
+Head Teacher	Maamulaha Waxbarashada	مدير المدرسة
+Deputy Head Teacher	Ku-xigeenka Maamulaha Waxbarashada	نائب مدير المدرسة
+Lab Technician	Farsamoyaqaanka Shaybaarka	فني المختبر
+IT Officer	Sarkaalka IT	مسؤول تقنية المعلومات
+Security Guard	Ilaalada Ammaanka	حارس أمن
+Enter the reason for suspending this staff member.	Geli sababta loo hakinayo shaqaalahan.	أدخل سبب تعليق هذا الموظف.
+Choose the date the assignments take effect.	Dooro taariikhda qoondayntu dhaqan galayso.	اختر تاريخ سريان التعيينات.
+Your branch has no schedule in effect on that date. Set the schedule first.	Laantaadu ma laha jadwal dhaqan gal ah taariikhdaas. Marka hore deji jadwalka.	ليس لفرعك جدول ساري في ذلك التاريخ. اضبط الجدول أولًا.
+The destination branch has no shifts on this date.	Laanta loo socdo ma laha wareegyo taariikhdan.	ليس للفرع الوجهة نوبات في هذا التاريخ.
+Days of {name}	Maalmaha {name}	أيام {name}
+Scheduling the transfer…	Wareejinta ayaa la qorsheynayaa…	جارٍ جدولة النقل…
+Transfer {name}	Wareeji {name}	نقل {name}
+Choose the branch, the date and the shifts at the new branch.	Dooro laanta, taariikhda iyo wareegyada laanta cusub.	اختر الفرع والتاريخ والنوبات في الفرع الجديد.
+Check the transfer, then confirm it.	Hubi wareejinta, kadib xaqiiji.	تحقق من النقل ثم أكّده.
+Review Transfer	Dib u eeg Wareejinta	مراجعة النقل
+Confirm Transfer	Xaqiiji Wareejinta	تأكيد النقل
+Current branch:	Laanta hadda:	الفرع الحالي:
+{name} teaches {length} class{v3}	{name} wuxuu dhigaa {length} fasal{v3}	{name} يدرّس {length} صف{v3}
+A transfer does not change their teaching: they keep these assignments in every branch. Review them under Teaching if they should end.	Wareejintu ma beddesho waxbaridooda: waxay haysanayaan qoondayntan laan kasta. Dib ugu eeg Waxbaridda haddii ay tahay inay dhammaadaan.	لا يغيّر النقل تدريسه: يحتفظ بهذه التعيينات في كل فرع. راجعها في التدريس إن كان يجب إنهاؤها.
+Your school has no other active branch to transfer to.	Dugsigaagu ma laha laan kale oo firfircoon oo loo wareejiyo.	لا يوجد لمدرستك فرع نشط آخر للنقل إليه.
+Destination branch	Laanta loo socdo	الفرع الوجهة
+Takes effect on	Wuxuu dhaqan galayaa	يسري في
+Today or later. Until then the staff member works at the current branch; an open check-in can still be checked out there.	Maanta ama ka dambe. Ilaa markaas shaqaaluhu wuxuu ka shaqeynayaa laanta hadda; imaansho furan weli halkaas ayaa laga bixi karaa.	اليوم أو لاحقًا. حتى ذلك الحين يعمل الموظف في الفرع الحالي؛ ويمكن تسجيل الانصراف هناك لحضور مفتوح.
+{earliestText} at the earliest. From 00:00 ({timeZone}). Until then the staff member works at the current branch; an open check-in can still be checked out there that day.	{earliestText} ugu horrayn. Laga bilaabo 00:00 ({timeZone}). Ilaa markaas shaqaaluhu wuxuu ka shaqeynayaa laanta hadda; imaansho furan weli halkaas ayaa laga bixi karaa maalintaas.	{earliestText} على أقرب تقدير. من 00:00 ({timeZone}). حتى ذلك الحين يعمل الموظف في الفرع الحالي؛ ويمكن تسجيل الانصراف هناك لحضور مفتوح في ذلك اليوم.
+Shifts at the new branch	Wareegyada laanta cusub	النوبات في الفرع الجديد
+Loading the branch's shifts	Wareegyada laanta ayaa la soo rarayaa	جارٍ تحميل نوبات الفرع
+The branch's shifts could not be loaded. Try again.	Wareegyada laanta lama soo rari karin. Isku day mar kale.	تعذّر تحميل نوبات الفرع. حاول مرة أخرى.
+This branch has no schedule in effect on this date. The staff member starts with no shifts; its Manager can assign them later.	Laantani ma laha jadwal dhaqan gal ah taariikhdan. Shaqaaluhu wuxuu bilaabayaa wareeg la'aan; maamulaheedu goor dambe ayuu qoondeyn karaa.	ليس لهذا الفرع جدول ساري في هذا التاريخ. يبدأ الموظف دون نوبات؛ ويمكن لمديره تعيينها لاحقًا.
+Choose none to let the branch's Manager assign shifts later (until then the staff member cannot check in there).	Midna ha dooran si maamulaha laantu goor dambe u qoondeeyo wareegyada (ilaa markaas shaqaaluhu halkaas imaansho kama samayn karo).	لا تختر شيئًا ليعيّن مدير الفرع النوبات لاحقًا (حتى ذلك الحين لا يمكن للموظف تسجيل الحضور هناك).
+to	ilaa	إلى
+{name} · {staffId} (the Staff ID does not change)	{name} · {staffId} (aqoonsiga shaqaaluhu isma beddelo)	{name} · {staffId} (لا يتغير رقم الموظف)
+{effectiveFrom} at	{effectiveFrom} saacadda	{effectiveFrom} الساعة
+None yet (the branch’s Manager assigns them)	Weli midna (maamulaha laanta ayaa qoondeeya)	لا شيء بعد (يعيّنها مدير الفرع)
+Past attendance stays with the branch where it was recorded. Assignment changes scheduled from this date are cancelled. The staff member and the new branch’s Managers are notified.	Imaanshihii hore wuxuu la joogaa laantii lagu diiwaangeliyay. Isbeddellada qoondaynta ee taariikhdan laga bilaabo la qorsheeyay waa la joojinayaa. Shaqaalaha iyo maamulayaasha laanta cusub waa la ogeysiinayaa.	يبقى الحضور السابق مع الفرع الذي سُجّل فيه. تُلغى تغييرات التعيين المجدولة من هذا التاريخ. يُبلَّغ الموظف ومديرو الفرع الجديد.
+The scheduled transfer was cancelled.	Wareejintii la qorsheeyay waa la joojiyay.	أُلغي النقل المجدول.
+Transfer to Another Branch	U wareeji Laan Kale	النقل إلى فرع آخر
+Loading the staff member	Shaqaalaha ayaa la soo rarayaa	جارٍ تحميل الموظف
+The staff member could not be loaded.	Shaqaalaha lama soo rari karin.	تعذّر تحميل الموظف.
+Current branch	Laanta hadda	الفرع الحالي
+Moves to {name} ({code}) on	Wuxuu u wareegayaa {name} ({code})	ينتقل إلى {name} ({code}) في
+Cancel Transfer	Jooji Wareejinta	إلغاء النقل
+No shifts chosen at the new branch.	Laanta cusub wareeg lagama dooran.	لم تُختر نوبات في الفرع الجديد.
+No teaching assigned. Teaching is given under Teaching, in any branch of the school.	Waxbarid looma qoondeyn. Waxbaridda waxaa lagu bixiyaa Waxbaridda, laan kasta oo dugsiga ah.	لا يوجد تدريس معيّن. يُمنح التدريس في التدريس، في أي فرع من المدرسة.
+Teaching stays with the teacher if they move to another branch; end it under Teaching if it should not.	Waxbariddu waxay la joogtaa macallinka haddii uu u wareego laan kale; ku dhammee Waxbaridda haddii aysan ahayn.	يبقى التدريس مع المعلم إذا انتقل إلى فرع آخر؛ أنهِه في التدريس إن لم يكن ينبغي ذلك.
+Transfer history	Taariikhda wareejinta	سجل النقل
+This staff member has never been transferred.	Shaqaalahan weligiis lama wareejin.	لم يُنقل هذا الموظف أبدًا.
+({timeZone}) · scheduled	({timeZone}) · la qorsheeyay	({timeZone}) · مجدول
+ · cancelled {formatUtc}	 · la joojiyay {formatUtc}	 · أُلغي {formatUtc}
+Attendance stays with the branch where it was recorded; the Staff ID never changes.	Imaanshuhu wuxuu la joogaa laantii lagu diiwaangeliyay; aqoonsiga shaqaaluhu weligiis isma beddelo.	يبقى الحضور مع الفرع الذي سُجّل فيه؛ ولا يتغير رقم الموظف أبدًا.
+Cancel the scheduled transfer?	Ma joojinaysaa wareejinta la qorsheeyay?	إلغاء النقل المجدول؟
+{name} stays at {name2}. The shifts chosen at {name3} are cancelled too.	{name} wuxuu joogayaa {name2}. Wareegyadii laga doortay {name3} sidoo kale waa la joojinayaa.	يبقى {name} في {name2}. وتُلغى أيضًا النوبات المختارة في {name3}.
+Keep Transfer	Hay Wareejinta	الإبقاء على النقل
+Who works at each branch of your school. Move staff between branches here; each branch’s Manager manages their accounts.	Cidda ka shaqeysa laan kasta oo dugsigaaga ah. Halkan shaqaalaha ku kala wareeji laamaha; maamulaha laan kastaa wuxuu maareeyaa akoonnadooda.	من يعمل في كل فرع من مدرستك. انقل الموظفين بين الفروع هنا؛ ويدير مدير كل فرع حساباتهم.
+Staff of your school	Shaqaalaha dugsigaaga	موظفو مدرستك
+No staff match your search and filters.	Shaqaale ku habboon raadintaada iyo shaandhooyinka ma jiro.	لا يوجد موظفون يطابقون بحثك ومرشحاتك.
+Staff are created by each branch’s Manager.	Shaqaalaha waxaa sameeya maamulaha laan kasta.	ينشئ مدير كل فرع الموظفين.
+Moves to {name} on	Wuxuu u wareegayaa {name}	ينتقل إلى {name} في
+Choose the destination branch.	Dooro laanta loo socdo.	اختر الفرع الوجهة.
+Choose the date the transfer takes effect.	Dooro taariikhda wareejintu dhaqan galayso.	اختر تاريخ سريان النقل.
+A transfer can start {v1} at the earliest.	Wareejintu waxay bilaaban kartaa {v1} ugu horrayn.	يمكن أن يبدأ النقل {v1} على أقرب تقدير.
+A transfer can start at most one year ahead ({latest}).	Wareejintu waxay bilaaban kartaa ugu badnaan hal sano ka hor ({latest}).	يمكن أن يبدأ النقل بعد سنة على الأكثر ({latest}).
+Student Attendance is not switched on for your school	Imaanshaha Ardayda looma shidin dugsigaaga	حضور الطلاب غير مفعّل لمدرستك
+EduTrack support switches it on for your school. You can already prepare: the academic calendar, timetables and the attendance settings.	Taageerada EduTrack ayaa u shida dugsigaaga. Hadda waad diyaarin kartaa: jadwalka sanad dugsiyeedka, jadwallada casharrada iyo dejinta imaanshaha.	يفعّله دعم EduTrack لمدرستك. يمكنك التحضير الآن: التقويم الدراسي والجداول وإعدادات الحضور.
+Your School Owner can ask EduTrack support to switch it on. Timetables and the academic calendar can already be prepared.	Milkiilaha dugsigaagu wuxuu weydiisan karaa taageerada EduTrack inay shidaan. Jadwallada casharrada iyo jadwalka sanad dugsiyeedka hadda waa la diyaarin karaa.	يمكن لمالك مدرستك أن يطلب من دعم EduTrack تفعيله. يمكن إعداد الجداول والتقويم الدراسي الآن.
+{what} not found	{what} lama helin	لم يُعثر على {what}
+It does not exist, or is not part of your school or branch.	Ma jiro, ama kama tirsana dugsigaaga ama laantaada.	غير موجود، أو ليس جزءًا من مدرستك أو فرعك.
+{what} could not be loaded	{what} lama soo rari karin	تعذّر تحميل {what}
+Incomplete	Aan dhammaystirnayn	غير مكتمل
+Whether each day’s student attendance was taken: the Managers’ sessions and the teachers’ lessons, with what is still missing.	Haddii imaanshaha ardayda maalin kasta la qaaday: fadhiyada maamulayaasha iyo casharrada macallimiinta, iyo waxa weli maqan.	ما إذا سُجّل حضور الطلاب كل يوم: جلسات المديرين وحصص المعلمين، مع ما زال ناقصًا.
+Completion	Dhammaystirka	الاكتمال
+At most 31 days.	Ugu badnaan 31 maalmood.	31 يومًا على الأكثر.
+Totals	Wadarta	الإجماليات
+Manager sessions complete	Fadhiyada maamulayaasha oo dhammaystiran	جلسات المديرين المكتملة
+of {due} due	ka mid ah {due} la rabay	من {due} مستحقة
+Manager sessions missing	Fadhiyada maamulayaasha ee maqan	جلسات المديرين الناقصة
+Lessons taken	Casharrada la qaaday	الحصص المسجّلة
+Lessons missing	Casharrada maqan	الحصص الناقصة
+No attendance expected	Imaansho lama filayo	لا يُتوقع حضور
+No school days with attendance in these dates.	Maalmo dugsi oo imaansho leh ma jiraan taariikhahan.	لا توجد أيام دراسة بحضور في هذه التواريخ.
+Open the day	Fur maalinta	فتح اليوم
+Manager sessions complete:	Fadhiyada maamulayaasha oo dhammaystiran:	جلسات المديرين المكتملة:
+Lessons complete:	Casharrada dhammaystiran:	الحصص المكتملة:
+All taken	Dhammaan waa la qaaday	سُجّل الكل
+Attendance session	Fadhiga imaanshaha	جلسة الحضور
+Some marks need a reason.	Calaamadaha qaarkood waxay u baahan yihiin sabab.	بعض العلامات تحتاج إلى سبب.
+The marks could not be saved. Try again.	Calaamadaha lama kaydin karin. Isku day mar kale.	تعذّر حفظ العلامات. حاول مرة أخرى.
+No newly enrolled students.	Arday cusub oo la qoray ma jiro.	لا يوجد طلاب مقيدون حديثًا.
+The class list could not be updated.	Liiska fasalka lama cusboonaysiin karin.	تعذّر تحديث قائمة الصف.
+No bell times	Waqtiyada gambaleelka ma jiraan	لا توجد أوقات جرس
+Back to the day	Ku noqo maalinta	العودة إلى اليوم
+Late entries and corrections until	Gelinta daahday iyo sixitaannada ilaa	الإدخالات المتأخرة والتصحيحات حتى
+Managers take attendance for their branch; you can view it here.	Maamulayaashu waxay qaadaan imaanshaha laantooda; halkan ayaad ka arki kartaa.	يسجّل المديرون حضور فرعهم؛ يمكنك عرضه هنا.
+The correction period for this day is over: the attendance is kept as it is.	Muddada sixitaanka maalintan way dhammaatay: imaanshaha sidiisa ayaa loo hayaa.	انتهت فترة تصحيح هذا اليوم: يُحتفظ بالحضور كما هو.
+This attendance cannot be changed now.	Imaanshahan hadda lama beddeli karo.	لا يمكن تغيير هذا الحضور الآن.
+This attendance is past due: changing a mark needs a reason.	Imaanshahan waqtigiisii wuu dhaafay: beddelidda calaamad waxay u baahan tahay sabab.	تجاوز هذا الحضور موعده: يحتاج تغيير العلامة إلى سبب.
+Reload	Dib u soo rar	إعادة التحميل
+Mark the rest present	Calaamadee inta kale inay joogaan	تسجيل الباقين حاضرين
+Add newly enrolled students	Ku dar ardayda cusub ee la qoray	إضافة الطلاب المقيدين حديثًا
+No students were enrolled in this section when the attendance was opened.	Arday laguma qorin qaybtan markii imaanshaha la furay.	لم يكن هناك طلاب مقيدون في هذه الشعبة عند فتح الحضور.
+Not saved	Lama kaydin	غير محفوظ
+Added later	Goor dambe ayaa lagu daray	أُضيف لاحقًا
+Left the section	Ka tagay qaybta	غادر الشعبة
+Late entry	Gelin daahday	إدخال متأخر
+Reason:	Sababta:	السبب:
+Note:	Qoraal:	ملاحظة:
+Marked by {markedBy},	Waxaa calaamadeeyay {markedBy},	سجّله {markedBy}،
+Reason for the excuse	Sababta fasaxa	سبب العذر
+Reason for the change	Sababta isbeddelka	سبب التغيير
+{length} unsaved change{v2}	{length} isbeddel{v2} aan la kaydin	{length} تغيير{v2} غير محفوظ
+All changes saved	Dhammaan isbeddellada waa la kaydiyay	حُفظت كل التغييرات
+Undo changes	Ka noqo isbeddellada	التراجع عن التغييرات
+Every mark and change, newest first.	Calaamad kasta iyo isbeddel kasta, kuwa ugu cusub marka hore.	كل علامة وتغيير، الأحدث أولًا.
+The history could not be loaded.	Taariikhda lama soo rari karin.	تعذّر تحميل السجل.
+Nothing marked yet.	Weli waxba lama calaamadin.	لم يُسجَّل شيء بعد.
+(after the deadline)	(waqtiga ugu dambeeya kadib)	(بعد الموعد النهائي)

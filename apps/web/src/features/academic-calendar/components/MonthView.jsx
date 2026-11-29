@@ -5,7 +5,8 @@ import { formatFullDay, formatMonthYear } from '../../../lib/format.js';
 import { cn } from '../../../lib/cn.js';
 import { loadSchoolDays } from '../data/calendarApi.js';
 import { DAY_REASONS, monthEnd, monthWeeks, shiftMonth, WEEK, WEEKDAY_NAMES, WEEKDAY_SHORT } from '../utils/calendarRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 /** How a day looks: school days stand out; each reason for no school has its own style. */
 const DAY_STYLES = {
   school: 'bg-success-soft text-success-fg',
@@ -16,11 +17,11 @@ const DAY_STYLES = {
 const styleOf = (day) => (day.schoolDay ? 'school' : day.reason === 'holiday' ? 'holiday' : day.reason === 'closure' ? 'closure' : 'none');
 
 function describeDay(day) {
-  if (day.extraDay) return `Extra school day: ${day.extraDay.name} (${WEEKDAY_NAMES[day.timetableDay]}'s timetable)`;
-  if (day.schoolDay) return day.reopening ? `School day (reopened: ${day.reopening.name})` : 'School day';
-  if (day.reason === 'holiday') return `School holiday: ${day.holiday.name}`;
-  if (day.reason === 'closure') return `Branch closed: ${day.closure.name}`;
-  return DAY_REASONS[day.reason] ?? 'No school';
+  if (day.extraDay) return t('Extra school day: {name} ({v2}\'s timetable)', { name: day.extraDay.name, v2: WEEKDAY_NAMES[day.timetableDay] });
+  if (day.schoolDay) return day.reopening ? t('School day (reopened: {name})', { name: day.reopening.name }) : t('School day');
+  if (day.reason === 'holiday') return t('School holiday: {name}', { name: day.holiday.name });
+  if (day.reason === 'closure') return t('Branch closed: {name}', { name: day.closure.name });
+  return DAY_REASONS[day.reason] ?? t('No school');
 }
 
 /** The day, and the examinations held in the branch that day (they stop lessons only for their classes). */
@@ -46,24 +47,24 @@ export function MonthView({ role, branch, month, onMonthChange, version }) {
             {formatMonthYear(month)}
           </h2>
           <p className="text-small text-fg-muted">
-            {data ? `${data.branch.name}: ${data.schoolDays} school day${data.schoolDays === 1 ? '' : 's'} this month.` : 'School days of the branch.'}
+            {data ? t('{name}: {schoolDays} school day{v3} this month.', { name: data.branch.name, schoolDays: data.schoolDays, v3: data.schoolDays === 1 ? '' : 's' }) : t('School days of the branch.')}
           </p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" leftIcon={ChevronLeft} onClick={() => onMonthChange(shiftMonth(month, -1))}>
-            Previous
+           {t('Previous')}
           </Button>
           <Button variant="outline" size="sm" rightIcon={ChevronRight} onClick={() => onMonthChange(shiftMonth(month, 1))}>
-            Next
+           {t('Next')}
           </Button>
         </div>
       </div>
 
-      {!ready && <p className="text-body text-fg-secondary">Choose a branch to see its school days.</p>}
-      {ready && status === 'error' && <ErrorState title="School days could not be loaded" description="Check your connection and try again." onRetry={retry} />}
+      {!ready && <p className="text-body text-fg-secondary">{t('Choose a branch to see its school days.')}</p>}
+      {ready && status === 'error' && <ErrorState title={t('School days could not be loaded')} description={t('Check your connection and try again.')} onRetry={retry} />}
       {ready && !data && status !== 'error' && <Skeleton className="h-64" />}
       {data && (
-        <div role="table" aria-label={`School days, ${formatMonthYear(month)}`} className="flex flex-col gap-1">
+        <div role="table" aria-label={t('School days, {formatMonthYear}', { formatMonthYear: formatMonthYear(month) })} className="flex flex-col gap-1">
           <div role="row" className="grid grid-cols-7 gap-1">
             {WEEK.map((d) => (
               <span key={d} role="columnheader" className="py-1 text-center text-caption font-medium text-fg-muted">
@@ -91,20 +92,20 @@ export function MonthView({ role, branch, month, onMonthChange, version }) {
                   >
                     <span className="flex items-center justify-between gap-1 font-medium">
                       {Number(date.slice(8))}
-                      {day.examinations?.length > 0 && <span aria-hidden="true" title="Examination" className="size-2 shrink-0 rounded-pill bg-accent" />}
+                      {day.examinations?.length > 0 && <span aria-hidden="true" title={t('Examination')} className="size-2 shrink-0 rounded-pill bg-accent" />}
                     </span>
-                    <span className="hidden truncate text-caption sm:block">{day.examinations?.length ? day.examinations[0].name : day.schoolDay ? (day.extraDay ? `Extra (${WEEKDAY_SHORT[day.timetableDay]})` : day.reopening ? 'Reopened' : '') : (day.holiday?.name ?? day.closure?.name ?? '')}</span>
+                    <span className="hidden truncate text-caption sm:block">{day.examinations?.length ? day.examinations[0].name : day.schoolDay ? (day.extraDay ? t('Extra ({v1})', { v1: WEEKDAY_SHORT[day.timetableDay] }) : day.reopening ? t('Reopened') : '') : (day.holiday?.name ?? day.closure?.name ?? '')}</span>
                   </span>
                 );
               })}
             </div>
           ))}
-          <ul aria-label="Legend" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-caption text-fg-secondary">
+          <ul aria-label={t('Legend')} className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-caption text-fg-secondary">
             {[
-              ['school', 'School day'],
-              ['holiday', 'School holiday'],
-              ['closure', 'Branch closed'],
-              ['none', 'No school (weekend, outside the year, or days not set)'],
+              ['school', t('School day')],
+              ['holiday', t('School holiday')],
+              ['closure', t('Branch closed')],
+              ['none', t('No school (weekend, outside the year, or days not set)')],
             ].map(([key, text]) => (
               <li key={key} className="flex items-center gap-1.5">
                 <span aria-hidden="true" className={cn('inline-block size-3 rounded-sm', DAY_STYLES[key])} />
@@ -113,7 +114,7 @@ export function MonthView({ role, branch, month, onMonthChange, version }) {
             ))}
             <li className="flex items-center gap-1.5">
               <span aria-hidden="true" className="inline-block size-2 rounded-pill bg-accent" />
-              Examination (its classes have no normal lessons when it stops lessons)
+             {t('Examination (its classes have no normal lessons when it stops lessons)')}
             </li>
           </ul>
         </div>

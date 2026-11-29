@@ -2,7 +2,8 @@ import { useId } from 'react';
 import { requestFailure, useDialogForm } from '../../hooks/useDialogForm.js';
 import { Button } from './Button.jsx';
 import { Modal } from './Modal.jsx';
-
+
+import { t } from '../../i18n/index.js';
 /**
  * A confirmation dialog for one action: `run()` performs it (a promise); `onDone(result)` after it
  * succeeds. A failure is shown in the dialog. `children`: extra explanation.
@@ -21,7 +22,7 @@ export function ConfirmModal({ open, onClose, title, description, children, conf
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={form.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={form.saving} variant={variant}>
             {confirmLabel}

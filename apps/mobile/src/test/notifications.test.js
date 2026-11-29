@@ -177,6 +177,7 @@ test('push: the session registers its Expo token; a check-out reminder is schedu
   await waitFor(() => expect(server.calls.find((c) => c.key === 'POST /api/notifications/devices')?.body).toEqual({ token: 'ExponentPushToken[test-device-token]', platform: 'ios' }));
   await waitFor(() => expect([...global.__scheduled.keys()].some((k) => k.startsWith('edutrack.checkout:'))).toBe(true));
   const reminder = [...global.__scheduled.values()].find((r) => r.identifier.startsWith('edutrack.checkout:'));
-  expect(reminder.content.title).toBe('Xasuusin: diiwaangeli bixitaankaaga');
+  // In the app's language (English by default; Somali and Arabic: src/i18n/__tests__).
+  expect(reminder.content.title).toBe('Reminder: record your check-out');
   expect(reminder.trigger.date.getTime()).toBeGreaterThan(Date.now());
 });

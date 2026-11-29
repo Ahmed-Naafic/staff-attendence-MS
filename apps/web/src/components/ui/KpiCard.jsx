@@ -2,7 +2,8 @@ import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 import { Sparkline } from '../charts';
 import { Card } from './Card.jsx';
 import { cn } from '../../lib/cn.js';
-
+
+import { t } from '../../i18n/index.js';
 const tones = {
   info: { tile: 'bg-info-soft text-info-fg', line: 'var(--color-info)' },
   success: { tile: 'bg-success-soft text-success-fg', line: 'var(--color-success)' },
@@ -48,7 +49,7 @@ export function KpiCard({ label, value, icon: Icon, tone = 'info', changePercent
               <span className={cn('inline-flex items-center gap-0.5 font-semibold', change.className)}>
                 <ChangeIcon aria-hidden="true" className="size-3.5" strokeWidth={2.5} />
                 <span className="sr-only">{change.word} </span>
-                {Math.abs(changePercent)}%<span className="sr-only"> versus the previous period</span>
+                {Math.abs(changePercent)}%<span className="sr-only"> {t('versus the previous period')}</span>
               </span>
             )}
             {note && <span className="whitespace-nowrap text-fg-muted">{note}</span>}

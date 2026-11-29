@@ -6,14 +6,15 @@ import { formatFullDay } from '../../../lib/format.js';
 import { cancelEntry, cancelWeekdays, createEntry, saveWeekdays, setBranchWeekdaysAllowed, updateEntry } from '../data/calendarApi.js';
 import { loadSchoolWeek } from '../../timetable/data/timetableApi.js';
 import { clean, daysText, ENTRY_TYPES, staffDayOptions, validateEntry, validateWeekdays, WEEK, WEEKDAY_NAMES } from '../utils/calendarRules.js';
-
+
+import { t as tr } from '../../../i18n/index.js';
 const failure = (error) => requestFailure(error);
 
 function Footer({ formId, saving, onClose, label, variant }) {
   return (
     <>
       <Button variant="outline" onClick={onClose} disabled={saving}>
-        Cancel
+       {tr('Cancel')}
       </Button>
       <Button type="submit" form={formId} loading={saving} variant={variant}>
         {label}
@@ -47,27 +48,27 @@ export function WeekdaysModal({ role, year, branchName, current, schoolDays, lim
     <Modal
       open={open}
       onClose={onClose}
-      title={manager ? `School days at ${branchName}` : 'Change school days'}
-      description={`${year.name}. New days apply from the chosen date; days before it stay as they were.`}
+      title={manager ? tr('School days at {branchName}', { branchName }) : tr('Change school days')}
+      description={tr('{name}. New days apply from the chosen date; days before it stay as they were.', { name: year.name })}
       loading={form.saving}
       error={form.formError}
-      footer={<Footer formId={formId} saving={form.saving} onClose={onClose} label="Save school days" />}
+      footer={<Footer formId={formId} saving={form.saving} onClose={onClose} label={tr('Save school days')} />}
     >
       <form id={formId} noValidate onSubmit={(event) => { event.preventDefault(); save(); }} className="flex flex-col gap-5">
         {manager && (
           <RadioGroup
-            legend="Your branch"
+            legend={tr('Your branch')}
             value={form.values.mode}
             onChange={(value) => form.set('mode', value)}
             options={[
-              { value: 'own', label: 'Use our own school days' },
-              { value: 'school', label: 'Follow the school’s days', description: `Currently: ${daysText(schoolDays)}` },
+              { value: 'own', label: tr('Use our own school days') },
+              { value: 'school', label: tr('Follow the school’s days'), description: tr('Currently: {daysText}', { daysText: daysText(schoolDays) }) },
             ]}
           />
         )}
         {!follows && (
           <fieldset className="flex flex-col gap-2" aria-describedby={form.errors.days ? `${formId}-days-error` : undefined}>
-            <legend className="mb-1 text-label text-fg">School days</legend>
+            <legend className="mb-1 text-label text-fg">{tr('School days')}</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {WEEK.map((day) => (
                 <Checkbox key={day} label={WEEKDAY_NAMES[day]} checked={form.values.days.includes(day)} onChange={() => toggle(day)} />
@@ -80,11 +81,11 @@ export function WeekdaysModal({ role, year, branchName, current, schoolDays, lim
             )}
             {staffDays.length > 0 && (
               <div className="mt-1 flex flex-col gap-2 rounded-md border border-border p-3">
-                <p className="text-small text-fg-secondary">Copy the days staff work (Staff Schedule shifts):</p>
+                <p className="text-small text-fg-secondary">{tr('Copy the days staff work (Staff Schedule shifts):')}</p>
                 <div className="flex flex-wrap gap-2">
                   {staffDays.map((o) => (
                     <Button key={o.label} size="sm" variant="outline" disabled={same(o.days)} onClick={() => form.set('days', o.days)}>
-                      {same(o.days) ? `Same as staff days: ${o.label}` : `Use ${o.label}`}
+                      {same(o.days) ? tr('Same as staff days: {label}', { label: o.label }) : tr('Use {label}', { label: o.label })}
                     </Button>
                   ))}
                 </div>
@@ -94,7 +95,7 @@ export function WeekdaysModal({ role, year, branchName, current, schoolDays, lim
         )}
         <Input
           id={`${formId}-effectiveFrom`}
-          label="Apply from"
+          label={tr('Apply from')}
           type="date"
           required
           min={limits.earliest}
@@ -102,7 +103,7 @@ export function WeekdaysModal({ role, year, branchName, current, schoolDays, lim
           value={form.values.effectiveFrom}
           onChange={(event) => form.set('effectiveFrom', event.target.value)}
           error={form.errors.effectiveFrom}
-          hint={`Earliest: ${formatFullDay(limits.earliest)}. Student attendance follows these days.`}
+          hint={tr('Earliest: {formatFullDay}. Student attendance follows these days.', { formatFullDay: formatFullDay(limits.earliest) })}
         />
       </form>
     </Modal>
@@ -169,80 +170,80 @@ export function EntryModal({ role, year, entry, defaultType, context, open, onCl
     <Modal
       open={open}
       onClose={onClose}
-      title={creating ? 'Add to calendar' : `Edit ${ENTRY_TYPES[entry.type].label.toLowerCase()}`}
-      description={`${year.name}. Days before ${formatFullDay(context.firstEditable)} are fixed and cannot be changed.`}
+      title={creating ? tr('Add to calendar') : tr('Edit {v1}', { v1: ENTRY_TYPES[entry.type].label.toLowerCase() })}
+      description={tr('{name}. Days before {formatFullDay} are fixed and cannot be changed.', { name: year.name, formatFullDay: formatFullDay(context.firstEditable) })}
       loading={form.saving}
       error={form.formError}
-      footer={<Footer formId={formId} saving={form.saving} onClose={onClose} label={creating ? 'Add' : 'Save changes'} />}
+      footer={<Footer formId={formId} saving={form.saving} onClose={onClose} label={creating ? tr('Add') : tr('Save changes')} />}
     >
       <form id={formId} noValidate onSubmit={(event) => { event.preventDefault(); save(); }} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {creating && (
           <Select
-            label="Type"
+            label={tr('Type')}
             options={typeOptions.map((t) => ({ value: t, label: ENTRY_TYPES[t].label }))}
             fieldClassName="sm:col-span-2"
             hint={
               v.type === 'holiday'
-                ? 'No school at any branch.'
+                ? tr('No school at any branch.')
                 : v.type === 'closure'
-                  ? 'No school at one branch (e.g. flooding, security).'
+                  ? tr('No school at one branch (e.g. flooding, security).')
                   : v.type === 'school_day'
-                    ? 'School on these days following one weekday’s timetable: a make-up day, or a timetable swap. Closures and holidays still win.'
-                    : 'School at one branch during part of a school holiday that allows it.'
+                    ? tr('School on these days following one weekday’s timetable: a make-up day, or a timetable swap. Closures and holidays still win.')
+                    : tr('School at one branch during part of a school holiday that allows it.')
             }
             {...field('type')}
           />
         )}
         {creating && owner && v.type !== 'holiday' && (
           <Select
-            label="Branch"
+            label={tr('Branch')}
             required={v.type !== 'school_day'}
-            options={[{ value: '', label: v.type === 'school_day' ? 'Whole school (every branch)' : 'Choose a branch' }, ...(context.branches ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+            options={[{ value: '', label: v.type === 'school_day' ? tr('Whole school (every branch)') : tr('Choose a branch') }, ...(context.branches ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
             fieldClassName="sm:col-span-2"
             {...field('branch')}
           />
         )}
         {creating && v.type === 'reopening' && (
           <Select
-            label="Holiday to reopen"
+            label={tr('Holiday to reopen')}
             required
             options={[
-              { value: '', label: (context.holidays ?? []).length ? 'Choose a holiday' : 'No holiday allows reopening' },
-              ...(context.holidays ?? []).map((h) => ({ value: h.id, label: `${h.name} (${h.startDate} to ${h.endDate})` })),
+              { value: '', label: (context.holidays ?? []).length ? tr('Choose a holiday') : tr('No holiday allows reopening') },
+              ...(context.holidays ?? []).map((h) => ({ value: h.id, label: tr('{name} ({startDate} to {endDate})', { name: h.name, startDate: h.startDate, endDate: h.endDate }) })),
             ]}
             fieldClassName="sm:col-span-2"
-            hint="Only holidays that allow branches to reopen are listed."
+            hint={tr('Only holidays that allow branches to reopen are listed.')}
             {...field('holiday')}
           />
         )}
         <Input
-          label="Name"
+          label={tr('Name')}
           required={v.type !== 'reopening'}
           autoComplete="off"
-          placeholder={v.type === 'holiday' ? 'Eid al-Fitr' : v.type === 'closure' ? 'Closed: road flooding' : v.type === 'school_day' ? 'Make-up day for the flood closure' : holiday ? `School open during ${holiday.name}` : ''}
-          hint={v.type === 'reopening' && creating ? 'Optional: named after the holiday when left empty.' : undefined}
+          placeholder={v.type === 'holiday' ? tr('Eid al-Fitr') : v.type === 'closure' ? tr('Closed: road flooding') : v.type === 'school_day' ? tr('Make-up day for the flood closure') : holiday ? tr('School open during {name}', { name: holiday.name }) : ''}
+          hint={v.type === 'reopening' && creating ? tr('Optional: named after the holiday when left empty.') : undefined}
           fieldClassName="sm:col-span-2"
           {...field('name')}
         />
         {v.type === 'school_day' && (
           <Select
-            label="Follows the timetable of"
+            label={tr('Follows the timetable of')}
             required
             disabled={startLocked}
-            options={[{ value: '', label: 'Choose a weekday' }, ...WEEK.map((d) => ({ value: d, label: WEEKDAY_NAMES[d] }))]}
-            hint={startLocked ? 'Started: fixed. End it and add a new one to change it.' : 'Its lessons and bell times are those of this weekday.'}
+            options={[{ value: '', label: tr('Choose a weekday') }, ...WEEK.map((d) => ({ value: d, label: WEEKDAY_NAMES[d] }))]}
+            hint={startLocked ? tr('Started: fixed. End it and add a new one to change it.') : tr('Its lessons and bell times are those of this weekday.')}
             fieldClassName="sm:col-span-2"
             {...field('timetableDay')}
           />
         )}
-        <Input label="First day" type="date" required disabled={startLocked} min={creating ? context.firstEditable : undefined} hint={startLocked ? 'Already passed: fixed.' : undefined} {...field('startDate')} />
-        <Input label="Last day" type="date" required disabled={datesLocked} min={v.startDate || undefined} {...field('endDate')} />
-        <Textarea label="Note" rows={2} hint="Optional." fieldClassName="sm:col-span-2" {...field('note')} />
+        <Input label={tr('First day')} type="date" required disabled={startLocked} min={creating ? context.firstEditable : undefined} hint={startLocked ? tr('Already passed: fixed.') : undefined} {...field('startDate')} />
+        <Input label={tr('Last day')} type="date" required disabled={datesLocked} min={v.startDate || undefined} {...field('endDate')} />
+        <Textarea label={tr('Note')} rows={2} hint={tr('Optional.')} fieldClassName="sm:col-span-2" {...field('note')} />
         {v.type === 'holiday' && (
           <Switch
             className="sm:col-span-2"
-            label="Branches may reopen"
-            description="Managers may then open their branch on some of these days. Turning it off cancels the reopenings’ later days."
+            label={tr('Branches may reopen')}
+            description={tr('Managers may then open their branch on some of these days. Turning it off cancels the reopenings’ later days.')}
             checked={v.allowBranchReopening}
             onChange={(next) => form.set('allowBranchReopening', next)}
           />

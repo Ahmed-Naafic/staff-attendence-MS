@@ -6,13 +6,14 @@ import { useCurrentPosition } from '../hooks/useCurrentPosition.js';
 import { effectiveProblem, formatPosition, formatUtc, positionProblem, utcFromInput } from '../utils/branchRules.js';
 import { LocationCapture } from './LocationCapture.jsx';
 
+import { t } from '../../../i18n/index.js';
 const WHEN = [
-  { value: 'now', label: 'Now', description: 'Attendance from now on is checked against the new location.' },
-  { value: 'later', label: 'From a later date and time', description: 'The current location stays in force until then.' },
+  { value: 'now', label: t('Now'), description: t('Attendance from now on is checked against the new location.') },
+  { value: 'later', label: t('From a later date and time'), description: t('The current location stays in force until then.') },
 ];
 
 const failure = (error) =>
-  error.code === 'SCHOOL_SUSPENDED' || error.status === 404 || error.status === 0 ? error.message : 'The location could not be saved. Try again.';
+  error.code === 'SCHOOL_SUSPENDED' || error.status === 404 || error.status === 0 ? error.message : t('The location could not be saved. Try again.');
 
 /**
  * Change a branch's GPS location: capture on this device, review, confirm, and choose when it
@@ -53,7 +54,7 @@ export function ChangeLocationModal({ branch, open, onClose, onDone }) {
   async function save() {
     setFormError('');
     const problems = {};
-    const locationProblem = positionProblem(position.position) ?? (confirmed ? null : 'Confirm that this is the branch location.');
+    const locationProblem = positionProblem(position.position) ?? (confirmed ? null : t('Confirm that this is the branch location.'));
     if (locationProblem) problems.location = locationProblem;
     if (when === 'later') {
       const timeProblem = effectiveProblem(effective);
@@ -94,18 +95,18 @@ export function ChangeLocationModal({ branch, open, onClose, onDone }) {
       open={open}
       onClose={onClose}
       size="lg"
-      title="Change Branch Location"
+      title={t('Change Branch Location')}
       description={branch && `${branch.name} · ${branch.code}`}
       loading={saving}
-      loadingLabel="Saving…"
+      loadingLabel={t('Saving…')}
       error={formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={saving}>
-            Save Location
+            {t('Save Location')}
           </Button>
         </>
       }
@@ -113,23 +114,22 @@ export function ChangeLocationModal({ branch, open, onClose, onDone }) {
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
         {branch?.location && (
           <p className="text-small text-fg-secondary">
-            Current location: <span className="tabular-nums text-fg">{formatPosition(branch.location)}</span>, in force since{' '}
-            {formatUtc(branch.location.effectiveFrom)}. It is kept in the history.
+            {t('Current location:')} <span className="tabular-nums text-fg">{formatPosition(branch.location)}</span>{t(', in force since')}{' '}
+            {formatUtc(branch.location.effectiveFrom)}{t('. It is kept in the history.')}
           </p>
         )}
         {branch?.scheduledLocation && (
           <p className="rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-small text-warning-fg">
-            A change to {formatPosition(branch.scheduledLocation)} is scheduled for {formatUtc(branch.scheduledLocation.effectiveFrom)}. Saving a new
-            location replaces it.
+            {t('A change to')} {formatPosition(branch.scheduledLocation)} {t('is scheduled for')} {formatUtc(branch.scheduledLocation.effectiveFrom)}{t('. Saving a new location replaces it.')}
           </p>
         )}
         <LocationCapture id={`${formId}-location`} capture={position} confirmed={confirmed} onConfirmedChange={setConfirmed} error={errors.location} disabled={saving} />
-        <RadioGroup legend="Takes effect" options={WHEN} value={when} onChange={setWhen} disabled={saving} />
+        <RadioGroup legend={t('Takes effect')} options={WHEN} value={when} onChange={setWhen} disabled={saving} />
         {when === 'later' && (
           <Input
             id={`${formId}-effective`}
             type="datetime-local"
-            label="Effective from (UTC)"
+            label={t('Effective from (UTC)')}
             required
             min={nowUtc}
             value={effective}
@@ -138,7 +138,7 @@ export function ChangeLocationModal({ branch, open, onClose, onDone }) {
               if (errors.effectiveFrom) setErrors(({ effectiveFrom: _removed, ...rest }) => rest);
             }}
             error={errors.effectiveFrom}
-            hint={`Times are in UTC. It is now ${formatUtc(new Date().toISOString())}. At most one year ahead; earlier times cannot be chosen.`}
+            hint={t('Times are in UTC. It is now {formatUtc}. At most one year ahead; earlier times cannot be chosen.', { formatUtc: formatUtc(new Date().toISOString()) })}
           />
         )}
       </form>
@@ -177,26 +177,25 @@ export function CancelScheduledLocationModal({ branch, open, onClose, onDone }) 
       open={open}
       onClose={onClose}
       size="sm"
-      title="Cancel Scheduled Location Change"
+      title={t('Cancel Scheduled Location Change')}
       description={branch && `${branch.name} · ${branch.code}`}
       loading={saving}
-      loadingLabel="Cancelling…"
+      loadingLabel={t('Cancelling…')}
       error={error}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Keep It
+            {t('Keep It')}
           </Button>
           <Button variant="danger" onClick={() => saveOnce(run)} loading={saving}>
-            Cancel Change
+            {t('Cancel Change')}
           </Button>
         </>
       }
     >
       {scheduled && (
         <p className="text-body text-fg-secondary">
-          The change to <span className="tabular-nums text-fg">{formatPosition(scheduled)}</span> scheduled for {formatUtc(scheduled.effectiveFrom)} will
-          not take effect. It stays in the history as cancelled.
+          {t('The change to')} <span className="tabular-nums text-fg">{formatPosition(scheduled)}</span> {t('scheduled for')} {formatUtc(scheduled.effectiveFrom)} {t('will not take effect. It stays in the history as cancelled.')}
         </p>
       )}
     </Modal>

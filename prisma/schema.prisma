@@ -35,6 +35,13 @@ enum ThemePreference {
   DARK
 }
 
+/// Application languages (web, mobile, notifications, documents).
+enum Language {
+  SO
+  AR
+  EN
+}
+
 enum AccountStatus {
   ACTIVE
   PENDING
@@ -83,13 +90,13 @@ enum AuditResult {
 
 /// Anyone who can sign in. Only ACTIVE accounts with a password can sign in.
 model User {
-  id                 String        @id @default(uuid())
+  id                 String          @id @default(uuid())
   name               String
   /// Stored lower-case; the sign-in identifier for web users.
-  email              String?       @unique
+  email              String?         @unique
   phone              String?
   role               Role
-  status             AccountStatus @default(ACTIVE)
+  status             AccountStatus   @default(ACTIVE)
   /// scrypt hash (see backend/src/features/auth/password.js). Never returned by the API.
   passwordHash       String?
   lastSignInAt       DateTime?
@@ -98,13 +105,13 @@ model User {
   suspendedAt        DateTime?
   /// Set for a new MANAGER and after their owner gives them a new temporary password: until the
   /// password is changed the API refuses everything except the password change (requireAuth).
-  mustChangePassword Boolean       @default(false)
+  mustChangePassword Boolean         @default(false)
   /// For MANAGER, STAFF and ACCOUNTANT accounts only (required for them; a database check enforces it): their
   /// branch. The school is that branch's school. Manager assignment history is in ManagerAssignment.
   branchId           String?
-  branch             Branch?       @relation("BranchManagers", fields: [branchId], references: [id], onDelete: Restrict)
+  branch             Branch?         @relation("BranchManagers", fields: [branchId], references: [id], onDelete: Restrict)
   /// STAFF only (required for them): generated Staff ID, e.g. CIT-001-B001-ST001. Unique; never changed or reused.
-  staffId            String?       @unique
+  staffId            String?         @unique
   /// STAFF only: job title (the staff record's "Role"; not a system role).
   jobTitle           String?
   /// STAFF only (required for them): the phone's digits with a leading + kept; the staff sign-in
@@ -112,17 +119,20 @@ model User {
   phoneKey           String?
   /// STAFF only: the School Owner gave this staff member Fee Management access (the Accountant web
   /// workspace of their branch). Checked on every request; a database check keeps it false for other roles.
-  feeAccess          Boolean       @default(false)
+  feeAccess          Boolean         @default(false)
   /// The account's light or dark theme, shared by the web and mobile apps (light for new accounts).
   theme              ThemePreference @default(LIGHT)
-  createdAt          DateTime      @default(now())
-  updatedAt          DateTime      @updatedAt
+  /// The account's application language (web and mobile); null: the device's or EduTrack's default (English).
+  language           Language?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
 
   /// For OWNER accounts: the one school they own.
   ownedSchool              School?                   @relation("SchoolOwner")
   sessions                 Session[]
   devices                  Device[]
   deviceRequests           DeviceRequest[]
+  loginHandoffs            LoginHandoff[]
   auditEvents              AuditEvent[]              @relation("AuditActor")
   managerAssignments       ManagerAssignment[]
   staffAssignments         StaffAssignment[]
@@ -233,6 +243,13 @@ model School {
   cashClosings           CashClosing[]
   feeGenerationRuns      FeeGenerationRun[]
   feeReminderLogs        FeeReminderLog[]
+
+  /// The school's subdomain ({slug}.BRAND_BASE_DOMAIN); Super Admin; unique; reserved words refused.
+  slug             String?                 @unique
+  branding         SchoolBranding?
+  brandingVersions SchoolBrandingVersion[]
+  brandingAssets   BrandingAsset[]
+  domains          SchoolDomain[]
 
   @@index([status])
   @@index([location])
@@ -1862,6 +1879,9 @@ model TimetableSetup {
   sectionBells          Json          @default("{}")
   /// Sections left out of generation (their timetables are not changed).
   excludedSectionIds    String[]      @default([])
+  /// Subjects of sections taught without a teacher ("None" in Assign Teachers), as "sectionId|subjectId":
+  /// their lessons are placed with no teacher instead of blocking generation.
+  noTeacherKeys         String[]      @default([])
   /// Every lesson period of a class has a lesson: lessons a week must equal the lesson periods, and
   /// a draft with an empty period cannot be published. Off: classes may have free periods (at the end of the day).
   fillAllPeriods        Boolean       @default(true)
@@ -2992,22 +3012,25 @@ model FeeAllocation {
 
 /// The receipt of a payment, issued with it. Its content is kept as issued; reversing the payment voids it.
 model FeeReceipt {
-  id            String       @id @default(uuid())
-  schoolId      String
-  school        School       @relation(fields: [schoolId], references: [id], onDelete: Restrict)
-  branchId      String
-  paymentId     String       @unique
-  payment       FeePayment   @relation(fields: [paymentId], references: [id], onDelete: Restrict)
-  number        String
-  brandingId    String?
-  branding      FeeBranding? @relation(fields: [brandingId], references: [id], onDelete: Restrict)
+  id                      String                 @id @default(uuid())
+  schoolId                String
+  school                  School                 @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  branchId                String
+  paymentId               String                 @unique
+  payment                 FeePayment             @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  number                  String
+  brandingId              String?
+  branding                FeeBranding?           @relation(fields: [brandingId], references: [id], onDelete: Restrict)
+  /// The published school branding (visual identity) in use when issued; null: EduTrack's default (or a receipt from before school branding).
+  schoolBrandingVersionId String?
+  schoolBrandingVersion   SchoolBrandingVersion? @relation(fields: [schoolBrandingVersionId], references: [id], onDelete: Restrict)
   /// Everything printed on the receipt, as issued.
-  content       Json
-  voidedAt      DateTime?
-  voidReason    String?
-  printCount    Int          @default(0)
-  lastPrintedAt DateTime?
-  issuedAt      DateTime     @default(now())
+  content                 Json
+  voidedAt                DateTime?
+  voidReason              String?
+  printCount              Int                    @default(0)
+  lastPrintedAt           DateTime?
+  issuedAt                DateTime               @default(now())
 
   @@unique([schoolId, number])
 }
@@ -3015,34 +3038,37 @@ model FeeReceipt {
 /// An invoice of a student's fees (made when needed). No payment deadline; its status follows the
 /// payments of its lines' obligations. Separate from receipts.
 model FeeInvoice {
-  id              String           @id @default(uuid())
-  schoolId        String
-  school          School           @relation(fields: [schoolId], references: [id], onDelete: Restrict)
-  branchId        String
-  branch          Branch           @relation(fields: [branchId], references: [id], onDelete: Restrict)
-  studentId       String
-  student         Student          @relation(fields: [studentId], references: [id], onDelete: Restrict)
-  academicYearId  String?
+  id                      String                 @id @default(uuid())
+  schoolId                String
+  school                  School                 @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  branchId                String
+  branch                  Branch                 @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  studentId               String
+  student                 Student                @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  academicYearId          String?
   /// Given when issued.
-  number          String?
-  status          FeeInvoiceStatus @default(DRAFT)
-  periodFrom      DateTime?        @db.Date
-  periodTo        DateTime?        @db.Date
-  note            String?
-  brandingId      String?
-  branding        FeeBranding?     @relation(fields: [brandingId], references: [id], onDelete: Restrict)
+  number                  String?
+  status                  FeeInvoiceStatus       @default(DRAFT)
+  periodFrom              DateTime?              @db.Date
+  periodTo                DateTime?              @db.Date
+  note                    String?
+  brandingId              String?
+  branding                FeeBranding?           @relation(fields: [brandingId], references: [id], onDelete: Restrict)
+  /// The published school branding (visual identity) in use when issued; null: EduTrack's default.
+  schoolBrandingVersionId String?
+  schoolBrandingVersion   SchoolBrandingVersion? @relation(fields: [schoolBrandingVersionId], references: [id], onDelete: Restrict)
   /// Student and school details as printed when issued.
-  content         Json             @default("{}")
-  batchId         String?
-  issuedAt        DateTime?
-  createdById     String?
-  createdByName   String?
-  cancelledAt     DateTime?
-  cancelReason    String?
-  cancelledByName String?
-  createdAt       DateTime         @default(now())
-  updatedAt       DateTime         @updatedAt
-  lines           FeeInvoiceLine[]
+  content                 Json                   @default("{}")
+  batchId                 String?
+  issuedAt                DateTime?
+  createdById             String?
+  createdByName           String?
+  cancelledAt             DateTime?
+  cancelReason            String?
+  cancelledByName         String?
+  createdAt               DateTime               @default(now())
+  updatedAt               DateTime               @updatedAt
+  lines                   FeeInvoiceLine[]
 
   @@unique([schoolId, number])
   @@index([schoolId, status])
@@ -3250,4 +3276,183 @@ enum DeviceRequestStatus {
   APPROVED
   REJECTED
   USED
+}
+
+// ---- School branding (Super Admin only; docs/branding/) -----------------------------------------
+// One SchoolBranding per school holds the status and the draft; every publish adds an immutable
+// SchoolBrandingVersion (rollback copies an older one into a new version). Assets live in the private
+// bucket under schools/{schoolId}/branding/…; published ones are served by the API (content-hashed URLs).
+
+/// DEFAULT: EduTrack branding (nothing published yet). ACTIVE: the school's published branding.
+/// DISABLED: the school's branding is kept but EduTrack's is shown.
+enum BrandingStatus {
+  DEFAULT
+  ACTIVE
+  DISABLED
+}
+
+enum BrandingAssetKind {
+  LOGO_LIGHT
+  LOGO_DARK
+  /// A JPEG copy of the light logo on white, for PDF documents (made by the browser).
+  LOGO_PDF
+  FAVICON
+  /// Kept for future white-label builds; the shared mobile app's icon never changes.
+  APP_ICON
+}
+
+enum BrandingAssetStatus {
+  PENDING
+  READY
+  REJECTED
+}
+
+model SchoolBranding {
+  id                  String                 @id @default(uuid())
+  schoolId            String                 @unique
+  school              School                 @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  status              BrandingStatus         @default(DEFAULT)
+  /// The latest published version (shown while ACTIVE; kept while DISABLED).
+  activeVersionId     String?                @unique
+  activeVersion       SchoolBrandingVersion? @relation("ActiveBrandingVersion", fields: [activeVersionId], references: [id], onDelete: Restrict)
+  /// The Super Admin's work in progress (same shape as a version's config plus asset ids). Never shown to schools.
+  draft               Json                   @default("{}")
+  /// Increases with every draft save; publishing names the revision that was previewed.
+  draftRevision       Int                    @default(0)
+  draftUpdatedAt      DateTime?
+  draftUpdatedById    String?
+  draftUpdatedByName  String?
+  statusChangedAt     DateTime?
+  statusChangedByName String?
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+}
+
+/// A published branding: never edited or deleted.
+model SchoolBrandingVersion {
+  id                  String         @id @default(uuid())
+  schoolId            String
+  school              School         @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  version             Int
+  /// { identity: { displayName, shortName, tagline: { so, ar, en } }, font, colors: { primary, secondary, accent }, palettes: { light, dark } }
+  config              Json
+  logoLightId         String?
+  logoLight           BrandingAsset? @relation("BrandingLogoLight", fields: [logoLightId], references: [id], onDelete: Restrict)
+  logoDarkId          String?
+  logoDark            BrandingAsset? @relation("BrandingLogoDark", fields: [logoDarkId], references: [id], onDelete: Restrict)
+  logoPdfId           String?
+  logoPdf             BrandingAsset? @relation("BrandingLogoPdf", fields: [logoPdfId], references: [id], onDelete: Restrict)
+  faviconId           String?
+  favicon             BrandingAsset? @relation("BrandingFavicon", fields: [faviconId], references: [id], onDelete: Restrict)
+  appIconId           String?
+  appIcon             BrandingAsset? @relation("BrandingAppIcon", fields: [appIconId], references: [id], onDelete: Restrict)
+  /// The JPEG logo for PDF documents as a data URL (copied from logoPdf when published), so documents never depend on storage.
+  pdfLogo             String?
+  /// What changed against the previous version (shown in the history).
+  summary             String
+  /// Set when published as a rollback: the version copied.
+  restoredFromVersion Int?
+  publishedById       String?
+  publishedByName     String?
+  publishedAt         DateTime       @default(now())
+
+  activeFor SchoolBranding? @relation("ActiveBrandingVersion")
+  receipts  FeeReceipt[]
+  invoices  FeeInvoice[]
+
+  @@unique([schoolId, version])
+  @@index([logoLightId])
+  @@index([logoDarkId])
+  @@index([logoPdfId])
+  @@index([faviconId])
+  @@index([appIconId])
+}
+
+/// An uploaded branding image (PNG, JPEG or WebP; never SVG). Never deleted: versions keep referring to it.
+model BrandingAsset {
+  id             String              @id @default(uuid())
+  schoolId       String
+  school         School              @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  kind           BrandingAssetKind
+  fileName       String
+  contentType    String
+  /// png | jpg | webp, decided by the server.
+  extension      String
+  size           Int
+  width          Int?
+  height         Int?
+  /// Hex SHA-256 of the confirmed bytes: part of the public URL (content-addressed caching).
+  sha256         String?
+  bucket         String
+  /// schools/{schoolId}/branding/{logos|favicon|app-icon}/{id}.{ext}
+  storageKey     String              @unique
+  status         BrandingAssetStatus @default(PENDING)
+  statusReason   String?
+  uploadedById   String?
+  uploadedByName String?
+  createdAt      DateTime            @default(now())
+  confirmedAt    DateTime?
+
+  asLogoLight SchoolBrandingVersion[] @relation("BrandingLogoLight")
+  asLogoDark  SchoolBrandingVersion[] @relation("BrandingLogoDark")
+  asLogoPdf   SchoolBrandingVersion[] @relation("BrandingLogoPdf")
+  asFavicon   SchoolBrandingVersion[] @relation("BrandingFavicon")
+  asAppIcon   SchoolBrandingVersion[] @relation("BrandingAppIcon")
+
+  @@index([schoolId, kind, status])
+}
+
+/// PENDING (DNS records to create) → VERIFIED (TXT and CNAME found) → ACTIVE (added to the hosting
+/// project; HTTPS by the host) ; FAILED (a later check failed) ; REMOVED (kept for the record).
+enum SchoolDomainStatus {
+  PENDING
+  VERIFIED
+  ACTIVE
+  FAILED
+  REMOVED
+}
+
+/// A school's custom domain (one at a time; a partial unique index in the migration).
+model SchoolDomain {
+  id                String             @id @default(uuid())
+  schoolId          String
+  school            School             @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  /// Lower-case host name, e.g. portal.schoola.edu.so. Unique among domains not REMOVED.
+  hostname          String
+  status            SchoolDomainStatus @default(PENDING)
+  /// The value of the TXT record _edutrack-verify.{hostname}. Never shown outside the Super Admin platform.
+  verificationToken String
+  verifiedAt        DateTime?
+  activatedAt       DateTime?
+  /// The hosting provider's answer about HTTPS (e.g. PENDING, ISSUED), when known.
+  sslStatus         String?
+  lastCheckedAt     DateTime?
+  lastError         String?
+  /// Whether the domain was added to the hosting project (removed from it again on removal).
+  hostingAdded      Boolean            @default(false)
+  createdById       String?
+  createdByName     String?
+  createdAt         DateTime           @default(now())
+  removedAt         DateTime?
+  removedByName     String?
+
+  @@index([schoolId, status])
+  @@index([hostname])
+}
+
+/// A one-time sign-in hand-off between EduTrack hosts (central login ↔ school domains). Only the code's
+/// hash is stored; it lasts 60 seconds and is used once.
+model LoginHandoff {
+  id           String    @id @default(uuid())
+  codeHash     String    @unique
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  /// The exact https origin that may exchange it.
+  targetOrigin String
+  expiresAt    DateTime
+  usedAt       DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([expiresAt])
+  @@index([userId])
 }

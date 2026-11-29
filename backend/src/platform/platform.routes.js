@@ -32,6 +32,7 @@ import { platformLimits, platformNotificationSettings, updatePlatformNotificatio
 import { readOwnerCreation, readOwnerSuspension, readOwnerUpdate } from '../features/school-owners/ownerInput.js';
 import { createOwner, getOwner, listOwners, reactivateOwner, suspendOwner, updateOwner } from '../features/school-owners/owners.service.js';
 import { backupsRouter } from '../features/backups/backups.routes.js';
+import { schoolBrandingRouter } from '../features/school-branding/branding.routes.js';
 import { readFeatures, readRegistration, readSuspension, readUpdate } from '../features/schools/schoolInput.js';
 import {
   getSchool,
@@ -58,6 +59,8 @@ export const platformRouter = Router();
 platformRouter.use(requireAuth, requireRole('SUPER_ADMIN'));
 // Data & Backup (Platform Settings → Data & Backup; docs/data-backup/).
 platformRouter.use('/backups', backupsRouter);
+// School branding and domains (Super Admin only; docs/branding/).
+platformRouter.use('/schools/:schoolId', schoolBrandingRouter);
 
 const optionalId = (query, name) => {
   const value = optionalString(query, name, { max: 64 });

@@ -9,15 +9,16 @@ import { ShiftList } from '../components/ShiftList.jsx';
 import { cancelScheduledSchedule, loadSchedule, loadVersions } from '../data/scheduleApi.js';
 import { whenText } from '../utils/scheduleRules.js';
 
+import { t } from '../../../i18n/index.js';
 const NOT_OPERATING = {
-  branch_suspended: 'Your branch is suspended.',
-  school_suspended: 'Your school is suspended.',
+  branch_suspended: t('Your branch is suspended.'),
+  school_suspended: t('Your school is suspended.'),
 };
 const STATES = {
-  current: { label: 'In effect', variant: 'success' },
-  scheduled: { label: 'Scheduled', variant: 'warning' },
-  previous: { label: 'Previous', variant: 'neutral' },
-  cancelled: { label: 'Cancelled', variant: 'neutral' },
+  current: { label: t('In effect'), variant: 'success' },
+  scheduled: { label: t('Scheduled'), variant: 'warning' },
+  previous: { label: t('Previous'), variant: 'neutral' },
+  cancelled: { label: t('Cancelled'), variant: 'neutral' },
 };
 
 function VersionCard({ title, version, action }) {
@@ -27,7 +28,7 @@ function VersionCard({ title, version, action }) {
         <div className="flex flex-col gap-1">
           <h2 className="text-card-title text-fg">{title}</h2>
           <p className="text-small text-fg-secondary">
-            From {whenText(version)} · Check-out {version.checkOutEnabled ? 'ON' : 'OFF'} · {version.timeZone}
+            {t('From')} {whenText(version)} {t('· Check-out')} {version.checkOutEnabled ? t('ON') : t('OFF')} · {version.timeZone}
           </p>
         </div>
         {action}
@@ -41,12 +42,12 @@ function VersionCard({ title, version, action }) {
 function History({ version }) {
   const { status, data, retry } = useApiData(loadVersions, `versions|${version}`);
   if (!data) {
-    if (status === 'loading') return <Spinner size="sm" label="Loading schedule history" />;
+    if (status === 'loading') return <Spinner size="sm" label={t('Loading schedule history')} />;
     return (
       <p className="text-small text-fg-muted">
-        Could not load the history.{' '}
+        {t('Could not load the history.')}{' '}
         <button type="button" onClick={retry} className="font-medium text-interactive underline">
-          Try again
+          {t('Try again')}
         </button>
       </p>
     );
@@ -57,14 +58,14 @@ function History({ version }) {
         <li key={v.id} className="flex flex-col gap-1 rounded-md border border-border px-4 py-3 text-small">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-medium text-fg">
-              {v.state === 'cancelled' ? `Was scheduled from ${whenText(v)}` : `From ${whenText(v)}${v.effectiveUntil ? ` until ${v.effectiveUntil}` : ''}`}
+              {v.state === 'cancelled' ? t('Was scheduled from {whenText}', { whenText: whenText(v) }) : t('From {whenText}{v2}', { whenText: whenText(v), v2: v.effectiveUntil ? ` until ${v.effectiveUntil}` : '' })}
             </span>
             <Badge variant={STATES[v.state].variant}>{STATES[v.state].label}</Badge>
           </div>
           <p className="text-fg-secondary">
-            {v.shifts.length} {v.shifts.length === 1 ? 'shift' : 'shifts'} ({v.shifts.map((s) => s.name).join(', ')}) · Check-out{' '}
-            {v.checkOutEnabled ? 'ON' : 'OFF'} · {v.timeZone}
-            {v.state === 'cancelled' ? ' · never applied' : ''}
+            {v.shifts.length} {v.shifts.length === 1 ? t('shift') : t('shifts')} ({v.shifts.map((s) => s.name).join(', ')}{t(') · Check-out')}{' '}
+            {v.checkOutEnabled ? t('ON') : t('OFF')} · {v.timeZone}
+            {v.state === 'cancelled' ? t(' · never applied') : ''}
           </p>
         </li>
       ))}
@@ -91,7 +92,7 @@ function CancelScheduledModal({ scheduled, open, onClose, onDone }) {
       onDone(page);
     } catch (failed) {
       setSaving(false);
-      setError(failed.code === 'BRANCH_NOT_OPERATING' || failed.status === 404 || failed.status === 0 ? failed.message : 'The change could not be cancelled. Try again.');
+      setError(failed.code === 'BRANCH_NOT_OPERATING' || failed.status === 404 || failed.status === 0 ? failed.message : t('The change could not be cancelled. Try again.'));
     }
   }
 
@@ -100,23 +101,23 @@ function CancelScheduledModal({ scheduled, open, onClose, onDone }) {
       open={open}
       onClose={onClose}
       size="sm"
-      title="Cancel Scheduled Change"
+      title={t('Cancel Scheduled Change')}
       loading={saving}
-      loadingLabel="Cancelling…"
+      loadingLabel={t('Cancelling…')}
       error={error}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Keep It
+            {t('Keep It')}
           </Button>
           <Button variant="danger" onClick={() => saveOnce(run)} loading={saving}>
-            Cancel Change
+            {t('Cancel Change')}
           </Button>
         </>
       }
     >
       <p className="text-body text-fg-secondary">
-        The schedule change from <strong className="text-fg">{whenText(scheduled)}</strong> will not take effect. It stays in the history as cancelled.
+        {t('The schedule change from')} <strong className="text-fg">{whenText(scheduled)}</strong> {t('will not take effect. It stays in the history as cancelled.')}
       </p>
     </Modal>
   );
@@ -132,7 +133,7 @@ export default function SchedulePage() {
   const { status, data, retry } = useApiData(loadSchedule, `schedule|${version}`);
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
-  const blocked = data && !data.canChange ? 'The schedule cannot be changed while your branch or school is suspended.' : undefined;
+  const blocked = data && !data.canChange ? t('The schedule cannot be changed while your branch or school is suspended.') : undefined;
   const done = (message) => () => {
     setDialog(null);
     setNotice(message);
@@ -142,19 +143,18 @@ export default function SchedulePage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Schedule"
-        description={data ? `Shifts and check-out for your branch. Times are in ${data.timeZone}; today is ${data.today}.` : 'Shifts and check-out for your branch.'}
+        title={t('Schedule')}
+        description={data ? t('Shifts and check-out for your branch. Times are in {timeZone}; today is {today}.', { timeZone: data.timeZone, today: data.today }) : t('Shifts and check-out for your branch.')}
         primaryAction={
           <Button leftIcon={Pencil} onClick={() => setDialog('edit')} unavailableReason={blocked} disabled={!data}>
-            {data?.current || data?.scheduled ? 'Change Schedule' : 'Set Schedule'}
+            {data?.current || data?.scheduled ? t('Change Schedule') : t('Set Schedule')}
           </Button>
         }
       />
 
       {data && !data.canChange && (
-        <Alert variant="warning" title="Read only">
-          {data.notOperatingReasons.map((r) => NOT_OPERATING[r] ?? r).join(' ')} You can view the schedule and its history, but not change it until it is
-          reactivated.
+        <Alert variant="warning" title={t('Read only')}>
+          {data.notOperatingReasons.map((r) => NOT_OPERATING[r] ?? r).join(' ')} {t('You can view the schedule and its history, but not change it until it is reactivated.')}
         </Alert>
       )}
       {notice && (
@@ -165,11 +165,11 @@ export default function SchedulePage() {
 
       {status === 'error' && (
         <Card>
-          <ErrorState title="The schedule could not be loaded" description="Check your connection and try again." onRetry={retry} />
+          <ErrorState title={t('The schedule could not be loaded')} description={t('Check your connection and try again.')} onRetry={retry} />
         </Card>
       )}
       {!data && status !== 'error' && (
-        <div aria-busy="true" aria-label="Loading the schedule" className="flex flex-col gap-4">
+        <div aria-busy="true" aria-label={t('Loading the schedule')} className="flex flex-col gap-4">
           <Skeleton className="h-40" />
           <Skeleton className="h-24" />
         </div>
@@ -178,34 +178,34 @@ export default function SchedulePage() {
       {data && (
         <>
           {data.current ? (
-            <VersionCard title="In effect" version={data.current} />
+            <VersionCard title={t('In effect')} version={data.current} />
           ) : (
             <Card>
               <EmptyState
                 icon={CalendarClock}
-                title="No schedule in effect"
+                title={t('No schedule in effect')}
                 description={
                   data.scheduled
-                    ? `Your branch's first schedule starts on ${whenText(data.scheduled)}. Until then it has no working days.`
-                    : 'Set your branch’s shifts and check-out setting. Until a schedule starts, your branch has no working days.'
+                    ? t('Your branch\'s first schedule starts on {whenText}. Until then it has no working days.', { whenText: whenText(data.scheduled) })
+                    : t('Set your branch’s shifts and check-out setting. Until a schedule starts, your branch has no working days.')
                 }
               />
             </Card>
           )}
           {data.scheduled && (
             <VersionCard
-              title="Scheduled change"
+              title={t('Scheduled change')}
               version={data.scheduled}
               action={
                 <Button size="sm" variant="outline" onClick={() => setDialog('cancel')} unavailableReason={blocked}>
-                  Cancel Scheduled Change
+                  {t('Cancel Scheduled Change')}
                 </Button>
               }
             />
           )}
           <section aria-labelledby="schedule-history" className="flex flex-col gap-3">
             <h2 id="schedule-history" className="text-card-title text-fg">
-              History
+              {t('History')}
             </h2>
             <History version={version} />
           </section>

@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { cn } from '../../lib/cn.js';
 import { useDialog } from './useDialog.js';
 
+import { t } from '../../i18n/index.js';
 const sizes = { md: 'sm:max-w-md', lg: 'sm:max-w-xl' };
 
 /**
@@ -23,8 +24,9 @@ export function Drawer({ open, onClose, title, description, header, size = 'md',
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       className={cn(
-        'my-0 mr-0 ml-auto h-dvh max-h-none w-full flex-col border-0 border-l border-border bg-elevated p-0 text-fg shadow-large open:flex',
-        'transition-transform duration-200 starting:open:translate-x-full',
+        'my-0 me-0 ms-auto h-dvh max-h-none w-full flex-col border-0 border-s border-border bg-elevated p-0 text-fg shadow-large open:flex',
+        // Slides in from the end side (the right in left-to-right languages, the left in Arabic).
+        'transition-transform duration-200 starting:open:translate-x-full rtl:starting:open:-translate-x-full',
         sizes[size],
         className,
       )}
@@ -44,8 +46,8 @@ export function Drawer({ open, onClose, title, description, header, size = 'md',
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close panel"
-            className="-mr-2 grid size-8 shrink-0 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg"
+            aria-label={t('Close panel')}
+            className="-me-2 grid size-8 shrink-0 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg"
           >
             <X aria-hidden="true" className="size-[1.125rem]" />
           </button>

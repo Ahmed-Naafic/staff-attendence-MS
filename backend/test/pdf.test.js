@@ -96,7 +96,7 @@ test('the report: header repeated on every page, page numbers, long text kept, n
   assert.ok(!all.includes('cannot be shown'));
 
   const other = new AttendancePdf({ role: 'OWNER', head, summary, total: 1 });
-  other.add([record(1, 'محمد علي')]);
+  other.add([record(1, '漢字')]); // no bundled font covers CJK (Arabic is embedded now)
   const withNote = readPdf(other.finish()).pages[0].text;
   assert.ok(withNote.includes('Some characters cannot be shown in this PDF'));
 });

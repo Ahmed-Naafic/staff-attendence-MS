@@ -12,11 +12,12 @@ import {
   UNAVAILABLE,
 } from '../utils/settingsOptions.js';
 
+import { t } from '../../../i18n/index.js';
 // Shown when no value is stored yet.
-const NOT_SET = 'Not set';
+const NOT_SET = t('Not set');
 
 /** Hint for a field whose saved value breaks the approved rules (kept until changed). */
-const conflictHint = (problem) => problem && `The saved value does not meet the current rules: ${problem}`;
+const conflictHint = (problem) => problem && t('The saved value does not meet the current rules: {problem}', { problem });
 
 /**
  * Platform name, description and public contact details. The name is saved in Branding and shown
@@ -36,48 +37,48 @@ export function PlatformInfoCard({ values, errors, conflicts, onChange, disabled
   const descriptionLength = textLength(values.description.trim());
   return (
     <Card as="section" aria-labelledby="settings-information">
-      <CardHeader titleAs="h2" title={<span id="settings-information">Platform Information</span>} description="Basic information about the platform." />
+      <CardHeader titleAs="h2" title={<span id="settings-information">{t('Platform Information')}</span>} description={t('Basic information about the platform.')} />
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
           <Input
-            label="Platform name"
+            label={t('Platform name')}
             value={platformName}
-            placeholder={`Not set: ${DEFAULT_PLATFORM_NAME} is shown`}
+            placeholder={t('Not set: {DEFAULT_PLATFORM_NAME} is shown', { DEFAULT_PLATFORM_NAME })}
             readOnly
-            hint="Read only here. The platform name is changed in Branding."
+            hint={t('Read only here. The platform name is changed in Branding.')}
           />
           <Button variant="outline" size="sm" className="self-start" onClick={onEditName}>
-            Change in Branding
+            {t('Change in Branding')}
           </Button>
         </div>
         <Textarea
-          label="Platform description"
+          label={t('Platform description')}
           rows={3}
           {...field('description')}
-          hint={conflictHint(conflicts.description) || `Optional. ${descriptionLength} of ${DESCRIPTION_MAX} characters.`}
+          hint={conflictHint(conflicts.description) || t('Optional. {descriptionLength} of {DESCRIPTION_MAX} characters.', { descriptionLength, DESCRIPTION_MAX })}
         />
         <Input
-          label="Support email"
+          label={t('Support email')}
           type="email"
           autoComplete="off"
           {...field('supportEmail')}
-          hint={conflictHint(conflicts.supportEmail) || 'Optional. Saved in lower case.'}
+          hint={conflictHint(conflicts.supportEmail) || t('Optional. Saved in lower case.')}
         />
         <Input
-          label="Support phone"
+          label={t('Support phone')}
           type="tel"
           autoComplete="off"
           {...field('supportPhone')}
           placeholder="+252612345678"
-          hint={conflictHint(conflicts.supportPhone) || 'Optional. International format: + and up to 15 digits, no spaces.'}
+          hint={conflictHint(conflicts.supportPhone) || t('Optional. International format: + and up to 15 digits, no spaces.')}
         />
         <Input
-          label="Website URL"
+          label={t('Website URL')}
           type="url"
           autoComplete="off"
           {...field('websiteUrl')}
-          placeholder="https://www.example.com"
-          hint={conflictHint(conflicts.websiteUrl) || 'Optional. A full https:// address.'}
+          placeholder={t('https://www.example.com')}
+          hint={conflictHint(conflicts.websiteUrl) || t('Optional. A full https:// address.')}
         />
       </CardContent>
     </Card>
@@ -87,7 +88,7 @@ export function PlatformInfoCard({ values, errors, conflicts, onChange, disabled
 // The choices, plus the saved value when it is not one of them (kept until changed, never selectable again).
 function withSaved(options, saved) {
   if (!saved || options.some((option) => option.value === saved)) return options;
-  return [...options, { value: saved, label: `${saved} (no longer available)`, disabled: true }];
+  return [...options, { value: saved, label: t('{saved} (no longer available)', { saved }), disabled: true }];
 }
 
 /**
@@ -114,19 +115,19 @@ export function LocalizationCard({ values, savedValues, errors, conflicts, onCha
     <Card as="section" aria-labelledby="settings-localization">
       <CardHeader
         titleAs="h2"
-        title={<span id="settings-localization">Timezone &amp; Localization</span>}
-        description="Default timezone and formats for the platform."
+        title={<span id="settings-localization">{t('Timezone & Localization')}</span>}
+        description={t('Default timezone and formats for the platform.')}
       />
       <CardContent className="flex flex-col gap-4">
         <Select
-          label="Default timezone"
-          {...field('timezone', timezones, 'Used for dates and times across the platform, and for the days and months in Reports and the Dashboard. Not set: UTC.')}
+          label={t('Default timezone')}
+          {...field('timezone', timezones, t('Used for dates and times across the platform, and for the days and months in Reports and the Dashboard. Not set: UTC.'))}
         />
-        <Select label="Default language" {...field('language', languageOptions, 'English is the only language available.')} />
-        <Select label="Date format" {...field('dateFormat', dateFormats, 'Used for dates shown in the app. Not set: Jan 12, 2026.')} />
+        <Select label={t('Default language')} {...field('language', languageOptions, t('Texts without a translation are shown in English. Each person chooses Somali, Arabic or English for themselves.'))} />
+        <Select label={t('Date format')} {...field('dateFormat', dateFormats, t('Used for dates shown in the app. Not set: Jan 12, 2026.'))} />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-          <Select label="Time format" {...field('timeFormat', timeFormatOptions, 'Used for times shown in the app. Not set: 24-hour.')} />
-          <Select label="First day of week" {...field('firstDayOfWeek', firstDayOptions, 'Saved for calendars; no calendar uses it yet.')} />
+          <Select label={t('Time format')} {...field('timeFormat', timeFormatOptions, t('Used for times shown in the app. Not set: 24-hour.'))} />
+          <Select label={t('First day of week')} {...field('firstDayOfWeek', firstDayOptions, t('Saved for calendars; no calendar uses it yet.'))} />
         </div>
       </CardContent>
     </Card>
@@ -143,12 +144,12 @@ export function ConfigurationCard({ values }) {
     <Card as="section" aria-labelledby="settings-configuration">
       <CardHeader
         titleAs="h2"
-        title={<span id="settings-configuration">Platform Configuration</span>}
-        description="General platform options."
+        title={<span id="settings-configuration">{t('Platform Configuration')}</span>}
+        description={t('General platform options.')}
       />
       <CardContent className="flex flex-col gap-4">
         <p id="settings-configuration-note" className="rounded-md bg-muted px-3 py-2 text-caption text-fg-secondary">
-          Read only. {UNAVAILABLE.rules}
+          {t('Read only. {rules}', { rules: UNAVAILABLE.rules })}
         </p>
         <ul className="flex flex-col gap-3.5">
           {configurationItems.map((item) => (
@@ -158,7 +159,7 @@ export function ConfigurationCard({ values }) {
                 {values?.[item.key] === undefined || values?.[item.key] === null ? (
                   NOT_SET
                 ) : (
-                  <span aria-hidden="true">{values[item.key] ? 'On' : 'Off'}</span>
+                  <span aria-hidden="true">{values[item.key] ? t('On') : t('Off')}</span>
                 )}
               </span>
             </li>

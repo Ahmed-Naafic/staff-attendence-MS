@@ -1,3 +1,4 @@
+import { t } from '../../../i18n/index.js';
 // Client-side checks for Branch Management, mirroring the API's rules (backend/src/features/
 // branches/branchInput.js) so problems show immediately. The API validates again and has the
 // final say (including name uniqueness and the server-clock checks of effective times).
@@ -10,10 +11,10 @@ export const ACCURACY_MAX = 50;
 export const PAGE_SIZE = 8;
 
 export const BRANCH_FIELDS = {
-  name: { label: 'Branch name', required: true, max: 120 },
-  address: { label: 'Address', required: true, max: 200 },
-  city: { label: 'City', required: true, max: 80 },
-  phone: { label: 'Phone', required: false, max: 24 },
+  name: { label: t('Branch name'), required: true, max: 120 },
+  address: { label: t('Address'), required: true, max: 200 },
+  city: { label: t('City'), required: true, max: 80 },
+  phone: { label: t('Phone'), required: false, max: 24 },
 };
 
 /** Trimmed, with runs of whitespace collapsed to one space (as the server stores it). */
@@ -29,7 +30,7 @@ function problem(field, value) {
   if (CONTROL.test(value)) return `${rule.label} cannot contain control characters.`;
   if (field === 'phone') {
     const digits = value.replace(/\D/g, '').length;
-    if (!PHONE_PATTERN.test(value) || digits < 7 || digits > 15) return 'Enter a valid phone number, e.g. +252 61 2345678.';
+    if (!PHONE_PATTERN.test(value) || digits < 7 || digits > 15) return t('Enter a valid phone number, e.g. +252 61 2345678.');
   }
   return null;
 }
@@ -45,20 +46,20 @@ export function validateBranch(values, fields) {
 /** Suspension reason: required, 3–500 characters. */
 export function validateReason(reason) {
   const value = normalizeText(reason);
-  if (!value) return 'Enter the reason for suspending this branch.';
-  if (value.length < 3 || value.length > 500) return 'The reason must be 3–500 characters.';
+  if (!value) return t('Enter the reason for suspending this branch.');
+  if (value.length < 3 || value.length > 500) return t('The reason must be 3–500 characters.');
   return null;
 }
 
 /** Why a captured position cannot be used, or null. */
 export function positionProblem(position) {
-  if (!position) return 'Capture the branch location.';
+  if (!position) return t('Capture the branch location.');
   const { latitude, longitude, accuracy } = position;
-  if (![latitude, longitude, accuracy].every(Number.isFinite)) return 'The captured position is incomplete. Capture it again.';
-  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return 'The captured position is not valid. Capture it again.';
-  if (latitude === 0 && longitude === 0) return 'The position 0, 0 is not a real location. Capture it again.';
+  if (![latitude, longitude, accuracy].every(Number.isFinite)) return t('The captured position is incomplete. Capture it again.');
+  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return t('The captured position is not valid. Capture it again.');
+  if (latitude === 0 && longitude === 0) return t('The position 0, 0 is not a real location. Capture it again.');
   if (accuracy > ACCURACY_MAX) {
-    return `The position is only accurate to ${Math.round(accuracy)} m; it must be ${ACCURACY_MAX} m or better. Move to an open spot, wait a moment and capture again.`;
+    return t('The position is only accurate to {v1} m; it must be {ACCURACY_MAX} m or better. Move to an open spot, wait a moment and capture again.', { v1: Math.round(accuracy), ACCURACY_MAX });
   }
   return null;
 }
@@ -67,17 +68,17 @@ export function positionProblem(position) {
 export function locationErrorMessage(reason) {
   switch (reason) {
     case 'unsupported':
-      return 'This browser cannot share your location. Use a browser with location services (on a phone or laptop with GPS).';
+      return t('This browser cannot share your location. Use a browser with location services (on a phone or laptop with GPS).');
     case 'insecure':
-      return 'Location can only be shared on a secure (https) connection.';
+      return t('Location can only be shared on a secure (https) connection.');
     case 1:
-      return 'Location permission was denied. Allow location for this site in your browser settings, then try again.';
+      return t('Location permission was denied. Allow location for this site in your browser settings, then try again.');
     case 2:
-      return 'Your location is not available. Turn on location services (GPS) on this device and try again.';
+      return t('Your location is not available. Turn on location services (GPS) on this device and try again.');
     case 3:
-      return 'Finding your location took too long. Move to an open spot and try again.';
+      return t('Finding your location took too long. Move to an open spot and try again.');
     default:
-      return 'Your location could not be captured. Try again.';
+      return t('Your location could not be captured. Try again.');
   }
 }
 
@@ -91,10 +92,10 @@ export function utcFromInput(value) {
 /** Problem with a scheduled effective time (UTC input value), judged against `now`; the server checks again. */
 export function effectiveProblem(value, now = Date.now()) {
   const iso = utcFromInput(value);
-  if (!iso) return 'Choose the date and time (UTC) the new location takes effect.';
+  if (!iso) return t('Choose the date and time (UTC) the new location takes effect.');
   const at = Date.parse(iso);
-  if (at <= now) return 'Choose a time in the future, or choose Now.';
-  if (at > now + 366 * 24 * 60 * 60 * 1000) return 'The effective time can be at most one year ahead.';
+  if (at <= now) return t('Choose a time in the future, or choose Now.');
+  if (at > now + 366 * 24 * 60 * 60 * 1000) return t('The effective time can be at most one year ahead.');
   return null;
 }
 

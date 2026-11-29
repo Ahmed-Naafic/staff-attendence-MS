@@ -7,7 +7,8 @@ import { loadOwnerBranches } from '../../classes/data/classesApi.js';
 import { ExamPage, useExamRole } from '../components/ExamGate.jsx';
 import { RoomModal } from '../components/ExamModals.jsx';
 import { loadRooms, setRoomActive } from '../data/examApi.js';
-
+
+import { t } from '../../../i18n/index.js';
 /**
  * Examinations → Rooms: rooms used for examinations, with a name and a default capacity (no
  * location). A Manager manages their branch's rooms; the School Owner any branch's.
@@ -31,11 +32,11 @@ export default function ExamRoomsPage() {
 
   return (
     <ExamPage
-      title="Rooms"
-      description={owner ? 'Examination rooms of every branch. Each examination can set its own capacity for a room.' : 'Your branch’s examination rooms. Each examination can set its own capacity for a room.'}
+      title={t('Rooms')}
+      description={owner ? t('Examination rooms of every branch. Each examination can set its own capacity for a room.') : t('Your branch’s examination rooms. Each examination can set its own capacity for a room.')}
       primaryAction={
         <Button leftIcon={Plus} onClick={() => setDialog({ type: 'form' })}>
-          Add Room
+         {t('Add Room')}
         </Button>
       }
     >
@@ -46,23 +47,23 @@ export default function ExamRoomsPage() {
               {notice}
             </Alert>
           )}
-          <Card as="section" aria-label="Room filters" className="p-4">
+          <Card as="section" aria-label={t('Room filters')} className="p-4">
             <div className={`grid grid-cols-1 gap-3 ${owner ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-              <Input type="search" label="Search rooms" placeholder="Room name…" value={filters.q} onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))} />
+              <Input type="search" label={t('Search rooms')} placeholder={t('Room name…')} value={filters.q} onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))} />
               {owner && (
                 <Select
-                  label="Branch"
-                  options={[{ value: '', label: 'All branches' }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]}
+                  label={t('Branch')}
+                  options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]}
                   value={filters.branch}
                   onChange={(e) => setFilters((f) => ({ ...f, branch: e.target.value }))}
                 />
               )}
               <Select
-                label="Status"
+                label={t('Status')}
                 options={[
-                  { value: 'active', label: 'Active' },
-                  { value: 'inactive', label: 'Inactive' },
-                  { value: 'all', label: 'All statuses' },
+                  { value: 'active', label: t('Active') },
+                  { value: 'inactive', label: t('Inactive') },
+                  { value: 'all', label: t('All statuses') },
                 ]}
                 value={filters.status}
                 onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value }))}
@@ -71,22 +72,22 @@ export default function ExamRoomsPage() {
           </Card>
           {list.data && (
             <p className="text-small text-fg-muted" aria-live="polite">
-              {list.data.totals.rooms} active room{list.data.totals.rooms === 1 ? '' : 's'}, {list.data.totals.seats} seat{list.data.totals.seats === 1 ? '' : 's'} by default.
+             {t('{rooms} active room', { rooms: list.data.totals.rooms })}{list.data.totals.rooms === 1 ? '' : 's'}{t(', {seats} seat', { seats: list.data.totals.seats })}{list.data.totals.seats === 1 ? '' : 's'} {t('by default.')}
             </p>
           )}
           <Card className="overflow-hidden">
             {list.status === 'error' && !list.data ? (
-              <ErrorState title="Rooms could not be loaded" description="Check your connection and try again." onRetry={list.retry} />
+              <ErrorState title={t('Rooms could not be loaded')} description={t('Check your connection and try again.')} onRetry={list.retry} />
             ) : (
-              <div role="region" aria-label="Rooms" tabIndex={0} className="overflow-x-auto">
-                <Table caption="Examination rooms by name">
+              <div role="region" aria-label={t('Rooms')} tabIndex={0} className="overflow-x-auto">
+                <Table caption={t('Examination rooms by name')}>
                   <TableHead>
                     <TableRow interactive={false}>
-                      <TableHeaderCell>Room</TableHeaderCell>
-                      {owner && <TableHeaderCell>Branch</TableHeaderCell>}
-                      <TableHeaderCell>Default Capacity</TableHeaderCell>
-                      <TableHeaderCell>Status</TableHeaderCell>
-                      <TableHeaderCell align="right">Actions</TableHeaderCell>
+                      <TableHeaderCell>{t('Room')}</TableHeaderCell>
+                      {owner && <TableHeaderCell>{t('Branch')}</TableHeaderCell>}
+                      <TableHeaderCell>{t('Default Capacity')}</TableHeaderCell>
+                      <TableHeaderCell>{t('Status')}</TableHeaderCell>
+                      <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -95,8 +96,8 @@ export default function ExamRoomsPage() {
                       <TableEmpty
                         columns={columns}
                         icon={DoorOpen}
-                        title={filters.q || filters.status !== 'active' || filters.branch ? 'No rooms found' : 'No rooms yet'}
-                        description="Add the rooms used for examinations, e.g. R1 with 40 seats."
+                        title={filters.q || filters.status !== 'active' || filters.branch ? t('No rooms found') : t('No rooms yet')}
+                        description={t('Add the rooms used for examinations, e.g. R1 with 40 seats.')}
                       />
                     )}
                     {items.map((r) => (
@@ -107,8 +108,8 @@ export default function ExamRoomsPage() {
                         <TableCell><StatusBadge status={r.status} /></TableCell>
                         <TableCell align="right">
                           <TableActions>
-                            <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'form', room: r })}>Edit</Button>
-                            <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'status', room: r })}>{r.status === 'active' ? 'Deactivate' : 'Reactivate'}</Button>
+                            <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'form', room: r })}>{t('Edit')}</Button>
+                            <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'status', room: r })}>{r.status === 'active' ? t('Deactivate') : t('Reactivate')}</Button>
                           </TableActions>
                         </TableCell>
                       </TableRow>
@@ -131,8 +132,8 @@ export default function ExamRoomsPage() {
             open={dialog?.type === 'status'}
             onClose={() => setDialog(null)}
             title={`${dialog?.room?.status === 'active' ? 'Deactivate' : 'Reactivate'} ${dialog?.room?.name ?? ''}?`}
-            description={dialog?.room?.status === 'active' ? 'It is no longer offered for new examination timetables. Seating already planned is kept.' : 'It is offered for examination timetables again.'}
-            confirmLabel={dialog?.room?.status === 'active' ? 'Deactivate' : 'Reactivate'}
+            description={dialog?.room?.status === 'active' ? t('It is no longer offered for new examination timetables. Seating already planned is kept.') : t('It is offered for examination timetables again.')}
+            confirmLabel={dialog?.room?.status === 'active' ? t('Deactivate') : t('Reactivate')}
             variant={dialog?.room?.status === 'active' ? 'danger' : 'secondary'}
             run={() => setRoomActive(role, dialog.room.id, dialog.room.status !== 'active')}
             onDone={done((r) => `${r.name} is now ${r.status}.`)}

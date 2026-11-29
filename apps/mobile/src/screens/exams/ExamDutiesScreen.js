@@ -14,7 +14,8 @@ import { useAttendance } from '../../attendance/AttendanceProvider';
 import { AppText, Badge, Card, EmptyState, LoadingView, Notice, Screen, ScreenHeader } from '../../components/ui';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
-
+
+import { t } from '../../i18n/index.js';
 export default function ExamDutiesScreen({ navigation }) {
   const { api, user } = useSession();
   const { openDatabase } = useAttendance();
@@ -51,10 +52,10 @@ export default function ExamDutiesScreen({ navigation }) {
     }, [load]),
   );
 
-  if (!data && loading) return <LoadingView label="Loading your duties…" />;
+  if (!data && loading) return <LoadingView label={t('Loading your duties…')} />;
   return (
     <Screen>
-      <ScreenHeader title="Examination duties" subtitle="Rooms you invigilate" onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('Examination duties')} subtitle={t('Rooms you invigilate')} onBack={() => navigation.goBack()} />
       <FlatList
         testID="exam-duties"
         data={data?.duties ?? []}
@@ -64,12 +65,12 @@ export default function ExamDutiesScreen({ navigation }) {
         contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3), flexGrow: 1 }}
         ListHeaderComponent={
           offlineCopy ? (
-            <Notice tone="warning" icon="wifi" title="Showing your saved duties" message="Saved on this phone. Room attendance needs a connection; pull down to update." />
+            <Notice tone="warning" icon="wifi" title={t('Showing your saved duties')} message={t('Saved on this phone. Room attendance needs a connection; pull down to update.')} />
           ) : error ? (
-            <Notice title="Your duties could not be loaded" message={userMessage(error)} onRetry={load} />
+            <Notice title={t('Your duties could not be loaded')} message={userMessage(error)} onRetry={load} />
           ) : null
         }
-        ListEmptyComponent={data ? <EmptyState icon="clipboard-outline" title="No duties" message="Rooms you invigilate in the next two weeks appear here." /> : null}
+        ListEmptyComponent={data ? <EmptyState icon="clipboard-outline" title={t('No duties')} message={t('Rooms you invigilate in the next two weeks appear here.')} /> : null}
         renderItem={({ item }) => (
           <Pressable
             testID={`duty-${item.session.id}`}
@@ -82,7 +83,7 @@ export default function ExamDutiesScreen({ navigation }) {
                 <AppText variant="cardTitle">
                   {item.room.name} · {item.session.start}–{item.session.end}
                 </AppText>
-                {item.canMark ? <Badge tone="success" label="Today" /> : <Badge tone="neutral" label={item.session.date} />}
+                {item.canMark ? <Badge tone="success" label={t('Today')} /> : <Badge tone="neutral" label={item.session.date} />}
               </View>
               <AppText variant="small" color={colors.fgSecondary} style={{ marginTop: space(1) }}>
                 {item.examination.name} · {item.branch?.name}
@@ -91,7 +92,7 @@ export default function ExamDutiesScreen({ navigation }) {
                 {item.papers.join(', ')}
               </AppText>
               <AppText variant="caption" color={colors.fgMuted} style={{ marginTop: space(1) }}>
-                {item.summary.students} students{item.summary.notTaken < item.summary.students ? ` · ${item.summary.students - item.summary.notTaken} marked` : ''}
+               {t('{students} students', { students: item.summary.students })}{item.summary.notTaken < item.summary.students ? t(' · {v1} marked', { v1: item.summary.students - item.summary.notTaken }) : ''}
               </AppText>
             </Card>
           </Pressable>

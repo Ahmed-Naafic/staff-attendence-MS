@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.js';
 /*
  * Workspaces of the mobile app (docs/mobile/workspaces.md). They come only from the account's
  * existing role and permissions, as the server reports them in the session, never from settings
@@ -10,9 +11,9 @@
  */
 
 export const WORKSPACES = {
-  teacher: { key: 'teacher', label: 'Teacher', icon: 'school-outline' },
-  accountant: { key: 'accountant', label: 'Accountant', icon: 'cash-outline' },
-  manager: { key: 'manager', label: 'Manager', icon: 'briefcase-outline' },
+  teacher: { key: 'teacher', label: t('Teacher'), icon: 'school-outline' },
+  accountant: { key: 'accountant', label: t('Accountant'), icon: 'cash-outline' },
+  manager: { key: 'manager', label: t('Manager'), icon: 'briefcase-outline' },
 };
 
 export const MOBILE_ROLES = ['STAFF', 'MANAGER', 'ACCOUNTANT'];

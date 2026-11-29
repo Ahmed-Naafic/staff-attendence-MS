@@ -9,7 +9,8 @@ import { useSession } from '../../auth';
 import { ClassFormModal, StatusBadge } from '../components/ClassModals.jsx';
 import { loadClasses, loadOwnerBranches } from '../data/classesApi.js';
 import { pickYear } from '../utils/classRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const YEAR_SUFFIX = { current: ' (current)', planned: ' (planned)', closed: ' (closed)' };
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -23,15 +24,15 @@ function ClassCard({ cls, to }) {
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col">
           <span className="truncate text-card-title text-fg">{cls.name}</span>
-          <span className="text-small text-fg-muted">Order {cls.sequence}</span>
+          <span className="text-small text-fg-muted">{t('Order')} {cls.sequence}</span>
         </div>
-        <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-fg-muted transition-transform group-hover:translate-x-0.5" />
+        <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-fg-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
       </div>
       <div className="flex flex-wrap items-center gap-2 text-small text-fg-secondary">
         <span className="font-medium text-fg">{plural(cls.sections, 'section')}</span>
         <span>· {plural(cls.students ?? 0, 'student')}</span>
-        {cls.capacity ? <span>· {cls.capacity} places</span> : null}
-        {cls.inactiveSections ? <span className="text-fg-muted">· {cls.inactiveSections} inactive</span> : null}
+        {cls.capacity ? <span>{t('· {capacity} places', { capacity: cls.capacity })}</span> : null}
+        {cls.inactiveSections ? <span className="text-fg-muted">{t('· {inactiveSections} inactive', { inactiveSections: cls.inactiveSections })}</span> : null}
       </div>
       {cls.status !== 'active' && (
         <div>
@@ -91,24 +92,24 @@ export default function ClassesPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Class Management"
+        title={t('Class Management')}
         description={
           owner
-            ? 'Your school’s classes are created once and used every academic year. Sections belong to one academic year and one branch.'
-            : 'Your school’s classes, with the sections of your branch. Classes are managed by your School Owner; you manage your branch’s sections.'
+            ? t('Your school’s classes are created once and used every academic year. Sections belong to one academic year and one branch.')
+            : t('Your school’s classes, with the sections of your branch. Classes are managed by your School Owner; you manage your branch’s sections.')
         }
         primaryAction={
           owner && (
             <Button leftIcon={Plus} onClick={() => setDialog(true)} unavailableReason={readOnly ? 'Your school is suspended: classes cannot be added until it is reactivated.' : undefined}>
-              Add Class
+             {t('Add Class')}
             </Button>
           )
         }
       />
 
       {readOnly && (
-        <Alert variant="warning" title="Your school is suspended">
-          You can view classes and sections but not change them until the school is reactivated.
+        <Alert variant="warning" title={t('Your school is suspended')}>
+         {t('You can view classes and sections but not change them until the school is reactivated.')}
         </Alert>
       )}
       {notice && (
@@ -117,30 +118,30 @@ export default function ClassesPage() {
         </Alert>
       )}
 
-      <Card as="section" aria-label="Class filters" className="p-4">
+      <Card as="section" aria-label={t('Class filters')} className="p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Select
-            label="Academic year"
-            options={yearList.length ? yearList.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: 'No academic years yet' }]}
+            label={t('Academic year')}
+            options={yearList.length ? yearList.map((y) => ({ value: y.id, label: `${y.name}${YEAR_SUFFIX[y.status] ?? ''}` })) : [{ value: '', label: t('No academic years yet') }]}
             value={year?.id ?? ''}
             onChange={(event) => set('year', event.target.value)}
           />
           {owner && (
             <Select
-              label="Branch"
-              options={[{ value: '', label: 'All branches' }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+              label={t('Branch')}
+              options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
               value={filters.branch}
               onChange={(event) => set('branch', event.target.value)}
             />
           )}
-          <Input type="search" label="Search classes" placeholder="Class name…" value={filters.q} onChange={(event) => set('q', event.target.value)} />
+          <Input type="search" label={t('Search classes')} placeholder={t('Class name…')} value={filters.q} onChange={(event) => set('q', event.target.value)} />
           {owner && (
             <Select
-              label="Status"
+              label={t('Status')}
               options={[
-                { value: '', label: 'All statuses' },
-                { value: 'active', label: 'Active' },
-                { value: 'inactive', label: 'Inactive' },
+                { value: '', label: t('All statuses') },
+                { value: 'active', label: t('Active') },
+                { value: 'inactive', label: t('Inactive') },
               ]}
               value={filters.status}
               onChange={(event) => set('status', event.target.value)}
@@ -151,22 +152,22 @@ export default function ClassesPage() {
 
       {year && (
         <p className="text-small text-fg-muted">
-          Sections in {year.name} {scopeText}.{year.status === 'closed' && ' This year is closed: its sections are kept as they are.'}
+         {t('Sections in {name} {scopeText}.', { name: year.name, scopeText })}{year.status === 'closed' && t(' This year is closed: its sections are kept as they are.')}
         </p>
       )}
       {!year && years.data && (
-        <Alert variant="info" title="No academic year yet">
-          Sections belong to an academic year. {owner ? 'Plan one under Academic Years to add sections.' : 'Your School Owner has not planned an academic year yet.'}
+        <Alert variant="info" title={t('No academic year yet')}>
+         {t('Sections belong to an academic year.')} {owner ? t('Plan one under Academic Years to add sections.') : t('Your School Owner has not planned an academic year yet.')}
         </Alert>
       )}
 
       {classes.status === 'error' && (
         <Card>
-          <ErrorState title="Classes could not be loaded" description="Check your connection and try again." onRetry={classes.retry} />
+          <ErrorState title={t('Classes could not be loaded')} description={t('Check your connection and try again.')} onRetry={classes.retry} />
         </Card>
       )}
       {!classes.data && classes.status !== 'error' && (
-        <div aria-busy="true" aria-label="Loading classes" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div aria-busy="true" aria-label={t('Loading classes')} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Skeleton className="h-32" />
           <Skeleton className="h-32" />
           <Skeleton className="h-32" />
@@ -177,24 +178,24 @@ export default function ClassesPage() {
           {filtered ? (
             <EmptyState
               icon={SearchX}
-              title="No classes found"
-              description="No classes match your search and filter."
+              title={t('No classes found')}
+              description={t('No classes match your search and filter.')}
               action={
                 <Button variant="outline" size="sm" onClick={() => setParams(year ? { year: year.id } : {}, { replace: true })}>
-                  Clear search and filter
+                 {t('Clear search and filter')}
                 </Button>
               }
             />
           ) : (
             <EmptyState
               icon={GraduationCap}
-              title="No classes yet"
-              description={owner ? 'Add your school’s classes once, e.g. Grade 1 to Grade 8, in their order.' : 'Your School Owner has not added any classes yet.'}
+              title={t('No classes yet')}
+              description={owner ? t('Add your school’s classes once, e.g. Grade 1 to Grade 8, in their order.') : t('Your School Owner has not added any classes yet.')}
               action={
                 owner &&
                 !readOnly && (
                   <Button size="sm" onClick={() => setDialog(true)}>
-                    Add Class
+                   {t('Add Class')}
                   </Button>
                 )
               }
@@ -203,7 +204,7 @@ export default function ClassesPage() {
         </Card>
       )}
       {items.length > 0 && (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Classes">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={t('Classes')}>
           {items.map((cls) => (
             <li key={cls.id}>
               <ClassCard cls={cls} to={`/classes/${cls.id}${search}`} />

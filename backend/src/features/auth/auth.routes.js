@@ -6,7 +6,11 @@ import { requireAuth } from '../../middleware/requireAuth.js';
 import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { clientIp, recordAuditEvent } from '../audit-logs/auditService.js';
 import { readDeviceInfo, registerForSignIn } from '../devices/devices.service.js';
+import { brandingOfSchool } from '../school-branding/branding.service.js';
+import { centralOrigin, homeOriginOf } from '../school-branding/domains.service.js';
+import { schoolIdOf } from './accountSchool.js';
 import { sessionLifetime } from './authPolicy.js';
+import { createHandoff, useHandoff } from './handoff.service.js';
 import { hashPassword, passwordProblem, verifyAgainstDummy, verifyPassword } from './password.js';
 import { isValidPhone, phoneKey } from '../schools/schoolInput.js';
 import { assertNotLimited, clearFailures, recordFailure } from './rateLimit.js';
@@ -28,6 +32,7 @@ const publicUser = (user) => ({
   role: user.role,
   mustChangePassword: user.mustChangePassword === true,
   theme: user.theme === 'DARK' ? 'dark' : 'light',
+  language: user.language ? user.language.toLowerCase() : null,
   ...(user.role === 'STAFF' && { feeAccess: user.feeAccess === true }),
 });
 const WEB_APP = { type: 'system', name: 'EduTrack web app' };
@@ -35,14 +40,21 @@ const MOBILE_APP = { type: 'system', name: 'EduTrack mobile app' };
 // Roles of the mobile app (docs/architecture.md → Applications).
 // Staff (Teacher workspace, and Accountant with Fee Management access), Managers and Accountants.
 const MOBILE_ROLES = ['STAFF', 'MANAGER', 'ACCOUNTANT'];
-// Sign-in events of school owners, Managers and staff are linked to their school (for the audit log's school filter).
-async function schoolIdOf(user) {
-  if (user?.role === 'OWNER') return (await getPrisma().school.findUnique({ where: { ownerId: user.id }, select: { id: true } }))?.id ?? null;
-  if (user?.role === 'MANAGER' || user?.role === 'STAFF' || user?.role === 'ACCOUNTANT') {
-    const manager = await getPrisma().user.findUnique({ where: { id: user.id }, select: { branch: { select: { schoolId: true } } } });
-    return manager?.branch?.schoolId ?? null;
-  }
-  return null;
+// Sign-in events of school owners, Managers and staff are linked to their school (for the audit log's
+// school filter): schoolIdOf (accountSchool.js) reads it from the account.
+
+export const LANGUAGE_CODES = ['so', 'ar', 'en'];
+
+/**
+ * What the apps need about the account's school besides the user: its published branding (null:
+ * EduTrack's — always for the Super Admin) and the address its users work at (`homeOrigin`: the
+ * school's custom domain, subdomain or the central app). Both come from the account, never the host.
+ */
+export async function accountContext(user) {
+  if (user.role === 'SUPER_ADMIN') return { homeOrigin: centralOrigin(), branding: null };
+  const schoolId = await schoolIdOf(user);
+  const [homeOrigin, branding] = await Promise.all([homeOriginOf(schoolId), brandingOfSchool(schoolId)]);
+  return { homeOrigin, branding };
 }
 // One message for every failure, so the response does not reveal which accounts exist.
 const SIGN_IN_FAILED = 'The email, phone number or password is incorrect.';
@@ -135,10 +147,10 @@ authRouter.post('/login', async (req, res) => {
   // The mobile app gets the same session as a token, once, to keep in secure storage (no cookie).
   if (mobile) {
     const device = registration ? { id: registration.device.id, ...(registration.secret && { secret: registration.secret }) } : null;
-    return res.json({ user: publicUser(user), token, expiresAt: expiresAt.toISOString(), device });
+    return res.json({ user: publicUser(user), token, expiresAt: expiresAt.toISOString(), device, context: await accountContext(user) });
   }
   setSessionCookie(res, token, expiresAt);
-  res.json({ user: publicUser(user) });
+  res.json({ user: publicUser(user), context: await accountContext(user) });
 });
 
 /**
@@ -147,7 +159,46 @@ authRouter.post('/login', async (req, res) => {
  */
 authRouter.get('/session', async (req, res) => {
   const session = await requireAuth.lookup(req);
-  res.json({ user: session ? publicUser(session.user) : null });
+  res.json({ user: session ? publicUser(session.user) : null, context: session ? await accountContext(session.user) : null });
+});
+
+/**
+ * POST /api/auth/handoff { target } (signed in) → { url, expiresAt }: moves the user to another EduTrack
+ * address of their own school (or the central app) with a one-time code (handoff.service.js). The
+ * session on this host ends: the user continues on the target host.
+ */
+authRouter.post('/handoff', requireAuth, async (req, res) => {
+  const body = jsonBody(req);
+  const unknown = Object.keys(body).filter((key) => key !== 'target');
+  if (unknown.length) throw badRequest(`Unknown field: ${unknown[0]}.`);
+  const handoff = await createHandoff(req.user, body.target);
+  await deleteSession(readSessionToken(req));
+  clearSessionCookie(res);
+  res.json(handoff);
+});
+
+/**
+ * POST /api/auth/handoff/exchange { code } (no session) → { user, context } and a session cookie for this
+ * host. Only from the exact origin the code was made for (the browser's Origin header).
+ */
+authRouter.post('/handoff/exchange', async (req, res) => {
+  const body = jsonBody(req);
+  const unknown = Object.keys(body).filter((key) => key !== 'code');
+  if (unknown.length) throw badRequest(`Unknown field: ${unknown[0]}.`);
+  const ip = clientIp(req);
+  assertNotLimited('handoff', ip);
+  let user;
+  try {
+    user = await useHandoff(body.code, req.get('origin') ?? '');
+  } catch (error) {
+    recordFailure('handoff', ip);
+    throw error;
+  }
+  const { hours } = await sessionLifetime();
+  const { token, expiresAt } = await createSession(user.id, { ipAddress: ip, userAgent: req.get('user-agent'), lifetimeHours: hours });
+  await recordAuditEvent({ action: AUDIT_ACTIONS.SIGN_IN, actor: publicUser(user), target: WEB_APP, schoolId: await schoolIdOf(user), description: `Signed in to the EduTrack web app at ${req.get('origin')} (moved from another EduTrack address).`, req });
+  setSessionCookie(res, token, expiresAt);
+  res.json({ user: publicUser(user), context: await accountContext(user) });
 });
 
 /** POST /api/auth/logout → ends the session, cookie or bearer token (idempotent). */
@@ -177,15 +228,20 @@ authRouter.post('/logout', async (req, res) => {
  * security event are written in one transaction. Passwords are never logged or recorded.
  */
 /**
- * PUT /api/auth/preferences { theme: 'light' | 'dark' } → { user }. The account's theme, shared by the
+ * PUT /api/auth/preferences { theme?: 'light' | 'dark', language?: 'so' | 'ar' | 'en' } → { user }. The account's theme, shared by the
  * web and mobile apps: each app applies the stored theme when it reads the session.
  */
 authRouter.put('/preferences', requireAuth, async (req, res) => {
   const body = jsonBody(req);
-  const unknown = Object.keys(body).filter((key) => key !== 'theme');
+  const unknown = Object.keys(body).filter((key) => key !== 'theme' && key !== 'language');
   if (unknown.length) throw badRequest(`Unknown field: ${unknown[0]}.`);
-  if (body.theme !== 'light' && body.theme !== 'dark') throw badRequest('"theme" must be "light" or "dark".');
-  const user = await getPrisma().user.update({ where: { id: req.user.id }, data: { theme: body.theme === 'dark' ? 'DARK' : 'LIGHT' } });
+  if (body.theme === undefined && body.language === undefined) throw badRequest('Send "theme" or "language".');
+  if (body.theme !== undefined && body.theme !== 'light' && body.theme !== 'dark') throw badRequest('"theme" must be "light" or "dark".');
+  if (body.language !== undefined && !LANGUAGE_CODES.includes(body.language)) throw badRequest('"language" must be "so", "ar" or "en".');
+  const data = {};
+  if (body.theme !== undefined) data.theme = body.theme === 'dark' ? 'DARK' : 'LIGHT';
+  if (body.language !== undefined) data.language = body.language.toUpperCase();
+  const user = await getPrisma().user.update({ where: { id: req.user.id }, data });
   res.json({ user: publicUser(user) });
 });
 

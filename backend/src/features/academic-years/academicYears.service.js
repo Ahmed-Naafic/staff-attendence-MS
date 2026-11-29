@@ -255,7 +255,7 @@ export async function deleteAcademicYear(school, id, user, req) {
     if (year.status !== 'PLANNED') throw INVALID_STATUS('Only a planned academic year can be deleted. Current and closed years are kept.');
     const sections = await tx.section.count({ where: { academicYearId: year.id } });
     if (sections) {
-      throw conflict('YEAR_IN_USE', `${year.name} has ${sections} section${sections === 1 ? '' : 's'}. A year with sections is kept; it cannot be deleted.`, { sections });
+      throw conflict('YEAR_IN_USE', sections === 1 ? `${year.name} has 1 section. A year with sections is kept; it cannot be deleted.` : `${year.name} has ${sections} sections. A year with sections is kept; it cannot be deleted.`, { sections });
     }
     // Its calendar (school days, holidays, closures) is history too: such a year is kept.
     const [weekdays, entries] = await Promise.all([tx.academicWeekdays.count({ where: { academicYearId: year.id } }), tx.calendarEntry.count({ where: { academicYearId: year.id } })]);

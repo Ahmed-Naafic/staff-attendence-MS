@@ -26,7 +26,8 @@ import { syncLessonMarks } from '../lessons/lessonSync';
 import { cleanUpHistory } from '../sync/history';
 import { countPendingOutbox } from '../sync/outbox';
 import { syncOutbox } from '../sync/outboxSync';
-
+
+import { t } from '../i18n/index.js';
 const AttendanceContext = createContext(null);
 
 const isOnline = (state) => state?.isConnected !== false && state?.isInternetReachable !== false;
@@ -103,7 +104,7 @@ export function AttendanceProvider({ children, openDatabase = getDatabase, clock
     if (!userId) return null;
     // Nothing is uploaded until the server has confirmed the account and its permissions.
     if (!verified && !(await refreshAccount?.())) {
-      return { recorded: [], rejected: [], stoppedBy: new ApiError({ kind: 'network', code: 'NOT_VERIFIED', message: 'No connection to the server.' }) };
+      return { recorded: [], rejected: [], stoppedBy: new ApiError({ kind: 'network', code: 'NOT_VERIFIED', message: t('No connection to the server.') }) };
     }
     const db = await openDatabase();
     setSyncing(true);

@@ -7,9 +7,12 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { createContext, useContext, useState } from 'react';
 import { ActivityIndicator, Image, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useBranding } from '../branding/BrandingProvider';
+import { familyFor } from '../branding/brandingTheme';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius, space, TOUCH, type } from '../theme/tokens';
-
+
+import { t } from '../i18n/index.js';
 const LOGO_MARK = require('../../assets/logo-mark.png');
 
 /**
@@ -25,13 +28,18 @@ export function Icon({ name, size = 22, color, family = 'ion', ...rest }) {
 }
 
 /** The EduTrack mark: the logo's emblem on its navy rounded tile (assets/logo-mark.png), legible on light and dark screens. */
+/** The school's published logo (cached on the phone), else EduTrack's mark. */
 export function Logo({ size = 40 }) {
-  return <Image source={LOGO_MARK} accessible accessibilityRole="image" accessibilityLabel="EduTrack" style={{ width: size, height: size }} resizeMode="contain" />;
+  const { logo, displayName } = useBranding();
+  return <Image source={logo ? { uri: logo } : LOGO_MARK} accessible accessibilityRole="image" accessibilityLabel={displayName} style={{ width: size, height: size }} resizeMode="contain" />;
 }
 
 export function AppText({ variant = 'body', color, style, ...rest }) {
-  const { colors } = useTheme();
-  return <Text style={[type[variant], { color: color ?? colors.fg }, style]} maxFontSizeMultiplier={1.6} {...rest} />;
+  const { colors, fonts } = useTheme();
+  // The approved font of the school and language (Arabic: an Arabic font); bold weights use its bold file.
+  const weight = StyleSheet.flatten([type[variant], style])?.fontWeight;
+  const fontFamily = familyFor(fonts, weight);
+  return <Text style={[type[variant], { color: color ?? colors.fg }, style, fontFamily && { fontFamily, fontWeight: 'normal' }]} maxFontSizeMultiplier={1.6} {...rest} />;
 }
 
 /** variant: primary (gold), secondary (soft blue), ghost (text), danger (text, red). */
@@ -101,7 +109,7 @@ export function TextField({ label, icon, value, onChangeText, error, secure = fa
             {...rest}
           />
         </View>
-        {secure ? <IconButton icon={hidden ? 'eye-outline' : 'eye-off-outline'} label={hidden ? `Show ${label.toLowerCase()}` : `Hide ${label.toLowerCase()}`} onPress={() => setHidden((h) => !h)} color={colors.fgMuted} /> : null}
+        {secure ? <IconButton icon={hidden ? 'eye-outline' : 'eye-off-outline'} label={hidden ? t('Show {v1}', { v1: label.toLowerCase() }) : t('Hide {v1}', { v1: label.toLowerCase() })} onPress={() => setHidden((h) => !h)} color={colors.fgMuted} /> : null}
       </View>
       {error ? (
         <AppText variant="caption" color={colors.errorFg} style={{ marginTop: space(1) }} accessibilityLiveRegion="polite">
@@ -237,7 +245,7 @@ export function EmptyState({ icon = 'calendar-outline', title, message, action }
 }
 
 /** An inline message: tone error, warning, info or success; optional retry. */
-export function Notice({ tone = 'error', title, message, onRetry, retryLabel = 'Try again', icon }) {
+export function Notice({ tone = 'error', title, message, onRetry, retryLabel = t('Try again'), icon }) {
   const { colors } = useTheme();
   const defaultIcon = { error: 'alert-circle', warning: 'warning', info: 'information-circle', success: 'checkmark-circle' }[tone];
   return (
@@ -298,7 +306,7 @@ export function ScreenHeader({ title, subtitle, onBack: back, right }) {
   return (
     <View style={styles.header}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        {onBack ? <IconButton icon="arrow-back" label="Back" onPress={onBack} /> : null}
+        {onBack ? <IconButton icon="arrow-back" label={t('Back')} onPress={onBack} /> : null}
         <AppText variant="section" accessibilityRole="header" style={{ flex: 1, marginLeft: onBack ? space(1) : 0 }}>
           {title}
         </AppText>

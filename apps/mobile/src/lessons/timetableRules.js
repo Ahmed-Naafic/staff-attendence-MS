@@ -1,8 +1,9 @@
+import { t } from '../i18n/index.js';
 /*
  * The teacher's week (GET /api/teacher/timetable): their lessons grouped by school day, in the
  * school's week order (Saturday first), today first when it is a school day.
  */
-export const DAY_NAMES = { SAT: 'Saturday', SUN: 'Sunday', MON: 'Monday', TUE: 'Tuesday', WED: 'Wednesday', THU: 'Thursday', FRI: 'Friday' };
+export const DAY_NAMES = { SAT: t('Saturday'), SUN: t('Sunday'), MON: t('Monday'), TUE: t('Tuesday'), WED: t('Wednesday'), THU: t('Thursday'), FRI: t('Friday') };
 const ORDER = ['SAT', 'SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI'];
 const JS_DAY = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 

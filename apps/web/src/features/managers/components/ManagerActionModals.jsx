@@ -4,11 +4,12 @@ import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { reactivateManager, resetManagerPassword, suspendManager, transferManager } from '../data/managerActions.js';
 import { branchLabel, passwordProblem, validateReason } from '../utils/managerRules.js';
 import { PASSWORD_MIN } from '../../auth/passwordRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const failure = (error, verb) =>
   ['INVALID_STATUS', 'SCHOOL_SUSPENDED'].includes(error.code) || error.status === 404 || error.status === 0
     ? error.message
-    : `The Manager could not be ${verb}. Try again.`;
+    : t('The Manager could not be {verb}. Try again.', { verb });
 
 /**
  * Shared state for a dialog with one field: value, field error, form error, saving, and a
@@ -43,7 +44,7 @@ export function TransferManagerModal({ manager, branches, open, onClose, onDone 
   async function save() {
     state.setFormError('');
     if (!state.value) {
-      state.setError('Choose the branch to move this Manager to.');
+      state.setError(t('Choose the branch to move this Manager to.'));
       document.getElementById(`${formId}-branch`)?.focus();
       return;
     }
@@ -63,18 +64,18 @@ export function TransferManagerModal({ manager, branches, open, onClose, onDone 
     <Modal
       open={open}
       onClose={onClose}
-      title="Transfer Manager"
+      title={t('Transfer Manager')}
       description={subtitle(manager)}
       loading={state.saving}
-      loadingLabel="Transferring…"
+      loadingLabel={t('Transferring…')}
       error={state.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={state.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={state.saving} disabled={!options.length}>
-            Transfer Manager
+           {t('Transfer Manager')}
           </Button>
         </>
       }
@@ -89,15 +90,14 @@ export function TransferManagerModal({ manager, branches, open, onClose, onDone 
         }}
       >
         <p className="text-body text-fg-secondary">
-          Currently at <strong className="text-fg">{manager && branchLabel(manager.branch)}</strong>. After the transfer the Manager works only in the new
-          branch, from their next action. The earlier assignment is kept in the history.
+         {t('Currently at')} <strong className="text-fg">{manager && branchLabel(manager.branch)}</strong>{t('. After the transfer the Manager works only in the new branch, from their next action. The earlier assignment is kept in the history.')}
         </p>
         {options.length ? (
           <Select
             id={`${formId}-branch`}
-            label="New branch"
+            label={t('New branch')}
             required
-            placeholder="Choose a branch"
+            placeholder={t('Choose a branch')}
             options={options}
             value={state.value}
             onChange={(event) => {
@@ -107,7 +107,7 @@ export function TransferManagerModal({ manager, branches, open, onClose, onDone 
             error={state.error}
           />
         ) : (
-          <p className="text-small text-fg-muted">Your school has no other branch to transfer to.</p>
+          <p className="text-small text-fg-muted">{t('Your school has no other branch to transfer to.')}</p>
         )}
       </form>
     </Modal>
@@ -143,18 +143,18 @@ export function SuspendManagerModal({ manager, open, onClose, onDone }) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Suspend Manager"
+      title={t('Suspend Manager')}
       description={subtitle(manager)}
       loading={state.saving}
-      loadingLabel="Suspending…"
+      loadingLabel={t('Suspending…')}
       error={state.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={state.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} variant="danger" loading={state.saving}>
-            Suspend Manager
+           {t('Suspend Manager')}
           </Button>
         </>
       }
@@ -169,12 +169,11 @@ export function SuspendManagerModal({ manager, open, onClose, onDone }) {
         }}
       >
         <p className="rounded-md border border-warning/40 bg-warning-soft px-4 py-3 text-small text-warning-fg">
-          <strong>{manager?.name}</strong> will be signed out at once and cannot sign in until reactivated. The account, branch assignment and
-          history are kept.
+          <strong>{manager?.name}</strong> {t('will be signed out at once and cannot sign in until reactivated. The account, branch assignment and history are kept.')}
         </p>
         <Textarea
           id={`${formId}-reason`}
-          label="Reason for suspension"
+          label={t('Reason for suspension')}
           required
           rows={3}
           value={state.value}
@@ -183,7 +182,7 @@ export function SuspendManagerModal({ manager, open, onClose, onDone }) {
             if (state.error) state.setError('');
           }}
           error={state.error}
-          hint="Recorded with the account and in the audit log."
+          hint={t('Recorded with the account and in the audit log.')}
         />
       </form>
     </Modal>
@@ -212,26 +211,26 @@ export function ReactivateManagerModal({ manager, open, onClose, onDone }) {
       open={open}
       onClose={onClose}
       size="sm"
-      title="Reactivate Manager"
+      title={t('Reactivate Manager')}
       description={subtitle(manager)}
       loading={state.saving}
-      loadingLabel="Reactivating…"
+      loadingLabel={t('Reactivating…')}
       error={state.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={state.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button variant="secondary" onClick={() => state.saveOnce(run)} loading={state.saving}>
-            Reactivate Manager
+           {t('Reactivate Manager')}
           </Button>
         </>
       }
     >
       <p className="text-body text-fg-secondary">
-        <strong className="text-fg">{manager?.name}</strong> will be able to sign in again with their password.
+        <strong className="text-fg">{manager?.name}</strong> {t('will be able to sign in again with their password.')}
       </p>
-      {manager?.suspensionReason && <p className="mt-3 text-small text-fg-muted">Suspended because: {manager.suspensionReason}</p>}
+      {manager?.suspensionReason && <p className="mt-3 text-small text-fg-muted">{t('Suspended because:')} {manager.suspensionReason}</p>}
     </Modal>
   );
 }
@@ -266,18 +265,18 @@ export function ResetPasswordModal({ manager, open, onClose, onDone }) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Reset Password"
+      title={t('Reset Password')}
       description={subtitle(manager)}
       loading={state.saving}
-      loadingLabel="Saving…"
+      loadingLabel={t('Saving…')}
       error={state.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={state.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={state.saving}>
-            Set Temporary Password
+           {t('Set Temporary Password')}
           </Button>
         </>
       }
@@ -292,12 +291,11 @@ export function ResetPasswordModal({ manager, open, onClose, onDone }) {
         }}
       >
         <p className="text-body text-fg-secondary">
-          <strong className="text-fg">{manager?.name}</strong> will be signed out and must choose a new password at the next sign-in. Their status
-          does not change.
+          <strong className="text-fg">{manager?.name}</strong> {t('will be signed out and must choose a new password at the next sign-in. Their status does not change.')}
         </p>
         <Input
           id={`${formId}-password`}
-          label="New temporary password"
+          label={t('New temporary password')}
           type="password"
           required
           autoComplete="new-password"
@@ -307,7 +305,7 @@ export function ResetPasswordModal({ manager, open, onClose, onDone }) {
             if (state.error) state.setError('');
           }}
           error={state.error}
-          hint={`At least ${PASSWORD_MIN} characters. Give it to the Manager yourself; it is not shown again.`}
+          hint={t('At least {PASSWORD_MIN} characters. Give it to the Manager yourself; it is not shown again.', { PASSWORD_MIN })}
         />
       </form>
     </Modal>

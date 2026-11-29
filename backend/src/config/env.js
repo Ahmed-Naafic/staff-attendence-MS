@@ -52,6 +52,20 @@ export const env = {
   // Sample data (e.g. Manager → Staff → Add Sample Staff): only on a test system — the Neon dev
   // branch (EDUTRACK_DB_BRANCH=dev), or where SAMPLE_DATA=on is set. Off in production by default.
   sampleData: process.env.SAMPLE_DATA === 'on' || process.env.EDUTRACK_DB_BRANCH === 'dev',
+  // School branding and domains (docs/branding/domains.md). BRAND_BASE_DOMAIN is the domain under
+  // which schools get {slug}.<base> (e.g. edutrack.example.com); without it, subdomains are off and
+  // every school uses the central web app (WEB_ORIGIN). On the hosting side the web project needs the
+  // wildcard domain *.<base>.
+  brandBaseDomain: (process.env.BRAND_BASE_DOMAIN || '').trim().toLowerCase().replace(/^\.+|\.+$/g, '') || undefined,
+  // The CNAME target custom domains must point to (Vercel's default when not set).
+  customDomainCnameTarget: (process.env.CUSTOM_DOMAIN_CNAME_TARGET || 'cname.vercel-dns.com').trim().toLowerCase(),
+  // Vercel Domains API, to add verified custom domains to the web project (Vercel then issues HTTPS).
+  // The token can change the project: server environment only. Without token and project, verified
+  // domains wait for activation and the platform says what to configure.
+  vercelApiToken: process.env.VERCEL_API_TOKEN || undefined,
+  vercelProjectId: process.env.VERCEL_WEB_PROJECT_ID || undefined,
+  vercelTeamId: process.env.VERCEL_TEAM_ID || undefined,
+  vercelApiUrl: (process.env.VERCEL_API_URL || 'https://api.vercel.com').replace(/\/$/, ''),
 };
 
 export const isProduction = env.nodeEnv === 'production';

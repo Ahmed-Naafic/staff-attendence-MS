@@ -15,13 +15,14 @@
  */
 import { localDate } from '../lib/format';
 
+import { t } from '../i18n/index.js';
 export const UPLOAD_LIMIT_MS = 24 * 60 * 60 * 1000;
 export const UPLOAD_WARNING_MS = 2 * 60 * 60 * 1000;
 
 export const TEXTS = {
-  checkIn: (shift) => ({ title: 'Xasuusin: diiwaangeli imaanshahaaga', body: `Waxaad timid laantaada. Wareegga ${shift.name} wuxuu bilaabmayaa ${shift.start}. Imaanshaha waxaa diiwaangeliya oo keliya markaad adigu gudbiso.` }),
-  checkOut: (shift) => ({ title: 'Xasuusin: diiwaangeli bixitaankaaga', body: `Wareegga ${shift.name} wuxuu dhammaanayaa ${shift.end}. Ha illoobin inaad diiwaangeliso bixitaanka.` }),
-  upload: () => ({ title: 'Dhacdooyin sugaya in la diro', body: 'Ku xir internetka si dhacdooyinkaaga loo diro ka hor xadka 24-ka saac.' }),
+  checkIn: (shift) => ({ title: t('Reminder: record your check-in'), body: t('You have arrived at your branch. The {name} shift starts at {start}. Your check-in is recorded only when you send it yourself.', { name: shift.name, start: shift.start }) }),
+  checkOut: (shift) => ({ title: t('Reminder: record your check-out'), body: t('The {name} shift ends at {end}. Do not forget to record your check-out.', { name: shift.name, end: shift.end }) }),
+  upload: () => ({ title: t('Records waiting to be sent'), body: t('Connect to the internet so your records are sent before the 24-hour limit.') }),
 };
 
 const minutesOf = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));

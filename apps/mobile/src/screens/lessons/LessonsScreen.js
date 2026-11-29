@@ -19,7 +19,8 @@ import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { inBranch } from '../../workspace/workspaces';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
-
+
+import { t } from '../../i18n/index.js';
 const STATE_TONES = { upcoming: 'neutral', open: 'info', closed: 'neutral' };
 
 export default function LessonsScreen({ navigation }) {
@@ -65,11 +66,11 @@ export default function LessonsScreen({ navigation }) {
     return (
       <Screen>
         <Header onWeek={() => navigation.navigate('Timetable')} onClasses={() => navigation.navigate('Teaching')} />
-        <EmptyState icon="school-outline" title="Student attendance is not on" message="Your school has not switched on student attendance yet. Your week and your classes are above." />
+        <EmptyState icon="school-outline" title={t('Student attendance is not on')} message={t('Your school has not switched on student attendance yet. Your week and your classes are above.')} />
       </Screen>
     );
   }
-  if (!data && loading) return <LoadingView label="Loading your lessons…" />;
+  if (!data && loading) return <LoadingView label={t('Loading your lessons…')} />;
   const now = clock();
   return (
     <Screen>
@@ -82,16 +83,16 @@ export default function LessonsScreen({ navigation }) {
         ListHeaderComponent={
           <View style={{ gap: space(3), marginBottom: space(4) }}>
             <Header date={data?.date} onWeek={() => navigation.navigate('Timetable')} onClasses={() => navigation.navigate('Teaching')} />
-            {!data && error ? <Notice title="Lessons could not be loaded" message={userMessage(error)} onRetry={load} /> : null}
-            {offlineCopy ? <Notice tone="warning" icon="wifi" title={online ? 'Showing saved lessons' : 'You’re offline'} message="Marks you take are saved on this phone and uploaded when you’re back online." /> : null}
+            {!data && error ? <Notice title={t('Lessons could not be loaded')} message={userMessage(error)} onRetry={load} /> : null}
+            {offlineCopy ? <Notice tone="warning" icon="wifi" title={online ? t('Showing saved lessons') : t('You’re offline')} message={t('Marks you take are saved on this phone and uploaded when you’re back online.')} /> : null}
             {lessonPendingCount ? (
               <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Sync')}>
-                <Notice tone="info" icon="cloud-upload-outline" message={`${lessonPendingCount} lesson mark${lessonPendingCount === 1 ? '' : 's'} waiting to upload.`} />
+                <Notice tone="info" icon="cloud-upload-outline" message={t('{lessonPendingCount} lesson mark{v2} waiting to upload.', { lessonPendingCount, v2: lessonPendingCount === 1 ? '' : 's' })} />
               </Pressable>
             ) : null}
           </View>
         }
-        ListEmptyComponent={data ? <EmptyState icon="book-outline" title="No lessons today" message="Lessons from your timetable appear here." /> : null}
+        ListEmptyComponent={data ? <EmptyState icon="book-outline" title={t('No lessons today')} message={t('Lessons from your timetable appear here.')} /> : null}
         renderItem={({ item }) => {
           const state = lessonState(item, now);
           return (
@@ -100,9 +101,9 @@ export default function LessonsScreen({ navigation }) {
                 <Card style={pressed ? { opacity: 0.85 } : null}>
                   <View style={styles.row}>
                     <AppText variant="label" color={colors.fgSecondary}>
-                      {item.start}–{item.end} · Period {item.period}
+                     {t('{start}–{end} · Period {period}', { start: item.start, end: item.end, period: item.period })}
                     </AppText>
-                    <Badge label={item.session && state !== 'upcoming' ? 'Taken' : STATE_LABELS[state]} tone={item.session ? 'success' : STATE_TONES[state]} />
+                    <Badge label={item.session && state !== 'upcoming' ? t('Taken') : STATE_LABELS[state]} tone={item.session ? 'success' : STATE_TONES[state]} />
                   </View>
                   <AppText variant="cardTitle" style={{ marginTop: space(1) }}>
                     {item.subject.name} · {item.section.displayName}
@@ -141,11 +142,11 @@ function Header({ date, onWeek, onClasses }) {
     <View style={{ paddingTop: space(4) }}>
       <View style={styles.row}>
         <AppText variant="title" accessibilityRole="header">
-          My lessons
+         {t('My lessons')}
         </AppText>
         <View style={styles.links}>
-          {onClasses ? <HeaderLink testID="open-teaching" icon="people-outline" label="My classes" onPress={onClasses} /> : null}
-          {onWeek ? <HeaderLink testID="open-timetable" icon="calendar-outline" label="My week" onPress={onWeek} /> : null}
+          {onClasses ? <HeaderLink testID="open-teaching" icon="people-outline" label={t('My classes')} onPress={onClasses} /> : null}
+          {onWeek ? <HeaderLink testID="open-timetable" icon="calendar-outline" label={t('My week')} onPress={onWeek} /> : null}
         </View>
       </View>
       {date ? (

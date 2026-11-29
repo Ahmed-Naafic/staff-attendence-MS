@@ -1,7 +1,8 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '../../lib/cn.js';
 import { Select } from './Select.jsx';
-
+
+import { t } from '../../i18n/index.js';
 // Page list with ellipses: 1 … 4 5 6 … 20
 function pageItems(page, pageCount) {
   if (pageCount <= 7) return Array.from({ length: pageCount }, (_, i) => i + 1);
@@ -45,19 +46,19 @@ export function Pagination({
       )}
     >
       <p className="text-small text-fg-muted">
-        Showing {from} to {to} of {total} {itemLabel}
+       {t('Showing {from} to {to} of {total} {itemLabel}', { from, to, total, itemLabel })}
       </p>
-      <nav aria-label="Pagination">
+      <nav aria-label={t('Pagination')}>
         <ul className="flex items-center gap-1.5">
           <li>
             <button
               type="button"
               onClick={() => onPageChange(page - 1)}
               disabled={page <= 1}
-              aria-label="Previous page"
+              aria-label={t('Previous page')}
               className={cn(pageButton, 'border-border bg-surface text-fg hover:bg-muted')}
             >
-              <ChevronLeft aria-hidden="true" className="size-4" />
+              <ChevronLeft aria-hidden="true" className="size-4 rtl:-scale-x-100" />
             </button>
           </li>
           {pageItems(page, pageCount).map((item) =>
@@ -71,7 +72,7 @@ export function Pagination({
                   type="button"
                   onClick={() => onPageChange(item)}
                   aria-current={item === page ? 'page' : undefined}
-                  aria-label={`Page ${item}`}
+                  aria-label={t('Page {item}', { item })}
                   className={cn(
                     pageButton,
                     item === page
@@ -89,10 +90,10 @@ export function Pagination({
               type="button"
               onClick={() => onPageChange(page + 1)}
               disabled={page >= pageCount}
-              aria-label="Next page"
+              aria-label={t('Next page')}
               className={cn(pageButton, 'border-border bg-surface text-fg hover:bg-muted')}
             >
-              <ChevronRight aria-hidden="true" className="size-4" />
+              <ChevronRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
             </button>
           </li>
         </ul>
@@ -100,10 +101,10 @@ export function Pagination({
       {pageSizeOptions && onPageSizeChange && (
         <div className="flex items-center gap-2">
           <span aria-hidden="true" className="text-small whitespace-nowrap text-fg-muted">
-            Rows per page
+           {t('Rows per page')}
           </span>
           <Select
-            label="Rows per page"
+            label={t('Rows per page')}
             hideLabel
             size="sm"
             options={pageSizeOptions.map((size) => ({ value: String(size), label: String(size) }))}

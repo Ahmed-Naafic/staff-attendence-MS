@@ -4,6 +4,7 @@ import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { registerSchool, suggestSchoolCode, updateSchool } from '../data/schoolActions.js';
 import { cleanSchoolValues, validateSchool } from '../utils/schoolValidation.js';
 
+import { t } from '../../../i18n/index.js';
 const CREATE_FIELDS = ['name', 'code', 'phone', 'email', 'address', 'city', 'website', 'description'];
 const EDIT_FIELDS = ['name', 'phone', 'email', 'address', 'city', 'website', 'description'];
 const EMPTY = { name: '', code: '', phone: '', email: '', address: '', city: '', website: '', description: '' };
@@ -96,9 +97,9 @@ export function SchoolFormModal({ mode, school, open, onClose, onSaved, cities =
         setErrors(error.details);
         focusFirst(error.details);
       } else if (error.status === 404) {
-        setFormError('This school no longer exists.');
+        setFormError(t('This school no longer exists.'));
       } else {
-        setFormError(error.status === 0 ? error.message : 'The school could not be saved. Try again.');
+        setFormError(error.status === 0 ? error.message : t('The school could not be saved. Try again.'));
       }
     }
   }
@@ -116,44 +117,44 @@ export function SchoolFormModal({ mode, school, open, onClose, onSaved, cities =
       open={open}
       onClose={onClose}
       size="lg"
-      title={isCreate ? 'Register New School' : 'Edit School'}
-      description={isCreate ? 'The school is active as soon as it is registered.' : `School code ${school?.code ?? ''} cannot be changed.`}
+      title={isCreate ? t('Register New School') : t('Edit School')}
+      description={isCreate ? t('The school is active as soon as it is registered.') : t('School code {v1} cannot be changed.', { v1: school?.code ?? '' })}
       loading={saving}
-      loadingLabel={isCreate ? 'Registering…' : 'Saving…'}
+      loadingLabel={isCreate ? t('Registering…') : t('Saving…')}
       error={formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={saving}>
-            {isCreate ? 'Register School' : 'Save Changes'}
+            {isCreate ? t('Register School') : t('Save Changes')}
           </Button>
         </>
       }
     >
       <form id={formId} onSubmit={submit} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Input label="School name" required autoComplete="off" {...field('name', { onBlur: suggest })} fieldClassName={isCreate ? undefined : 'sm:col-span-2'} />
+        <Input label={t('School name')} required autoComplete="off" {...field('name', { onBlur: suggest })} fieldClassName={isCreate ? undefined : 'sm:col-span-2'} />
         {isCreate && (
           <Input
-            label="School code"
+            label={t('School code')}
             required
             autoComplete="off"
-            hint="Suggested from the name; you can change it. It cannot be changed later."
+            hint={t('Suggested from the name; you can change it. It cannot be changed later.')}
             {...field('code')}
           />
         )}
-        <Input label="Phone" type="tel" required autoComplete="off" placeholder="+252 61 2345678" {...field('phone')} />
-        <Input label="Email" type="email" autoComplete="off" {...field('email')} />
-        <Input label="Address" required autoComplete="off" {...field('address')} fieldClassName="sm:col-span-2" />
-        <Input label="City" required autoComplete="off" list={citiesId} {...field('city')} />
+        <Input label={t('Phone')} type="tel" required autoComplete="off" placeholder="+252 61 2345678" {...field('phone')} />
+        <Input label={t('Email')} type="email" autoComplete="off" {...field('email')} />
+        <Input label={t('Address')} required autoComplete="off" {...field('address')} fieldClassName="sm:col-span-2" />
+        <Input label={t('City')} required autoComplete="off" list={citiesId} {...field('city')} />
         <datalist id={citiesId}>
           {cities.map((city) => (
             <option key={city} value={city} />
           ))}
         </datalist>
-        <Input label="Website" type="url" autoComplete="off" placeholder="https://" {...field('website')} />
-        <Textarea label="Description" rows={3} {...field('description')} fieldClassName="sm:col-span-2" />
+        <Input label={t('Website')} type="url" autoComplete="off" placeholder={t('https://')} {...field('website')} />
+        <Textarea label={t('Description')} rows={3} {...field('description')} fieldClassName="sm:col-span-2" />
       </form>
     </Modal>
   );

@@ -5,7 +5,8 @@ import { useApiData } from '../../../hooks/useApiData.js';
 import { useSession } from '../../auth';
 import { loadFeeStatus } from '../data/feeApi.js';
 import { money } from '../utils/feeFormat.js';
-
+
+import { t } from '../../../i18n/index.js';
 /** The account's role for the fee API: OWNER, MANAGER or ACCOUNTANT. */
 export function useFeeRole() {
   const { user } = useSession();
@@ -25,12 +26,12 @@ export function FeePage({ title, description, primaryAction, secondaryActions, c
     <PageContainer>
       <PageHeader title={title} description={description} primaryAction={on ? primaryAction?.(status.data) : undefined} secondaryActions={on ? secondaryActions?.(status.data) : undefined} />
       {status.status === 'error' && !status.data ? (
-        <ErrorState title="Fee Management could not be loaded" description="Check your connection and try again." onRetry={status.retry} />
+        <ErrorState title={t('Fee Management could not be loaded')} description={t('Check your connection and try again.')} onRetry={status.retry} />
       ) : !status.data ? (
-        <LoadingState label="Loading fees…" />
+        <LoadingState label={t('Loading fees…')} />
       ) : !on ? (
         <Card className="p-2">
-          <EmptyState icon={Wallet} title="Fee Management is not switched on for your school" description="Monthly fees, payments and receipts, invoices, discounts, fee clearance, cash closing and fee reports become available once EduTrack support switches Fee Management on for your school." />
+          <EmptyState icon={Wallet} title={t('Fee Management is not switched on for your school')} description={t('Monthly fees, payments and receipts, invoices, discounts, fee clearance, cash closing and fee reports become available once EduTrack support switches Fee Management on for your school.')} />
         </Card>
       ) : (
         children(status.data, status.retry)
@@ -76,19 +77,19 @@ export function FeeFilters({ status, value, onChange, show = ['academicYear', 'b
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
       {show.includes('academicYear') && (
-        <Select label="Academic year" size="sm" value={value.academicYear ?? ''} onChange={(e) => set('academicYear', e.target.value)} options={[{ value: '', label: 'Current year' }, ...status.academicYears.map((y) => ({ value: y.id, label: `${y.name}${y.status === 'current' ? ' (current)' : ''}` }))]} />
+        <Select label={t('Academic year')} size="sm" value={value.academicYear ?? ''} onChange={(e) => set('academicYear', e.target.value)} options={[{ value: '', label: t('Current year') }, ...status.academicYears.map((y) => ({ value: y.id, label: `${y.name}${y.status === 'current' ? ' (current)' : ''}` }))]} />
       )}
       {show.includes('branch') && status.role === 'OWNER' && status.branches.length > 1 && (
-        <Select label="Branch" size="sm" value={value.branch ?? ''} onChange={(e) => set('branch', e.target.value)} options={[{ value: '', label: 'All branches' }, ...status.branches.map((b) => ({ value: b.id, label: b.name }))]} />
+        <Select label={t('Branch')} size="sm" value={value.branch ?? ''} onChange={(e) => set('branch', e.target.value)} options={[{ value: '', label: t('All branches') }, ...status.branches.map((b) => ({ value: b.id, label: b.name }))]} />
       )}
-      {show.includes('class') && <Select label="Class" size="sm" value={value.class ?? ''} onChange={(e) => set('class', e.target.value)} options={[{ value: '', label: 'All classes' }, ...status.classes.map((c) => ({ value: c.id, label: c.name }))]} />}
+      {show.includes('class') && <Select label={t('Class')} size="sm" value={value.class ?? ''} onChange={(e) => set('class', e.target.value)} options={[{ value: '', label: t('All classes') }, ...status.classes.map((c) => ({ value: c.id, label: c.name }))]} />}
       {show.includes('section') && (
-        <Select label="Section" size="sm" value={value.section ?? ''} onChange={(e) => set('section', e.target.value)} options={[{ value: '', label: 'All sections' }, ...sections.map((s) => ({ value: s.id, label: `${status.classes.find((c) => c.id === s.classId)?.name ?? ''}${s.name}` }))]} />
+        <Select label={t('Section')} size="sm" value={value.section ?? ''} onChange={(e) => set('section', e.target.value)} options={[{ value: '', label: t('All sections') }, ...sections.map((s) => ({ value: s.id, label: `${status.classes.find((c) => c.id === s.classId)?.name ?? ''}${s.name}` }))]} />
       )}
       {show.includes('dates') && (
         <>
-          <Input label="From" type="date" size="sm" value={value.from ?? ''} onChange={(e) => set('from', e.target.value)} />
-          <Input label="To" type="date" size="sm" value={value.to ?? ''} onChange={(e) => set('to', e.target.value)} />
+          <Input label={t('From')} type="date" size="sm" value={value.from ?? ''} onChange={(e) => set('from', e.target.value)} />
+          <Input label={t('To')} type="date" size="sm" value={value.to ?? ''} onChange={(e) => set('to', e.target.value)} />
         </>
       )}
       {children}
@@ -125,7 +126,7 @@ export function Facts({ items, className = '' }) {
       {items.filter(Boolean).map(([k, v]) => (
         <div key={k} className="flex justify-between gap-3 border-b border-border-subtle py-1.5">
           <dt className="text-fg-muted">{k}</dt>
-          <dd className="text-right font-medium text-fg">{v}</dd>
+          <dd className="text-end font-medium text-fg">{v}</dd>
         </div>
       ))}
     </dl>

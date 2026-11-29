@@ -11,7 +11,8 @@ import { AppText, Badge, Button, LoadingView, Notice, Screen, ScreenHeader } fro
 import { attendanceChanges, attendanceCount, EXAM_STATUS_LABELS, EXAM_STATUS_TONES, EXAM_STATUSES, restPresent } from '../../exams/examRules';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space, TOUCH } from '../../theme/tokens';
-
+
+import { t } from '../../i18n/index.js';
 export default function ExamRoomScreen({ navigation, route }) {
   const { api } = useSession();
   const { colors } = useTheme();
@@ -33,7 +34,7 @@ export default function ExamRoomScreen({ navigation, route }) {
     load().catch(() => {});
   }, [load]);
 
-  if (!room) return message ? <Screen><ScreenHeader title="Examination room" onBack={() => navigation.goBack()} /><View style={{ padding: space(5) }}><Notice title="This room could not be loaded" message={message.text} onRetry={load} /></View></Screen> : <LoadingView label="Loading the room…" />;
+  if (!room) return message ? <Screen><ScreenHeader title={t('Examination room')} onBack={() => navigation.goBack()} /><View style={{ padding: space(5) }}><Notice title={t('This room could not be loaded')} message={message.text} onRetry={load} /></View></Screen> : <LoadingView label={t('Loading the room…')} />;
   const changes = attendanceChanges(room.seats, draft);
   async function save() {
     setSaving(true);
@@ -41,7 +42,7 @@ export default function ExamRoomScreen({ navigation, route }) {
     try {
       setRoom(await putExamAttendance(api, { session: sessionId, room: roomId, marks: changes }));
       setDraft({});
-      setMessage({ tone: 'success', text: 'Attendance saved.' });
+      setMessage({ tone: 'success', text: t('Attendance saved.') });
     } catch (e) {
       setMessage({ tone: 'error', text: userMessage(e) });
     } finally {
@@ -59,11 +60,11 @@ export default function ExamRoomScreen({ navigation, route }) {
         ItemSeparatorComponent={() => <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: colors.border }} />}
         ListHeaderComponent={
           <View style={{ gap: space(3), marginBottom: space(3) }}>
-            {!room.canMark ? <Notice tone="info" message={`Attendance is taken on the day of the paper (${room.session.date}). Your Manager corrects it afterwards.`} /> : null}
+            {!room.canMark ? <Notice tone="info" message={t('Attendance is taken on the day of the paper ({date}). Your Manager corrects it afterwards.', { date: room.session.date })} /> : null}
             {message ? <Notice tone={message.tone} message={message.text} /> : null}
             <View style={styles.row}>
               <AppText variant="small" color={colors.fgSecondary}>{attendanceCount(room.seats, draft)}</AppText>
-              {room.canMark ? <Button title="Rest present" variant="ghost" onPress={() => setDraft((d) => restPresent(room.seats, d))} /> : null}
+              {room.canMark ? <Button title={t('Rest present')} variant="ghost" onPress={() => setDraft((d) => restPresent(room.seats, d))} /> : null}
             </View>
           </View>
         }
@@ -76,10 +77,10 @@ export default function ExamRoomScreen({ navigation, route }) {
                   <AppText variant="cardTitle">{item.seatNumber}. {item.student.name}</AppText>
                   <AppText variant="caption" color={colors.fgMuted}>{item.section.name} · {item.subject}</AppText>
                 </View>
-                {!room.canMark ? <Badge label={EXAM_STATUS_LABELS[shown] ?? 'Not taken'} tone={EXAM_STATUS_TONES[shown] ?? 'neutral'} /> : null}
+                {!room.canMark ? <Badge label={EXAM_STATUS_LABELS[shown] ?? t('Not taken')} tone={EXAM_STATUS_TONES[shown] ?? 'neutral'} /> : null}
               </View>
               {room.canMark ? (
-                <View style={[styles.row, { marginTop: space(2), gap: space(1) }]} accessibilityRole="radiogroup" accessibilityLabel={`Attendance of ${item.student.name}`}>
+                <View style={[styles.row, { marginTop: space(2), gap: space(1) }]} accessibilityRole="radiogroup" accessibilityLabel={t('Attendance of {name}', { name: item.student.name })}>
                   {EXAM_STATUSES.map((status) => {
                     const on = shown === status;
                     const tone = EXAM_STATUS_TONES[status];
@@ -102,7 +103,7 @@ export default function ExamRoomScreen({ navigation, route }) {
             </View>
           );
         }}
-        ListFooterComponent={room.canMark ? <Button testID="save-exam-room" title={changes.length ? `Save ${changes.length}` : 'Save attendance'} icon="checkmark" onPress={save} loading={saving} disabled={!changes.length} style={{ marginTop: space(5) }} /> : null}
+        ListFooterComponent={room.canMark ? <Button testID="save-exam-room" title={changes.length ? t('Save {length}', { length: changes.length }) : t('Save attendance')} icon="checkmark" onPress={save} loading={saving} disabled={!changes.length} style={{ marginTop: space(5) }} /> : null}
       />
     </Screen>
   );

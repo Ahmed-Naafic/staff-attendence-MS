@@ -1,0 +1,251 @@
+# English	Somali	Arabic — batch 08: classes, dashboards, data backup.
+Unique in your school.	Waa mid gaar ah dugsigaaga.	فريد في مدرستك.
+Order	Kala horreyn	الترتيب
+1 = first class.	1 = fasalka koowaad.	1 = الصف الأول.
+Add Section to {className}	Ku dar Qayb {className}	إضافة شعبة إلى {className}
+A section belongs to one academic year and one branch. Next year’s sections are created anew; this year’s stay as they are.	Qaybi waxay ka tirsan tahay hal sanad dugsiyeed iyo hal laan. Qaybaha sanadka soo socda waa la sameeyaa mar cusub; kuwa sanadkan sidooda ayay ahaanayaan.	تنتمي الشعبة إلى عام دراسي واحد وفرع واحد. تُنشأ شعب العام القادم من جديد؛ وتبقى شعب هذا العام كما هي.
+{v1} · {v2} ({v3}). The class, year and branch cannot be changed.	{v1} · {v2} ({v3}). Fasalka, sanadka iyo laanta lama beddeli karo.	{v1} · {v2} ({v3}). لا يمكن تغيير الصف والعام والفرع.
+Add Section	Ku dar Qayb	إضافة شعبة
+Choose a year	Dooro sanad	اختر عامًا
+No planned or current year	Sanad la qorsheeyay ama socda ma jiro	لا يوجد عام مخطط أو حالي
+Closed years cannot get new sections.	Sannadaha la xiray ma heli karaan qaybo cusub.	لا يمكن إضافة شعب جديدة إلى الأعوام المغلقة.
+Section name	Magaca qaybta	اسم الشعبة
+Shown as {preview}.	Waxaa loo muujiyaa {preview}.	يُعرض كـ {preview}.
+Unique in this class, year and branch.	Waa mid gaar ah fasalkan, sanadkan iyo laantan.	فريد في هذا الصف والعام والفرع.
+Capacity	Awoodda	السعة
+Room	Qol	القاعة
+Room 12	Qolka 12	القاعة 12
+Sections can be added to it again.	Qaybo ayaa mar kale lagu dari karaa.	يمكن إضافة شعب إليه مرة أخرى.
+No new sections can be added to it. Its sections and history are kept. A class with active sections in a planned or current year must have those sections deactivated first.	Qaybo cusub laguma dari karo. Qaybihiisa iyo taariikhdiisa waa la hayaa. Fasal leh qaybo firfircoon oo sanad la qorsheeyay ama socda ah, waa in marka hore qaybahaas laga saaraa hawlgalka.	لا يمكن إضافة شعب جديدة إليه. تُحفظ شعبه وسجله. يجب أولًا إلغاء تفعيل الشعب النشطة للصف في عام مخطط أو حالي.
+The section can be chosen again.	Qaybta mar kale ayaa la dooran karaa.	يمكن اختيار الشعبة مرة أخرى.
+The section is kept with its history but can no longer be chosen.	Qaybta waxaa la hayaa iyadoo leh taariikhdeeda laakiin hadda lama dooran karo.	تُحفظ الشعبة مع سجلها لكن لا يمكن اختيارها بعد الآن.
+Deactivating…	Hawlgalka waa laga saarayaa…	جارٍ إلغاء التفعيل…
+Reactivate	Dib u hawlgeli	إعادة التفعيل
+Deactivate	Ka saar hawlgalka	إلغاء التفعيل
+will become	wuxuu noqonayaa	سيصبح
+active	firfircoon	نشطًا
+inactive	aan firfircoonayn	غير نشط
+Your school is suspended.	Dugsigaaga waa la hakiyay.	مدرستك موقوفة.
+Plan an academic year first: sections belong to a planned or current year.	Marka hore qorshee sanad dugsiyeed: qaybuhu waxay ka tirsan yihiin sanad la qorsheeyay ama socda.	خطّط لعام دراسي أولًا: تنتمي الشعب إلى عام مخطط أو حالي.
+Class not found	Fasalka lama helin	لم يُعثر على الصف
+The class could not be loaded	Fasalka lama soo rari karin	تعذّر تحميل الصف
+This class does not exist or is not part of your school.	Fasalkani ma jiro ama kama mid aha dugsigaaga.	هذا الصف غير موجود أو ليس جزءًا من مدرستك.
+Order {sequence}{v2}. {v3}	Kala horreynta {sequence}{v2}. {v3}	الترتيب {sequence}{v2}. {v3}
+{name} is inactive	{name} ma firfircoona	{name} غير نشط
+Its sections and history are kept, but no sections can be added or reactivated until the class is reactivated.	Qaybihiisa iyo taariikhdiisa waa la hayaa, laakiin qaybo lama dari karo lamana hawlgelin karo ilaa fasalka dib loo hawlgeliyo.	تُحفظ شعبه وسجله، لكن لا يمكن إضافة شعب أو إعادة تفعيلها حتى يُعاد تفعيل الصف.
+Its sections are kept as they were and cannot be changed. Choose a planned or current year to manage sections.	Qaybihiisa sidoodii ayaa loo hayaa lamana beddeli karo. Dooro sanad la qorsheeyay ama socda si aad u maareyso qaybaha.	تُحفظ شعبه كما كانت ولا يمكن تغييرها. اختر عامًا مخططًا أو حاليًا لإدارة الشعب.
+Section filters	Shaandhooyinka qaybaha	مرشحات الشعب
+Loading sections	Qaybaha ayaa la soo rarayaa	جارٍ تحميل الشعب
+Sections	Qaybaha	الشعب
+Sections of {name}{v2}	Qaybaha {name}{v2}	شعب {name}{v2}
+No sections in {name}	Qayb kuma jirto {name}	لا توجد شعب في {name}
+Add {name}’s sections for {name2}, e.g. A, B and C.	Ku dar qaybaha {name} ee {name2}, tusaale A, B iyo C.	أضف شعب {name} لعام {name2}، مثل A وB وC.
+Sections belong to an academic year.	Qaybuhu waxay ka tirsan yihiin sanad dugsiyeed.	تنتمي الشعب إلى عام دراسي.
+View {displayName}	Eeg {displayName}	عرض {displayName}
+Edit {displayName}	Wax ka beddel {displayName}	تعديل {displayName}
+· {capacity} places	· {capacity} boos	· {capacity} مقعدًا
+· {inactiveSections} inactive	· {inactiveSections} aan firfircoonayn	· {inactiveSections} غير نشطة
+Your school’s classes are created once and used every academic year. Sections belong to one academic year and one branch.	Fasallada dugsigaaga hal mar ayaa la sameeyaa waxaana la isticmaalaa sanad dugsiyeed kasta. Qaybuhu waxay ka tirsan yihiin hal sanad dugsiyeed iyo hal laan.	تُنشأ صفوف مدرستك مرة واحدة وتُستخدم كل عام دراسي. تنتمي الشعب إلى عام دراسي واحد وفرع واحد.
+Your school’s classes, with the sections of your branch. Classes are managed by your School Owner; you manage your branch’s sections.	Fasallada dugsigaaga, iyo qaybaha laantaada. Fasallada waxaa maareeya milkiilaha dugsigaaga; adiga ayaa maareeya qaybaha laantaada.	صفوف مدرستك مع شعب فرعك. يدير مالك مدرستك الصفوف؛ وتدير أنت شعب فرعك.
+You can view classes and sections but not change them until the school is reactivated.	Waad arki kartaa fasallada iyo qaybaha laakiin ma beddeli kartid ilaa dugsiga dib loo hawlgeliyo.	يمكنك عرض الصفوف والشعب دون تغييرها حتى إعادة تفعيل المدرسة.
+Class filters	Shaandhooyinka fasallada	مرشحات الصفوف
+Search classes	Raadi fasallada	البحث في الصفوف
+Class name…	Magaca fasalka…	اسم الصف…
+Sections in {name} {scopeText}.	Qaybaha {name} {scopeText}.	الشعب في {name} {scopeText}.
+ This year is closed: its sections are kept as they are.	 Sanadkan waa la xiray: qaybihiisa sidooda ayaa loo hayaa.	 هذا العام مغلق: تُحفظ شعبه كما هي.
+Plan one under Academic Years to add sections.	Mid ku qorshee Sannadaha Dugsiga si aad qaybo ugu darto.	خطّط لعام في الأعوام الدراسية لإضافة الشعب.
+Classes could not be loaded	Fasallada lama soo rari karin	تعذّر تحميل الصفوف
+Loading classes	Fasallada ayaa la soo rarayaa	جارٍ تحميل الصفوف
+No classes found	Fasal lama helin	لم يُعثر على صفوف
+No classes match your search and filter.	Fasallo ku habboon raadintaada iyo shaandhada ma jiraan.	لا توجد صفوف تطابق بحثك ومرشحك.
+Add your school’s classes once, e.g. Grade 1 to Grade 8, in their order.	Hal mar ku dar fasallada dugsigaaga, tusaale Fasalka 1 ilaa Fasalka 8, siday u kala horreeyaan.	أضف صفوف مدرستك مرة واحدة، مثل الصف الأول حتى الثامن، بترتيبها.
+Your School Owner has not added any classes yet.	Milkiilaha dugsigaagu weli ma darin wax fasallo ah.	لم يضف مالك مدرستك أي صفوف بعد.
+Class name is required, e.g. Grade 7.	Magaca fasalku waa qasab, tusaale Fasalka 7.	اسم الصف مطلوب، مثل الصف السابع.
+Class name must be at most {CLASS_NAME_MAX} characters.	Magaca fasalku waa inuu noqdaa ugu badnaan {CLASS_NAME_MAX} xaraf.	يجب ألا يتجاوز اسم الصف {CLASS_NAME_MAX} حرفًا.
+Description must be at most {DESCRIPTION_MAX} characters.	Sharraxaaddu waa inay noqotaa ugu badnaan {DESCRIPTION_MAX} xaraf.	يجب ألا يتجاوز الوصف {DESCRIPTION_MAX} حرفًا.
+Order is required: 1 for the first class, 2 for the next, and so on.	Kala horreyntu waa qasab: 1 fasalka koowaad, 2 kan xiga, iwm.	الترتيب مطلوب: 1 للصف الأول، و2 للذي يليه، وهكذا.
+Order must be a whole number from 1 to {SEQUENCE_MAX}.	Kala horreyntu waa inay noqotaa tiro dhan oo u dhaxaysa 1 ilaa {SEQUENCE_MAX}.	يجب أن يكون الترتيب عددًا صحيحًا من 1 إلى {SEQUENCE_MAX}.
+Choose a class.	Dooro fasal.	اختر صفًا.
+Choose an academic year.	Dooro sanad dugsiyeed.	اختر عامًا دراسيًا.
+Section name is required, e.g. A.	Magaca qaybtu waa qasab, tusaale A.	اسم الشعبة مطلوب، مثل A.
+Section name must be at most {SECTION_NAME_MAX} characters.	Magaca qaybtu waa inuu noqdaa ugu badnaan {SECTION_NAME_MAX} xaraf.	يجب ألا يتجاوز اسم الشعبة {SECTION_NAME_MAX} حرفًا.
+Capacity must be a whole number from 1 to {CAPACITY_MAX}, or empty.	Awooddu waa inay noqotaa tiro dhan oo u dhaxaysa 1 ilaa {CAPACITY_MAX}, ama bannaan.	يجب أن تكون السعة عددًا صحيحًا من 1 إلى {CAPACITY_MAX}، أو فارغة.
+Room must be at most {ROOM_MAX} characters.	Qolku waa inuu noqdaa ugu badnaan {ROOM_MAX} xaraf.	يجب ألا تتجاوز القاعة {ROOM_MAX} حرفًا.
+Schools Growth	Kobaca Dugsiyada	نمو المدارس
+Total schools:	Wadarta dugsiyada:	إجمالي المدارس:
+Total schools at the end of each month, {formatMonthYear} to {formatMonthYear2}	Wadarta dugsiyada dhammaadka bil kasta, {formatMonthYear} ilaa {formatMonthYear2}	إجمالي المدارس في نهاية كل شهر، من {formatMonthYear} إلى {formatMonthYear2}
+No schools yet	Weli dugsi ma jiro	لا توجد مدارس بعد
+Growth appears once schools join the platform.	Kobacu wuxuu muuqdaa marka dugsiyadu ku biiraan madalka.	يظهر النمو عند انضمام المدارس إلى المنصة.
+School Status Distribution	Qaybinta Xaaladda Dugsiyada	توزيع حالات المدارس
+Total schools	Wadarta dugsiyada	إجمالي المدارس
+School status, {total} schools in total	Xaaladda dugsiyada, wadar {total} dugsi	حالة المدارس، {total} مدرسة إجمالًا
+of schools	dugsiyada	من المدارس
+View details	Eeg faahfaahinta	عرض التفاصيل
+Status breakdown appears once schools join.	Kala-saarka xaaladdu wuxuu muuqdaa marka dugsiyadu ku biiraan.	يظهر توزيع الحالات عند انضمام المدارس.
+New Schools	Dugsiyo Cusub	مدارس جديدة
+Last 6 months	6-dii bilood ee u dambeeyay	آخر 6 أشهر
+New schools per month, {formatMonthYear} to {formatMonthYear2}	Dugsiyo cusub bil kasta, {formatMonthYear} ilaa {formatMonthYear2}	المدارس الجديدة شهريًا، من {formatMonthYear} إلى {formatMonthYear2}
+No new schools	Dugsi cusub ma jiro	لا توجد مدارس جديدة
+No schools registered in the last 6 months.	Dugsi lama diiwaangelin 6-dii bilood ee u dambeeyay.	لم تُسجَّل مدارس في آخر 6 أشهر.
+Key figures	Tirooyinka muhiimka ah	الأرقام الرئيسية
+Loading dashboard	Shaxda ayaa la soo rarayaa	جارٍ تحميل اللوحة
+School registered	Dugsiga waa la diiwaangeliyay	تم تسجيل المدرسة
+School reactivated	Dugsiga dib ayaa loo hawlgeliyay	أُعيد تفعيل المدرسة
+Owner account created	Akoonka milkiilaha waa la sameeyay	تم إنشاء حساب المالك
+Owner details updated	Faahfaahinta milkiilaha waa la cusboonaysiiyay	تم تحديث بيانات المالك
+Owner suspended	Milkiilaha waa la hakiyay	أُوقف المالك
+Owner reactivated	Milkiilaha dib ayaa loo hawlgeliyay	أُعيد تفعيل المالك
+School suspended	Dugsiga waa la hakiyay	أُوقفت المدرسة
+School profile updated	Muuqaalka dugsiga waa la cusboonaysiiyay	تم تحديث ملف المدرسة
+Platform name changed	Magaca madalka waa la beddelay	تم تغيير اسم المنصة
+General settings changed	Dejinta guud waa la beddelay	تم تغيير الإعدادات العامة
+Recent Platform Activity	Hawlaha Madalka ee Dhowaan	نشاط المنصة الأخير
+No activity yet	Weli hawl ma jirto	لا يوجد نشاط بعد
+Platform actions will appear here.	Ficillada madalka halkan ayay ka muuqan doonaan.	ستظهر إجراءات المنصة هنا.
+Register New School	Diiwaangeli Dugsi Cusub	تسجيل مدرسة جديدة
+Manage School Owners	Maaree Milkiilayaasha Dugsiyada	إدارة مالكي المدارس
+View Platform Reports	Eeg Warbixinnada Madalka	عرض تقارير المنصة
+Quick Actions	Ficillo Degdeg ah	إجراءات سريعة
+Schools by Location	Dugsiyada Goob Kasta	المدارس حسب الموقع
+No locations yet	Weli goob ma jirto	لا توجد مواقع بعد
+Locations appear once schools join.	Goobaha waxay muuqdaan marka dugsiyadu ku biiraan.	تظهر المواقع عند انضمام المدارس.
+school	dugsi	مدرسة
+schools	dugsiyo	مدارس
+Recent Schools	Dugsiyada Dhowaan	المدارس الحديثة
+Recent schools	Dugsiyada dhowaan	المدارس الحديثة
+Recently registered schools	Dugsiyada dhowaan la diiwaangeliyay	المدارس المسجّلة حديثًا
+School name	Magaca dugsiga	اسم المدرسة
+Owner	Milkiile	المالك
+Registered	La diiwaangeliyay	تاريخ التسجيل
+Newly registered schools will appear here.	Dugsiyada cusub ee la diiwaangeliyo halkan ayay ka muuqan doonaan.	ستظهر هنا المدارس المسجّلة حديثًا.
+No owner linked	Milkiile lalama xiriirin	لا يوجد مالك مرتبط
+Fee Collection{v1}	Ururinta Lacagaha{v1}	تحصيل الرسوم{v1}
+No fees charged yet	Weli lacag lama dalacin	لم تُفرض رسوم بعد
+The branch’s fees appear here once they are generated.	Lacagaha laantu halkan ayay ka muuqdaan marka la sameeyo.	تظهر رسوم الفرع هنا بعد إنشائها.
+Collected	La ururiyay	المحصّل
+Attendance Today	Imaanshaha Maanta	حضور اليوم
+Attendance is taken on school days.	Imaanshaha waxaa la qaadaa maalmaha dugsiga.	يُسجَّل الحضور في أيام الدراسة.
+No attendance taken yet	Weli imaansho lama qaadin	لم يُسجَّل حضور بعد
+{sections} section{v2} have school today.	{sections} qayb{v2} ayaa maanta dugsi leh.	{sections} شعبة{v2} لديها دراسة اليوم.
+Overall	Guud ahaan	الإجمالي
+{sectionsTaken} of {sections} sections taken	{sectionsTaken} ka mid ah {sections} qaybood ayaa la qaaday	{sectionsTaken} من {sections} شعب مسجّلة
+ · {excused} excused	 · {excused} fasax	 · {excused} بعذر
+ · {sessionsMissing} sessions missing	 · {sessionsMissing} fadhi ayaa maqan	 · {sessionsMissing} جلسات ناقصة
+Recent Payments	Lacag-bixinnadii Dhowaan	المدفوعات الأخيرة
+No payments yet	Weli lacag-bixin ma jirto	لا توجد مدفوعات بعد
+Payments recorded in the branch appear here.	Lacag-bixinnada laanta lagu diiwaangeliyo halkan ayay ka muuqdaan.	تظهر هنا المدفوعات المسجّلة في الفرع.
+Amount	Qadarka	المبلغ
+Today’s Activities	Hawlaha Maanta	أنشطة اليوم
+Nothing scheduled today	Maanta waxba lama qorsheyn	لا شيء مجدول اليوم
+The day’s bell times and examination sessions appear here.	Waqtiyada gambaleelka iyo fadhiyada imtixaanka maalintu halkan ayay ka muuqdaan.	تظهر هنا أوقات أجراس اليوم وجلسات الامتحانات.
+Not closed	Lama xirin	غير مُقفل
+Nothing to close	Wax la xiro ma jiro	لا شيء لإقفاله
+Daily Summary	Soo Koobidda Maalinlaha ah	الملخص اليومي
+Cash received today	Lacagta caddaanka ah ee maanta la helay	النقد المستلم اليوم
+Students covered	Ardayda la daboolay	الطلاب المشمولون
+open	furan	مفتوح
+{name} is not switched on	{name} ma shidna	{name} غير مفعّل
+Your school does not use {name} yet. Contact EduTrack support to switch it on.	Dugsigaagu weli ma isticmaalo {name}. La xiriir taageerada EduTrack si loo shido.	لا تستخدم مدرستك {name} بعد. تواصل مع دعم EduTrack لتفعيله.
+All Branches	Dhammaan Laamaha	كل الفروع
+Current year	Sanadka hadda	العام الحالي
+From date	Taariikhda laga bilaabo	من تاريخ
+To date	Taariikhda ilaa	إلى تاريخ
+Clear dates	Nadiifi taariikhaha	مسح التواريخ
+vs last year	marka la barbardhigo sanadkii hore	مقارنة بالعام الماضي
+Expected Fees	Lacagaha la Filayo	الرسوم المتوقعة
+Collected{v1}	La ururiyay{v1}	المحصّل{v1}
+Outstanding{v1}	La sugayo{v1}	المستحق{v1}
+Fee Collection Trend	Isbeddelka Ururinta Lacagaha	اتجاه تحصيل الرسوم
+Expected and collected fees by month	Lacagaha la filayo iyo kuwa la ururiyay bil kasta	الرسوم المتوقعة والمحصّلة شهريًا
+Monthly fees appear here once they are generated.	Lacagaha bishii halkan ayay ka muuqdaan marka la sameeyo.	تظهر الرسوم الشهرية هنا بعد إنشائها.
+Fee collection by month	Ururinta lacagaha bil kasta	تحصيل الرسوم حسب الشهر
+Expected	La filayo	المتوقع
+Student Enrollment Trend	Isbeddelka Qoritaanka Ardayda	اتجاه قيد الطلاب
+Students enrolled at each month’s end · {v1} new this year	Ardayda la qoray dhammaadka bil kasta · {v1} cusub sanadkan	الطلاب المقيدون في نهاية كل شهر · {v1} جديد هذا العام
+No enrollments yet	Weli qoritaan ma jiro	لا توجد قيود بعد
+Enrolled students appear here month by month.	Ardayda la qoray halkan ayay ka muuqdaan bil ka bil.	يظهر الطلاب المقيدون هنا شهرًا بشهر.
+Students enrolled by month	Ardayda la qoray bil kasta	الطلاب المقيدون حسب الشهر
+Branch Performance	Waxqabadka Laamaha	أداء الفروع
+Fee collection by branch	Ururinta lacagaha laan kasta	تحصيل الرسوم حسب الفرع
+No branch figures yet	Weli tirooyin laameed ma jiraan	لا توجد أرقام للفروع بعد
+Branches appear here once fees are charged.	Laamaha halkan ayay ka muuqdaan marka lacagaha la dalaco.	تظهر الفروع هنا بعد فرض الرسوم.
+Rate	Heerka	النسبة
+Total	Wadarta	الإجمالي
+Recent Activities	Hawlaha Dhowaan	الأنشطة الأخيرة
+Enrollments, payments, invoices and examinations appear here.	Qoritaannada, lacag-bixinnada, qaansheegyada iyo imtixaannada halkan ayay ka muuqdaan.	تظهر هنا القيود والمدفوعات والفواتير والامتحانات.
+Alerts & Pending Tasks	Digniinno & Hawlo Sugaya	التنبيهات والمهام المعلّقة
+Nothing needs attention	Waxba uma baahna fiiro gaar ah	لا شيء يحتاج إلى اهتمام
+Overdue fees, unclosed cash, pending marks and similar tasks appear here.	Lacagaha dib u dhacay, lacagta aan la xirin, dhibcaha sugaya iyo hawlo la mid ah halkan ayay ka muuqdaan.	تظهر هنا الرسوم المتأخرة والصناديق غير المقفلة والدرجات المعلّقة ومهام مشابهة.
+No examinations this year	Sanadkan imtixaan ma jiro	لا توجد امتحانات هذا العام
+Examinations appear here once they are created.	Imtixaannada halkan ayay ka muuqdaan marka la sameeyo.	تظهر الامتحانات هنا بعد إنشائها.
+ · branch	 · laan	 · فرع
+ · results {published}/{sections} published	 · natiijooyinka {published}/{sections} la daabacay	 · النتائج {published}/{sections} منشورة
+mark sheets to approve	xaashiyaha dhibcaha ee la ansixinayo	كشوف درجات للاعتماد
+class results to publish	natiijooyinka fasallada ee la daabacayo	نتائج صفوف للنشر
+setup steps left	tallaabooyinka diyaarinta ee haray	خطوات إعداد متبقية
+Loading the dashboard	Shaxda ayaa la soo rarayaa	جارٍ تحميل اللوحة
+View all	Eeg dhammaan	عرض الكل
+Last 12 months	12-ka bilood ee u dambeeyay	آخر 12 شهرًا
+Total Schools	Wadarta Dugsiyada	إجمالي المدارس
+Active Schools	Dugsiyada Firfircoon	المدارس النشطة
+Suspended Schools	Dugsiyada la Hakiyay	المدارس الموقوفة
+Total School Owners	Wadarta Milkiilayaasha Dugsiyada	إجمالي مالكي المدارس
+Platform Overview	Guudmarka Madalka	نظرة عامة على المنصة
+Monitor and manage all schools on the platform.	La soco oo maaree dhammaan dugsiyada madalka.	راقب وأدر كل المدارس على المنصة.
+: sample figures, not connected to platform data yet	: tirooyin tusaale ah, weli laguma xirin xogta madalka	: أرقام نموذجية، غير مرتبطة ببيانات المنصة بعد
+Time period	Muddada waqtiga	الفترة الزمنية
+Platform figures are unavailable right now. Check your connection and try again.	Tirooyinka madalka hadda lama heli karo. Hubi xiriirkaaga kadibna isku day mar kale.	أرقام المنصة غير متاحة الآن. تحقق من اتصالك وحاول مرة أخرى.
++{newInPeriod} new	+{newInPeriod} cusub	+{newInPeriod} جديد
+Owner Dashboard	Shaxda Milkiilaha	لوحة المالك
+Manager Dashboard	Shaxda Maamulaha	لوحة المدير
+{name}: branch overview and performance.	{name}: guudmarka iyo waxqabadka laanta.	{name}: نظرة عامة على الفرع وأدائه.
+School-wide overview and performance.	Guudmarka iyo waxqabadka dugsiga oo dhan.	نظرة عامة على المدرسة بأكملها وأدائها.
+Branch overview and daily operations.	Guudmarka laanta iyo hawlaha maalinlaha ah.	نظرة عامة على الفرع والعمليات اليومية.
+Start the school’s academic year to see its figures here.	Bilow sanad dugsiyeedka dugsiga si aad halkan ugu aragto tirooyinkiisa.	ابدأ العام الدراسي للمدرسة لرؤية أرقامه هنا.
+Students by Branch	Ardayda Laan Kasta	الطلاب حسب الفرع
+No students enrolled	Arday lama qorin	لا يوجد طلاب مقيدون
+Enrolled students appear here by branch.	Ardayda la qoray halkan ayay ka muuqdaan laan kasta.	يظهر الطلاب المقيدون هنا حسب الفرع.
+Branch Fee Collection Trend	Isbeddelka Ururinta Lacagaha Laanta	اتجاه تحصيل رسوم الفرع
+Student Status	Xaaladda Ardayda	حالة الطلاب
+Students of the branch by where they are in their school life	Ardayda laanta iyadoo loo eegayo halka ay ka joogaan noloshooda dugsiga	طلاب الفرع حسب مرحلتهم في حياتهم المدرسية
+No students yet	Weli arday ma jiro	لا يوجد طلاب بعد
+Registered students appear here by status.	Ardayda la diiwaangeliyay halkan ayay ka muuqdaan xaalad kasta.	يظهر الطلاب المسجّلون هنا حسب الحالة.
+Upcoming & Pending Tasks	Hawlaha Soo Socda & Sugaya	المهام القادمة والمعلّقة
+Sh	Sh	شلن
+Br	Br	بر
+Fdj	Fdj	فرنك
+Enrolled	La qoray	مقيد
+Waiting for enrollment	Sugaya qoritaan	بانتظار القيد
+Transferred out	Dibadda loo wareejiyay	منقول للخارج
+Graduated	Ka qalinjabiyay	متخرج
+Ongoing	Socda	جارٍ
+Completed	La dhammeeyay	مكتمل
+Add Student	Ku dar Arday	إضافة طالب
+Generate Invoice	Samee Qaansheeg	إنشاء فاتورة
+View Reports	Eeg Warbixinnada	عرض التقارير
+Record Payment	Diiwaangeli Lacag-bixin	تسجيل دفعة
+No changes to save.	Isbeddel la kaydiyo ma jiro.	لا توجد تغييرات للحفظ.
+Backup configuration saved. Existing backups keep the expiry they were created with.	Dejinta kaydka waa la kaydiyay. Kaydadka jira waxay haysanayaan muddada dhicitaanka ee lagu sameeyay.	تم حفظ إعدادات النسخ الاحتياطي. تحتفظ النسخ الحالية بتاريخ انتهائها الأصلي.
+Automated backups	Kayd toos ah	النسخ الاحتياطي التلقائي
+Neon takes these snapshots on its own schedule, in UTC.	Neon wuxuu qaadaa sawir-kaydadkan jadwalkiisa, waqtiga UTC.	تلتقط Neon هذه اللقطات وفق جدولها الخاص بتوقيت UTC.
+Backups are not configured on the server, so the schedule cannot be read or changed. See Storage Configuration.	Kaydadka laguma dejin server-ka, sidaas darteed jadwalka lama akhrin karo lamana beddeli karo. Eeg Dejinta Kaydinta.	النسخ الاحتياطي غير مُعدّ على الخادم، لذا لا يمكن قراءة الجدول أو تغييره. راجع إعدادات التخزين.
+The current schedule could not be read:	Jadwalka hadda lama akhrin karin:	تعذّرت قراءة الجدول الحالي:
+Backup frequency	Inta jeer kaydka	تكرار النسخ الاحتياطي
+Execution time	Waqtiga fulinta	وقت التنفيذ
+Neon's schedule is in UTC. {v1} Neon may start within the hour.	Jadwalka Neon waa UTC. {v1} Neon wuxuu bilaabi karaa saacadda gudaheeda.	جدول Neon بتوقيت UTC. {v1} قد تبدأ Neon خلال الساعة.
+Day of the week	Maalinta toddobaadka	يوم الأسبوع
+Day of the month	Maalinta bisha	يوم الشهر
+1 to 28, so every month has it.	1 ilaa 28, si bil kastaa u leedahay.	من 1 إلى 28، ليكون موجودًا في كل شهر.
+Keep scheduled backups (days)	Hay kaydadka la qorsheeyay (maalmo)	الاحتفاظ بالنسخ المجدولة (أيام)
+1 to 35 days (Neon's limit). Older scheduled backups expire automatically.	1 ilaa 35 maalmood (xadka Neon). Kaydadka la qorsheeyay ee hore si toos ah ayay u dhacaan.	من 1 إلى 35 يومًا (حد Neon). تنتهي النسخ المجدولة الأقدم تلقائيًا.
+Backup type	Nooca kaydka	نوع النسخة الاحتياطية
+Full database snapshot. Neon stores the first scheduled snapshot in full and later ones as the changes since the previous one (incremental storage); each one restores the whole database on its own.	Sawir-kayd buuxa oo xogta. Neon wuxuu kaydiyaa sawirka koowaad ee la qorsheeyay oo dhan, kuwa xigana isbeddellada tan iyo kii hore (kaydin kordhis ah); mid kastaa keligiis ayuu soo celin karaa xogta oo dhan.	لقطة كاملة لقاعدة البيانات. تحفظ Neon أول لقطة مجدولة كاملة واللاحقة كتغييرات منذ السابقة (تخزين تزايدي)؛ وتستعيد كل لقطة قاعدة البيانات كاملة بمفردها.
+Manual backups and retention	Kayd gacmeed iyo haynta	النسخ اليدوية والاحتفاظ
+How long backups made with Create Backup Now are kept.	Inta kaydadka lagu sameeyo Samee Kayd Hadda la hayo.	مدة الاحتفاظ بالنسخ المنشأة بـ «إنشاء نسخة الآن».
+Keep manual backups (days)	Hay kaydka gacmeed (maalmo)	الاحتفاظ بالنسخ اليدوية (أيام)
+1 to 365 days. Neon deletes them when they expire. Protect a backup in Backup History to keep it without an expiry.	1 ilaa 365 maalmood. Neon wuu tirtiraa marka ay dhacaan. Ilaali kayd Taariikhda Kaydka si aad u hayso dhicitaan la'aan.	من 1 إلى 365 يومًا. تحذفها Neon عند انتهائها. احمِ نسخة في سجل النسخ للاحتفاظ بها دون انتهاء.
+What this change means	Waxa isbeddelkani ka dhigan yahay	ماذا يعني هذا التغيير
+Safe defaults: daily at 02:00 UTC, scheduled backups kept 14 days, manual backups 30 days.	Dejin ammaan ah: maalin kasta 02:00 UTC, kaydadka la qorsheeyay 14 maalmood, kaydka gacmeed 30 maalmood.	افتراضيات آمنة: يوميًا الساعة 02:00 UTC، وتُحفظ النسخ المجدولة 14 يومًا، واليدوية 30 يومًا.
+Discard changes	Iska tuur isbeddellada	تجاهل التغييرات
+Save configuration	Kaydi dejinta	حفظ الإعدادات
+Not checked yet.	Weli lama hubin.	لم يُتحقق بعد.

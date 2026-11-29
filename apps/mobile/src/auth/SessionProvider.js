@@ -16,13 +16,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { ApiError, createApiClient } from '../api/client';
-import { changeTemporaryPassword, readSession, signIn as apiSignIn, signOut as apiSignOut } from '../api/endpoints';
+import { changeTemporaryPassword, readAccount, signIn as apiSignIn, signOut as apiSignOut } from '../api/endpoints';
 import { apiBaseUrl, REQUEST_TIMEOUT_MS } from '../config';
 import * as defaultTokenStore from './tokenStore';
 import { clearAccountCaches, getDatabase } from '../db/database';
 import { checkRemoteWipe, deviceInfo, storeDeviceSecret } from '../devices/deviceIdentity';
 import { MOBILE_ROLES } from '../workspace/workspaces';
-
+
+import { t } from '../i18n/index.js';
 export const ACCOUNT_CHECK_MS = 5 * 60_000;
 
 /** Removes the signed-out account's cached copies from the device (waiting uploads are kept). */
@@ -30,10 +31,10 @@ const defaultClearCaches = async () => clearAccountCaches(await getDatabase());
 
 const SessionContext = createContext(null);
 
-const NOT_MOBILE = 'This account uses the EduTrack web app. The mobile app is for staff, Managers and Accountants.';
+const NOT_MOBILE = t('This account uses the EduTrack web app. The mobile app is for staff, Managers and Accountants.');
 const mobileRole = (user) => MOBILE_ROLES.includes(user?.role);
-export const SESSION_ENDED = 'Your session has ended. Sign in again.';
-export const PHONE_WIPED = 'This phone was reported lost or stolen, so its EduTrack data was deleted. Sign in again to register it as a new phone.';
+export const SESSION_ENDED = t('Your session has ended. Sign in again.');
+export const PHONE_WIPED = t('This phone was reported lost or stolen, so its EduTrack data was deleted. Sign in again to register it as a new phone.');
 
 export function SessionProvider({ children, baseUrl = apiBaseUrl(), fetchImpl, tokenStore = defaultTokenStore, timeoutMs = REQUEST_TIMEOUT_MS, clearCaches = defaultClearCaches, checkWipe = checkRemoteWipe, device = deviceInfo }) {
   const [state, setState] = useState({ status: 'restoring', user: null, notice: null, offline: false, verified: false, checkedAt: null });
@@ -90,7 +91,7 @@ export function SessionProvider({ children, baseUrl = apiBaseUrl(), fetchImpl, t
       if (!stored) return !cancelled && setState({ status: 'signedOut', user: null, notice: null, offline: false });
       tokenRef.current = stored.token;
       try {
-        const user = await readSession(api);
+        const { user, context } = await readAccount(api);
         if (cancelled) return;
         if (!user) return endLocally(SESSION_ENDED);
         if (!mobileRole(user)) {
@@ -98,14 +99,14 @@ export function SessionProvider({ children, baseUrl = apiBaseUrl(), fetchImpl, t
           return endLocally(NOT_MOBILE);
         }
         await tokenStore.storeUser(user).catch(() => {});
-        setState({ status: statusFor(user), user, notice: null, offline: false, verified: true, checkedAt: new Date().toISOString() });
+        setState({ status: statusFor(user), user, context, notice: null, offline: false, verified: true, checkedAt: new Date().toISOString() });
       } catch (error) {
         if (cancelled) return;
         // No answer from the server: continue with the stored account (attendance is queued).
         if (error instanceof ApiError && error.retryable && mobileRole(stored.user)) {
           setState({ status: statusFor(stored.user), user: stored.user, notice: null, offline: true, verified: false, checkedAt: null });
         } else if (error instanceof ApiError && error.retryable) {
-          setState({ status: 'signedOut', user: null, notice: 'No connection to the EduTrack server. Try again.', offline: true, verified: false, checkedAt: null });
+          setState({ status: 'signedOut', user: null, notice: t('No connection to the EduTrack server. Try again.'), offline: true, verified: false, checkedAt: null });
         } else {
           endLocally(SESSION_ENDED);
         }
@@ -133,7 +134,7 @@ export function SessionProvider({ children, baseUrl = apiBaseUrl(), fetchImpl, t
       // Nothing of an earlier account stays cached for this one (its waiting uploads stay its own).
       await clearCaches().catch(() => {});
       await tokenStore.storeSession(token, user);
-      setState({ status: statusFor(user), user, notice: null, offline: false, verified: true, checkedAt: new Date().toISOString() });
+      setState({ status: statusFor(user), user, context: login.context ?? null, notice: null, offline: false, verified: true, checkedAt: new Date().toISOString() });
       return user;
     },
     [api, tokenStore, clearCaches, device],
@@ -157,7 +158,7 @@ export function SessionProvider({ children, baseUrl = apiBaseUrl(), fetchImpl, t
   const refreshAccount = useCallback(async () => {
     if (!tokenRef.current) return false;
     try {
-      const user = await readSession(api);
+      const { user, context } = await readAccount(api);
       if (!user) {
         await endLocally(SESSION_ENDED);
         return false;
@@ -168,7 +169,7 @@ export function SessionProvider({ children, baseUrl = apiBaseUrl(), fetchImpl, t
         return false;
       }
       await tokenStore.storeUser(user).catch(() => {});
-      setState((s) => (s.user ? { ...s, status: statusFor(user), user, offline: false, verified: true, checkedAt: new Date().toISOString() } : s));
+      setState((s) => (s.user ? { ...s, status: statusFor(user), user, context, offline: false, verified: true, checkedAt: new Date().toISOString() } : s));
       return true;
     } catch {
       // No answer: keep working offline, unverified (fail closed for sensitive actions).
@@ -200,7 +201,8 @@ export function SessionProvider({ children, baseUrl = apiBaseUrl(), fetchImpl, t
   }, [api, endLocally]);
 
   const configured = Boolean(baseUrl);
-  const value = useMemo(() => ({ ...state, configured, api, signIn, signOut, changePassword, refreshAccount }), [state, configured, api, signIn, signOut, changePassword, refreshAccount]);
+  // baseUrl and fetchImpl: for public files of the same server (the school's published logo).
+  const value = useMemo(() => ({ ...state, configured, api, baseUrl, fetchImpl, signIn, signOut, changePassword, refreshAccount }), [state, configured, api, baseUrl, fetchImpl, signIn, signOut, changePassword, refreshAccount]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 

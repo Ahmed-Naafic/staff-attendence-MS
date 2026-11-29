@@ -3,7 +3,8 @@ import { Badge, Button, Input, Modal, Select, Textarea } from '../../../componen
 import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { createClass, createSection, setClassActive, setSectionActive, updateClass, updateSection } from '../data/classesApi.js';
 import { clean, sectionDisplayName, validateClass, validateSection, wholeNumber } from '../utils/classRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const MESSAGE_CODES = [
   'NAME_TAKEN',
   'SEQUENCE_TAKEN',
@@ -23,7 +24,7 @@ function failureMessage(error, what) {
 }
 
 export function StatusBadge({ status }) {
-  return <Badge variant={status === 'active' ? 'success' : 'neutral'}>{status === 'active' ? 'Active' : 'Inactive'}</Badge>;
+  return <Badge variant={status === 'active' ? 'success' : 'neutral'}>{status === 'active' ? t('Active') : t('Inactive')}</Badge>;
 }
 
 /** Shared form state: values, field errors, a form-level error, saving, and one save at a time. */
@@ -97,26 +98,26 @@ export function ClassFormModal({ mode, cls, nextSequence, open, onClose, onSaved
     <Modal
       open={open}
       onClose={onClose}
-      title={isCreate ? 'Add Class' : 'Edit Class'}
-      description={isCreate ? 'Classes are created once and used every academic year.' : 'Changes apply to every academic year and branch.'}
+      title={isCreate ? t('Add Class') : t('Edit Class')}
+      description={isCreate ? t('Classes are created once and used every academic year.') : t('Changes apply to every academic year and branch.')}
       loading={form.saving}
-      loadingLabel="Saving…"
+      loadingLabel={t('Saving…')}
       error={form.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={form.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={form.saving}>
-            {isCreate ? 'Add Class' : 'Save Changes'}
+            {isCreate ? t('Add Class') : t('Save Changes')}
           </Button>
         </>
       }
     >
       <form id={formId} onSubmit={(event) => { event.preventDefault(); form.saveOnce(save); }} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Input label="Class name" required autoComplete="off" placeholder="Grade 7" hint="Unique in your school." {...field('name')} fieldClassName="sm:col-span-2" />
-        <Input label="Order" required inputMode="numeric" hint="1 = first class." {...field('sequence')} />
-        <Textarea label="Description" rows={3} hint="Optional." {...field('description')} fieldClassName="sm:col-span-3" />
+        <Input label={t('Class name')} required autoComplete="off" placeholder={t('Grade 7')} hint={t('Unique in your school.')} {...field('name')} fieldClassName="sm:col-span-2" />
+        <Input label={t('Order')} required inputMode="numeric" hint={t('1 = first class.')} {...field('sequence')} />
+        <Textarea label={t('Description')} rows={3} hint={t('Optional.')} {...field('description')} fieldClassName="sm:col-span-3" />
       </form>
     </Modal>
   );
@@ -169,22 +170,22 @@ export function SectionFormModal({ role, mode, section, cls, years, defaultYearI
     <Modal
       open={open}
       onClose={onClose}
-      title={isCreate ? `Add Section to ${className}` : `Edit ${section?.displayName ?? 'Section'}`}
+      title={isCreate ? t('Add Section to {className}', { className }) : t('Edit {v1}', { v1: section?.displayName ?? 'Section' })}
       description={
         isCreate
-          ? 'A section belongs to one academic year and one branch. Next year’s sections are created anew; this year’s stay as they are.'
-          : `${section?.academicYear.name} · ${section?.branch.name} (${section?.branch.code}). The class, year and branch cannot be changed.`
+          ? t('A section belongs to one academic year and one branch. Next year’s sections are created anew; this year’s stay as they are.')
+          : t('{v1} · {v2} ({v3}). The class, year and branch cannot be changed.', { v1: section?.academicYear.name, v2: section?.branch.name, v3: section?.branch.code })
       }
       loading={form.saving}
-      loadingLabel="Saving…"
+      loadingLabel={t('Saving…')}
       error={form.formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={form.saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={form.saving}>
-            {isCreate ? 'Add Section' : 'Save Changes'}
+            {isCreate ? t('Add Section') : t('Save Changes')}
           </Button>
         </>
       }
@@ -192,24 +193,24 @@ export function SectionFormModal({ role, mode, section, cls, years, defaultYearI
       <form id={formId} onSubmit={(event) => { event.preventDefault(); form.saveOnce(save); }} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {isCreate && (
           <Select
-            label="Academic year"
+            label={t('Academic year')}
             required
-            options={[{ value: '', label: writableYears.length ? 'Choose a year' : 'No planned or current year' }, ...writableYears.map((y) => ({ value: y.id, label: `${y.name}${y.status === 'current' ? ' (current)' : ' (planned)'}` }))]}
-            hint="Closed years cannot get new sections."
+            options={[{ value: '', label: writableYears.length ? t('Choose a year') : t('No planned or current year') }, ...writableYears.map((y) => ({ value: y.id, label: `${y.name}${y.status === 'current' ? ' (current)' : ' (planned)'}` }))]}
+            hint={t('Closed years cannot get new sections.')}
             {...field('academicYearId')}
           />
         )}
         {isCreate && owner && (
           <Select
-            label="Branch"
+            label={t('Branch')}
             required
-            options={[{ value: '', label: 'Choose a branch' }, ...(branches ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+            options={[{ value: '', label: t('Choose a branch') }, ...(branches ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
             {...field('branchId')}
           />
         )}
-        <Input label="Section name" required autoComplete="off" placeholder="A" hint={preview ? `Shown as ${preview}.` : 'Unique in this class, year and branch.'} {...field('name')} />
-        <Input label="Capacity" inputMode="numeric" placeholder="35" hint="Optional." {...field('capacity')} />
-        <Input label="Room" autoComplete="off" placeholder="Room 12" hint="Optional." {...field('room')} fieldClassName="sm:col-span-2" />
+        <Input label={t('Section name')} required autoComplete="off" placeholder="A" hint={preview ? t('Shown as {preview}.', { preview }) : t('Unique in this class, year and branch.')} {...field('name')} />
+        <Input label={t('Capacity')} inputMode="numeric" placeholder="35" hint={t('Optional.')} {...field('capacity')} />
+        <Input label={t('Room')} autoComplete="off" placeholder={t('Room 12')} hint={t('Optional.')} {...field('room')} fieldClassName="sm:col-span-2" />
       </form>
     </Modal>
   );
@@ -245,11 +246,11 @@ export function StatusModal({ role, kind, target, open, onClose, onDone }) {
   const explanation =
     kind === 'class'
       ? activating
-        ? 'Sections can be added to it again.'
-        : 'No new sections can be added to it. Its sections and history are kept. A class with active sections in a planned or current year must have those sections deactivated first.'
+        ? t('Sections can be added to it again.')
+        : t('No new sections can be added to it. Its sections and history are kept. A class with active sections in a planned or current year must have those sections deactivated first.')
       : activating
-        ? 'The section can be chosen again.'
-        : 'The section is kept with its history but can no longer be chosen.';
+        ? t('The section can be chosen again.')
+        : t('The section is kept with its history but can no longer be chosen.');
 
   return (
     <Modal
@@ -258,21 +259,21 @@ export function StatusModal({ role, kind, target, open, onClose, onDone }) {
       title={`${activating ? 'Reactivate' : 'Deactivate'} ${kind === 'class' ? 'Class' : 'Section'}`}
       description={name}
       loading={saving}
-      loadingLabel={activating ? 'Reactivating…' : 'Deactivating…'}
+      loadingLabel={activating ? t('Reactivating…') : t('Deactivating…')}
       error={error}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button variant={activating ? 'primary' : 'danger'} onClick={run} loading={saving}>
-            {activating ? 'Reactivate' : 'Deactivate'}
+            {activating ? t('Reactivate') : t('Deactivate')}
           </Button>
         </>
       }
     >
       <p className="text-body text-fg-secondary">
-        <strong className="text-fg">{name}</strong> will become {activating ? 'active' : 'inactive'}. {explanation}
+        <strong className="text-fg">{name}</strong> {t('will become')} {activating ? t('active') : t('inactive')}. {explanation}
       </p>
     </Modal>
   );

@@ -8,7 +8,8 @@ import { useState } from 'react';
 import { useAttendance } from '../../attendance/AttendanceProvider';
 import { useSession } from '../../auth/SessionProvider';
 import { ConfirmDialog } from '../../components/ui';
-
+
+import { t } from '../../i18n/index.js';
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 /** The warning for waiting records, e.g. "2 attendance events and 14 lesson marks have not been uploaded yet." (or null). */
@@ -20,7 +21,7 @@ export function pendingWarning({ events = 0, marks = 0, drafts = 0 }) {
   if (!parts.length) return null;
   const total = events + marks + drafts;
   return (
-    `${parts.join(' and ')} ${total === 1 ? 'has' : 'have'} not been uploaded yet. ${total === 1 ? 'It stays' : 'They stay'} on this phone and ` +
+    `${parts.join(' and ')} ${total === 1 ? 'has' : 'have'} not been uploaded yet. ${total === 1 ? t('It stays') : t('They stay')} on this phone and ` +
     `${total === 1 ? 'is' : 'are'} sent when you sign in again. Attendance events are refused by the server more than 24 hours after they happened, ` +
     'and lesson marks after the lesson’s upload deadline.'
   );
@@ -36,9 +37,9 @@ export function useSignOut() {
   const dialog = (
     <ConfirmDialog
       visible={open}
-      title="Sign out?"
-      message={warning ?? 'You will need your phone number and password to sign in again.'}
-      confirmLabel={busy ? 'Signing out…' : 'Sign out'}
+      title={t('Sign out?')}
+      message={warning ?? t('You will need your phone number and password to sign in again.')}
+      confirmLabel={busy ? t('Signing out…') : t('Sign out')}
       destructive
       onConfirm={async () => {
         if (busy) return;

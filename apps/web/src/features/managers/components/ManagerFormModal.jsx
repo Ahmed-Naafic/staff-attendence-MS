@@ -4,7 +4,8 @@ import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { createManager, updateManager } from '../data/managerActions.js';
 import { branchLabel, cleanManagerValues, passwordProblem, validateManager } from '../utils/managerRules.js';
 import { PASSWORD_MIN } from '../../auth/passwordRules.js';
-
+
+import { t } from '../../../i18n/index.js';
 const DETAILS = ['name', 'email', 'phone'];
 const EMPTY = { name: '', email: '', phone: '', branchId: '', password: '' };
 const fromManager = (m) => ({ name: m.name, email: m.email, phone: m.phone, branchId: m.branch.id, password: '' });
@@ -53,7 +54,7 @@ export function ManagerFormModal({ mode, manager, branches, open, onClose, onSav
     const cleaned = cleanManagerValues(values, DETAILS);
     const problems = validateManager(cleaned, DETAILS);
     if (isCreate) {
-      if (!values.branchId) problems.branchId = 'Choose a branch.';
+      if (!values.branchId) problems.branchId = t('Choose a branch.');
       const problem = passwordProblem(values.password, { label: 'a temporary password' });
       if (problem) problems.password = problem;
     }
@@ -75,9 +76,9 @@ export function ManagerFormModal({ mode, manager, branches, open, onClose, onSav
       if (error.details) {
         setErrors(error.details);
         focusFirst(error.details);
-      } else if (error.status === 404) setFormError('This Manager no longer exists in your school.');
+      } else if (error.status === 404) setFormError(t('This Manager no longer exists in your school.'));
       else if (error.code === 'SCHOOL_SUSPENDED') setFormError(error.message);
-      else setFormError(error.status === 0 ? error.message : 'The Manager could not be saved. Try again.');
+      else setFormError(error.status === 0 ? error.message : t('The Manager could not be saved. Try again.'));
     }
   }
 
@@ -89,44 +90,44 @@ export function ManagerFormModal({ mode, manager, branches, open, onClose, onSav
       open={open}
       onClose={onClose}
       size="lg"
-      title={isCreate ? 'Add Manager' : 'Edit Manager'}
+      title={isCreate ? t('Add Manager') : t('Edit Manager')}
       description={
-        isCreate ? 'The Manager is active once added and must change the temporary password at first sign-in.' : `${manager?.name ?? ''} · ${manager?.email ?? ''}`
+        isCreate ? t('The Manager is active once added and must change the temporary password at first sign-in.') : `${manager?.name ?? ''} · ${manager?.email ?? ''}`
       }
       loading={saving}
-      loadingLabel={isCreate ? 'Adding…' : 'Saving…'}
+      loadingLabel={isCreate ? t('Adding…') : t('Saving…')}
       error={formError}
       footer={
         <>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+           {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={saving}>
-            {isCreate ? 'Add Manager' : 'Save Changes'}
+            {isCreate ? t('Add Manager') : t('Save Changes')}
           </Button>
         </>
       }
     >
       <form id={formId} onSubmit={submit} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Input label="Full name" required autoComplete="off" {...field('name')} fieldClassName="sm:col-span-2" />
-        <Input label="Email" type="email" required autoComplete="off" hint="The Manager signs in with this email." {...field('email')} />
-        <Input label="Phone" type="tel" required autoComplete="off" placeholder="+252 61 2345678" {...field('phone')} />
+        <Input label={t('Full name')} required autoComplete="off" {...field('name')} fieldClassName="sm:col-span-2" />
+        <Input label={t('Email')} type="email" required autoComplete="off" hint={t('The Manager signs in with this email.')} {...field('email')} />
+        <Input label={t('Phone')} type="tel" required autoComplete="off" placeholder="+252 61 2345678" {...field('phone')} />
         {isCreate && (
           <>
             <Select
-              label="Branch"
+              label={t('Branch')}
               required
-              placeholder={branches.length ? 'Choose a branch' : 'Your school has no branches yet'}
+              placeholder={branches.length ? t('Choose a branch') : t('Your school has no branches yet')}
               options={branchOptions}
               {...field('branchId')}
               fieldClassName="sm:col-span-2"
             />
             <Input
-              label="Temporary password"
+              label={t('Temporary password')}
               type="password"
               required
               autoComplete="new-password"
-              hint={`At least ${PASSWORD_MIN} characters. Give it to the Manager yourself; it is not shown again. They must change it at first sign-in.`}
+              hint={t('At least {PASSWORD_MIN} characters. Give it to the Manager yourself; it is not shown again. They must change it at first sign-in.', { PASSWORD_MIN })}
               {...field('password')}
               fieldClassName="sm:col-span-2"
             />

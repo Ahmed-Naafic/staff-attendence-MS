@@ -11,31 +11,32 @@ import { useNotifications } from '../../notifications/NotificationsProvider';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
-
+
+import { t } from '../../i18n/index.js';
 /** The workspace features under More: [{ route, label, icon }]. */
 export const MORE_ITEMS = {
   teacher: [
-    { route: 'MySubjects', label: 'My Subjects', icon: 'library-outline' },
-    { route: 'Timetable', label: 'Timetable', icon: 'calendar-outline' },
-    { route: 'ExamDuties', label: 'Examinations: invigilation duties', icon: 'clipboard-outline' },
-    { route: 'ExamMarks', label: 'Examinations: marks entry', icon: 'create-outline' },
-    { route: 'History', label: 'My attendance history', icon: 'time-outline' },
+    { route: 'MySubjects', label: t('My Subjects'), icon: 'library-outline' },
+    { route: 'Timetable', label: t('Timetable'), icon: 'calendar-outline' },
+    { route: 'ExamDuties', label: t('Examinations: invigilation duties'), icon: 'clipboard-outline' },
+    { route: 'ExamMarks', label: t('Examinations: marks entry'), icon: 'create-outline' },
+    { route: 'History', label: t('My attendance history'), icon: 'time-outline' },
   ],
   accountant: [
-    { route: 'FeeStructures', label: 'Fee Structures', icon: 'layers-outline' },
-    { route: 'Invoices', label: 'Invoices', icon: 'document-text-outline' },
-    { route: 'Receipts', label: 'Receipts', icon: 'receipt-outline' },
-    { route: 'Discounts', label: 'Discounts & Scholarships', icon: 'pricetags-outline' },
-    { route: 'CashClosing', label: 'Cash Closing', icon: 'lock-closed-outline' },
-    { route: 'FeeReports', label: 'Reports', icon: 'bar-chart-outline' },
+    { route: 'FeeStructures', label: t('Fee Structures'), icon: 'layers-outline' },
+    { route: 'Invoices', label: t('Invoices'), icon: 'document-text-outline' },
+    { route: 'Receipts', label: t('Receipts'), icon: 'receipt-outline' },
+    { route: 'Discounts', label: t('Discounts & Scholarships'), icon: 'pricetags-outline' },
+    { route: 'CashClosing', label: t('Cash Closing'), icon: 'lock-closed-outline' },
+    { route: 'FeeReports', label: t('Reports'), icon: 'bar-chart-outline' },
   ],
   manager: [
-    { route: 'ManagerStaff', label: 'Staff', icon: 'people-outline' },
-    { route: 'ManagerClasses', label: 'Classes', icon: 'school-outline' },
-    { route: 'ManagerTimetable', label: 'Timetables', icon: 'calendar-outline' },
-    { route: 'ManagerExams', label: 'Examinations', icon: 'clipboard-outline' },
-    { route: 'FeeOverview', label: 'Fee Management', icon: 'cash-outline' },
-    { route: 'ManagerDevices', label: 'Staff devices', icon: 'phone-portrait-outline' },
+    { route: 'ManagerStaff', label: t('Staff'), icon: 'people-outline' },
+    { route: 'ManagerClasses', label: t('Classes'), icon: 'school-outline' },
+    { route: 'ManagerTimetable', label: t('Timetables'), icon: 'calendar-outline' },
+    { route: 'ManagerExams', label: t('Examinations'), icon: 'clipboard-outline' },
+    { route: 'FeeOverview', label: t('Fee Management'), icon: 'cash-outline' },
+    { route: 'ManagerDevices', label: t('Staff devices'), icon: 'phone-portrait-outline' },
   ],
 };
 
@@ -48,11 +49,11 @@ export default function MoreScreen({ navigation }) {
   const waiting = (pendingCount ?? 0) + (lessonPendingCount ?? 0);
   const items = MORE_ITEMS[workspace] ?? [];
   const shared = [
-    { route: 'Notifications', label: 'Notifications', icon: 'notifications-outline', value: unreadCount ? `${unreadCount} unread` : undefined },
-    ...(user?.role === 'STAFF' ? [{ route: 'Sync', label: 'Sync status', icon: 'sync-outline', value: waiting ? `${waiting} waiting` : undefined }] : []),
-    { route: 'Devices', label: 'My devices', icon: 'phone-portrait-outline' },
-    { route: 'Profile', label: 'Profile', icon: 'person-circle-outline' },
-    { route: 'Settings', label: 'Settings', icon: 'settings-outline' },
+    { route: 'Notifications', label: t('Notifications'), icon: 'notifications-outline', value: unreadCount ? `${unreadCount} unread` : undefined },
+    ...(user?.role === 'STAFF' ? [{ route: 'Sync', label: t('Sync status'), icon: 'sync-outline', value: waiting ? `${waiting} waiting` : undefined }] : []),
+    { route: 'Devices', label: t('My devices'), icon: 'phone-portrait-outline' },
+    { route: 'Profile', label: t('Profile'), icon: 'person-circle-outline' },
+    { route: 'Settings', label: t('Settings'), icon: 'settings-outline' },
   ];
   const group = (title, rows) => (
     <View style={{ marginBottom: space(5) }}>

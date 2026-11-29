@@ -1,9 +1,10 @@
 import { Badge } from '../../../components/ui';
 
+import { t } from '../../../i18n/index.js';
 // Owner account statuses (approved lifecycle: ACTIVE ⇄ SUSPENDED; no pending or approval step).
 export const ownerStatuses = {
-  active: { label: 'Active', variant: 'success' },
-  suspended: { label: 'Suspended', variant: 'error' },
+  active: { label: t('Active'), variant: 'success' },
+  suspended: { label: t('Suspended'), variant: 'error' },
 };
 
 export function OwnerStatusBadge({ status }) {

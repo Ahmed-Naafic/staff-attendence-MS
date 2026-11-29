@@ -1,3 +1,8 @@
+import { getLanguage, t } from '../i18n/index.js';
+
+/** API messages and field messages in the page's language (English when there is no translation). */
+const translatedDetails = (details) => (details && typeof details === 'object' && !Array.isArray(details) ? Object.fromEntries(Object.entries(details).map(([k, v]) => [k, typeof v === 'string' ? t(v) : v])) : details);
+const apiFailure = (status, data) => new ApiError(status, data?.code ?? 'HTTP_ERROR', data?.error ? t(data.error) : t('Something went wrong. Try again later.'), translatedDetails(data?.details));
 /*
  * The web app's only way to call the API. Sends the session cookie, encodes JSON and query
  * parameters, and turns failures into ApiError { status, code, message }. A 401 from any call
@@ -43,12 +48,12 @@ export async function apiRequest(path, { method = 'GET', query, body, signal, qu
       method,
       signal,
       credentials: 'same-origin',
-      headers: { Accept: 'application/json', ...(body !== undefined && { 'Content-Type': 'application/json' }) },
+      headers: { Accept: 'application/json', 'Accept-Language': getLanguage(), ...(body !== undefined && { 'Content-Type': 'application/json' }) },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch (error) {
     if (error.name === 'AbortError') throw error;
-    throw new ApiError(0, 'NETWORK_ERROR', 'The server could not be reached. Check your connection and try again.');
+    throw new ApiError(0, 'NETWORK_ERROR', t('The server could not be reached. Check your connection and try again.'));
   }
 
   if (response.status === 204) return null;
@@ -56,7 +61,7 @@ export async function apiRequest(path, { method = 'GET', query, body, signal, qu
   if (response.ok) return data;
 
   if (response.status === 401 && !quietUnauthorized) unauthorizedListeners.forEach((listener) => listener());
-  throw new ApiError(response.status, data?.code ?? 'HTTP_ERROR', data?.error ?? 'Something went wrong. Try again later.', data?.details);
+  throw apiFailure(response.status, data);
 }
 
 /** The file name from a Content-Disposition header, if it is a plain safe name; otherwise `fallback`. */
@@ -74,22 +79,22 @@ export function filenameFrom(disposition, fallback = 'download.csv') {
 export async function apiDownload(path, { query, signal } = {}) {
   let response;
   try {
-    response = await fetch(buildUrl(path, query), { method: 'GET', signal, credentials: 'same-origin', headers: { Accept: 'text/csv, application/json' } });
+    response = await fetch(buildUrl(path, query), { method: 'GET', signal, credentials: 'same-origin', headers: { Accept: 'text/csv, application/json', 'Accept-Language': getLanguage() } });
   } catch (error) {
     if (error.name === 'AbortError') throw error;
-    throw new ApiError(0, 'NETWORK_ERROR', 'The server could not be reached. Check your connection and try again.');
+    throw new ApiError(0, 'NETWORK_ERROR', t('The server could not be reached. Check your connection and try again.'));
   }
   if (!response.ok) {
     const data = await response.json().catch(() => null);
     if (response.status === 401) unauthorizedListeners.forEach((listener) => listener());
-    throw new ApiError(response.status, data?.code ?? 'HTTP_ERROR', data?.error ?? 'Something went wrong. Try again later.', data?.details);
+    throw apiFailure(response.status, data);
   }
   let blob;
   try {
     blob = await response.blob();
   } catch (error) {
     if (error.name === 'AbortError') throw error;
-    throw new ApiError(0, 'DOWNLOAD_INTERRUPTED', 'The download was interrupted before the file was complete. Try again.');
+    throw new ApiError(0, 'DOWNLOAD_INTERRUPTED', t('The download was interrupted before the file was complete. Try again.'));
   }
   const rows = response.headers.get('x-export-rows');
   return { blob, filename: filenameFrom(response.headers.get('content-disposition')), rows: rows === null ? null : Number(rows) };

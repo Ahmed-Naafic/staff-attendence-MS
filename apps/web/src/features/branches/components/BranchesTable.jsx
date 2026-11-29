@@ -16,22 +16,23 @@ import {
 import { PAGE_SIZE } from '../utils/branchRules.js';
 import { BranchStatusBadge } from './BranchStatusBadge.jsx';
 
+import { t } from '../../../i18n/index.js';
 const COLUMNS = 6;
 
 /** The school's branches with View (opens the details panel, where the actions are) and pagination. */
 export function BranchesTable({ rows, total, page, onPageChange, selectedId, search, isFiltered, onReset, onAdd, readOnly }) {
   return (
     <Card className="overflow-hidden">
-      <div role="region" aria-label="Branches" tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
-        <Table caption="Branches of your school">
+      <div role="region" aria-label={t('Branches')} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
+        <Table caption={t('Branches of your school')}>
           <TableHead>
             <TableRow interactive={false}>
-              <TableHeaderCell>Branch code</TableHeaderCell>
-              <TableHeaderCell>Branch name</TableHeaderCell>
-              <TableHeaderCell>City</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell>Operating</TableHeaderCell>
-              <TableHeaderCell align="right">Actions</TableHeaderCell>
+              <TableHeaderCell>{t('Branch code')}</TableHeaderCell>
+              <TableHeaderCell>{t('Branch name')}</TableHeaderCell>
+              <TableHeaderCell>{t('City')}</TableHeaderCell>
+              <TableHeaderCell>{t('Status')}</TableHeaderCell>
+              <TableHeaderCell>{t('Operating')}</TableHeaderCell>
+              <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -40,11 +41,11 @@ export function BranchesTable({ rows, total, page, onPageChange, selectedId, sea
                 <TableEmpty
                   columns={COLUMNS}
                   icon={SearchX}
-                  title="No branches found"
-                  description="No branches match your search and filter."
+                  title={t('No branches found')}
+                  description={t('No branches match your search and filter.')}
                   action={
                     <Button variant="outline" size="sm" onClick={onReset}>
-                      Clear search and filter
+                      {t('Clear search and filter')}
                     </Button>
                   }
                 />
@@ -52,12 +53,12 @@ export function BranchesTable({ rows, total, page, onPageChange, selectedId, sea
                 <TableEmpty
                   columns={COLUMNS}
                   icon={Building2}
-                  title="No branches yet"
-                  description="Add your school's first branch. You will need to be at the branch to capture its location."
+                  title={t('No branches yet')}
+                  description={t('Add your school\'s first branch. You will need to be at the branch to capture its location.')}
                   action={
                     !readOnly && (
                       <Button size="sm" onClick={onAdd}>
-                        Add Branch
+                        {t('Add Branch')}
                       </Button>
                     )
                   }
@@ -71,17 +72,17 @@ export function BranchesTable({ rows, total, page, onPageChange, selectedId, sea
                 <TableCell>
                   <BranchStatusBadge status={branch.status} />
                 </TableCell>
-                <TableCell className="whitespace-nowrap text-fg-secondary">{branch.operating.operating ? 'Yes' : 'No'}</TableCell>
+                <TableCell className="whitespace-nowrap text-fg-secondary">{branch.operating.operating ? t('Yes') : t('No')}</TableCell>
                 <TableCell align="right">
                   <TableActions>
                     <LinkButton
                       to={{ pathname: `/branches/${branch.id}`, search }}
                       size="sm"
                       variant="outline"
-                      aria-label={`View ${branch.name}`}
+                      aria-label={t('View {name}', { name: branch.name })}
                       className="min-w-[4.5rem]"
                     >
-                      View
+                      {t('View')}
                     </LinkButton>
                   </TableActions>
                 </TableCell>
@@ -90,7 +91,7 @@ export function BranchesTable({ rows, total, page, onPageChange, selectedId, sea
           </TableBody>
         </Table>
       </div>
-      {total > 0 && <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={onPageChange} itemLabel="branches" />}
+      {total > 0 && <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={onPageChange} itemLabel={t('branches')} />}
     </Card>
   );
 }
