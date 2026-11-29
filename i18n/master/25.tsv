@@ -1,0 +1,30 @@
+# English	Somali	Arabic — batch 25: platform logo and favicon.
+The logo and favicon are changed in General → Platform Logo.	Astaanta iyo favicon-ka waxaa lagu beddelaa Guud → Astaanta Madasha.	يُغيَّر الشعار والأيقونة في عام ← شعار المنصة.
+Platform Logo	Astaanta Madasha	شعار المنصة
+Shown in the sidebar, on the landing page and in the sign-in dialog.	Waxaa lagu muujiyaa liiska dhinaca, bogga hore iyo daaqadda gelitaanka.	يظهر في الشريط الجانبي وفي الصفحة الرئيسية وفي نافذة تسجيل الدخول.
+Current platform logo	Astaanta madasha ee hadda	شعار المنصة الحالي
+PNG, JPEG or WebP. Shrunk to at most 320 px.	PNG, JPEG ama WebP. Waxaa la yareeyaa ilaa ugu badnaan 320 px.	PNG أو JPEG أو WebP. يُصغَّر إلى 320 بكسل على الأكثر.
+No logo uploaded: the built-in mark is shown. PNG, JPEG or WebP; a square image works best.	Astaan lama soo gelin: calaamadda caadiga ah ayaa la muujiyaa. PNG, JPEG ama WebP; sawir laba-jibbaaran ayaa ugu fiican.	لم يُرفع شعار: تظهر العلامة المدمجة. PNG أو JPEG أو WebP؛ الصورة المربعة هي الأفضل.
+Change Logo	Beddel Astaanta	تغيير الشعار
+Upload Logo	Soo Geli Astaanta	رفع الشعار
+Remove logo	Ka saar astaanta	إزالة الشعار
+Remove	Ka saar	إزالة
+Favicon	Favicon	أيقونة الموقع
+The icon shown in the browser tab. Saved as a 64×64 PNG; a square image works best.	Astaanta yar ee ka muuqata tabka browser-ka. Waxaa loo kaydiyaa PNG 64×64; sawir laba-jibbaaran ayaa ugu fiican.	الأيقونة التي تظهر في علامة تبويب المتصفح. تُحفظ بصيغة PNG بحجم 64×64؛ الصورة المربعة هي الأفضل.
+Current favicon	Favicon-ka hadda	أيقونة الموقع الحالية
+Change Favicon	Beddel Favicon-ka	تغيير أيقونة الموقع
+Upload Favicon	Soo Geli Favicon	رفع أيقونة الموقع
+Remove favicon	Ka saar favicon-ka	إزالة أيقونة الموقع
+Logo removed.	Astaanta waa la saaray.	أُزيل الشعار.
+Logo saved. It is now shown across the platform.	Astaanta waa la kaydiyay. Hadda waxay ka muuqataa madasha oo dhan.	حُفظ الشعار. يظهر الآن في المنصة كلها.
+Only a Super Admin can change the logo.	Kaliya Super Admin ayaa beddeli kara astaanta.	لا يستطيع تغيير الشعار إلا المشرف الأعلى.
+The logo could not be saved. Try again.	Astaanta lama kaydin karin. Isku day mar kale.	تعذّر حفظ الشعار. حاول مرة أخرى.
+Favicon removed.	Favicon-ka waa la saaray.	أُزيلت أيقونة الموقع.
+Favicon saved. It is now shown across the platform.	Favicon-ka waa la kaydiyay. Hadda wuxuu ka muuqdaa madasha oo dhan.	حُفظت أيقونة الموقع. تظهر الآن في المنصة كلها.
+Only a Super Admin can change the favicon.	Kaliya Super Admin ayaa beddeli kara favicon-ka.	لا يستطيع تغيير أيقونة الموقع إلا المشرف الأعلى.
+The favicon could not be saved. Try again.	Favicon-ka lama kaydin karin. Isku day mar kale.	تعذّر حفظ أيقونة الموقع. حاول مرة أخرى.
+Choose an image.	Dooro sawir.	اختر صورة.
+Choose a PNG, JPEG or WebP image.	Dooro sawir PNG, JPEG ama WebP ah.	اختر صورة PNG أو JPEG أو WebP.
+The image is too large to use (at most 5 MB).	Sawirku aad buu u weyn yahay (ugu badnaan 5 MB).	الصورة كبيرة جدًا (5 ميغابايت على الأكثر).
+That file could not be read as an image.	Faylkaas looma akhriyi karin sidii sawir.	تعذّرت قراءة هذا الملف كصورة.
+The image is still too large after resizing (at most {kb} KB). Try a simpler image.	Sawirku weli wuu weyn yahay xitaa markii la yareeyay (ugu badnaan {kb} KB). Isku day sawir fudud.	ما زالت الصورة كبيرة بعد تصغيرها ({kb} كيلوبايت على الأكثر). جرّب صورة أبسط.
