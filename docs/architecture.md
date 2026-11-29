@@ -120,7 +120,7 @@ Each feature has a `*.service.js` (Prisma queries, response shapes) and, where i
 
 | Path | Access | Purpose |
 |---|---|---|
-| `GET /api/health` | public | Health check |
+| `GET /api/health` | public | Health check: `{ status, storage: { configured } }` (yes/no only, no secrets) |
 | `POST /api/auth/login` `{ identifier, password }` (or `email`) | public | Email (any account) or phone (STAFF) + password → session cookie |
 | `GET /api/auth/session` | public | `{ user }` or `{ user: null }` |
 | `POST /api/auth/logout` | public | Ends the session (idempotent; cookie or bearer token) |
