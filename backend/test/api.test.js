@@ -78,6 +78,17 @@ after(async () => {
   await prisma.$disconnect();
 });
 
+describe('health', () => {
+  test('GET /api/health is public and reports only whether storage is configured', async () => {
+    const res = await call('/api/health');
+    assert.equal(res.status, 200);
+    assert.deepEqual(Object.keys(res.body).sort(), ['status', 'storage']);
+    assert.equal(res.body.status, 'ok');
+    assert.deepEqual(Object.keys(res.body.storage), ['configured']);
+    assert.equal(typeof res.body.storage.configured, 'boolean');
+  });
+});
+
 describe('authentication', () => {
   test('sign-in sets an httpOnly, SameSite=Lax session cookie limited to /api and returns no secrets', async () => {
     resetLimiter();
