@@ -114,6 +114,8 @@ export const auditActions = {
   STUDENT_ENROLLED: { label: t('Enroll Student'), tone: 'success', done: t('Student enrolled.') },
   ENROLLMENT_UPDATED: { label: t('Update Enrollment'), tone: 'info', done: t('Enrollment updated.') },
   STUDENT_TRANSFERRED_OUT: { label: t('Transfer Student Out'), tone: 'error', done: t('Student transferred out.') },
+  STUDENT_TRANSFER_OUT_UNDONE: { label: t('Undo Transfer Out'), tone: 'success', done: t('Transfer out undone.') },
+  STUDENT_DELETED: { label: t('Delete Student Registration'), tone: 'error', done: t('Student registration deleted.') },
   PROMOTION_STARTED: { label: t('Prepare Promotion'), tone: 'info', done: t('Promotion prepared.') },
   PROMOTION_CONFIRMED: { label: t('Confirm Promotion'), tone: 'success', done: t('Promotion confirmed.') },
   PROMOTION_PROCESSED: { label: t('Process Promotion'), tone: 'success', done: t('Promotion processed.') },

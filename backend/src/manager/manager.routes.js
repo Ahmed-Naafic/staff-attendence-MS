@@ -10,7 +10,7 @@ import { mountExaminationRoutes } from '../features/examinations/examinations.ro
 import { mountFeeRoutes } from '../features/fees/fees.routes.js';
 import { mountDeviceAdminRoutes } from '../features/devices/devices.routes.js';
 import { readDashboardQuery, schoolDashboard } from '../features/dashboard/schoolDashboard.service.js';
-import { afterEnrollment, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
+import { afterEnrollment, afterTransferOutUndone, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
 import { mountTimetableBuilderRoutes } from '../features/timetable-builder/builder.routes.js';
 import { mountStudentAttendanceRoutes } from '../features/student-attendance/studentAttendance.routes.js';
 import { assignTeaching, cancelAssignment, eligibleTeachers, listTeachingAssignments, sectionTeaching, setAssignmentEnd } from '../features/teaching/teaching.service.js';
@@ -44,7 +44,7 @@ import {
   readStudentUpdate,
   readTransferOut,
 } from '../features/students/studentInput.js';
-import { enrollStudent, getStudent, listStudents, registerStudent, transferOutStudent, updateEnrollment, updateStudent } from '../features/students/students.service.js';
+import { deleteStudent, enrollStudent, getStudent, listStudents, registerStudent, transferOutStudent, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
 import {
   confirmPromotion,
   getPromotion,
@@ -256,6 +256,16 @@ managerRouter.post('/students/:id/transfer-out', async (req, res) => {
   // Fee Management: no fees after an official withdrawal; the withdrawal month by the school's policy.
   await afterWithdrawal(req.branch.school.id, req.params.id);
   res.json({ student });
+});
+// Undo a transfer out made by mistake: the enrollment it ended is active again, and the fees it cancelled come back.
+managerRouter.post('/students/:id/undo-transfer-out', async (req, res) => {
+  const { student, since } = await undoTransferOut(classScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req);
+  await afterTransferOutUndone(req.branch.school.id, student.id, since);
+  res.json({ student });
+});
+// Delete a registration made by mistake (only while nothing is recorded for the student; else 409 STUDENT_HAS_RECORDS).
+managerRouter.post('/students/:id/delete', async (req, res) => {
+  res.json(await deleteStudent(classScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req));
 });
 managerRouter.patch('/enrollments/:id', async (req, res) => {
   const enrollment = await updateEnrollment(classScope(req), req.params.id, readEnrollmentUpdate(jsonBody(req)), req.user, req);

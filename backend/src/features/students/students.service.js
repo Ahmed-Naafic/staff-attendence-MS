@@ -406,6 +406,131 @@ export async function transferOutStudent(scope, id, { reason }, user, req) {
 }
 
 /**
+ * Undo a transfer out made by mistake (School Owner or the branch's Manager), with a reason. The
+ * enrollment the transfer out ended (same timestamp) becomes ACTIVE again in the same section, and the
+ * student is ENROLLED again; a student transferred out before being enrolled goes back to Pending
+ * enrollment. Refused when that academic year is closed, or when the student has been enrolled in
+ * another year since. Fees cancelled by the transfer out are restored by the caller (fees module).
+ * → { student, since } (since: when the transfer out happened).
+ */
+export async function undoTransferOut(scope, id, { reason }, user, req) {
+  const prisma = getPrisma();
+  const existing = await findStudent(prisma, scope, id);
+  const result = await transaction(async (tx) => {
+    await lockBranchForStudents(tx, scope, existing.branchId);
+    const student = await findStudent(tx, scope, id);
+    if (student.status !== 'TRANSFERRED_OUT') throw conflict('NOT_TRANSFERRED_OUT', `${fullName(student)} is not transferred out.`);
+    const since = student.statusChangedAt;
+    const ended = since
+      ? await tx.enrollment.findFirst({
+          where: { studentId: student.id, status: 'TRANSFERRED_OUT', endedAt: since },
+          include: { academicYear: { select: { id: true, name: true, status: true } }, section: { select: { name: true, class: { select: { name: true } } } } },
+        })
+      : null;
+    if (ended) {
+      if (ended.academicYear.status === 'CLOSED') {
+        throw conflict('YEAR_CLOSED', `${ended.academicYear.name} is closed. Its enrollments are kept as they are; enroll the student in the current academic year instead.`);
+      }
+      const later = await tx.enrollment.findFirst({ where: { studentId: student.id, id: { not: ended.id }, OR: [{ status: 'ACTIVE' }, { createdAt: { gt: ended.createdAt } }] }, select: { id: true } });
+      if (later) throw conflict('ENROLLED_SINCE', `${fullName(student)} has another enrollment since. Undo is only possible for the latest enrollment.`);
+      await tx.enrollment.update({ where: { id: ended.id }, data: { status: 'ACTIVE', endedAt: null } });
+    }
+    const status = ended ? 'ENROLLED' : 'PENDING_ENROLLMENT';
+    const updated = await tx.student.update({
+      where: { id: student.id },
+      data: { status, statusReason: null, statusChangedAt: new Date() },
+      include: { branch: { select: { id: true, name: true, code: true } } },
+    });
+    const section = ended ? sectionDisplayName(ended.section.class.name, ended.section.name) : null;
+    await audit(tx, AUDIT_ACTIONS.STUDENT_TRANSFER_OUT_UNDONE, updated, {
+      scope,
+      user,
+      req,
+      description: `Transfer out undone${section ? ` (back in ${section}, ${ended.academicYear.name})` : ''}. Reason: ${reason}`,
+      fields: [
+        { field: 'Status', from: STATUS_LABELS.TRANSFERRED_OUT, to: STATUS_LABELS[status] },
+        { field: 'Transfer out reason', from: student.statusReason ?? 'Not set', to: null },
+        { field: 'Reason', from: null, to: reason },
+      ],
+    });
+    return { student: updated, since };
+  });
+  return { student: toStudent(result.student), since: result.since };
+}
+
+// What keeps a student from being deleted: any record that is part of the school's history.
+const DELETE_BLOCKERS = [
+  ['attendance', (tx, studentId) => tx.studentAttendanceEntry.count({ where: { studentId } })],
+  ['attendance', (tx, studentId) => tx.studentExcuse.count({ where: { studentId } })],
+  ['examinations', (tx, studentId) => tx.examSeat.count({ where: { studentId } })],
+  ['examinations', (tx, studentId) => tx.examMark.count({ where: { studentId } })],
+  ['examinations', (tx, studentId) => tx.examResult.count({ where: { studentId } })],
+  ['promotion', (tx, studentId) => tx.promotionItem.count({ where: { studentId } })],
+  ['fees', (tx, studentId) => tx.feePayment.count({ where: { studentId } })],
+  ['fees', (tx, studentId) => tx.feeInvoice.count({ where: { studentId } })],
+  ['fees', (tx, studentId) => tx.studentDiscount.count({ where: { studentId } })],
+  ['fees', (tx, studentId) => tx.studentFeeAdjustment.count({ where: { studentId } })],
+  ['fees', (tx, studentId) => tx.feeClearanceException.count({ where: { studentId } })],
+  ['fees', (tx, studentId) => tx.feeReminderLog.count({ where: { studentId } })],
+  // Fees someone paid, invoiced or changed by hand (generated fees nobody touched go with the student).
+  [
+    'fees',
+    (tx, studentId) =>
+      tx.feeObligation.count({
+        where: { studentId, OR: [{ paidAmount: { gt: 0 } }, { allocations: { some: {} } }, { invoiceLines: { some: {} } }, { changes: { some: { actorId: { not: null } } } }] },
+      }),
+  ],
+];
+
+/**
+ * Delete a student registered by mistake (School Owner or the branch's Manager), with a reason. Only
+ * while nothing is recorded for them: no attendance, examinations, promotion, payments, invoices,
+ * discounts or fees changed by hand; otherwise 409 STUDENT_HAS_RECORDS (transfer them out instead).
+ * Their enrollments and the fees generated automatically go with them. The audit log keeps who deleted
+ * whom (name, Student ID), when and why; the Student ID is never reused.
+ */
+export async function deleteStudent(scope, id, { reason }, user, req) {
+  const prisma = getPrisma();
+  const existing = await findStudent(prisma, scope, id);
+  await transaction(async (tx) => {
+    await lockBranchForStudents(tx, scope, existing.branchId);
+    const student = await findStudent(tx, scope, id);
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`fee-account:${student.id}`}))`;
+    const found = new Set();
+    for (const [kind, count] of DELETE_BLOCKERS) if (!found.has(kind) && (await count(tx, student.id)) > 0) found.add(kind);
+    if (found.size) {
+      throw conflict(
+        'STUDENT_HAS_RECORDS',
+        `${fullName(student)} already has attendance, examination, promotion or fee records, so the registration cannot be deleted. Transfer the student out instead.`,
+        { records: [...found] },
+      );
+    }
+    const obligations = (await tx.feeObligation.findMany({ where: { studentId: student.id }, select: { id: true } })).map((o) => o.id);
+    if (obligations.length) {
+      await tx.feeObligationDiscount.deleteMany({ where: { obligationId: { in: obligations } } });
+      await tx.feeObligationChange.deleteMany({ where: { obligationId: { in: obligations } } });
+      await tx.feeObligation.deleteMany({ where: { id: { in: obligations } } });
+    }
+    const enrollments = await tx.enrollment.deleteMany({ where: { studentId: student.id } });
+    await tx.student.delete({ where: { id: student.id } });
+    await audit(tx, AUDIT_ACTIONS.STUDENT_DELETED, student, {
+      scope,
+      user,
+      req,
+      description: `Registration of ${fullName(student)} (${student.studentNumber}) deleted. Reason: ${reason}`,
+      fields: [
+        { field: 'Student', from: `${fullName(student)} (${student.studentNumber})`, to: null },
+        { field: 'Status', from: STATUS_LABELS[student.status], to: null },
+        { field: 'Enrollments removed', from: null, to: String(enrollments.count) },
+        { field: 'Unpaid generated fees removed', from: null, to: String(obligations.length) },
+        { field: 'Reason', from: null, to: reason },
+      ],
+    });
+  });
+  return { id: existing.id };
+}
+
+/**
  * Moves an enrolled student to another branch of the school (School Owner), with a reason: their
  * ACTIVE enrollment moves to a section of the same academic year in the other branch, and the profile
  * belongs to that branch from now on. Their Student ID, history and financial account stay with them
