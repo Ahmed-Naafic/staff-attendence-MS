@@ -81,7 +81,8 @@ export function mountFeeRoutes(router, scopeOf, role) {
 
   router.use('/fees', requireFees(scopeOf));
   // School-wide policies are the School Owner's: a branch role's change is refused before its content is read.
-  const OWNER_ONLY = /^\/(settings|branding|structures|exam-fees|discount-policies)(\/|$)/;
+  // Fee structures and examination fees: also Managers when the school allows it (checked by the service).
+  const OWNER_ONLY = /^\/(settings|branding|discount-policies)(\/|$)/;
   router.use('/fees', (req, res, next) => (role !== 'OWNER' && req.method !== 'GET' && OWNER_ONLY.test(req.path) ? next(forbidden('Only the School Owner changes school fee policies.')) : next()));
 
   // Overview and generation.

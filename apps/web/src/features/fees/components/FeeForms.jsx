@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Alert, Button, Checkbox, Input, Modal, Select, Textarea } from '../../../components/ui';
+import { Alert, Button, Checkbox, Input, Modal, RadioGroup, Select, Textarea } from '../../../components/ui';
 import { useApiData } from '../../../hooks/useApiData.js';
 import { requestFailure } from '../../../hooks/useDialogForm.js';
 import { addCharge, assignDiscount, createAdjustment, createBulkInvoices, createInvoice, loadPolicies, transferStudentBranch } from '../data/feeApi.js';
-import { money, percent, toCents, yearMonths } from '../utils/feeFormat.js';
+import { fromCents, money, percent, toCents, yearMonths } from '../utils/feeFormat.js';
 import { StudentPicker } from './PaymentDrawer.jsx';
 
 import { t } from '../../../i18n/index.js';
@@ -69,23 +69,75 @@ export function AdjustmentModal({ role, open, onClose, onDone, student, year, cu
   );
 }
 
-/** Another charge (uniform, transport, books…) added to a student's account. */
-export function ChargeModal({ role, open, onClose, onDone, student, currency }) {
-  const f = useForm(open, { title: '', amount: '', dueDate: '', reason: '' });
+/**
+ * Adds a charge to a student's account: one month's monthly fee (a month the monthly run did not
+ * charge; the amount defaults to the student's usual monthly fee) or another charge (uniform,
+ * transport, books…). months: the account's month grid of the current year (null: monthly fees cannot
+ * be charged here).
+ */
+export function ChargeModal({ role, open, onClose, onDone, student, currency, months = null }) {
+  const chargeable = (months ?? []).filter((m) => m.state === 'not_charged' || m.state === 'upcoming');
+  const first = chargeable.find((m) => m.state === 'not_charged') ?? chargeable[0];
+  const f = useForm(open, { type: first ? 'monthly' : 'other', month: first?.month.slice(0, 7) ?? '', title: '', amount: first ? fromCents(first.usualFee) : '', dueDate: '', reason: '' });
+  const monthly = f.values.type === 'monthly';
+  const chosen = chargeable.find((m) => m.month.slice(0, 7) === f.values.month);
+  const pickMonth = (value) => {
+    f.set('month', value);
+    const m = chargeable.find((x) => x.month.slice(0, 7) === value);
+    f.set('amount', fromCents(m?.usualFee));
+  };
   const save = () =>
     f.submit(async () => {
       const cents = toCents(f.values.amount);
-      if (!f.values.title.trim()) throw fail(t('Name the charge.'));
-      if (!cents) throw fail(t('Enter the amount.'));
+      if (monthly) {
+        if (!f.values.month) throw fail(t('Choose the month.'));
+        if (!cents) throw fail(t('Enter the amount.'));
+      } else {
+        if (!f.values.title.trim()) throw fail(t('Name the charge.'));
+        if (!cents) throw fail(t('Enter the amount.'));
+      }
       if (!f.values.reason.trim()) throw fail(t('Give a reason.'));
-      return addCharge(role, student.id, { title: f.values.title.trim(), amount: cents, dueDate: f.values.dueDate || null, reason: f.values.reason.trim() });
+      const common = { amount: cents, dueDate: f.values.dueDate || null, reason: f.values.reason.trim() };
+      return addCharge(role, student.id, monthly ? { type: 'monthly', month: f.values.month, ...common } : { type: 'other', title: f.values.title.trim(), ...common });
     }, onDone);
+  const types = [
+    { value: 'monthly', label: t('Monthly fee'), description: chargeable.length ? t('A month not charged yet.') : t('Every month of this year is already charged.'), disabled: !chargeable.length },
+    { value: 'other', label: t('Other charge'), description: t('Uniform, transport, books…') },
+  ];
+  const changed = monthly && chosen?.usualFee != null && toCents(f.values.amount) !== null && toCents(f.values.amount) !== chosen.usualFee;
   return (
-    <Modal open={open} onClose={onClose} title={t('Add a charge · {v1}', { v1: student?.name ?? '' })} description={t('A separate obligation on the student\'s account, shown on invoices as another charge.')} loading={f.saving} footer={<Footer onClose={onClose} saving={f.saving} onSave={save} label={t('Add charge')} />}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={t('Add a charge · {v1}', { v1: student?.name ?? '' })}
+      description={monthly ? t('Charges the monthly fee of one month, like the monthly run does. Discounts apply.') : t("A separate obligation on the student's account, shown on invoices as another charge.")}
+      loading={f.saving}
+      footer={<Footer onClose={onClose} saving={f.saving} onSave={save} label={monthly ? t('Charge monthly fee') : t('Add charge')} />}
+    >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Input label={t('Charge')} placeholder={t('e.g. Uniform')} required value={f.values.title} onChange={(e) => f.set('title', e.target.value)} fieldClassName="sm:col-span-2" maxLength={80} />
-        <Input label={t('Amount ({currency})', { currency })} inputMode="decimal" required value={f.values.amount} onChange={(e) => f.set('amount', e.target.value)} />
-        <Input label={t('Due date')} type="date" value={f.values.dueDate} onChange={(e) => f.set('dueDate', e.target.value)} hint={t('Empty: today.')} />
+        {months && <RadioGroup legend={t('What to charge')} value={f.values.type} onChange={(v) => f.set('type', v)} options={types} orientation="horizontal" className="sm:col-span-2" />}
+        {monthly ? (
+          <Select
+            label={t('Month')}
+            required
+            value={f.values.month}
+            onChange={(e) => pickMonth(e.target.value)}
+            options={chargeable.map((m) => ({ value: m.month.slice(0, 7), label: m.state === 'upcoming' ? t('{month} (upcoming)', { month: m.fullLabel }) : m.fullLabel }))}
+            fieldClassName="sm:col-span-2"
+          />
+        ) : (
+          <Input label={t('Charge')} placeholder={t('e.g. Uniform')} required value={f.values.title} onChange={(e) => f.set('title', e.target.value)} fieldClassName="sm:col-span-2" maxLength={80} />
+        )}
+        <Input
+          label={t('Amount ({currency})', { currency })}
+          inputMode="decimal"
+          required
+          value={f.values.amount}
+          onChange={(e) => f.set('amount', e.target.value)}
+          hint={monthly ? (chosen?.usualFee != null ? t('Usual monthly fee: {money}.', { money: money(chosen.usualFee, currency) }) : t('This class has no monthly fee for that month.')) : undefined}
+        />
+        <Input label={t('Due date')} type="date" value={f.values.dueDate} onChange={(e) => f.set('dueDate', e.target.value)} hint={monthly ? t("Empty: the month's due day (today at the earliest).") : t('Empty: today.')} />
+        {changed && <Alert variant="warning" className="sm:col-span-2">{t("This differs from the usual monthly fee. Managers may only lower it, within the school's limit.")}</Alert>}
         <Textarea label={t('Reason')} required rows={2} value={f.values.reason} onChange={(e) => f.set('reason', e.target.value)} fieldClassName="sm:col-span-2" />
         {f.error && <Alert variant="error" className="sm:col-span-2">{f.error}</Alert>}
       </div>
