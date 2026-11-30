@@ -31,6 +31,7 @@ export const FEE_SETTINGS = {
   // Monthly fees
   dueDay: { group: 'monthly', label: 'Day of the month a monthly fee is due', kind: 'int', min: 1, max: 28, fallback: 10, help: 'Fees are generated on the 1st; after this day an unpaid fee is overdue.' },
   overdueGraceDays: { group: 'monthly', label: 'Grace days before a fee counts as overdue', kind: 'int', min: 0, max: 60, fallback: 0 },
+  managersSetStructures: { group: 'monthly', label: 'Managers may set fee structures and examination fees', kind: 'boolean', fallback: true, help: 'A class has one fee structure for every branch. Months already charged keep their amounts; every change is in the audit log.' },
   autoGenerate: { group: 'monthly', label: 'Generate monthly fees automatically on the 1st', kind: 'boolean', fallback: true, help: 'Off: fees are generated only when someone runs the generation.' },
   billingStartMonth: { group: 'monthly', label: 'First month EduTrack charges monthly fees', kind: 'month', fallback: null, help: 'Empty: from the start of the academic year (each student from their enrollment month). Set it when your school starts using EduTrack fees during a year, so earlier months are not charged.' },
   generationAlertAfter: { group: 'monthly', label: 'Tell the School Owner after this many failed generation attempts', kind: 'int', min: 1, max: 10, fallback: 3 },

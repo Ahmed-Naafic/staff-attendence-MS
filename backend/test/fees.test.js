@@ -197,8 +197,16 @@ describe('Fee Management', () => {
   });
 
   test('fee structures charge each student from their enrollment month; no duplicates', async () => {
+    // Managers set fee structures only while the school allows it (on by default).
+    assert.equal((await manager('/structures')).body.canEdit, true);
+    ok(await owner('/settings', { method: 'PUT', body: { values: { managersSetStructures: false } } }));
+    assert.equal((await manager('/structures')).body.canEdit, false);
     assert.equal((await manager('/structures', { method: 'POST', body: { class: ctx.class.id, monthlyFee: 2000 } })).status, 403);
-    ok(await owner('/structures', { method: 'POST', body: { class: ctx.class.id, monthlyFee: 2000 } }), 201);
+    assert.equal((await manager('/exam-fees', { method: 'PUT', body: { rates: [] } })).status, 403);
+    ok(await owner('/settings', { method: 'PUT', body: { values: { managersSetStructures: true } } }));
+    ok(await manager('/structures', { method: 'POST', body: { class: ctx.class.id, monthlyFee: 2000 } }), 201);
+    const made = await prisma.auditEvent.findFirst({ where: { schoolId: ctx.school.id, action: 'FEE_STRUCTURE_CREATED' } });
+    assert.equal(made.actorRole, 'MANAGER');
     const s1 = await obligationsOf(S.s1.id, { kind: 'MONTHLY' });
     assert.deepEqual(s1.map((o) => o.billingMonth.toISOString().slice(0, 10)), [addMonths(month, -2), addMonths(month, -1), month]);
     assert.ok(s1.every((o) => o.netAmount === 2000 && o.branchId === ctx.b1.id));
@@ -644,5 +652,72 @@ describe('Fee Management', () => {
     assert.equal(await prisma.auditEvent.count({ where: { action: 'FEE_ACCESS_REVOKED', targetId: staff.id } }), 1);
     // The database keeps the access to staff members.
     await assert.rejects(prisma.user.update({ where: { id: ctx.accountantId }, data: { feeAccess: true } }));
+  });
+
+  test('a monthly fee can be charged by hand: months not charged only, the usual fee by default, Manager limits apply', async () => {
+    // A student enrolled without the monthly run (no month charged yet).
+    const s = await prisma.student.create({
+      data: { schoolId: ctx.school.id, branchId: ctx.b1.id, studentNumber: `TFEE${tag}-s5`, firstName: 's5', lastName: 'Test', nameKey: `s5 ${lower}`, gender: 'MALE', dateOfBirth: new Date('2012-01-01T00:00:00Z'), guardianName: 'Guardian', guardianPhone: '+252 61 7654321', status: 'ENROLLED' },
+    });
+    await prisma.enrollment.create({ data: { schoolId: ctx.school.id, branchId: ctx.b1.id, studentId: s.id, academicYearId: ctx.year.id, sectionId: ctx.secA.id, enrolledAt: new Date() } });
+    const charge = (who, body) => who(`/students/${s.id}/charges`, { method: 'POST', body });
+    const past = addMonths(month, -1);
+    const account = await manager(`/students/${s.id}`);
+    ok(account);
+    const grid = Object.fromEntries(account.body.months.map((m) => [m.month, m]));
+    assert.equal(grid[past].state, 'not_charged');
+    assert.equal(grid[past].usualFee, 2000);
+    assert.equal(grid[addMonths(month, 1)].usualFee, 2500, 'the fee change from next month');
+
+    assert.equal((await charge(manager, { type: 'monthly', month: past.slice(0, 7) })).status, 400, 'a reason is required');
+    assert.equal((await charge(manager, { type: 'weekly', month: past.slice(0, 7), reason: 'x' })).status, 400);
+    assert.equal((await charge(accountant, { type: 'monthly', month: past.slice(0, 7), reason: 'Late enrollment' })).status, 403);
+    const outside = await charge(manager, { type: 'monthly', month: addMonths(month, -3).slice(0, 7), reason: 'x' });
+    assert.equal(outside.status, 409);
+    assert.equal(outside.body.code, 'OUTSIDE_YEAR');
+
+    // Empty amount: the usual monthly fee; a past month is due today at the earliest.
+    const charged = await charge(manager, { type: 'monthly', month: past.slice(0, 7), reason: 'Joined late, pays last month' });
+    ok(charged, 201);
+    const o = await prisma.feeObligation.findUnique({ where: { id: charged.body.id } });
+    assert.equal(o.kind, 'MONTHLY');
+    assert.equal(o.billingMonth.toISOString().slice(0, 10), past);
+    assert.equal(o.source, 'MANUAL');
+    assert.equal(o.title, (await obligationsOf(S.s1.id, { kind: 'MONTHLY', billingMonth: new Date(`${past}T00:00:00Z`) }))[0].title, 'titled like a generated fee');
+    assert.equal(o.standardAmount, 2000);
+    assert.equal(o.netAmount, 2000);
+    assert.equal(o.status, 'OPEN');
+    assert.ok(o.dueDate.toISOString().slice(0, 10) >= today);
+    assert.equal(o.branchId, ctx.b1.id);
+    const change = await prisma.feeObligationChange.findFirst({ where: { obligationId: o.id } });
+    assert.equal(change.type, 'CHARGED');
+    assert.equal(change.reason, 'Joined late, pays last month');
+
+    // One monthly fee per student and month.
+    const again = await charge(owner, { type: 'monthly', month: past.slice(0, 7), reason: 'Again' });
+    assert.equal(again.status, 409);
+    assert.equal(again.body.code, 'MONTH_CHARGED');
+
+    // A different amount follows the adjustment rules: Managers only lower it, within the limit.
+    assert.equal((await charge(manager, { type: 'monthly', month: month.slice(0, 7), amount: 3000, reason: 'More' })).status, 403);
+    assert.equal((await charge(manager, { type: 'monthly', month: month.slice(0, 7), amount: 500, reason: 'Hardship' })).status, 403);
+    const cheaper = await charge(manager, { type: 'monthly', month: month.slice(0, 7), amount: 1500, reason: 'Hardship', dueDate: addDays(today, 10) });
+    ok(cheaper, 201);
+    const reduced = await prisma.feeObligation.findUnique({ where: { id: cheaper.body.id } });
+    assert.equal(reduced.standardAmount, 2000);
+    assert.equal(reduced.netAmount, 1500);
+    assert.equal(reduced.dueDate.toISOString().slice(0, 10), addDays(today, 10));
+    const event = await prisma.auditEvent.findFirst({ where: { schoolId: ctx.school.id, action: 'FEE_CHARGE_ADDED', targetId: s.id }, orderBy: { occurredAt: 'desc' } });
+    assert.match(event.description, /charged by hand \(usual/);
+    // The Owner may charge more.
+    ok(await charge(owner, { type: 'monthly', month: addMonths(month, 1).slice(0, 7), amount: 3000, reason: 'Extra classes' }), 201);
+
+    // The monthly run then leaves the month alone (no duplicate).
+    const before = await prisma.feeObligation.count({ where: { studentId: s.id } });
+    ok(await manager('/generation/run', { method: 'POST', body: {} }));
+    assert.equal(await prisma.feeObligation.count({ where: { studentId: s.id } }), before);
+    const after = await manager(`/students/${s.id}`);
+    assert.equal(after.body.months.find((m) => m.month === past).state, 'unpaid');
+    assert.equal(after.body.months.find((m) => m.month === past).usualFee, null);
   });
 });
