@@ -14,7 +14,7 @@ import { managerRouter } from './manager/manager.routes.js';
 import { ownerRouter } from './owner/owner.routes.js';
 import { accountantRouter } from './accountant/accountant.routes.js';
 import { notificationJobHandler, notificationsRouter } from './features/notifications/notifications.routes.js';
-import { validateStorageConfigAtStartup } from './common/storage/storageConfig.js';
+import { checkStorageConfig, validateStorageConfigAtStartup } from './common/storage/storageConfig.js';
 
 // File storage (Supabase): configuration problems are logged once, without secrets; with
 // STORAGE_REQUIRED=true a missing or invalid configuration stops the server here.
@@ -44,8 +44,10 @@ app.use('/api', (req, res, next) => {
 });
 app.use('/api', sameOrigin);
 
+// Public: whether file storage is configured (yes/no only; never which variable is wrong or any
+// value). The bucket is checked on first use, so configured=true does not prove uploads work.
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' });
+  res.json({ status: 'ok', storage: { configured: checkStorageConfig(env).configured } });
 });
 
 // Public (no sign-in): the platform name and logo/favicon links for the sign-in page and the app shell,

@@ -49,7 +49,7 @@ To rebuild an empty platform: new Neon project → set `DATABASE_URL`/`DIRECT_UR
 ## 7. After any recovery
 
 1. If the backup was older than the latest migration: `cd backend && npx prisma migrate deploy` with production's `DIRECT_URL`.
-2. `GET /api/health` → `{"status":"ok"}`; sign in as Super Admin; open Dashboard and a school.
+2. `GET /api/health` → `{"status":"ok","storage":{"configured":true}}`; sign in as Super Admin; open Dashboard and a school.
 3. Tell school owners what was restored and from when; Managers re-enter records made after that time.
 4. Staff phones re-upload waiting attendance automatically.
 5. Record: what happened, the time chosen, the recovery-point branch name, how long it took (actual RTO), what was lost (actual RPO).
