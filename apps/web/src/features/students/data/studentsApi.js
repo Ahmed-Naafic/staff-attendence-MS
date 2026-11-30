@@ -23,6 +23,11 @@ export const loadStudent = async (role, studentId) => (await apiRequest(`${base(
 export const registerStudent = async (role, values) => (await apiRequest(`${base(role)}/students`, { method: 'POST', body: values })).student;
 export const updateStudent = async (role, studentId, values) => (await apiRequest(`${base(role)}/students/${id(studentId)}`, { method: 'PATCH', body: values })).student;
 
+/** Undo a transfer out made by mistake → the student (enrolled again, or pending enrollment). */
+export const undoTransferOut = async (role, studentId, reason) => (await apiRequest(`${base(role)}/students/${id(studentId)}/undo-transfer-out`, { method: 'POST', body: { reason } })).student;
+/** Delete a registration made by mistake; 409 STUDENT_HAS_RECORDS once anything is recorded for the student. */
+export const deleteStudent = (role, studentId, reason) => apiRequest(`${base(role)}/students/${id(studentId)}/delete`, { method: 'POST', body: { reason } });
+
 // ---- Manager only ----
 export const enrollStudent = async (studentId, sectionId) => (await apiRequest(`/manager/students/${id(studentId)}/enrollments`, { method: 'POST', body: { sectionId } })).enrollment;
 /** values: { sectionId?, result?: 'PASSED' | 'FAILED' | null } */

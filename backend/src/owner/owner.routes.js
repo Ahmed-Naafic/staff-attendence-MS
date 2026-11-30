@@ -89,9 +89,9 @@ import {
   updateClass,
   updateSection,
 } from '../features/classes/classes.service.js';
-import { readBranchTransfer, readStudentListQuery, readStudentRegistration, readStudentUpdate } from '../features/students/studentInput.js';
-import { getStudent, listStudents, registerStudent, transferStudentBranch, updateStudent } from '../features/students/students.service.js';
-import { syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
+import { readBranchTransfer, readStudentListQuery, readStudentRegistration, readStudentUpdate, readTransferOut } from '../features/students/studentInput.js';
+import { deleteStudent, getStudent, listStudents, registerStudent, transferStudentBranch, undoTransferOut, updateStudent } from '../features/students/students.service.js';
+import { afterTransferOutUndone, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
 import { getPromotion, listPromotions } from '../features/students/promotions.service.js';
 import { readAcademicYearCreation, readAcademicYearStart, readAcademicYearUpdate } from '../features/academic-years/academicYearInput.js';
 import {
@@ -356,7 +356,7 @@ ownerRouter.post('/sections/:id/reactivate', async (req, res) => {
   res.json({ section: await reactivateSection(classScope(req), req.params.id, req.user, req) });
 });
 
-// ---- Students of every branch of the school (profiles; enrollment and promotion are the Managers') ----
+// ---- Students of every branch of the school (profiles, undoing a transfer out, deleting a registration made by mistake; enrollment and promotion are the Managers') ----
 const studentScope = (req) => ({ school: req.school, branch: null });
 
 ownerRouter.get('/students', async (req, res) => {
@@ -378,6 +378,16 @@ ownerRouter.post('/students/:id/transfer-branch', async (req, res) => {
   const student = await transferStudentBranch(studentScope(req), req.params.id, readBranchTransfer(jsonBody(req)), req.user, req);
   await syncStudentExamFees(req.school.id, student.id).catch(() => {});
   res.json({ student: { id: student.id, branch: student.branch } });
+});
+// Undo a transfer out made by mistake: the enrollment it ended is active again, and the fees it cancelled come back.
+ownerRouter.post('/students/:id/undo-transfer-out', async (req, res) => {
+  const { student, since } = await undoTransferOut(studentScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req);
+  await afterTransferOutUndone(req.school.id, student.id, since);
+  res.json({ student });
+});
+// Delete a registration made by mistake (only while nothing is recorded for the student; else 409 STUDENT_HAS_RECORDS).
+ownerRouter.post('/students/:id/delete', async (req, res) => {
+  res.json(await deleteStudent(studentScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req));
 });
 // Promotions of every branch (read only).
 ownerRouter.get('/promotions', async (req, res) => {

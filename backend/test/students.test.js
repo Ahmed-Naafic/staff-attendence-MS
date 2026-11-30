@@ -140,6 +140,9 @@ after(async () => {
   await prisma.auditEvent.deleteMany({ where: { OR: [{ schoolId: { in: schoolIds } }, { actorId: { in: userIds } }] } });
   await prisma.promotionItem.deleteMany({ where: { batchId: { in: batchIds } } });
   await prisma.promotionBatch.deleteMany({ where: { id: { in: batchIds } } });
+  const obligationIds = (await prisma.feeObligation.findMany({ where: { schoolId: { in: schoolIds } }, select: { id: true } })).map((o) => o.id);
+  await prisma.feeObligationChange.deleteMany({ where: { obligationId: { in: obligationIds } } });
+  await prisma.feeObligation.deleteMany({ where: { id: { in: obligationIds } } });
   await prisma.enrollment.updateMany({ where: { schoolId: { in: schoolIds } }, data: { previousEnrollmentId: null } });
   await prisma.enrollment.deleteMany({ where: { schoolId: { in: schoolIds } } });
   await prisma.student.deleteMany({ where: { schoolId: { in: schoolIds } } });
@@ -165,6 +168,8 @@ describe('access by role', () => {
     ['POST', `/api/manager/students/${id}/enrollments`, { sectionId: id }],
     ['PATCH', `/api/manager/enrollments/${id}`, { result: 'PASSED' }],
     ['POST', `/api/manager/students/${id}/transfer-out`, { reason: 'Moving' }],
+    ['POST', `/api/manager/students/${id}/undo-transfer-out`, { reason: 'Mistake' }],
+    ['POST', `/api/manager/students/${id}/delete`, { reason: 'Mistake' }],
     ['GET', '/api/manager/promotions'],
     ['POST', '/api/manager/promotions', {}],
     ['POST', `/api/manager/promotions/${id}/confirm`, { confirm: 'PROCESS' }],
@@ -172,7 +177,7 @@ describe('access by role', () => {
   ];
   test('STAFF and SUPER_ADMIN cannot register, enroll or promote (403)', async () => {
     for (const role of ['STAFF', 'SUPER_ADMIN']) {
-      for (const [method, path, body] of [...managerEndpoints, ['GET', '/api/owner/students'], ['POST', '/api/owner/students', {}]]) {
+      for (const [method, path, body] of [...managerEndpoints, ['GET', '/api/owner/students'], ['POST', '/api/owner/students', {}], ['POST', `/api/owner/students/${id}/undo-transfer-out`, { reason: 'Mistake' }], ['POST', `/api/owner/students/${id}/delete`, { reason: 'Mistake' }]]) {
         assert.equal((await as(role)(path, { method, body })).status, 403, `${role} ${method} ${path}`);
       }
     }
@@ -410,6 +415,124 @@ describe('bulk academic year enrollment and promotion', () => {
     const id = batch.batch.id;
     assert.equal((await promotion(`/${id}/items`, { method: 'PATCH', body: { items: [{ id: item('unknown7A').id, decision: 'PROMOTE' }] } })).body.code, 'NOT_DRAFT');
     assert.equal((await promotion(`/${id}/confirm`, { method: 'POST', body: { confirm: 'PROCESS' } })).body.code, 'NOT_DRAFT');
+  });
+});
+
+describe('correcting mistakes: undo a transfer out, delete a registration', () => {
+  // A fee of next month (always cancelled by a withdrawal), written directly: fees are off for the test school.
+  const nextMonth = () => {
+    const d = new Date();
+    return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
+  };
+  const fee = (student, enrollment, values = {}) =>
+    prisma.feeObligation.create({
+      data: {
+        schoolId: schools.A.id,
+        branchId: branches.A1.id,
+        studentId: student.id,
+        enrollmentId: enrollment?.id ?? null,
+        academicYearId: years.current.id,
+        kind: 'MONTHLY',
+        billingMonth: nextMonth(),
+        title: `Monthly fee ${randomBytes(2).toString('hex')}`,
+        standardAmount: 1000,
+        amount: 1000,
+        netAmount: 1000,
+        dueDate: nextMonth(),
+        source: 'GENERATED',
+        ...values,
+      },
+    });
+  const undo = (studentId, body = { reason: 'Transferred out by mistake' }, who = managerA1) =>
+    who(`/api/${who === ownerA ? 'owner' : 'manager'}/students/${studentId}/undo-transfer-out`, { method: 'POST', body });
+  const remove = (studentId, body = { reason: 'Registered by mistake' }, who = managerA1) =>
+    who(`/api/${who === ownerA ? 'owner' : 'manager'}/students/${studentId}/delete`, { method: 'POST', body });
+  const transfer = (studentId) => managerA1(`/api/manager/students/${studentId}/transfer-out`, { method: 'POST', body: { reason: 'Family moved' } });
+
+  test('undo: the same enrollment is active again, the student enrolled, the fees the withdrawal cancelled are back; audited', async () => {
+    const { student, enrollment } = await enrolledStudent('6B');
+    const charged = await fee(student, enrollment);
+    // Cancelled by a person before: stays cancelled.
+    const byHand = await fee(student, enrollment, { kind: 'OTHER', billingMonth: null, status: 'CANCELLED', cancelledAt: new Date(), cancelReason: 'Waived', cancelledByName: 'Hodan' });
+    assert.equal((await transfer(student.id)).status, 200);
+    assert.equal((await prisma.feeObligation.findUnique({ where: { id: charged.id } })).status, 'CANCELLED');
+
+    assert.equal((await undo(student.id, {})).status, 400, 'a reason is required');
+    assert.equal((await undo(student.id, undefined, managerA2)).status, 404, 'another branch’s Manager');
+    const res = await undo(student.id);
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    assert.equal(res.body.student.status, 'enrolled');
+    const back = await prisma.enrollment.findUnique({ where: { id: enrollment.id } });
+    assert.equal(back.status, 'ACTIVE');
+    assert.equal(back.endedAt, null);
+    assert.equal(back.sectionId, sections['6B'].id);
+    const stored = await prisma.student.findUnique({ where: { id: student.id } });
+    assert.equal(stored.statusReason, null);
+    const restored = await prisma.feeObligation.findUnique({ where: { id: charged.id }, include: { changes: true } });
+    assert.equal(restored.status, 'OPEN');
+    assert.equal(restored.cancelReason, null);
+    assert.ok(restored.changes.some((c) => c.type === 'REINSTATED' && c.reason === 'The transfer out was undone.'));
+    assert.equal((await prisma.feeObligation.findUnique({ where: { id: byHand.id } })).status, 'CANCELLED');
+    const event = await prisma.auditEvent.findFirst({ where: { targetId: student.id, action: 'STUDENT_TRANSFER_OUT_UNDONE' } });
+    assert.match(event.description, /Transfer out undone \(back in Grade 6B, 2025\/2026\)/);
+    assert.match(event.description, /Reason: Transferred out by mistake/);
+
+    const again = await undo(student.id);
+    assert.equal(again.status, 409);
+    assert.equal(again.body.code, 'NOT_TRANSFERRED_OUT');
+  });
+
+  test('undo by the School Owner; a student transferred out before enrolling goes back to pending enrollment', async () => {
+    const student = (await register()).body.student;
+    assert.equal((await transfer(student.id)).status, 200);
+    const res = await undo(student.id, undefined, ownerA);
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    assert.equal(res.body.student.status, 'pending_enrollment');
+  });
+
+  test('undo is refused when the academic year of that enrollment is closed', async () => {
+    const student = (await register()).body.student;
+    const at = new Date();
+    await prisma.enrollment.create({
+      data: { schoolId: schools.A.id, branchId: branches.A1.id, studentId: student.id, academicYearId: years.closed.id, sectionId: sections.old6A.id, entry: 'NEW', status: 'TRANSFERRED_OUT', endedAt: at },
+    });
+    await prisma.student.update({ where: { id: student.id }, data: { status: 'TRANSFERRED_OUT', statusReason: 'Left', statusChangedAt: at } });
+    const res = await undo(student.id);
+    assert.equal(res.status, 409);
+    assert.equal(res.body.code, 'YEAR_CLOSED');
+    assert.equal((await prisma.student.findUnique({ where: { id: student.id } })).status, 'TRANSFERRED_OUT', 'nothing changed');
+  });
+
+  test('delete: a registration made by mistake is removed with its enrollment and untouched fees; audited by name and Student ID', async () => {
+    const pending = (await register()).body.student;
+    assert.equal((await remove(pending.id, {})).status, 400, 'a reason is required');
+    assert.equal((await remove(pending.id, undefined, managerA2)).status, 404, 'another branch’s Manager');
+    let res = await remove(pending.id);
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    assert.equal(await prisma.student.findUnique({ where: { id: pending.id } }), null);
+    const event = await prisma.auditEvent.findFirst({ where: { targetId: pending.id, action: 'STUDENT_DELETED' } });
+    assert.equal(event.targetName, `${pending.fullName} (${pending.studentNumber})`);
+    assert.match(event.description, /Reason: Registered by mistake/);
+    assert.equal((await managerA1(`/api/manager/students/${pending.id}`)).status, 404);
+
+    const { student, enrollment } = await enrolledStudent('6A');
+    const untouched = await fee(student, enrollment);
+    res = await remove(student.id, undefined, ownerA);
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    assert.equal(await prisma.enrollment.findUnique({ where: { id: enrollment.id } }), null);
+    assert.equal(await prisma.feeObligation.findUnique({ where: { id: untouched.id } }), null);
+  });
+
+  test('delete is refused once something is recorded for the student (a paid fee); nothing is removed', async () => {
+    const { student, enrollment } = await enrolledStudent('6A');
+    await fee(student, enrollment, { paidAmount: 500 });
+    const res = await remove(student.id);
+    assert.equal(res.status, 409);
+    assert.equal(res.body.code, 'STUDENT_HAS_RECORDS');
+    assert.deepEqual(res.body.details.records, ['fees']);
+    assert.match(res.body.error, /Transfer the student out instead/);
+    assert.ok(await prisma.student.findUnique({ where: { id: student.id } }));
+    assert.ok(await prisma.enrollment.findUnique({ where: { id: enrollment.id } }));
   });
 });
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { History } from 'lucide-react';
 import { PageContainer, PageHeader } from '../../../components/layout';
 import {
@@ -20,10 +20,10 @@ import {
 import { useApiData } from '../../../hooks/useApiData.js';
 import { formatDate } from '../../../lib/format.js';
 import { useSession } from '../../auth';
-import { EnrollModal, EnrollmentModal, StudentFormModal, TransferOutModal } from '../components/StudentModals.jsx';
+import { DeleteStudentModal, EnrollModal, EnrollmentModal, StudentFormModal, TransferOutModal, UndoTransferOutModal } from '../components/StudentModals.jsx';
 import { loadStudent } from '../data/studentsApi.js';
 import { DECISION, ENROLLMENT_STATUS, ENTRY, RESULT, STUDENT_STATUS } from '../utils/studentRules.js';
-
+
 import { t } from '../../../i18n/index.js';
 function Detail({ label, children }) {
   return (
@@ -37,7 +37,7 @@ function Detail({ label, children }) {
 /**
  * One student: the permanent profile, the enrollment history (one row per academic year, with how the
  * student arrived and what was decided at the end), and — for the branch's Manager — enroll, update the
- * current enrollment (section or year-end result) and transfer out. Owners view and edit profiles.
+ * current enrollment (section or year-end result) and transfer out. Owners view and edit profiles. Both can undo a transfer out and delete a registration made by mistake.
  */
 export default function StudentProfilePage() {
   const { studentId } = useParams();
@@ -47,6 +47,7 @@ export default function StudentProfilePage() {
   const [version, setVersion] = useState(0);
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
+  const navigate = useNavigate();
   const { status, data: student, error, retry } = useApiData(() => loadStudent(role, studentId), `${studentId}|${version}`);
   const done = (message) => (result) => {
     setDialog(null);
@@ -81,6 +82,9 @@ export default function StudentProfilePage() {
   const active = student.enrollments.find((e) => e.status === 'active');
   const canEnroll = manager && student.status !== 'graduated';
   const canTransfer = manager && ['enrolled', 'pending_enrollment'].includes(student.status);
+  // Corrections of mistakes (School Owner or Manager): undo a transfer out; delete a registration (the server refuses once anything is recorded).
+  const canUndoTransfer = student.status === 'transferred_out';
+  const canDelete = student.status !== 'graduated';
   const statusInfo = STUDENT_STATUS[student.status];
 
   return (
@@ -94,9 +98,19 @@ export default function StudentProfilePage() {
             <Button variant="outline" onClick={() => setDialog({ type: 'edit' })}>
              {t('Edit Profile')}
             </Button>
+            {canUndoTransfer && (
+              <Button variant="outline" onClick={() => setDialog({ type: 'undo-transfer' })}>
+                {t('Undo Transfer Out')}
+              </Button>
+            )}
             {canTransfer && (
               <Button variant="ghost" onClick={() => setDialog({ type: 'transfer' })}>
                {t('Transfer Out')}
+              </Button>
+            )}
+            {canDelete && (
+              <Button variant="ghost" className="text-error-fg" onClick={() => setDialog({ type: 'delete' })}>
+                {t('Delete Registration')}
               </Button>
             )}
           </>
@@ -190,6 +204,20 @@ export default function StudentProfilePage() {
         </div>
       </Card>
 
+      <UndoTransferOutModal
+        role={role}
+        student={student}
+        open={dialog?.type === 'undo-transfer'}
+        onClose={() => setDialog(null)}
+        onDone={done((s) => t('{name} is back. The transfer out was undone.', { name: s.fullName }))}
+      />
+      <DeleteStudentModal
+        role={role}
+        student={student}
+        open={dialog?.type === 'delete'}
+        onClose={() => setDialog(null)}
+        onDone={() => navigate('/students', { state: { notice: t('The registration of {name} was deleted.', { name: student.fullName }) } })}
+      />
       <StudentFormModal role={role} mode="edit" student={student} open={dialog?.type === 'edit'} onClose={() => setDialog(null)} onSaved={done((s) => `${s.fullName} was saved.`)} />
       {manager && (
         <>

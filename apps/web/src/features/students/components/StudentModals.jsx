@@ -3,10 +3,10 @@ import { Alert, Button, Input, Modal, Select, Textarea } from '../../../componen
 import { useApiData } from '../../../hooks/useApiData.js';
 import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { loadAcademicYears } from '../../academic-years';
-import { enrollStudent, registerStudent, transferOut, updateEnrollment, updateStudent } from '../data/studentsApi.js';
+import { deleteStudent, enrollStudent, registerStudent, transferOut, undoTransferOut, updateEnrollment, updateStudent } from '../data/studentsApi.js';
 import { cleanProfile, EMPTY_PROFILE, PROFILE_FIELDS, validateProfile } from '../utils/studentRules.js';
 import { apiRequest } from '../../../lib/api.js';
-
+
 import { t } from '../../../i18n/index.js';
 const KNOWN = [
   'POSSIBLE_DUPLICATE',
@@ -353,5 +353,84 @@ export function TransferOutModal({ student, open, onClose, onDone }) {
         <Textarea label={t('Reason')} required rows={3} value={reason} error={problem} onChange={(event) => setReason(event.target.value)} />
       </form>
     </Modal>
+  );
+}
+
+/** A short form with a reason (at least 3 characters), shared by Undo Transfer Out and Delete Registration. */
+function ReasonModal({ student, open, onClose, title, intro, label, loadingLabel, variant, run }) {
+  const formId = useId();
+  const save = useSave(open);
+  const [reason, setReason] = useState('');
+  const [problem, setProblem] = useState('');
+  useEffect(() => {
+    if (!open) return;
+    setReason('');
+    setProblem('');
+  }, [open]);
+  const submit = (event) => {
+    event.preventDefault();
+    if (reason.trim().length < 3) return setProblem(t('Give a reason (at least 3 characters).'));
+    return save.run(() => run(reason.trim()), 'student');
+  };
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={title}
+      description={student && `${student.fullName} · ${student.studentNumber}`}
+      loading={save.saving}
+      loadingLabel={loadingLabel}
+      error={save.error}
+      footer={<Footer onClose={onClose} saving={save.saving} formId={formId} label={label} variant={variant} />}
+    >
+      <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
+        {intro}
+        <Textarea label={t('Reason')} required rows={3} value={reason} error={problem} onChange={(event) => setReason(event.target.value)} />
+      </form>
+    </Modal>
+  );
+}
+
+/** Undo a transfer out made by mistake (School Owner or Manager). */
+export function UndoTransferOutModal({ role, student, open, onClose, onDone }) {
+  return (
+    <ReasonModal
+      student={student}
+      open={open}
+      onClose={onClose}
+      title={t('Undo Transfer Out')}
+      label={t('Undo Transfer Out')}
+      loadingLabel={t('Saving…')}
+      run={async (reason) => onDone(await undoTransferOut(role, student.id, reason))}
+      intro={
+        <p className="rounded-md border border-info/30 bg-info-soft px-4 py-3 text-small text-info-fg">
+          {t('The student comes back to the same class and section, and the fees the transfer out cancelled are charged again. This is not possible once that academic year is closed.')}
+        </p>
+      }
+    />
+  );
+}
+
+/** Delete a registration made by mistake (School Owner or Manager); refused once anything is recorded for the student. */
+export function DeleteStudentModal({ role, student, open, onClose, onDone }) {
+  return (
+    <ReasonModal
+      student={student}
+      open={open}
+      onClose={onClose}
+      title={t('Delete Registration')}
+      label={t('Delete Registration')}
+      loadingLabel={t('Deleting…')}
+      variant="danger"
+      run={async (reason) => {
+        await deleteStudent(role, student.id, reason);
+        onDone();
+      }}
+      intro={
+        <p className="rounded-md border border-error/30 bg-error-soft px-4 py-3 text-small text-error-fg">
+          {t('Only for a student registered by mistake. The student, their enrollment and fees nobody has paid or changed are removed for good; the audit log keeps who deleted them and why. A student with attendance, examination, promotion or fee records cannot be deleted: transfer them out instead.')}
+        </p>
+      }
+    />
   );
 }

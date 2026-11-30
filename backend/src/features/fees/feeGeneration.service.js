@@ -350,6 +350,10 @@ export async function afterEnrollment(schoolId, studentId) {
   }
 }
 
+const WITHDRAWN_BEFORE_EXAM = 'The student withdrew before the examination.';
+const WITHDRAWN_MONTH = 'The student withdrew; this month is not charged.';
+const WITHDRAWAL_REASONS = [WITHDRAWN_BEFORE_EXAM, WITHDRAWN_MONTH];
+
 /**
  * After a student withdraws (transferred out): unpaid monthly fees of months after the withdrawal are
  * cancelled, the withdrawal month follows the school's policy, and unpaid fees of examinations
@@ -369,11 +373,38 @@ export async function afterWithdrawal(schoolId, studentId) {
       const open = await tx.feeObligation.findMany({ where: { schoolId, studentId, status: 'OPEN', paidAmount: 0, OR: [{ kind: 'MONTHLY', billingMonth: { gte: asDbDate(endMonth) } }, { kind: 'EXAM', examination: { startDate: { gt: enrollment.endedAt } } }] } });
       for (const o of open) {
         if (o.kind === 'MONTHLY' && fromDbDate(o.billingMonth) === endMonth && keepMonth) continue;
-        await cancelBySystem(tx, o, o.kind === 'EXAM' ? 'The student withdrew before the examination.' : 'The student withdrew; this month is not charged.');
+        await cancelBySystem(tx, o, o.kind === 'EXAM' ? WITHDRAWN_BEFORE_EXAM : WITHDRAWN_MONTH);
       }
     }, TX);
   } catch (error) {
     console.error('[fees] withdrawal handling failed:', error.message);
+  }
+}
+
+/**
+ * After a transfer out is undone: the fees the withdrawal cancelled (by EduTrack, from the moment of the
+ * transfer out) are reinstated, each with a change record; fees someone cancelled by hand stay
+ * cancelled. Then the student's fees are brought up to date like after an enrollment (months generated
+ * while they were out, examination fees). Never throws.
+ */
+export async function afterTransferOutUndone(schoolId, studentId, since) {
+  try {
+    if (since) {
+      const prisma = getPrisma();
+      await prisma.$transaction(async (tx) => {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`fee-account:${studentId}`}))`;
+        const cancelled = await tx.feeObligation.findMany({
+          where: { schoolId, studentId, status: 'CANCELLED', cancelledByName: SYSTEM, cancelReason: { in: WITHDRAWAL_REASONS }, cancelledAt: { gte: since } },
+        });
+        for (const o of cancelled) {
+          await tx.feeObligation.update({ where: { id: o.id }, data: { status: o.paidAmount >= o.netAmount ? 'PAID' : 'OPEN', cancelledAt: null, cancelReason: null, cancelledByName: null } });
+          await tx.feeObligationChange.create({ data: { obligationId: o.id, type: 'REINSTATED', fromAmount: o.netAmount, toAmount: o.netAmount, reason: 'The transfer out was undone.', actorName: SYSTEM } });
+        }
+      }, TX);
+    }
+    await afterEnrollment(schoolId, studentId);
+  } catch (error) {
+    console.error('[fees] undoing the withdrawal failed:', error.message);
   }
 }
 

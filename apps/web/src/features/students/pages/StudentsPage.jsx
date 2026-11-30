@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { Plus, SearchX, Users } from 'lucide-react';
 import { PageContainer, PageHeader } from '../../../components/layout';
 import {
@@ -29,7 +29,7 @@ import { useSession } from '../../auth';
 import { StudentFormModal } from '../components/StudentModals.jsx';
 import { loadStudents } from '../data/studentsApi.js';
 import { STUDENT_STATUS } from '../utils/studentRules.js';
-
+
 import { t } from '../../../i18n/index.js';
 const PAGE_SIZE = 20;
 const YEAR_SUFFIX = { current: ' (current)', planned: ' (planned)', closed: ' (closed)' };
@@ -58,7 +58,9 @@ export default function StudentsPage() {
     );
   // ?new=1 (e.g. the dashboard's Add Student) opens the registration form.
   const [registering, setRegistering] = useState(() => params.get('new') === '1');
-  const [notice, setNotice] = useState('');
+  // A message handed over by the page we came from (e.g. after deleting a registration).
+  const location = useLocation();
+  const [notice, setNotice] = useState(() => (typeof location.state?.notice === 'string' ? location.state.notice : ''));
 
   const years = useApiData(() => loadAcademicYears(role), `years|${role}`);
   const yearList = years.data?.items ?? [];
