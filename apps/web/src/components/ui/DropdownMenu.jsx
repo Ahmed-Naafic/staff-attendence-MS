@@ -33,12 +33,9 @@ export function DropdownMenu({ label = t('More actions'), items, align = 'end', 
   // The menu is position: fixed so scrolling containers (e.g. tables) cannot clip it.
   // Place it under the trigger, or above when there is no room below.
   const [position, setPosition] = useState(null);
-  useLayoutEffect(() => {
-    if (!open) {
-      setPosition(null);
-      return;
-    }
-    const trigger = triggerRef.current.getBoundingClientRect();
+  function place() {
+    const trigger = triggerRef.current?.getBoundingClientRect();
+    if (!trigger) return;
     const menuHeight = menuRef.current?.offsetHeight ?? 0;
     const gap = 6;
     const fitsBelow = trigger.bottom + gap + menuHeight <= window.innerHeight;
@@ -48,6 +45,14 @@ export function DropdownMenu({ label = t('More actions'), items, align = 'end', 
         ? { right: document.documentElement.clientWidth - trigger.right }
         : { left: trigger.left }),
     });
+  }
+  useLayoutEffect(() => {
+    if (!open) {
+      setPosition(null);
+      return;
+    }
+    place();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, align]);
 
   // Focus the first item once the menu is positioned (hidden elements cannot take focus).
@@ -57,14 +62,19 @@ export function DropdownMenu({ label = t('More actions'), items, align = 'end', 
     if (open && positioned) menuItems()[0]?.focus({ preventScroll: true });
   }, [open, positioned]);
 
-  // Close on outside click, scroll or resize.
+  // Close on an outside click. On scroll or resize the menu follows its trigger, and closes only when
+  // the trigger has left the screen: phones fire both all the time (a finger moving, the address bar
+  // showing or hiding), so closing on them made the menu vanish as soon as it opened.
   useEffect(() => {
     if (!open) return undefined;
     function onPointerDown(event) {
       if (!rootRef.current?.contains(event.target)) setOpen(false);
     }
     function onViewportChange(event) {
-      if (!menuRef.current?.contains(event.target)) setOpen(false);
+      if (menuRef.current?.contains(event.target)) return;
+      const trigger = triggerRef.current?.getBoundingClientRect();
+      if (!trigger || trigger.bottom < 0 || trigger.top > window.innerHeight) setOpen(false);
+      else place();
     }
     document.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('scroll', onViewportChange, true);
