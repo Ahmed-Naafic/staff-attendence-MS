@@ -121,13 +121,33 @@ function ExamFeesCard({ role, currency, onNotice }) {
   };
   return (
     <Card as="section">
-      <CardHeader title={tr('Examination fees')} description={tr('Charged to each student when they are assigned to a scheduled examination of the type. Separate from monthly fees.')} action={d?.canEdit && <Button size="sm" loading={saving} onClick={save}>{tr('Save examination fees')}</Button>} />
+      <CardHeader className="flex-col sm:flex-row" title={tr('Examination fees')} description={tr('Charged to each student when they are assigned to a scheduled examination of the type. Separate from monthly fees.')} action={d?.canEdit && <Button size="sm" loading={saving} onClick={save}>{tr('Save examination fees')}</Button>} />
       {!d ? (
         <div className="p-5"><TableLoading columns={3} /></div>
       ) : !d.examTypes.length ? (
         <p className="p-5 text-small text-fg-muted">{tr('Add examination types under Examinations → Types & Periods first.')}</p>
       ) : (
-        <div className="overflow-x-auto px-5 pb-5 pt-3" role="region" aria-label={tr('Examination fees')} tabIndex={0}>
+        <>
+        {/* Phones: one block per class with a field per examination type. */}
+        <div className="flex flex-col divide-y divide-border-subtle px-5 pb-5 pt-3 md:hidden">
+          {d.classes.map((c) => (
+            <fieldset key={c.id} className="py-3">
+              <legend className="mb-2 text-small font-medium">{c.name}</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {d.examTypes.map((t) => {
+                  const key = `${c.id}|${t.id}`;
+                  return d.canEdit ? (
+                    <Input key={t.id} label={t.name} size="sm" inputMode="decimal" placeholder={tr('No fee')} value={values[key] ?? ''} onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))} />
+                  ) : (
+                    <div key={t.id} className="text-small"><span className="block text-caption text-fg-muted">{t.name}</span><span className="tabular-nums">{values[key] ? money(toCents(values[key]), currency) : '—'}</span></div>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ))}
+          {error && <Alert variant="error" className="mt-3">{error}</Alert>}
+        </div>
+        <div className="hidden overflow-x-auto px-5 pb-5 pt-3 md:block" role="region" aria-label={tr('Examination fees')} tabIndex={0}>
           <table className="w-full text-small">
             <thead>
               <tr className="text-start text-fg-muted">
@@ -153,6 +173,7 @@ function ExamFeesCard({ role, currency, onNotice }) {
           </table>
           {error && <Alert variant="error" className="mt-3">{error}</Alert>}
         </div>
+        </>
       )}
     </Card>
   );
@@ -177,10 +198,11 @@ function Structures({ status }) {
       {notice && <Alert variant="success" onDismiss={() => setNotice('')}>{notice}</Alert>}
       <Card as="section" className="overflow-hidden">
         <CardHeader
+          className="flex-col sm:flex-row"
           title={tr('Monthly fees by class')}
           description={d?.academicYear ? tr('{name} · a change applies from the month you choose; months already charged keep their amounts.', { name: d.academicYear.name }) : tr('Fee structures belong to an academic year.')}
           action={
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Select label={tr('Academic year')} hideLabel size="sm" value={year} onChange={(e) => setYear(e.target.value)} options={[{ value: '', label: tr('Current year') }, ...status.academicYears.map((y) => ({ value: y.id, label: y.name }))]} />
               {d?.canEdit && <Button size="sm" leftIcon={Plus} disabled={!d.classesWithout.length} onClick={() => setDialog({ type: 'form' })}>{tr('Add Fee Structure')}</Button>}
             </div>
@@ -189,7 +211,45 @@ function Structures({ status }) {
         {data.status === 'error' && !d ? (
           <ErrorState title={tr('Fee structures could not be loaded')} onRetry={data.retry} />
         ) : (
-          <div className="mt-4 overflow-x-auto" role="region" aria-label={tr('Fee structures')} tabIndex={0}>
+          <>
+          {/* Phones: one card per class instead of a seven-column table. */}
+          <div className="mt-4 md:hidden">
+            {!d && <div className="px-5"><TableLoading columns={2} /></div>}
+            {d && !d.items.length && (
+              <div className="px-5 py-8 text-center">
+                <Receipt className="mx-auto size-8 text-fg-muted" aria-hidden="true" />
+                <p className="mt-2 font-medium">{tr('No fee structures yet')}</p>
+                <p className="text-small text-fg-muted">{d.canEdit ? tr('Add the monthly fee of each class. Monthly fees are then generated on the 1st of every month.') : tr('Your School Owner has not set the fees yet.')}</p>
+              </div>
+            )}
+            {d?.items.length > 0 && (
+              <ul className="divide-y divide-border-subtle border-y border-border-subtle" aria-label={tr('Monthly fee per class')}>
+                {d.items.map((s) => (
+                  <li key={s.id} className="flex flex-col gap-2 px-5 py-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-medium">{s.class.name}</p>
+                        <Badge variant={s.status === 'active' ? 'success' : 'neutral'}>{s.status === 'active' ? tr('Active') : tr('Inactive')}</Badge>
+                      </div>
+                      <div className="text-end">
+                        <Money value={s.monthlyFee} currency={currency} className="text-body font-semibold" />
+                        <span className="block text-caption text-fg-muted">{tr('Monthly fee')}</span>
+                        {s.upcoming && <span className="block text-caption text-fg-muted">{money(s.upcoming.amount, currency)} {tr('from')} {monthName(s.upcoming.effectiveMonth)}</span>}
+                      </div>
+                    </div>
+                    <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-small">
+                      <dt className="text-fg-muted">{tr('Examination fee')}</dt>
+                      <dd className="text-end">{s.examFees.length ? s.examFees.map((e) => <span key={e.id} className="block"><Money value={e.amount} currency={currency} /> <span className="text-caption text-fg-muted">{e.examType.name}</span></span>) : '—'}</dd>
+                      <dt className="text-fg-muted">{tr('Months without fee')}</dt>
+                      <dd className="text-end">{s.excludedMonths.length ? s.excludedMonths.map(monthName).join(', ') : '—'}</dd>
+                    </dl>
+                    {d.canEdit ? <Button size="sm" variant="outline" leftIcon={Pencil} className="self-start" onClick={() => setDialog({ type: 'form', structure: s })}>{tr('Edit')}</Button> : <span className="text-caption text-fg-muted">{tr('Charged')} {s.charged}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className="mt-4 hidden overflow-x-auto md:block" role="region" aria-label={tr('Fee structures')} tabIndex={0}>
             <Table caption={tr('Monthly fee per class')}>
               <TableHead>
                 <TableRow interactive={false}>
@@ -226,6 +286,7 @@ function Structures({ status }) {
               </TableBody>
             </Table>
           </div>
+          </>
         )}
         {d && <p className="px-5 pb-4 pt-2 text-caption text-fg-muted">{tr('Today')} {dayText(d.today)} {tr('· students are charged from their enrollment month; individual adjustments are made on a student\'s account.')}</p>}
       </Card>
