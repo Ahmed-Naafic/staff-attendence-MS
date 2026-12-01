@@ -720,4 +720,52 @@ describe('Fee Management', () => {
     assert.equal(after.body.months.find((m) => m.month === past).state, 'unpaid');
     assert.equal(after.body.months.find((m) => m.month === past).usualFee, null);
   });
+  test('a month can be charged to a whole class: preview first, only students not charged yet, never twice, branch by branch', async () => {
+    const m = addMonths(month, 2);
+    const body = { class: ctx.class.id, month: m.slice(0, 7) };
+    for (const key of ['s6', 's7']) {
+      const st = await prisma.student.create({ data: { schoolId: ctx.school.id, branchId: ctx.b1.id, studentNumber: `TFEE${tag}-${key}`, firstName: key, lastName: 'Test', nameKey: `${key} ${lower}`, gender: 'FEMALE', dateOfBirth: new Date('2012-01-01T00:00:00Z'), guardianName: 'Guardian', guardianPhone: '+252 61 7654321', status: 'ENROLLED' } });
+      await prisma.enrollment.create({ data: { schoolId: ctx.school.id, branchId: ctx.b1.id, studentId: st.id, academicYearId: ctx.year.id, sectionId: ctx.secA.id, enrolledAt: new Date() } });
+    }
+    assert.equal((await accountant('/monthly-charges/preview', { method: 'POST', body })).status, 403);
+    assert.equal((await manager('/monthly-charges/preview', { method: 'POST', body: { ...body, month: 'May' } })).status, 400);
+    const outside = await manager('/monthly-charges/preview', { method: 'POST', body: { ...body, month: addMonths(month, -3).slice(0, 7) } });
+    assert.equal(outside.status, 409);
+    assert.equal(outside.body.code, 'OUTSIDE_YEAR');
+    // s2 already has that month (charged on its own): skipped, never twice.
+    ok(await owner(`/students/${S.s2.id}/charges`, { method: 'POST', body: { type: 'monthly', month: m.slice(0, 7) } }), 201);
+    const preview = await manager('/monthly-charges/preview', { method: 'POST', body });
+    ok(preview);
+    assert.deepEqual(preview.body.skipped.find((x) => x.id === S.s2.id)?.reason, 'charged');
+    assert.ok(preview.body.students.length >= 2, JSON.stringify(preview.body));
+    assert.ok(preview.body.students.every((x) => x.section === 'Grade 7A'), 'the Manager\'s branch only');
+    assert.ok(!preview.body.students.some((x) => x.id === S.s1.id || x.id === S.s4.id), 'students of the other branch are not listed');
+    assert.equal(preview.body.total, preview.body.students.reduce((n, x) => n + x.net, 0));
+    assert.equal(await prisma.feeObligation.count({ where: { kind: 'MONTHLY', billingMonth: new Date(`${m}T00:00:00Z`), schoolId: ctx.school.id } }), 1, 'a preview changes nothing');
+
+    // Some students only, then everyone left; then nothing is left to charge.
+    const [first, ...rest] = preview.body.students;
+    const one = await manager('/monthly-charges', { method: 'POST', body: { ...body, students: [first.id] } });
+    ok(one, 201);
+    assert.equal(one.body.charged, 1);
+    const fee = await prisma.feeObligation.findFirst({ where: { studentId: first.id, kind: 'MONTHLY', billingMonth: new Date(`${m}T00:00:00Z`) } });
+    assert.equal(fee.source, 'MANUAL');
+    assert.equal(fee.amount, first.amount);
+    assert.equal(fee.netAmount, first.net);
+    assert.equal(fee.branchId, ctx.b1.id);
+    const restCharged = await manager('/monthly-charges', { method: 'POST', body });
+    ok(restCharged, 201);
+    assert.equal(restCharged.body.charged, rest.length);
+    const again = await manager('/monthly-charges', { method: 'POST', body });
+    assert.equal(again.status, 409);
+    assert.equal(again.body.code, 'NOTHING_TO_CHARGE');
+    const event = await prisma.auditEvent.findFirst({ where: { schoolId: ctx.school.id, action: 'FEE_CHARGE_ADDED', targetType: 'class' }, orderBy: { occurredAt: 'desc' } });
+    assert.match(event.description, new RegExp(`charged by hand to ${rest.length} student`));
+
+    // The other branch's Manager charges their own students only.
+    const north = await manager2('/monthly-charges/preview', { method: 'POST', body });
+    ok(north);
+    assert.ok(north.body.students.length >= 1);
+    assert.ok(north.body.students.every((x) => x.section === 'Grade 7N'));
+  });
 });

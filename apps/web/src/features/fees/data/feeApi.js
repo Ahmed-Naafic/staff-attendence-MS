@@ -38,6 +38,8 @@ export const loadPayable = (role, studentId) => apiRequest(`${base(role)}/studen
 export const createAdjustment = (role, studentId, body) => apiRequest(`${base(role)}/students/${id(studentId)}/adjustments`, { method: 'POST', body });
 export const endAdjustment = (role, adjustmentId, reason) => apiRequest(`${base(role)}/adjustments/${id(adjustmentId)}/end`, { method: 'POST', body: { reason } });
 export const addCharge = (role, studentId, body) => apiRequest(`${base(role)}/students/${id(studentId)}/charges`, { method: 'POST', body });
+export const previewClassMonthlyCharge = (role, body) => apiRequest(`${base(role)}/monthly-charges/preview`, { method: 'POST', body });
+export const chargeClassMonthly = (role, body) => apiRequest(`${base(role)}/monthly-charges`, { method: 'POST', body });
 export const adjustObligation = (role, obligationId, body) => apiRequest(`${base(role)}/obligations/${id(obligationId)}/adjust`, { method: 'POST', body });
 export const cancelObligation = (role, obligationId, reason) => apiRequest(`${base(role)}/obligations/${id(obligationId)}/cancel`, { method: 'POST', body: { reason } });
 export const reinstateObligation = (role, obligationId, reason) => apiRequest(`${base(role)}/obligations/${id(obligationId)}/reinstate`, { method: 'POST', body: { reason } });

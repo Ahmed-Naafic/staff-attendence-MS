@@ -31,6 +31,7 @@ import { findScopedReceipt, getPayment, listPayments, markReceiptPrinted, payabl
 import { buildReport, feeOverview, readReportQuery, REPORTS } from './feeReports.service.js';
 import { documentIdentity, feeSettingsOf, getBranding, getFeeSettings, readBranding, readFeeSettingsChange, saveBranding, saveFeeSettings } from './feeSettings.js';
 import { createStructure, listExamFees, listStructures, readExamFees, readStructure, saveExamFees, updateStructure } from './feeStructures.service.js';
+import { chargeClassMonthly, previewClassMonthlyCharge, readClassMonthlyCharge } from './feeMonthlyCharges.service.js';
 
 /*
  * Fee Management routes (docs/business-rules.md → Fee Management), the same for the School Owner
@@ -123,6 +124,9 @@ export function mountFeeRoutes(router, scopeOf, role) {
     res.json({ ok: true });
   });
   router.post('/fees/students/:id/charges', async (req, res) => res.status(201).json(await addCharge(scope(req), req.params.id, readCharge(jsonBody(req)), req.user, req)));
+  // A month's monthly fee for a whole class or section: preview (nothing changes), then charge.
+  router.post('/fees/monthly-charges/preview', async (req, res) => res.json(await previewClassMonthlyCharge(scope(req), readClassMonthlyCharge(jsonBody(req), { preview: true }))));
+  router.post('/fees/monthly-charges', async (req, res) => res.status(201).json(await chargeClassMonthly(scope(req), readClassMonthlyCharge(jsonBody(req)), req.user, req)));
   router.post('/fees/obligations/:id/adjust', async (req, res) => {
     await adjustObligation(scope(req), req.params.id, readObligationAdjustment(jsonBody(req)), req.user, req);
     res.json({ ok: true });

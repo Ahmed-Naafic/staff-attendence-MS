@@ -538,7 +538,7 @@ async function classRateRow(client, yearId, classId, month) {
 }
 
 /** The student's own monthly fee covering a month (newest first), or undefined. */
-const adjustmentFor = (adjustments, month) => adjustments.find((a) => !a.endedAt && fromDbDate(a.fromMonth) <= month && (!a.toMonth || fromDbDate(a.toMonth) >= month));
+export const adjustmentFor = (adjustments, month) => adjustments.find((a) => !a.endedAt && fromDbDate(a.fromMonth) <= month && (!a.toMonth || fromDbDate(a.toMonth) >= month));
 
 /**
  * Charges one month's monthly fee to a student by hand (a month the monthly run did not charge: a late
