@@ -514,7 +514,7 @@ const readDay = (value, errors, field = 'dueDate') => {
   return value;
 };
 
-/** A monthly fee charged by hand: { month, amount? (empty: the student's monthly fee), dueDate?, reason }. */
+/** A monthly fee charged by hand: { month, amount? (empty: the student's monthly fee), dueDate?, reason? }. */
 function readMonthlyCharge(body) {
   const errors = {};
   const month = readMonth(body.month, errors, 'month');
@@ -524,9 +524,11 @@ function readMonthlyCharge(body) {
     else amount = body.amount;
   }
   const dueDate = readDay(body.dueDate, errors);
-  const reason = readReason(body, errors);
+  // No reason needed: the month and amount say what was charged (an optional note is kept when sent).
+  const given = typeof body.reason === 'string' ? body.reason.trim() : '';
+  if (given.length > 500) errors.reason = 'At most 500 characters.';
   fail(errors);
-  return { type: 'monthly', month, amount, dueDate, reason };
+  return { type: 'monthly', month, amount, dueDate, reason: given || null };
 }
 
 /** The class rate in effect for a month ({ id, amount }), or null. */
@@ -629,7 +631,7 @@ async function addMonthlyFee(scope, studentId, values, user, req) {
         user,
         req,
         student,
-        `${title} of ${formatMoney(amount, settings.currency)} charged by hand${changed ? ` (usual ${formatMoney(usual, settings.currency)})` : ''}. Reason: ${values.reason}`,
+        `${title} of ${formatMoney(amount, settings.currency)} charged by hand${changed ? ` (usual ${formatMoney(usual, settings.currency)})` : ''}.${values.reason ? ` Reason: ${values.reason}` : ''}`,
         changed ? { fields: [{ field: 'Monthly fee', from: formatMoney(usual, settings.currency), to: formatMoney(amount, settings.currency) }] } : undefined,
       );
       return { id: o.id };

@@ -669,7 +669,7 @@ describe('Fee Management', () => {
     assert.equal(grid[past].usualFee, 2000);
     assert.equal(grid[addMonths(month, 1)].usualFee, 2500, 'the fee change from next month');
 
-    assert.equal((await charge(manager, { type: 'monthly', month: past.slice(0, 7) })).status, 400, 'a reason is required');
+    assert.equal((await charge(manager, { type: 'monthly', month: 'June' })).status, 400, 'a month is required');
     assert.equal((await charge(manager, { type: 'weekly', month: past.slice(0, 7), reason: 'x' })).status, 400);
     assert.equal((await charge(accountant, { type: 'monthly', month: past.slice(0, 7), reason: 'Late enrollment' })).status, 403);
     const outside = await charge(manager, { type: 'monthly', month: addMonths(month, -3).slice(0, 7), reason: 'x' });
@@ -677,7 +677,7 @@ describe('Fee Management', () => {
     assert.equal(outside.body.code, 'OUTSIDE_YEAR');
 
     // Empty amount: the usual monthly fee; a past month is due today at the earliest.
-    const charged = await charge(manager, { type: 'monthly', month: past.slice(0, 7), reason: 'Joined late, pays last month' });
+    const charged = await charge(manager, { type: 'monthly', month: past.slice(0, 7) });
     ok(charged, 201);
     const o = await prisma.feeObligation.findUnique({ where: { id: charged.body.id } });
     assert.equal(o.kind, 'MONTHLY');
@@ -691,7 +691,7 @@ describe('Fee Management', () => {
     assert.equal(o.branchId, ctx.b1.id);
     const change = await prisma.feeObligationChange.findFirst({ where: { obligationId: o.id } });
     assert.equal(change.type, 'CHARGED');
-    assert.equal(change.reason, 'Joined late, pays last month');
+    assert.equal(change.reason, null, 'no reason needed for a monthly fee');
 
     // One monthly fee per student and month.
     const again = await charge(owner, { type: 'monthly', month: past.slice(0, 7), reason: 'Again' });

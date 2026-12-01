@@ -96,9 +96,10 @@ export function ChargeModal({ role, open, onClose, onDone, student, currency, mo
         if (!f.values.title.trim()) throw fail(t('Name the charge.'));
         if (!cents) throw fail(t('Enter the amount.'));
       }
+      const common = { amount: cents, dueDate: f.values.dueDate || null };
+      if (monthly) return addCharge(role, student.id, { type: 'monthly', month: f.values.month, ...common });
       if (!f.values.reason.trim()) throw fail(t('Give a reason.'));
-      const common = { amount: cents, dueDate: f.values.dueDate || null, reason: f.values.reason.trim() };
-      return addCharge(role, student.id, monthly ? { type: 'monthly', month: f.values.month, ...common } : { type: 'other', title: f.values.title.trim(), ...common });
+      return addCharge(role, student.id, { type: 'other', title: f.values.title.trim(), reason: f.values.reason.trim(), ...common });
     }, onDone);
   const types = [
     { value: 'monthly', label: t('Monthly fee'), description: chargeable.length ? t('A month not charged yet.') : t('Every month of this year is already charged.'), disabled: !chargeable.length },
@@ -138,7 +139,7 @@ export function ChargeModal({ role, open, onClose, onDone, student, currency, mo
         />
         <Input label={t('Due date')} type="date" value={f.values.dueDate} onChange={(e) => f.set('dueDate', e.target.value)} hint={monthly ? t("Empty: the month's due day (today at the earliest).") : t('Empty: today.')} />
         {changed && <Alert variant="warning" className="sm:col-span-2">{t("This differs from the usual monthly fee. Managers may only lower it, within the school's limit.")}</Alert>}
-        <Textarea label={t('Reason')} required rows={2} value={f.values.reason} onChange={(e) => f.set('reason', e.target.value)} fieldClassName="sm:col-span-2" />
+        {!monthly && <Textarea label={t('Reason')} required rows={2} value={f.values.reason} onChange={(e) => f.set('reason', e.target.value)} fieldClassName="sm:col-span-2" />}
         {f.error && <Alert variant="error" className="sm:col-span-2">{f.error}</Alert>}
       </div>
     </Modal>
