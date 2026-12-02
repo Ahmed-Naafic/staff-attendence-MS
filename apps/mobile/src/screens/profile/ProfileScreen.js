@@ -64,7 +64,7 @@ export default function ProfileScreen({ navigation }) {
             <Divider />
             <ListRow icon="id-card-outline" label={t('Staff ID')} value={profile.staffId ?? '—'} />
             <Divider />
-            <ListRow icon="office-building" family="mci" label={t('Branch')} value={`${profile.branch.code} · ${profile.branch.name}`} />
+            <ListRow icon="office-building" family="mci" label={t('Branch')} value={`${profile.branch.name}`} />
             {profile.upcomingTransfer ? (
               <>
                 <Divider />
@@ -72,7 +72,7 @@ export default function ProfileScreen({ navigation }) {
                   testID="upcoming-transfer"
                   icon="swap-horizontal"
                   label={t('Moving to')}
-                  value={`${profile.upcomingTransfer.branch.code} · ${profile.upcomingTransfer.branch.name} from ${profile.upcomingTransfer.effectiveFrom}${profile.upcomingTransfer.effectiveTime && profile.upcomingTransfer.effectiveTime !== '00:00' ? ` ${profile.upcomingTransfer.effectiveTime}` : ''}`}
+                  value={`${profile.upcomingTransfer.branch.name} from ${profile.upcomingTransfer.effectiveFrom}${profile.upcomingTransfer.effectiveTime && profile.upcomingTransfer.effectiveTime !== '00:00' ? ` ${profile.upcomingTransfer.effectiveTime}` : ''}`}
                 />
               </>
             ) : null}

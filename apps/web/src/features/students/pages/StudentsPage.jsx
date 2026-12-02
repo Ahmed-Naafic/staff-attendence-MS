@@ -116,7 +116,7 @@ export default function StudentsPage() {
           {owner && (
             <Select
               label={t('Branch')}
-              options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+              options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]}
               value={filters.branch}
               onChange={(event) => set({ branch: event.target.value, section: '' })}
             />
@@ -131,7 +131,7 @@ export default function StudentsPage() {
             label={t('Section')}
             options={[
               { value: '', label: t('All sections') },
-              ...sectionList.filter((s) => !filters.classId || s.class.id === filters.classId).map((s) => ({ value: s.id, label: owner ? `${s.displayName} · ${s.branch.code}` : s.displayName })),
+              ...sectionList.filter((s) => !filters.classId || s.class.id === filters.classId).map((s) => ({ value: s.id, label: owner ? `${s.displayName} · ${s.branch.name}` : s.displayName })),
             ]}
             value={filters.sectionId}
             onChange={(event) => set({ section: event.target.value })}

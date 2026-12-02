@@ -123,7 +123,7 @@ export default function PromotionsPage() {
               {list.data?.items.map((b) => (
                 <TableRow key={b.id}>
                   <TableCell className="font-medium whitespace-nowrap">{`${b.fromYear.name} → ${b.toYear.name}`}</TableCell>
-                  {!manager && <TableCell className="whitespace-nowrap text-fg-secondary">{`${b.branch.name} (${b.branch.code})`}</TableCell>}
+                  {!manager && <TableCell className="whitespace-nowrap text-fg-secondary">{b.branch.name}</TableCell>}
                   <TableCell className="tabular-nums">{b.students}</TableCell>
                   <TableCell>
                     <Badge variant={BATCH_STATUS[b.status].variant}>{BATCH_STATUS[b.status].label}</Badge>

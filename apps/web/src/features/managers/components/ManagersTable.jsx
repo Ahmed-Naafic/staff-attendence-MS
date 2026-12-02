@@ -69,7 +69,7 @@ export function ManagersTable({ rows, total, page, onPageChange, selectedId, sea
                 <TableCell className="font-medium whitespace-nowrap">{manager.name}</TableCell>
                 <TableCell className="whitespace-nowrap text-fg-secondary">{manager.email}</TableCell>
                 <TableCell className="whitespace-nowrap text-fg-secondary">
-                  {manager.branch.name} <span className="tabular-nums text-fg-muted">({manager.branch.code})</span>
+                  {manager.branch.name}
                 </TableCell>
                 <TableCell>
                   <ManagerStatusBadge status={manager.status} />

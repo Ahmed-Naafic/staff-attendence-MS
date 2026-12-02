@@ -5627,4 +5627,6 @@ export default {
   "Nobody is enrolled in this class this year.": "لا يوجد طالب مسجل في هذا الصف هذا العام.",
   "enrolled later": "سُجّل لاحقًا",
   "Monthly fee charged to {count} students ({money}).": "تم احتساب الرسوم الشهرية لـ {count} طالب ({money}).",
+  "Everyone starts as present: change only the students who are absent, late or excused.": "يبدأ الجميع حاضرين: غيّر فقط الطلاب الغائبين أو المتأخرين أو المعذورين.",
+  "Marked by {names} · last saved {time}": "سجّله {names} · آخر حفظ {time}",
 };

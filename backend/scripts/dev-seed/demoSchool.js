@@ -19,6 +19,7 @@ import { hashPassword } from '../../src/features/auth/password.js';
 import { nameKey } from '../../src/features/branches/branchInput.js';
 import { phoneKey } from '../../src/features/schools/schoolInput.js';
 import { studentNameKey } from '../../src/features/students/studentInput.js';
+import { formatStudentNumber } from '../../src/features/students/studentNumber.js';
 import { ADMIN_EMAIL, MANAGER_EMAIL, OWNER_EMAIL, STAFF_PHONE } from './accounts.js';
 
 // ---- small helpers ------------------------------------------------------------------------------
@@ -464,9 +465,10 @@ export async function seedDemoSchool(prisma, log = console.log) {
       // ---- students, enrollments and last year's promotion -----------------------------------------
       const students = [];
       const enrollments = [];
-      const studentSeq = { [mainBranch.id]: mainBranch.studentSequence, [north.id]: 0 };
+      // Student IDs are numbered per school (C0001â€¦), shared by all branches.
+      let studentSeq = (await tx.school.findUnique({ where: { id: school.id }, select: { studentSequence: true } })).studentSequence;
       const addStudent = (branch, cls, registeredOn, extra = {}) => {
-        studentSeq[branch.id] += 1;
+        studentSeq += 1;
         const gender = rng() < 0.5 ? 'MALE' : 'FEMALE';
         const firstName = pick(gender === 'MALE' ? MALE : FEMALE);
         const middleName = pick(MALE);
@@ -476,7 +478,7 @@ export async function seedDemoSchool(prisma, log = console.log) {
           id: randomUUID(),
           schoolId: school.id,
           branchId: branch.id,
-          studentNumber: `${branch.code}-S${pad(studentSeq[branch.id], 4)}`,
+          studentNumber: formatStudentNumber(school, studentSeq),
           firstName,
           middleName,
           lastName,
@@ -563,8 +565,7 @@ export async function seedDemoSchool(prisma, log = console.log) {
       await createMany('enrollment', enrollments.filter((e) => e.previousEnrollmentId));
       await createMany('promotionBatch', [batch]);
       await createMany('promotionItem', items);
-      await tx.branch.update({ where: { id: mainBranch.id }, data: { studentSequence: studentSeq[mainBranch.id] } });
-      await tx.branch.update({ where: { id: north.id }, data: { studentSequence: studentSeq[north.id] } });
+      await tx.school.update({ where: { id: school.id }, data: { studentSequence: studentSeq } });
       auditAs(manager, 'PROMOTION_PROCESSED', { type: 'promotion', id: batch.id, name: `${years.prev.name} → ${years.current.name}` }, `Promotion of ${items.length} students processed.`, batch.completedAt);
       auditAs(manager, 'STUDENT_REGISTERED', { type: 'student', id: students.at(-1).id, name: `${students.at(-1).firstName} ${students.at(-1).lastName}` }, `Student ${students.at(-1).studentNumber} registered.`, students.at(-1).registeredAt);
 

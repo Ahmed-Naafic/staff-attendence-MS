@@ -8,6 +8,7 @@ import { actorOf, findScopedStudent, lockOperating, lockStudentAccount, permissi
 import { fullName, paymentInclude, refreshInvoicesOf, toPayment } from './feeAccounts.service.js';
 import { documentIdentity, currentBranding, feeSettingsOf } from './feeSettings.js';
 import { checkAllocations, counterKey, formatMoney, formatNumber, fromDbDate, monthLabel, statusAfterPayment } from './feeRules.js';
+import { formerNumberMatch } from '../students/studentNumber.js';
 
 /*
  * Payments (docs/business-rules.md → Fee Management → Payments). Version 1: cash only. The staff
@@ -240,7 +241,7 @@ export function paymentWhere(scope, f) {
     ...(words.length && {
       OR: [
         { receipt: { number: { contains: f.q, mode: 'insensitive' } } },
-        { student: { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }] })) } },
+        { student: { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) } },
       ],
     }),
   };
@@ -274,7 +275,7 @@ export async function searchPayers(scope, { q }) {
   const words = (q ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 5);
   if (!words.length) return { items: [] };
   const students = await prisma.student.findMany({
-    where: { ...studentScope(scope), AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { middleName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }] })) },
+    where: { ...studentScope(scope), AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { middleName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) },
     include: { enrollments: { where: { status: 'ACTIVE' }, include: { section: { include: { class: true } } }, take: 1 }, branch: { select: { id: true, name: true } } },
     take: 12,
     orderBy: [{ firstName: 'asc' }, { lastName: 'asc' }],

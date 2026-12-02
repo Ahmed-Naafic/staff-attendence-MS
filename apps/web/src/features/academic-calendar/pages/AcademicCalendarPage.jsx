@@ -240,7 +240,7 @@ export default function AcademicCalendarPage() {
           {owner && (
             <Select
               label={t('Branch (month view)')}
-              options={branchList.length ? branchList.map((b) => ({ value: b.id, label: `${b.name} (${b.code})` })) : [{ value: '', label: t('No branches yet') }]}
+              options={branchList.length ? branchList.map((b) => ({ value: b.id, label: b.name })) : [{ value: '', label: t('No branches yet') }]}
               value={viewBranch}
               onChange={(event) => set('branch', event.target.value)}
             />

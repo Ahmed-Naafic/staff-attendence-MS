@@ -54,4 +54,4 @@ export function validateReason(reason) {
 }
 
 /** "Branch name (CODE)" */
-export const branchLabel = (branch) => `${branch.name} (${branch.code})`;
+export const branchLabel = (branch) => branch.name;

@@ -184,7 +184,7 @@ export function RecordDrawer({ record, role, onClose }) {
       <div className="flex flex-col gap-4">
         <dl className="grid grid-cols-2 gap-3">
           <Fact label={t('Work date')}>{record.workDate}</Fact>
-          {role === 'OWNER' && <Fact label={t('Branch')}>{`${record.branch.name} (${record.branch.code})`}</Fact>}
+          {role === 'OWNER' && <Fact label={t('Branch')}>{record.branch.name}</Fact>}
           <Fact label={t('Shift')}>{record.shift.name}</Fact>
           <Fact label={t('Scheduled')}>{record.shift.start && `${record.shift.start}–${record.shift.end}`}</Fact>
           <Fact label={t('Grace period')}>{record.shift.graceMinutes !== null && t('{graceMinutes} min', { graceMinutes: record.shift.graceMinutes })}</Fact>

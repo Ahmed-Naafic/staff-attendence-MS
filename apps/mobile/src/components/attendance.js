@@ -38,12 +38,9 @@ export function ShiftCard({ shift, profile, jobTitle, status }) {
         <View style={[styles.row, { marginTop: space(4), alignItems: 'flex-start' }]}>
           <Icon name="office-building" family="mci" size={30} color={colors.fg} />
           <View style={{ marginLeft: space(3), flex: 1 }}>
-            <AppText variant="cardTitle">{profile.branch.code}</AppText>
+            <AppText variant="cardTitle">{profile.branch.name}</AppText>
             <AppText variant="small" color={colors.fgSecondary}>
               {profile.school.name}
-            </AppText>
-            <AppText variant="small" color={colors.fgSecondary}>
-              {profile.branch.name}
             </AppText>
           </View>
         </View>

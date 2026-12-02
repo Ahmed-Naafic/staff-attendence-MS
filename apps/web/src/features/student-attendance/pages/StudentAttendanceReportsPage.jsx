@@ -121,7 +121,7 @@ export default function StudentAttendanceReportsPage() {
           {owner && (
             <Select
               label={tr('Branch')}
-              options={[{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+              options={[{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]}
               value={filters.branch ?? ''}
               onChange={(e) => set('branch', e.target.value)}
             />

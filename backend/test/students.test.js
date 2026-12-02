@@ -193,7 +193,8 @@ describe('student registration', () => {
     assert.equal(res.status, 201);
     const s = res.body.student;
     assert.equal(s.status, 'pending_enrollment');
-    assert.match(s.studentNumber, new RegExp(`^TST${tag}-A-B001-S\\d{4}$`));
+    // Short Student ID: first letter of the school name (Student Test A ...) + four digits.
+    assert.match(s.studentNumber, /^S\d{4}$/);
     assert.equal(s.fullName, `Ayaan Hassan Test${tag}`);
     assert.equal(s.branch.id, branches.A1.id);
     const event = await prisma.auditEvent.findFirst({ where: { targetId: s.id } });
@@ -393,6 +394,7 @@ describe('bulk academic year enrollment and promotion', () => {
     );
     assert.equal(promoted.enrollments[1].previousEnrollmentId, promoted.enrollments[0].id);
     assert.equal(promoted.enrollments[0].decision.decision, 'promote');
+    assert.equal(promoted.studentNumber, people.passed6A.student.studentNumber, 'the Student ID survives promotion');
 
     const repeating = await view('failed6A');
     assert.deepEqual(repeating.enrollments.map((e) => [e.class.name, e.entry]), [['Grade 6', 'new'], ['Grade 6', 'repeated']]);
@@ -573,5 +575,111 @@ describe('larger batches are processed in chunks', () => {
     assert.equal(res.body.batch.status, 'completed');
     assert.equal(res.body.summary.status.done, 120);
     assert.equal(await prisma.enrollment.count({ where: { academicYearId: yearB.id } }), 120);
+  });
+});
+
+describe('Student IDs (one letter + four digits, one sequence per school)', () => {
+  const sequenceOf = async (key) => (await prisma.school.findUnique({ where: { id: schools[key].id }, select: { studentSequence: true } })).studentSequence;
+  const idFor = (n) => `S${String(n).padStart(4, '0')}`;
+  const ownerB = as('OWNER_B');
+
+  test('consecutive across the branches of a school: one shared sequence', async () => {
+    const start = await sequenceOf('A');
+    const a = (await register(profile(), managerA1)).body.student;
+    const b = (await register(profile(), managerA2)).body.student;
+    const c = (await register({ ...profile(), branchId: branches.A2.id }, ownerA)).body.student;
+    assert.deepEqual([a.studentNumber, b.studentNumber, c.studentNumber], [idFor(start + 1), idFor(start + 2), idFor(start + 3)]);
+    assert.deepEqual([a.branch.id, b.branch.id, c.branch.id], [branches.A1.id, branches.A2.id, branches.A2.id]);
+    assert.equal(await sequenceOf('A'), start + 3);
+  });
+
+  test('each school has its own sequence: the same ID can exist in two schools', async () => {
+    const startB = await sequenceOf('B');
+    const s = (await ownerB('/api/owner/students', { method: 'POST', body: { ...profile(), branchId: branches.B1.id } })).body.student;
+    assert.equal(s.studentNumber, idFor(startB + 1));
+    // School A (also "Student Test …") already has that number: unique per school, not across schools.
+    assert.ok(await prisma.student.findFirst({ where: { schoolId: schools.A.id, studentNumber: s.studentNumber } }));
+  });
+
+  test('concurrent registrations in different branches get distinct, consecutive IDs', async () => {
+    const start = await sequenceOf('A');
+    const results = await Promise.all(Array.from({ length: 8 }, (_, i) => register(profile(), i % 2 ? managerA2 : managerA1)));
+    assert.deepEqual(results.map((r) => r.status), Array(8).fill(201));
+    const ids = results.map((r) => r.body.student.studentNumber).sort();
+    assert.deepEqual(ids, Array.from({ length: 8 }, (_, i) => idFor(start + i + 1)));
+    assert.equal(await sequenceOf('A'), start + 8);
+  });
+
+  test('the database refuses a duplicate ID within a school', async () => {
+    const existing = await prisma.student.findFirst({ where: { schoolId: schools.A.id, studentNumber: { startsWith: 'S' } } });
+    await assert.rejects(
+      prisma.student.create({ data: { schoolId: schools.A.id, branchId: branches.A1.id, studentNumber: existing.studentNumber, firstName: 'Dup', lastName: 'Licate', nameKey: `dup licate ${lower}`, gender: 'MALE', dateOfBirth: new Date('2014-01-01'), guardianName: 'G', guardianPhone: '+252 61 2345678' } }),
+      (error) => error.code === 'P2002',
+    );
+  });
+
+  test('after S9999 registration is refused (409), nothing is created and no number is used', async () => {
+    const saved = await sequenceOf('A');
+    await prisma.school.update({ where: { id: schools.A.id }, data: { studentSequence: 9999 } });
+    try {
+      const before = await prisma.student.count({ where: { schoolId: schools.A.id } });
+      const res = await register(profile(), managerA1);
+      assert.equal(res.status, 409);
+      assert.equal(res.body.code, 'STUDENT_ID_LIMIT');
+      assert.equal(await sequenceOf('A'), 9999);
+      assert.equal(await prisma.student.count({ where: { schoolId: schools.A.id } }), before);
+    } finally {
+      await prisma.school.update({ where: { id: schools.A.id }, data: { studentSequence: saved } });
+    }
+  });
+
+  test('a school name without a Latin letter uses the School Code letter', async () => {
+    const name = schools.B.name;
+    await prisma.school.update({ where: { id: schools.B.id }, data: { name: 'مدرسة الاختبار' } });
+    try {
+      const n = (await sequenceOf('B')) + 1;
+      const s = (await ownerB('/api/owner/students', { method: 'POST', body: { ...profile(), branchId: branches.B1.id } })).body.student;
+      assert.equal(s.studentNumber, `T${String(n).padStart(4, '0')}`, 'School Code TST… gives T');
+    } finally {
+      await prisma.school.update({ where: { id: schools.B.id }, data: { name } });
+    }
+  });
+
+  test('the Student ID stays the same when the student moves to another branch', async () => {
+    const { student } = await enrolledStudent('6A');
+    const res = await ownerA(`/api/owner/students/${student.id}/transfer-branch`, { method: 'POST', body: { sectionId: sections.south6A.id, reason: 'Closer to home' } });
+    assert.equal(res.status, 200);
+    const after = await prisma.student.findUnique({ where: { id: student.id } });
+    assert.equal(after.branchId, branches.A2.id);
+    assert.equal(after.studentNumber, student.studentNumber);
+  });
+
+  test('a former Student ID typed in full still finds the student; partial old IDs do not', async () => {
+    const s = (await register(profile(), managerA1)).body.student;
+    const old = `TST${tag}-A-B001-S0042`;
+    await prisma.studentNumberChange.create({ data: { schoolId: schools.A.id, studentId: s.id, oldNumber: old, newNumber: s.studentNumber, reason: 'Test' } });
+    let res = await managerA1(`/api/manager/students?q=${encodeURIComponent(old.toLowerCase())}`);
+    assert.deepEqual(res.body.items.map((i) => i.id), [s.id]);
+    res = await managerA1(`/api/manager/students?q=${encodeURIComponent(s.studentNumber)}`);
+    assert.ok(res.body.items.some((i) => i.id === s.id));
+    res = await managerA1('/api/manager/students?q=S0042');
+    assert.ok(!res.body.items.some((i) => i.id === s.id) || s.studentNumber === 'S0042');
+  });
+});
+
+describe('converted Student IDs (migration 20261201090000_short_student_ids)', () => {
+  test('every recorded conversion: the student still exists with the new ID, one conversion per student', async () => {
+    const rows = await prisma.$queryRaw`
+      SELECT COUNT(*)::int AS total,
+             COUNT(*) FILTER (WHERE s."id" IS NULL OR s."studentNumber" <> c."newNumber" OR s."schoolId" <> c."schoolId")::int AS broken,
+             COUNT(*) FILTER (WHERE c."newNumber" !~ '^[A-Z][0-9]{4}$')::int AS invalid,
+             (COUNT(*) - COUNT(DISTINCT c."studentId"))::int AS repeated
+      FROM "StudentNumberChange" c LEFT JOIN "Student" s ON s."id" = c."studentId"
+      WHERE c."reason" = 'Converted to the short Student ID format'`;
+    assert.equal(rows[0].broken, 0);
+    assert.equal(rows[0].invalid, 0);
+    assert.equal(rows[0].repeated, 0);
+    const dupes = await prisma.$queryRaw`SELECT 1 FROM "Student" GROUP BY "schoolId", "studentNumber" HAVING COUNT(*) > 1`;
+    assert.equal(dupes.length, 0);
   });
 });

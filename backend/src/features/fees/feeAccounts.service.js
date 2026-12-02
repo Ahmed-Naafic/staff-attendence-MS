@@ -7,6 +7,7 @@ import { calendarToday } from '../academic-calendar/calendar.service.js';
 import { actorOf, findScopedStudent, lockOperating, lockStudentAccount, permissions, studentScope, TX, yearOf } from './feeAccess.js';
 import { clearancePolicy, feeSettingsOf } from './feeSettings.js';
 import { applyDiscounts, asDbDate, discountCovers, evaluateClearance, formatMoney, fromDbDate, invoiceStatus, isOverdue, monthLabel, monthlyDueDate, monthOf, monthsBetween, monthShort } from './feeRules.js';
+import { formerNumberMatch } from '../students/studentNumber.js';
 
 /*
  * Student financial accounts (docs/business-rules.md → Fee Management → Student fees): every
@@ -105,7 +106,7 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
       student: {
         ...studentScope(scope),
         ...(branch && { branchId: branch }),
-        ...(words.length && { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { middleName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }] })) }),
+        ...(words.length && { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { middleName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) }),
       },
     },
     select: {

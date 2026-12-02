@@ -33,7 +33,7 @@ test('sign in with phone and password: the token goes to secure storage and Home
   expect(await screen.findByText('Ayaan Ahmed')).toBeOnTheScreen();
   expect(await screen.findByText('Teaching Assistant')).toBeOnTheScreen();
   expect(await screen.findByText('Main Shift')).toBeOnTheScreen();
-  expect(screen.getByText('CIT-001-B001')).toBeOnTheScreen();
+  expect(screen.getAllByText('Main Campus').length).toBeGreaterThan(0);
   const login = server.calls.find((c) => c.key === 'POST /api/auth/login');
   expect(login.body).toEqual({ identifier: '0612345678', password: 'correct-horse-battery', client: 'mobile', device: { installationId: expect.stringMatching(/^[0-9a-f-]{36}$/), name: expect.any(String), platform: expect.any(String), model: null, appVersion: expect.any(String) } });
   expect(global.__secureStore.get('edutrack.session.token')).toBe(TOKEN);
