@@ -347,8 +347,8 @@ function TeacherLimitsModal({ role, academicYear, teacher, days, open, onClose, 
           <legend className="mb-1 text-small font-medium text-fg">{tr('Cannot teach')}</legend>
           {!v.unavailable.length && <p className="text-small text-fg-muted">{tr('Available at every lesson time.')}</p>}
           {v.unavailable.map((r, i) => (
-            <div key={i} className="grid grid-cols-[1fr_1fr_1fr_auto] items-start gap-2">
-              <Select label={tr('Day {v1}', { v1: i + 1 })} hideLabel options={[{ value: '', label: tr('Day') }, ...days.map((d) => ({ value: d, label: DAY_NAMES[d] }))]} value={r.weekday} error={form.errors[`unavailable.${i}`]} onChange={(e) => setRow(i, { weekday: e.target.value })} />
+            <div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-start gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
+              <Select label={tr('Day {v1}', { v1: i + 1 })} hideLabel fieldClassName="col-span-3 sm:col-span-1" options={[{ value: '', label: tr('Day') }, ...days.map((d) => ({ value: d, label: DAY_NAMES[d] }))]} value={r.weekday} error={form.errors[`unavailable.${i}`]} onChange={(e) => setRow(i, { weekday: e.target.value })} />
               <Input label={tr('From {v1}', { v1: i + 1 })} hideLabel type="time" value={r.start} onChange={(e) => setRow(i, { start: e.target.value })} />
               <Input label={tr('Until {v1}', { v1: i + 1 })} hideLabel type="time" value={r.end} onChange={(e) => setRow(i, { end: e.target.value })} />
               <Button variant="ghost" iconOnly leftIcon={Trash2} aria-label={tr('Remove time {v1}', { v1: i + 1 })} onClick={() => form.set('unavailable', v.unavailable.filter((_, j) => j !== i))} />

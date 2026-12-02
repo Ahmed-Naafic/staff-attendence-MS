@@ -82,8 +82,8 @@ export function GenerateModal({ role, examId, branchId, options, regenerate, ope
           <legend className="mb-1 text-small font-medium text-fg">{t('Shifts of each day')}</legend>
           <p className="text-caption text-fg-muted">{t('Each shift runs its sessions one after another; a session lasts as long as its longest paper.')}</p>
           {v.shifts.map((s, i) => (
-            <div key={i} className="grid grid-cols-[1fr_7rem_6rem_auto] items-end gap-2">
-              <Input label={t('Shift')} hideLabel={i > 0} value={s.name} maxLength={30} onChange={(e) => setShift(i, 'name', e.target.value)} />
+            <div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2 sm:grid-cols-[1fr_7rem_6rem_auto]">
+              <Input label={t('Shift')} hideLabel={i > 0} fieldClassName="col-span-3 sm:col-span-1" value={s.name} maxLength={30} onChange={(e) => setShift(i, 'name', e.target.value)} />
               <Input label={t('Starts')} hideLabel={i > 0} type="time" value={s.start} onChange={(e) => setShift(i, 'start', e.target.value)} />
               <Select label={t('Sessions')} hideLabel={i > 0} options={[1, 2, 3, 4].map((n) => ({ value: String(n), label: String(n) }))} value={String(s.sessions)} onChange={(e) => setShift(i, 'sessions', Number(e.target.value))} />
               <Button variant="ghost" iconOnly leftIcon={Trash2} aria-label={t('Remove the {v1}', { v1: s.name || 'shift' })} disabled={v.shifts.length === 1} onClick={() => form.set('shifts', v.shifts.filter((_, j) => j !== i))} />

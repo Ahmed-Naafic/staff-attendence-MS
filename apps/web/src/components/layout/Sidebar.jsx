@@ -6,6 +6,7 @@ import { cn } from '../../lib/cn.js';
 import { Tooltip } from '../ui/Tooltip.jsx';
 import { useDialog } from '../ui/useDialog.js';
 import { useAppShell } from './AppShell.jsx';
+import { LanguageSwitcher } from './LanguageSwitcher.jsx';
 
 import { t } from '../../i18n/index.js';
 /**
@@ -79,6 +80,10 @@ export function Sidebar({ brand, roleLabel, sections, footer }) {
           footer={footer}
           onNavigate={closeMobileNav}
         />
+        {/* Phones: the top bar has no room for the language picker, so it lives here. */}
+        <div className="border-t border-sidebar-border px-5 py-3 sm:hidden">
+          <LanguageSwitcher className="text-sidebar-fg-muted" />
+        </div>
       </dialog>
     </>
   );
