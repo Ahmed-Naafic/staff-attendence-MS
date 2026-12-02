@@ -204,7 +204,7 @@ export function SectionFormModal({ role, mode, section, cls, years, defaultYearI
           <Select
             label={t('Branch')}
             required
-            options={[{ value: '', label: t('Choose a branch') }, ...(branches ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+            options={[{ value: '', label: t('Choose a branch') }, ...(branches ?? []).map((b) => ({ value: b.id, label: b.name }))]}
             {...field('branchId')}
           />
         )}

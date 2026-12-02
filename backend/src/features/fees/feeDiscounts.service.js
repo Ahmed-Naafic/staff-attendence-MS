@@ -9,6 +9,7 @@ import { fullName, refreshInvoicesOf } from './feeAccounts.service.js';
 import { assertOwner } from './feeGeneration.service.js';
 import { feeSettingsOf } from './feeSettings.js';
 import { applyDiscounts, asDbDate, discountCovers, formatMoney, formatPercent, fromDbDate, monthLabel, monthOf } from './feeRules.js';
+import { formerNumberMatch } from '../students/studentNumber.js';
 
 /*
  * Discounts and scholarships (docs/business-rules.md → Fee Management → Discounts & scholarships).
@@ -187,7 +188,7 @@ export async function listStudentDiscounts(scope, { status = 'active', policy, q
       ...(status === 'active' && { revokedAt: null }),
       ...(status === 'revoked' && { revokedAt: { not: null } }),
       ...(policy && isUuid(policy) && { policyId: policy }),
-      student: { ...studentScope(scope), ...(words.length && { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }] })) }) },
+      student: { ...studentScope(scope), ...(words.length && { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) }) },
     },
     include: { policy: true, student: { include: { branch: { select: { id: true, name: true } }, enrollments: { where: { status: 'ACTIVE' }, include: { section: { include: { class: true } } }, take: 1 } } }, applied: { select: { amount: true, obligation: { select: { status: true } } } } },
     orderBy: { createdAt: 'desc' },

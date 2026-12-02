@@ -91,7 +91,7 @@ function StaffDetails({ id, onClose, onTransfer, onChanged, version }) {
             <div>
               <dt className="text-caption text-fg-muted">{tr('Current branch')}</dt>
               <dd className="text-body text-fg">
-                {staff.branch.name} ({staff.branch.code})
+                {staff.branch.name}
               </dd>
             </div>
             <div>
@@ -192,7 +192,7 @@ export default function OwnerStaffPage() {
   const [notice, setNotice] = useState('');
   const { status, data, retry } = useApiData(() => loadSchoolStaff(filters, page), `${JSON.stringify(filters)}|${page}|${version}`, { delayMs: filters.query ? 250 : 0 });
   const branches = useApiData(() => loadSchoolBranches(), 'branches');
-  const branchOptions = [{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))];
+  const branchOptions = [{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))];
   const filtered = Boolean(filters.query || filters.branch || filters.status);
   const update = (change) => {
     setFilters((f) => ({ ...f, ...change }));
@@ -255,7 +255,7 @@ export default function OwnerStaffPage() {
                     <TableCell>
                       <div className="flex flex-col">
                         <span>
-                          {s.branch.name} ({s.branch.code})
+                          {s.branch.name}
                         </span>
                         {s.scheduledTransfer && (
                           <span className="text-caption text-warning-fg">

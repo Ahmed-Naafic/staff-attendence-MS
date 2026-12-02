@@ -63,7 +63,7 @@ export function BranchesPanel({ summary, view, update }) {
               {rows.map((row) => (
                 <TableRow key={row.branch.id}>
                   <TableCell className="whitespace-nowrap">
-                    <span className="font-medium">{row.branch.name}</span> <span className="text-fg-secondary tabular-nums">{row.branch.code}</span>
+                    <span className="font-medium">{row.branch.name}</span>
                     {row.branch.status === 'suspended' && (
                       <Badge variant="error" className="ms-2">
                         {t('Suspended')}

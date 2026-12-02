@@ -153,7 +153,7 @@ export default function TimetableStepsPage() {
           {owner && (
             <Select
               label={t('Branch')}
-              options={(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))}
+              options={(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))}
               value={branch}
               hint={t('The branch whose timetable you build.')}
               onChange={(e) => choose('branch', e.target.value)}

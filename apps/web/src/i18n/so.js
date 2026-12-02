@@ -5627,4 +5627,6 @@ export default {
   "Nobody is enrolled in this class this year.": "Cidna kuma diiwaangashana fasalkan sanadkan.",
   "enrolled later": "goor dambe ayuu is diiwaangeliyay",
   "Monthly fee charged to {count} students ({money}).": "Lacagta bishii waxaa lagu daray {count} arday ({money}).",
+  "Everyone starts as present: change only the students who are absent, late or excused.": "Dhammaan waxay ku bilaabanayaan jooga: beddel kaliya ardayda maqan, daahay ama fasax haysta.",
+  "Marked by {names} · last saved {time}": "Waxaa calaamadeeyay {names} · markii ugu dambeysay {time}",
 };

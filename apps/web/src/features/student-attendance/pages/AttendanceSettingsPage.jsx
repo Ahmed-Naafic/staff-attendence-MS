@@ -107,7 +107,7 @@ export default function AttendanceSettingsPage() {
           <Select
             label={t('See what applies in a branch')}
             fieldClassName="max-w-sm"
-            options={[{ value: '', label: t('The school') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+            options={[{ value: '', label: t('The school') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]}
             value={branch}
             onChange={(e) => setParams(e.target.value ? { branch: e.target.value } : {}, { replace: true })}
           />

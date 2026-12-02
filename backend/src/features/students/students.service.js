@@ -9,6 +9,7 @@ import { operatingState } from '../branches/branches.service.js';
 import { resolveYear } from '../classes/classes.service.js';
 import { sectionDisplayName } from '../classes/classInput.js';
 import { studentNameKey } from './studentInput.js';
+import { formerNumberMatch, lockStudentNumbers, nextStudentNumber } from './studentNumber.js';
 
 /*
  * Students and their enrollments (approved rules: docs/business-rules.md → Students; Student
@@ -21,7 +22,7 @@ import { studentNameKey } from './studentInput.js';
  * a request is looked up inside that scope; anything else is not found (404).
  *
  * Writes run in one transaction with a per-branch advisory lock (one change at a time per branch,
- * which also serializes Student ID numbers) and need the school and branch ACTIVE (409
+ * Student IDs are numbered per school under a school lock taken first) and need the school and branch ACTIVE (409
  * BRANCH_NOT_OPERATING). Each change and its audit event are written together.
  */
 
@@ -172,8 +173,8 @@ export async function listStudents(scope, { q, academicYear, branch, classId, se
     schoolId: scope.school.id,
     ...(scope.branch ? { branchId: scope.branch.id } : branch && { branchId: branch }),
     ...(status && { status: status.toUpperCase() }),
-    // Every word must match a name part or the Student ID.
-    ...(words.length && { AND: words.map((w) => ({ OR: [{ firstName: contains(w) }, { middleName: contains(w) }, { lastName: contains(w) }, { studentNumber: contains(w) }] })) }),
+    // Every word must match a name part or the Student ID (or a former Student ID typed in full).
+    ...(words.length && { AND: words.map((w) => ({ OR: [{ firstName: contains(w) }, { middleName: contains(w) }, { lastName: contains(w) }, { studentNumber: contains(w) }, formerNumberMatch(w)] })) }),
     ...((classId || sectionId || enrollment === 'enrolled') && inYear && { enrollments: { some: inYear } }),
     ...(enrollment === 'not_enrolled' && year && { enrollments: { none: { academicYearId: year.id } } }),
   };
@@ -222,13 +223,15 @@ export async function getStudent(scope, id) {
 
 /**
  * Registers a student (PENDING_ENROLLMENT: no class or section is chosen here). The Student ID is
- * generated from the branch. A student with the same full name and date of birth already in the
+ * the school's next number (studentNumber.js: e.g. C0001, shared by all branches). A student with the same full name and date of birth already in the
  * school is reported (409 POSSIBLE_DUPLICATE, with their Student IDs) unless `confirmDuplicate`.
  */
 export async function registerStudent(scope, { profile, branchId, confirmDuplicate }, user, req) {
   const branch = scope.branch?.id ?? branchId;
   const key = studentNameKey(profile);
   const created = await transaction(async (tx) => {
+    // School lock before the branch lock: registrations in different branches share one sequence.
+    await lockStudentNumbers(tx, scope.school.id);
     await lockBranchForStudents(tx, scope, branch);
     if (!confirmDuplicate) {
       const twins = await tx.student.findMany({ where: { schoolId: scope.school.id, nameKey: key, dateOfBirth: profile.dateOfBirth }, select: { studentNumber: true }, take: 5 });
@@ -240,8 +243,7 @@ export async function registerStudent(scope, { profile, branchId, confirmDuplica
         );
       }
     }
-    const [row] = await tx.$queryRaw`UPDATE "Branch" SET "studentSequence" = "studentSequence" + 1 WHERE "id" = ${branch} RETURNING "studentSequence", "code"`;
-    const studentNumber = `${row.code}-S${String(Number(row.studentSequence)).padStart(4, '0')}`;
+    const studentNumber = await nextStudentNumber(tx, scope.school.id);
     const student = await tx.student.create({
       data: { schoolId: scope.school.id, branchId: branch, studentNumber, ...profile, nameKey: key, status: 'PENDING_ENROLLMENT' },
       include: { branch: { select: { id: true, name: true, code: true } } },

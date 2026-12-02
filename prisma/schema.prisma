@@ -183,6 +183,10 @@ model School {
   /// The last branch number given in this school. Raised only by the update that creates a branch
   /// (which locks this row), so branch codes are never repeated or reused.
   branchSequence           Int          @default(0)
+  /// The last student number given in this school (Student IDs, e.g. C0001), shared by all its branches.
+  /// Raised only by the update that registers a student (under the school's student-number lock), so
+  /// Student IDs are never repeated or reused; never reset (also not between academic years).
+  studentSequence          Int          @default(0)
   /// Student Attendance is available to this school (Super Admin; off by default). Changes are in the audit log.
   studentAttendanceEnabled Boolean      @default(false)
   /// The Examination module is available to this school (Super Admin; off by default). Changes are in the audit log.
@@ -278,8 +282,8 @@ model Branch {
   /// The last staff number given in this branch (Staff IDs); raised only by the update that creates a
   /// staff account (which locks this row), so Staff IDs are never repeated or reused.
   staffSequence    Int          @default(0)
-  /// The last student number given in this branch (Student IDs, e.g. JHA-001-B001-S0001); raised only
-  /// by the update that registers a student (which locks this row), so Student IDs are never reused.
+  /// No longer used: Student IDs were numbered per branch (JHA-001-B001-S0001) until 2026-12; they are
+  /// now numbered per school (School.studentSequence). Kept as the record of the old numbering.
   studentSequence  Int          @default(0)
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @updatedAt
@@ -1144,8 +1148,10 @@ model Student {
   school                School        @relation(fields: [schoolId], references: [id], onDelete: Restrict)
   branchId              String
   branch                Branch        @relation(fields: [branchId], references: [id], onDelete: Restrict)
-  /// Generated Student ID: branch code + "-S" + number (at least four digits). Unique; never changed or reused.
-  studentNumber         String        @unique
+  /// Generated Student ID: the first letter of the school name + the school's student number in four
+  /// digits, e.g. C0001 (backend/src/features/students/studentNumber.js). Unique within the school;
+  /// never changed or reused. Older IDs (branch code + "-S" + number) were converted; see StudentNumberChange.
+  studentNumber         String
   firstName             String
   middleName            String?
   lastName              String
@@ -1184,9 +1190,28 @@ model Student {
   feeInvoices            FeeInvoice[]
   feeClearanceExceptions FeeClearanceException[]
   feeReminderLogs        FeeReminderLog[]
+  numberChanges          StudentNumberChange[]
 
+  @@unique([schoolId, studentNumber])
   @@index([schoolId, branchId, status])
   @@index([schoolId, nameKey, dateOfBirth])
+}
+
+/// A Student ID replaced when the IDs were converted to the short format (migration
+/// 20261201090000_short_student_ids): old and new ID per student, for traceability and so that an old
+/// ID (e.g. on a printed receipt) still finds the student. Never edited.
+model StudentNumberChange {
+  id        String   @id @default(uuid())
+  schoolId  String
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  oldNumber String
+  newNumber String
+  reason    String
+  changedAt DateTime @default(now())
+
+  @@index([schoolId, oldNumber])
+  @@index([studentId])
 }
 
 /// ACTIVE: in progress. COMPLETED: the year ended and the student continued (promoted or repeating, in

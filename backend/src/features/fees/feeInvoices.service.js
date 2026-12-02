@@ -10,6 +10,7 @@ import { fullName } from './feeAccounts.service.js';
 import { nextNumber } from './feePayments.service.js';
 import { documentIdentity, currentBranding, feeSettingsOf, toBranding } from './feeSettings.js';
 import { formatMoney, fromDbDate, invoiceStatus, monthLabel, monthOf } from './feeRules.js';
+import { formerNumberMatch } from '../students/studentNumber.js';
 
 /*
  * Invoices (docs/business-rules.md → Fee Management → Invoices): made when needed, for one student or
@@ -274,7 +275,7 @@ export async function listInvoices(scope, f) {
     ...(f.sectionId && { student: { enrollments: { some: { sectionId: f.sectionId, status: 'ACTIVE' } } } }),
     ...(f.classId && !f.sectionId && { student: { enrollments: { some: { section: { classId: f.classId }, status: 'ACTIVE' } } } }),
     ...((f.from || f.to) && { createdAt: { ...(f.from && { gte: new Date(`${f.from}T00:00:00Z`) }), ...(f.to && { lt: new Date(new Date(`${f.to}T00:00:00Z`).getTime() + 86_400_000) }) } }),
-    ...(words.length && { OR: [{ number: { contains: f.q, mode: 'insensitive' } }, { student: { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }] })) } }] }),
+    ...(words.length && { OR: [{ number: { contains: f.q, mode: 'insensitive' } }, { student: { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) } }] }),
   };
   const where = { ...base, ...(f.status === 'unpaid' ? { status: 'ISSUED' } : f.status !== 'all' && { status: f.status.toUpperCase() }) };
   const [counts, total, items, settings] = await Promise.all([

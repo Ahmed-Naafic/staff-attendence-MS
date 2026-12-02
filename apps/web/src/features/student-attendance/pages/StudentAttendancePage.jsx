@@ -93,7 +93,7 @@ export default function StudentAttendancePage() {
             <Select
               label={t('Branch')}
               fieldClassName="min-w-56"
-              options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+              options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]}
               value={branch}
               onChange={(e) => set('branch', e.target.value)}
             />

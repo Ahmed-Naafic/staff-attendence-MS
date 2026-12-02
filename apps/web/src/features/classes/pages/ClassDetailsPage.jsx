@@ -183,7 +183,7 @@ export default function ClassDetailsPage() {
           {owner && (
             <Select
               label={t('Branch')}
-              options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+              options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]}
               value={branchFilter}
               onChange={(event) => set('branch', event.target.value)}
             />
@@ -233,7 +233,7 @@ export default function ClassDetailsPage() {
                   return (
                     <TableRow key={s.id} selected={selected?.id === s.id}>
                       <TableCell className="font-medium whitespace-nowrap">{s.displayName}</TableCell>
-                      {owner && <TableCell className="whitespace-nowrap text-fg-secondary">{`${s.branch.name} (${s.branch.code})`}</TableCell>}
+                      {owner && <TableCell className="whitespace-nowrap text-fg-secondary">{s.branch.name}</TableCell>}
                       <TableCell className="tabular-nums">{s.students ?? 0}</TableCell>
                       <TableCell className="tabular-nums text-fg-secondary">{s.capacity ?? '—'}</TableCell>
                       <TableCell className="text-fg-secondary">{s.room || '—'}</TableCell>
@@ -274,7 +274,7 @@ export default function ClassDetailsPage() {
             <Detail label={t('Class')}>{selected.class.name}</Detail>
             <Detail label={t('Section name')}>{selected.name}</Detail>
             <Detail label={t('Academic year')}>{t('{name} ({startDate} to {endDate})', { name: selected.academicYear.name, startDate: selected.academicYear.startDate, endDate: selected.academicYear.endDate })}</Detail>
-            <Detail label={t('Branch')}>{`${selected.branch.name} (${selected.branch.code})`}</Detail>
+            <Detail label={t('Branch')}>{selected.branch.name}</Detail>
             <Detail label={t('Students')}>{String(selected.students ?? 0)}</Detail>
             <Detail label={t('Capacity')}>{selected.capacity ? String(selected.capacity) : ''}</Detail>
             <Detail label={t('Room')}>{selected.room}</Detail>

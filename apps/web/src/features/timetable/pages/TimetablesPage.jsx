@@ -88,7 +88,7 @@ export default function TimetablesPage() {
               {owner && (
                 <Select
                   label={t('Branch')}
-                  options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+                  options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]}
                   value={branch}
                   onChange={(e) => set('branch', e.target.value)}
                 />

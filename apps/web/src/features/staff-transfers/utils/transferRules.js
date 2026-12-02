@@ -14,7 +14,7 @@ const DAY_ORDER = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 
 /** Branches a staff member can move to: the school's active branches other than their current one. */
 export const destinationOptions = (branches, currentBranchId) =>
-  branches.filter((b) => b.id !== currentBranchId && b.status === 'active').map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }));
+  branches.filter((b) => b.id !== currentBranchId && b.status === 'active').map((b) => ({ value: b.id, label: b.name }));
 
 /** The initial form: no destination, the earliest date allowed, no shifts chosen. */
 export const emptyTransfer = (earliest) => ({ branchId: '', effectiveFrom: earliest, shifts: {} });

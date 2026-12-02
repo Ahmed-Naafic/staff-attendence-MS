@@ -140,7 +140,7 @@ export function TransferModal({ staff, branches, onClose, onDone }) {
           <div className="rounded-md border border-border-subtle bg-muted px-4 py-3 text-small">
             <span className="text-fg-muted">{t('Current branch:')} </span>
             <span className="font-medium text-fg">
-              {staff.branch.name} ({staff.branch.code})
+              {staff.branch.name}
             </span>
           </div>
           {staff.teaching?.length > 0 && (
@@ -206,11 +206,11 @@ export function TransferModal({ staff, branches, onClose, onDone }) {
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-3 text-body">
             <span className="font-medium text-fg">
-              {staff.branch.name} ({staff.branch.code})
+              {staff.branch.name}
             </span>
             <ArrowRight aria-label={t('to')} className="size-4 text-fg-muted rtl:-scale-x-100" />
             <span className="font-medium text-fg">
-              {destination?.name} ({destination?.code})
+              {destination?.name}
             </span>
           </div>
           <dl className="grid grid-cols-1 gap-3 text-small sm:grid-cols-[10rem_1fr]">

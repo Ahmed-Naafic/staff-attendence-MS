@@ -153,7 +153,7 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
             id={`${formId}-branchId`}
             label={t('Branch')}
             required
-            options={[{ value: '', label: t('Choose a branch') }, ...(branches ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+            options={[{ value: '', label: t('Choose a branch') }, ...(branches ?? []).map((b) => ({ value: b.id, label: b.name }))]}
             value={branchId}
             error={errors.branchId}
             onChange={(event) => setBranchId(event.target.value)}
