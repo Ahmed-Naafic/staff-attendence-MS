@@ -40,7 +40,7 @@ export default function FoundationsPreview() {
       />
 
       <ContentSection title="Color tokens" description="Components use these semantic tokens only.">
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {colorGroups.map((group) => (
             <Card key={group.title}>
               <CardContent className="flex flex-col gap-3">
@@ -77,7 +77,7 @@ export default function FoundationsPreview() {
         </Card>
       </ContentSection>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <ContentSection title="Spacing" description="Tailwind 4px scale.">
           <Card>
             <CardContent className="flex flex-col gap-2">

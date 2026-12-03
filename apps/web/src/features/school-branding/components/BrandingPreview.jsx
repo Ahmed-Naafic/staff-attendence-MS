@@ -111,7 +111,7 @@ export function BrandingPreview({ draft, palettes, logos, mode, lang }) {
             <button type="button" className="rounded-md bg-accent px-3 py-1.5 text-small font-semibold text-on-accent">{tr('Publish')}</button>
             <span className="rounded-md bg-accent-soft px-2 py-1 text-caption font-medium text-accent-fg">{tr('Accent label')}</span>
           </div>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="rounded-lg border border-border bg-surface">
               <p className="border-b border-border px-3 py-2 text-card-title text-fg">{tr('Students')}</p>
               <table className="w-full text-small">
@@ -153,7 +153,7 @@ export function BrandingPreview({ draft, palettes, logos, mode, lang }) {
       </section>
 
       {/* Documents: receipt, invoice, report — as printed (always light, like paper) */}
-      <section aria-label={tr('Documents')} className="grid gap-4 border-t border-border bg-muted p-4 lg:grid-cols-3">
+      <section aria-label={tr('Documents')} className="grid grid-cols-1 gap-4 border-t border-border bg-muted p-4 lg:grid-cols-3">
         <Paper title={tr('Receipt')} icon={Receipt} logo={logos.logoLight} name={name} bar={palettes.light.primary}>
           <Row k={tr('Receipt No.')} v="RCP-2026-00042" />
           <Row k={tr('Student')} v="Axmed Cali" />

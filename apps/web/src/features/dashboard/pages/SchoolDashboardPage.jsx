@@ -73,7 +73,7 @@ function OwnerDashboard({ data }) {
   return (
     <>
       <KpiRow role="OWNER" kpis={data.kpis} modules={data.modules} />
-      <div className="grid gap-4 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         <div className="xl:col-span-5">
           <FeeTrendCard trend={data.feeTrend} currency={currency} feesEnabled={data.modules.fees} />
         </div>
@@ -91,7 +91,7 @@ function OwnerDashboard({ data }) {
           <QuickActionsCard actions={quickActions('OWNER', data.modules)} />
         </div>
       </div>
-      <div className="grid gap-4 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         <div className="xl:col-span-5">
           <BranchPerformanceCard performance={data.branchPerformance} feesEnabled={data.modules.fees} />
         </div>
@@ -102,7 +102,7 @@ function OwnerDashboard({ data }) {
           <AlertsCard alerts={data.alerts} />
         </div>
       </div>
-      <div className="grid gap-4 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         <div className="xl:col-span-7">
           <EnrollmentTrendCard trend={data.enrollmentTrend} />
         </div>
@@ -120,7 +120,7 @@ function ManagerDashboard({ data }) {
   return (
     <>
       <KpiRow role="MANAGER" kpis={data.kpis} modules={data.modules} />
-      <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-12">
         <div className="xl:col-span-4">
           <FeeCollectionCard branchName={data.branch?.name} fees={data.kpis.fees} enabled={data.modules.fees} />
         </div>
@@ -131,7 +131,7 @@ function ManagerDashboard({ data }) {
           <ExaminationsCard exams={data.examinations} enabled={data.modules.examinations} />
         </div>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-12">
         <div className="lg:col-span-2 xl:col-span-5">
           <RecentPaymentsCard payments={data.recentPayments ?? []} currency={currency} enabled={data.modules.fees} />
         </div>
@@ -142,7 +142,7 @@ function ManagerDashboard({ data }) {
           <QuickActionsCard actions={quickActions('MANAGER', data.modules)} />
         </div>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-12">
         <div className="xl:col-span-4">
           <FeeTrendCard title={t('Branch Fee Collection Trend')} trend={data.feeTrend} currency={currency} feesEnabled={data.modules.fees} />
         </div>
