@@ -185,7 +185,7 @@ export default function SchoolBrandingPage() {
       />
 
       {tab === 'overview' && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card className="p-5">
             <CardHeader title={t('Status')} description={t('DEFAULT: EduTrack branding. ACTIVE: the school\'s branding. DISABLED: kept, but EduTrack\'s is shown.')} />
             <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -227,7 +227,7 @@ export default function SchoolBrandingPage() {
         <div className="flex flex-col gap-4">
           <Card className="p-5">
             <CardHeader title={t('Images')} description={t('Images are checked from their contents (type, size, pixels). SVG files are not accepted.')} />
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
               {Object.keys(SLOT_LABELS).map((slot) => (
                 <div key={slot} className="flex flex-col gap-2 rounded-md border border-border p-3">
                   <div className="flex items-center justify-between gap-2">
@@ -262,7 +262,7 @@ export default function SchoolBrandingPage() {
                 <fieldset key={field} className="flex flex-col gap-2">
                   <legend className="mb-1 text-small font-semibold text-fg">{t(name)}</legend>
                   <p className="text-caption text-fg-muted">{t(hint)}</p>
-                  <div className="grid gap-3 md:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                     {['en', 'so', 'ar'].map((lang) => {
                       const meta = LANGUAGES.find((l) => l.code === lang);
                       const props = { label: meta.nativeLabel, value: draft.identity[field][lang] ?? '', dir: meta.dir, lang, maxLength: data.limits[field], error: fieldErrors[`identity.${field}.${lang}`], required: field === 'displayName' && lang === 'en', onChange: (e) => setIdentity(field, lang, e.target.value) };
@@ -275,7 +275,7 @@ export default function SchoolBrandingPage() {
           </Card>
           <Card className="p-5">
             <CardHeader title={t('Font')} description={t('Approved fonts that cover Somali, English and Arabic. Fonts cannot be uploaded.')} />
-            <div className="mt-3 grid gap-3 md:grid-cols-3">
+            <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
               {data.fonts.map((f) => (
                 <label key={f.key} className={`flex cursor-pointer flex-col gap-1 rounded-md border p-3 ${draft.font === f.key ? 'border-interactive bg-interactive-soft' : 'border-border'}`}>
                   <span className="flex items-center gap-2 text-small font-semibold text-fg">
@@ -296,7 +296,7 @@ export default function SchoolBrandingPage() {
         <div className="flex flex-col gap-4">
           <Card className="p-5">
             <CardHeader title={t('Brand colours')} description={t('Suggested from the logo; change any of them. Light and dark palettes are generated from these three.')} />
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {['primary', 'secondary', 'accent'].map((k) => (
                 <ColorField key={k} label={t(k[0].toUpperCase() + k.slice(1))} value={draft.colors[k]} error={fieldErrors[`colors.${k}`]} onChange={(v) => change({ colors: { ...draft.colors, [k]: v } })} />
               ))}
@@ -318,7 +318,7 @@ export default function SchoolBrandingPage() {
             )}
           </Card>
           {draft.palettes && (
-            <div className="grid gap-4 xl:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
               {['light', 'dark'].map((mode) => (
                 <Card key={mode} className="p-5">
                   <CardHeader title={mode === 'dark' ? t('Dark mode palette') : t('Light mode palette')} />

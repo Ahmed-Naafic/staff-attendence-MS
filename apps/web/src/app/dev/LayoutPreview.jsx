@@ -34,7 +34,7 @@ export default function LayoutPreview() {
         description="A titled region with optional actions."
         actions={<Button variant="ghost" size="sm">Section action</Button>}
       >
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {['First', 'Second', 'Third', 'Fourth'].map((label) => (
             <Card key={label}>
               <CardContent className="flex flex-col gap-1">
@@ -47,7 +47,7 @@ export default function LayoutPreview() {
       </ContentSection>
 
       <ContentSection title="Feedback">
-        <div className="grid gap-3 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <Alert variant="success" title="Saved">
             Your changes were saved successfully.
           </Alert>
@@ -72,7 +72,7 @@ export default function LayoutPreview() {
       </ContentSection>
 
       <ContentSection title="Loading, empty and error">
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Card>
             <CardHeader title="Loading" />
             <LoadingState label="Loading content…" />
@@ -95,7 +95,7 @@ export default function LayoutPreview() {
             <ErrorState onRetry={() => {}} />
           </Card>
         </div>
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card>
             <CardHeader title="Skeleton" />
             <CardContent aria-busy="true" className="flex flex-col gap-3">
@@ -114,7 +114,7 @@ export default function LayoutPreview() {
                 <Spinner size="md" />
                 <Spinner size="lg" label="Loading" />
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Input label="Disabled input" disabled defaultValue="Not editable" />
                 <div className="flex items-end">
                   <Button disabled>Disabled button</Button>

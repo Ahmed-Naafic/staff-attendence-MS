@@ -44,7 +44,7 @@ export function KpiCard({ label, value, icon: Icon, tone = 'info', changePercent
         </h3>
         <p className="text-display text-fg tabular-nums">{value.toLocaleString()}</p>
         <div className="mt-1 flex items-end justify-between gap-2">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-caption">
+          <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-caption">
             {changePercent !== undefined && (
               <span className={cn('inline-flex items-center gap-0.5 font-semibold', change.className)}>
                 <ChangeIcon aria-hidden="true" className="size-3.5" strokeWidth={2.5} />
@@ -52,7 +52,7 @@ export function KpiCard({ label, value, icon: Icon, tone = 'info', changePercent
                 {Math.abs(changePercent)}%<span className="sr-only"> {t('versus the previous period')}</span>
               </span>
             )}
-            {note && <span className="whitespace-nowrap text-fg-muted">{note}</span>}
+            {note && <span className="text-fg-muted">{note}</span>}
           </p>
           {trend && <Sparkline values={trend} color={style.line} className="h-7 w-14 shrink-0" />}
         </div>
