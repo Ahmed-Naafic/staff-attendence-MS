@@ -10,12 +10,26 @@ import { FlatList, RefreshControl, StyleSheet, TextInput, View } from 'react-nat
 import { userMessage } from '../../api/errors';
 import { useAttendance } from '../../attendance/AttendanceProvider';
 import { useSession } from '../../auth/SessionProvider';
-import { Button, EmptyState, LoadingView, Notice } from '../../components/ui';
+import { Badge, Button, EmptyState, LoadingView, Notice } from '../../components/ui';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space } from '../../theme/tokens';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
 
 import { t } from '../../i18n/index.js';
+/** The fee levels (backend feeLevels.js): where a monthly fee comes from. */
+const LEVELS = {
+  class: { label: () => t('Class fee'), tone: 'neutral' },
+  section: { label: () => t('Section fee'), tone: 'info' },
+  family: { label: () => t('Family fee'), tone: 'accent' },
+  student: { label: () => t('Student fee'), tone: 'warning' },
+};
+
+/** Where a monthly fee comes from: class, section, family or student. */
+export function LevelBadge({ level }) {
+  const l = LEVELS[level];
+  return l ? <Badge label={l.label()} tone={l.tone} /> : null;
+}
+
 /** The fee API workspace of the open workspace ('accountant' | 'manager'). */
 export function useFeeWorkspace() {
   const { workspace } = useWorkspace();

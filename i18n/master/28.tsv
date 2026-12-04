@@ -66,3 +66,10 @@ Only children of this family can be free.	Carruurta qoyskan oo keliya ayaa noqon
 This fee has already ended.	Khidmaddan horay ayay u dhammaatay.	انتهت هذه الرسوم بالفعل.
 Set Section or Family Fee	Deji Khidmadda Qaybta ama Qoyska	تحديد رسوم الشعبة أو العائلة
 End Section or Family Fee	Jooji Khidmadda Qaybta ama Qoyska	إنهاء رسوم الشعبة أو العائلة
+By class	Fasalka	حسب الصف
+By section	Qaybta	حسب الشعبة
+By family	Qoyska	حسب العائلة
+By student	Ardayga	حسب الطالب
+{money} instead of {usual}	{money} halkii {usual}	{money} بدلًا من {usual}
+Monthly fee {money}	Khidmadda bilaha {money}	الرسوم الشهرية {money}
+Each month a student pays the most specific fee: their own, then their family's, then their section's, then their class fee. Fees are set in the web app.	Bil kasta ardaygu wuxuu bixiyaa khidmadda ugu gaarsan: tiisa gaarka ah, kadib tan qoyskiisa, kadib tan qaybtiisa, kadib khidmadda fasalkiisa. Khidmadaha waxaa lagu dejiyaa barnaamijka webka.	في كل شهر يدفع الطالب الرسوم الأكثر تحديدًا: رسومه الخاصة، ثم رسوم عائلته، ثم رسوم شعبته، ثم رسوم صفه. تُحدَّد الرسوم في تطبيق الويب.

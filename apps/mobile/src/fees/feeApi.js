@@ -32,6 +32,7 @@ export const searchPayers = (api, ws, text) => get(api, ws, '/payers', { q: text
 export const loadPayments = (api, ws, params) => get(api, ws, '/payments', params);
 export const loadPayment = (api, ws, id) => get(api, ws, `/payments/${encodeURIComponent(id)}`);
 export const loadStructures = (api, ws) => get(api, ws, '/structures');
+export const loadLevelFees = (api, ws) => get(api, ws, '/level-fees');
 export const loadInvoices = (api, ws, params) => get(api, ws, '/invoices', params);
 export const loadInvoice = (api, ws, id) => get(api, ws, `/invoices/${encodeURIComponent(id)}`);
 export const loadPolicies = (api, ws) => get(api, ws, '/discount-policies', { status: 'all' });

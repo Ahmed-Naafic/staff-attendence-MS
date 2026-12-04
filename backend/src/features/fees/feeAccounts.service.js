@@ -249,11 +249,10 @@ async function feesOfYear(client, scope, settings, year, studentId) {
 }
 
 /**
- * The account's monthly fee now (this month of the year shown): its amount, the class fee and where it
- * comes from, with the section or family fee's name. Null without a fee.
+ * A monthly fee as accounts show it (feeLevels.js feeOf): its amount, the class fee and where it comes
+ * from, with the section or family fee's name. Null without a fee.
  */
-async function currentFee(client, fees, year, today) {
-  const fee = year && fees.get(shownMonth(year, today));
+export async function describeFee(client, fee) {
   if (!fee) return null;
   const levelFee = fee.levelFeeId ? await client.feeLevelFee.findUnique({ where: { id: fee.levelFeeId }, include: { section: { include: { class: true } } } }) : null;
   const name = levelFee ? (levelFee.familyName ?? `${levelFee.section.class.name}${levelFee.section.name}`) : null;
@@ -318,7 +317,8 @@ export async function getAccount(scope, studentId, { academicYear } = {}) {
     status: accountStatus(totals),
     clearance,
     months: monthGrid(year, yearObligations, settings, today, fees),
-    monthlyFee: await currentFee(prisma, fees, year, today),
+    // The monthly fee now (this month of the year shown).
+    monthlyFee: year ? await describeFee(prisma, fees.get(shownMonth(year, today))) : null,
     obligations: obligations.map((o) => toObligation(o, today, settings.overdueGraceDays)),
     payments: payments.map(toPayment),
     discounts: discounts.map((d) => ({

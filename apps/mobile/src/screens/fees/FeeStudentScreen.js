@@ -13,7 +13,7 @@ import { formatMoney } from '../../fees/feeFormat';
 import { formatDayTime } from '../../lib/format';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
-import { useFeeWorkspace } from './feeCommon';
+import { LevelBadge, useFeeWorkspace } from './feeCommon';
 
 import { t } from '../../i18n/index.js';
 export default function FeeStudentScreen({ navigation, route }) {
@@ -54,6 +54,13 @@ export default function FeeStudentScreen({ navigation, route }) {
               </AppText>
               <AppText variant="section">{formatMoney(p.totals.outstanding, cur)}</AppText>
               {p.totals.overdue ? <AppText variant="small" color={colors.errorFg}>{t('Overdue {formatMoney}', { formatMoney: formatMoney(p.totals.overdue, cur) })}</AppText> : null}
+              {p.monthlyFee ? (
+                <View testID="monthly-fee" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space(2), marginTop: space(1) }}>
+                  <AppText variant="small" color={colors.fgSecondary}>{t('Monthly fee {money}', { money: formatMoney(p.monthlyFee.amount, cur) })}</AppText>
+                  <LevelBadge level={p.monthlyFee.level} />
+                  {p.monthlyFee.name ? <AppText variant="caption" color={colors.fgMuted}>{p.monthlyFee.name}</AppText> : null}
+                </View>
+              ) : null}
             </Card>
             {p.items.length ? <Button testID="record-payment" title={t('Record payment')} icon="add-circle-outline" onPress={() => navigation.navigate('RecordPayment', { studentId })} /> : <Notice tone="success" message={t('Nothing is owed.')} />}
             <FamilyCard family={p.family} selfId={studentId} selfOwes={p.totals.outstanding} currency={cur} colors={colors} onPay={(s) => navigation.navigate('RecordPayment', { studentId: s.id })} onPayAll={(others) => navigation.navigate('RecordPayment', { studentId, include: others })} onOpen={(s) => navigation.push('FeeStudent', { studentId: s.id, name: s.name })} />
@@ -66,6 +73,7 @@ export default function FeeStudentScreen({ navigation, route }) {
                   <AppText variant="cardTitle" style={{ flex: 1 }}>
                     {o.period}
                   </AppText>
+                  {o.level && o.level !== 'class' ? <LevelBadge level={o.level} /> : null}
                   {o.overdue ? <Badge label={t('Overdue')} tone="error" /> : null}
                 </View>
                 <AppText variant="small" color={colors.fgSecondary}>
