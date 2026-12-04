@@ -34,6 +34,12 @@ export const previewBulkRegistration = (role, body) => apiRequest(`${base(role)}
 export const registerStudentsInBulk = (role, body) => apiRequest(`${base(role)}/students/bulk`, { method: 'POST', body });
 /** Undo a transfer out made by mistake → the student (enrolled again, or pending enrollment). */
 export const undoTransferOut = async (role, studentId, reason) => (await apiRequest(`${base(role)}/students/${id(studentId)}/undo-transfer-out`, { method: 'POST', body: { reason } })).student;
+/**
+ * Possible duplicates → keep this registration and remove the others (with their attendance, examination
+ * records and unpaid fees; never money: 409 DUPLICATE_HAS_PAYMENTS). → { kept, removed: [Student ID] }
+ */
+export const keepDuplicate = (role, studentId, remove, reason) =>
+  apiRequest(`${base(role)}/students/${id(studentId)}/keep-duplicate`, { method: 'POST', body: { remove, reason, confirm: 'REMOVE' } });
 /** Delete a registration made by mistake; 409 STUDENT_HAS_RECORDS once anything is recorded for the student. */
 export const deleteStudent = (role, studentId, reason) => apiRequest(`${base(role)}/students/${id(studentId)}/delete`, { method: 'POST', body: { reason } });
 /**

@@ -198,6 +198,23 @@ export function readTransferOut(body) {
   return values;
 }
 
+/**
+ * Possible duplicates → keep one: { remove: [student id] (1–10), reason (3–300), confirm: 'REMOVE' }.
+ * The confirmation word makes the deletion a deliberate step (it cannot be undone).
+ */
+export function readKeepDuplicate(body) {
+  refuseUnknown(body, ['remove', 'reason', 'confirm']);
+  const values = {};
+  const errors = {};
+  if (!Array.isArray(body.remove) || !body.remove.length || body.remove.length > 10 || !body.remove.every(isUuid)) errors.remove = 'Choose the registrations to remove (1–10).';
+  else values.remove = [...new Set(body.remove)];
+  readText(body, 'reason', { label: 'Reason', required: true, max: 300 }, values, errors);
+  if (!errors.reason && values.reason.length < 3) errors.reason = 'Reason must be at least 3 characters.';
+  if (body.confirm !== 'REMOVE') errors.confirm = 'Confirm with "REMOVE": the removed registrations cannot be restored.';
+  check(errors);
+  return { remove: values.remove, reason: values.reason };
+}
+
 /** Move to another branch (School Owner): the section there and a reason. */
 export function readBranchTransfer(body) {
   refuseUnknown(body, ['sectionId', 'reason']);

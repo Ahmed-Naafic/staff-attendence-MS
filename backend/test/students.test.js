@@ -294,6 +294,50 @@ describe('enrollment', () => {
     assert.ok(!(await managerA1('/api/manager/students/duplicates')).body.groups.some((g) => g.name.includes(`Twin${tag}`)));
   });
 
+  test('possible duplicates → keep one: the others go with what only they have; money never; a warning and a reason first', async () => {
+    const name = { firstName: `Keep${tag}`, lastName: `Twin${tag}` };
+    const keep = (await register(profile({ ...name, dateOfBirth: '2014-04-04' }))).body.student;
+    const extra = (await register(profile({ ...name, dateOfBirth: '2014-05-05' }))).body.student;
+    const paid = (await register(profile({ ...name, dateOfBirth: '2014-06-06' }))).body.student;
+    const other = (await register(profile())).body.student;
+    await enroll(keep.id, sections['6A'].id);
+    for (const s of [extra, paid]) await managerA1(`/api/manager/students/${s.id}/enrollments`, { method: 'POST', body: { sectionId: sections['6B'].id, confirmDuplicate: true } });
+    await enroll(other.id, sections['6A'].id);
+    // Something recorded only for the extra copy (removed with it) and money for the third (never removed).
+    await prisma.studentExcuse.create({ data: { schoolId: schools.A.id, branchId: branches.A1.id, studentId: extra.id, startDate: new Date('2026-10-01'), endDate: new Date('2026-10-02'), reason: 'Sick', createdByName: 'Test' } });
+    const payment = await prisma.feePayment.create({ data: { schoolId: schools.A.id, branchId: branches.A1.id, studentId: paid.id, amount: 1000, receivedAt: new Date(), recordedById: (await prisma.user.findFirst({ where: { email: `test-st-manager-a1-${lower}@test.edutrack.example` } })).id, recordedByName: 'Test', recordedByRole: 'MANAGER' } });
+
+    const group = (await managerA1('/api/manager/students/duplicates')).body.groups.find((g) => g.name === `Keep${tag} Twin${tag}`);
+    assert.equal(group.students.length, 3);
+    const records = Object.fromEntries(group.students.map((x) => [x.id, x.records]));
+    assert.equal(records[extra.id].attendance, 1);
+    assert.equal(records[paid.id].payments, 1);
+
+    const keepOne = (remove, body = {}) => managerA1(`/api/manager/students/${keep.id}/keep-duplicate`, { method: 'POST', body: { remove, reason: 'Registered twice by mistake', confirm: 'REMOVE', ...body } });
+    assert.equal((await keepOne([extra.id], { confirm: undefined })).status, 400, 'the confirmation word');
+    assert.equal((await keepOne([extra.id], { reason: 'x' })).status, 400, 'a reason');
+    assert.equal((await keepOne([keep.id])).status, 400, 'not itself');
+    const notTwin = await keepOne([other.id]);
+    assert.equal(notTwin.body.code, 'NOT_DUPLICATES');
+    // Money: nothing is removed, not even the copy without payments (all or none).
+    const blocked = await keepOne([extra.id, paid.id]);
+    assert.equal(blocked.status, 409);
+    assert.equal(blocked.body.code, 'DUPLICATE_HAS_PAYMENTS');
+    assert.deepEqual(blocked.body.details.studentNumbers, [paid.studentNumber]);
+    assert.ok(await prisma.student.findUnique({ where: { id: extra.id } }));
+    assert.equal((await as('MANAGER_A2')(`/api/manager/students/${keep.id}/keep-duplicate`, { method: 'POST', body: { remove: [extra.id], reason: 'Twice', confirm: 'REMOVE' } })).status, 404, 'another branch');
+
+    const done = await keepOne([extra.id]);
+    assert.equal(done.status, 200);
+    assert.deepEqual(done.body.removed, [extra.studentNumber]);
+    assert.equal(await prisma.student.count({ where: { id: extra.id } }), 0);
+    assert.equal(await prisma.studentExcuse.count({ where: { studentId: extra.id } }), 0);
+    assert.equal(await prisma.enrollment.count({ where: { studentId: keep.id, status: 'ACTIVE' } }), 1, 'the kept registration is untouched');
+    const audit = await prisma.auditEvent.findFirst({ where: { action: 'STUDENT_DELETED', targetId: extra.id } });
+    assert.match(audit.description, new RegExp(`keeping ${keep.studentNumber}`));
+    await prisma.feePayment.delete({ where: { id: payment.id } });
+  });
+
   test('invalid year, branch, school or section are refused', async () => {
     const student = (await register()).body.student;
     assert.equal((await enroll(student.id, sections.old6A.id)).body.code, 'YEAR_CLOSED');

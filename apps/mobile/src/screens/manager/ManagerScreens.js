@@ -5,7 +5,9 @@
  *
  * - Home: the branch dashboard (GET /dashboard), kept on the phone for offline viewing and marked
  *   with its freshness (fee figures as not live).
- * - Students: the branch's students (GET /students, /students/:id).
+ * - Students: the branch's students (GET /students, /students/:id), possible duplicates (GET
+ *   /students/duplicates: the same name twice in a class) and deleting a registration made by mistake
+ *   (POST /students/:id/delete, with a reason; refused once anything is recorded for the student).
  * - Attendance: staff attendance of a day (GET /attendance/records, review only: staff attendance
  *   corrections do not exist on the server) and student attendance (GET /student-attendance/day,
  *   sessions and corrections with PUT /student-attendance/sessions/:id/marks; an excuse needs a reason).
@@ -18,7 +20,7 @@ import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput,
 import { userMessage } from '../../api/errors';
 import { useSession } from '../../auth/SessionProvider';
 import { Freshness, QuickActions, SectionTitle, SkeletonGrid, StatGrid } from '../../components/dashboard';
-import { AppText, Badge, Button, Card, EmptyState, LoadingView, Notice, Screen, ScreenHeader } from '../../components/ui';
+import { AppText, Badge, Button, Card, EmptyState, LoadingView, Notice, Screen, ScreenHeader, TextField } from '../../components/ui';
 import { formatMoney } from '../../fees/feeFormat';
 import { useCachedResource } from '../../lib/useCachedResource';
 import { useTheme } from '../../theme/ThemeProvider';
@@ -109,6 +111,8 @@ export function ManagerStudentsScreen({ navigation }) {
   const { colors } = useTheme();
   const [q, setQ] = useState('');
   const state = useManagerData(`/students?pageSize=50${q ? `&q=${encodeURIComponent(q)}` : ''}`);
+  const duplicates = useManagerData('/students/duplicates');
+  const groups = duplicates.data?.groups?.length ?? 0;
   return (
     <FlatList
       testID="manager-students"
@@ -119,6 +123,19 @@ export function ManagerStudentsScreen({ navigation }) {
       ListHeaderComponent={
         <View style={{ gap: space(3), marginBottom: space(2) }}>
           <SearchBox testID="manager-students-search" value={q} onChangeText={setQ} placeholder={tr('Search by name or student number')} />
+          {groups > 0 ? (
+            <Pressable testID="manager-duplicates-link" accessibilityRole="button" onPress={() => navigation.navigate('ManagerDuplicates')}>
+              <Card style={[styles.row, { borderColor: colors.warning, borderWidth: 1 }]}>
+                <View style={{ flex: 1 }}>
+                  <AppText variant="cardTitle">{tr('Possible duplicates')}</AppText>
+                  <AppText variant="small" color={colors.fgSecondary}>
+                    {tr('Students with the same name in the same class. Check them and delete any registered twice.')}
+                  </AppText>
+                </View>
+                <Badge label={String(groups)} tone="warning" />
+              </Card>
+            </Pressable>
+          ) : null}
           <ServerError state={state} />
         </View>
       }
@@ -135,10 +152,164 @@ export function ManagerStudentsScreen({ navigation }) {
   );
 }
 
+const recordsText = (r) =>
+  r
+    ? [r.attendance ? tr('{count} attendance records', { count: r.attendance }) : null, r.examinations ? tr('{count} examination records', { count: r.examinations }) : null, r.unpaidFees ? tr('{count} unpaid fees', { count: r.unpaidFees }) : null, r.payments ? tr('{count} payments', { count: r.payments }) : null]
+        .filter(Boolean)
+        .join(' · ') || tr('Nothing recorded')
+    : '';
+const isProtected = (r) => Boolean(r?.payments || r?.promotion);
+
+/**
+ * Possible duplicates: the same full name actively enrolled in the same class (the branch, current year).
+ * Keep this one → a warning with what each other copy takes with it, a reason, then they are removed
+ * (POST /students/:id/keep-duplicate); a copy with payments or a promotion is never removed.
+ */
+export function ManagerDuplicatesScreen({ navigation }) {
+  const { colors } = useTheme();
+  const { api } = useSession();
+  const state = useManagerData('/students/duplicates');
+  const groups = state.data?.groups ?? [];
+  const [choice, setChoice] = useState(null);
+  const [reason, setReason] = useState('');
+  const [problem, setProblem] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(null);
+  const others = choice ? choice.group.students.filter((st) => st.id !== choice.keep.id) : [];
+  const blocked = others.filter((st) => isProtected(st.records));
+
+  async function confirmKeep() {
+    if (reason.trim().length < 3) return setProblem(tr('Give a reason (at least 3 characters).'));
+    setBusy(true);
+    setProblem(null);
+    try {
+      const { data } = await api.request(`${M}/students/${encodeURIComponent(choice.keep.id)}/keep-duplicate`, { method: 'POST', body: { remove: others.map((st) => st.id), reason: reason.trim(), confirm: 'REMOVE' } });
+      setDone(tr('Kept {kept}; removed {removed}.', { kept: data.kept.studentNumber, removed: data.removed.join(', ') }));
+      setChoice(null);
+      state.load();
+    } catch (error) {
+      setProblem(userMessage(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (choice) {
+    return (
+      <Screen>
+        <ScreenHeader title={tr('Keep {studentNumber}', { studentNumber: choice.keep.studentNumber })} subtitle={`${choice.group.name} · ${choice.group.class.name}`} onBack={() => setChoice(null)} />
+        <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }}>
+          {blocked.length ? (
+            <Notice tone="error" title={tr('This cannot be removed')} message={tr('{ids} has payments, invoices or a promotion, which are never deleted. Keep that registration instead, or reverse its payments first.', { ids: blocked.map((st) => st.studentNumber).join(', ') })} />
+          ) : (
+            <Notice tone="warning" title={tr('This cannot be undone')} message={tr('Only if they are the same child registered twice. The registrations below are deleted with their attendance, examination records and unpaid fees. Two real students can share a name: check the date of birth and guardian first.')} />
+          )}
+          <Card style={{ gap: space(1), borderColor: colors.success, borderWidth: 1 }}>
+            <AppText variant="label">{`${tr('Kept')}: ${choice.keep.studentNumber} · ${choice.keep.section}`}</AppText>
+            <AppText variant="small" color={colors.fgSecondary}>{recordsText(choice.keep.records)}</AppText>
+          </Card>
+          {others.map((st) => (
+            <Card key={st.id} style={{ gap: space(1), borderColor: colors.error, borderWidth: 1 }}>
+              <AppText variant="label">{`${tr('Removed')}: ${st.studentNumber} · ${st.section}`}</AppText>
+              <AppText variant="small" color={colors.fgSecondary}>{[tr('Born {date}', { date: st.dateOfBirth }), recordsText(st.records)].join(' · ')}</AppText>
+            </Card>
+          ))}
+          {!blocked.length ? <TextField testID="keep-reason" label={tr('Reason')} value={reason} onChangeText={setReason} placeholder={tr('Registered twice by mistake')} /> : null}
+          {problem ? <Notice message={problem} /> : null}
+          {!blocked.length ? <Button testID="confirm-keep" title={tr('Remove {count} and keep {studentNumber}', { count: others.length, studentNumber: choice.keep.studentNumber })} onPress={confirmKeep} loading={busy} /> : null}
+          <Button title={tr('Go back')} variant="ghost" disabled={busy} onPress={() => setChoice(null)} />
+        </ScrollView>
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen>
+      <ScreenHeader title={tr('Possible duplicates')} subtitle={state.data?.academicYear?.name} onBack={() => navigation.goBack()} />
+      <FlatList
+        testID="manager-duplicates"
+        data={groups}
+        keyExtractor={(g) => `${g.class.id}|${g.name}`}
+        contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3), flexGrow: 1 }}
+        refreshControl={<RefreshControl refreshing={false} onRefresh={state.load} />}
+        ListHeaderComponent={
+          <View style={{ gap: space(3), marginBottom: space(1) }}>
+            <ServerError state={state} />
+            {done ? <Notice tone="success" message={done} /> : null}
+            {groups.length ? (
+              <Notice
+                tone="info"
+                message={tr('If a child was registered twice, choose Keep this one on the registration to keep (usually the one with attendance, marks or payments); the others are removed. Two real students can share a name.')}
+              />
+            ) : null}
+          </View>
+        }
+        ListEmptyComponent={state.loading ? <LoadingView /> : <EmptyState icon="checkmark-circle-outline" title={tr('No possible duplicates')} message={tr('No two students with the same name are in the same class.')} />}
+        renderItem={({ item: group }) => (
+          <Card style={{ gap: space(2) }}>
+            <View style={styles.row}>
+              <AppText variant="cardTitle" style={{ flex: 1 }}>
+                {group.name}
+              </AppText>
+              <Badge label={tr('{count} in {className}', { count: group.students.length, className: group.class.name })} tone="warning" />
+            </View>
+            {group.students.map((st) => (
+              <Pressable key={st.id} testID={`duplicate-${st.studentNumber}`} accessibilityRole="button" onPress={() => navigation.navigate('ManagerStudent', { studentId: st.id })} style={[styles.duplicate, { borderColor: colors.border }]}>
+                <View style={{ flex: 1 }}>
+                  <AppText variant="label">{`${st.studentNumber} · ${st.section}`}</AppText>
+                  <AppText variant="small" color={colors.fgSecondary}>
+                    {[tr('Born {date}', { date: st.dateOfBirth }), tr('Guardian {phone}', { phone: st.guardianPhone ?? '—' }), tr('Registered {date}', { date: st.registeredAt.slice(0, 10) })].join(' · ')}
+                  </AppText>
+                  <AppText variant="small" color={colors.fgSecondary}>
+                    {recordsText(st.records)}
+                  </AppText>
+                </View>
+                <Pressable
+                  testID={`keep-${st.studentNumber}`}
+                  accessibilityRole="button"
+                  hitSlop={8}
+                  onPress={() => {
+                    setChoice({ group, keep: st });
+                    setReason('');
+                    setProblem(null);
+                    setDone(null);
+                  }}
+                >
+                  <AppText variant="label" color={colors.interactive}>
+                    {tr('Keep this one')}
+                  </AppText>
+                </Pressable>
+              </Pressable>
+            ))}
+          </Card>
+        )}
+      />
+    </Screen>
+  );
+}
+
 export function ManagerStudentScreen({ navigation, route }) {
   const { colors } = useTheme();
+  const { api } = useSession();
   const state = useManagerData(`/students/${encodeURIComponent(route.params.studentId)}`);
   const s = state.data?.student ?? state.data;
+  // Delete a registration made by mistake (e.g. a child registered twice): a reason, then confirm.
+  const [deleting, setDeleting] = useState(false);
+  const [reason, setReason] = useState('');
+  const [deleteError, setDeleteError] = useState(null);
+  const [busy, setBusy] = useState(false);
+  async function confirmDelete() {
+    if (reason.trim().length < 3) return setDeleteError(tr('Give a reason (at least 3 characters).'));
+    setBusy(true);
+    setDeleteError(null);
+    try {
+      await api.request(`${M}/students/${encodeURIComponent(s.id)}/delete`, { method: 'POST', body: { reason: reason.trim() } });
+      navigation.goBack();
+    } catch (error) {
+      setBusy(false);
+      setDeleteError(userMessage(error));
+    }
+  }
   return (
     <Screen>
       <ScreenHeader title={s?.fullName ?? tr('Student')} subtitle={s?.studentNumber} onBack={() => navigation.goBack()} />
@@ -167,6 +338,27 @@ export function ManagerStudentScreen({ navigation, route }) {
           </Card>
         ) : null}
         {s ? <Button title={tr('Fee account')} variant="secondary" icon="cash-outline" onPress={() => navigation.navigate('FeeStudent', { studentId: s.id, name: s.fullName })} /> : null}
+        {s && !deleting ? <Button testID="delete-registration" title={tr('Delete Registration')} variant="danger" icon="trash-outline" onPress={() => setDeleting(true)} /> : null}
+        {s && deleting ? (
+          <Card style={{ gap: space(3) }}>
+            <AppText variant="cardTitle">{tr('Delete Registration')}</AppText>
+            <AppText variant="small" color={colors.fgSecondary}>
+              {tr('Only for a registration made by mistake, such as a child registered twice. It cannot be undone. A student with attendance, marks or payments cannot be deleted: transfer them out instead.')}
+            </AppText>
+            <TextField testID="delete-reason" label={tr('Reason')} value={reason} onChangeText={setReason} placeholder={tr('Registered twice by mistake')} />
+            {deleteError ? <Notice message={deleteError} /> : null}
+            <Button testID="confirm-delete" title={tr('Delete')} variant="primary" onPress={confirmDelete} loading={busy} />
+            <Button
+              title={tr('Cancel')}
+              variant="ghost"
+              disabled={busy}
+              onPress={() => {
+                setDeleting(false);
+                setDeleteError(null);
+              }}
+            />
+          </Card>
+        ) : null}
       </ScrollView>
     </Screen>
   );
@@ -451,4 +643,5 @@ const styles = StyleSheet.create({
   segment: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: space(4), minHeight: 36, justifyContent: 'center' },
   chip: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: space(3), minHeight: 32, justifyContent: 'center' },
   reason: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space(3), minHeight: 44 },
+  duplicate: { flexDirection: 'row', alignItems: 'center', gap: space(2), borderTopWidth: StyleSheet.hairlineWidth, paddingTop: space(2) },
 });

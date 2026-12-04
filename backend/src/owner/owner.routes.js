@@ -89,10 +89,10 @@ import {
   updateClass,
   updateSection,
 } from '../features/classes/classes.service.js';
-import { readBranchTransfer, readBulkRegistration, readEnrollment, readEnrollmentUpdate, readPromotionChanges, readPromotionConfirm, readPromotionStart, readStudentListQuery, readStudentRegistration, readStudentUpdate, readTransferOut } from '../features/students/studentInput.js';
+import { readBranchTransfer, readBulkRegistration, readEnrollment, readEnrollmentUpdate, readPromotionChanges, readPromotionConfirm, readPromotionStart, readStudentListQuery, readStudentRegistration, readStudentUpdate, readTransferOut, readKeepDuplicate } from '../features/students/studentInput.js';
 import { previewBulkRegistration, registerStudentsInBulk } from '../features/students/studentBulk.service.js';
 import { duplicatesQuery, listPossibleDuplicates } from '../features/students/studentDuplicates.js';
-import { deleteStudent, enrollStudent, getStudent, listStudents, registerStudent, transferOutStudent, transferStudentBranch, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
+import { deleteStudent, enrollStudent, keepDuplicate, getStudent, listStudents, registerStudent, transferOutStudent, transferStudentBranch, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
 import { afterBulkEnrollment, afterEnrollment, afterTransferOutUndone, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
 import { confirmPromotion, getPromotion, listPromotions, processPromotion, refreshPromotion, retryPromotion, startPromotion, updatePromotionItems } from '../features/students/promotions.service.js';
 import { readAcademicYearCreation, readAcademicYearStart, readAcademicYearUpdate } from '../features/academic-years/academicYearInput.js';
@@ -424,6 +424,10 @@ ownerRouter.post('/students/:id/undo-transfer-out', async (req, res) => {
   res.json({ student });
 });
 // Delete a registration made by mistake (only while nothing is recorded for the student; else 409 STUDENT_HAS_RECORDS).
+// Possible duplicates → keep this registration and remove the others named (with what only they have; never money).
+ownerRouter.post('/students/:id/keep-duplicate', async (req, res) => {
+  res.json(await keepDuplicate(studentScope(req), req.params.id, readKeepDuplicate(jsonBody(req)), req.user, req));
+});
 ownerRouter.post('/students/:id/delete', async (req, res) => {
   res.json(await deleteStudent(studentScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req));
 });

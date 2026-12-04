@@ -54,3 +54,88 @@ test('a Manager corrects a student mark; an excuse needs a reason', async () => 
   expect(await screen.findByText(/The server recorded the changes/)).toBeOnTheScreen();
   expect(sent).toEqual({ marks: [{ student: 'a', status: 'excused', reason: 'Hospital visit', version: 2 }] });
 });
+
+test('a Manager sees possible duplicates and deletes the registration made twice (with a reason)', async () => {
+  const twins = [
+    { id: 'st1', studentNumber: 'C0012', name: 'Amina Ali Hassan', section: 'Grade 7A', dateOfBirth: '2014-01-01', gender: 'FEMALE', guardianPhone: '+252611111111', registeredAt: '2026-09-01T08:00:00.000Z', branch: { id: 'b1', name: 'Main Campus' } },
+    { id: 'st2', studentNumber: 'C0040', name: 'Amina Ali Hassan', section: 'Grade 7B', dateOfBirth: '2015-02-02', gender: 'FEMALE', guardianPhone: '+252611111111', registeredAt: '2026-11-30T08:00:00.000Z', branch: { id: 'b1', name: 'Main Campus' } },
+  ];
+  let deleted = null;
+  const server = createServer(
+    routes({
+      'GET /api/manager/students': () => [200, { items: [], total: 0 }],
+      'GET /api/manager/students/duplicates': () => [200, { academicYear: { id: 'y', name: '2026/2027' }, groups: deleted ? [] : [{ class: { id: 'c7', name: 'Grade 7' }, name: 'Amina Ali Hassan', students: twins }] }],
+      'GET /api/manager/students/st2': () => [200, { student: { id: 'st2', fullName: 'Amina Ali Hassan', studentNumber: 'C0040', status: 'enrolled' } }],
+      'POST /api/manager/students/st2/delete': ({ body }) => {
+        deleted = body;
+        return [200, { id: 'st2' }];
+      },
+    }),
+  );
+  await renderApp(server);
+  await fireEvent.press((await screen.findAllByText('Students')).at(-1));
+  await fireEvent.press(await screen.findByTestId('manager-duplicates-link'));
+  expect(await screen.findByText('2 in Grade 7')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId('duplicate-C0040'));
+  await fireEvent.press(await screen.findByTestId('delete-registration'));
+  await fireEvent.press(screen.getByTestId('confirm-delete'));
+  expect(await screen.findByText('Give a reason (at least 3 characters).')).toBeOnTheScreen();
+  expect(deleted).toBeNull();
+  await fireEvent.changeText(screen.getByTestId('delete-reason'), 'Registered twice by mistake');
+  await fireEvent.press(screen.getByTestId('confirm-delete'));
+  expect(await screen.findByText('No possible duplicates')).toBeOnTheScreen();
+  expect(deleted).toEqual({ reason: 'Registered twice by mistake' });
+});
+
+test('possible duplicates → keep one: a warning with what goes, a reason, then the others are removed', async () => {
+  const records = (extra) => ({ attendance: 0, examinations: 0, unpaidFees: 0, payments: 0, promotion: 0, ...extra });
+  const twins = [
+    { id: 'k1', studentNumber: 'C0012', name: 'Amina Ali', section: 'Grade 7A', dateOfBirth: '2014-01-01', guardianPhone: null, registeredAt: '2026-09-01T08:00:00.000Z', records: records({ attendance: 40 }) },
+    { id: 'k2', studentNumber: 'C0040', name: 'Amina Ali', section: 'Grade 7B', dateOfBirth: '2015-02-02', guardianPhone: null, registeredAt: '2026-11-30T08:00:00.000Z', records: records({ unpaidFees: 2 }) },
+  ];
+  let sent = null;
+  const server = createServer(
+    routes({
+      'GET /api/manager/students': () => [200, { items: [], total: 0 }],
+      'GET /api/manager/students/duplicates': () => [200, { academicYear: { id: 'y', name: '2026/2027' }, groups: sent ? [] : [{ class: { id: 'c7', name: 'Grade 7' }, name: 'Amina Ali', students: twins }] }],
+      'POST /api/manager/students/k1/keep-duplicate': ({ body }) => {
+        sent = body;
+        return [200, { kept: { id: 'k1', studentNumber: 'C0012' }, removed: ['C0040'] }];
+      },
+    }),
+  );
+  await renderApp(server);
+  await fireEvent.press((await screen.findAllByText('Students')).at(-1));
+  await fireEvent.press(await screen.findByTestId('manager-duplicates-link'));
+  await fireEvent.press(await screen.findByTestId('keep-C0012'));
+  expect(await screen.findByText('This cannot be undone')).toBeOnTheScreen();
+  expect(screen.getByText(/2 unpaid fees/)).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId('confirm-keep'));
+  expect(await screen.findByText('Give a reason (at least 3 characters).')).toBeOnTheScreen();
+  expect(sent).toBeNull();
+  await fireEvent.changeText(screen.getByTestId('keep-reason'), 'Registered twice by mistake');
+  await fireEvent.press(screen.getByTestId('confirm-keep'));
+  expect(await screen.findByText('Kept C0012; removed C0040.')).toBeOnTheScreen();
+  expect(sent).toEqual({ remove: ['k2'], reason: 'Registered twice by mistake', confirm: 'REMOVE' });
+});
+
+test('possible duplicates → keep one is refused on the phone when the other copy has payments', async () => {
+  const records = (extra) => ({ attendance: 0, examinations: 0, unpaidFees: 0, payments: 0, promotion: 0, ...extra });
+  const twins = [
+    { id: 'k1', studentNumber: 'C0012', name: 'Amina Ali', section: 'Grade 7A', dateOfBirth: '2014-01-01', guardianPhone: null, registeredAt: '2026-09-01T08:00:00.000Z', records: records() },
+    { id: 'k2', studentNumber: 'C0040', name: 'Amina Ali', section: 'Grade 7B', dateOfBirth: '2015-02-02', guardianPhone: null, registeredAt: '2026-11-30T08:00:00.000Z', records: records({ payments: 1 }) },
+  ];
+  const server = createServer(
+    routes({
+      'GET /api/manager/students': () => [200, { items: [], total: 0 }],
+      'GET /api/manager/students/duplicates': () => [200, { academicYear: { id: 'y', name: '2026/2027' }, groups: [{ class: { id: 'c7', name: 'Grade 7' }, name: 'Amina Ali', students: twins }] }],
+    }),
+  );
+  await renderApp(server);
+  await fireEvent.press((await screen.findAllByText('Students')).at(-1));
+  await fireEvent.press(await screen.findByTestId('manager-duplicates-link'));
+  await fireEvent.press(await screen.findByTestId('keep-C0012'));
+  expect(await screen.findByText('This cannot be removed')).toBeOnTheScreen();
+  expect(screen.queryByTestId('confirm-keep')).toBeNull();
+  expect(server.count('POST /api/manager/students/k1/keep-duplicate')).toBe(0);
+});
