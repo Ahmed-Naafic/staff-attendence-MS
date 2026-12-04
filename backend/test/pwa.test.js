@@ -169,6 +169,26 @@ describe('manifest per address', () => {
   });
 });
 
+describe('manifest for the signed-in account', () => {
+  const manifest = (cookie, referer = 'http://localhost:5173/dashboard') => call('/api/pwa/manifest.webmanifest?v=anything', { cookie, headers: { referer } });
+
+  test('at the central address a signed-in school account installs its own school; visitors and Super Admins EduTrack', async () => {
+    const owner = await manifest(cookies.OWNER_A);
+    assert.equal(owner.body.name, 'Hilaal Academy A');
+    assert.equal(owner.body.theme_color, '#0a5c36');
+    assert.match(owner.headers.get('vary'), /Cookie/);
+    assert.notEqual((await manifest(undefined)).body.name, 'Hilaal Academy A', 'signed out');
+    assert.notEqual((await manifest(cookies.SA1)).body.name, 'Hilaal Academy A', 'Super Admin: platform');
+    assert.notEqual((await manifest(cookies.OWNER_B)).body.name, 'Hilaal Academy B', 'DISABLED branding: EduTrack');
+    assert.notEqual((await manifest('edutrack_session=forged-token')).body.name, 'Hilaal Academy A', 'an invalid session is nobody');
+  });
+
+  test('a school’s own address always names that school, whoever is signed in', async () => {
+    const res = await manifest(cookies.OWNER_A, `https://portal-${lower}.school-b.test/`);
+    assert.notEqual(res.body.name, 'Hilaal Academy A', 'school B’s address never shows school A');
+  });
+});
+
 describe('web push subscriptions', () => {
   test('the public key is given; the subscription is this session’s, with the user and school from the session', async () => {
     const status = await call('/api/notifications/web-push', { cookie: cookies.OWNER_A });

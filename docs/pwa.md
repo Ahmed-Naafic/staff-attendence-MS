@@ -31,11 +31,13 @@ The manifest is generated for the address it is requested on: `GET /api/pwa/mani
 
 | Address | Branding status | Installs as |
 |---|---|---|
-| Central portal, or an address that is not a school's | — | EduTrack (the platform name from Platform Settings) with EduTrack's icons |
+| Central portal, signed in with a school account (Owner, Manager, Accountant, staff) | that school's | As for the school's own address below |
+| Central portal signed out or as Super Admin, or an address that is not a school's | — | EduTrack (the platform name from Platform Settings) with EduTrack's icons |
 | A school's subdomain or ACTIVE custom domain | `ACTIVE` | The school: display name and short name (reader's language: Accept-Language, then English), tagline as description, primary colour as theme colour, its published **App icon** (1024 × 1024 PNG) |
 | A school's address | `DEFAULT` or `DISABLED` | EduTrack |
 
-- The school comes only from the address: the request's `Referer` (the manifest is requested by the page
+- At the central portal the manifest is requested with the session cookie (`crossorigin="use-credentials"`), so it can name the signed-in account's school (`schoolIdOf`, server-side). The page re-reads the manifest when the shown school changes (the link gets a `?v=` cache key, which the server ignores). Install after signing in; on a shared device the installed app keeps the name of the account it was installed from.
+- On a school's own address, the school comes only from the address: the request's `Referer` (the manifest is requested by the page
   itself), then the proxy's `X-Forwarded-Host`, then `Host` — resolved by the existing `resolveHost`
   (the same rule as public branding and allowed origins). A query parameter or a school id sent by the
   client is never used. Whatever the headers say, the answer is only that address's public display

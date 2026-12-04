@@ -1,3 +1,5 @@
+import { schoolIdOf } from '../auth/accountSchool.js';
+import { requireAuth } from '../../middleware/requireAuth.js';
 import { getPublicBranding } from '../platform-settings/settings.service.js';
 import { brandingOfSchool } from './branding.service.js';
 import { resolveHost } from './domains.service.js';
@@ -5,13 +7,15 @@ import { generatePalettes } from './palette.js';
 
 /*
  * The web app manifest of the installable web app (PWA), per address (docs/pwa.md):
- *   - the central address, or an address that does not resolve to a school, or a school whose
- *     branding is DEFAULT or DISABLED → EduTrack (the platform name) with EduTrack's icons;
- *   - a school subdomain or ACTIVE custom domain whose branding is ACTIVE → that school's display
- *     name, short name, primary colour and its published App icon.
- * The school comes only from the address the manifest is requested on (resolveHost, the same rule as
- * public branding and allowed origins); never from a query parameter or a client-sent id. A manifest
- * decides nothing about access: every request is still authorised by the signed-in session.
+ *   - a school subdomain or ACTIVE custom domain → that school;
+ *   - the central address (or one that is not a school's) → the school of the signed-in account, when
+ *     the browser sends its session (the manifest link uses crossorigin="use-credentials"); EduTrack for
+ *     visitors and Super Admins;
+ *   - that school with ACTIVE branding → its display name, short name, primary colour and its published
+ *     App icon (the icon of its mobile app); DEFAULT or DISABLED branding → EduTrack (platform name, icons).
+ * The school comes only from the address or the server-side session (resolveHost, schoolIdOf); never
+ * from a query parameter or a client-sent id. A manifest decides nothing about access: every request is
+ * still authorised by the signed-in session.
  */
 
 export const DEFAULT_THEME = '#001d31';
@@ -55,10 +59,12 @@ export function requestHost(req) {
 const text = (map, lang) => (map && (map[lang] || map.en || '').trim()) || '';
 const shortOf = (name) => (name.length <= 12 ? name : name.split(/\s+/)[0].slice(0, 12));
 
-/** The manifest object for a host and language. */
-export async function manifestFor(host, lang = 'en') {
+/** The manifest object for a host and language; `accountSchoolId`: the signed-in account's school, if any. */
+export async function manifestFor(host, lang = 'en', { accountSchoolId = null } = {}) {
   const [platform, resolved] = await Promise.all([getPublicBranding(), resolveHost(host)]);
-  const school = resolved ? await brandingOfSchool(resolved.schoolId) : null;
+  // A school's own address always names that school; elsewhere, the signed-in account's school.
+  const schoolId = resolved?.schoolId ?? accountSchoolId;
+  const school = schoolId ? await brandingOfSchool(schoolId) : null;
   const base = {
     id: '/',
     start_url: '/',
@@ -89,10 +95,13 @@ export async function manifestFor(host, lang = 'en') {
   };
 }
 
-/** GET /api/pwa/manifest.webmanifest (public): the manifest of the address it is requested on. */
+/** GET /api/pwa/manifest.webmanifest (public; the session is read when sent): the manifest of the address or account. */
 export async function serveManifest(req, res) {
-  const manifest = await manifestFor(requestHost(req), manifestLanguage(req.get('accept-language')));
-  // Never shared between addresses: no-store (already on every /api response) and Vary on the host.
-  res.set({ 'Content-Type': 'application/manifest+json; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Host, X-Forwarded-Host, Accept-Language', 'X-Content-Type-Options': 'nosniff' });
+  // The signed-in account's school (from the server-side session; nothing when signed out or expired).
+  const session = await requireAuth.lookup(req).catch(() => null);
+  const accountSchoolId = session ? await schoolIdOf(session.user) : null;
+  const manifest = await manifestFor(requestHost(req), manifestLanguage(req.get('accept-language')), { accountSchoolId });
+  // Never shared between addresses or accounts: no-store (already on every /api response) and Vary.
+  res.set({ 'Content-Type': 'application/manifest+json; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Host, X-Forwarded-Host, Accept-Language, Cookie', 'X-Content-Type-Options': 'nosniff' });
   res.send(JSON.stringify(manifest));
 }
