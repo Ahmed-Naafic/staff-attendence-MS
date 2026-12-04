@@ -35,6 +35,11 @@ export const saveExamFees = (role, body) => apiRequest(`${base(role)}/exam-fees`
 export const loadAccounts = (role, filters) => apiRequest(`${base(role)}/students`, { query: q(filters) });
 export const loadAccount = (role, studentId, academicYear) => apiRequest(`${base(role)}/students/${id(studentId)}`, { query: q({ academicYear }) });
 export const loadPayable = (role, studentId) => apiRequest(`${base(role)}/students/${id(studentId)}/payable`);
+// Section and family fees (the class level is the structures, the student level the adjustments).
+export const loadLevelFees = (role, academicYear) => apiRequest(`${base(role)}/level-fees`, { query: q({ academicYear }) });
+export const loadFamilyOf = (role, studentId) => apiRequest(`${base(role)}/level-fees/family`, { query: q({ student: studentId }) });
+export const setLevelFee = (role, body) => apiRequest(`${base(role)}/level-fees`, { method: 'POST', body });
+export const endLevelFee = (role, feeId, reason) => apiRequest(`${base(role)}/level-fees/${id(feeId)}/end`, { method: 'POST', body: { reason } });
 export const createAdjustment = (role, studentId, body) => apiRequest(`${base(role)}/students/${id(studentId)}/adjustments`, { method: 'POST', body });
 export const endAdjustment = (role, adjustmentId, reason) => apiRequest(`${base(role)}/adjustments/${id(adjustmentId)}/end`, { method: 'POST', body: { reason } });
 export const addCharge = (role, studentId, body) => apiRequest(`${base(role)}/students/${id(studentId)}/charges`, { method: 'POST', body });

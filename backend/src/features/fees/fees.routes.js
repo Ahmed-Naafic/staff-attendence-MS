@@ -22,6 +22,7 @@ import {
 import { clearanceExams, examClearance, grantException, listStudentClearance, readClearanceQuery, readException, revokeException, studentClearance } from './feeClearance.service.js';
 import { closeCash, correctClosing, getClosing, listClosings, myClosing, readClosing, readClosingsQuery, readCorrection } from './feeClosings.service.js';
 import { assignDiscount, createPolicy, listPolicies, listStudentDiscounts, readAssignment, readPolicy, revokeDiscount, setPolicyActive, updatePolicy } from './feeDiscounts.service.js';
+import { endLevelFee, familyOfStudent, listLevelFees, readLevelFee, setLevelFee } from './feeLevelFees.service.js';
 import { invoicesPdf, localizeReport, receiptPdf, receiptsPdf, reportPdf, reportXlsx } from './feeDocuments.js';
 import { requestLanguage } from '../../common/i18n.js';
 import { ensureGenerated, generationStatus, runGenerationByHand } from './feeGeneration.service.js';
@@ -110,6 +111,14 @@ export function mountFeeRoutes(router, scopeOf, role) {
   router.patch('/fees/structures/:id', async (req, res) => {
     const updated = await updateStructure(scope(req), req.params.id, readStructure(jsonBody(req), { creating: false }), req.user, req);
     res.json(await listStructures(scope(req), { academicYear: updated.academicYearId }));
+  });
+  // Section and family fees (the class and student levels are the structures and the adjustments).
+  router.get('/fees/level-fees', async (req, res) => res.json(await listLevelFees(scope(req), { academicYear: req.query.academicYear })));
+  router.get('/fees/level-fees/family', async (req, res) => res.json(await familyOfStudent(scope(req), req.query.student)));
+  router.post('/fees/level-fees', async (req, res) => res.status(201).json(await setLevelFee(scope(req), readLevelFee(jsonBody(req)), req.user, req)));
+  router.post('/fees/level-fees/:id/end', async (req, res) => {
+    await endLevelFee(scope(req), req.params.id, readReasonOnly(jsonBody(req)), req.user, req);
+    res.json({ ok: true });
   });
   router.get('/fees/exam-fees', async (req, res) => res.json(await listExamFees(scope(req), { academicYear: req.query.academicYear })));
   router.put('/fees/exam-fees', async (req, res) => res.json(await saveExamFees(scope(req), readExamFees(jsonBody(req)), req.user, req)));

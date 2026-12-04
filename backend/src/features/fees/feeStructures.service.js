@@ -5,7 +5,7 @@ import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { calendarToday } from '../academic-calendar/calendar.service.js';
 import { actorOf, lockOperating, permissions, TX, yearOf } from './feeAccess.js';
-import { regenerateForClass, syncSchoolExamFees } from './feeGeneration.service.js';
+import { regenerate, syncSchoolExamFees } from './feeGeneration.service.js';
 import { feeSettingsOf } from './feeSettings.js';
 import { addMonths, asDbDate, formatMoney, fromDbDate, monthLabel, monthOf, monthsBetween } from './feeRules.js';
 
@@ -148,7 +148,7 @@ export async function createStructure(scope, values, user, req) {
     await audit(tx, AUDIT_ACTIONS.FEE_STRUCTURE_CREATED, scope, user, req, { type: 'feeStructure', id: structure.id, name: `${cls.name} · ${year.name}` }, `Monthly fee of ${cls.name} for ${year.name} set to ${formatMoney(values.monthlyFee, currency)} from ${monthLabel(effective)}.`);
     return structure;
   }, TX);
-  await regenerateForClass(scope.school.id, created.classId);
+  await regenerate(scope.school.id, { classId: created.classId });
   return created;
 }
 
@@ -201,7 +201,7 @@ export async function updateStructure(scope, id, values, user, req) {
     await audit(tx, AUDIT_ACTIONS.FEE_STRUCTURE_UPDATED, scope, user, req, { type: 'feeStructure', id: s.id, name: `${s.class.name} · ${s.academicYear.name}` }, `Fee structure of ${s.class.name} changed: ${fields.map((f) => f.field).join('; ')}.${values.reason ? ` Reason: ${values.reason}` : ''}`, { fields });
     return s;
   }, TX);
-  await regenerateForClass(scope.school.id, updated.classId);
+  await regenerate(scope.school.id, { classId: updated.classId });
   return updated;
 }
 

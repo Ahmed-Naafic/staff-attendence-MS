@@ -128,6 +128,7 @@ after(async () => {
   await prisma.feeObligationDiscount.deleteMany({ where: { obligation: where } });
   await prisma.feeObligationChange.deleteMany({ where: { obligation: where } });
   await prisma.feeObligation.deleteMany({ where });
+  await prisma.feeLevelFee.deleteMany({ where });
   await prisma.studentDiscount.deleteMany({ where });
   await prisma.feeDiscountPolicy.deleteMany({ where });
   await prisma.studentFeeAdjustment.deleteMany({ where });
@@ -855,5 +856,100 @@ describe('Fee Management', () => {
     ok(await owner(`/payments/${paid.body.payments[1].id}/reverse`, { method: 'POST', body: { reason: 'Test of a family payment' } }));
     assert.equal((await prisma.feeObligation.findUnique({ where: { id: f2.id } })).status, 'PAID');
     assert.equal((await prisma.feeObligation.findUnique({ where: { id: f4.id } })).paidAmount, f4.paidAmount);
+  });
+
+  test('monthly fees by class, section, family and student: the most specific applies', async () => {
+    // A class of its own: Grade 9 (sections X and Y in Main). f1–f3 share a parent (number typed three
+    // ways), f3 is free; f4 is in Y; f5 (Y) has their own fee; f6 (X) pays the class fee.
+    const cls = await prisma.schoolClass.create({ data: { schoolId: ctx.school.id, name: 'Grade 9', nameKey: 'grade 9', sequence: 9 } });
+    const secX = await prisma.section.create({ data: { schoolId: ctx.school.id, branchId: ctx.b1.id, classId: cls.id, academicYearId: ctx.year.id, name: 'X', nameKey: 'x' } });
+    const secY = await prisma.section.create({ data: { schoolId: ctx.school.id, branchId: ctx.b1.id, classId: cls.id, academicYearId: ctx.year.id, name: 'Y', nameKey: 'y' } });
+    const kid = async (key, section, phone) => {
+      const st = await prisma.student.create({ data: { schoolId: ctx.school.id, branchId: ctx.b1.id, studentNumber: `TFEE${tag}-${key}`, firstName: key, lastName: 'Lvl', nameKey: `${key} lvl ${lower}`, gender: 'FEMALE', dateOfBirth: new Date('2011-01-01T00:00:00Z'), guardianName: `Parent of ${key}`, guardianPhone: phone, status: 'ENROLLED' } });
+      await prisma.enrollment.create({ data: { schoolId: ctx.school.id, branchId: ctx.b1.id, studentId: st.id, academicYearId: ctx.year.id, sectionId: section.id, enrolledAt: new Date(`${month}T08:00:00Z`) } });
+      return st;
+    };
+    const f1 = await kid('f1', secX, '618880001');
+    const f2 = await kid('f2', secY, '0618880001');
+    const f3 = await kid('f3', secY, '+252 61 888 0001');
+    const f4 = await kid('f4', secY, '618880004');
+    const f5 = await kid('f5', secY, '618880005');
+    const f6 = await kid('f6', secX, '618880006');
+    ok(await owner('/structures', { method: 'POST', body: { class: cls.id, monthlyFee: 3000 } }), 201);
+    const next = addMonths(month, 1);
+    const later = addMonths(month, 2);
+    const ym = (m) => m.slice(0, 7);
+
+    // Section fee: Managers of the section's branch only.
+    assert.equal((await manager2('/level-fees', { method: 'POST', body: { level: 'section', section: secY.id, amount: 2200, fromMonth: ym(next) } })).status, 404);
+    ok(await manager('/level-fees', { method: 'POST', body: { level: 'section', section: secY.id, amount: 2200, fromMonth: ym(next) } }), 201);
+    // Family fee: one total, f3 free; it needs a reason; another branch's Manager cannot see the family.
+    const family = { level: 'family', student: f2.id, mode: 'total', amount: 5000, free: [f3.id], fromMonth: ym(next) };
+    assert.equal((await owner('/level-fees', { method: 'POST', body: family })).status, 400);
+    assert.equal((await manager2('/level-fees', { method: 'POST', body: { ...family, reason: 'Agreed' } })).status, 404);
+    assert.equal((await owner('/level-fees', { method: 'POST', body: { ...family, free: [f6.id], reason: 'Agreed' } })).status, 400);
+    const fam = await owner('/level-fees', { method: 'POST', body: { ...family, reason: 'Agreed with the parent' } });
+    ok(fam, 201);
+    // Student fee: the existing individual adjustment.
+    ok(await owner(`/students/${f5.id}/adjustments`, { method: 'POST', body: { monthlyFee: 1000, fromMonth: ym(next), reason: 'Staff child' } }), 201);
+
+    // The form finds the whole family from any child; the list shows every level.
+    const form = await owner(`/level-fees/family?student=${f1.id}`);
+    ok(form);
+    assert.deepEqual(form.body.members.map((m) => m.id).sort(), [f1.id, f2.id, f3.id].sort());
+    assert.equal(form.body.current.id, fam.body.id);
+    const list = await manager('/level-fees');
+    ok(list);
+    assert.ok(list.body.sections.some((x) => x.section.id === secY.id && x.amount === 2200 && x.classFee === 3000));
+    assert.ok(list.body.families.some((x) => x.id === fam.body.id && x.mode === 'total' && x.members.length === 3));
+    assert.ok(list.body.students.some((x) => x.student.id === f5.id && x.amount === 1000 && x.wouldPay === 2200 && x.wouldPayLevel === 'section'));
+
+    // Next month: each student's fee and where it comes from.
+    const preview = await owner('/monthly-charges/preview', { method: 'POST', body: { class: cls.id, month: ym(next) } });
+    ok(preview);
+    const fee = Object.fromEntries(preview.body.students.map((x) => [x.id, [x.amount, x.level]]));
+    assert.deepEqual(fee[f1.id], [2500, 'family']);
+    assert.deepEqual(fee[f2.id], [2500, 'family']);
+    assert.deepEqual(fee[f3.id], [0, 'family'], 'free: charged 0');
+    assert.deepEqual(fee[f4.id], [2200, 'section']);
+    assert.deepEqual(fee[f5.id], [1000, 'student']);
+    assert.deepEqual(fee[f6.id], [3000, 'class']);
+
+    // Charged: the fee keeps its level; the family pays exactly its total.
+    ok(await owner('/monthly-charges', { method: 'POST', body: { class: cls.id, month: ym(next) } }), 201);
+    const charged = await prisma.feeObligation.findMany({ where: { kind: 'MONTHLY', billingMonth: new Date(`${next}T00:00:00Z`), studentId: { in: [f1.id, f2.id, f3.id, f4.id, f5.id, f6.id] } } });
+    const of = (st) => charged.find((o) => o.studentId === st.id);
+    assert.equal(of(f1).feeLevel, 'FAMILY');
+    assert.equal(of(f1).levelFeeId, fam.body.id);
+    assert.equal(of(f1).standardAmount, 3000);
+    assert.equal([f1, f2, f3].reduce((n, st) => n + of(st).amount, 0), 5000);
+    assert.equal(of(f3).status, 'PAID');
+    assert.equal(of(f5).feeLevel, 'STUDENT');
+    assert.equal(of(f6).feeLevel, 'CLASS');
+
+    // A child who joins the family once the month is charged pays what is left of the total (nothing).
+    const f7 = await kid('f7', secX, '61 888 0001');
+    const joined = await owner('/monthly-charges/preview', { method: 'POST', body: { class: cls.id, section: secX.id, month: ym(next) } });
+    assert.deepEqual(joined.body.students.map((x) => [x.id, x.amount, x.level]), [[f7.id, 0, 'family']]);
+
+    // The account shows the levels month by month.
+    const account = await owner(`/students/${f1.id}`);
+    ok(account);
+    assert.equal(account.body.monthlyFee.level, 'class');
+    assert.equal(account.body.months.find((m) => m.month === next).level, 'family');
+    assert.equal(account.body.obligations.find((o) => o.month === next).level, 'family');
+
+    // A new family fee takes over from its month: the earlier one stops the month before.
+    ok(await owner('/level-fees', { method: 'POST', body: { level: 'family', student: f1.id, mode: 'each', amount: 1800, free: [f3.id], fromMonth: ym(later), reason: 'Same fee for each child' } }), 201);
+    assert.equal((await prisma.feeLevelFee.findUnique({ where: { id: fam.body.id } })).toMonth.toISOString().slice(0, 10), next);
+    // Ending the section fee: Y goes back to the class fee.
+    const sectionFee = list.body.sections.find((x) => x.section.id === secY.id);
+    assert.equal((await manager(`/level-fees/${sectionFee.id}/end`, { method: 'POST', body: {} })).status, 400);
+    ok(await manager(`/level-fees/${sectionFee.id}/end`, { method: 'POST', body: { reason: 'Back to the class fee' } }));
+    const each = await owner('/monthly-charges/preview', { method: 'POST', body: { class: cls.id, month: ym(later) } });
+    const feeLater = Object.fromEntries(each.body.students.map((x) => [x.id, [x.amount, x.level]]));
+    assert.deepEqual([feeLater[f1.id], feeLater[f2.id], feeLater[f3.id], feeLater[f7.id]], [[1800, 'family'], [1800, 'family'], [0, 'family'], [1800, 'family']]);
+    assert.deepEqual(feeLater[f4.id], [3000, 'class']);
+    assert.ok(await prisma.auditEvent.findFirst({ where: { schoolId: ctx.school.id, action: 'FEE_LEVEL_FEE_ENDED' } }));
   });
 });

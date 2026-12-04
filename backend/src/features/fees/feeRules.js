@@ -133,6 +133,23 @@ export function discountCovers(sd, policy, { month, kind, classId, branchId }) {
   return true;
 }
 
+/** A student's discount assignment (with its policy) as applyDiscounts takes it. */
+export const asDiscount = (sd) => ({ id: sd.id, name: sd.policy.name, category: sd.policy.category, type: sd.policy.type, value: sd.policy.value, maxAmount: sd.policy.maxAmount, combinable: sd.policy.combinable });
+
+/**
+ * The discounts of one fee: the student's assignments that cover it (kind, month, class, branch),
+ * combined by the school's settings. studentDiscounts: the student's assignments with their policies.
+ */
+export const discountFor = (amount, studentDiscounts, { month, kind, classId, branchId }, settings) =>
+  applyDiscounts(
+    amount,
+    studentDiscounts.filter((d) => discountCovers(d, d.policy, { month, kind, classId, branchId })).map(asDiscount),
+    { combination: settings.discountCombination, maxCombinedPercent: settings.maxCombinedDiscount },
+  );
+
+/** FeeObligationDiscount rows of the discounts applied to an obligation. */
+export const discountRows = (applied, obligationId) => applied.map((d) => ({ obligationId, studentDiscountId: d.id, name: d.name, category: d.category, type: d.type, value: d.value, amount: d.amount }));
+
 // ---- payments --------------------------------------------------------------------------------------
 
 /**

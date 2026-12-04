@@ -1,0 +1,68 @@
+# Fee levels: monthly fees by class, section, family and student
+Student fee · {v1}	Khidmadda ardayga · {v1}	رسوم الطالب · {v1}
+Add student fee	Ku dar khidmad arday	إضافة رسوم طالب
+This student pays this instead of their class, section or family fee. The usual amount is kept with every fee changed.	Ardaygan wuxuu bixinayaa tan halkii uu bixin lahaa khidmadda fasalka, qaybta ama qoyska. Qadarka caadiga ah waa la hayaa khidmad kasta oo la beddelo.	يدفع هذا الطالب هذا المبلغ بدلًا من رسوم صفه أو شعبته أو عائلته. يُحفظ المبلغ المعتاد مع كل رسم يتغير.
+Change section fee · {name}	Beddel khidmadda qaybta · {name}	تغيير رسوم الشعبة · {name}
+Add section fee	Ku dar khidmad qayb	إضافة رسوم شعبة
+Students of the section pay this instead of the class fee, unless they have a family or student fee. Months already charged keep their amounts.	Ardayda qaybtu waxay bixinayaan tan halkii ay bixin lahaayeen khidmadda fasalka, haddii aysan lahayn khidmad qoys ama arday. Bilaha horay loo dalacay waxay hayaan qadarkooda.	يدفع طلاب الشعبة هذا المبلغ بدلًا من رسوم الصف، ما لم تكن لديهم رسوم عائلة أو رسوم طالب. تحتفظ الأشهر المحتسبة بمبالغها.
+The class has no monthly fee yet: add it on the Class tab first.	Fasalku weli ma laha khidmad bille ah: marka hore ku dar tabka Fasalka.	لا توجد رسوم شهرية للصف بعد: أضفها أولًا في تبويب الصف.
+Class fee: {money}	Khidmadda fasalka: {money}	رسوم الصف: {money}
+Change family fee	Beddel khidmadda qoyska	تغيير رسوم العائلة
+Add family fee	Ku dar khidmad qoys	إضافة رسوم عائلة
+Children with the same parent phone. A child who joins later is added automatically. Months already charged keep their amounts.	Carruurta leh taleefanka waalid ee isku midka ah. Ilmo dambe ku soo biira si toos ah ayaa loogu daraa. Bilaha horay loo dalacay waxay hayaan qadarkooda.	الأبناء الذين لهم رقم هاتف وليّ الأمر نفسه. يُضاف تلقائيًا الابن الذي ينضم لاحقًا. تحتفظ الأشهر المحتسبة بمبالغها.
+Some children of this family are in another branch. Ask your School Owner to set their family fee.	Carruurta qoyskan qaarkood waxay ku jiraan laan kale. Weydii Milkiilaha Dugsiga inuu dejiyo khidmadda qoyskooda.	بعض أبناء هذه العائلة في فرع آخر. اطلب من مالك المدرسة تحديد رسوم عائلتهم.
+Some children of this family are in another branch. Ask your School Owner to end their family fee.	Carruurta qoyskan qaarkood waxay ku jiraan laan kale. Weydii Milkiilaha Dugsiga inuu joojiyo khidmadda qoyskooda.	بعض أبناء هذه العائلة في فرع آخر. اطلب من مالك المدرسة إنهاء رسوم عائلتهم.
+Parent: {parent} · {phone}	Waalidka: {parent} · {phone}	وليّ الأمر: {parent} · {phone}
+Not given	Lama bixin	غير محدد
+Children	Carruurta	الأبناء
+usually {money}	caadi ahaan {money}	عادةً {money}
+has their own fee	wuxuu leeyahay khidmad u gaar ah	لديه رسوم خاصة
+How the family is charged	Sida qoyska loo dalaco	طريقة احتساب رسوم العائلة
+One total for the family	Hal wadar oo qoyska ah	مبلغ إجمالي واحد للعائلة
+Shared evenly by the children who pay.	Si siman ayay u qaybsadaan carruurta bixisaa.	يتقاسمه الأبناء الذين يدفعون بالتساوي.
+The same fee for each child	Khidmad isku mid ah ilmo kasta	الرسوم نفسها لكل ابن
+Whatever their class.	Fasalkoodu wuxuu doono ha ahaado.	أيًّا كان صفه.
+Family pays each month ({currency})	Qoysku wuxuu bixiyaa bil kasta ({currency})	تدفع العائلة كل شهر ({currency})
+Each child pays ({currency})	Ilmo kastaa wuxuu bixiyaa ({currency})	يدفع كل ابن ({currency})
+{count} children pay; usually {money} a month in all.	{count} carruur ah ayaa bixiya; caadi ahaan {money} bishii wadar ahaan.	يدفع {count} أبناء؛ عادةً {money} شهريًا إجمالًا.
+Class fee	Khidmadda fasalka	رسوم الصف
+Section fee	Khidmadda qaybta	رسوم الشعبة
+Family fee	Khidmadda qoyska	رسوم العائلة
+Student fee	Khidmadda ardayga	رسوم الطالب
+Fees could not be loaded	Khidmadaha lama soo rari karin	تعذر تحميل الرسوم
+Monthly fees by section	Khidmadaha bille ah ee qaybta	الرسوم الشهرية حسب الشعبة
+A different fee for one section of a class. Its students pay this unless they have a family or student fee.	Khidmad kale oo loogu talagalay hal qayb oo fasal ah. Ardaydeedu waxay bixiyaan tan haddii aysan lahayn khidmad qoys ama arday.	رسوم مختلفة لشعبة واحدة من الصف. يدفعها طلابها ما لم تكن لديهم رسوم عائلة أو رسوم طالب.
+No section fees: every section pays its class fee.	Ma jiraan khidmado qayb: qayb kastaa waxay bixisaa khidmadda fasalkeeda.	لا توجد رسوم شعب: كل شعبة تدفع رسوم صفها.
+{count} students	{count} arday	{count} طلاب
+Monthly fees by family	Khidmadaha bille ah ee qoyska	الرسوم الشهرية حسب العائلة
+A fee agreed with one parent for all their children, linked by the parent phone. A child who joins later is added automatically.	Khidmad lagu heshiiyay hal waalid oo loogu talagalay dhammaan carruurtiisa, lagu xiray taleefanka waalidka. Ilmo dambe ku soo biira si toos ah ayaa loogu daraa.	رسوم متفق عليها مع وليّ أمر واحد لجميع أبنائه، مرتبطة برقم هاتف وليّ الأمر. يُضاف تلقائيًا الابن الذي ينضم لاحقًا.
+No family fees.	Ma jiraan khidmado qoys.	لا توجد رسوم عائلات.
+{money} for each child	{money} ilmo kasta	{money} لكل ابن
+own fee	khidmad u gaar ah	رسوم خاصة
+a month in all	bishii wadar ahaan	شهريًا إجمالًا
+Monthly fees by student	Khidmadaha bille ah ee ardayga	الرسوم الشهرية حسب الطالب
+One student's own fee, with a reason. It applies before their class, section or family fee.	Khidmad u gaar ah hal arday, oo leh sabab. Waxay ka horraysaa khidmadda fasalka, qaybta ama qoyska.	رسوم خاصة بطالب واحد مع سبب. تُطبَّق قبل رسوم صفه أو شعبته أو عائلته.
+No student fees.	Ma jiraan khidmado arday.	لا توجد رسوم طلاب.
+Fee level	Heerka khidmadda	مستوى الرسوم
+Family	Qoys	العائلة
+· students are charged from their enrollment month. A section, family or student fee on the other tabs takes the place of the class fee.	· ardayda waxaa laga dalacaa bisha diiwaangelintooda. Khidmadda qaybta, qoyska ama ardayga ee tabyada kale waxay qaadataa booska khidmadda fasalka.	· تُحتسب الرسوم على الطلاب من شهر تسجيلهم. تحل رسوم الشعبة أو العائلة أو الطالب في التبويبات الأخرى محل رسوم الصف.
+Section fee saved. Months already charged keep their amounts.	Khidmadda qaybta waa la keydiyay. Bilaha horay loo dalacay waxay hayaan qadarkooda.	حُفظت رسوم الشعبة. تحتفظ الأشهر المحتسبة بمبالغها.
+Family fee saved. Months already charged keep their amounts.	Khidmadda qoyska waa la keydiyay. Bilaha horay loo dalacay waxay hayaan qadarkooda.	حُفظت رسوم العائلة. تحتفظ الأشهر المحتسبة بمبالغها.
+Student fee saved; {count} unpaid months updated.	Khidmadda ardayga waa la keydiyay; {count} bilood oo aan la bixin ayaa la cusboonaysiiyay.	حُفظت رسوم الطالب؛ وتم تحديث {count} أشهر غير مدفوعة.
+Student fee saved.	Khidmadda ardayga waa la keydiyay.	حُفظت رسوم الطالب.
+End the fee of {name}?	Ma joojinaysaa khidmadda {name}?	إنهاء رسوم {name}؟
+Months charged from now on use the next fee that applies. Fees already charged keep their amounts.	Bilaha laga dalaco hadda wixii ka dambeeya waxay isticmaalaan khidmadda xigta ee khusaysa. Khidmadaha horay loo dalacay waxay hayaan qadarkooda.	تستخدم الأشهر المحتسبة من الآن الرسوم التالية المطبقة. تحتفظ الرسوم المحتسبة بمبالغها.
+End fee	Jooji khidmadda	إنهاء الرسوم
+Fee ended.	Khidmadda waa la joojiyay.	انتهت الرسوم.
+Monthly fees by class, section, family and student, and examination fees by class and examination type.	Khidmadaha bille ah ee fasalka, qaybta, qoyska iyo ardayga, iyo khidmadaha imtixaanka ee fasalka iyo nooca imtixaanka.	الرسوم الشهرية حسب الصف والشعبة والعائلة والطالب، ورسوم الامتحانات حسب الصف ونوع الامتحان.
+Set this student's fee	Deji khidmadda ardaygan	تحديد رسوم هذا الطالب
+No monthly fee this month.	Ma jirto khidmad bille ah bishan.	لا توجد رسوم شهرية هذا الشهر.
+No student fee: their class, section or family fee applies.	Ma jirto khidmad arday: khidmadda fasalka, qaybta ama qoyska ayaa khusaysa.	لا توجد رسوم طالب: تُطبَّق رسوم الصف أو الشعبة أو العائلة.
+Choose a section fee or a family fee.	Dooro khidmad qayb ama khidmad qoys.	اختر رسوم شعبة أو رسوم عائلة.
+Choose a child of the family.	Dooro ilmo ka mid ah qoyska.	اختر أحد أبناء العائلة.
+Choose one total for the family or the same fee for each child.	Dooro hal wadar oo qoyska ah ama khidmad isku mid ah ilmo kasta.	اختر مبلغًا إجماليًا واحدًا للعائلة أو الرسوم نفسها لكل ابن.
+Choose the children who pay nothing.	Dooro carruurta aan waxba bixin.	اختر الأبناء الذين لا يدفعون شيئًا.
+Only children of this family can be free.	Carruurta qoyskan oo keliya ayaa noqon kara bilaash.	لا يمكن أن يكون مجانيًا إلا أبناء هذه العائلة.
+This fee has already ended.	Khidmaddan horay ayay u dhammaatay.	انتهت هذه الرسوم بالفعل.
+Set Section or Family Fee	Deji Khidmadda Qaybta ama Qoyska	تحديد رسوم الشعبة أو العائلة
+End Section or Family Fee	Jooji Khidmadda Qaybta ama Qoyska	إنهاء رسوم الشعبة أو العائلة

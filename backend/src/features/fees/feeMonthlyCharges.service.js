@@ -4,16 +4,17 @@ import { getPrisma } from '../../config/prisma.js';
 import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { calendarToday } from '../academic-calendar/calendar.service.js';
-import { adjustmentFor, fullName } from './feeAccounts.service.js';
+import { fullName } from './feeAccounts.service.js';
+import { feeFields, monthlyFees } from './feeLevels.js';
 import { actorOf, lockOperating, permissions, TX, yearOf } from './feeAccess.js';
 import { feeSettingsOf } from './feeSettings.js';
-import { applyDiscounts, asDbDate, discountCovers, formatMoney, fromDbDate, monthLabel, monthlyDueDate, monthOf } from './feeRules.js';
+import { asDbDate, discountFor, discountRows, formatMoney, fromDbDate, monthLabel, monthlyDueDate, monthOf } from './feeRules.js';
 
 /*
  * Monthly fees charged by hand to a whole class or section (docs/business-rules.md → Fee Management →
  * Individual adjustments → Add a charge): one month of the current year, for the students of the class
  * (in the caller's branch) not charged for that month yet. Each student pays their usual monthly fee
- * (their adjustment, else the class fee) with their discounts; never twice (one monthly fee per student
+ * (feeLevels.js: student, family, section or class fee) with their discounts; never twice (one monthly fee per student
  * and month, cancelled ones included). A preview lists who would be charged and who is skipped and why;
  * the charge recomputes the list and charges only students still chargeable. One audit event.
  */
@@ -51,14 +52,13 @@ async function candidatesOf(client, scope, settings, today, { classId, sectionId
     include: { student: { select: { id: true, firstName: true, middleName: true, lastName: true, studentNumber: true } }, section: { select: { id: true, name: true } } },
   });
   const ids = enrollments.map((e) => e.studentId);
-  const [charged, structure, adjustments, discounts] = await Promise.all([
+  const [charged, pricing, discounts] = await Promise.all([
     client.feeObligation.findMany({ where: { studentId: { in: ids }, kind: 'MONTHLY', billingMonth: asDbDate(month) }, select: { studentId: true, status: true } }),
-    client.feeStructure.findUnique({ where: { academicYearId_classId: { academicYearId: year.id, classId } }, include: { rates: { orderBy: { effectiveMonth: 'desc' } } } }),
-    client.studentFeeAdjustment.findMany({ where: { studentId: { in: ids }, academicYearId: year.id, endedAt: null }, orderBy: { createdAt: 'desc' } }),
+    monthlyFees(client, { schoolId: scope.school.id, year, settings, studentIds: ids }),
     client.studentDiscount.findMany({ where: { studentId: { in: ids }, revokedAt: null }, include: { policy: true } }),
   ]);
   const chargedOf = new Map(charged.map((o) => [o.studentId, o.status]));
-  const rate = structure?.rates.find((r) => fromDbDate(r.effectiveMonth) <= month) ?? null;
+  const structure = pricing.structure(classId);
   const students = [];
   const skipped = [];
   for (const e of enrollments.sort((a, b) => fullName(a.student).localeCompare(fullName(b.student)))) {
@@ -72,20 +72,13 @@ async function candidatesOf(client, scope, settings, today, { classId, sectionId
       skipped.push({ ...who, reason: 'left' });
       continue;
     }
-    const adjustment = adjustmentFor(adjustments.filter((a) => a.studentId === e.studentId), month);
-    const amount = adjustment ? adjustment.amount : (rate?.amount ?? null);
-    if (!amount) {
+    const fee = await pricing.feeOf(e.studentId, month);
+    if (!fee) {
       skipped.push({ ...who, reason: 'no_fee' });
       continue;
     }
-    const disc = applyDiscounts(
-      amount,
-      discounts
-        .filter((d) => d.studentId === e.studentId && discountCovers(d, d.policy, { month, kind: 'MONTHLY', classId, branchId: e.branchId }))
-        .map((d) => ({ id: d.id, name: d.policy.name, category: d.policy.category, type: d.policy.type, value: d.policy.value, maxAmount: d.policy.maxAmount, combinable: d.policy.combinable })),
-      { combination: settings.discountCombination, maxCombinedPercent: settings.maxCombinedDiscount },
-    );
-    students.push({ ...who, amount, discount: disc.total, net: amount - disc.total, enrolledAfter: monthOf(fromDbDate(e.enrolledAt)) > month, _enrollment: e, _rate: rate, _adjustment: adjustment, _applied: disc.applied });
+    const disc = discountFor(fee.amount, discounts.filter((d) => d.studentId === e.studentId), { month, kind: 'MONTHLY', classId, branchId: e.branchId }, settings);
+    students.push({ ...who, amount: fee.amount, level: fee.level.toLowerCase(), discount: disc.total, net: fee.amount - disc.total, enrolledAfter: monthOf(fromDbDate(e.enrolledAt)) > month, _enrollment: e, _fee: fee, _applied: disc.applied });
   }
   return {
     year,
@@ -99,7 +92,7 @@ async function candidatesOf(client, scope, settings, today, { classId, sectionId
   };
 }
 
-const publicStudent = ({ _enrollment, _rate, _adjustment, _applied, ...s }) => s;
+const publicStudent = ({ _enrollment, _fee, _applied, ...s }) => s;
 
 const assertCanCharge = (scope, settings) => {
   if (!permissions(scope, settings).charge) throw forbidden('Only the School Owner or a Manager adds charges.');
@@ -150,14 +143,11 @@ export async function chargeClassMonthly(scope, values, user, req) {
         kind: 'MONTHLY',
         billingMonth: asDbDate(c.month),
         title,
-        standardAmount: s._rate?.amount ?? s.amount,
-        amount: s.amount,
+        ...feeFields(s._fee),
         discountAmount: s.discount,
         netAmount: s.net,
         status: s.net === 0 ? 'PAID' : 'OPEN',
         dueDate: asDbDate(c.dueDate),
-        structureRateId: s._rate?.id ?? null,
-        adjustmentId: s._adjustment?.id ?? null,
         source: 'MANUAL',
         createdById: user.id,
         createdByName: user.name,
@@ -166,8 +156,8 @@ export async function chargeClassMonthly(scope, values, user, req) {
       select: { id: true, studentId: true, netAmount: true },
     });
     const byStudent = new Map(chosen.map((s) => [s.id, s]));
-    const discountRows = created.flatMap((o) => byStudent.get(o.studentId)._applied.map((d) => ({ obligationId: o.id, studentDiscountId: d.id, name: d.name, category: d.category, type: d.type, value: d.value, amount: d.amount })));
-    if (discountRows.length) await tx.feeObligationDiscount.createMany({ data: discountRows });
+    const discountData = created.flatMap((o) => discountRows(byStudent.get(o.studentId)._applied, o.id));
+    if (discountData.length) await tx.feeObligationDiscount.createMany({ data: discountData });
     if (created.length) {
       await tx.feeObligationChange.createMany({ data: created.map((o) => ({ obligationId: o.id, type: 'CHARGED', toAmount: o.netAmount, reason: `Charged to ${c.cls.name}${c.section ? c.section.name : ''} by hand`, actorId: user.id, actorName: user.name, actorRole: user.role })) });
     }
