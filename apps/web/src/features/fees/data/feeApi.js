@@ -48,8 +48,10 @@ export const reinstateObligation = (role, obligationId, reason) => apiRequest(`$
 export const searchPayers = (role, text) => apiRequest(`${base(role)}/payers`, { query: q({ q: text }) });
 export const loadPayments = (role, filters) => apiRequest(`${base(role)}/payments`, { query: q(filters) });
 export const recordPayment = (role, body) => apiRequest(`${base(role)}/payments`, { method: 'POST', body });
+export const recordFamilyPayment = (role, body) => apiRequest(`${base(role)}/family-payments`, { method: 'POST', body });
 export const reversePayment = (role, paymentId, reason) => apiRequest(`${base(role)}/payments/${id(paymentId)}/reverse`, { method: 'POST', body: { reason } });
 export const downloadReceipt = (role, receiptId, format) => apiDownload(`${base(role)}/receipts/${id(receiptId)}/pdf`, { query: q({ format }) });
+export const downloadReceipts = (role, ids, format) => apiDownload(`${base(role)}/receipts/pdf`, { query: q({ ids: ids.join(','), format }) });
 export const markReceiptPrinted = (role, receiptId) => apiRequest(`${base(role)}/receipts/${id(receiptId)}/printed`, { method: 'POST' });
 
 // Discounts and scholarships.

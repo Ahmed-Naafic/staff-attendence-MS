@@ -805,4 +805,55 @@ describe('Fee Management', () => {
     assert.deepEqual(ids(listed.body.items.map((r) => r.student)), [S.s1.id, S.s2.id, S.s4.id].sort());
     assert.deepEqual(ids((await manager('/payers?q=617234312')).body.items), inMain, 'a Manager: their branch only');
   });
+
+  test('a parent pays for several children at once: one payment and receipt per child, all or none', async () => {
+    // Same parent as the test above: s1, s2 and s4. s3 has another parent.
+    const first = async (id) => {
+      const res = await owner(`/students/${id}/payable`);
+      ok(res);
+      assert.ok(res.body.items.length, 'the child has an unpaid fee');
+      return res.body.items[0];
+    };
+    const [f2, f4, f3] = [await first(S.s2.id), await first(S.s4.id), await first(S.s3.id)];
+    const entry = (student, fee, requestKey = randomUUID()) => ({ student, amount: fee.balance, allocations: [{ obligation: fee.id, amount: fee.balance }], requestKey });
+    const payments = [entry(S.s2.id, f2), entry(S.s4.id, f4)];
+
+    // All or none: a wrong amount for one child records nothing for the other.
+    const bad = await owner('/family-payments', { method: 'POST', body: { payments: [payments[0], { ...entry(S.s4.id, f4), amount: f4.balance + 1 }] } });
+    assert.equal(bad.status, 400);
+    assert.equal(bad.body.details?.student, S.s4.id);
+    assert.equal((await prisma.feeObligation.findUnique({ where: { id: f2.id } })).paidAmount, f2.paidAmount);
+    // Only children of the same parent; at least two.
+    assert.equal((await owner('/family-payments', { method: 'POST', body: { payments: [payments[0], entry(S.s3.id, f3)] } })).status, 400);
+    assert.equal((await owner('/family-payments', { method: 'POST', body: { payments: [payments[0]] } })).status, 400);
+
+    const paid = await owner('/family-payments', { method: 'POST', body: { payments, note: 'Paid by the mother' } });
+    ok(paid, 201);
+    assert.equal(paid.body.payments.length, 2);
+    assert.deepEqual(paid.body.payments.map((p) => p.student.id), [S.s2.id, S.s4.id]);
+    const numbers = paid.body.payments.map((p) => p.receipt.number);
+    assert.equal(new Set(numbers).size, 2, 'a receipt each');
+    for (const [fee, p] of [[f2, paid.body.payments[0]], [f4, paid.body.payments[1]]]) {
+      assert.equal(p.amount, fee.balance);
+      assert.equal(p.note, 'Paid by the mother');
+      const o = await prisma.feeObligation.findUnique({ where: { id: fee.id } });
+      assert.equal(o.paidAmount, fee.netAmount);
+      assert.equal(o.status, 'PAID');
+    }
+    // Sent again (a retry): nothing recorded twice.
+    const again = await owner('/family-payments', { method: 'POST', body: { payments, note: 'Paid by the mother' } });
+    ok(again);
+    assert.equal(again.body.repeated, true);
+    assert.deepEqual(again.body.payments.map((p) => p.id), paid.body.payments.map((p) => p.id));
+
+    // Both receipts print together; each payment can still be reversed on its own.
+    const pdf = await owner(`/receipts/pdf?ids=${paid.body.payments.map((p) => p.receipt.id).join(',')}`);
+    ok(pdf);
+    assert.equal(pdf.type, 'application/pdf');
+    assert.equal(pdf.buffer.subarray(0, 5).toString(), '%PDF-');
+    assert.equal((await owner(`/receipts/pdf?ids=${paid.body.payments[0].receipt.id},${randomUUID()}`)).status, 404);
+    ok(await owner(`/payments/${paid.body.payments[1].id}/reverse`, { method: 'POST', body: { reason: 'Test of a family payment' } }));
+    assert.equal((await prisma.feeObligation.findUnique({ where: { id: f2.id } })).status, 'PAID');
+    assert.equal((await prisma.feeObligation.findUnique({ where: { id: f4.id } })).paidAmount, f4.paidAmount);
+  });
 });

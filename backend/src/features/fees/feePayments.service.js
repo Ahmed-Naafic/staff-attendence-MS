@@ -9,7 +9,7 @@ import { familyOf, fullName, paymentInclude, refreshInvoicesOf, toPayment } from
 import { documentIdentity, currentBranding, feeSettingsOf } from './feeSettings.js';
 import { checkAllocations, counterKey, formatMoney, formatNumber, fromDbDate, monthLabel, statusAfterPayment } from './feeRules.js';
 import { formerNumberMatch } from '../students/studentNumber.js';
-import { phoneSearchKey, studentIdsByPhoneKey } from '../students/guardianPhone.js';
+import { guardianPhoneKey, phoneSearchKey, studentIdsByPhoneKey } from '../students/guardianPhone.js';
 
 /*
  * Payments (docs/business-rules.md → Fee Management → Payments). Version 1: cash only. The staff
@@ -87,50 +87,8 @@ export async function recordPayment(scope, values, user, req) {
   try {
     payment = await prisma.$transaction(async (tx) => {
       await lockOperating(tx, scope);
-      const student = await findScopedStudent(tx, scope, values.studentId);
-      await lockStudentAccount(tx, student.id);
-      const obligations = await tx.feeObligation.findMany({ where: { id: { in: values.allocations.map((a) => a.obligationId) }, studentId: student.id } });
-      const map = new Map(obligations.map((o) => [o.id, o]));
-      const { problems } = checkAllocations(values.amount, values.allocations, map, { allowPartial: settings.allowPartialPayments, minimumPartial: settings.minimumPartialPayment, currency: settings.currency });
-      if (Object.keys(problems).length) throw badRequest(Object.values(problems)[0], problems);
-      const branchId = scope.branch?.id ?? student.branchId;
-      const now = new Date();
-      const created = await tx.feePayment.create({
-        data: { schoolId: scope.school.id, branchId, studentId: student.id, amount: values.amount, receivedAt: now, note: values.note, requestKey: values.requestKey, recordedById: user.id, recordedByName: user.name, recordedByRole: user.role },
-      });
-      for (const a of values.allocations) {
-        const o = map.get(a.obligationId);
-        await tx.feeAllocation.create({ data: { paymentId: created.id, obligationId: o.id, amount: a.amount } });
-        // Guarded update: never beyond the balance even under a race (the account lock also prevents it).
-        const updated = await tx.feeObligation.updateMany({ where: { id: o.id, status: 'OPEN', paidAmount: o.paidAmount }, data: { paidAmount: o.paidAmount + a.amount, status: statusAfterPayment(o, o.paidAmount + a.amount) } });
-        if (updated.count !== 1) throw conflict('BALANCE_CHANGED', 'This account changed while the payment was being recorded. Open it again and retry.');
-      }
-      const [school, branch, branding, enrollment, remaining] = await Promise.all([
-        tx.school.findUnique({ where: { id: scope.school.id } }),
-        tx.branch.findUnique({ where: { id: branchId } }),
-        currentBranding(scope.school.id, tx),
-        tx.enrollment.findFirst({ where: { studentId: student.id, status: 'ACTIVE' }, include: { section: { include: { class: true } } }, orderBy: { enrolledAt: 'desc' } }),
-        tx.feeObligation.findMany({ where: { studentId: student.id, status: 'OPEN' }, select: { netAmount: true, paidAmount: true } }),
-      ]);
-      const number = await nextNumber(tx, scope.school.id, 'receipt', settings.receiptNumberFormat, today, branch.number);
-      const lines = values.allocations.map((a) => {
-        const o = map.get(a.obligationId);
-        return { title: o.title, kind: o.kind.toLowerCase(), period: o.billingMonth ? monthLabel(fromDbDate(o.billingMonth)) : o.title, due: o.netAmount, paid: a.amount, balance: o.netAmount - o.paidAmount - a.amount };
-      });
-      const identity = await documentIdentity(scope.school.id, tx, branding);
-      const content = receiptContent({ number, school, branding, identity, branch, student, enrollment, payment: created, lines, currency: settings.currency, receivedBy: { name: user.name, role: user.role }, balanceAfter: remaining.reduce((n, o) => n + o.netAmount - o.paidAmount, 0) });
-      await tx.feeReceipt.create({ data: { schoolId: scope.school.id, branchId, paymentId: created.id, number, brandingId: branding?.id ?? null, schoolBrandingVersionId: identity.versionId, content } });
-      await refreshInvoicesOf(tx, values.allocations.map((a) => a.obligationId));
-      await recordAuditEvent({
-        client: tx,
-        action: AUDIT_ACTIONS.FEE_PAYMENT_RECORDED,
-        actor: actorOf(user),
-        target: { type: 'student', id: student.id, name: `${fullName(student)} (${student.studentNumber})` },
-        schoolId: scope.school.id,
-        description: `Cash payment of ${formatMoney(values.amount, settings.currency)} recorded (receipt ${number}) for ${lines.map((l) => l.period).join(', ')}.`,
-        req,
-      });
-      return tx.feePayment.findUnique({ where: { id: created.id }, include: paymentInclude });
+      const id = await writePayment(tx, scope, values, user, req, { settings, today });
+      return tx.feePayment.findUnique({ where: { id }, include: paymentInclude });
     }, TX);
   } catch (error) {
     // The same request sent twice at once (e.g. a mobile retry): the second meets the unique key.
@@ -139,6 +97,57 @@ export async function recordPayment(scope, values, user, req) {
     throw error;
   }
   return { payment: toPayment(payment), repeated: false };
+}
+
+/**
+ * Writes one payment of one student in `tx` (after lockOperating): checks the allocations, records the
+ * payment, pays the fees, issues the receipt and the audit entry. Returns the payment id.
+ */
+async function writePayment(tx, scope, values, user, req, { settings, today }) {
+  const student = await findScopedStudent(tx, scope, values.studentId);
+  await lockStudentAccount(tx, student.id);
+  const obligations = await tx.feeObligation.findMany({ where: { id: { in: values.allocations.map((a) => a.obligationId) }, studentId: student.id } });
+  const map = new Map(obligations.map((o) => [o.id, o]));
+  const { problems } = checkAllocations(values.amount, values.allocations, map, { allowPartial: settings.allowPartialPayments, minimumPartial: settings.minimumPartialPayment, currency: settings.currency });
+  if (Object.keys(problems).length) throw badRequest(Object.values(problems)[0], problems);
+  const branchId = scope.branch?.id ?? student.branchId;
+  const now = new Date();
+  const created = await tx.feePayment.create({
+    data: { schoolId: scope.school.id, branchId, studentId: student.id, amount: values.amount, receivedAt: now, note: values.note, requestKey: values.requestKey, recordedById: user.id, recordedByName: user.name, recordedByRole: user.role },
+  });
+  for (const a of values.allocations) {
+    const o = map.get(a.obligationId);
+    await tx.feeAllocation.create({ data: { paymentId: created.id, obligationId: o.id, amount: a.amount } });
+    // Guarded update: never beyond the balance even under a race (the account lock also prevents it).
+    const updated = await tx.feeObligation.updateMany({ where: { id: o.id, status: 'OPEN', paidAmount: o.paidAmount }, data: { paidAmount: o.paidAmount + a.amount, status: statusAfterPayment(o, o.paidAmount + a.amount) } });
+    if (updated.count !== 1) throw conflict('BALANCE_CHANGED', 'This account changed while the payment was being recorded. Open it again and retry.');
+  }
+  const [school, branch, branding, enrollment, remaining] = await Promise.all([
+    tx.school.findUnique({ where: { id: scope.school.id } }),
+    tx.branch.findUnique({ where: { id: branchId } }),
+    currentBranding(scope.school.id, tx),
+    tx.enrollment.findFirst({ where: { studentId: student.id, status: 'ACTIVE' }, include: { section: { include: { class: true } } }, orderBy: { enrolledAt: 'desc' } }),
+    tx.feeObligation.findMany({ where: { studentId: student.id, status: 'OPEN' }, select: { netAmount: true, paidAmount: true } }),
+  ]);
+  const number = await nextNumber(tx, scope.school.id, 'receipt', settings.receiptNumberFormat, today, branch.number);
+  const lines = values.allocations.map((a) => {
+    const o = map.get(a.obligationId);
+    return { title: o.title, kind: o.kind.toLowerCase(), period: o.billingMonth ? monthLabel(fromDbDate(o.billingMonth)) : o.title, due: o.netAmount, paid: a.amount, balance: o.netAmount - o.paidAmount - a.amount };
+  });
+  const identity = await documentIdentity(scope.school.id, tx, branding);
+  const content = receiptContent({ number, school, branding, identity, branch, student, enrollment, payment: created, lines, currency: settings.currency, receivedBy: { name: user.name, role: user.role }, balanceAfter: remaining.reduce((n, o) => n + o.netAmount - o.paidAmount, 0) });
+  await tx.feeReceipt.create({ data: { schoolId: scope.school.id, branchId, paymentId: created.id, number, brandingId: branding?.id ?? null, schoolBrandingVersionId: identity.versionId, content } });
+  await refreshInvoicesOf(tx, values.allocations.map((a) => a.obligationId));
+  await recordAuditEvent({
+    client: tx,
+    action: AUDIT_ACTIONS.FEE_PAYMENT_RECORDED,
+    actor: actorOf(user),
+    target: { type: 'student', id: student.id, name: `${fullName(student)} (${student.studentNumber})` },
+    schoolId: scope.school.id,
+    description: `Cash payment of ${formatMoney(values.amount, settings.currency)} recorded (receipt ${number}) for ${lines.map((l) => l.period).join(', ')}.`,
+    req,
+  });
+  return created.id;
 }
 
 /**
@@ -153,6 +162,78 @@ async function repeatedPayment(scope, values) {
     throw conflict('IDEMPOTENCY_CONFLICT', 'This payment request was already used for a different payment. Start a new payment.');
   }
   return { payment: toPayment(existing), repeated: true };
+}
+
+// ---- family payment -------------------------------------------------------------------------------
+
+/**
+ * One parent paying for several of their children at once (same guardian phone, see guardianPhone.js).
+ * Body: { payments: [{ student, amount, allocations, requestKey }], note }. Each child still gets their
+ * own payment and receipt (fees, reversals and receipts stay per student); all are recorded together or
+ * none is.
+ */
+export function readFamilyPayment(body) {
+  const list = Array.isArray(body?.payments) ? body.payments : null;
+  if (!list || list.length < 2 || list.length > 20) throw badRequest('Choose the fees of at least two children.', { payments: 'Choose the fees of at least two children.' });
+  const payments = list.map((p, i) => {
+    try {
+      return readPayment({ ...p, note: body.note, method: body.method });
+    } catch (error) {
+      error.details = { ...(error.details ?? {}), index: i };
+      throw error;
+    }
+  });
+  const ids = new Set(payments.map((p) => p.studentId));
+  if (ids.size !== payments.length) throw badRequest('Each child appears once in a family payment.');
+  if (payments.some((p) => !p.requestKey)) throw badRequest('Invalid request.');
+  return { payments };
+}
+
+export async function recordFamilyPayment(scope, { payments }, user, req) {
+  const prisma = getPrisma();
+  const settings = await feeSettingsOf(scope.school.id);
+  const earlier = await repeatedFamily(scope, payments);
+  if (earlier) return earlier;
+  const today = await calendarToday();
+  let ids;
+  try {
+    ids = await prisma.$transaction(async (tx) => {
+      await lockOperating(tx, scope);
+      const students = await Promise.all(payments.map((p) => findScopedStudent(tx, scope, p.studentId)));
+      const key = guardianPhoneKey(students[0].guardianPhone);
+      if (!key || students.some((s) => guardianPhoneKey(s.guardianPhone) !== key)) {
+        throw badRequest('These students do not have the same parent phone. Record their payments one by one.');
+      }
+      // Lock every account first, always in the same order, so two family payments never deadlock.
+      for (const id of [...new Set(students.map((s) => s.id))].sort()) await lockStudentAccount(tx, id);
+      const out = [];
+      for (const p of payments) {
+        try {
+          out.push(await writePayment(tx, scope, p, user, req, { settings, today }));
+        } catch (error) {
+          // Which child the problem is about (the message itself stays translatable).
+          if (error?.status === 400) error.details = { ...(error.details ?? {}), student: p.studentId };
+          throw error;
+        }
+      }
+      return out;
+    }, TX);
+  } catch (error) {
+    const first = error?.code === 'P2002' ? await repeatedFamily(scope, payments) : null;
+    if (first) return first;
+    throw error;
+  }
+  const rows = await prisma.feePayment.findMany({ where: { id: { in: ids } }, include: { ...paymentInclude, student: true } });
+  return { payments: ids.map((id) => toPayment(rows.find((r) => r.id === id))), repeated: false };
+}
+
+/** The family payment already recorded with these request keys (all of them), or null. */
+async function repeatedFamily(scope, payments) {
+  const found = await getPrisma().feePayment.findMany({ where: { schoolId: scope.school.id, requestKey: { in: payments.map((p) => p.requestKey) } }, include: { ...paymentInclude, student: true } });
+  if (!found.length) return null;
+  const same = found.length === payments.length && payments.every((p) => found.some((f) => f.requestKey === p.requestKey && f.studentId === p.studentId && f.amount === p.amount));
+  if (!same) throw conflict('IDEMPOTENCY_CONFLICT', 'This payment request was already used for a different payment. Start a new payment.');
+  return { payments: payments.map((p) => toPayment(found.find((f) => f.requestKey === p.requestKey))), repeated: true };
 }
 
 async function findScopedPayment(client, scope, id) {
@@ -336,6 +417,18 @@ export async function findScopedReceipt(scope, id) {
   });
   if (!r) throw notFound('Receipt not found.');
   return r;
+}
+
+/** Several receipts of the role's scope (a family payment), in the order asked; any missing → not found. */
+export async function findScopedReceipts(scope, ids) {
+  if (!ids.length || ids.length > 20 || ids.some((id) => !isUuid(id))) throw badRequest('Choose the receipts.');
+  const rows = await getPrisma().feeReceipt.findMany({
+    where: { id: { in: ids }, schoolId: scope.school.id, ...(scope.branch && { OR: [{ branchId: scope.branch.id }, { payment: { student: { branchId: scope.branch.id } } }] }) },
+    include: { branding: true, schoolBrandingVersion: { select: { id: true, version: true, pdfLogo: true, config: true } }, payment: { select: { status: true, reversalReason: true, reversedAt: true } } },
+  });
+  const ordered = [...new Set(ids)].map((id) => rows.find((r) => r.id === id));
+  if (ordered.some((r) => !r)) throw notFound('Receipt not found.');
+  return ordered;
 }
 
 /** A receipt printed or downloaded again: counted, and a reprint (after the first print) is in the audit log. */
