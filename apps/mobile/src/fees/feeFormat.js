@@ -21,6 +21,12 @@ export function formatMoney(cents, currency = 'USD') {
   return `${cents < 0 ? '-' : ''}${c.symbol}${text}`;
 }
 
+/** Cents as a person types the amount, e.g. 1250 → "12.50" (for filling in an amount field). */
+export function amountText(cents, currency = 'USD') {
+  const c = CURRENCIES[currency] ?? CURRENCIES.USD;
+  return cents > 0 ? (cents / 100).toFixed(c.decimals) : '';
+}
+
 /** "12.50" typed by a person → 1250 cents, or null when it is not a valid amount. */
 export function parseAmount(text, currency = 'USD') {
   const c = CURRENCIES[currency] ?? CURRENCIES.USD;

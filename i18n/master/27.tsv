@@ -35,3 +35,7 @@ Choose the fees of at least two children.	Dooro khidmadaha ugu yaraan laba carru
 Each child appears once in a family payment.	Ilmo kastaa hal mar ayuu ka muuqdaa lacag-bixinta qoyska.	يظهر كل ابن مرة واحدة في دفعة العائلة.
 These students do not have the same parent phone. Record their payments one by one.	Ardaydan ma laha taleefan waalid oo isku mid ah. Lacagahooda midba mar diiwaangeli.	ليس لهؤلاء الطلاب رقم هاتف وليّ الأمر نفسه. سجّل دفعاتهم واحدة تلو الأخرى.
 Choose the receipts.	Dooro rasiidada.	اختر الإيصالات.
+{formatMoney} recorded by the server.	{formatMoney} ayaa server-ka lagu diiwaangeliyay.	سجّل الخادم {formatMoney}.
+{count} children	{count} carruur ah	{count} أبناء
+Pay all	Bixi dhammaan	ادفع الكل
+Total cash received	Wadarta lacagta caddaanka ah ee la helay	إجمالي النقد المستلم
