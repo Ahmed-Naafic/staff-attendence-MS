@@ -118,11 +118,19 @@ function useAppHead(school) {
   const icon = school?.assets?.appIcon || EDUTRACK_TOUCH_ICON;
   const primary = school?.colors?.primary;
   const color = HEX_COLOR.test(primary ?? '') ? primary : EDUTRACK_THEME;
+  const title = (school?.identity?.shortName?.en || school?.identity?.displayName?.en || '').trim() || 'EduTrack';
+  // A new link address makes the browser read the manifest again once the shown school changes (e.g.
+  // after signing in). The value is only a cache key: the server picks the school from the address or
+  // the session, never from it.
+  const manifestKey = school ? `${school.id}-${school.version}` : 'edutrack';
   useEffect(() => {
     if (typeof document === 'undefined') return;
     headElement('link[rel="apple-touch-icon"]', () => Object.assign(document.createElement('link'), { rel: 'apple-touch-icon' })).href = icon;
     headElement('meta[name="theme-color"]', () => Object.assign(document.createElement('meta'), { name: 'theme-color' })).content = color;
-  }, [icon, color]);
+    headElement('meta[name="apple-mobile-web-app-title"]', () => Object.assign(document.createElement('meta'), { name: 'apple-mobile-web-app-title' })).content = title;
+    const manifest = headElement('link[rel="manifest"]', () => Object.assign(document.createElement('link'), { rel: 'manifest', crossOrigin: 'use-credentials' }));
+    manifest.href = `/api/pwa/manifest.webmanifest?v=${encodeURIComponent(manifestKey)}`;
+  }, [icon, color, title, manifestKey]);
 }
 
 /** Points the page's <link rel="icon"> at `href`, or back to EduTrack's icon when null. */
