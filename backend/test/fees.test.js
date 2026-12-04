@@ -768,4 +768,41 @@ describe('Fee Management', () => {
     assert.ok(north.body.students.length >= 1);
     assert.ok(north.body.students.every((x) => x.section === 'Grade 7N'));
   });
+  test('students of the same parent are linked by the parent phone, however it was typed', async () => {
+    // s1 and s2 (Main) and s4 (North) share a parent whose number was typed three ways; s3 has another parent.
+    await prisma.student.update({ where: { id: S.s1.id }, data: { guardianPhone: '617234312' } });
+    await prisma.student.update({ where: { id: S.s2.id }, data: { guardianPhone: '0617234312' } });
+    await prisma.student.update({ where: { id: S.s4.id }, data: { guardianPhone: '+252 61 723-4312' } });
+    await prisma.student.update({ where: { id: S.s3.id }, data: { guardianPhone: '+252 61 7654321' } });
+    const ids = (list) => list.map((x) => x.id).sort();
+
+    // The School Owner sees every child; a Manager only the children in their branch.
+    const account = await owner(`/students/${S.s1.id}`);
+    ok(account);
+    assert.deepEqual(ids(account.body.family.students), [S.s2.id, S.s4.id].sort());
+    const sibling = account.body.family.students.find((x) => x.id === S.s4.id);
+    assert.equal(sibling.class, 'Grade 7N');
+    assert.equal(typeof sibling.balance, 'number');
+    // Earlier tests move students between branches: work out who is in Main now.
+    const inMain = (await prisma.student.findMany({ where: { id: { in: [S.s1.id, S.s2.id, S.s4.id] }, branchId: ctx.b1.id }, select: { id: true } })).map((s) => s.id).sort();
+    assert.ok(inMain.includes(S.s2.id));
+    assert.deepEqual(ids((await manager(`/students/${S.s2.id}`)).body.family.students), inMain.filter((id) => id !== S.s2.id));
+    assert.ok(!account.body.family.students.some((x) => x.id === S.s3.id), 'another parent: not linked');
+
+    // Recording a payment for one child lists the others.
+    const payable = await owner(`/students/${S.s2.id}/payable`);
+    ok(payable);
+    assert.deepEqual(ids(payable.body.family.students), [S.s1.id, S.s4.id].sort());
+
+    // The parent's phone typed in a search finds all their children.
+    for (const typed of ['617234312', '0617234312', '+252 61 723 4312']) {
+      const payers = await owner(`/payers?q=${encodeURIComponent(typed)}`);
+      ok(payers);
+      assert.deepEqual(ids(payers.body.items), [S.s1.id, S.s2.id, S.s4.id].sort(), typed);
+    }
+    const listed = await owner(`/students?q=${encodeURIComponent('061 723 4312')}`);
+    ok(listed);
+    assert.deepEqual(ids(listed.body.items.map((r) => r.student)), [S.s1.id, S.s2.id, S.s4.id].sort());
+    assert.deepEqual(ids((await manager('/payers?q=617234312')).body.items), inMain, 'a Manager: their branch only');
+  });
 });

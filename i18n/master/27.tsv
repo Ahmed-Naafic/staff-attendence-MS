@@ -1,0 +1,25 @@
+# Fees: students of the same parent; attendance marking (2026-12)
+Students of the same parent	Ardayda waalid isku mid ah	طلاب وليّ الأمر نفسه
+Same parent ({count} more)	Waalid isku mid ah ({count} kale)	وليّ الأمر نفسه ({count} آخرون)
+Linked by the parent phone {phone}. The family owes {money} in all.	Waxaa isku xira taleefanka waalidka {phone}. Qoyska wadarta waxaa lagu leeyahay {money}.	مرتبطون برقم هاتف وليّ الأمر {phone}. على الأسرة {money} إجمالًا.
+{money} owed	{money} ayaa lagu leeyahay	مستحق {money}
+Nothing owed	Wax lagu leeyahay ma jiro	لا شيء مستحق
+Same parent — also take a payment for:	Waalid isku mid ah — sidoo kale lacag ka qaado:	وليّ الأمر نفسه — استلم دفعة أيضًا عن:
+Same parent — take the next payment for:	Waalid isku mid ah — lacagta xigta ka qaado:	وليّ الأمر نفسه — استلم الدفعة التالية عن:
+Name, Student ID or parent phone…	Magac, Aqoonsiga Ardayga ama taleefanka waalidka…	الاسم أو رقم الطالب أو هاتف وليّ الأمر…
+Everyone starts as present: change only the students who are absent, late or excused.	Dhammaan waxay ku bilaabanayaan jooga: beddel kaliya ardayda maqan, daahay ama fasax haysta.	يبدأ الجميع حاضرين: غيّر فقط الطلاب الغائبين أو المتأخرين أو المعذورين.
+Marked by {names} · last saved {time}	Waxaa calaamadeeyay {names} · markii ugu dambeysay {time}	سجّله {names} · آخر حفظ {time}
+# Fee Management texts that were only in the generated dictionaries
+Already charged	Horey loo qaaday	محتسب بالفعل
+Left before that month	Wuu tagay bishaas ka hor	غادر قبل ذلك الشهر
+No monthly fee for their class	Fasalkiisu ma laha lacag bishii	لا توجد رسوم شهرية لصفه
+{month} is a month without a fee for this class in the fee structure. Charge it only if it is really owed.	{month} waa bil aan lacag lahayn fasalkan qorshaha lacagaha. Ku dar oo keliya haddii runtii lagu leeyahay.	{month} شهر بلا رسوم لهذا الصف في هيكل الرسوم. احتسبه فقط إذا كان مستحقًا فعلًا.
+Due {date}. {skipped} skipped.	La bixinayo {date}. {skipped} waa laga booday.	الاستحقاق {date}. تم تخطي {skipped}.
+Nobody is enrolled in this class this year.	Cidna kuma diiwaangashana fasalkan sanadkan.	لا يوجد طالب مسجل في هذا الصف هذا العام.
+enrolled later	goor dambe ayuu is diiwaangeliyay	سُجّل لاحقًا
+A month not charged yet.	Bil aan weli lacag laga qaadin.	شهر لم تُحتسب رسومه بعد.
+Uniform, transport, books…	Labbis, gaadiid, buugaag…	زي مدرسي، نقل، كتب…
+{month} (upcoming)	{month} (soo socda)	{month} (قادم)
+This class has no monthly fee for that month.	Fasalkan ma laha lacag bishii oo bishaas ah.	لا توجد رسوم شهرية لهذا الصف في ذلك الشهر.
+This differs from the usual monthly fee. Managers may only lower it, within the school's limit.	Tani way ka duwan tahay lacagta bishii ee caadiga ah. Maareeyayaashu waxay hoos u dhigi karaan oo keliya, xadka dugsiga gudihiisa.	هذا يختلف عن الرسوم الشهرية المعتادة. يمكن للمديرين تخفيضه فقط ضمن حد المدرسة.
+Showing {shown} of {total}. Search the parent phone on Student Fees to see them all.	Waxaa la muujinayaa {shown} ka mid ah {total}. Ka raadi taleefanka waalidka Lacagaha Ardayda si aad dhammaan u aragto.	يُعرض {shown} من {total}. ابحث عن هاتف وليّ الأمر في رسوم الطلاب لرؤيتهم جميعًا.

@@ -8,6 +8,7 @@ import { actorOf, findScopedStudent, lockOperating, lockStudentAccount, permissi
 import { clearancePolicy, feeSettingsOf } from './feeSettings.js';
 import { applyDiscounts, asDbDate, discountCovers, evaluateClearance, formatMoney, fromDbDate, invoiceStatus, isOverdue, monthLabel, monthlyDueDate, monthOf, monthsBetween, monthShort } from './feeRules.js';
 import { formerNumberMatch } from '../students/studentNumber.js';
+import { guardianPhoneKey, phoneSearchKey, studentIdsByPhoneKey } from '../students/guardianPhone.js';
 
 /*
  * Student financial accounts (docs/business-rules.md → Fee Management → Student fees): every
@@ -97,6 +98,9 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
   const settings = await feeSettingsOf(scope.school.id);
   const today = await calendarToday();
   const words = q ? q.split(/\s+/).filter(Boolean) : [];
+  // A phone number typed in the search finds every student of that parent.
+  const phoneIds = await studentIdsByPhoneKey(prisma, { schoolId: scope.school.id, branchId: scope.branch?.id, key: phoneSearchKey(q) });
+  const nameMatch = words.length ? { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { middleName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) } : null;
   const enrollments = await prisma.enrollment.findMany({
     where: {
       schoolId: scope.school.id,
@@ -106,7 +110,7 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
       student: {
         ...studentScope(scope),
         ...(branch && { branchId: branch }),
-        ...(words.length && { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { middleName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) }),
+        ...(nameMatch && (phoneIds.length ? { OR: [nameMatch, { id: { in: phoneIds } }] } : nameMatch)),
       },
     },
     select: {
@@ -167,6 +171,36 @@ export async function listAccounts(scope, filters) {
 }
 
 // ---- one account ---------------------------------------------------------------------------------------
+
+/**
+ * The other students of the same parent (same guardian phone, compared on its last nine digits) that
+ * the role can see, with their current class and what they still owe (every year), so a parent paying
+ * for several children is served from any one of them. → { phone, students: [...] }
+ */
+export async function familyOf(client, scope, student) {
+  const key = guardianPhoneKey(student.guardianPhone);
+  const ids = (await studentIdsByPhoneKey(client, { schoolId: scope.school.id, branchId: scope.branch?.id, key })).filter((id) => id !== student.id);
+  if (!ids.length) return { phone: student.guardianPhone, total: 0, students: [] };
+  const [students, balances] = await Promise.all([
+    client.student.findMany({
+      where: { id: { in: ids }, ...studentScope(scope) },
+      include: { enrollments: { where: { status: 'ACTIVE' }, include: { section: { include: { class: true } } }, take: 1 }, branch: { select: { id: true, name: true } } },
+      orderBy: [{ firstName: 'asc' }, { lastName: 'asc' }],
+      take: 20,
+    }),
+    client.feeObligation.groupBy({ by: ['studentId'], where: { studentId: { in: ids }, status: 'OPEN' }, _sum: { netAmount: true, paidAmount: true } }),
+  ]);
+  return {
+    phone: student.guardianPhone,
+    // All the other children; `students` lists the first 20 (by name).
+    total: ids.length,
+    students: students.map((s) => {
+      const b = balances.find((x) => x.studentId === s.id);
+      const e = s.enrollments[0];
+      return { id: s.id, name: fullName(s), studentNumber: s.studentNumber, status: s.status.toLowerCase(), guardianName: s.guardianName, branch: s.branch, class: e ? `${e.section.class.name}${e.section.name}` : null, balance: (b?._sum.netAmount ?? 0) - (b?._sum.paidAmount ?? 0) };
+    }),
+  };
+}
 
 export const toPayment = (p) => ({
   id: p.id,
@@ -231,6 +265,7 @@ export async function getAccount(scope, studentId, { academicYear } = {}) {
     prisma.feeClearanceException.findMany({ where: { studentId: student.id }, include: { examination: { select: { id: true, name: true } } }, orderBy: { createdAt: 'desc' } }),
     prisma.feeReminderLog.findMany({ where: { studentId: student.id }, orderBy: { sentAt: 'desc' }, take: 20 }),
   ]);
+  const family = await familyOf(prisma, scope, student);
   const yearObligations = year ? obligations.filter((o) => o.academicYearId === year.id) : obligations;
   const totals = totalsOf(yearObligations, today, settings.overdueGraceDays);
   const allTotals = totalsOf(obligations, today, settings.overdueGraceDays);
@@ -261,6 +296,7 @@ export async function getAccount(scope, studentId, { academicYear } = {}) {
       guardianPhone: student.guardianPhone,
       branch: student.branch,
     },
+    family,
     academicYear: year ? { id: year.id, name: year.name } : null,
     enrollment: enrollment ? { id: enrollment.id, status: enrollment.status.toLowerCase(), section: { id: enrollment.section.id, name: enrollment.section.name, displayName: `${enrollment.section.class.name}${enrollment.section.name}` }, class: { id: enrollment.section.class.id, name: enrollment.section.class.name }, branch: enrollment.branch, enrolledAt: enrollment.enrolledAt.toISOString() } : null,
     totals,

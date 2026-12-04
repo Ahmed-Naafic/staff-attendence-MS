@@ -7,15 +7,16 @@ import { saveFile } from '../../attendance-reports/utils/exportRules.js';
 import { downloadReceipt, loadPayable, markReceiptPrinted, recordPayment, searchPayers } from '../data/feeApi.js';
 import { checkPayment, dayText, fromCents, money, toCents } from '../utils/feeFormat.js';
 import { printBlob } from './FeeShell.jsx';
+import { FamilySwitcher } from './FamilyCard.jsx';
 
 import { t } from '../../../i18n/index.js';
-/** Search students by name or Student ID (the role's scope), showing class and balance. */
+/** Search students by name, Student ID or the parent's phone (the role's scope), showing class and balance. */
 export function StudentPicker({ role, currency, onPick, autoFocus = true }) {
   const [text, setText] = useState('');
   const results = useApiData(() => (text.trim().length >= 2 ? searchPayers(role, text) : Promise.resolve({ items: [] })), `payers|${role}|${text}`, { delayMs: 250 });
   return (
     <div className="flex flex-col gap-2">
-      <Input label={t('Student')} type="search" placeholder={t('Search by name or Student ID…')} value={text} onChange={(e) => setText(e.target.value)} autoFocus={autoFocus} />
+      <Input label={t('Student')} type="search" placeholder={t('Name, Student ID or parent phone…')} value={text} onChange={(e) => setText(e.target.value)} autoFocus={autoFocus} />
       {text.trim().length >= 2 && (
         <ul className="max-h-64 overflow-y-auto rounded-md border border-border-subtle" aria-label={t('Matching students')}>
           {results.status === 'loading' && !results.data && (
@@ -61,6 +62,8 @@ export function PaymentDrawer({ role, currency, open, onClose, student: preset, 
   const [saving, setSaving] = useState(false);
   const [requestKey, setRequestKey] = useState(() => crypto.randomUUID());
   const [receipt, setReceipt] = useState(null);
+  // The brothers and sisters of the student just paid for, offered next on the receipt.
+  const [paidFamily, setPaidFamily] = useState(null);
   const payable = useApiData(() => (student ? loadPayable(role, student.id) : Promise.resolve(null)), `payable|${role}|${student?.id ?? ''}|${open}`);
 
   useEffect(() => {
@@ -70,7 +73,19 @@ export function PaymentDrawer({ role, currency, open, onClose, student: preset, 
     setNote('');
     setError('');
     setRequestKey(crypto.randomUUID());
-  }, [open, preset]);
+    // The preset is rebuilt on every render of the page: compare the student, not the object.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, preset?.id]);
+
+  /** Another child of the same parent: start a new payment for them. */
+  const switchTo = (s) => {
+    setReceipt(null);
+    setStudent({ id: s.id, name: s.name, studentNumber: s.studentNumber, class: s.class });
+    setReceived('');
+    setNote('');
+    setError('');
+    setRequestKey(crypto.randomUUID());
+  };
 
   useEffect(() => {
     setLines((payable.data?.items ?? []).map((o) => ({ ...o, selected: false, amount: fromCents(o.balance), currency })));
@@ -90,6 +105,7 @@ export function PaymentDrawer({ role, currency, open, onClose, student: preset, 
     setSaving(true);
     try {
       const result = await recordPayment(role, { student: student.id, amount, method: 'cash', note: note.trim() || null, requestKey, allocations: lines.filter((l) => l.selected).map((l) => ({ obligation: l.id, amount: toCents(l.amount) })) });
+      setPaidFamily(payable.data?.family ?? null);
       setReceipt(result.payment);
       onRecorded?.(result.payment);
     } catch (e) {
@@ -136,6 +152,7 @@ export function PaymentDrawer({ role, currency, open, onClose, student: preset, 
 
           {student && payable.data && (
             <>
+              <FamilySwitcher family={payable.data.family} currency={currency} onPick={switchTo} />
               <div className="grid grid-cols-3 gap-2 rounded-md bg-muted p-3 text-small">
                 <div><p className="text-fg-muted">{t('Outstanding')}</p><p className="font-semibold tabular-nums">{money(payable.data.totals.outstanding, currency)}</p></div>
                 <div><p className="text-fg-muted">{t('Overdue')}</p><p className="font-semibold tabular-nums text-error-fg">{money(payable.data.totals.overdue, currency)}</p></div>
@@ -184,13 +201,13 @@ export function PaymentDrawer({ role, currency, open, onClose, student: preset, 
           {student && payable.status === 'loading' && !payable.data && <Spinner label={t('Loading fees…')} />}
         </div>
       </Drawer>
-      <ReceiptDialog role={role} currency={currency} payment={receipt} onClose={() => { setReceipt(null); onClose(); }} />
+      <ReceiptDialog role={role} currency={currency} payment={receipt} family={paidFamily} onNext={switchTo} onClose={() => { setReceipt(null); onClose(); }} />
     </>
   );
 }
 
 /** After a payment: its receipt is issued; printing is optional (print, download, or skip). */
-export function ReceiptDialog({ role, currency, payment, onClose }) {
+export function ReceiptDialog({ role, currency, payment, family, onNext, onClose }) {
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const receipt = payment?.receipt;
@@ -229,6 +246,11 @@ export function ReceiptDialog({ role, currency, payment, onClose }) {
           <p className="text-small text-fg-muted">{payment.allocations.map((a) => (a.obligation.month ? a.obligation.title.replace('Monthly fee · ', '') : a.obligation.title)).join(', ')}</p>
           <p className="text-caption text-fg-muted">{t('The receipt can be printed or downloaded again later from the payment.')}</p>
           {error && <Alert variant="error">{error}</Alert>}
+          {onNext && (
+            <div className="mt-2 w-full text-start">
+              <FamilySwitcher family={family && { ...family, students: family.students.filter((s) => s.balance > 0) }} currency={currency} onPick={onNext} label={t('Same parent — take the next payment for:')} />
+            </div>
+          )}
         </div>
       )}
     </Modal>

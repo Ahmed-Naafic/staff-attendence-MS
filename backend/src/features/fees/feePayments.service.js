@@ -5,10 +5,11 @@ import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { calendarToday } from '../academic-calendar/calendar.service.js';
 import { actorOf, findScopedStudent, lockOperating, lockStudentAccount, permissions, studentScope, TX } from './feeAccess.js';
-import { fullName, paymentInclude, refreshInvoicesOf, toPayment } from './feeAccounts.service.js';
+import { familyOf, fullName, paymentInclude, refreshInvoicesOf, toPayment } from './feeAccounts.service.js';
 import { documentIdentity, currentBranding, feeSettingsOf } from './feeSettings.js';
 import { checkAllocations, counterKey, formatMoney, formatNumber, fromDbDate, monthLabel, statusAfterPayment } from './feeRules.js';
 import { formerNumberMatch } from '../students/studentNumber.js';
+import { phoneSearchKey, studentIdsByPhoneKey } from '../students/guardianPhone.js';
 
 /*
  * Payments (docs/business-rules.md → Fee Management → Payments). Version 1: cash only. The staff
@@ -269,13 +270,15 @@ export async function listPayments(scope, f) {
   };
 }
 
-/** Students to pay for: search by name or Student ID in the scope (current enrollment and balance). */
+/** Students to pay for: search by name, Student ID or the parent's phone in the scope (current enrollment and balance). */
 export async function searchPayers(scope, { q }) {
   const prisma = getPrisma();
   const words = (q ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 5);
   if (!words.length) return { items: [] };
+  const phoneIds = await studentIdsByPhoneKey(prisma, { schoolId: scope.school.id, branchId: scope.branch?.id, key: phoneSearchKey(q) });
+  const nameMatch = { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { middleName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) };
   const students = await prisma.student.findMany({
-    where: { ...studentScope(scope), AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { middleName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) },
+    where: { ...studentScope(scope), ...(phoneIds.length ? { OR: [nameMatch, { id: { in: phoneIds } }] } : nameMatch) },
     include: { enrollments: { where: { status: 'ACTIVE' }, include: { section: { include: { class: true } } }, take: 1 }, branch: { select: { id: true, name: true } } },
     take: 12,
     orderBy: [{ firstName: 'asc' }, { lastName: 'asc' }],
@@ -316,6 +319,8 @@ export async function payableObligations(scope, studentId) {
     currency: settings.currency,
     policy: { allowPartial: settings.allowPartialPayments, minimumPartial: settings.minimumPartialPayment },
     student: { id: student.id, name: fullName(student), studentNumber: student.studentNumber },
+    // Brothers and sisters (same parent phone), to take their fees in the same visit.
+    family: await familyOf(prisma, scope, student),
     items,
     totals: { outstanding: items.reduce((n, o) => n + o.balance, 0), overdue: items.filter((o) => o.overdue).reduce((n, o) => n + o.balance, 0), partlyPaid: items.filter((o) => o.paidAmount > 0).length },
   };

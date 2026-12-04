@@ -39,7 +39,7 @@ function Accounts({ status, version = 0 }) {
       )}
       <Card className="p-4">
         <FeeFilters status={status} value={filters} onChange={setFilters}>
-          <Input label={tr('Search')} type="search" size="sm" placeholder={tr('Name or Student ID…')} value={filters.q} onChange={(e) => set('q', e.target.value)} fieldClassName="sm:col-span-2" />
+          <Input label={tr('Search')} type="search" size="sm" placeholder={tr('Name, Student ID or parent phone…')} value={filters.q} onChange={(e) => set('q', e.target.value)} fieldClassName="sm:col-span-2" />
         </FeeFilters>
       </Card>
       <Card className="overflow-hidden">
