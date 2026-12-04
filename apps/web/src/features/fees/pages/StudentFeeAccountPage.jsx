@@ -9,6 +9,7 @@ import { InvoicePreview, ReasonModal } from '../components/FeeDialogs.jsx';
 import { AdjustmentModal, ChargeModal, GiveDiscountModal, InvoiceCreateModal, MoveBranchModal } from '../components/FeeForms.jsx';
 import { Facts, FeePage, Money, printBlob, Stat, StatRow, StatusBadge, useFeeRole } from '../components/FeeShell.jsx';
 import { PaymentDrawer } from '../components/PaymentDrawer.jsx';
+import { FamilyCard } from '../components/FamilyCard.jsx';
 import { adjustObligation, cancelObligation, downloadReceipt, endAdjustment, loadAccount, markReceiptPrinted, reinstateObligation, revokeDiscount, reversePayment } from '../data/feeApi.js';
 import { ACCOUNT_STATUS, CLEARANCE, dateTimeText, dayText, fromCents, INVOICE_STATUS, KIND_LABEL, money, monthName, obligationState, PAYMENT_STATE, percent, toCents } from '../utils/feeFormat.js';
 
@@ -80,6 +81,8 @@ function Account({ status }) {
           />
         </div>
       </Card>
+
+      <FamilyCard family={a.family} currency={currency} selfBalance={a.allTotals.balance} canPay={p.recordPayments} onPay={(s) => setDialog({ type: 'pay', student: { id: s.id, name: s.name, studentNumber: s.studentNumber, class: s.class } })} />
 
       <Tabs
         id="account-tabs"
@@ -303,7 +306,7 @@ function Account({ status }) {
         </Card>
       )}
 
-      <PaymentDrawer role={role} currency={currency} open={dialog?.type === 'pay'} student={student} onClose={() => refresh()} onRecorded={() => setVersion((n) => n + 1)} />
+      <PaymentDrawer role={role} currency={currency} open={dialog?.type === 'pay'} student={dialog?.student ?? student} onClose={() => refresh()} onRecorded={() => setVersion((n) => n + 1)} />
       <InvoiceCreateModal role={role} open={dialog?.type === 'invoice'} status={status} student={student} onClose={() => setDialog(null)} onDone={(r) => setDialog({ type: 'preview', invoiceId: r.single.invoice.id })} />
       <InvoicePreview role={role} invoiceId={dialog?.invoiceId} open={dialog?.type === 'preview'} onClose={() => refresh()} onChanged={() => setVersion((n) => n + 1)} />
       <AdjustmentModal role={role} open={dialog?.type === 'adjust'} student={student} year={current} currency={currency} standard={standard} onClose={() => setDialog(null)} onDone={(r) => refresh(`Monthly fee adjusted${r.changed ? `; ${r.changed} unpaid month${r.changed === 1 ? '' : 's'} updated` : ''}.`)} />
