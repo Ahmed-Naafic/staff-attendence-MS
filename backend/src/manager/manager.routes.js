@@ -10,7 +10,7 @@ import { mountExaminationRoutes } from '../features/examinations/examinations.ro
 import { mountFeeRoutes } from '../features/fees/fees.routes.js';
 import { mountDeviceAdminRoutes } from '../features/devices/devices.routes.js';
 import { readDashboardQuery, schoolDashboard } from '../features/dashboard/schoolDashboard.service.js';
-import { afterEnrollment, afterTransferOutUndone, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
+import { afterBulkEnrollment, afterEnrollment, afterTransferOutUndone, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
 import { mountTimetableBuilderRoutes } from '../features/timetable-builder/builder.routes.js';
 import { mountStudentAttendanceRoutes } from '../features/student-attendance/studentAttendance.routes.js';
 import { assignTeaching, cancelAssignment, eligibleTeachers, listTeachingAssignments, sectionTeaching, setAssignmentEnd } from '../features/teaching/teaching.service.js';
@@ -34,6 +34,7 @@ import { readExportQuery, readOptionsQuery, readRecordsQuery, readSummaryQuery }
 import { operatingState } from '../features/branches/branches.service.js';
 import { applyAcademicYearFilter, listAcademicYears } from '../features/academic-years/academicYears.service.js';
 import {
+  readBulkRegistration,
   readEnrollment,
   readEnrollmentUpdate,
   readPromotionChanges,
@@ -44,6 +45,7 @@ import {
   readStudentUpdate,
   readTransferOut,
 } from '../features/students/studentInput.js';
+import { previewBulkRegistration, registerStudentsInBulk } from '../features/students/studentBulk.service.js';
 import { deleteStudent, enrollStudent, getStudent, listStudents, registerStudent, transferOutStudent, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
 import {
   confirmPromotion,
@@ -244,6 +246,17 @@ managerRouter.post('/students', async (req, res) => {
 });
 managerRouter.patch('/students/:id', async (req, res) => {
   res.json({ student: await updateStudent(classScope(req), req.params.id, readStudentUpdate(jsonBody(req), { today: todayDay() }), req.user, req) });
+});
+// Bulk registration: preview every row (nothing is saved), then register them all (and enroll them in a section).
+managerRouter.post('/students/bulk/preview', async (req, res) => {
+  const today = new Date().toISOString().slice(0, 10);
+  res.json(await previewBulkRegistration(classScope(req), readBulkRegistration(jsonBody(req), { role: 'MANAGER' }), { today }));
+});
+managerRouter.post('/students/bulk', async (req, res) => {
+  const today = new Date().toISOString().slice(0, 10);
+  const result = await registerStudentsInBulk(classScope(req), readBulkRegistration(jsonBody(req), { role: 'MANAGER' }), req.user, req, { today });
+  if (result.section) await afterBulkEnrollment(req.branch.school.id, result.students.map((s) => s.id));
+  res.status(201).json(result);
 });
 managerRouter.post('/students/:id/enrollments', async (req, res) => {
   const enrollment = await enrollStudent(classScope(req), req.params.id, readEnrollment(jsonBody(req)), req.user, req);

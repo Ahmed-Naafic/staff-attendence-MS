@@ -25,6 +25,16 @@ export const env = {
   expoPushUrl: process.env.EXPO_PUSH_URL || 'https://exp.host/--/api/v2/push/send',
   expoReceiptsUrl: process.env.EXPO_RECEIPTS_URL || 'https://exp.host/--/api/v2/push/getReceipts',
   expoAccessToken: process.env.EXPO_ACCESS_TOKEN || undefined,
+  // Web Push for the installable web app (VAPID, RFC 8292). The public key is given to signed-in
+  // browsers; the private key stays in the server's environment only (never VITE_…). Without both
+  // keys and the subject (mailto: or https: contact), web push is off and the web app hides it.
+  // Read when used, so a key added to the environment applies without other code changes.
+  get webPush() {
+    const publicKey = process.env.WEB_PUSH_VAPID_PUBLIC_KEY || undefined;
+    const privateKey = process.env.WEB_PUSH_VAPID_PRIVATE_KEY || undefined;
+    const subject = process.env.WEB_PUSH_SUBJECT || undefined;
+    return { publicKey, privateKey, subject, configured: Boolean(publicKey && privateKey && subject) };
+  },
   // Data & Backup (docs/data-backup/): backups are Neon snapshots of this deployment's branch, made
   // through the Neon API. Without the key, project and branch the module shows "not configured".
   // The key can manage the whole Neon project: keep it only in the server's environment.

@@ -75,3 +75,31 @@ Monthly fee {money}	Khidmadda bilaha {money}	الرسوم الشهرية {money}
 Each month a student pays the most specific fee: their own, then their family's, then their section's, then their class fee. Fees are set in the web app.	Bil kasta ardaygu wuxuu bixiyaa khidmadda ugu gaarsan: tiisa gaarka ah, kadib tan qoyskiisa, kadib tan qaybtiisa, kadib khidmadda fasalkiisa. Khidmadaha waxaa lagu dejiyaa barnaamijka webka.	في كل شهر يدفع الطالب الرسوم الأكثر تحديدًا: رسومه الخاصة، ثم رسوم عائلته، ثم رسوم شعبته، ثم رسوم صفه. تُحدَّد الرسوم في تطبيق الويب.
 The branch’s students enrolled in the previous year are loaded with recommendations. If a promotion for these years already exists, it is reopened.	Ardayda laanta ee sanadkii hore diiwaangashanaa waxaa lagu soo raraa talooyin. Haddii dallacsiin sanadahan ah horay u jirtay, dib ayaa loo furayaa.	يُحمَّل طلاب الفرع المسجلون في السنة السابقة مع التوصيات. إذا كانت هناك ترقية لهذه السنوات، يُعاد فتحها.
 Prepare a branch’s students for a new academic year: review every recommendation, choose destinations, then confirm. Nothing happens until you confirm.	U diyaari ardayda laan sanad dugsiyeed cusub: dib u eeg talo kasta, dooro meelaha ay u socdaan, kadib xaqiiji. Waxba ma dhacayaan ilaa aad xaqiijiso.	جهّز طلاب فرع لسنة دراسية جديدة: راجع كل توصية، واختر الوجهات، ثم أكّد. لا يحدث شيء حتى تؤكد.
+The file has no students.	Faylku arday kuma jiro.	لا يحتوي الملف على طلاب.
+Register students in bulk	Diiwaangeli arday badan hal mar	تسجيل الطلاب دفعة واحدة
+Fill in the template in Excel, save it as CSV, then choose the file. Every row is checked before anything is saved.	Ku buuxi qaabka Excel, u keydi CSV ahaan, kadib dooro faylka. Saf kasta waa la hubiyaa ka hor inta aan waxba la keydin.	املأ النموذج في Excel، واحفظه بصيغة CSV، ثم اختر الملف. يُتحقق من كل صف قبل حفظ أي شيء.
+Check the file	Hubi faylka	تحقق من الملف
+Enroll them in	Ku diiwaangeli	تسجيلهم في
+Do not enroll yet	Weli ha diiwaangelin	لا تسجّلهم بعد
+CSV file	Faylka CSV	ملف CSV
+{count} with problems	{count} leh dhibaatooyin	{count} بها مشكلات
+{count} possible duplicates	{count} laga yaabo inay labanlaab yihiin	{count} تكرارات محتملة
+Enrolled in {section} ({year})	Lagu diiwaangeliyay {section} ({year})	مسجل في {section} ({year})
+Correct the rows with problems in your file, save it again and choose it again. Nobody is registered until every row is correct.	Sax safafka leh dhibaatooyinka faylkaaga, mar kale keydi oo mar kale dooro. Cidna lama diiwaangelinayo ilaa saf kasta sax noqdo.	صحّح الصفوف التي بها مشكلات في ملفك، واحفظه مجددًا واختره مرة أخرى. لا يُسجَّل أحد حتى تصبح كل الصفوف صحيحة.
+No name	Magac ma leh	بلا اسم
+Same as row {row}	La mid ah safka {row}	مطابق للصف {row}
+Ready	Diyaar	جاهز
+Register in bulk	Diiwaangeli badan	تسجيل دفعة واحدة
+{count} students were registered ({ids}) and enrolled in {section}.	{count} arday ayaa la diiwaangeliyay ({ids}) waxaana lagu daray {section}.	تم تسجيل {count} طلاب ({ids}) وإلحاقهم بـ {section}.
+{count} students were registered ({ids}), pending enrollment.	{count} arday ayaa la diiwaangeliyay ({ids}), waxay sugayaan diiwaangelin fasal.	تم تسجيل {count} طلاب ({ids})، بانتظار الالتحاق.
+Choose the CSV file.	Dooro faylka CSV.	اختر ملف CSV.
+These columns are missing: {columns}. Use the template.	Tiirarkan ayaa maqan: {columns}. Isticmaal qaabka.	هذه الأعمدة مفقودة: {columns}. استخدم النموذج.
+One student per row. Required: first name, last name, gender (Male or Female), date of birth (YYYY-MM-DD or DD/MM/YYYY), guardian name and guardian phone.	Hal arday saf kasta. Waa loo baahan yahay: magaca koowaad, magaca dambe, jinsiga (Male ama Female), taariikhda dhalashada (YYYY-MM-DD ama DD/MM/YYYY), magaca waalidka iyo taleefanka waalidka.	طالب واحد في كل صف. مطلوب: الاسم الأول، اسم العائلة، الجنس (Male أو Female)، تاريخ الميلاد (YYYY-MM-DD أو DD/MM/YYYY)، اسم وليّ الأمر وهاتفه.
+Download template	Soo deji qaabka	تنزيل النموذج
+Optional: every student of the file is enrolled in this section.	Ikhtiyaari: arday kasta oo faylka ku jira waxaa lagu diiwaangelinayaa qaybtan.	اختياري: يُسجَّل كل طالب في الملف في هذه الشعبة.
+Register {count} students	Diiwaangeli {count} arday	تسجيل {count} طلاب
+Same name and date of birth as {ids}	Magac iyo taariikh dhalasho la mid ah {ids}	نفس الاسم وتاريخ الميلاد مثل {ids}
+Add at least one student.	Ku dar ugu yaraan hal arday.	أضف طالبًا واحدًا على الأقل.
+Each row is one student.	Saf kastaa waa hal arday.	كل صف طالب واحد.
+Confirm rows by number.	Xaqiiji safafka lambarkooda.	أكّد الصفوف بأرقامها.
+Register Students in Bulk	Diiwaangeli Arday Badan	تسجيل الطلاب دفعة واحدة

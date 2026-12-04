@@ -116,6 +116,34 @@ export function readStudentRegistration(body, { role, today }) {
   return { profile: values, branchId: owner ? body.branchId : undefined, confirmDuplicate: body.confirmDuplicate === true };
 }
 
+/** One row of a bulk registration: its profile (other columns are ignored) → { values, errors }. */
+export function readProfileRow(row, today) {
+  const picked = Object.fromEntries(PROFILE_FIELDS.filter((f) => row?.[f] !== undefined).map((f) => [f, row[f]]));
+  return readProfile(picked, { partial: false, today });
+}
+
+export const BULK_MAX_ROWS = 500;
+
+/**
+ * A bulk registration: { rows: [profile], branchId (Owner), sectionId? (enroll them all there),
+ * confirm?: [row numbers registered although a possible duplicate] }. Rows are checked one by one by
+ * the service (readProfileRow), so every row's problems can be shown.
+ */
+export function readBulkRegistration(body, { role }) {
+  const owner = role === 'OWNER';
+  refuseUnknown(body, ['rows', 'sectionId', 'confirm', ...(owner ? ['branchId'] : [])], owner ? {} : { branchId: 'Students are registered in your own branch; the branch comes from your account.' });
+  const errors = {};
+  if (!Array.isArray(body.rows) || !body.rows.length) errors.rows = 'Add at least one student.';
+  else if (body.rows.length > BULK_MAX_ROWS) errors.rows = `At most ${BULK_MAX_ROWS} students at once.`;
+  else if (body.rows.some((r) => !r || typeof r !== 'object' || Array.isArray(r))) errors.rows = 'Each row is one student.';
+  if (owner && !isUuid(body.branchId)) errors.branchId = 'Choose a branch.';
+  if (body.sectionId !== undefined && body.sectionId !== null && !isUuid(body.sectionId)) errors.sectionId = 'Choose a section.';
+  const confirm = body.confirm ?? [];
+  if (!Array.isArray(confirm) || confirm.some((n) => !Number.isInteger(n))) errors.confirm = 'Confirm rows by number.';
+  check(errors);
+  return { rows: body.rows, branchId: owner ? body.branchId : undefined, sectionId: body.sectionId || null, confirm: new Set(confirm) };
+}
+
 /** Any profile fields. The Student ID, school, branch and status never change here. */
 export function readStudentUpdate(body, { today }) {
   refuseUnknown(body, PROFILE_FIELDS, { branchId: 'A student’s branch cannot be changed.' });

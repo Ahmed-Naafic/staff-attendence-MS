@@ -27,6 +27,7 @@ import { apiRequest } from '../../../lib/api.js';
 import { loadAcademicYears } from '../../academic-years';
 import { useSession } from '../../auth';
 import { StudentFormModal } from '../components/StudentModals.jsx';
+import { BulkRegisterModal } from '../components/BulkRegisterModal.jsx';
 import { loadStudents } from '../data/studentsApi.js';
 import { STUDENT_STATUS } from '../utils/studentRules.js';
 
@@ -92,6 +93,11 @@ export default function StudentsPage() {
       <PageHeader
         title={t('Students')}
         description={owner ? t('Students of every branch of your school. Each student is registered once; enrollment is per academic year.') : t('Students of your branch. Register a student once, then enroll them in a section for each academic year.')}
+        secondaryActions={
+          <Button variant="outline" leftIcon={Users} onClick={() => setRegistering('bulk')}>
+            {t('Register in bulk')}
+          </Button>
+        }
         primaryAction={
           <Button leftIcon={Plus} onClick={() => setRegistering(true)}>
            {t('Register Student')}
@@ -218,12 +224,24 @@ export default function StudentsPage() {
         role={role}
         mode="create"
         branches={branches.data}
-        open={registering}
+        open={registering === true}
         onClose={() => setRegistering(false)}
         onSaved={(student) => {
           setRegistering(false);
           setNotice(`${student.fullName} was registered with Student ID ${student.studentNumber}.`);
           navigate(`/students/${student.id}`);
+        }}
+      />
+      <BulkRegisterModal
+        role={role}
+        branches={branches.data}
+        open={registering === 'bulk'}
+        onClose={() => setRegistering(false)}
+        onDone={(result) => {
+          setRegistering(false);
+          const ids = result.students.length > 1 ? `${result.students[0].studentNumber}–${result.students.at(-1).studentNumber}` : result.students[0].studentNumber;
+          setNotice(result.section ? t('{count} students were registered ({ids}) and enrolled in {section}.', { count: result.students.length, ids, section: result.section.displayName }) : t('{count} students were registered ({ids}), pending enrollment.', { count: result.students.length, ids }));
+          students.retry?.();
         }}
       />
     </PageContainer>

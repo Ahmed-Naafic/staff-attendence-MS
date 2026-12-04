@@ -56,8 +56,10 @@ export function BrandingProvider({ children }) {
 
   const platformLogoUrl = state.logoPath ? apiUrl(state.logoPath) : null;
   const platformFaviconUrl = state.faviconPath ? apiUrl(state.faviconPath) : null;
-  // The browser-tab icon: the school's favicon, else the platform's (none set: the page's blank icon).
+  // The browser-tab icon: the school's favicon, else the platform's, else EduTrack's icon.
   useFavicon(school?.assets?.favicon || platformFaviconUrl);
+  // Installable app (docs/pwa.md): the home-screen icon and the window colour follow the shown school.
+  useAppHead(school);
 
   // After a Super Admin saves a new name, the whole app shows it without reloading.
   const setPlatformName = useCallback((value) => setState((s) => ({ ...s, name: validPlatformName(value), loaded: true })), []);
@@ -92,7 +94,38 @@ export function BrandingProvider({ children }) {
   return <BrandingContext.Provider value={value}>{children}</BrandingContext.Provider>;
 }
 
-/** Points the page's <link rel="icon"> at `href`, or back to the blank icon when null. */
+const EDUTRACK_FAVICON = '/icons/favicon-48.png';
+const EDUTRACK_TOUCH_ICON = '/icons/apple-touch-icon.png';
+const EDUTRACK_THEME = '#001d31';
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+
+/** One <link> or <meta> of the page head, created when missing. */
+function headElement(selector, create) {
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = create();
+    document.head.appendChild(el);
+  }
+  return el;
+}
+
+/**
+ * The installed app's look for the shown school: its App icon for iOS home screens and its primary
+ * colour for the window (EduTrack's otherwise). The manifest itself is generated per address by the
+ * server; browsers may take a while to refresh an installed app's name and icon (docs/pwa.md).
+ */
+function useAppHead(school) {
+  const icon = school?.assets?.appIcon || EDUTRACK_TOUCH_ICON;
+  const primary = school?.colors?.primary;
+  const color = HEX_COLOR.test(primary ?? '') ? primary : EDUTRACK_THEME;
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    headElement('link[rel="apple-touch-icon"]', () => Object.assign(document.createElement('link'), { rel: 'apple-touch-icon' })).href = icon;
+    headElement('meta[name="theme-color"]', () => Object.assign(document.createElement('meta'), { name: 'theme-color' })).content = color;
+  }, [icon, color]);
+}
+
+/** Points the page's <link rel="icon"> at `href`, or back to EduTrack's icon when null. */
 function useFavicon(href) {
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -102,9 +135,8 @@ function useFavicon(href) {
       link.rel = 'icon';
       document.head.appendChild(link);
     }
-    link.href = href ?? 'data:,';
-    if (href) link.type = 'image/png';
-    else link.removeAttribute('type');
+    link.href = href ?? EDUTRACK_FAVICON;
+    link.type = 'image/png';
   }, [href]);
 }
 

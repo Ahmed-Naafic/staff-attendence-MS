@@ -6,6 +6,7 @@ import { sameOrigin } from './middleware/sameOrigin.js';
 import { env } from './config/env.js';
 import { getBrandingImage, getPublicBranding } from './features/platform-settings/settings.service.js';
 import { assertHost, publicBrandingForHost, servePublishedAsset } from './features/school-branding/branding.routes.js';
+import { serveManifest } from './features/school-branding/pwaManifest.js';
 import { platformRouter } from './platform/platform.routes.js';
 import { attendanceRouter } from './attendance/attendance.routes.js';
 import { teacherRouter } from './teacher/teacher.routes.js';
@@ -75,6 +76,8 @@ for (const kind of ['logo', 'favicon']) {
 }
 // Published branding images (content-addressed; long-lived public cache).
 app.get('/api/branding/assets/:assetId/:file', servePublishedAsset);
+// Public: the installable web app's manifest for the address it is requested on (EduTrack's or a school's).
+app.get('/api/pwa/manifest.webmanifest', serveManifest);
 
 app.use('/api/auth', authRouter);
 app.use('/api/platform', platformRouter);

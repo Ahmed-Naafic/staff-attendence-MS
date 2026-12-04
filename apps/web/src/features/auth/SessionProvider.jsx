@@ -6,6 +6,7 @@ import { useBranding } from '../branding/BrandingProvider.jsx';
 import { changePassword as apiChangePassword, exchangeHandoff, fetchSession, signIn as apiSignIn, signOut as apiSignOut, startHandoff } from './authApi.js';
 import { shouldMoveTo } from './homeOrigin.js';
 import { workspaceUser } from './workspaceUser.js';
+import { reconcilePush, unsubscribeBrowser } from '../../pwa/webPushClient.js';
 
 // Single source of "who is signed in" for the web app: the API session (an httpOnly cookie the
 // browser sends with every /api request). The browser never sees the session token itself.
@@ -48,6 +49,11 @@ export function SessionProvider({ children }) {
   // The branding of the account's own school (null: EduTrack's); undefined when signed out (the host decides).
   const signedIn = state.status === 'signed-in';
   const accountBranding = state.context?.branding ?? null;
+  // A browser subscription left by another account that never signed out here is ended (web push).
+  const signedInId = signedIn ? state.user?.id : null;
+  useEffect(() => {
+    if (signedInId) reconcilePush();
+  }, [signedInId]);
   useEffect(() => {
     setAccountBranding(signedIn ? accountBranding : undefined);
   }, [signedIn, accountBranding, setAccountBranding]);
@@ -104,6 +110,8 @@ export function SessionProvider({ children }) {
 
   const signOut = useCallback(async () => {
     try {
+      // This browser stops receiving the account's notifications (the server ends them with the session).
+      await unsubscribeBrowser();
       await apiSignOut();
     } finally {
       setState({ status: 'signed-out', user: null, context: null, ended: false });

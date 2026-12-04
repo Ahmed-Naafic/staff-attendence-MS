@@ -207,6 +207,26 @@ SO.DEVICE_APPROVAL_NEEDED = (p) => ({
   body: [`Telefoonka cusub: ${p.device}`, 'Akoonkan wuxuu horey u isticmaalayaa 3 telefoon. Ogolow ama diid: Staff → Devices.'].join('\n'),
 });
 
+SO.SCHOOL_REGISTERED = (p) => ({
+  title: `Dugsi cusub ayaa la diiwaangeliyay: ${p.schoolName}`,
+  body: [`Koodka dugsiga: ${p.schoolCode}`, `Waxaa diiwaangeliyay: ${p.by}`].join('\n'),
+});
+
+SO.BACKUP_FAILED = (p) => ({
+  title: p.operation === 'deletion' ? 'Tirtiridda kaydka (backup) way fashilantay' : 'Kaydinta (backup) way fashilantay',
+  body: [`Sababta: ${p.reason}`, 'Fiiri Data & Backup.'].join('\n'),
+});
+
+SO.RESTORE_FAILED = (p) => ({
+  title: 'Soo celinta xogta (restore) way fashilantay',
+  body: [`Sababta: ${p.reason}`, 'Fiiri Data & Backup.'].join('\n'),
+});
+
+SO.SUPER_ADMIN_PASSWORD_RESET = (p) => ({
+  title: 'Digniin amni: furaha Super Admin waa la beddelay',
+  body: [`Akoonka: ${p.name}`, `Waxaa beddelay: ${p.by}`, 'Haddii aadan garanayn, isla markiiba hubi.'].join('\n'),
+});
+
 const TEMPLATES = { so: SO, en: EN, ar: AR };
 
 /** Generic push texts (N21): never a name, time, status, branch or reason on the lock screen. */

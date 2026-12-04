@@ -12,6 +12,7 @@ import {
   stampName,
 } from './backupRules.js';
 import * as neon from './neon.js';
+import { notifySuperAdmins } from '../notifications/platformAlerts.js';
 
 /*
  * Data & Backup (Super Admin; docs/data-backup/). A backup is a Neon snapshot of this deployment's
@@ -82,6 +83,7 @@ export async function refreshBackupOperations({ now = new Date() } = {}) {
       data: { status: ok ? 'COMPLETED' : 'FAILED', finishedAt: now, ...(!ok && { errorCode: timedOut ? 'TIMED_OUT' : 'PROVIDER_FAILED', errorMessage: timedOut ? 'Neon did not finish within 2 hours.' : 'Neon reported that the operation failed.' }) },
     });
     if (!updated.count || ok) continue;
+    await notifySuperAdmins('BACKUP_FAILED', { operation: op.type === 'DELETE' ? 'deletion' : 'backup', reason: timedOut ? 'Neon did not finish within 2 hours.' : 'Neon reported that the operation failed.' }, { dedupeKey: `backup-failed:${op.id}` });
     await recordAuditEvent({
       action: op.type === 'DELETE' ? AUDIT_ACTIONS.BACKUP_DELETED : AUDIT_ACTIONS.BACKUP_CREATED,
       result: 'FAILURE',
@@ -342,6 +344,7 @@ export async function createBackupNow(user, req, { now = new Date() } = {}) {
   } catch (error) {
     await prisma.backupOperation.update({ where: { id: op.id }, data: { status: 'FAILED', finishedAt: now, errorCode: error.code ?? 'ERROR', errorMessage: String(error.message).slice(0, 300) } });
     await recordAuditEvent({ action: AUDIT_ACTIONS.BACKUP_CREATED, result: 'FAILURE', actor: actorOf(user), target: target(op.id, 'Manual backup'), description: `Manual backup failed: ${String(error.message).slice(0, 200)}`, req });
+    await notifySuperAdmins('BACKUP_FAILED', { operation: 'backup', reason: String(error.message).slice(0, 200) }, { dedupeKey: `backup-failed:${op.id}` });
     throw providerHttpError(error);
   }
 }
@@ -413,6 +416,7 @@ export async function deleteBackup(snapshotId, user, req, { now = new Date() } =
   } catch (error) {
     await prisma.backupOperation.update({ where: { id: op.id }, data: { status: 'FAILED', finishedAt: now, errorCode: error.code ?? 'ERROR', errorMessage: String(error.message).slice(0, 300) } });
     await recordAuditEvent({ action: AUDIT_ACTIONS.BACKUP_DELETED, result: 'FAILURE', actor: actorOf(user), target: target(snapshotId, snapshot.name), description: `Deleting backup ${snapshot.name} failed: ${String(error.message).slice(0, 200)}`, req });
+    await notifySuperAdmins('BACKUP_FAILED', { operation: 'deletion', reason: String(error.message).slice(0, 200) }, { dedupeKey: `backup-failed:${op.id}` });
     throw providerHttpError(error);
   }
   await prisma.backupRecord.upsert({

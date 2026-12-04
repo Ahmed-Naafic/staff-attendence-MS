@@ -92,8 +92,11 @@ test('template content: approved status labels, event time, absence never claime
   assert.match(render('STAFF_TRANSFER_CANCELLED', { ...SAMPLE.STAFF_TRANSFER_CANCELLED, audience: 'manager' }).body, /Amina Ali \(X-B001-ST001\)/);
 });
 
-test('categories: suspensions, transfers and announcements are mandatory; each role has its own list', () => {
-  assert.deepEqual(CATEGORIES.filter(isMandatory), ['MANAGER_ASSIGNMENT', 'STATUS', 'ANNOUNCEMENT', 'TRANSFER']);
+test('categories: suspensions, transfers, announcements and platform alerts are mandatory; each role has its own list', () => {
+  assert.deepEqual(CATEGORIES.filter(isMandatory), ['MANAGER_ASSIGNMENT', 'STATUS', 'ANNOUNCEMENT', 'TRANSFER', 'PLATFORM']);
+  // Super Admins: platform alerts only (docs/pwa.md); no school role receives them.
+  assert.deepEqual(ROLE_CATEGORIES.SUPER_ADMIN, ['PLATFORM']);
+  for (const role of ['STAFF', 'MANAGER', 'OWNER', 'ACCOUNTANT']) assert.ok(!ROLE_CATEGORIES[role].includes('PLATFORM'), role);
   assert.equal(wantsCategory('STATUS', ['STATUS']), true);
   assert.equal(wantsCategory('SCHEDULE', ['SCHEDULE']), false);
   assert.equal(wantsCategory('SCHEDULE', []), true);

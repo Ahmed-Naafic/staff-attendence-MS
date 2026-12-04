@@ -8,6 +8,7 @@ import { BranchRemindersPanel } from '../components/BranchRemindersPanel.jsx';
 import { NotificationDetail } from '../components/NotificationDetail.jsx';
 import { NotificationRow } from '../components/NotificationRow.jsx';
 import { PreferencesPanel } from '../components/PreferencesPanel.jsx';
+import { DevicePushCard } from '../../../pwa/PwaComponents.jsx';
 import { loadNotifications, loadPreferences, markAllNotificationsRead, markNotificationRead } from '../data/notificationsApi.js';
 import { announceNotificationsChanged } from '../hooks/useUnreadCount.js';
 import { allRead, categoryOptions, withRead } from '../utils/notificationRules.js';
@@ -164,7 +165,12 @@ export default function NotificationsPage() {
             </Card>
           </>
         )}
-        {tab === 'preferences' && <PreferencesPanel />}
+        {tab === 'preferences' && (
+          <div className="flex flex-col gap-4">
+            <DevicePushCard />
+            <PreferencesPanel />
+          </div>
+        )}
         {tab === 'reminders' && user.role === 'MANAGER' && <BranchRemindersPanel />}
       </TabPanel>
       <NotificationDetail item={selected} role={user.role} onClose={() => setSelected(null)} />

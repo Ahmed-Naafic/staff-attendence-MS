@@ -25,6 +25,13 @@ export const updateStudent = async (role, studentId, values) => (await apiReques
 
 /** Transfer out: the student leaves the school (Manager: their branch; Owner: any). */
 export const transferOut = async (role, studentId, reason) => (await apiRequest(`${base(role)}/students/${id(studentId)}/transfer-out`, { method: 'POST', body: { reason } })).student;
+/**
+ * Bulk registration: { rows: [profile], branchId (Owner), sectionId?, confirm?: [row numbers] }.
+ * Preview → { branch, section, rows: [{ row, name, errors, duplicates, sameAs }], summary }; register →
+ * { branch, section, students: [{ row, id, studentNumber, name }] } (all rows or none).
+ */
+export const previewBulkRegistration = (role, body) => apiRequest(`${base(role)}/students/bulk/preview`, { method: 'POST', body });
+export const registerStudentsInBulk = (role, body) => apiRequest(`${base(role)}/students/bulk`, { method: 'POST', body });
 /** Undo a transfer out made by mistake → the student (enrolled again, or pending enrollment). */
 export const undoTransferOut = async (role, studentId, reason) => (await apiRequest(`${base(role)}/students/${id(studentId)}/undo-transfer-out`, { method: 'POST', body: { reason } })).student;
 /** Delete a registration made by mistake; 409 STUDENT_HAS_RECORDS once anything is recorded for the student. */
