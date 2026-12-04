@@ -86,6 +86,9 @@ const typeOfMime = (mime) => Object.values(FILE_TYPES).find((t) => t.mime === mi
  * Validates an upload request: { fileName, contentType?, size } against an allowed list of type
  * keys and a size limit. Returns { fileName, type, size } or throws 400 with field errors.
  */
+/** A size limit as people read it: whole MB from 1 MB up, KB below (256 KB, not "0 MB"). */
+export const sizeText = (bytes) => (bytes >= 1024 * 1024 ? `${Math.floor(bytes / (1024 * 1024))} MB` : `${Math.floor(bytes / 1024)} KB`);
+
 export function readFileDescriptor(body, { allowed, maxBytes }) {
   const errors = {};
   const fileName = safeFileName(body.fileName);
@@ -101,7 +104,7 @@ export function readFileDescriptor(body, { allowed, maxBytes }) {
   if (body.contentType !== undefined && typeof body.contentType !== 'string') errors.contentType = 'The file type is not valid.';
   else if (type && !errors.fileName && !VAGUE_MIME.has(mime) && typeOfMime(mime)?.ext !== type.ext) errors.contentType = `The file type does not match its name (.${type.ext}).`;
   if (!Number.isInteger(body.size) || body.size < 1) errors.size = 'The file is empty.';
-  else if (body.size > maxBytes) errors.size = `At most ${Math.floor(maxBytes / (1024 * 1024))} MB.`;
+  else if (body.size > maxBytes) errors.size = `At most ${sizeText(maxBytes)}.`;
   if (Object.keys(errors).length) throw badRequest('Check the highlighted fields.', errors);
   return { fileName, type, size: body.size };
 }

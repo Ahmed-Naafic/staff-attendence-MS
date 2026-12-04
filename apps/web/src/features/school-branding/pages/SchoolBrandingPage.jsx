@@ -28,7 +28,7 @@ const SLOT_HINTS = {
   logoLight: 'PNG, JPEG or WebP, at least 64 pixels on each side, at most 1 MB. Its colours are suggested from it; a JPEG copy is made for documents.',
   logoDark: 'Optional: shown in dark mode (else the light logo is used).',
   favicon: 'Square PNG, 32–512 pixels, at most 256 KB.',
-  appIcon: 'PNG, exactly 1024 × 1024 pixels. Kept for a future school app: the shared EduTrack app keeps its own icon.',
+  appIcon: 'PNG, exactly 1024 × 1024 pixels, at most 2 MB. The icon of the installed web app for this school (the shared EduTrack mobile app keeps its own icon).',
 };
 const label = (key) => t(key.replace(/[A-Z]/g, (c) => ` ${c.toLowerCase()}`).replace(/^./, (c) => c.toUpperCase()));
 const dateTime = (iso) => (iso ? new Date(iso).toLocaleString() : '—');
@@ -120,9 +120,14 @@ export default function SchoolBrandingPage() {
       setLogos((l) => ({ ...l, [slot]: asset.url ?? local ?? (typeof URL !== 'undefined' ? URL.createObjectURL(file) : null) }));
       setDraft((d) => ({ ...d, assets: { ...d.assets, ...updates } }));
       setDirty(true);
+      setFieldErrors((f) => Object.fromEntries(Object.entries(f).filter(([k]) => k !== `assets.${slot}`)));
       setNotice({ variant: 'success', text: t('{what} uploaded. Save the draft to keep it.', { what: t(SLOT_LABELS[slot]) }) });
     } catch (e) {
-      setNotice({ variant: 'error', text: e.message });
+      // The server names what is wrong with the file (type, size, pixels): show that, not only the summary.
+      const reasons = e.details && typeof e.details === 'object' ? Object.values(e.details).filter((v) => typeof v === 'string') : [];
+      const text = reasons.length ? `${t(SLOT_LABELS[slot])}: ${reasons.join(' ')}` : e.message;
+      setNotice({ variant: 'error', text });
+      if (reasons.length) setFieldErrors((f) => ({ ...f, [`assets.${slot}`]: reasons.join(' ') }));
     } finally {
       setBusy('');
     }
