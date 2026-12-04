@@ -9,6 +9,7 @@ import { operatingState } from '../branches/branches.service.js';
 import { resolveYear } from '../classes/classes.service.js';
 import { sectionDisplayName } from '../classes/classInput.js';
 import { studentNameKey } from './studentInput.js';
+import { classmatesNamed } from './studentDuplicates.js';
 import { formerNumberMatch, lockStudentNumbers, nextStudentNumber } from './studentNumber.js';
 
 /*
@@ -291,9 +292,11 @@ export async function updateStudent(scope, id, values, user, req) {
  * Enrolls a student in a section (its academic year, class and branch follow from the section). One
  * enrollment per student and year (409 ALREADY_ENROLLED; the database enforces it too). A graduated
  * student cannot be enrolled; a transferred-out student can (re-admission). The Manager of the branch,
- * or the School Owner (in a section of the student's own branch).
+ * or the School Owner (in a section of the student's own branch). A student with the same full name
+ * already actively enrolled in the class that year is reported (409 POSSIBLE_DUPLICATE, with their
+ * Student IDs) unless `confirmDuplicate`: usually the same child registered twice.
  */
-export async function enrollStudent(scope, studentId, { sectionId }, user, req) {
+export async function enrollStudent(scope, studentId, { sectionId, confirmDuplicate = false }, user, req) {
   const prisma = getPrisma();
   try {
     const enrollment = await transaction(async (tx) => {
@@ -304,6 +307,16 @@ export async function enrollStudent(scope, studentId, { sectionId }, user, req) 
       const section = await findPlaceableSection(tx, scope, student.branchId, sectionId);
       const existing = await tx.enrollment.findUnique({ where: { studentId_academicYearId: { studentId: student.id, academicYearId: section.academicYearId } } });
       if (existing) throw ALREADY_ENROLLED(section.academicYear);
+      if (!confirmDuplicate) {
+        const twins = (await classmatesNamed(tx, { academicYearId: section.academicYearId, classId: section.classId, nameKeys: [student.nameKey], exceptStudentId: student.id })).get(student.nameKey);
+        if (twins?.length) {
+          throw conflict(
+            'POSSIBLE_DUPLICATE',
+            `A student named ${fullName(student)} is already in ${section.class.name} (${twins.join(', ')}). If this is the same child registered twice, delete this registration instead; otherwise confirm to enroll anyway.`,
+            { studentNumbers: twins },
+          );
+        }
+      }
       const created = await tx.enrollment.create({
         data: { schoolId: scope.school.id, branchId: student.branchId, studentId: student.id, academicYearId: section.academicYearId, sectionId: section.id, entry: 'NEW' },
         include: enrollmentInclude,

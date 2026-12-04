@@ -27,3 +27,19 @@ This is not a push subscription.	Kani ma aha isdiiwaangelin ogeysiis.	هذا ل�
 Notifications on this device are not available yet.	Ogeysiisyada qalabkan weli lama heli karo.	الإشعارات على هذا الجهاز غير متاحة بعد.
 PNG, exactly 1024 × 1024 pixels, at most 2 MB. The icon of the installed web app for this school (the shared EduTrack mobile app keeps its own icon).	PNG, sax ahaan 1024 × 1024 pixel, ugu badnaan 2 MB. Astaanta app-ka webka ee la rakibay ee dugsigan (app-ka mobile-ka ee EduTrack ee la wadaago wuxuu hayaa astaantiisa).	PNG، بحجم 1024 × 1024 بكسل تمامًا، وبحد أقصى 2 ميغابايت. أيقونة تطبيق الويب المثبت لهذه المدرسة (يحتفظ تطبيق EduTrack للهاتف المشترك بأيقونته الخاصة).
 Not your school? Use the {name} sign-in	Dugsigaagu ma aha? Isticmaal gelitaanka {name}	ليست مدرستك؟ استخدم تسجيل الدخول في {name}
+Choose your school	Dooro dugsigaaga	اختر مدرستك
+You work in more than one school. Choose the school to sign in to.	Waxaad ka shaqeysaa in ka badan hal dugsi. Dooro dugsiga aad gelayso.	أنت تعمل في أكثر من مدرسة. اختر المدرسة التي تريد تسجيل الدخول إليها.
+A staff account with this phone number already exists in this school.	Akoon shaqaale oo leh lambarkan taleefanka ayaa horay uga jiray dugsigan.	يوجد بالفعل حساب موظف بهذا الرقم في هذه المدرسة.
+A staff account with this phone number already exists in this school (it is how staff sign in).	Akoon shaqaale oo leh lambarkan taleefanka ayaa horay uga jiray dugsigan (waa sida shaqaaluhu u galaan).	يوجد بالفعل حساب موظف بهذا الرقم في هذه المدرسة (به يسجّل الموظفون الدخول).
+Possibly the same student as {ids} (same name and date of birth, or same name in this class)	Waxaa laga yaabaa inuu yahay ardayga {ids} (magac iyo taariikh dhalasho isku mid ah, ama magac isku mid ah fasalkan)	قد يكون الطالب نفسه {ids} (الاسم وتاريخ الميلاد نفسهما، أو الاسم نفسه في هذا الصف)
+A student named {v1} is already in {v2} ({v3}). If this is the same child registered twice, delete this registration instead; otherwise confirm to enroll anyway.	Arday la yiraahdo {v1} ayaa horay ugu jira {v2} ({v3}). Haddii uu yahay isla ilmihii oo laba jeer la diiwaangeliyay, tirtir diiwaangelintan; haddii kale xaqiiji si aad u diiwaangeliso.	يوجد طالب باسم {v1} في {v2} بالفعل ({v3}). إذا كان الطفل نفسه مسجلاً مرتين فاحذف هذا التسجيل؛ وإلا فأكّد للتسجيل على أي حال.
+Enroll anyway	Diiwaangeli si kastaba	سجّل على أي حال
+Possible duplicates	Laba-nuqul suurtagal ah	تكرارات محتملة
+Students with the same name in the same class, {year}.	Ardayda magac isku mid ah ku leh fasal isku mid ah, {year}.	طلاب بالاسم نفسه في الصف نفسه، {year}.
+Could not load the list.	Liiska lama soo shubi karin.	تعذّر تحميل القائمة.
+No two students with the same name are in the same class.	Ma jiraan laba arday oo magac isku mid ah ku leh fasal isku mid ah.	لا يوجد طالبان بالاسم نفسه في الصف نفسه.
+Two real students can share a name. If a child was registered twice, open the extra registration (usually the newer one, without attendance, marks or payments) and use Delete Registration.	Laba arday oo dhab ah ayaa magac wadaagi kara. Haddii ilmo laba jeer la diiwaangeliyay, fur diiwaangelinta dheeraadka ah (badanaa ta cusub, aan lahayn xaadirin, dhibcood ama lacag-bixin) oo isticmaal Tirtir Diiwaangelinta.	قد يشترك طالبان حقيقيان في الاسم. إذا سُجّل طفل مرتين فافتح التسجيل الزائد (عادةً الأحدث، بلا حضور أو درجات أو مدفوعات) واستخدم حذف التسجيل.
+{count} in {className}	{count} gudaha {className}	{count} في {className}
+Born {date}	Dhashay {date}	تاريخ الميلاد {date}
+Guardian {phone}	Waalidka {phone}	وليّ الأمر {phone}
+Registered {date}	La diiwaangeliyay {date}	سُجّل {date}

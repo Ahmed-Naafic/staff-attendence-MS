@@ -1,13 +1,14 @@
 import { Router } from 'express';
 import { badRequest, conflict, forbidden, HttpError, unauthorized } from '../../common/httpError.js';
-import { jsonBody, requiredString } from '../../common/validate.js';
+import { isUuid, jsonBody, requiredString } from '../../common/validate.js';
 import { getPrisma } from '../../config/prisma.js';
 import { requireAuth } from '../../middleware/requireAuth.js';
 import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { clientIp, recordAuditEvent } from '../audit-logs/auditService.js';
 import { readDeviceInfo, registerForSignIn } from '../devices/devices.service.js';
 import { brandingOfSchool } from '../school-branding/branding.service.js';
-import { centralOrigin, homeOriginOf } from '../school-branding/domains.service.js';
+import { centralOrigin, homeOriginOf, resolveHost } from '../school-branding/domains.service.js';
+import { requestHost } from '../school-branding/pwaManifest.js';
 import { schoolIdOf } from './accountSchool.js';
 import { sessionLifetime } from './authPolicy.js';
 import { createHandoff, useHandoff } from './handoff.service.js';
@@ -69,17 +70,50 @@ function readIdentifier(identifier) {
   return { key: identifier, kind: 'none' };
 }
 
-async function findAccount({ key, kind }) {
-  if (kind === 'email') return getPrisma().user.findUnique({ where: { email: key } });
-  if (kind === 'phone') return getPrisma().user.findFirst({ where: { role: 'STAFF', phoneKey: key } });
-  return null;
+// A teacher may work in several schools, each with its own staff account and the same phone.
+const MAX_PHONE_ACCOUNTS = 5;
+
+async function findAccounts({ key, kind }) {
+  if (kind === 'email') {
+    const user = await getPrisma().user.findUnique({ where: { email: key } });
+    return user ? [user] : [];
+  }
+  if (kind === 'phone') return getPrisma().user.findMany({ where: { role: 'STAFF', phoneKey: key }, orderBy: { createdAt: 'asc' }, take: MAX_PHONE_ACCOUNTS });
+  return [];
 }
 
-/** POST /api/auth/login { identifier (email or staff phone) | email, password } → { user } and a session cookie. */
+/**
+ * The account a sign-in is for → { user, passwordOk }. `user` is also what a failure is recorded
+ * against (null when unknown). A staff phone used in several schools: the accounts whose password
+ * matches; more than one active → the school chosen (`schoolId`, only among those accounts), else the
+ * school of the address signed in at, else 409 CHOOSE_SCHOOL with those schools' names. The schools are
+ * shown only after a correct password, so the answer reveals nothing to someone without it.
+ */
+async function pickAccount(candidates, password, { schoolChoice, req }) {
+  const matched = [];
+  for (const account of candidates) if (account.passwordHash && (await verifyPassword(password, account.passwordHash))) matched.push(account);
+  if (!candidates.length) await verifyAgainstDummy(password);
+  if (!matched.length) return { user: candidates.length === 1 ? candidates[0] : null, passwordOk: false };
+  const active = matched.filter((account) => account.status === 'ACTIVE');
+  if (active.length <= 1) return { user: active[0] ?? matched[0], passwordOk: true };
+  const withSchool = await Promise.all(active.map(async (account) => ({ account, schoolId: await schoolIdOf(account) })));
+  const inSchool = (schoolId) => withSchool.filter((entry) => entry.schoolId === schoolId);
+  if (schoolChoice && inSchool(schoolChoice).length === 1) return { user: inSchool(schoolChoice)[0].account, passwordOk: true };
+  const host = schoolChoice ? null : await resolveHost(requestHost(req)).catch(() => null);
+  if (host && inSchool(host.schoolId).length === 1) return { user: inSchool(host.schoolId)[0].account, passwordOk: true };
+  const schools = await getPrisma().school.findMany({ where: { id: { in: withSchool.map((entry) => entry.schoolId).filter(Boolean) } }, select: { id: true, name: true }, orderBy: { name: 'asc' } });
+  throw new HttpError(409, 'CHOOSE_SCHOOL', 'You work in more than one school. Choose the school to sign in to.', { schools });
+}
+
+/**
+ * POST /api/auth/login { identifier (email or staff phone) | email, password, schoolId? } → { user } and a
+ * session cookie. A staff phone of several schools → 409 CHOOSE_SCHOOL { schools }; send `schoolId` again.
+ */
 authRouter.post('/login', async (req, res) => {
   const body = jsonBody(req);
   const identifier = requiredString(body, body.identifier === undefined ? 'email' : 'identifier', { max: 254 });
   if (body.client !== undefined && body.client !== 'mobile') throw badRequest('"client" must be "mobile" when given.');
+  if (body.schoolId !== undefined && !isUuid(body.schoolId)) throw badRequest('"schoolId" must be a school id when given.');
   const mobile = body.client === 'mobile';
   const app = mobile ? MOBILE_APP : WEB_APP;
   const password = typeof body.password === 'string' && body.password.length <= 1024 ? body.password : '';
@@ -90,8 +124,7 @@ authRouter.post('/login', async (req, res) => {
   const email = signInId.key;
   assertNotLimited(email, ip);
 
-  const user = await findAccount(signInId);
-  const passwordOk = user?.passwordHash ? await verifyPassword(password, user.passwordHash) : await verifyAgainstDummy(password);
+  const { user, passwordOk } = await pickAccount(await findAccounts(signInId), password, { schoolChoice: body.schoolId ?? null, req });
 
   if (!user || !passwordOk || user.status !== 'ACTIVE') {
     recordFailure(email, ip);

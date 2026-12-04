@@ -153,15 +153,19 @@ export function readStudentUpdate(body, { today }) {
   return values;
 }
 
-/** Enrollment: { sectionId } — the academic year, class and branch are the section's. */
+/**
+ * Enrollment: { sectionId, confirmDuplicate? } — the academic year, class and branch are the section's.
+ * `confirmDuplicate: true` enrolls even when a student with the same full name is already in the class.
+ */
 export function readEnrollment(body) {
-  refuseUnknown(body, ['sectionId'], {
+  refuseUnknown(body, ['sectionId', 'confirmDuplicate'], {
     academicYearId: 'The academic year is the section’s; choose a section of that year.',
     classId: 'The class is the section’s; choose a section of that class.',
     branchId: 'The branch is the section’s.',
   });
   if (!isUuid(body.sectionId)) throw badRequest('Choose a section.', { sectionId: 'Choose a section.' });
-  return { sectionId: body.sectionId };
+  if (body.confirmDuplicate !== undefined && typeof body.confirmDuplicate !== 'boolean') throw badRequest('"confirmDuplicate" must be true or false.');
+  return { sectionId: body.sectionId, confirmDuplicate: body.confirmDuplicate === true };
 }
 
 /** Enrollment change: { sectionId?, result? ('PASSED' | 'FAILED' | null) }. */

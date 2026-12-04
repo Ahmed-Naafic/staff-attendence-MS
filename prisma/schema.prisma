@@ -115,7 +115,8 @@ model User {
   /// STAFF only: job title (the staff record's "Role"; not a system role).
   jobTitle           String?
   /// STAFF only (required for them): the phone's digits with a leading + kept; the staff sign-in
-  /// identifier, unique among STAFF (partial unique index in the migration).
+  /// identifier, unique among the STAFF of one school (a trigger in the migration
+  /// 20261206090000_staff_phone_per_school): a teacher may have a staff account in two schools.
   phoneKey           String?
   /// STAFF only: the School Owner gave this staff member Fee Management access (the Accountant web
   /// workspace of their branch). Checked on every request; a database check keeps it false for other roles.

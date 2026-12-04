@@ -4,6 +4,7 @@ import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { recordAuditEvent, recordAuditEvents } from '../audit-logs/auditService.js';
 import { sectionDisplayName } from '../classes/classInput.js';
 import { readProfileRow, studentNameKey } from './studentInput.js';
+import { classmatesNamed } from './studentDuplicates.js';
 import { lockStudentNumbers, reserveStudentNumbers } from './studentNumber.js';
 import { actorOf, findPlaceableSection, fullName, lockBranchForStudents, studentTarget, TX } from './students.service.js';
 
@@ -20,9 +21,10 @@ const day = (date) => date.toISOString().slice(0, 10);
 
 /**
  * Every row checked: its values or problems, and possible duplicates (Student IDs of the school's
- * students with the same name and date of birth, and earlier rows that are the same student).
+ * students with the same name and date of birth, and — enrolling in a section — of students with the
+ * same name already in that class; and earlier rows that are the same student).
  */
-async function checkRows(client, scope, rows, today) {
+async function checkRows(client, scope, rows, today, section = null) {
   const checked = rows.map((row, i) => {
     const { values, errors } = readProfileRow(row, today);
     return { row: i + 1, values, errors: Object.keys(errors).length ? errors : null, key: errors.firstName || errors.lastName ? null : studentNameKey(values) };
@@ -31,10 +33,12 @@ async function checkRows(client, scope, rows, today) {
   const twins = keyed.length
     ? await client.student.findMany({ where: { schoolId: scope.school.id, OR: keyed.map((c) => ({ nameKey: c.key, dateOfBirth: c.values.dateOfBirth })) }, select: { nameKey: true, dateOfBirth: true, studentNumber: true } })
     : [];
+  const classmates = section ? await classmatesNamed(client, { academicYearId: section.academicYearId, classId: section.classId, nameKeys: keyed.map((c) => c.key) }) : new Map();
   const seen = new Map();
   for (const c of keyed) {
     const id = `${c.key}|${day(c.values.dateOfBirth)}`;
-    c.duplicates = twins.filter((t) => t.nameKey === c.key && day(t.dateOfBirth) === day(c.values.dateOfBirth)).map((t) => t.studentNumber);
+    const sameBirth = twins.filter((t) => t.nameKey === c.key && day(t.dateOfBirth) === day(c.values.dateOfBirth)).map((t) => t.studentNumber);
+    c.duplicates = [...new Set([...sameBirth, ...(classmates.get(c.key) ?? [])])];
     c.sameAs = seen.get(id) ?? null;
     if (!seen.has(id)) seen.set(id, c.row);
   }
@@ -56,7 +60,7 @@ async function placeOf(client, scope, { branchId, sectionId }) {
 export async function previewBulkRegistration(scope, input, { today }) {
   const prisma = getPrisma();
   const { branch, section } = await placeOf(prisma, scope, input);
-  const rows = await checkRows(prisma, scope, input.rows, today);
+  const rows = await checkRows(prisma, scope, input.rows, today, section);
   return {
     branch,
     section: section ? { id: section.id, displayName: sectionDisplayName(section.class.name, section.name), academicYear: section.academicYear.name } : null,
@@ -76,7 +80,7 @@ export async function registerStudentsInBulk(scope, input, user, req, { today })
     // The same locks as one registration, in the same order (numbers, then the branch).
     await lockStudentNumbers(tx, scope.school.id);
     await lockBranchForStudents(tx, scope, branch.id);
-    const rows = await checkRows(tx, scope, input.rows, today);
+    const rows = await checkRows(tx, scope, input.rows, today, section);
     const invalid = rows.filter((r) => r.errors);
     if (invalid.length) throw badRequest(`${invalid.length} row${invalid.length === 1 ? ' has' : 's have'} problems. Correct them and try again.`, { rows: invalid.map(publicRow) });
     const unconfirmed = rows.filter((r) => isDuplicate(r) && !input.confirm.has(r.row));

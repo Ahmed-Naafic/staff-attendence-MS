@@ -91,6 +91,7 @@ import {
 } from '../features/classes/classes.service.js';
 import { readBranchTransfer, readBulkRegistration, readEnrollment, readEnrollmentUpdate, readPromotionChanges, readPromotionConfirm, readPromotionStart, readStudentListQuery, readStudentRegistration, readStudentUpdate, readTransferOut } from '../features/students/studentInput.js';
 import { previewBulkRegistration, registerStudentsInBulk } from '../features/students/studentBulk.service.js';
+import { duplicatesQuery, listPossibleDuplicates } from '../features/students/studentDuplicates.js';
 import { deleteStudent, enrollStudent, getStudent, listStudents, registerStudent, transferOutStudent, transferStudentBranch, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
 import { afterBulkEnrollment, afterEnrollment, afterTransferOutUndone, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
 import { confirmPromotion, getPromotion, listPromotions, processPromotion, refreshPromotion, retryPromotion, startPromotion, updatePromotionItems } from '../features/students/promotions.service.js';
@@ -362,6 +363,10 @@ const studentScope = (req) => ({ school: req.school, branch: null });
 
 ownerRouter.get('/students', async (req, res) => {
   res.json(await listStudents(studentScope(req), readStudentListQuery(req.query, { role: 'OWNER' })));
+});
+// Possible duplicates: the same full name actively enrolled in the same class (the school or a branch, a year).
+ownerRouter.get('/students/duplicates', async (req, res) => {
+  res.json(await listPossibleDuplicates(studentScope(req), duplicatesQuery(req.query, true)));
 });
 ownerRouter.get('/students/:id', async (req, res) => {
   res.json({ student: await getStudent(studentScope(req), req.params.id) });

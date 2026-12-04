@@ -67,13 +67,14 @@ const auditTarget = (s) => ({ type: 'staff', id: s.id, name: `${s.name} (${s.sta
 const isUniqueViolation = (error) => error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
 const EMAIL_TAKEN = () => conflict('EMAIL_TAKEN', 'An account with this email already exists.', { email: 'An account with this email already exists.' });
 const PHONE_TAKEN = () =>
-  conflict('PHONE_TAKEN', 'A staff account with this phone number already exists.', { phone: 'A staff account with this phone number already exists (it is how staff sign in).' });
+  conflict('PHONE_TAKEN', 'A staff account with this phone number already exists in this school.', { phone: 'A staff account with this phone number already exists in this school (it is how staff sign in).' });
 const LABELS = { name: 'Full name', phone: 'Phone', jobTitle: 'Job title', email: 'Email' };
 const fromDbDate = (value) => value.toISOString().slice(0, 10);
 const asDbDate = (date) => new Date(`${date}T00:00:00Z`);
 
 function uniqueViolation(error) {
-  const target = JSON.stringify(error.meta ?? {});
+  const target = `${JSON.stringify(error.meta ?? {})} ${error.message}`;
+  // User_staff_phoneKey_school: the database's one-phone-per-school check (a trigger).
   if (target.includes('phoneKey')) return PHONE_TAKEN();
   if (target.includes('email')) return EMAIL_TAKEN();
   return error;
@@ -256,13 +257,17 @@ async function lockStaff(tx, branch, id) {
   return findOrFail(tx, branch, id);
 }
 
-async function assertContactsFree(tx, { email, phone }, exceptId) {
+/**
+ * The email is unique on the platform; a staff phone only within the school (a teacher may work in two
+ * schools, each with its own staff account; sign-in then asks which school).
+ */
+async function assertContactsFree(tx, schoolId, { email, phone }, exceptId) {
   if (email) {
     const existing = await tx.user.findUnique({ where: { email }, select: { id: true } });
     if (existing && existing.id !== exceptId) throw EMAIL_TAKEN();
   }
   if (phone) {
-    const existing = await tx.user.findFirst({ where: { role: 'STAFF', phoneKey: phoneKey(phone) }, select: { id: true } });
+    const existing = await tx.user.findFirst({ where: { role: 'STAFF', phoneKey: phoneKey(phone), branch: { schoolId } }, select: { id: true } });
     if (existing && existing.id !== exceptId) throw PHONE_TAKEN();
   }
 }
@@ -276,7 +281,7 @@ export async function createStaff(branch, { password, ...details }, user, req) {
   try {
     const id = await getPrisma().$transaction(async (tx) => {
       await lockOperatingBranch(tx, branch);
-      await assertContactsFree(tx, details);
+      await assertContactsFree(tx, branch.school.id, details);
       const [row] = await tx.$queryRaw`UPDATE "Branch" SET "staffSequence" = "staffSequence" + 1 WHERE "id" = ${branch.id} RETURNING "staffSequence", "code"`;
       const staffId = `${row.code}-ST${String(Number(row.staffSequence)).padStart(3, '0')}`;
       const created = await tx.user.create({
@@ -315,7 +320,7 @@ export async function updateStaff(branch, id, values, user, req) {
       const current = await lockStaff(tx, branch, id);
       const changed = Object.keys(values).filter((field) => (current[field] ?? null) !== values[field]);
       if (!changed.length) return;
-      await assertContactsFree(tx, { email: changed.includes('email') ? values.email : null, phone: changed.includes('phone') ? values.phone : null }, current.id);
+      await assertContactsFree(tx, branch.school.id, { email: changed.includes('email') ? values.email : null, phone: changed.includes('phone') ? values.phone : null }, current.id);
       const data = Object.fromEntries(changed.map((f) => [f, values[f]]));
       if (data.phone) data.phoneKey = phoneKey(data.phone);
       const updated = await tx.user.update({ where: { id: current.id }, data, select: { id: true, name: true, staffId: true } });

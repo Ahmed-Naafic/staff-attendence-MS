@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
-import { Plus, SearchX, Users } from 'lucide-react';
+import { CopyCheck, Plus, SearchX, Users } from 'lucide-react';
 import { PageContainer, PageHeader } from '../../../components/layout';
 import {
   Alert,
@@ -28,7 +28,8 @@ import { loadAcademicYears } from '../../academic-years';
 import { useSession } from '../../auth';
 import { StudentFormModal } from '../components/StudentModals.jsx';
 import { BulkRegisterModal } from '../components/BulkRegisterModal.jsx';
-import { loadStudents } from '../data/studentsApi.js';
+import { DuplicatesModal } from '../components/DuplicatesModal.jsx';
+import { loadPossibleDuplicates, loadStudents } from '../data/studentsApi.js';
 import { STUDENT_STATUS } from '../utils/studentRules.js';
 
 import { t } from '../../../i18n/index.js';
@@ -78,6 +79,10 @@ export default function StudentsPage() {
     pageSize: PAGE_SIZE,
   };
   const students = useApiData(() => loadStudents(role, filters), JSON.stringify(filters), { delayMs: 200 });
+  // The same name twice in a class (usually a child registered twice): counted on the button, listed in a dialog.
+  const [showDuplicates, setShowDuplicates] = useState(false);
+  const duplicates = useApiData(() => loadPossibleDuplicates(role, { academicYear: filters.academicYear, branch: filters.branch }), `duplicates|${role}|${filters.academicYear}|${filters.branch}`);
+  const duplicateCount = duplicates.data?.groups?.length ?? 0;
   const year = students.data?.academicYear;
   const sections = useApiData(
     () => (year ? apiRequest(`/${owner ? 'owner' : 'manager'}/sections`, { query: { academicYear: year.id, branch: owner ? filters.branch || undefined : undefined } }) : Promise.resolve(null)),
@@ -94,9 +99,19 @@ export default function StudentsPage() {
         title={t('Students')}
         description={owner ? t('Students of every branch of your school. Each student is registered once; enrollment is per academic year.') : t('Students of your branch. Register a student once, then enroll them in a section for each academic year.')}
         secondaryActions={
-          <Button variant="outline" leftIcon={Users} onClick={() => setRegistering('bulk')}>
-            {t('Register in bulk')}
-          </Button>
+          <>
+            <Button variant="outline" leftIcon={CopyCheck} onClick={() => setShowDuplicates(true)}>
+              {t('Possible duplicates')}
+              {duplicateCount > 0 && (
+                <Badge variant="warning" className="ms-2">
+                  {duplicateCount}
+                </Badge>
+              )}
+            </Button>
+            <Button variant="outline" leftIcon={Users} onClick={() => setRegistering('bulk')}>
+              {t('Register in bulk')}
+            </Button>
+          </>
         }
         primaryAction={
           <Button leftIcon={Plus} onClick={() => setRegistering(true)}>
@@ -232,6 +247,7 @@ export default function StudentsPage() {
           navigate(`/students/${student.id}`);
         }}
       />
+      <DuplicatesModal owner={owner} duplicates={duplicates} open={showDuplicates} onClose={() => setShowDuplicates(false)} />
       <BulkRegisterModal
         role={role}
         branches={branches.data}
