@@ -163,13 +163,13 @@ export default function StudentProfilePage() {
                 <TableHeaderCell>{t('Result')}</TableHeaderCell>
                 <TableHeaderCell>{t('Status')}</TableHeaderCell>
                 <TableHeaderCell>{t('Year-end decision')}</TableHeaderCell>
-                {manager && <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>}
+                <TableHeaderCell align="right">{t('Actions')}</TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {student.enrollments.length === 0 && (
                 <TableEmpty
-                  columns={manager ? 8 : 7}
+                  columns={8}
                   icon={History}
                   title={t('Not enrolled yet')}
                   description={canEnroll ? t('Enroll the student in a section of a planned or current academic year.') : t('The branch’s Manager enrolls students.')}
@@ -188,15 +188,13 @@ export default function StudentProfilePage() {
                   <TableCell className="whitespace-nowrap text-fg-secondary">
                     {e.decision ? `${DECISION[e.decision.decision.toUpperCase()]?.label ?? e.decision.decision}${e.decision.status === 'excluded' ? ' (excluded)' : ` → ${e.decision.toYear}`}` : '—'}
                   </TableCell>
-                  {manager && (
-                    <TableCell align="right">
-                      {e.status === 'active' && (
-                        <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'enrollment', enrollment: e })}>
-                         {t('Update')}
-                        </Button>
-                      )}
-                    </TableCell>
-                  )}
+                  <TableCell align="right">
+                    {e.status === 'active' && (
+                      <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'enrollment', enrollment: e })}>
+                        {t('Update')}
+                      </Button>
+                    )}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -218,11 +216,11 @@ export default function StudentProfilePage() {
         onClose={() => setDialog(null)}
         onDone={() => navigate('/students', { state: { notice: t('The registration of {name} was deleted.', { name: student.fullName }) } })}
       />
+      <EnrollmentModal role={role} enrollment={dialog?.enrollment} open={dialog?.type === 'enrollment'} onClose={() => setDialog(null)} onDone={done(() => 'The enrollment was updated.')} />
       <StudentFormModal role={role} mode="edit" student={student} open={dialog?.type === 'edit'} onClose={() => setDialog(null)} onSaved={done((s) => `${s.fullName} was saved.`)} />
       {manager && (
         <>
           <EnrollModal student={student} open={dialog?.type === 'enroll'} onClose={() => setDialog(null)} onDone={done((e) => `Enrolled in ${e.section.displayName} for ${e.academicYear.name}.`)} />
-          <EnrollmentModal enrollment={dialog?.enrollment} open={dialog?.type === 'enrollment'} onClose={() => setDialog(null)} onDone={done(() => 'The enrollment was updated.')} />
           <TransferOutModal student={student} open={dialog?.type === 'transfer'} onClose={() => setDialog(null)} onDone={done((s) => `${s.fullName} was transferred out.`)} />
         </>
       )}

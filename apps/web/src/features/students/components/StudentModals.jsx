@@ -255,14 +255,17 @@ export function EnrollModal({ student, open, onClose, onDone }) {
   );
 }
 
-/** Change an active enrollment: its section (same academic year) and its year-end result. */
-export function EnrollmentModal({ enrollment, open, onClose, onDone }) {
+/** Change an active enrollment: its section (same academic year and branch) and its year-end result. */
+export function EnrollmentModal({ role, enrollment, open, onClose, onDone }) {
   const formId = useId();
   const save = useSave(open);
   const [sectionId, setSectionId] = useState('');
   const [result, setResult] = useState('');
   const sections = useApiData(
-    () => (open && enrollment ? apiRequest('/manager/sections', { query: { academicYear: enrollment.academicYear.id, status: 'active' } }) : Promise.resolve(null)),
+    () =>
+      open && enrollment
+        ? apiRequest(role === 'OWNER' ? '/owner/sections' : '/manager/sections', { query: { academicYear: enrollment.academicYear.id, status: 'active', branch: role === 'OWNER' ? enrollment.branch.id : undefined } })
+        : Promise.resolve(null),
     `enrollment-sections|${open}|${enrollment?.id}`,
   );
   useEffect(() => {
@@ -278,7 +281,7 @@ export function EnrollmentModal({ enrollment, open, onClose, onDone }) {
     if (sectionId !== enrollment.section.id) body.sectionId = sectionId;
     if ((result || null) !== (enrollment.result ?? null)) body.result = result ? result.toUpperCase() : null;
     if (!Object.keys(body).length) return onDone(enrollment);
-    return save.run(async () => onDone(await updateEnrollment(enrollment.id, body)), 'enrollment');
+    return save.run(async () => onDone(await updateEnrollment(role, enrollment.id, body)), 'enrollment');
   };
   const options = (sections.data?.items ?? []).map((s) => ({ value: s.id, label: s.displayName }));
   if (enrollment && !options.some((o) => o.value === enrollment.section.id)) options.unshift({ value: enrollment.section.id, label: enrollment.section.displayName });

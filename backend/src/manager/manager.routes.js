@@ -270,7 +270,7 @@ managerRouter.post('/students/:id/delete', async (req, res) => {
 managerRouter.patch('/enrollments/:id', async (req, res) => {
   const enrollment = await updateEnrollment(classScope(req), req.params.id, readEnrollmentUpdate(jsonBody(req)), req.user, req);
   // A new section may change which examinations the student sits (and so their examination fees).
-  await syncStudentExamFees(req.branch.school.id, enrollment.studentId ?? null).catch(() => {});
+  await syncStudentExamFees(req.branch.school.id, enrollment.studentId).catch(() => {});
   res.json({ enrollment });
 });
 

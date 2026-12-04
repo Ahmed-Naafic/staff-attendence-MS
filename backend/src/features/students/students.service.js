@@ -64,6 +64,7 @@ export const fullName = (s) => [s.firstName, s.middleName, s.lastName].filter(Bo
 /** An enrollment as the web app shows it ("Grade 7A"). */
 export const toEnrollment = (e) => ({
   id: e.id,
+  studentId: e.studentId,
   status: lower(e.status),
   entry: lower(e.entry),
   result: lower(e.result),
@@ -335,17 +336,19 @@ const RESULT_LABELS = { PASSED: 'Passed', FAILED: 'Failed' };
 /**
  * Changes an ACTIVE enrollment: its section (a correction within the same academic year and branch,
  * not in a closed year) and/or its year-end result (Passed / Failed / none), which promotion uses.
+ * The Manager of the branch, or the School Owner (any branch: the enrollment's own).
  */
 export async function updateEnrollment(scope, id, values, user, req) {
   const result = await transaction(async (tx) => {
-    await lockBranchForStudents(tx, scope, scope.branch.id);
+    const branchId = scope.branch?.id ?? (await findEnrollment(tx, scope, id)).branchId;
+    await lockBranchForStudents(tx, scope, branchId);
     const current = await findEnrollment(tx, scope, id);
     if (current.status !== 'ACTIVE') throw conflict('ENROLLMENT_ENDED', 'This enrollment has ended and is kept as it is.');
     const fields = [];
     const data = {};
     if (values.sectionId !== undefined && values.sectionId !== current.sectionId) {
       if (current.academicYear.status === 'CLOSED') throw conflict('YEAR_CLOSED', `${current.academicYear.name} is closed. Its enrollments are kept as they are.`);
-      const section = await findPlaceableSection(tx, scope, scope.branch.id, values.sectionId);
+      const section = await findPlaceableSection(tx, scope, current.branchId, values.sectionId);
       if (section.academicYearId !== current.academicYearId) {
         throw conflict('WRONG_YEAR', `Choose a section of ${current.academicYear.name}. A new academic year needs a new enrollment.`);
       }

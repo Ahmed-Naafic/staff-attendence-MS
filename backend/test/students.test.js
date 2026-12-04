@@ -273,6 +273,20 @@ describe('enrollment', () => {
     assert.deepEqual([res.body.enrollment.section.displayName, res.body.enrollment.result], ['Grade 6B', 'passed']);
   });
 
+  test('the School Owner updates an enrollment of any branch: section within its branch and year, result', async () => {
+    const { enrollment } = await enrolledStudent('6A');
+    const patch = (who, body) => as(who)(`/api/owner/enrollments/${enrollment.id}`, { method: 'PATCH', body });
+    // Another branch's section, another year's section, another school: refused.
+    assert.equal((await patch('OWNER_A', { sectionId: sections.south6A.id })).status, 404);
+    assert.equal((await patch('OWNER_A', { sectionId: sections.n6A.id })).body.code, 'WRONG_YEAR');
+    assert.equal((await patch('OWNER_B', { result: 'passed' })).status, 404);
+    const res = await patch('OWNER_A', { sectionId: sections['6B'].id, result: 'failed' });
+    assert.equal(res.status, 200);
+    assert.deepEqual([res.body.enrollment.section.displayName, res.body.enrollment.result, res.body.enrollment.studentId], ['Grade 6B', 'failed', enrollment.studentId ?? res.body.enrollment.studentId]);
+    const audit = await prisma.auditEvent.findFirst({ where: { action: 'ENROLLMENT_UPDATED', targetId: res.body.enrollment.studentId }, orderBy: { occurredAt: 'desc' } });
+    assert.equal(audit.actorRole, 'OWNER');
+  });
+
   test('directory: year, class, section and enrollment filters, with "Grade 6A" labels', async () => {
     const res = await managerA1(`/api/manager/students?academicYear=${years.current.id}&section=${sections['6A'].id}&pageSize=100`);
     assert.equal(res.status, 200);
