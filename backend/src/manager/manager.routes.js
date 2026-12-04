@@ -46,6 +46,7 @@ import {
   readTransferOut,
 } from '../features/students/studentInput.js';
 import { previewBulkRegistration, registerStudentsInBulk } from '../features/students/studentBulk.service.js';
+import { duplicatesQuery, listPossibleDuplicates } from '../features/students/studentDuplicates.js';
 import { deleteStudent, enrollStudent, getStudent, listStudents, registerStudent, transferOutStudent, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
 import {
   confirmPromotion,
@@ -237,6 +238,10 @@ const todayDay = () => new Date().toISOString().slice(0, 10);
 
 managerRouter.get('/students', async (req, res) => {
   res.json(await listStudents(classScope(req), readStudentListQuery(req.query, { role: 'MANAGER' })));
+});
+// Possible duplicates: the same full name actively enrolled in the same class (the branch, a year).
+managerRouter.get('/students/duplicates', async (req, res) => {
+  res.json(await listPossibleDuplicates(classScope(req), duplicatesQuery(req.query, false)));
 });
 managerRouter.get('/students/:id', async (req, res) => {
   res.json({ student: await getStudent(classScope(req), req.params.id) });

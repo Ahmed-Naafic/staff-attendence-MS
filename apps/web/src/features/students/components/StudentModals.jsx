@@ -198,6 +198,8 @@ export function EnrollModal({ role, student, open, onClose, onDone }) {
   const [yearId, setYearId] = useState('');
   const [sectionId, setSectionId] = useState('');
   const [problem, setProblem] = useState('');
+  // The same name already in the class: usually the same child registered twice.
+  const [duplicate, setDuplicate] = useState(null);
   const chosenYear = yearId || writable.find((y) => y.status === 'current')?.id || writable[0]?.id || '';
   const sections = useApiData(
     () =>
@@ -211,13 +213,18 @@ export function EnrollModal({ role, student, open, onClose, onDone }) {
     setYearId('');
     setSectionId('');
     setProblem('');
+    setDuplicate(null);
   }, [open]);
   const taken = new Set((student?.enrollments ?? []).map((e) => e.academicYear.id));
 
-  const submit = (event) => {
-    event.preventDefault();
+  const submit = (event, confirmDuplicate = false) => {
+    event?.preventDefault();
     if (!sectionId) return setProblem(t('Choose a section.'));
-    return save.run(async () => onDone(await enrollStudent(role, student.id, sectionId)), 'enrollment');
+    return save.run(async () => onDone(await enrollStudent(role, student.id, sectionId, confirmDuplicate)), 'enrollment', (failed) => {
+      if (failed.code !== 'POSSIBLE_DUPLICATE') return false;
+      setDuplicate(failed.message);
+      return true;
+    });
   };
 
   return (
@@ -229,8 +236,26 @@ export function EnrollModal({ role, student, open, onClose, onDone }) {
       loading={save.saving}
       loadingLabel={t('Enrolling…')}
       error={save.error}
-      footer={<Footer onClose={onClose} saving={save.saving} formId={formId} label={t('Enroll')} />}
+      footer={
+        duplicate ? (
+          <>
+            <Button variant="outline" onClick={() => setDuplicate(null)} disabled={save.saving}>
+              {t('Go back')}
+            </Button>
+            <Button variant="secondary" loading={save.saving} onClick={() => submit(null, true)}>
+              {t('Enroll anyway')}
+            </Button>
+          </>
+        ) : (
+          <Footer onClose={onClose} saving={save.saving} formId={formId} label={t('Enroll')} />
+        )
+      }
     >
+      {duplicate && (
+        <Alert variant="warning" title={t('This may be a duplicate')}>
+          {duplicate}
+        </Alert>
+      )}
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
         <Select
           label={t('Academic year')}
@@ -251,6 +276,7 @@ export function EnrollModal({ role, student, open, onClose, onDone }) {
           onChange={(event) => {
             setSectionId(event.target.value);
             setProblem('');
+            setDuplicate(null);
           }}
         />
       </form>

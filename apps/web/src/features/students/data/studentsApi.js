@@ -36,8 +36,18 @@ export const registerStudentsInBulk = (role, body) => apiRequest(`${base(role)}/
 export const undoTransferOut = async (role, studentId, reason) => (await apiRequest(`${base(role)}/students/${id(studentId)}/undo-transfer-out`, { method: 'POST', body: { reason } })).student;
 /** Delete a registration made by mistake; 409 STUDENT_HAS_RECORDS once anything is recorded for the student. */
 export const deleteStudent = (role, studentId, reason) => apiRequest(`${base(role)}/students/${id(studentId)}/delete`, { method: 'POST', body: { reason } });
-/** Enroll in a section (Manager: their branch; Owner: the student's own branch). */
-export const enrollStudent = async (role, studentId, sectionId) => (await apiRequest(`${base(role)}/students/${id(studentId)}/enrollments`, { method: 'POST', body: { sectionId } })).enrollment;
+/**
+ * Enroll in a section (Manager: their branch; Owner: the student's own branch). 409 POSSIBLE_DUPLICATE when
+ * a student with the same full name is already in the class; `confirmDuplicate` enrolls anyway.
+ */
+export const enrollStudent = async (role, studentId, sectionId, confirmDuplicate = false) =>
+  (await apiRequest(`${base(role)}/students/${id(studentId)}/enrollments`, { method: 'POST', body: { sectionId, ...(confirmDuplicate && { confirmDuplicate: true }) } })).enrollment;
+/**
+ * Possible duplicates of a year (default: current): the same full name actively enrolled in the same class.
+ * → { academicYear, groups: [{ class, name, students: [{ id, studentNumber, name, section, dateOfBirth, gender, guardianPhone, registeredAt, branch }] }] }
+ */
+export const loadPossibleDuplicates = (role, { academicYear, branch } = {}) =>
+  apiRequest(`${base(role)}/students/duplicates`, { query: { academicYear: academicYear || undefined, branch: role === 'OWNER' ? branch || undefined : undefined } });
 /** Change an active enrollment (Manager: their branch; Owner: any). values: { sectionId?, result?: 'PASSED' | 'FAILED' | null } */
 export const updateEnrollment = async (role, enrollmentId, values) => (await apiRequest(`${base(role)}/enrollments/${id(enrollmentId)}`, { method: 'PATCH', body: values })).enrollment;
 

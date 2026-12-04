@@ -142,7 +142,7 @@ export function BulkRegisterModal({ role, branches, open, onClose, onDone }) {
                       <span className="text-error-fg">{problems(r.errors)}</span>
                     ) : r.duplicates.length || r.sameAs ? (
                       <span className="flex flex-wrap items-center gap-x-3 text-warning-fg">
-                        {r.duplicates.length ? t('Same name and date of birth as {ids}', { ids: r.duplicates.join(', ') }) : t('Same as row {row}', { row: r.sameAs })}
+                        {r.duplicates.length ? t('Possibly the same student as {ids} (same name and date of birth, or same name in this class)', { ids: r.duplicates.join(', ') }) : t('Same as row {row}', { row: r.sameAs })}
                         <Checkbox label={t('Register anyway')} checked={confirm.includes(r.row)} onChange={(e) => setConfirm((c) => (e.target.checked ? [...c, r.row] : c.filter((x) => x !== r.row)))} />
                       </span>
                     ) : (

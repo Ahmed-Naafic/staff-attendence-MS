@@ -255,6 +255,45 @@ describe('enrollment', () => {
     assert.deepEqual(results.map((r) => r.status).sort(), [201, 409]);
   });
 
+  test('the same name already in the class (any date of birth): a warning to confirm, and the possible-duplicates list', async () => {
+    const name = { firstName: `Twin${tag}`, middleName: 'Ali', lastName: `Dup${tag}` };
+    const first = (await register(profile({ ...name, dateOfBirth: '2014-01-01' }))).body.student;
+    const second = (await register(profile({ ...name, dateOfBirth: '2015-02-02' }))).body.student;
+    assert.equal((await enroll(first.id, sections['6A'].id)).status, 201);
+    // Another section of the same class: still the same class.
+    const warned = await enroll(second.id, sections['6B'].id);
+    assert.equal(warned.status, 409);
+    assert.equal(warned.body.code, 'POSSIBLE_DUPLICATE');
+    assert.deepEqual(warned.body.details.studentNumbers, [first.studentNumber]);
+    assert.equal(await prisma.enrollment.count({ where: { studentId: second.id } }), 0);
+    // Confirmed (two real students can share a name): enrolled anyway.
+    const confirmed = await managerA1(`/api/manager/students/${second.id}/enrollments`, { method: 'POST', body: { sectionId: sections['6B'].id, confirmDuplicate: true } });
+    assert.equal(confirmed.status, 201);
+    assert.equal((await managerA1(`/api/manager/students/${second.id}/enrollments`, { method: 'POST', body: { sectionId: sections['6B'].id, confirmDuplicate: 'yes' } })).status, 400);
+
+    for (const [who, path] of [[managerA1, '/api/manager'], [ownerA, '/api/owner']]) {
+      const list = await who(`${path}/students/duplicates`);
+      assert.equal(list.status, 200);
+      const group = list.body.groups.find((g) => g.name === `Twin${tag} Ali Dup${tag}`);
+      assert.ok(group, path);
+      assert.deepEqual(group.students.map((x) => x.studentNumber).sort(), [first.studentNumber, second.studentNumber].sort());
+      assert.deepEqual(group.students.map((x) => x.dateOfBirth).sort(), ['2014-01-01', '2015-02-02']);
+    }
+    // Branch A2's Manager and another school do not see them; unknown filters are refused.
+    assert.ok(!(await managerA2('/api/manager/students/duplicates')).body.groups.some((g) => g.name.includes(`Twin${tag}`)));
+    assert.ok(!(await as('OWNER_B')('/api/owner/students/duplicates')).body.groups.some((g) => g.name.includes(`Twin${tag}`)));
+    assert.equal((await ownerA('/api/owner/students/duplicates?other=1')).status, 400);
+    assert.equal((await managerA1(`/api/manager/students/duplicates?branch=${branches.A2.id}`)).status, 400, 'a Manager has no branch filter');
+
+    // Bulk registration into the class: the same name (another date of birth) is a possible duplicate.
+    const preview = await ownerA('/api/owner/students/bulk/preview', { method: 'POST', body: { branchId: branches.A1.id, sectionId: sections['6A'].id, rows: [profile({ ...name, dateOfBirth: '2016-03-03' })] } });
+    assert.deepEqual(preview.body.rows[0].duplicates.sort(), [first.studentNumber, second.studentNumber].sort());
+
+    // Deleting the extra registration clears the group.
+    assert.equal((await managerA1(`/api/manager/students/${second.id}/delete`, { method: 'POST', body: { reason: 'Registered twice by mistake' } })).status, 200);
+    assert.ok(!(await managerA1('/api/manager/students/duplicates')).body.groups.some((g) => g.name.includes(`Twin${tag}`)));
+  });
+
   test('invalid year, branch, school or section are refused', async () => {
     const student = (await register()).body.student;
     assert.equal((await enroll(student.id, sections.old6A.id)).body.code, 'YEAR_CLOSED');
