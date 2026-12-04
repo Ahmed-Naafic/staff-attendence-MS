@@ -47,7 +47,7 @@ The manifest is generated for the address it is requested on: `GET /api/pwa/mani
   (`/api/branding/assets/:id/:sha.png`). The App icon was added to the images served there (only the
   ACTIVE version's; drafts, history, the PDF logo and disabled brandings stay unavailable). Private
   storage objects are never linked.
-- A school without a published App icon gets EduTrack's icons (never another school's).
+- Icon order: the school's published App icon (the icon of its mobile app); without one, its favicon when it is a square PNG of at least 144 px (browsers install only with such an icon); otherwise EduTrack's icons (never another school's).
 - In the page, `BrandingProvider` also points `apple-touch-icon` at the school's App icon and sets
   `theme-color` to its primary colour.
 

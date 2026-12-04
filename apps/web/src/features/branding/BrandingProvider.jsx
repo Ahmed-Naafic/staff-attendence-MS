@@ -115,7 +115,7 @@ function headElement(selector, create) {
  * server; browsers may take a while to refresh an installed app's name and icon (docs/pwa.md).
  */
 function useAppHead(school) {
-  const icon = school?.assets?.appIcon || EDUTRACK_TOUCH_ICON;
+  const icon = school?.assets?.appIcon || school?.assets?.favicon || EDUTRACK_TOUCH_ICON;
   const primary = school?.colors?.primary;
   const color = HEX_COLOR.test(primary ?? '') ? primary : EDUTRACK_THEME;
   const title = (school?.identity?.shortName?.en || school?.identity?.displayName?.en || '').trim() || 'EduTrack';
