@@ -286,6 +286,18 @@ describe('enrollment', () => {
     assert.equal((await ownerA(`/api/owner/students/${student.id}`)).body.student.status, 'enrolled');
   });
 
+  test('the School Owner transfers a student out; the enrollment ends and everything is kept', async () => {
+    const { student, enrollment } = await enrolledStudent('6A');
+    const out = (who, body) => as(who)(`/api/owner/students/${student.id}/transfer-out`, { method: 'POST', body });
+    assert.equal((await out('OWNER_A', {})).status, 400);
+    assert.equal((await out('OWNER_B', { reason: 'Moved city' })).status, 404);
+    const res = await out('OWNER_A', { reason: 'Moved city' });
+    assert.equal(res.status, 200);
+    assert.equal(res.body.student.status, 'transferred_out');
+    assert.equal((await prisma.enrollment.findUnique({ where: { id: enrollment.id } })).status, 'TRANSFERRED_OUT');
+    assert.equal((await out('OWNER_A', { reason: 'Again' })).body.code, 'INVALID_STATUS');
+  });
+
   test('the School Owner updates an enrollment of any branch: section within its branch and year, result', async () => {
     const { enrollment } = await enrolledStudent('6A');
     const patch = (who, body) => as(who)(`/api/owner/enrollments/${enrollment.id}`, { method: 'PATCH', body });

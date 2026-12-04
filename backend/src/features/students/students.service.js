@@ -381,7 +381,8 @@ export async function updateEnrollment(scope, id, values, user, req) {
  */
 export async function transferOutStudent(scope, id, { reason }, user, req) {
   const result = await transaction(async (tx) => {
-    await lockBranchForStudents(tx, scope, scope.branch.id);
+    // The Manager's branch, or (School Owner) the student's own branch.
+    await lockBranchForStudents(tx, scope, scope.branch?.id ?? (await findStudent(tx, scope, id)).branchId);
     const student = await findStudent(tx, scope, id);
     if (!['ENROLLED', 'PENDING_ENROLLMENT'].includes(student.status)) {
       const name = fullName(student);

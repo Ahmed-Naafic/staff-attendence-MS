@@ -326,7 +326,7 @@ export function EnrollmentModal({ role, enrollment, open, onClose, onDone }) {
 }
 
 /** Transfer a student out (Manager): the active enrollment ends; everything is kept. */
-export function TransferOutModal({ student, open, onClose, onDone }) {
+export function TransferOutModal({ role, student, open, onClose, onDone }) {
   const formId = useId();
   const save = useSave(open);
   const [reason, setReason] = useState('');
@@ -339,7 +339,7 @@ export function TransferOutModal({ student, open, onClose, onDone }) {
   const submit = (event) => {
     event.preventDefault();
     if (reason.trim().length < 3) return setProblem(t('Give a reason (at least 3 characters).'));
-    return save.run(async () => onDone(await transferOut(student.id, reason.trim())), 'student');
+    return save.run(async () => onDone(await transferOut(role, student.id, reason.trim())), 'student');
   };
   return (
     <Modal

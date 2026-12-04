@@ -90,8 +90,8 @@ import {
   updateSection,
 } from '../features/classes/classes.service.js';
 import { readBranchTransfer, readEnrollment, readEnrollmentUpdate, readStudentListQuery, readStudentRegistration, readStudentUpdate, readTransferOut } from '../features/students/studentInput.js';
-import { deleteStudent, enrollStudent, getStudent, listStudents, registerStudent, transferStudentBranch, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
-import { afterEnrollment, afterTransferOutUndone, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
+import { deleteStudent, enrollStudent, getStudent, listStudents, registerStudent, transferOutStudent, transferStudentBranch, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
+import { afterEnrollment, afterTransferOutUndone, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
 import { getPromotion, listPromotions } from '../features/students/promotions.service.js';
 import { readAcademicYearCreation, readAcademicYearStart, readAcademicYearUpdate } from '../features/academic-years/academicYearInput.js';
 import {
@@ -356,7 +356,7 @@ ownerRouter.post('/sections/:id/reactivate', async (req, res) => {
   res.json({ section: await reactivateSection(classScope(req), req.params.id, req.user, req) });
 });
 
-// ---- Students of every branch of the school (profiles, enrollments, undoing a transfer out, deleting a registration made by mistake; promotion is the Managers') ----
+// ---- Students of every branch of the school (profiles, enrollments, transfers out and their undoing, deleting a registration made by mistake; promotion is the Managers') ----
 const studentScope = (req) => ({ school: req.school, branch: null });
 
 ownerRouter.get('/students', async (req, res) => {
@@ -392,6 +392,13 @@ ownerRouter.patch('/enrollments/:id', async (req, res) => {
   // A new section may change which examinations the student sits (and so their examination fees).
   await syncStudentExamFees(req.school.id, enrollment.studentId).catch(() => {});
   res.json({ enrollment });
+});
+// Transfer out: the student leaves the school (their active enrollment ends; everything is kept).
+ownerRouter.post('/students/:id/transfer-out', async (req, res) => {
+  const student = await transferOutStudent(studentScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req);
+  // Fee Management: no fees after an official withdrawal; the withdrawal month by the school's policy.
+  await afterWithdrawal(req.school.id, req.params.id);
+  res.json({ student });
 });
 // Undo a transfer out made by mistake: the enrollment it ended is active again, and the fees it cancelled come back.
 ownerRouter.post('/students/:id/undo-transfer-out', async (req, res) => {
