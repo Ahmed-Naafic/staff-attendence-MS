@@ -4,8 +4,9 @@ import { getPrisma } from '../../config/prisma.js';
 import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { calendarToday } from '../academic-calendar/calendar.service.js';
-import { actorOf, findScopedStudent, lockOperating, lockStudentAccount, permissions, studentScope, TX } from './feeAccess.js';
-import { familyOf, fullName, paymentInclude, refreshInvoicesOf, toPayment } from './feeAccounts.service.js';
+import { actorOf, findScopedStudent, lockOperating, lockStudentAccount, permissions, studentScope, TX, yearOf } from './feeAccess.js';
+import { describeFee, familyOf, fullName, paymentInclude, refreshInvoicesOf, toPayment } from './feeAccounts.service.js';
+import { levelOf, monthlyFees, shownMonth } from './feeLevels.js';
 import { documentIdentity, currentBranding, feeSettingsOf } from './feeSettings.js';
 import { checkAllocations, counterKey, formatMoney, formatNumber, fromDbDate, monthLabel, statusAfterPayment } from './feeRules.js';
 import { formerNumberMatch } from '../students/studentNumber.js';
@@ -376,6 +377,14 @@ export async function searchPayers(scope, { q }) {
   };
 }
 
+/** The student's monthly fee this month of the current year (describeFee), or null. */
+async function monthlyFeeNow(client, scope, settings, studentId, today) {
+  const year = await yearOf(client, scope, 'current');
+  if (!year) return null;
+  const pricing = await monthlyFees(client, { schoolId: scope.school.id, year, settings, studentIds: [studentId] });
+  return describeFee(client, await pricing.feeOf(studentId, shownMonth(year, today)));
+}
+
 /** The open fees of a student to choose from when recording a payment (oldest due first). */
 export async function payableObligations(scope, studentId) {
   const prisma = getPrisma();
@@ -387,6 +396,8 @@ export async function payableObligations(scope, studentId) {
     .map((o) => ({
       id: o.id,
       kind: o.kind.toLowerCase(),
+      // Monthly fees: the level the amount came from (class, section, family or student).
+      level: o.kind === 'MONTHLY' ? levelOf(o).toLowerCase() : null,
       title: o.title,
       period: o.billingMonth ? monthLabel(fromDbDate(o.billingMonth)) : (o.examination?.name ?? o.title),
       month: fromDbDate(o.billingMonth),
@@ -402,6 +413,7 @@ export async function payableObligations(scope, studentId) {
     student: { id: student.id, name: fullName(student), studentNumber: student.studentNumber },
     // Brothers and sisters (same parent phone), to take their fees in the same visit.
     family: await familyOf(prisma, scope, student),
+    monthlyFee: await monthlyFeeNow(prisma, scope, settings, student.id, today),
     items,
     totals: { outstanding: items.reduce((n, o) => n + o.balance, 0), overdue: items.filter((o) => o.overdue).reduce((n, o) => n + o.balance, 0), partlyPaid: items.filter((o) => o.paidAmount > 0).length },
   };

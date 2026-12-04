@@ -114,6 +114,7 @@ export async function listLevelFees(scope, { academicYear }) {
   }
 
   return {
+    currency: settings.currency,
     academicYear: { id: year.id, name: year.name, status: year.status.toLowerCase() },
     month,
     months: monthsBetween(fromDbDate(year.startDate), fromDbDate(year.endDate)).map((m) => ({ value: m.slice(0, 7), label: monthLabel(m) })),

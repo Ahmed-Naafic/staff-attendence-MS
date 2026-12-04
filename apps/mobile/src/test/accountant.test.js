@@ -146,6 +146,50 @@ test('a parent pays for all their children at once: one tap, a receipt for each 
   expect(posts[0].payments[0].requestKey).not.toBe(posts[0].payments[1].requestKey);
 });
 
+test('fee levels: structures by class, section, family and student; where a student\'s fee comes from', async () => {
+  storeSession(ACCOUNTANT);
+  const levels = {
+    currency: 'USD',
+    sections: [{ id: 'l1', section: { id: 'x1', name: 'Grade 7B', branch: { id: 'b1', name: 'Main Campus' } }, classFee: 3000, amount: 2200, students: 28, fromMonth: '2026-12-01', toMonth: null, reason: null }],
+    families: [{ id: 'l2', parent: 'Hamdi Mohamed Hassan', phone: '617234312', mode: 'total', amount: 7000, fromMonth: '2027-01-01', toMonth: null, members: [{ id: 'st1', name: 'Amina Hassan', class: 'Grade 7A', free: false, ownFee: false, pays: 3500 }, { id: 'st2', name: 'Omar Hassan', class: 'Grade 3B', free: true, ownFee: false, pays: 0 }] }],
+    students: [{ id: 'a1', student: { id: 'st9', name: 'Khadar Abdi', studentNumber: 'C0412' }, wouldPay: 3000, wouldPayLevel: 'class', amount: 1000, fromMonth: '2026-09-01', toMonth: '2027-06-01', reason: 'Staff child' }],
+  };
+  const server = createServer({
+    'GET /api/auth/session': () => [200, { user: ACCOUNTANT }],
+    'GET /api/accountant/branch': () => [200, { branch: { id: 'b1', code: 'B1', name: 'Main Campus' } }],
+    ...feeRoutes('/api/accountant/fees', {
+      'GET /api/accountant/fees/structures': () => [200, { currency: 'USD', academicYear: { id: 'y1', name: '2026-2027' }, items: [{ id: 's1', class: { id: 'c1', name: 'Grade 7' }, monthlyFee: 3000, examFee: 0 }] }],
+      'GET /api/accountant/fees/level-fees': () => [200, levels],
+      'GET /api/accountant/fees/students/st1/payable': () => [
+        200,
+        { ...payable(), monthlyFee: { amount: 3500, standard: 3000, level: 'family', name: 'Hamdi Mohamed Hassan' }, items: payable().items.map((o, i) => ({ ...o, level: i ? 'family' : 'class' })) },
+      ],
+    }),
+  });
+  await renderApp(server);
+  // A student's account says what their monthly fee is and where it comes from.
+  await fireEvent.press(await screen.findByTestId('action-pay'));
+  await screen.findByTestId('fee-students');
+  server.routes['GET /api/accountant/fees/students'] = () => [200, { currency: 'USD', items: [{ student: { id: 'st1', name: 'Amina Hassan', studentNumber: 'S1' }, section: { displayName: 'Grade 7A' }, totals: { balance: 10000, overdue: 5000 }, status: 'overdue' }], total: 1 }];
+  await fireEvent.changeText(screen.getByTestId('fee-students-search'), 'Amina');
+  await fireEvent.press(await screen.findByTestId('fee-student-st1'));
+  expect(await screen.findByText('Monthly fee $35.00')).toBeOnTheScreen();
+  expect(screen.getByText('Hamdi Mohamed Hassan')).toBeOnTheScreen();
+  expect(screen.getAllByText('Family fee')).toHaveLength(2);
+
+  // Fee Structures: every level, read only.
+  await fireEvent.press(screen.getByLabelText('Back'));
+  await fireEvent.press(screen.getByLabelText('Back'));
+  await fireEvent.press(await screen.findByText('More'));
+  await fireEvent.press(await screen.findByText('Fee Structures'));
+  expect(await screen.findByText('Grade 7B · Main Campus')).toBeOnTheScreen();
+  expect(screen.getByText('$22.00 · Class fee: $30.00')).toBeOnTheScreen();
+  expect(screen.getByText('One total for the family · $70.00')).toBeOnTheScreen();
+  expect(screen.getByText('Omar Hassan · Grade 3B · Free')).toBeOnTheScreen();
+  expect(screen.getByText('$10.00 instead of $30.00')).toBeOnTheScreen();
+  expect(screen.getByText('617234312 · Jan 2027 – end of year')).toBeOnTheScreen();
+});
+
 test('staff with Fee Management access switch between Teacher and Accountant; waiting records are named first', async () => {
   const staff = { ...STAFF, feeAccess: true };
   storeSession(staff);

@@ -65,6 +65,7 @@ export async function listStructures(scope, { academicYear }) {
     .sort((a, b) => a.sequence - b.sequence);
   const withStructure = new Set(structures.map((s) => s.classId));
   return {
+    currency: (await feeSettingsOf(scope.school.id)).currency,
     academicYear: { id: year.id, name: year.name, startDate: fromDbDate(year.startDate), endDate: fromDbDate(year.endDate), status: year.status.toLowerCase() },
     months: monthsBetween(fromDbDate(year.startDate), fromDbDate(year.endDate)).map((m) => ({ value: m.slice(0, 7), label: monthLabel(m) })),
     today,

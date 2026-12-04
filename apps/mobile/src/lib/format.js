@@ -54,6 +54,9 @@ export function formatDay(day) {
   return `${WEEKDAYS[d.getUTCDay()]}, ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
+/** 'Oct 2026' for a month 'YYYY-MM-DD' or 'YYYY-MM'. */
+export const formatMonth = (month) => `${MONTHS[Number(month.slice(5, 7)) - 1]} ${month.slice(0, 4)}`;
+
 /** 'Tue, 27 Oct 2026, 07:58' for an instant in a zone. */
 export const formatDayTime = (instant, timeZone) => `${formatDay(localDate(instant, timeZone))}, ${formatTime(instant, timeZone)}`;
 
