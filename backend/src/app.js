@@ -7,6 +7,8 @@ import { env } from './config/env.js';
 import { getBrandingImage, getPublicBranding } from './features/platform-settings/settings.service.js';
 import { assertHost, publicBrandingForHost, servePublishedAsset } from './features/school-branding/branding.routes.js';
 import { serveManifest } from './features/school-branding/pwaManifest.js';
+import { serveDeviceBranding, serveDeviceToken } from './features/school-branding/deviceSchool.js';
+import { requireAuth } from './middleware/requireAuth.js';
 import { platformRouter } from './platform/platform.routes.js';
 import { attendanceRouter } from './attendance/attendance.routes.js';
 import { teacherRouter } from './teacher/teacher.routes.js';
@@ -78,6 +80,10 @@ for (const kind of ['logo', 'favicon']) {
 app.get('/api/branding/assets/:assetId/:file', servePublishedAsset);
 // Public: the installable web app's manifest for the address it is requested on (EduTrack's or a school's).
 app.get('/api/pwa/manifest.webmanifest', serveManifest);
+// The installed app's school on a device used at the central address: a server-signed token (signed in)
+// and that school's public display branding for it (public; display only).
+app.get('/api/pwa/device-token', requireAuth, serveDeviceToken);
+app.get('/api/pwa/device-branding', serveDeviceBranding);
 
 app.use('/api/auth', authRouter);
 app.use('/api/platform', platformRouter);

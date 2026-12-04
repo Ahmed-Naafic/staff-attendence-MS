@@ -189,6 +189,33 @@ describe('manifest for the signed-in account', () => {
   });
 });
 
+describe('installed app at the central address: the device keeps its school', () => {
+  test('a school account gets a device token; signed out, the token keeps the school’s manifest and branding', async () => {
+    assert.equal((await call('/api/pwa/device-token')).status, 401);
+    assert.equal((await call('/api/pwa/device-token', { cookie: cookies.SA1 })).body.token, null, 'Super Admin: no school');
+    const { token } = (await call('/api/pwa/device-token', { cookie: cookies.OWNER_A })).body;
+    assert.match(token, /^[0-9a-f-]{36}\.[0-9a-z]+\.[A-Za-z0-9_-]+$/);
+    const central = { referer: 'http://localhost:5173/' };
+    const signedOut = await call(`/api/pwa/manifest.webmanifest?device=${encodeURIComponent(token)}`, { headers: central });
+    assert.equal(signedOut.body.name, 'Hilaal Academy A');
+    const branding = await call(`/api/pwa/device-branding?device=${encodeURIComponent(token)}`);
+    assert.equal(branding.body.school.identity.displayName.en, 'Hilaal Academy A');
+    // A school id instead of a token, or an altered token: EduTrack, nothing about the school.
+    for (const forged of [schools.A.id, token.replace(schools.A.id, schools.B.id), `${token}x`]) {
+      assert.notEqual((await call(`/api/pwa/manifest.webmanifest?device=${encodeURIComponent(forged)}`, { headers: central })).body.name, 'Hilaal Academy A');
+      assert.equal((await call(`/api/pwa/device-branding?device=${encodeURIComponent(forged)}`)).body.school, null);
+    }
+  });
+
+  test('the address and the signed-in account always come before the device token', async () => {
+    const { token } = (await call('/api/pwa/device-token', { cookie: cookies.OWNER_A })).body;
+    const onB = await call(`/api/pwa/manifest.webmanifest?device=${encodeURIComponent(token)}`, { headers: { referer: `https://portal-${lower}.school-b.test/` } });
+    assert.notEqual(onB.body.name, 'Hilaal Academy A', 'school B’s address');
+    const ownerB = await call(`/api/pwa/manifest.webmanifest?device=${encodeURIComponent(token)}`, { cookie: cookies.OWNER_B, headers: { referer: 'http://localhost:5173/' } });
+    assert.notEqual(ownerB.body.name, 'Hilaal Academy A', 'owner B signed in: their school (branding off: EduTrack)');
+  });
+});
+
 describe('web push subscriptions', () => {
   test('the public key is given; the subscription is this session’s, with the user and school from the session', async () => {
     const status = await call('/api/notifications/web-push', { cookie: cookies.OWNER_A });

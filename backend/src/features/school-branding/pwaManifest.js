@@ -4,6 +4,7 @@ import { getPublicBranding } from '../platform-settings/settings.service.js';
 import { effectiveBranding, publicAssetUrl, publicVersionView } from './branding.service.js';
 import { resolveHost } from './domains.service.js';
 import { generatePalettes } from './palette.js';
+import { verifyDeviceToken } from './deviceSchool.js';
 
 /*
  * The web app manifest of the installable web app (PWA), per address (docs/pwa.md):
@@ -11,6 +12,8 @@ import { generatePalettes } from './palette.js';
  *   - the central address (or one that is not a school's) → the school of the signed-in account, when
  *     the browser sends its session (the manifest link uses crossorigin="use-credentials"); EduTrack for
  *     visitors and Super Admins;
+ *   - signed out in the installed app at the central address → the school of the device token the
+ *     server signed after an earlier sign-in there (deviceSchool.js), so the app keeps its school;
  *   - that school with ACTIVE branding → its display name, short name, primary colour and its published
  *     App icon (the icon of its mobile app); DEFAULT or DISABLED branding → EduTrack (platform name, icons).
  * The school comes only from the address or the server-side session (resolveHost, schoolIdOf); never
@@ -77,10 +80,10 @@ export function schoolIcons(version) {
 }
 
 /** The manifest object for a host and language; `accountSchoolId`: the signed-in account's school, if any. */
-export async function manifestFor(host, lang = 'en', { accountSchoolId = null } = {}) {
+export async function manifestFor(host, lang = 'en', { accountSchoolId = null, deviceSchoolId = null } = {}) {
   const [platform, resolved] = await Promise.all([getPublicBranding(), resolveHost(host)]);
   // A school's own address always names that school; elsewhere, the signed-in account's school.
-  const schoolId = resolved?.schoolId ?? accountSchoolId;
+  const schoolId = resolved?.schoolId ?? accountSchoolId ?? deviceSchoolId;
   const version = schoolId ? await effectiveBranding(schoolId) : null;
   const school = publicVersionView(version);
   const base = {
@@ -117,7 +120,9 @@ export async function serveManifest(req, res) {
   // The signed-in account's school (from the server-side session; nothing when signed out or expired).
   const session = await requireAuth.lookup(req).catch(() => null);
   const accountSchoolId = session ? await schoolIdOf(session.user) : null;
-  const manifest = await manifestFor(requestHost(req), manifestLanguage(req.get('accept-language')), { accountSchoolId });
+  // Signed out in the installed app: the school of a device token signed by this server (never a client-chosen id).
+  const deviceSchoolId = accountSchoolId ? null : verifyDeviceToken(typeof req.query.device === 'string' ? req.query.device : null);
+  const manifest = await manifestFor(requestHost(req), manifestLanguage(req.get('accept-language')), { accountSchoolId, deviceSchoolId });
   // Never shared between addresses or accounts: no-store (already on every /api response) and Vary.
   res.set({ 'Content-Type': 'application/manifest+json; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Host, X-Forwarded-Host, Accept-Language, Cookie', 'X-Content-Type-Options': 'nosniff' });
   res.send(JSON.stringify(manifest));
