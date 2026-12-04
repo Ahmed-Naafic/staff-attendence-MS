@@ -89,9 +89,9 @@ import {
   updateClass,
   updateSection,
 } from '../features/classes/classes.service.js';
-import { readBranchTransfer, readEnrollmentUpdate, readStudentListQuery, readStudentRegistration, readStudentUpdate, readTransferOut } from '../features/students/studentInput.js';
-import { deleteStudent, getStudent, listStudents, registerStudent, transferStudentBranch, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
-import { afterTransferOutUndone, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
+import { readBranchTransfer, readEnrollment, readEnrollmentUpdate, readStudentListQuery, readStudentRegistration, readStudentUpdate, readTransferOut } from '../features/students/studentInput.js';
+import { deleteStudent, enrollStudent, getStudent, listStudents, registerStudent, transferStudentBranch, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
+import { afterEnrollment, afterTransferOutUndone, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
 import { getPromotion, listPromotions } from '../features/students/promotions.service.js';
 import { readAcademicYearCreation, readAcademicYearStart, readAcademicYearUpdate } from '../features/academic-years/academicYearInput.js';
 import {
@@ -356,7 +356,7 @@ ownerRouter.post('/sections/:id/reactivate', async (req, res) => {
   res.json({ section: await reactivateSection(classScope(req), req.params.id, req.user, req) });
 });
 
-// ---- Students of every branch of the school (profiles, enrollment changes, undoing a transfer out, deleting a registration made by mistake; enrolling and promotion are the Managers') ----
+// ---- Students of every branch of the school (profiles, enrollments, undoing a transfer out, deleting a registration made by mistake; promotion is the Managers') ----
 const studentScope = (req) => ({ school: req.school, branch: null });
 
 ownerRouter.get('/students', async (req, res) => {
@@ -378,6 +378,13 @@ ownerRouter.post('/students/:id/transfer-branch', async (req, res) => {
   const student = await transferStudentBranch(studentScope(req), req.params.id, readBranchTransfer(jsonBody(req)), req.user, req);
   await syncStudentExamFees(req.school.id, student.id).catch(() => {});
   res.json({ student: { id: student.id, branch: student.branch } });
+});
+// Enroll a student in a section of their own branch (re-admission after a transfer out too).
+ownerRouter.post('/students/:id/enrollments', async (req, res) => {
+  const enrollment = await enrollStudent(studentScope(req), req.params.id, readEnrollment(jsonBody(req)), req.user, req);
+  // Fee Management: monthly fees from the enrollment month, examination fees (never fails the enrollment).
+  await afterEnrollment(req.school.id, req.params.id);
+  res.status(201).json({ enrollment });
 });
 // Change an active enrollment of any branch: its section (same year and branch) or its year-end result.
 ownerRouter.patch('/enrollments/:id', async (req, res) => {

@@ -190,7 +190,7 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
  * Enroll a student (Manager): choose the academic year, then the section directly ("Grade 7A"): the
  * class follows from the section. Only active sections of planned or current years in the branch.
  */
-export function EnrollModal({ student, open, onClose, onDone }) {
+export function EnrollModal({ role, student, open, onClose, onDone }) {
   const formId = useId();
   const save = useSave(open);
   const years = useApiData(() => (open ? loadAcademicYears('MANAGER') : Promise.resolve(null)), `years|${open}`);
@@ -200,7 +200,10 @@ export function EnrollModal({ student, open, onClose, onDone }) {
   const [problem, setProblem] = useState('');
   const chosenYear = yearId || writable.find((y) => y.status === 'current')?.id || writable[0]?.id || '';
   const sections = useApiData(
-    () => (open && chosenYear ? apiRequest('/manager/sections', { query: { academicYear: chosenYear, status: 'active' } }) : Promise.resolve(null)),
+    () =>
+      open && chosenYear
+        ? apiRequest(role === 'OWNER' ? '/owner/sections' : '/manager/sections', { query: { academicYear: chosenYear, status: 'active', branch: role === 'OWNER' ? student.branch.id : undefined } })
+        : Promise.resolve(null),
     `sections|${open}|${chosenYear}`,
   );
   useEffect(() => {
@@ -214,7 +217,7 @@ export function EnrollModal({ student, open, onClose, onDone }) {
   const submit = (event) => {
     event.preventDefault();
     if (!sectionId) return setProblem(t('Choose a section.'));
-    return save.run(async () => onDone(await enrollStudent(student.id, sectionId)), 'enrollment');
+    return save.run(async () => onDone(await enrollStudent(role, student.id, sectionId)), 'enrollment');
   };
 
   return (
