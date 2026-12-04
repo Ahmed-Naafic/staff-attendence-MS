@@ -182,7 +182,7 @@ describe('access by role', () => {
       }
     }
   });
-  test('Owners cannot use the Manager endpoints (enrollment and promotion are the Manager’s)', async () => {
+  test('Owners cannot use the Manager endpoints (they have their own)', async () => {
     for (const [method, path, body] of managerEndpoints) assert.equal((await ownerA(path, { method, body })).status, 403, `${method} ${path}`);
   });
 });
@@ -347,6 +347,22 @@ describe('bulk academic year enrollment and promotion', () => {
   test('validation: years in order, new year not closed', async () => {
     assert.equal((await promotion('', { method: 'POST', body: { fromYearId: years.next.id, toYearId: years.current.id } })).body.code, 'WRONG_ORDER');
     assert.equal((await promotion('', { method: 'POST', body: { fromYearId: years.closed.id, toYearId: years.closed.id } })).status, 400);
+  });
+
+  test('the School Owner promotes a branch they choose; the steps are the same as a Manager’s', async () => {
+    const start = (who, body) => as(who)('/api/owner/promotions', { method: 'POST', body });
+    const years2 = { fromYearId: years.current.id, toYearId: years.next.id };
+    assert.equal((await start('OWNER_A', years2)).status, 400, 'the branch is required');
+    assert.equal((await start('OWNER_A', { ...years2, branchId: branches.B1.id })).status, 404, 'another school’s branch');
+    const res = await start('OWNER_A', { ...years2, branchId: branches.A2.id });
+    assert.equal(res.status, 200);
+    assert.equal(res.body.batch.branch.id, branches.A2.id);
+    assert.equal(res.body.batch.status, 'draft');
+    assert.equal((await ownerA(`/api/owner/promotions/${res.body.batch.id}/refresh`, { method: 'POST' })).status, 200);
+    assert.ok((await ownerA('/api/owner/promotions')).body.items.some((b) => b.id === res.body.batch.id));
+    // The North Manager does not see the South branch’s promotion.
+    assert.equal((await managerA1(`/api/manager/promotions/${res.body.batch.id}`)).status, 404);
+    assert.equal((await as('OWNER_B')(`/api/owner/promotions/${res.body.batch.id}`)).status, 404);
   });
 
   test('recommendations: promote with the same section, repeat, graduate, review; missing destinations flagged', async () => {
