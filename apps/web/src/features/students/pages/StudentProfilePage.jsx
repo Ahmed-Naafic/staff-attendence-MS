@@ -43,7 +43,6 @@ export default function StudentProfilePage() {
   const { studentId } = useParams();
   const { user } = useSession();
   const role = user.role === 'OWNER' ? 'OWNER' : 'MANAGER';
-  const manager = role === 'MANAGER';
   const [version, setVersion] = useState(0);
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
@@ -81,7 +80,7 @@ export default function StudentProfilePage() {
 
   const active = student.enrollments.find((e) => e.status === 'active');
   const canEnroll = student.status !== 'graduated';
-  const canTransfer = manager && ['enrolled', 'pending_enrollment'].includes(student.status);
+  const canTransfer = ['enrolled', 'pending_enrollment'].includes(student.status);
   // Corrections of mistakes (School Owner or Manager): undo a transfer out; delete a registration (the server refuses once anything is recorded).
   const canUndoTransfer = student.status === 'transferred_out';
   const canDelete = student.status !== 'graduated';
@@ -219,11 +218,7 @@ export default function StudentProfilePage() {
       <EnrollmentModal role={role} enrollment={dialog?.enrollment} open={dialog?.type === 'enrollment'} onClose={() => setDialog(null)} onDone={done(() => 'The enrollment was updated.')} />
       <StudentFormModal role={role} mode="edit" student={student} open={dialog?.type === 'edit'} onClose={() => setDialog(null)} onSaved={done((s) => `${s.fullName} was saved.`)} />
       <EnrollModal role={role} student={student} open={dialog?.type === 'enroll'} onClose={() => setDialog(null)} onDone={done((e) => `Enrolled in ${e.section.displayName} for ${e.academicYear.name}.`)} />
-      {manager && (
-        <>
-          <TransferOutModal student={student} open={dialog?.type === 'transfer'} onClose={() => setDialog(null)} onDone={done((s) => `${s.fullName} was transferred out.`)} />
-        </>
-      )}
+      <TransferOutModal role={role} student={student} open={dialog?.type === 'transfer'} onClose={() => setDialog(null)} onDone={done((s) => `${s.fullName} was transferred out.`)} />
     </PageContainer>
   );
 }

@@ -23,6 +23,8 @@ export const loadStudent = async (role, studentId) => (await apiRequest(`${base(
 export const registerStudent = async (role, values) => (await apiRequest(`${base(role)}/students`, { method: 'POST', body: values })).student;
 export const updateStudent = async (role, studentId, values) => (await apiRequest(`${base(role)}/students/${id(studentId)}`, { method: 'PATCH', body: values })).student;
 
+/** Transfer out: the student leaves the school (Manager: their branch; Owner: any). */
+export const transferOut = async (role, studentId, reason) => (await apiRequest(`${base(role)}/students/${id(studentId)}/transfer-out`, { method: 'POST', body: { reason } })).student;
 /** Undo a transfer out made by mistake → the student (enrolled again, or pending enrollment). */
 export const undoTransferOut = async (role, studentId, reason) => (await apiRequest(`${base(role)}/students/${id(studentId)}/undo-transfer-out`, { method: 'POST', body: { reason } })).student;
 /** Delete a registration made by mistake; 409 STUDENT_HAS_RECORDS once anything is recorded for the student. */
@@ -33,7 +35,6 @@ export const enrollStudent = async (role, studentId, sectionId) => (await apiReq
 export const updateEnrollment = async (role, enrollmentId, values) => (await apiRequest(`${base(role)}/enrollments/${id(enrollmentId)}`, { method: 'PATCH', body: values })).enrollment;
 
 // ---- Manager only ----
-export const transferOut = async (studentId, reason) => (await apiRequest(`/manager/students/${id(studentId)}/transfer-out`, { method: 'POST', body: { reason } })).student;
 
 // ---- promotions ----
 export const loadPromotions = (role) => apiRequest(`${base(role)}/promotions`);
