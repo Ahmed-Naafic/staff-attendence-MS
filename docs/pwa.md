@@ -51,6 +51,23 @@ The manifest is generated for the address it is requested on: `GET /api/pwa/mani
 - In the page, `BrandingProvider` also points `apple-touch-icon` at the school's App icon and sets
   `theme-color` to its primary colour.
 
+### Installed app at the central address
+
+A school's installed app works best from the school's own address (subdomain or custom domain), where
+signed-out pages are the school's. As a safety net for apps installed from the central address:
+
+- After a school account signs in **inside the installed app**, the server gives the device a token
+  naming that school, signed by the server (`GET /api/pwa/device-token`; `deviceSchool.js`; HMAC with
+  `DEVICE_SCHOOL_SECRET`, else a key derived from `DATABASE_URL`; valid for a year).
+- Signed out in the installed app, the central address then shows **that school's sign-in page** (not the
+  landing page), refreshed from `GET /api/pwa/device-branding?device=<token>`, and the manifest is
+  requested with the token so the installed app keeps the school's name and icon.
+- **Not your school? Use the … sign-in** forgets it on the device. A Super Admin (or an account whose
+  school branding is off) signing in on the device also clears it; another school's account replaces it.
+- The token only selects public display branding; an altered token or a plain school id is ignored. The
+  address and the signed-in account always come first. A normal browser tab is unchanged (EduTrack's
+  landing page when signed out).
+
 **Branding changes**: a new manifest is served at once, but browsers refresh an installed app's name and
 icon on their own schedule (Chrome checks the manifest periodically and may ask the user to confirm an
 icon change; iOS keeps the home-screen icon chosen when it was added — re-adding updates it). The app's

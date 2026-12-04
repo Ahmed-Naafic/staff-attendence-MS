@@ -25,6 +25,9 @@ export const env = {
   expoPushUrl: process.env.EXPO_PUSH_URL || 'https://exp.host/--/api/v2/push/send',
   expoReceiptsUrl: process.env.EXPO_RECEIPTS_URL || 'https://exp.host/--/api/v2/push/getReceipts',
   expoAccessToken: process.env.EXPO_ACCESS_TOKEN || undefined,
+  // Signs the installed app's "device school" token (docs/pwa.md). Optional: without it the key is
+  // derived from DATABASE_URL. Server only.
+  deviceSchoolSecret: process.env.DEVICE_SCHOOL_SECRET || undefined,
   // Web Push for the installable web app (VAPID, RFC 8292). The public key is given to signed-in
   // browsers; the private key stays in the server's environment only (never VITE_…). Without both
   // keys and the subject (mailto: or https: contact), web push is off and the web app hides it.

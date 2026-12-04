@@ -2968,6 +2968,7 @@ export default {
   "Not signed in yet": "Weli ma soo galin",
   "Not taken": "Lama qaadin",
   "Not taken yet": "Weli lama qaadin",
+  "Not your school? Use the {name} sign-in": "Dugsigaagu ma aha? Isticmaal gelitaanka {name}",
   "Note": "Qoraal",
   "Note (optional)": "Qoraal (ikhtiyaari)",
   "Note cannot contain control characters.": "Qoraalku ma yeelan karo xarfo kontorool.",

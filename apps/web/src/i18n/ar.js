@@ -2968,6 +2968,7 @@ export default {
   "Not signed in yet": "لم يسجّل الدخول بعد",
   "Not taken": "لم يُسجَّل",
   "Not taken yet": "لم يُسجَّل بعد",
+  "Not your school? Use the {name} sign-in": "ليست مدرستك؟ استخدم تسجيل الدخول في {name}",
   "Note": "ملاحظة",
   "Note (optional)": "ملاحظة (اختياري)",
   "Note cannot contain control characters.": "لا يمكن أن تحتوي الملاحظة على أحرف تحكم.",

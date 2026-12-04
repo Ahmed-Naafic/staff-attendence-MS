@@ -19,3 +19,18 @@ test('without an App icon, a square PNG favicon of 144 px or more', () => {
   assert.equal(schoolIcons({ favicon: { id: 'x', sha256: null, extension: 'png', width: 512, height: 512 } }), null, 'not published');
   assert.equal(schoolIcons(null), null);
 });
+
+test('device school tokens: only the server’s signature, for a year; never a chosen or altered id', async () => {
+  const { deviceToken, verifyDeviceToken } = await import('../src/features/school-branding/deviceSchool.js');
+  const id = '11111111-2222-3333-4444-555555555555';
+  const other = '99999999-2222-3333-4444-555555555555';
+  const now = Date.now();
+  const token = deviceToken(id, now);
+  assert.equal(verifyDeviceToken(token, now), id);
+  assert.equal(verifyDeviceToken(token.replace(id, other), now), null, 'another school id with the same signature');
+  assert.equal(verifyDeviceToken(`${id}.${now.toString(36)}.forged`, now), null);
+  assert.equal(verifyDeviceToken(id, now), null, 'a bare school id');
+  assert.equal(verifyDeviceToken(token, now + 366 * 24 * 3600 * 1000), null, 'over a year old');
+  assert.equal(verifyDeviceToken(deviceToken(id, now + 3600_000), now), null, 'issued in the future');
+  assert.equal(verifyDeviceToken(null, now), null);
+});
