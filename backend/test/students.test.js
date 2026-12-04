@@ -273,6 +273,19 @@ describe('enrollment', () => {
     assert.deepEqual([res.body.enrollment.section.displayName, res.body.enrollment.result], ['Grade 6B', 'passed']);
   });
 
+  test('the School Owner enrolls a student in a section of their own branch', async () => {
+    const student = (await register()).body.student;
+    const enrollAs = (who, sectionId) => as(who)(`/api/owner/students/${student.id}/enrollments`, { method: 'POST', body: { sectionId } });
+    // Another branch's section, another school: refused.
+    assert.equal((await enrollAs('OWNER_A', sections.south6A.id)).status, 404);
+    assert.equal((await enrollAs('OWNER_B', sections['6A'].id)).status, 404);
+    const res = await enrollAs('OWNER_A', sections['6A'].id);
+    assert.equal(res.status, 201);
+    assert.deepEqual([res.body.enrollment.section.displayName, res.body.enrollment.branch.id, res.body.enrollment.studentId], ['Grade 6A', branches.A1.id, student.id]);
+    assert.equal((await enrollAs('OWNER_A', sections['6B'].id)).body.code, 'ALREADY_ENROLLED');
+    assert.equal((await ownerA(`/api/owner/students/${student.id}`)).body.student.status, 'enrolled');
+  });
+
   test('the School Owner updates an enrollment of any branch: section within its branch and year, result', async () => {
     const { enrollment } = await enrolledStudent('6A');
     const patch = (who, body) => as(who)(`/api/owner/enrollments/${enrollment.id}`, { method: 'PATCH', body });

@@ -290,20 +290,22 @@ export async function updateStudent(scope, id, values, user, req) {
 /**
  * Enrolls a student in a section (its academic year, class and branch follow from the section). One
  * enrollment per student and year (409 ALREADY_ENROLLED; the database enforces it too). A graduated
- * student cannot be enrolled; a transferred-out student can (re-admission).
+ * student cannot be enrolled; a transferred-out student can (re-admission). The Manager of the branch,
+ * or the School Owner (in a section of the student's own branch).
  */
 export async function enrollStudent(scope, studentId, { sectionId }, user, req) {
   const prisma = getPrisma();
   try {
     const enrollment = await transaction(async (tx) => {
-      await lockBranchForStudents(tx, scope, scope.branch.id);
+      const branchId = scope.branch?.id ?? (await findStudent(tx, scope, studentId)).branchId;
+      await lockBranchForStudents(tx, scope, branchId);
       const student = await findStudent(tx, scope, studentId);
       if (student.status === 'GRADUATED') throw conflict('STUDENT_GRADUATED', `${fullName(student)} has graduated and cannot be enrolled again.`);
-      const section = await findPlaceableSection(tx, scope, scope.branch.id, sectionId);
+      const section = await findPlaceableSection(tx, scope, student.branchId, sectionId);
       const existing = await tx.enrollment.findUnique({ where: { studentId_academicYearId: { studentId: student.id, academicYearId: section.academicYearId } } });
       if (existing) throw ALREADY_ENROLLED(section.academicYear);
       const created = await tx.enrollment.create({
-        data: { schoolId: scope.school.id, branchId: scope.branch.id, studentId: student.id, academicYearId: section.academicYearId, sectionId: section.id, entry: 'NEW' },
+        data: { schoolId: scope.school.id, branchId: student.branchId, studentId: student.id, academicYearId: section.academicYearId, sectionId: section.id, entry: 'NEW' },
         include: enrollmentInclude,
       });
       if (student.status !== 'ENROLLED') {

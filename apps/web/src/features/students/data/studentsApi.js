@@ -27,11 +27,12 @@ export const updateStudent = async (role, studentId, values) => (await apiReques
 export const undoTransferOut = async (role, studentId, reason) => (await apiRequest(`${base(role)}/students/${id(studentId)}/undo-transfer-out`, { method: 'POST', body: { reason } })).student;
 /** Delete a registration made by mistake; 409 STUDENT_HAS_RECORDS once anything is recorded for the student. */
 export const deleteStudent = (role, studentId, reason) => apiRequest(`${base(role)}/students/${id(studentId)}/delete`, { method: 'POST', body: { reason } });
+/** Enroll in a section (Manager: their branch; Owner: the student's own branch). */
+export const enrollStudent = async (role, studentId, sectionId) => (await apiRequest(`${base(role)}/students/${id(studentId)}/enrollments`, { method: 'POST', body: { sectionId } })).enrollment;
 /** Change an active enrollment (Manager: their branch; Owner: any). values: { sectionId?, result?: 'PASSED' | 'FAILED' | null } */
 export const updateEnrollment = async (role, enrollmentId, values) => (await apiRequest(`${base(role)}/enrollments/${id(enrollmentId)}`, { method: 'PATCH', body: values })).enrollment;
 
 // ---- Manager only ----
-export const enrollStudent = async (studentId, sectionId) => (await apiRequest(`/manager/students/${id(studentId)}/enrollments`, { method: 'POST', body: { sectionId } })).enrollment;
 export const transferOut = async (studentId, reason) => (await apiRequest(`/manager/students/${id(studentId)}/transfer-out`, { method: 'POST', body: { reason } })).student;
 
 // ---- promotions ----
