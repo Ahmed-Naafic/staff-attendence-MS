@@ -103,6 +103,7 @@ export default {
   "Platform name must be at most {PLATFORM_NAME_MAX} characters.": "Magaca madalku waa inuu noqdaa ugu badnaan {PLATFORM_NAME_MAX} xaraf.",
   "Previous payments": "Lacag-bixinnadii hore",
   "Receipt {number}": "Rasiidhka {number}",
+  "Receipts": "Rasiidhada",
   "Received by: {name}": "Waxaa helay: {name}",
   "Remaining balance": "Hadhaaga haray",
   "Results can be corrected until {until} ({publishedCorrectionDays} days after publication).": "Natiijooyinka waa la sixi karaa ilaa {until} ({publishedCorrectionDays} maalmood daabacaadda kadib).",

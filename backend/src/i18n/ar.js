@@ -103,6 +103,7 @@ export default {
   "Platform name must be at most {PLATFORM_NAME_MAX} characters.": "يجب ألا يتجاوز اسم المنصة {PLATFORM_NAME_MAX} حرفًا.",
   "Previous payments": "المدفوعات السابقة",
   "Receipt {number}": "الإيصال {number}",
+  "Receipts": "الإيصالات",
   "Received by: {name}": "استلمها: {name}",
   "Remaining balance": "الرصيد المتبقي",
   "Results can be corrected until {until} ({publishedCorrectionDays} days after publication).": "يمكن تصحيح النتائج حتى {until} ({publishedCorrectionDays} يومًا بعد النشر).",

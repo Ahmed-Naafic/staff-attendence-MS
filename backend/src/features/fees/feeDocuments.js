@@ -43,17 +43,41 @@ const slug = (s) => String(s ?? '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-
 
 const SIZES = { a5: { width: 420, height: 595, margin: 30 }, a4: { width: 595, height: 842, margin: 44 }, thermal: { width: 227, height: 0, margin: 10 } };
 
+/** The page height of a receipt: fixed for A5/A4, as long as its lines for a receipt printer. */
+const receiptHeight = (c, format) => (format === 'thermal' ? 260 + c.lines.length * 26 + (c.school.footer ? 30 : 0) + (c.payment.note ? 20 : 0) : (SIZES[format] ?? SIZES.a5).height);
+
 /** The receipt PDF from its stored content. */
 export function receiptPdf(receipt, { format = 'a5', lang = 'en' } = {}) {
+  const tr = translatorFor(lang);
+  const c = receipt.content;
+  const size = SIZES[format] ?? SIZES.a5;
+  const doc = new UnicodePdfDocument({ title: tr('Receipt {number}', { number: c.number }), width: size.width, height: receiptHeight(c, format), created: new Date(receipt.issuedAt), arabic: arabicOf(receipt.schoolBrandingVersion) });
+  doc.addPage();
+  drawReceipt(doc, receipt, { format, lang });
+  return { buffer: doc.toBuffer(), filename: `receipt-${slug(c.number)}.pdf` };
+}
+
+/** Several receipts (a family payment) in one PDF to print at once: one page each. */
+export function receiptsPdf(receipts, { format = 'a5', lang = 'en' } = {}) {
+  const tr = translatorFor(lang);
+  const size = SIZES[format] ?? SIZES.a5;
+  const first = receipts[0];
+  const doc = new UnicodePdfDocument({ title: tr('Receipts'), width: size.width, height: Math.max(...receipts.map((r) => receiptHeight(r.content, format))), created: new Date(first.issuedAt), arabic: arabicOf(first.schoolBrandingVersion) });
+  for (const r of receipts) {
+    doc.addPage();
+    drawReceipt(doc, r, { format, lang });
+  }
+  return { buffer: doc.toBuffer(), filename: `receipts-${slug(first.content.number)}-${receipts.length}.pdf` };
+}
+
+function drawReceipt(doc, receipt, { format, lang }) {
   const tr = translatorFor(lang);
   const c = receipt.content;
   const voided = Boolean(receipt.voidedAt);
   const size = SIZES[format] ?? SIZES.a5;
   const thermal = format === 'thermal';
   const lineHeight = thermal ? 11 : 14;
-  const height = thermal ? 260 + c.lines.length * 26 + (c.school.footer ? 30 : 0) + (c.payment.note ? 20 : 0) : size.height;
-  const doc = new UnicodePdfDocument({ title: tr('Receipt {number}', { number: c.number }), width: size.width, height, created: new Date(receipt.issuedAt), arabic: arabicOf(receipt.schoolBrandingVersion) });
-  doc.addPage();
+  const height = doc.height;
   const m = size.margin;
   const inner = size.width - m * 2;
   const s = thermal ? 0.8 : format === 'a4' ? 1.15 : 1;
@@ -163,7 +187,6 @@ export function receiptPdf(receipt, { format = 'a5', lang = 'en' } = {}) {
     doc.text(fitText(tr('Payment reversed: {reason}', { reason: receipt.voidReason ?? '' }), 'regular', 8 * s, inner), m, height / 2 + big / 3 + 18 * s, { size: 8 * s, color: 'D92D20', align: 'center', width: inner });
   }
   if (!thermal) doc.text(tr('Copy printed {time} UTC', { time: new Date().toISOString().slice(0, 16).replace('T', ' ') }), m, height - 14, { size: 6.5, color: '8794A8' });
-  return { buffer: doc.toBuffer(), filename: `receipt-${slug(c.number)}.pdf` };
 }
 
 // ---- invoices ---------------------------------------------------------------------------------------

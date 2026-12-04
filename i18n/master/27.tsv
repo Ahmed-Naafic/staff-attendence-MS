@@ -4,8 +4,6 @@ Same parent ({count} more)	Waalid isku mid ah ({count} kale)	وليّ الأمر
 Linked by the parent phone {phone}. The family owes {money} in all.	Waxaa isku xira taleefanka waalidka {phone}. Qoyska wadarta waxaa lagu leeyahay {money}.	مرتبطون برقم هاتف وليّ الأمر {phone}. على الأسرة {money} إجمالًا.
 {money} owed	{money} ayaa lagu leeyahay	مستحق {money}
 Nothing owed	Wax lagu leeyahay ma jiro	لا شيء مستحق
-Same parent — also take a payment for:	Waalid isku mid ah — sidoo kale lacag ka qaado:	وليّ الأمر نفسه — استلم دفعة أيضًا عن:
-Same parent — take the next payment for:	Waalid isku mid ah — lacagta xigta ka qaado:	وليّ الأمر نفسه — استلم الدفعة التالية عن:
 Name, Student ID or parent phone…	Magac, Aqoonsiga Ardayga ama taleefanka waalidka…	الاسم أو رقم الطالب أو هاتف وليّ الأمر…
 Everyone starts as present: change only the students who are absent, late or excused.	Dhammaan waxay ku bilaabanayaan jooga: beddel kaliya ardayda maqan, daahay ama fasax haysta.	يبدأ الجميع حاضرين: غيّر فقط الطلاب الغائبين أو المتأخرين أو المعذورين.
 Marked by {names} · last saved {time}	Waxaa calaamadeeyay {names} · markii ugu dambeysay {time}	سجّله {names} · آخر حفظ {time}
@@ -23,3 +21,17 @@ Uniform, transport, books…	Labbis, gaadiid, buugaag…	زي مدرسي، نق�
 This class has no monthly fee for that month.	Fasalkan ma laha lacag bishii oo bishaas ah.	لا توجد رسوم شهرية لهذا الصف في ذلك الشهر.
 This differs from the usual monthly fee. Managers may only lower it, within the school's limit.	Tani way ka duwan tahay lacagta bishii ee caadiga ah. Maareeyayaashu waxay hoos u dhigi karaan oo keliya, xadka dugsiga gudihiisa.	هذا يختلف عن الرسوم الشهرية المعتادة. يمكن للمديرين تخفيضه فقط ضمن حد المدرسة.
 Showing {shown} of {total}. Search the parent phone on Student Fees to see them all.	Waxaa la muujinayaa {shown} ka mid ah {total}. Ka raadi taleefanka waalidka Lacagaha Ardayda si aad dhammaan u aragto.	يُعرض {shown} من {total}. ابحث عن هاتف وليّ الأمر في رسوم الطلاب لرؤيتهم جميعًا.
+# Family payment: several children at once
+Same parent — add to this payment:	Waalid isku mid ah — ku dar lacag-bixintan:	وليّ الأمر نفسه — أضف إلى هذه الدفعة:
+Pay for all children	Bixi dhammaan carruurta	الدفع عن جميع الأبناء
+Record payment for {count} children	Diiwaangeli lacagta {count} carruur ah	تسجيل الدفعة عن {count} أبناء
+Each child gets their own receipt.	Ilmo kastaa wuxuu helayaa rasiidkiisa.	يحصل كل ابن على إيصاله الخاص.
+Remove {name} from this payment	Ka saar {name} lacag-bixintan	إزالة {name} من هذه الدفعة
+Clear all	Tirtir dhammaan	إلغاء تحديد الكل
+Select all	Dooro dhammaan	تحديد الكل
+{count} receipts were issued, one for each child.	{count} rasiid ayaa la bixiyay, mid ilmo kasta.	صدرت {count} إيصالات، إيصال لكل ابن.
+Print all receipts	Daabac dhammaan rasiidada	طباعة جميع الإيصالات
+Choose the fees of at least two children.	Dooro khidmadaha ugu yaraan laba carruur ah.	اختر رسوم ابنين على الأقل.
+Each child appears once in a family payment.	Ilmo kastaa hal mar ayuu ka muuqdaa lacag-bixinta qoyska.	يظهر كل ابن مرة واحدة في دفعة العائلة.
+These students do not have the same parent phone. Record their payments one by one.	Ardaydan ma laha taleefan waalid oo isku mid ah. Lacagahooda midba mar diiwaangeli.	ليس لهؤلاء الطلاب رقم هاتف وليّ الأمر نفسه. سجّل دفعاتهم واحدة تلو الأخرى.
+Choose the receipts.	Dooro rasiidada.	اختر الإيصالات.
