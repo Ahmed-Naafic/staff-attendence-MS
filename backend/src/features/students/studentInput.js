@@ -205,14 +205,17 @@ export function readStudentListQuery(query, { role }) {
 // ---- promotion ----------------------------------------------------------------------------------
 
 /** New batch: { fromYearId, toYearId } (the branch is the Manager's). */
-export function readPromotionStart(body) {
-  refuseUnknown(body, ['fromYearId', 'toYearId'], { branchId: 'The branch comes from your account.' });
+/** { fromYearId, toYearId }, and the branch for the School Owner ({ role: 'OWNER' }: branchId required). */
+export function readPromotionStart(body, { role } = {}) {
+  const owner = role === 'OWNER';
+  refuseUnknown(body, ['fromYearId', 'toYearId', ...(owner ? ['branchId'] : [])], owner ? {} : { branchId: 'The branch comes from your account.' });
   const errors = {};
+  if (owner && !isUuid(body.branchId)) errors.branchId = 'Choose the branch.';
   if (!isUuid(body.fromYearId)) errors.fromYearId = 'Choose the previous academic year.';
   if (!isUuid(body.toYearId)) errors.toYearId = 'Choose the new academic year.';
   if (!errors.fromYearId && body.fromYearId === body.toYearId) errors.toYearId = 'Choose a different academic year.';
   check(errors);
-  return { fromYearId: body.fromYearId, toYearId: body.toYearId };
+  return { fromYearId: body.fromYearId, toYearId: body.toYearId, ...(owner && { branchId: body.branchId }) };
 }
 
 /** Decision changes: { items: [{ id, decision, targetSectionId? }] } (1–2000 at once). */

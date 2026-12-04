@@ -39,10 +39,11 @@ export const updateEnrollment = async (role, enrollmentId, values) => (await api
 // ---- promotions ----
 export const loadPromotions = (role) => apiRequest(`${base(role)}/promotions`);
 export const loadPromotion = (role, batchId) => apiRequest(`${base(role)}/promotions/${id(batchId)}`);
-export const startPromotion = (fromYearId, toYearId) => apiRequest('/manager/promotions', { method: 'POST', body: { fromYearId, toYearId } });
-export const refreshPromotion = (batchId) => apiRequest(`/manager/promotions/${id(batchId)}/refresh`, { method: 'POST' });
+/** Manager: their branch; Owner: the branch chosen (branchId). */
+export const startPromotion = (role, { fromYearId, toYearId, branchId }) => apiRequest(`${base(role)}/promotions`, { method: 'POST', body: { fromYearId, toYearId, ...(role === 'OWNER' && { branchId }) } });
+export const refreshPromotion = (role, batchId) => apiRequest(`${base(role)}/promotions/${id(batchId)}/refresh`, { method: 'POST' });
 /** items: [{ id, decision, targetSectionId? }] */
-export const updatePromotionItems = (batchId, items) => apiRequest(`/manager/promotions/${id(batchId)}/items`, { method: 'PATCH', body: { items } });
-export const confirmPromotion = (batchId) => apiRequest(`/manager/promotions/${id(batchId)}/confirm`, { method: 'POST', body: { confirm: 'PROCESS' } });
-export const processPromotion = (batchId) => apiRequest(`/manager/promotions/${id(batchId)}/process`, { method: 'POST' });
-export const retryPromotion = (batchId) => apiRequest(`/manager/promotions/${id(batchId)}/retry`, { method: 'POST' });
+export const updatePromotionItems = (role, batchId, items) => apiRequest(`${base(role)}/promotions/${id(batchId)}/items`, { method: 'PATCH', body: { items } });
+export const confirmPromotion = (role, batchId) => apiRequest(`${base(role)}/promotions/${id(batchId)}/confirm`, { method: 'POST', body: { confirm: 'PROCESS' } });
+export const processPromotion = (role, batchId) => apiRequest(`${base(role)}/promotions/${id(batchId)}/process`, { method: 'POST' });
+export const retryPromotion = (role, batchId) => apiRequest(`${base(role)}/promotions/${id(batchId)}/retry`, { method: 'POST' });
