@@ -318,6 +318,18 @@ export async function afterEnrollment(schoolId, studentId) {
   }
 }
 
+/** After many students are enrolled at once (bulk registration): their fees, as after one enrollment. Never throws. */
+export async function afterBulkEnrollment(schoolId, studentIds) {
+  try {
+    const school = await getPrisma().school.findUnique({ where: { id: schoolId }, select: { feesEnabled: true } });
+    if (!school?.feesEnabled || !studentIds.length) return;
+    await regenerate(schoolId, { studentIds });
+    await syncSchoolExamFees(schoolId);
+  } catch (error) {
+    console.error('[fees] fees after a bulk enrollment failed:', error.message);
+  }
+}
+
 const WITHDRAWN_BEFORE_EXAM = 'The student withdrew before the examination.';
 const WITHDRAWN_MONTH = 'The student withdrew; this month is not charged.';
 const WITHDRAWAL_REASONS = [WITHDRAWN_BEFORE_EXAM, WITHDRAWN_MONTH];

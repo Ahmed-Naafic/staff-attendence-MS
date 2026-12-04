@@ -273,6 +273,51 @@ describe('enrollment', () => {
     assert.deepEqual([res.body.enrollment.section.displayName, res.body.enrollment.result], ['Grade 6B', 'passed']);
   });
 
+  test('bulk registration: every row checked, duplicates confirmed, all or none, optionally enrolled', async () => {
+    const existing = (await register()).body.student;
+    const twin = { firstName: existing.firstName, lastName: existing.lastName, gender: 'female', dateOfBirth: existing.dateOfBirth, guardianName: 'Hodan Ali', guardianPhone: '+252 61 2345678' };
+    const a = profile();
+    const b = profile();
+    const rows = [a, b, { ...profile(), guardianPhone: '' }, twin, { ...a }];
+    const bulk = (who, path, body) => as(who)(`/api/${who.startsWith('OWNER') ? 'owner' : 'manager'}/students/bulk${path}`, { method: 'POST', body });
+    const where = { branchId: branches.A1.id, sectionId: sections['6A'].id };
+
+    // Preview: nothing saved; each row's problem and possible duplicates.
+    const preview = await bulk('OWNER_A', '/preview', { rows, ...where });
+    assert.equal(preview.status, 200);
+    assert.deepEqual(preview.body.summary, { total: 5, invalid: 1, duplicates: 2 });
+    assert.ok(preview.body.rows[2].errors.guardianPhone);
+    assert.deepEqual(preview.body.rows[3].duplicates, [existing.studentNumber]);
+    assert.equal(preview.body.rows[4].sameAs, 1);
+    assert.equal(preview.body.section.displayName, 'Grade 6A');
+    assert.equal((await bulk('OWNER_B', '/preview', { rows, ...where })).status, 404, 'another school’s branch');
+    assert.equal((await bulk('MANAGER_A1', '/preview', { rows, ...where })).status, 400, 'a Manager’s branch comes from the account');
+
+    // All or none: an invalid row or an unconfirmed duplicate registers nobody.
+    const before = await prisma.student.count({ where: { schoolId: schools.A.id } });
+    const invalid = await bulk('OWNER_A', '', { rows, ...where });
+    assert.equal(invalid.status, 400);
+    assert.equal(invalid.body.details.rows[0].row, 3);
+    const valid = [a, b, twin];
+    const unconfirmed = await bulk('OWNER_A', '', { rows: valid, ...where });
+    assert.equal(unconfirmed.body.code, 'POSSIBLE_DUPLICATE');
+    assert.equal(await prisma.student.count({ where: { schoolId: schools.A.id } }), before);
+
+    const done = await bulk('OWNER_A', '', { rows: valid, ...where, confirm: [3] });
+    assert.equal(done.status, 201);
+    assert.equal(done.body.students.length, 3);
+    const numbers = done.body.students.map((x) => Number(x.studentNumber.slice(1)));
+    assert.deepEqual(numbers, [numbers[0], numbers[0] + 1, numbers[0] + 2], 'Student IDs in row order');
+    const made = await prisma.student.findMany({ where: { id: { in: done.body.students.map((x) => x.id) } }, include: { enrollments: true } });
+    assert.ok(made.every((m) => m.status === 'ENROLLED' && m.branchId === branches.A1.id && m.enrollments[0]?.sectionId === sections['6A'].id));
+    assert.ok(await prisma.auditEvent.findFirst({ where: { schoolId: schools.A.id, action: 'STUDENTS_BULK_REGISTERED', actorRole: 'OWNER' } }));
+
+    // A Manager registers in their own branch, pending enrollment without a section.
+    const mine = await bulk('MANAGER_A1', '', { rows: [profile()] });
+    assert.equal(mine.status, 201);
+    assert.equal((await prisma.student.findUnique({ where: { id: mine.body.students[0].id } })).status, 'PENDING_ENROLLMENT');
+  });
+
   test('the School Owner enrolls a student in a section of their own branch', async () => {
     const student = (await register()).body.student;
     const enrollAs = (who, sectionId) => as(who)(`/api/owner/students/${student.id}/enrollments`, { method: 'POST', body: { sectionId } });

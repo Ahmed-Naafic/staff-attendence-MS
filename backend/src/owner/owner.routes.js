@@ -89,9 +89,10 @@ import {
   updateClass,
   updateSection,
 } from '../features/classes/classes.service.js';
-import { readBranchTransfer, readEnrollment, readEnrollmentUpdate, readPromotionChanges, readPromotionConfirm, readPromotionStart, readStudentListQuery, readStudentRegistration, readStudentUpdate, readTransferOut } from '../features/students/studentInput.js';
+import { readBranchTransfer, readBulkRegistration, readEnrollment, readEnrollmentUpdate, readPromotionChanges, readPromotionConfirm, readPromotionStart, readStudentListQuery, readStudentRegistration, readStudentUpdate, readTransferOut } from '../features/students/studentInput.js';
+import { previewBulkRegistration, registerStudentsInBulk } from '../features/students/studentBulk.service.js';
 import { deleteStudent, enrollStudent, getStudent, listStudents, registerStudent, transferOutStudent, transferStudentBranch, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
-import { afterEnrollment, afterTransferOutUndone, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
+import { afterBulkEnrollment, afterEnrollment, afterTransferOutUndone, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
 import { confirmPromotion, getPromotion, listPromotions, processPromotion, refreshPromotion, retryPromotion, startPromotion, updatePromotionItems } from '../features/students/promotions.service.js';
 import { readAcademicYearCreation, readAcademicYearStart, readAcademicYearUpdate } from '../features/academic-years/academicYearInput.js';
 import {
@@ -372,6 +373,17 @@ ownerRouter.post('/students', async (req, res) => {
 ownerRouter.patch('/students/:id', async (req, res) => {
   const today = new Date().toISOString().slice(0, 10);
   res.json({ student: await updateStudent(studentScope(req), req.params.id, readStudentUpdate(jsonBody(req), { today }), req.user, req) });
+});
+// Bulk registration: preview every row (nothing is saved), then register them all (and enroll them in a section).
+ownerRouter.post('/students/bulk/preview', async (req, res) => {
+  const today = new Date().toISOString().slice(0, 10);
+  res.json(await previewBulkRegistration(studentScope(req), readBulkRegistration(jsonBody(req), { role: 'OWNER' }), { today }));
+});
+ownerRouter.post('/students/bulk', async (req, res) => {
+  const today = new Date().toISOString().slice(0, 10);
+  const result = await registerStudentsInBulk(studentScope(req), readBulkRegistration(jsonBody(req), { role: 'OWNER' }), req.user, req, { today });
+  if (result.section) await afterBulkEnrollment(req.school.id, result.students.map((s) => s.id));
+  res.status(201).json(result);
 });
 // Move an enrolled student to another branch (their financial account goes with them; examination fees follow).
 ownerRouter.post('/students/:id/transfer-branch', async (req, res) => {

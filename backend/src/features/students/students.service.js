@@ -120,7 +120,7 @@ async function findEnrollment(client, scope, id) {
 }
 
 /** A section a student can be placed in: of the branch, active, of an active class, in a planned or current year. */
-async function findPlaceableSection(client, scope, branchId, id) {
+export async function findPlaceableSection(client, scope, branchId, id) {
   const section = isUuid(id)
     ? await client.section.findFirst({ where: { id, schoolId: scope.school.id, branchId }, include: { class: true, academicYear: true } })
     : null;
@@ -133,8 +133,8 @@ async function findPlaceableSection(client, scope, branchId, id) {
 
 // ---- audit ----------------------------------------------------------------------------------------
 
-const actorOf = (user) => ({ id: user.id, name: user.name, role: user.role });
-const studentTarget = (s) => ({ type: 'student', id: s.id, name: `${fullName(s)} (${s.studentNumber})` });
+export const actorOf = (user) => ({ id: user.id, name: user.name, role: user.role });
+export const studentTarget = (s) => ({ type: 'student', id: s.id, name: `${fullName(s)} (${s.studentNumber})` });
 const LABELS = {
   firstName: 'First name',
   middleName: 'Middle name',

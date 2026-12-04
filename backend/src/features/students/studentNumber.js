@@ -45,8 +45,14 @@ export function formatStudentNumber(school, n) {
  * transaction back, so no number is consumed.
  */
 export async function nextStudentNumber(tx, schoolId) {
-  const [row] = await tx.$queryRaw`UPDATE "School" SET "studentSequence" = "studentSequence" + 1 WHERE "id" = ${schoolId} RETURNING "studentSequence", "name", "code"`;
-  return formatStudentNumber(row, Number(row.studentSequence));
+  return (await reserveStudentNumbers(tx, schoolId, 1))[0];
+}
+
+/** The school's next `count` Student IDs, in order, taken at once (bulk registration); same rules. */
+export async function reserveStudentNumbers(tx, schoolId, count) {
+  const [row] = await tx.$queryRaw`UPDATE "School" SET "studentSequence" = "studentSequence" + ${count} WHERE "id" = ${schoolId} RETURNING "studentSequence", "name", "code"`;
+  const last = Number(row.studentSequence);
+  return Array.from({ length: count }, (_, i) => formatStudentNumber(row, last - count + 1 + i));
 }
 
 /** Locks Student ID numbering for the school (taken before any branch lock). */
