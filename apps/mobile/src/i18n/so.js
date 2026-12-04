@@ -285,6 +285,7 @@ export default {
   "Choose at least one working day.": "Dooro ugu yaraan hal maalin shaqo.",
   "Choose at most {REPORT_MAX_DAYS} days.": "Dooro ugu badnaan {REPORT_MAX_DAYS} maalmood.",
   "Choose at most {SCHOOLS_MAX} schools, or all schools.": "Dooro ugu badnaan {SCHOOLS_MAX} dugsi, ama dhammaan dugsiyada.",
+  "Choose class, section, family or student.": "Dooro fasal, qayb, qoys ama arday.",
   "Choose daily, weekly or monthly.": "Dooro maalinle, toddobaadle ama bille.",
   "Choose from the list.": "Ka dooro liiska.",
   "Choose how it was sent.": "Dooro sida loo diray.",

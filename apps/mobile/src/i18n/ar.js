@@ -285,6 +285,7 @@ export default {
   "Choose at least one working day.": "اختر يوم عمل واحدًا على الأقل.",
   "Choose at most {REPORT_MAX_DAYS} days.": "اختر {REPORT_MAX_DAYS} يومًا على الأكثر.",
   "Choose at most {SCHOOLS_MAX} schools, or all schools.": "اختر {SCHOOLS_MAX} مدرسة على الأكثر، أو كل المدارس.",
+  "Choose class, section, family or student.": "اختر الصف أو الشعبة أو العائلة أو الطالب.",
   "Choose daily, weekly or monthly.": "اختر يوميًا أو أسبوعيًا أو شهريًا.",
   "Choose from the list.": "اختر من القائمة.",
   "Choose how it was sent.": "اختر طريقة الإرسال.",

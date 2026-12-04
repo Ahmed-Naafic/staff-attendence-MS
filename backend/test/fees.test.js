@@ -761,7 +761,7 @@ describe('Fee Management', () => {
     assert.equal(again.status, 409);
     assert.equal(again.body.code, 'NOTHING_TO_CHARGE');
     const event = await prisma.auditEvent.findFirst({ where: { schoolId: ctx.school.id, action: 'FEE_CHARGE_ADDED', targetType: 'class' }, orderBy: { occurredAt: 'desc' } });
-    assert.match(event.description, new RegExp(`charged by hand to ${rest.length} student`));
+    assert.ok(event.description.includes(`charged by hand (by class) to ${rest.length} student`), event.description);
 
     // The other branch's Manager charges their own students only.
     const north = await manager2('/monthly-charges/preview', { method: 'POST', body });
@@ -805,6 +805,45 @@ describe('Fee Management', () => {
     ok(listed);
     assert.deepEqual(ids(listed.body.items.map((r) => r.student)), [S.s1.id, S.s2.id, S.s4.id].sort());
     assert.deepEqual(ids((await manager('/payers?q=617234312')).body.items), inMain, 'a Manager: their branch only');
+  });
+
+  test('a month can be charged by family (same parent phone) or to one student; by section too', async () => {
+    const m = addMonths(month, 3).slice(0, 7);
+    // s1, s2 and s4 share a parent (previous test; s1 was moved to North earlier, s4 is North); s3 has another parent.
+    const family = await owner('/monthly-charges/preview', { method: 'POST', body: { by: 'family', student: S.s2.id, month: m } });
+    ok(family);
+    const ids = [...family.body.students, ...family.body.skipped].map((x) => x.id);
+    for (const s of [S.s1, S.s2, S.s4]) assert.ok(ids.includes(s.id), `family member ${s.id}`);
+    assert.ok(!ids.includes(S.s3.id), 'another parent');
+    assert.equal(family.body.group.type, 'family');
+    assert.ok(family.body.family.guardianPhone);
+    // A Manager charges the family members of their own branch only.
+    const mine = await manager('/monthly-charges/preview', { method: 'POST', body: { by: 'family', student: S.s2.id, month: m } });
+    ok(mine);
+    const mineIds = [...mine.body.students, ...mine.body.skipped].map((x) => x.id);
+    assert.ok(mineIds.includes(S.s2.id));
+    assert.ok(!mineIds.includes(S.s1.id) && !mineIds.includes(S.s4.id), 'not another branch');
+    assert.equal((await manager('/monthly-charges/preview', { method: 'POST', body: { by: 'family', student: S.s4.id, month: m } })).status, 404, 'a student of another branch');
+    assert.equal((await manager('/monthly-charges/preview', { method: 'POST', body: { by: 'family', month: m } })).status, 400);
+    assert.equal((await manager('/monthly-charges/preview', { method: 'POST', body: { by: 'team', student: S.s1.id, month: m } })).status, 400);
+
+    const chargedFamily = await owner('/monthly-charges', { method: 'POST', body: { by: 'family', student: S.s2.id, month: m } });
+    ok(chargedFamily, 201);
+    assert.equal(chargedFamily.body.charged, family.body.students.length);
+    const event = await prisma.auditEvent.findFirst({ where: { schoolId: ctx.school.id, action: 'FEE_CHARGE_ADDED', targetType: 'family' }, orderBy: { occurredAt: 'desc' } });
+    assert.match(event.description, /by family/);
+    assert.equal((await owner('/monthly-charges', { method: 'POST', body: { by: 'family', student: S.s4.id, month: m } })).body.code, 'NOTHING_TO_CHARGE', 'never twice');
+
+    // One student: s3, for another month.
+    const m2 = addMonths(month, 4).slice(0, 7);
+    const one = await manager('/monthly-charges/preview', { method: 'POST', body: { by: 'student', student: S.s3.id, month: m2 } });
+    ok(one);
+    assert.deepEqual([...one.body.students, ...one.body.skipped].map((x) => x.id), [S.s3.id]);
+    if (one.body.students.length) ok(await manager('/monthly-charges', { method: 'POST', body: { by: 'student', student: S.s3.id, month: m2 } }), 201);
+
+    // By section needs the section.
+    assert.equal((await manager('/monthly-charges/preview', { method: 'POST', body: { by: 'section', class: ctx.class.id, month: m2 } })).status, 400);
+    ok(await manager('/monthly-charges/preview', { method: 'POST', body: { by: 'section', class: ctx.class.id, section: ctx.secA.id, month: m2 } }));
   });
 
   test('a parent pays for several children at once: one payment and receipt per child, all or none', async () => {

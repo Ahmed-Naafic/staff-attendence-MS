@@ -71,3 +71,16 @@ Not the same name in the same class as {v1}: {v2}.	Ma aha magac isku mid ah oo f
 Confirm with "REMOVE": the removed registrations cannot be restored.	Ku xaqiiji "REMOVE": diiwaangelinnada la saaray dib looma soo celin karo.	أكّد بكلمة "REMOVE": لا يمكن استعادة التسجيلات المحذوفة.
 Choose the registrations to remove (1–10).	Dooro diiwaangelinnada la saarayo (1–10).	اختر التسجيلات المراد حذفها (1–10).
 The registration to keep cannot also be removed.	Diiwaangelinta la hayo lama saari karo.	لا يمكن حذف التسجيل المُبقى أيضًا.
+Charges one month by class, section, family or student, to everyone not charged for it yet: their usual monthly fee, with their discounts. Nobody is charged twice.	Wuxuu ku dalacaa hal bil fasal, qayb, qoys ama arday, qof kasta oo aan weli loo dalacin: lacagtiisa bishii caadiga ah, oo leh dhimistiisa. Qofna laba jeer looma dalaco.	يحتسب شهرًا واحدًا حسب الصف أو الشعبة أو العائلة أو الطالب، لكل من لم يُحتسب له بعد: رسومه الشهرية المعتادة مع خصوماته. لا يُحتسب على أحد مرتين.
+Charge by	Ku dalac	الاحتساب حسب
+By {what}	Iyadoo loo eegayo {what}	حسب {what}
+Family of {name} ({phone})	Qoyska {name} ({phone})	عائلة {name} ({phone})
+Choose any child of the family: all children with the same parent phone are charged.	Dooro ilmo kasta oo qoyska ka mid ah: dhammaan carruurta leh isla taleefanka waalidka ayaa loo dalacayaa.	اختر أي طفل من العائلة: يُحتسب على جميع الأطفال الذين لهم رقم هاتف وليّ الأمر نفسه.
+{month} is a month without a fee for {classes} in the fee structure. Charge it only if it is really owed.	{month} waa bil aan lacag lahayn {classes} qaab-dhismeedka lacagta. Dalac kaliya haddii run ahaantii lagu leeyahay.	{month} شهر بلا رسوم لـ {classes} في هيكل الرسوم. احتسبه فقط إذا كان مستحقًا فعلًا.
+Not enrolled this year.	Sannadkan lama diiwaangelin.	غير مسجّل هذا العام.
+Choose class, section, family or student.	Dooro fasal, qayb, qoys ama arday.	اختر الصف أو الشعبة أو العائلة أو الطالب.
+Adjust monthly fee · {name}	Hagaaji lacagta bishii · {name}	تعديل الرسوم الشهرية · {name}
+Monthly fee adjusted; {count} unpaid months updated.	Lacagta bishii waa la hagaajiyay; {count} bilood oo aan la bixin ayaa la cusboonaysiiyay.	عُدّلت الرسوم الشهرية؛ وحُدّث {count} من الأشهر غير المدفوعة.
+Monthly fee adjusted.	Lacagta bishii waa la hagaajiyay.	عُدّلت الرسوم الشهرية.
+Adjustment ended.	Hagaajinta waa la joojiyay.	انتهى التعديل.
+Monthly fees generated from now on use their class, section or family fee. Fees already charged keep their amounts.	Lacagaha bishii ee hadda ka dib la sameeyo waxay isticmaalayaan lacagta fasalka, qaybta ama qoyska. Lacagaha horay loo dalacay qiimahoodii ayay haystaan.	الرسوم الشهرية المُنشأة من الآن تستخدم رسوم الصف أو الشعبة أو العائلة. تحتفظ الرسوم المحتسبة سابقًا بمبالغها.
