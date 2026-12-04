@@ -43,3 +43,31 @@ Two real students can share a name. If a child was registered twice, open the ex
 Born {date}	Dhashay {date}	تاريخ الميلاد {date}
 Guardian {phone}	Waalidka {phone}	وليّ الأمر {phone}
 Registered {date}	La diiwaangeliyay {date}	سُجّل {date}
+Students with the same name in the same class. Check them and delete any registered twice.	Arday magac isku mid ah ku leh fasal isku mid ah. Hubi oo tirtir kuwa laba jeer la diiwaangeliyay.	طلاب بالاسم نفسه في الصف نفسه. تحقّق منهم واحذف من سُجّل مرتين.
+No possible duplicates	Ma jiraan laba-nuqul suurtagal ah	لا توجد تكرارات محتملة
+Give a reason (at least 3 characters).	Sheeg sababta (ugu yaraan 3 xaraf).	اذكر السبب (3 أحرف على الأقل).
+Only for a registration made by mistake, such as a child registered twice. It cannot be undone. A student with attendance, marks or payments cannot be deleted: transfer them out instead.	Kaliya diiwaangelin qalad ah, sida ilmo laba jeer la diiwaangeliyay. Dib looma celin karo. Arday leh xaadirin, dhibcood ama lacag-bixin lama tirtiri karo: u wareeji dibadda.	فقط لتسجيل تمّ بالخطأ، مثل طفل سُجّل مرتين. لا يمكن التراجع عنه. لا يمكن حذف طالب لديه حضور أو درجات أو مدفوعات: انقله للخارج بدلًا من ذلك.
+Registered twice by mistake	Laba jeer ayaa qalad loo diiwaangeliyay	سُجّل مرتين بالخطأ
+{count} attendance records	{count} diiwaan xaadirin	{count} سجلات حضور
+{count} examination records	{count} diiwaan imtixaan	{count} سجلات امتحان
+{count} unpaid fees	{count} lacag aan la bixin	{count} رسوم غير مدفوعة
+{count} payments	{count} lacag-bixin	{count} مدفوعات
+Nothing recorded	Waxba lama diiwaangelin	لا يوجد شيء مسجّل
+Kept {kept}; removed {removed}.	Waa la hayaa {kept}; waa la saaray {removed}.	تم الإبقاء على {kept}؛ وحُذف {removed}.
+Keep {studentNumber}	Hay {studentNumber}	أبقِ {studentNumber}
+Removing…	Waa la saarayaa…	جارٍ الحذف…
+Remove {count} and keep {studentNumber}	Saar {count} oo hay {studentNumber}	احذف {count} وأبقِ {studentNumber}
+This cannot be removed	Tan lama saari karo	لا يمكن حذف هذا
+{ids} has payments, invoices or a promotion, which are never deleted. Keep that registration instead, or reverse its payments first.	{ids} waxay leedahay lacag-bixin, qaansheeg ama dallacaad, oo aan waligood la tirtirin. Hay diiwaangelintaas, ama marka hore dib u celi lacag-bixinteeda.	لدى {ids} مدفوعات أو فواتير أو ترفيع، ولا تُحذف أبدًا. أبقِ ذلك التسجيل بدلًا من ذلك، أو ألغِ مدفوعاته أولًا.
+Payments, invoices or a promotion are never deleted, and these registrations have them: {v1}. Keep that registration instead, or reverse its payments first.	Lacag-bixin, qaansheeg ama dallacaad waligood lama tirtiro, diiwaangelinnadan ayaana leh: {v1}. Hay diiwaangelintaas, ama marka hore dib u celi lacag-bixinteeda.	المدفوعات والفواتير والترفيع لا تُحذف أبدًا، وهذه التسجيلات لديها ذلك: {v1}. أبقِ ذلك التسجيل بدلًا من ذلك، أو ألغِ مدفوعاته أولًا.
+This cannot be undone	Tan dib looma celin karo	لا يمكن التراجع عن هذا
+Only if they are the same child registered twice. The registrations below are deleted with their attendance, examination records and unpaid fees. Two real students can share a name: check the date of birth and guardian first.	Kaliya haddii ay yihiin isla ilmo laba jeer la diiwaangeliyay. Diiwaangelinnada hoose waxaa lala tirtirayaa xaadirintooda, diiwaannada imtixaanka iyo lacagaha aan la bixin. Laba arday oo dhab ah ayaa magac wadaagi kara: marka hore hubi taariikhda dhalashada iyo waalidka.	فقط إذا كانوا الطفل نفسه مسجّلًا مرتين. تُحذف التسجيلات أدناه مع حضورها وسجلات امتحاناتها ورسومها غير المدفوعة. قد يشترك طالبان حقيقيان في الاسم: تحقّق من تاريخ الميلاد ووليّ الأمر أولًا.
+Kept	La hayo	المُبقى
+Removed	La saaray	المحذوف
+Has payments or a promotion	Wuxuu leeyahay lacag-bixin ama dallacaad	لديه مدفوعات أو ترفيع
+If a child was registered twice, choose Keep this one on the registration to keep (usually the one with attendance, marks or payments); the others are removed. Two real students can share a name.	Haddii ilmo laba jeer la diiwaangeliyay, dooro Hay kan diiwaangelinta la hayn doono (badanaa ta leh xaadirin, dhibcood ama lacag-bixin); kuwa kale waa la saarayaa. Laba arday oo dhab ah ayaa magac wadaagi kara.	إذا سُجّل طفل مرتين، اختر «أبقِ هذا» على التسجيل الذي تريد إبقاءه (عادةً الذي لديه حضور أو درجات أو مدفوعات)؛ وتُحذف البقية. قد يشترك طالبان حقيقيان في الاسم.
+Keep this one	Hay kan	أبقِ هذا
+Not the same name in the same class as {v1}: {v2}.	Ma aha magac isku mid ah oo fasal isku mid ah kula jira {v1}: {v2}.	ليس بالاسم نفسه في الصف نفسه مثل {v1}: {v2}.
+Confirm with "REMOVE": the removed registrations cannot be restored.	Ku xaqiiji "REMOVE": diiwaangelinnada la saaray dib looma soo celin karo.	أكّد بكلمة "REMOVE": لا يمكن استعادة التسجيلات المحذوفة.
+Choose the registrations to remove (1–10).	Dooro diiwaangelinnada la saarayo (1–10).	اختر التسجيلات المراد حذفها (1–10).
+The registration to keep cannot also be removed.	Diiwaangelinta la hayo lama saari karo.	لا يمكن حذف التسجيل المُبقى أيضًا.

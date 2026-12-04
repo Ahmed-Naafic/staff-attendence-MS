@@ -44,10 +44,11 @@ import {
   readStudentRegistration,
   readStudentUpdate,
   readTransferOut,
+  readKeepDuplicate,
 } from '../features/students/studentInput.js';
 import { previewBulkRegistration, registerStudentsInBulk } from '../features/students/studentBulk.service.js';
 import { duplicatesQuery, listPossibleDuplicates } from '../features/students/studentDuplicates.js';
-import { deleteStudent, enrollStudent, getStudent, listStudents, registerStudent, transferOutStudent, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
+import { deleteStudent, enrollStudent, keepDuplicate, getStudent, listStudents, registerStudent, transferOutStudent, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
 import {
   confirmPromotion,
   getPromotion,
@@ -282,6 +283,10 @@ managerRouter.post('/students/:id/undo-transfer-out', async (req, res) => {
   res.json({ student });
 });
 // Delete a registration made by mistake (only while nothing is recorded for the student; else 409 STUDENT_HAS_RECORDS).
+// Possible duplicates → keep this registration and remove the others named (with what only they have; never money).
+managerRouter.post('/students/:id/keep-duplicate', async (req, res) => {
+  res.json(await keepDuplicate(classScope(req), req.params.id, readKeepDuplicate(jsonBody(req)), req.user, req));
+});
 managerRouter.post('/students/:id/delete', async (req, res) => {
   res.json(await deleteStudent(classScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req));
 });

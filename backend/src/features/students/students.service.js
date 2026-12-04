@@ -1,5 +1,5 @@
 import { Prisma } from '@prisma/client';
-import { conflict, notFound } from '../../common/httpError.js';
+import { badRequest, conflict, notFound } from '../../common/httpError.js';
 import { pageWindow } from '../../common/listQuery.js';
 import { isUuid } from '../../common/validate.js';
 import { getPrisma } from '../../config/prisma.js';
@@ -9,7 +9,7 @@ import { operatingState } from '../branches/branches.service.js';
 import { resolveYear } from '../classes/classes.service.js';
 import { sectionDisplayName } from '../classes/classInput.js';
 import { studentNameKey } from './studentInput.js';
-import { classmatesNamed } from './studentDuplicates.js';
+import { classmatesNamed, duplicateRecords } from './studentDuplicates.js';
 import { formerNumberMatch, lockStudentNumbers, nextStudentNumber } from './studentNumber.js';
 
 /*
@@ -549,6 +549,94 @@ export async function deleteStudent(scope, id, { reason }, user, req) {
     });
   });
   return { id: existing.id };
+}
+
+// ---- possible duplicates: keep one registration -----------------------------------------------------
+
+const DUPLICATE_BLOCKED = (numbers) =>
+  conflict(
+    'DUPLICATE_HAS_PAYMENTS',
+    `Payments, invoices or a promotion are never deleted, and these registrations have them: ${numbers.join(', ')}. Keep that registration instead, or reverse its payments first.`,
+    { studentNumbers: numbers },
+  );
+
+/**
+ * Possible duplicates → keep one (School Owner or the branch's Manager), with a reason and
+ * `confirm: 'REMOVE'`: each of `remove` must be the same full name actively enrolled in the same class
+ * and year as the kept student (else 409 NOT_DUPLICATES). They are deleted with what is recorded only
+ * for them — attendance marks and excuses, examination seats, marks and results, discounts, fee
+ * adjustments and fees nobody paid — all together or none. Money is never deleted: a copy with
+ * payments, invoices, paid fees or a promotion stops it (409 DUPLICATE_HAS_PAYMENTS). Audited per copy.
+ */
+export async function keepDuplicate(scope, keepId, { remove, reason }, user, req) {
+  const prisma = getPrisma();
+  const kept = await findStudent(prisma, scope, keepId);
+  if (remove.includes(kept.id)) throw badRequest('The registration to keep cannot also be removed.');
+  const removed = await getPrisma().$transaction(
+    async (tx) => {
+      const others = [];
+      for (const id of remove) others.push(await findStudent(tx, scope, id));
+      for (const branchId of [...new Set([kept.branchId, ...others.map((o) => o.branchId)])].sort()) await lockBranchForStudents(tx, scope, branchId);
+      for (const s of [kept, ...others]) await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`fee-account:${s.id}`}))`;
+      // Same name, actively enrolled in the same class and year as the kept registration.
+      const places = await tx.enrollment.findMany({ where: { studentId: kept.id, status: 'ACTIVE' }, select: { academicYearId: true, section: { select: { classId: true } } } });
+      const keptName = (await tx.student.findUnique({ where: { id: kept.id }, select: { nameKey: true } })).nameKey;
+      const notTwins = [];
+      for (const other of others) {
+        const same =
+          other.nameKey === keptName &&
+          places.length > 0 &&
+          (await tx.enrollment.count({ where: { studentId: other.id, status: 'ACTIVE', OR: places.map((p) => ({ academicYearId: p.academicYearId, section: { classId: p.section.classId } })) } })) > 0;
+        if (!same) notTwins.push(other.studentNumber);
+      }
+      if (notTwins.length) throw conflict('NOT_DUPLICATES', `Not the same name in the same class as ${kept.studentNumber}: ${notTwins.join(', ')}.`, { studentNumbers: notTwins });
+      const records = await duplicateRecords(tx, others.map((o) => o.id));
+      const blocked = others.filter((o) => records[o.id].payments || records[o.id].promotion).map((o) => o.studentNumber);
+      if (blocked.length) throw DUPLICATE_BLOCKED(blocked);
+
+      for (const other of others) {
+        const studentId = other.id;
+        const obligations = (await tx.feeObligation.findMany({ where: { studentId }, select: { id: true } })).map((o) => o.id);
+        await tx.studentAttendanceChange.deleteMany({ where: { entry: { studentId } } });
+        await tx.studentAttendanceEntry.deleteMany({ where: { studentId } });
+        await tx.studentExcuse.deleteMany({ where: { studentId } });
+        await tx.examMark.deleteMany({ where: { studentId } });
+        await tx.examResult.deleteMany({ where: { studentId } });
+        await tx.examSeat.deleteMany({ where: { studentId } });
+        if (obligations.length) {
+          await tx.feeObligationDiscount.deleteMany({ where: { obligationId: { in: obligations } } });
+          await tx.feeObligationChange.deleteMany({ where: { obligationId: { in: obligations } } });
+          await tx.feeObligation.deleteMany({ where: { id: { in: obligations } } });
+        }
+        await tx.studentDiscount.deleteMany({ where: { studentId } });
+        await tx.studentFeeAdjustment.deleteMany({ where: { studentId } });
+        await tx.feeClearanceException.deleteMany({ where: { studentId } });
+        await tx.feeReminderLog.deleteMany({ where: { studentId } });
+        await tx.enrollment.updateMany({ where: { studentId }, data: { previousEnrollmentId: null } });
+        const enrollments = await tx.enrollment.deleteMany({ where: { studentId } });
+        await tx.student.delete({ where: { id: studentId } });
+        const r = records[studentId];
+        await audit(tx, AUDIT_ACTIONS.STUDENT_DELETED, other, {
+          scope,
+          user,
+          req,
+          description: `Duplicate registration ${fullName(other)} (${other.studentNumber}) removed, keeping ${kept.studentNumber}. Reason: ${reason}`,
+          fields: [
+            { field: 'Student', from: `${fullName(other)} (${other.studentNumber})`, to: null },
+            { field: 'Kept registration', from: null, to: kept.studentNumber },
+            { field: 'Enrollments removed', from: null, to: String(enrollments.count) },
+            { field: 'Attendance records removed', from: null, to: String(r.attendance) },
+            { field: 'Examination records removed', from: null, to: String(r.examinations) },
+            { field: 'Unpaid fees removed', from: null, to: String(r.unpaidFees) },
+            { field: 'Reason', from: null, to: reason },
+          ],
+        });
+      }
+      return others.map((o) => o.studentNumber);
+    },
+    { timeout: 60000, maxWait: 10000 },
+  );
+  return { kept: { id: kept.id, studentNumber: kept.studentNumber }, removed };
 }
 
 /**

@@ -6,6 +6,7 @@ import MoreScreen from '../more/MoreScreen';
 import {
   ManagerAttendanceScreen,
   ManagerClassesScreen,
+  ManagerDuplicatesScreen,
   ManagerExamsScreen,
   ManagerHomeScreen,
   ManagerSectionTimetableScreen,
@@ -26,6 +27,7 @@ export const managerTabs = [
 
 export const managerStack = [
   ['ManagerStudent', ManagerStudentScreen],
+  ['ManagerDuplicates', ManagerDuplicatesScreen],
   ['SessionMarks', SessionMarksScreen],
   ['ManagerStaff', ManagerStaffScreen],
   ['ManagerClasses', ManagerClassesScreen],

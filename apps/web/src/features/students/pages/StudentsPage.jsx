@@ -247,7 +247,17 @@ export default function StudentsPage() {
           navigate(`/students/${student.id}`);
         }}
       />
-      <DuplicatesModal owner={owner} duplicates={duplicates} open={showDuplicates} onClose={() => setShowDuplicates(false)} />
+      <DuplicatesModal
+        role={role}
+        owner={owner}
+        duplicates={duplicates}
+        open={showDuplicates}
+        onClose={() => setShowDuplicates(false)}
+        onChanged={() => {
+          duplicates.retry?.();
+          students.retry?.();
+        }}
+      />
       <BulkRegisterModal
         role={role}
         branches={branches.data}

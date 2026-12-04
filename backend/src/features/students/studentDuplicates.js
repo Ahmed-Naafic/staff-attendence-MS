@@ -38,10 +38,42 @@ export async function classmatesNamed(client, { academicYearId, classId, nameKey
   return found;
 }
 
+/** What removing a duplicate copy would take with it (and what stops it: money and promotions). */
+export async function duplicateRecords(client, studentIds) {
+  const ids = [...new Set(studentIds)];
+  const counts = Object.fromEntries(ids.map((id) => [id, { attendance: 0, examinations: 0, unpaidFees: 0, payments: 0, promotion: 0 }]));
+  if (!ids.length) return counts;
+  const by = (rows, key) => rows.forEach((r) => (counts[r.studentId][key] += r._count._all));
+  const where = { studentId: { in: ids } };
+  const group = (model, extra = {}) => client[model].groupBy({ by: ['studentId'], where: { ...where, ...extra }, _count: { _all: true } });
+  const [entries, excuses, marks, seats, payments, invoices, paidFees, unpaidFees, promotion] = await Promise.all([
+    group('studentAttendanceEntry'),
+    group('studentExcuse'),
+    group('examMark'),
+    group('examSeat'),
+    group('feePayment'),
+    group('feeInvoice'),
+    group('feeObligation', { OR: [{ paidAmount: { gt: 0 } }, { allocations: { some: {} } }, { invoiceLines: { some: {} } }] }),
+    group('feeObligation', { paidAmount: 0, allocations: { none: {} }, invoiceLines: { none: {} } }),
+    group('promotionItem'),
+  ]);
+  by(entries, 'attendance');
+  by(excuses, 'attendance');
+  by(marks, 'examinations');
+  by(seats, 'examinations');
+  by(payments, 'payments');
+  by(invoices, 'payments');
+  by(paidFees, 'payments');
+  by(unpaidFees, 'unpaidFees');
+  by(promotion, 'promotion');
+  return counts;
+}
+
 /**
  * The groups of possible duplicates of a year (the current one by default): students with the same
  * full name actively enrolled in the same class; a Manager's own branch, an Owner's school (or a branch).
- * → { academicYear, groups: [{ class, name, students: [{ id, studentNumber, name, section, dateOfBirth, gender, guardianPhone, registeredAt, branch }] }] }
+ * → { academicYear, groups: [{ class, name, students: [{ id, studentNumber, name, section, dateOfBirth, gender, guardianPhone, registeredAt, branch,
+ *   records: { attendance, examinations, unpaidFees, payments, promotion } }] }] }
  */
 export async function listPossibleDuplicates(scope, { academicYear, branch }) {
   const prisma = getPrisma();
@@ -93,6 +125,9 @@ export async function listPossibleDuplicates(scope, { academicYear, branch }) {
       branch: e.branch,
     });
   }
+  // What removing each copy would take with it, and what stops it (shown before the user confirms).
+  const records = await duplicateRecords(prisma, enrollments.map((e) => e.student.id));
+  for (const group of groups.values()) for (const st of group.students) st.records = records[st.id];
   const list = [...groups.values()]
     .sort((a, b) => a.order - b.order || a.class.name.localeCompare(b.class.name) || a.name.localeCompare(b.name))
     .map(({ order, ...group }) => group);
