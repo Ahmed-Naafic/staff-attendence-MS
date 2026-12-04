@@ -49,6 +49,22 @@ test('wrong credentials or a suspended account: the server’s message, nothing 
   expect([...global.__secureStore.keys()].filter((k) => k.startsWith('edutrack.session.'))).toEqual([]);
 });
 
+test('a teacher in two schools: choose the school, then sign in to it', async () => {
+  const schools = [{ id: '11111111-1111-4111-8111-111111111111', name: 'Hilaal Academy' }, { id: '22222222-2222-4222-8222-222222222222', name: 'Tigaad Institute' }];
+  const server = createServer({
+    'POST /api/auth/login': ({ body }) =>
+      body.schoolId ? loginOk()() : [409, { error: 'You work in more than one school. Choose the school to sign in to.', code: 'CHOOSE_SCHOOL', details: { schools } }],
+  });
+  await renderApp(server);
+  await signIn();
+  expect(await screen.findByText('Choose your school')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId(`school-${schools[1].id}`));
+  expect(await screen.findByText('Ayaan Ahmed')).toBeOnTheScreen();
+  const logins = server.calls.filter((c) => c.key === 'POST /api/auth/login');
+  expect(logins.map((c) => c.body.schoolId)).toEqual([undefined, schools[1].id]);
+  expect(logins[1].body.password).toBe('correct-horse-battery');
+});
+
 test('no connection at sign-in: a plain message', async () => {
   const server = createServer({
     'POST /api/auth/login': () => {

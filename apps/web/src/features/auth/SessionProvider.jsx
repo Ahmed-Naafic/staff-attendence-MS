@@ -93,8 +93,8 @@ export function SessionProvider({ children }) {
   );
 
   const signIn = useCallback(
-    async (email, password) => {
-      const session = await apiSignIn(email, password);
+    async (email, password, schoolId) => {
+      const session = await apiSignIn(email, password, schoolId);
       await settle(session);
       return workspaceUser(session.user);
     },

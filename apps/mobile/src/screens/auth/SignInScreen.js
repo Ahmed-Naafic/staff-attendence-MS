@@ -20,9 +20,26 @@ export default function SignInScreen() {
   const [failure, setFailure] = useState(null);
   const [busy, setBusy] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
+  // A teacher of several schools (same phone): the schools to choose from after a correct password.
+  const [schools, setSchools] = useState(null);
   const passwordInput = useRef(null);
 
-  async function submit() {
+  async function signInTo(schoolId) {
+    setBusy(schoolId ?? true);
+    try {
+      await signIn({ phone: phone.trim(), password, schoolId });
+    } catch (error) {
+      setBusy(false);
+      if (error?.code === 'CHOOSE_SCHOOL' && Array.isArray(error.details?.schools)) {
+        setSchools(error.details.schools);
+        return;
+      }
+      setSchools(null);
+      setFailure(userMessage(error));
+    }
+  }
+
+  function submit() {
     if (busy) return;
     const problems = {};
     if (!phone.trim()) problems.phone = t('Enter your phone number or email.');
@@ -30,13 +47,40 @@ export default function SignInScreen() {
     setErrors(problems);
     setFailure(null);
     if (Object.keys(problems).length) return;
-    setBusy(true);
-    try {
-      await signIn({ phone: phone.trim(), password });
-    } catch (error) {
-      setFailure(userMessage(error));
-      setBusy(false);
-    }
+    signInTo();
+  }
+
+  if (schools) {
+    return (
+      <Screen edges={['top', 'bottom']} style={{ backgroundColor: colors.surface }}>
+        <ScrollView contentContainerStyle={styles.content}>
+          <AppText variant="title" color={colors.fg}>
+            {t('Choose your school')}
+          </AppText>
+          <AppText variant="body" color={colors.fgSecondary} style={{ marginTop: space(1), marginBottom: space(4) }}>
+            {t('You work in more than one school. Choose the school to sign in to.')}
+          </AppText>
+          {failure ? (
+            <View style={{ marginBottom: space(4) }}>
+              <Notice tone="error" message={failure} />
+            </View>
+          ) : null}
+          {schools.map((school) => (
+            <Button key={school.id} testID={`school-${school.id}`} title={school.name} variant="secondary" onPress={() => signInTo(school.id)} loading={busy === school.id} disabled={Boolean(busy)} style={{ marginBottom: space(2) }} />
+          ))}
+          <Button
+            title={t('Back')}
+            variant="ghost"
+            disabled={Boolean(busy)}
+            onPress={() => {
+              setSchools(null);
+              setPassword('');
+            }}
+            style={{ marginTop: space(2) }}
+          />
+        </ScrollView>
+      </Screen>
+    );
   }
 
   return (
@@ -95,7 +139,7 @@ export default function SignInScreen() {
             onSubmitEditing={submit}
             error={errors.password}
           />
-          <Button testID="sign-in" title={t('Sign in')} onPress={submit} loading={busy} disabled={!configured} style={{ marginTop: space(2) }} />
+          <Button testID="sign-in" title={t('Sign in')} onPress={submit} loading={busy === true} disabled={!configured} style={{ marginTop: space(2) }} />
           <Pressable accessibilityRole="button" onPress={() => setForgotOpen(true)} style={styles.forgot} hitSlop={8}>
             <AppText variant="label" color={colors.interactive} style={{ fontWeight: '600' }}>
              {t('Forgot password?')}

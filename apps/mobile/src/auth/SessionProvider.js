@@ -120,8 +120,8 @@ export function SessionProvider({ children, baseUrl = apiBaseUrl(), fetchImpl, t
   }, []);
 
   const signIn = useCallback(
-    async ({ phone, password }) => {
-      const login = await apiSignIn(api, { phone, password, device: await device().catch(() => null) });
+    async ({ phone, password, schoolId }) => {
+      const login = await apiSignIn(api, { phone, password, schoolId, device: await device().catch(() => null) });
       const { token, user } = login;
       tokenRef.current = token;
       // A newly registered phone gets its device secret once (for its status and a remote wipe).
