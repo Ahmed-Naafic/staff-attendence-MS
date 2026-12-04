@@ -12,6 +12,7 @@ import { getNavigationForRole, getRoleProfile } from '../config/navigation.js';
 import { DisplaySettingsProvider } from '../providers/DisplaySettingsProvider.jsx';
 import NotFoundPage from '../router/NotFoundPage.jsx';
 import { useInstallMenuItem } from '../../pwa/PwaComponents.jsx';
+import { sidebarName } from '../../features/branding/sidebarName.js';
 
 import { t } from '../../i18n/index.js';
 /**
@@ -22,7 +23,7 @@ import { t } from '../../i18n/index.js';
 export default function RoleLayout() {
   const { user, signOut } = useSession();
   // The school's display name and logo (its published branding), else the platform name; the Super Admin keeps EduTrack's.
-  const { displayName: platformName, loaded, logo } = useBranding();
+  const { displayName: platformName, shortName, loaded, logo } = useBranding();
   const navigate = useNavigate();
   const profile = getRoleProfile(user.role);
   // "Install app" (every signed-in role, teachers included): adds an icon only, never any access.
@@ -74,7 +75,7 @@ export default function RoleLayout() {
       sidebar={
         <Sidebar
           // The saved platform name (EduTrack when unavailable); a blank line for the moment it loads.
-          brand={{ name: loaded ? platformName : ' ', logoUrl: logo, subtitle: branchName ? t('{branchName} branch · {subtitle}', { branchName, subtitle: profile.subtitle }) : profile.subtitle }}
+          brand={{ title: loaded ? platformName : undefined, name: loaded ? sidebarName(platformName, shortName) : ' ', logoUrl: logo, subtitle: branchName ? t('{branchName} branch · {subtitle}', { branchName, subtitle: profile.subtitle }) : profile.subtitle }}
           roleLabel={profile.label}
           sections={getNavigationForRole(user.role)}
         />
