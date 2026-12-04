@@ -197,7 +197,8 @@ const routes = [
       // OWNER and MANAGER — phones of the mobile app (the API decides the scope)
       { path: 'staff-devices', element: <StaffDevicesPage />, handle: { title: t('Staff Devices'), roles: OWNER_OR_MANAGER } },
       // OWNER and MANAGER — notification centre (each sees only their own notifications, decided by the API)
-      { path: 'notifications', element: <NotificationsPage />, handle: { title: t('Notifications'), roles: FEE_ROLES } },
+      // Super Admins see their platform alerts here too.
+      { path: 'notifications', element: <NotificationsPage />, handle: { title: t('Notifications'), roles: [...FEE_ROLES, 'SUPER_ADMIN'] } },
 
       // Fee Management (OWNER, MANAGER, ACCOUNTANT)
       { path: 'fees', element: <FeeOverviewPage />, handle: { title: t('Fee Management'), roles: FEE_ROLES } },

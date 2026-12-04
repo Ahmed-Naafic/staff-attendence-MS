@@ -7,6 +7,7 @@ import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { ANNOUNCEMENT_KINDS, ANNOUNCEMENT_ROLES, DEFAULT_LANGUAGE, RETENTION_DAYS, RETENTION_MS } from './notificationTypes.js';
 import { platformNotificationSettings } from './notificationSettings.service.js';
 import { sendPendingPush } from './push.js';
+import { webPushConfigured } from './webPush.js';
 
 /*
  * Platform announcements (Super Admin, N17). An announcement is stored once with its audience —
@@ -380,7 +381,20 @@ export async function queueAnnouncementPush({ now = new Date() } = {}) {
   let queued = 0;
   for (const a of due) {
     const claimed = await prisma.announcement.updateMany({ where: { id: a.id, pushQueuedAt: null }, data: { pushQueuedAt: now } });
-    if (!claimed.count || !pushEnabled || !a.roles.includes('STAFF')) continue;
+    if (!claimed.count || !pushEnabled) continue;
+    // Browsers with web push (the installed web app) of the addressed roles, in the addressed schools.
+    if (webPushConfigured()) {
+      queued += await prisma.$executeRaw`
+        INSERT INTO "PushMessage" ("id", "userId", "sourceKey", "category", "status", "attempts", "nextAttemptAt", "createdAt")
+        SELECT gen_random_uuid()::text, u."id", ${`announcement:${a.id}`}, 'ANNOUNCEMENT', 'PENDING', 0, ${now}, ${now}
+        FROM "User" u LEFT JOIN "Branch" b ON b."id" = u."branchId" LEFT JOIN "School" os ON os."ownerId" = u."id"
+        LEFT JOIN "NotificationPreference" p ON p."userId" = u."id"
+        WHERE u."role"::text = ANY (${a.roles.map(String)}) AND u."status" = 'ACTIVE' AND COALESCE(p."pushEnabled", true)
+          AND EXISTS (SELECT 1 FROM "WebPushSubscription" w WHERE w."userId" = u."id")
+          AND (${a.allSchools} OR COALESCE(b."schoolId", os."id") IN (SELECT s."schoolId" FROM "AnnouncementSchool" s WHERE s."announcementId" = ${a.id}))
+        ON CONFLICT ("userId", "sourceKey") DO NOTHING`;
+    }
+    if (!a.roles.includes('STAFF')) continue;
     queued += await prisma.$executeRaw`
       INSERT INTO "PushMessage" ("id", "userId", "sourceKey", "category", "status", "attempts", "nextAttemptAt", "createdAt")
       SELECT gen_random_uuid()::text, u."id", ${`announcement:${a.id}`}, 'ANNOUNCEMENT', 'PENDING', 0, ${now}, ${now}

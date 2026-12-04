@@ -11,6 +11,7 @@ import { NotificationBell } from '../../features/notifications';
 import { getNavigationForRole, getRoleProfile } from '../config/navigation.js';
 import { DisplaySettingsProvider } from '../providers/DisplaySettingsProvider.jsx';
 import NotFoundPage from '../router/NotFoundPage.jsx';
+import { useInstallMenuItem } from '../../pwa/PwaComponents.jsx';
 
 import { t } from '../../i18n/index.js';
 /**
@@ -24,6 +25,8 @@ export default function RoleLayout() {
   const { displayName: platformName, loaded, logo } = useBranding();
   const navigate = useNavigate();
   const profile = getRoleProfile(user.role);
+  // "Install app" (every signed-in role, teachers included): adds an icon only, never any access.
+  const install = useInstallMenuItem(platformName);
   const handleSignOut = async () => {
     try {
       await signOut();
@@ -49,11 +52,19 @@ export default function RoleLayout() {
               : t('This account\'s role does not have web navigation in this version.')
           }
           action={
-            <Button variant="outline" onClick={handleSignOut}>
-             {t('Sign out')}
-            </Button>
+            <div className="flex flex-wrap justify-center gap-2">
+              {install.item && (
+                <Button variant="outline" leftIcon={install.item.icon} onClick={install.item.onSelect}>
+                  {install.item.label}
+                </Button>
+              )}
+              <Button variant="outline" onClick={handleSignOut}>
+               {t('Sign out')}
+              </Button>
+            </div>
           }
         />
+        {install.dialog}
       </main>
     );
   }
@@ -73,8 +84,8 @@ export default function RoleLayout() {
           // The page header shows the title on wide screens; the topbar repeats it on
           // smaller screens where the header scrolls away.
           context={title && <span className="lg:hidden">{title}</span>}
-          // School Owners and Managers have a notification centre; Super Admins publish announcements instead (N16, N17).
-          actions={['OWNER', 'MANAGER', 'ACCOUNTANT'].includes(user.role) ? <NotificationBell role={user.role} /> : null}
+          // School Owners, Managers and Accountants have a notification centre; Super Admins see their platform alerts.
+          actions={['OWNER', 'MANAGER', 'ACCOUNTANT', 'SUPER_ADMIN'].includes(user.role) ? <NotificationBell role={user.role} /> : null}
           user={
             <UserMenu
               name={user.name}
@@ -82,6 +93,7 @@ export default function RoleLayout() {
               items={[
                 // Profile is not available yet (no approved profile features).
                 { label: t('Profile'), icon: UserRound, disabled: true },
+                ...(install.item ? [install.item] : []),
                 { type: 'separator' },
                 { label: t('Sign out'), icon: LogOut, onSelect: handleSignOut },
               ]}
@@ -94,6 +106,7 @@ export default function RoleLayout() {
       <DisplaySettingsProvider enabled={user.role === 'SUPER_ADMIN'}>
         {allowed ? <Outlet /> : <NotFoundPage />}
       </DisplaySettingsProvider>
+      {install.dialog}
     </AppShell>
   );
 }

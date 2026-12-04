@@ -21,7 +21,7 @@ Status: **Discovery complete — decisions N1–N24 approved on 2026-10-30 and i
 | N13 | No Owner defaults |
 | N14 | No email or SMS |
 | N15 | No external notifications to suspended users; in-app kept; unexpired visible after reactivation |
-| N16 | No routine Super Admin notification centre |
+| N16 | No routine Super Admin notification centre (superseded 2026-12: Super Admins receive platform alerts only — new schools, backup/restore failures, security; see docs/pwa.md) |
 | N17 | **Full platform announcements** (not deferred as recommended in §16) |
 | N18 | 90-day retention; no user deletion |
 | N19 | Audience-based announcements; per-recipient personal notifications |

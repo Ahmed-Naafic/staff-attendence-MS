@@ -516,7 +516,7 @@ test('the Owner is told when a branch is created (no Manager yet) and when suspe
 
 // ---- isolation ------------------------------------------------------------------------------
 
-test('isolation: nobody reads another user’s, branch’s or school’s notifications; Super Admins have no notification centre', async () => {
+test('isolation: nobody reads another user’s, branch’s or school’s notifications; Super Admins see only their platform alerts', async () => {
   const [ob] = await rowsFor(people.OB, 'SCHOOL_SUSPENDED');
   const [ma1] = await rowsFor(people.MA1, 'BRANCH_SUSPENDED');
   assert.equal((await as(people.OA, `/api/notifications/notification/${ob.id}`)).status, 404);
@@ -524,7 +524,12 @@ test('isolation: nobody reads another user’s, branch’s or school’s notific
   assert.equal((await as(people.S1, `/api/notifications/notification/${ma1.id}/read`, { method: 'POST' })).status, 404);
   assert.equal((await as(people.MB1, `/api/notifications/notification/${ma1.id}`)).status, 404);
   assert.equal((await as(people.OA, '/api/notifications/notification/not-an-id')).status, 404);
-  assert.equal((await as(people.admin, '/api/notifications')).status, 403);
+  // Super Admins have a notification centre for platform alerts only (docs/pwa.md): never a school's notifications.
+  const adminFeed = await as(people.admin, '/api/notifications?pageSize=50');
+  assert.equal(adminFeed.status, 200);
+  assert.ok(adminFeed.body.items.every((i) => i.source === 'notification' && i.category === 'PLATFORM'));
+  assert.equal((await as(people.admin, `/api/notifications/notification/${ob.id}`)).status, 404);
+  assert.equal((await as(people.admin, `/api/notifications/notification/${ma1.id}/read`, { method: 'POST' })).status, 404);
   assert.equal((await call('/api/notifications')).status, 401);
   assert.equal((await as(people.S1, '/api/platform/announcements')).status, 403);
   // A query cannot widen the scope.

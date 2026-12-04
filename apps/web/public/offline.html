@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#001d31" />
+    <link rel="icon" href="/icons/favicon-48.png" type="image/png" />
+    <title>Offline · EduTrack</title>
+    <!--
+      Shown by the service worker when a page cannot load without the internet (docs/pwa.md). No school
+      information is stored for it: only the school name and colours this browser already keeps for the
+      first paint (localStorage "edutrack-branding", display data only) and the chosen language.
+    -->
+    <style>
+      :root { --page: #f8fafc; --surface: #ffffff; --fg: #0f1b2d; --muted: #56657a; --primary: #001d31; --on-primary: #ffffff; --line: #d8e0ea; color-scheme: light; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --page: #0b1320; --surface: #111c2c; --fg: #e5ecf5; --muted: #98a6ba; --primary: #7aa7ff; --on-primary: #0b1320; --line: #233249; color-scheme: dark; } }
+      :root[data-theme='dark'] { --page: #0b1320; --surface: #111c2c; --fg: #e5ecf5; --muted: #98a6ba; --primary: #7aa7ff; --on-primary: #0b1320; --line: #233249; color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: var(--page); color: var(--fg); font-family: 'Inter Variable', 'Noto Sans', 'Noto Sans Arabic', system-ui, 'Segoe UI', Roboto, Arial, sans-serif; padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+      main { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+      img { width: 64px; height: 64px; border-radius: 14px; object-fit: contain; }
+      h1 { font-size: 1.25rem; margin: 0; }
+      p { margin: 0; color: var(--muted); line-height: 1.55; }
+      button { margin-top: 6px; font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 10px 22px; background: var(--primary); color: var(--on-primary); cursor: pointer; }
+      button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+      .name { font-weight: 600; color: var(--fg); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img id="logo" src="/icons/icon-192.png" alt="" />
+      <span class="name" id="name">EduTrack</span>
+      <h1 id="title">You are offline</h1>
+      <p id="body">EduTrack needs an internet connection for school work. No school information is shown offline.</p>
+      <button type="button" id="retry">Try again</button>
+    </main>
+    <script>
+      (function () {
+        var TEXT = {
+          en: { title: 'You are offline', body: 'EduTrack needs an internet connection for school work. No school information is shown offline.', retry: 'Try again' },
+          so: { title: 'Internet ma jiro', body: 'EduTrack wuxuu u baahan yahay internet si loo qabto shaqada dugsiga. Xog dugsi lama muujinayo marka internet la’aan tahay.', retry: 'Isku day mar kale' },
+          ar: { title: 'أنت غير متصل بالإنترنت', body: 'يحتاج EduTrack إلى اتصال بالإنترنت لأعمال المدرسة. لا تُعرض أي معلومات مدرسية دون اتصال.', retry: 'حاول مرة أخرى' },
+        };
+        var lang = 'en';
+        try {
+          var saved = localStorage.getItem('edutrack-language');
+          if (saved === 'so' || saved === 'ar' || saved === 'en') lang = saved;
+          var theme = localStorage.getItem('edutrack-theme');
+          if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        var t = TEXT[lang];
+        document.getElementById('title').textContent = t.title;
+        document.getElementById('body').textContent = t.body;
+        document.getElementById('retry').textContent = t.retry;
+        // The school's name and colours, when this browser already shows its branding (display data only).
+        try {
+          var b = JSON.parse(localStorage.getItem('edutrack-branding') || 'null');
+          var name = b && b.identity && b.identity.displayName && (b.identity.displayName[lang] || b.identity.displayName.en);
+          if (typeof name === 'string' && name.trim()) {
+            document.getElementById('name').textContent = name.trim();
+            document.title = (lang === 'so' ? 'Internet ma jiro' : lang === 'ar' ? 'غير متصل' : 'Offline') + ' · ' + name.trim();
+          }
+          var hex = /^#[0-9a-fA-F]{6}$/;
+          var light = b && b.palettes && b.palettes.light;
+          if (light && hex.test(light.primaryAction || '') && hex.test(light.onPrimaryAction || '')) {
+            document.documentElement.style.setProperty('--primary', light.primaryAction);
+            document.documentElement.style.setProperty('--on-primary', light.onPrimaryAction);
+          }
+        } catch (e) {}
+        function retry() { window.location.reload(); }
+        document.getElementById('retry').addEventListener('click', retry);
+        // Back online: load the page that was asked for.
+        window.addEventListener('online', retry);
+      })();
+    </script>
+  </body>
+</html>

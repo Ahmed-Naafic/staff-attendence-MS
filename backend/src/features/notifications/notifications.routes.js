@@ -9,16 +9,18 @@ import { runNotificationJobs } from './jobs.js';
 import { getPreferences, updatePreferences } from './notificationSettings.service.js';
 import { CATEGORIES, NOTIFICATION_GROUPS } from './notificationTypes.js';
 import { registerDevice, unregisterDevice } from './push.js';
+import { currentWebSubscription, readWebSubscription, registerWebSubscription, removeWebSubscription, webPushConfigured } from './webPush.js';
 
 /**
- * Notification centre API (/api/notifications) for School Owners, Managers and Staff (web app and
- * Staff app). Every route works on the signed-in account only: the viewer (role, school, current
- * branch) is read from the database on every request, never from the request, so a Manager's
- * transfer changes what they see at once (N10). Super Admins have no notification centre (N16);
- * they manage announcements and settings under /api/platform.
+ * Notification centre API (/api/notifications) for School Owners, Managers, Accountants, Staff (web
+ * app and Staff app) and Super Admins (their platform alerts only). Every route works on the
+ * signed-in account only: the viewer (role, school, current branch) is read from the database on
+ * every request, never from the request, so a Manager's transfer changes what they see at once (N10).
+ * Super Admins see only their own PLATFORM notifications; they still manage announcements and
+ * settings under /api/platform.
  */
 export const notificationsRouter = Router();
-notificationsRouter.use(requireAuth, requireRole('OWNER', 'MANAGER', 'STAFF', 'ACCOUNTANT'), async (req, res, next) => {
+notificationsRouter.use(requireAuth, requireRole('OWNER', 'MANAGER', 'STAFF', 'ACCOUNTANT', 'SUPER_ADMIN'), async (req, res, next) => {
   try {
     req.viewer = await notificationViewer(req.user);
     next();
@@ -62,6 +64,20 @@ notificationsRouter.post('/devices', async (req, res) => {
 notificationsRouter.delete('/devices/current', async (req, res) => {
   await unregisterDevice({ sessionId: req.sessionId });
   res.status(204).end();
+});
+
+// Web Push of the installed web app, for this session's browser (any role with a notification centre).
+// The public VAPID key is not a secret; the private key never leaves the server.
+notificationsRouter.get('/web-push', async (req, res) => {
+  res.json({ available: webPushConfigured(), publicKey: webPushConfigured() ? env.webPush.publicKey : null, ...(await currentWebSubscription({ sessionId: req.sessionId })) });
+});
+notificationsRouter.post('/web-push', async (req, res) => {
+  if (!webPushConfigured()) throw new HttpError(503, 'WEB_PUSH_DISABLED', 'Notifications on this device are not available yet.');
+  const subscription = readWebSubscription(jsonBody(req));
+  res.status(201).json(await registerWebSubscription({ userId: req.user.id, sessionId: req.sessionId, schoolId: req.viewer.schoolId, userAgent: req.get('user-agent') }, subscription));
+});
+notificationsRouter.delete('/web-push', async (req, res) => {
+  res.json(await removeWebSubscription({ sessionId: req.sessionId }));
 });
 
 notificationsRouter.get('/:source/:id', async (req, res) => {

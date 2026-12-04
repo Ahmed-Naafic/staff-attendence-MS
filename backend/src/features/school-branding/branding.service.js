@@ -56,7 +56,8 @@ export function publicVersionView(v) {
     font: config.font,
     colors: config.colors,
     palettes: config.palettes,
-    assets: { logoLight: publicAssetUrl(v.logoLight), logoDark: publicAssetUrl(v.logoDark), favicon: publicAssetUrl(v.favicon) },
+    // appIcon: the installable web app's icon (PWA manifest, apple-touch-icon).
+    assets: { logoLight: publicAssetUrl(v.logoLight), logoDark: publicAssetUrl(v.logoDark), favicon: publicAssetUrl(v.favicon), appIcon: publicAssetUrl(v.appIcon) },
     publishedAt: v.publishedAt.toISOString(),
   };
 }
@@ -400,14 +401,15 @@ export async function effectiveBranding(schoolId, client = getPrisma()) {
 
 /**
  * GET /api/branding/assets/:assetId/:sha.:ext (public): the bytes of an image of a school's ACTIVE
- * published version — nothing else (drafts, history and disabled brandings answer 404).
+ * published version (logos, favicon, app icon) — nothing else (drafts, history, the PDF logo and
+ * disabled brandings answer 404).
  */
 export async function publishedAssetBytes(assetId, sha, ext) {
   const prisma = getPrisma();
   const asset = await prisma.brandingAsset.findUnique({ where: { id: assetId } });
-  if (!asset || asset.status !== 'READY' || asset.sha256 !== sha || asset.extension !== ext || !['LOGO_LIGHT', 'LOGO_DARK', 'FAVICON'].includes(asset.kind)) throw notFound();
+  if (!asset || asset.status !== 'READY' || asset.sha256 !== sha || asset.extension !== ext || !['LOGO_LIGHT', 'LOGO_DARK', 'FAVICON', 'APP_ICON'].includes(asset.kind)) throw notFound();
   const active = await effectiveBranding(asset.schoolId, prisma);
-  if (!active || ![active.logoLightId, active.logoDarkId, active.faviconId].includes(asset.id)) throw notFound();
+  if (!active || ![active.logoLightId, active.logoDarkId, active.faviconId, active.appIconId].includes(asset.id)) throw notFound();
   const bytes = await readObject({ schoolId: asset.schoolId, key: asset.storageKey, maxBytes: ASSET_RULES[asset.kind].maxBytes, bucket: asset.bucket });
   if (createHash('sha256').update(bytes).digest('hex') !== asset.sha256) throw notFound();
   return { bytes, contentType: asset.contentType };

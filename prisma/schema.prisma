@@ -140,6 +140,7 @@ model User {
   notifications            Notification[]
   notificationPreference   NotificationPreference?
   pushDevices              PushDevice[]
+  webPushSubscriptions     WebPushSubscription[]
   pushMessages             PushMessage[]
   announcementReads        AnnouncementRead[]
   staffTransfers           StaffTransfer[]
@@ -519,6 +520,7 @@ model Session {
   ipAddress  String?
   userAgent  String?
   pushDevice PushDevice?
+  webPushSubscription WebPushSubscription?
   /// The registered phone this mobile session was opened on (null: web, or an app without device registration).
   deviceId   String?
   device     Device?     @relation(fields: [deviceId], references: [id], onDelete: SetNull)
@@ -622,6 +624,7 @@ enum NotificationCategory {
   STUDENT_ATTENDANCE // student attendance not taken (teachers, Managers) and daily summaries (Owners)
   EXAMINATION // examination timetables, marks, approvals and results
   FEES // overdue fees (staff the school chooses) and fee generation failures (Owners)
+  PLATFORM // platform events for Super Admins: school registrations, backup and restore failures, security alerts (mandatory)
 }
 
 /// DRAFT (not visible), PUBLISHED (visible from publishAt until expiresAt; "scheduled" while
@@ -821,6 +824,28 @@ model PushDevice {
   platform   String
   createdAt  DateTime @default(now())
   lastSeenAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// A browser's Web Push subscription (the installed or open EduTrack web app), for one signed-in
+/// session: it ends with the session (sign-out, expiry, suspension) and moves when another account
+/// subscribes the same browser. The user and school come from the session, never from the request.
+/// Endpoint and keys are the browser's PushSubscription (RFC 8030 / 8291).
+model WebPushSubscription {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId  String   @unique
+  session    Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  /// The user's school at subscription time (null for a Super Admin); for support and isolation checks.
+  schoolId   String?
+  endpoint   String   @unique
+  p256dh     String
+  auth       String
+  userAgent  String?
+  createdAt  DateTime @default(now())
+  lastUsedAt DateTime @default(now())
 
   @@index([userId])
 }
