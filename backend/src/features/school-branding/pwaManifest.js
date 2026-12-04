@@ -1,7 +1,7 @@
 import { schoolIdOf } from '../auth/accountSchool.js';
 import { requireAuth } from '../../middleware/requireAuth.js';
 import { getPublicBranding } from '../platform-settings/settings.service.js';
-import { brandingOfSchool } from './branding.service.js';
+import { effectiveBranding, publicAssetUrl, publicVersionView } from './branding.service.js';
 import { resolveHost } from './domains.service.js';
 import { generatePalettes } from './palette.js';
 
@@ -59,12 +59,30 @@ export function requestHost(req) {
 const text = (map, lang) => (map && (map[lang] || map.en || '').trim()) || '';
 const shortOf = (name) => (name.length <= 12 ? name : name.split(/\s+/)[0].slice(0, 12));
 
+/** Browsers install only with a square icon of at least this size (Chrome: 144 px). */
+export const MIN_INSTALL_ICON = 144;
+
+/**
+ * The school's icons from its published images (public, content-addressed): its App icon (the icon of
+ * its mobile app, 1024 × 1024), else its favicon when it is large enough to install (square PNG,
+ * 144 px or more), else null (EduTrack's icons are used, never another school's).
+ */
+export function schoolIcons(version) {
+  const icon = (asset, sizeOk) => (asset?.sha256 && sizeOk ? { src: publicAssetUrl(asset), sizes: `${asset.width}x${asset.height}`, type: 'image/png', purpose: 'any' } : null);
+  const app = icon(version?.appIcon, version?.appIcon?.width >= MIN_INSTALL_ICON);
+  if (app) return [app];
+  const fav = version?.favicon;
+  const favicon = icon(fav, fav?.width >= MIN_INSTALL_ICON && fav?.width === fav?.height && fav?.extension === 'png');
+  return favicon ? [favicon] : null;
+}
+
 /** The manifest object for a host and language; `accountSchoolId`: the signed-in account's school, if any. */
 export async function manifestFor(host, lang = 'en', { accountSchoolId = null } = {}) {
   const [platform, resolved] = await Promise.all([getPublicBranding(), resolveHost(host)]);
   // A school's own address always names that school; elsewhere, the signed-in account's school.
   const schoolId = resolved?.schoolId ?? accountSchoolId;
-  const school = schoolId ? await brandingOfSchool(schoolId) : null;
+  const version = schoolId ? await effectiveBranding(schoolId) : null;
+  const school = publicVersionView(version);
   const base = {
     id: '/',
     start_url: '/',
@@ -82,8 +100,7 @@ export async function manifestFor(host, lang = 'en', { accountSchoolId = null } 
   const short = text(school.identity.shortName, lang) || shortOf(name);
   const tagline = text(school.identity.tagline, lang);
   const palette = school.palettes?.light ?? generatePalettes(school.colors).light;
-  // The school's published App icon (a 1024 × 1024 PNG, public and content-addressed); EduTrack's when it has none.
-  const icons = school.assets.appIcon ? [{ src: school.assets.appIcon, sizes: '1024x1024', type: 'image/png', purpose: 'any' }] : EDUTRACK_ICONS;
+  const icons = schoolIcons(version) ?? EDUTRACK_ICONS;
   return {
     ...base,
     name,
