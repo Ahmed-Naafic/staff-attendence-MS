@@ -292,3 +292,11 @@ describe('Supabase SDK backend (stand-in fetch)', () => {
     await assert.rejects(answer(async () => json(500, { message: 'boom' })).remove('edutrack-files', [key]), (e) => e.kind === 'unavailable');
   });
 });
+
+test('size limits read as people expect: KB below 1 MB, never "0 MB"', async () => {
+  const { sizeText } = await import('../src/common/storage/fileTypes.js');
+  assert.equal(sizeText(256 * 1024), '256 KB');
+  assert.equal(sizeText(1024 * 1024), '1 MB');
+  assert.throws(() => readFileDescriptor({ fileName: 'icon.png', size: 300 * 1024 }, { allowed: ['png'], maxBytes: 256 * 1024 }), (e) => e.details.size === 'At most 256 KB.');
+  assert.throws(() => readFileDescriptor({ fileName: 'favicon.ico', size: 10 }, { allowed: ['png'], maxBytes: 256 * 1024 }), (e) => /Allowed: PNG/i.test(e.details.fileName));
+});
