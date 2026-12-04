@@ -5,6 +5,7 @@ import { useApiData } from '../../../hooks/useApiData.js';
 import { requestFailure } from '../../../hooks/useDialogForm.js';
 import { chargeClassMonthly, previewClassMonthlyCharge } from '../data/feeApi.js';
 import { dayText, money, monthName, yearMonths } from '../utils/feeFormat.js';
+import { LevelBadge } from './FeeLevelPanels.jsx';
 import { t } from '../../../i18n/index.js';
 
 const SKIP_REASON = {
@@ -117,7 +118,7 @@ export function ClassChargeModal({ role, open, onClose, onDone, status }) {
                       <span className="block text-caption text-fg-muted">{s.studentNumber}{s.enrolledAfter ? ` · ${t('enrolled later')}` : ''}</span>
                     </TableCell>
                     <TableCell>{s.section}</TableCell>
-                    <TableCell align="right" className="tabular-nums">{money(s.amount, status.currency)}</TableCell>
+                    <TableCell align="right" className="tabular-nums">{money(s.amount, status.currency)}{s.level !== 'class' && <LevelBadge level={s.level} className="ms-2" />}</TableCell>
                     <TableCell align="right" className="tabular-nums">{money(s.net, status.currency)}{s.discount > 0 && <span className="block text-caption text-success-fg">−{money(s.discount, status.currency)}</span>}</TableCell>
                   </TableRow>
                 ))}

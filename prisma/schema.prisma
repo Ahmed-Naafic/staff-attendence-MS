@@ -237,6 +237,7 @@ model School {
   feeStructures          FeeStructure[]
   examFeeRates           ExamFeeRate[]
   studentFeeAdjustments  StudentFeeAdjustment[]
+  feeLevelFees           FeeLevelFee[]
   feeObligations         FeeObligation[]
   feeDiscountPolicies    FeeDiscountPolicy[]
   studentDiscounts       StudentDiscount[]
@@ -1041,6 +1042,7 @@ model AcademicYear {
   feeStructures         FeeStructure[]
   examFeeRates          ExamFeeRate[]
   studentFeeAdjustments StudentFeeAdjustment[]
+  feeLevelFees          FeeLevelFee[]
   feeObligations        FeeObligation[]
 
   @@unique([schoolId, nameKey])
@@ -1121,6 +1123,7 @@ model Section {
   examResultSets        ExamResultSet[]
 
   feeObligations FeeObligation[]
+  feeLevelFees   FeeLevelFee[]
 
   @@unique([classId, academicYearId, branchId, nameKey])
   @@index([schoolId, academicYearId])
@@ -2816,6 +2819,60 @@ model StudentFeeAdjustment {
   @@index([studentId, academicYearId])
 }
 
+/// Where a monthly fee's amount came from, the most specific first: the student's own fee
+/// (StudentFeeAdjustment), a family fee, a section fee, or the class fee (FeeStructureRate).
+enum FeeLevel {
+  CLASS
+  SECTION
+  FAMILY
+  STUDENT
+}
+
+/// A family fee: one total shared by the children who pay, or the same fee for each child.
+enum FamilyFeeMode {
+  TOTAL
+  EACH
+}
+
+/// A monthly fee set above the class fee for one section, or agreed with one family (the children
+/// whose guardian phone has the same key, see students/guardianPhone.js), from a month until it ends.
+/// It replaces the class fee's amount; the class's months without a fee and discounts still apply.
+model FeeLevelFee {
+  id             String          @id @default(uuid())
+  schoolId       String
+  school         School          @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  academicYearId String
+  academicYear   AcademicYear    @relation(fields: [academicYearId], references: [id], onDelete: Restrict)
+  /// SECTION or FAMILY.
+  level          FeeLevel
+  sectionId      String?
+  section        Section?        @relation(fields: [sectionId], references: [id], onDelete: Restrict)
+  /// FAMILY: the guardian phone key, and the phone and parent name as shown when it was set.
+  familyKey      String?
+  familyPhone    String?
+  familyName     String?
+  familyMode     FamilyFeeMode?
+  /// FAMILY: children of the family who pay nothing (charged 0).
+  freeStudentIds String[]        @default([])
+  amount         Int
+  fromMonth      DateTime        @db.Date
+  /// Last month it applies to (inclusive); null: until the end of the year or until ended.
+  toMonth        DateTime?       @db.Date
+  reason         String?
+  createdById    String?
+  createdByName  String?
+  createdByRole  Role?
+  createdAt      DateTime        @default(now())
+  endedAt        DateTime?
+  endedByName    String?
+  endReason      String?
+  obligations    FeeObligation[]
+
+  @@index([schoolId, academicYearId, level])
+  @@index([sectionId])
+  @@index([schoolId, familyKey])
+}
+
 /// Something a student owes: one month's fee, one examination's fee, or another charge. Amounts are
 /// fixed when it is created (history never follows later fee changes): standardAmount (class fee),
 /// amount (after the student's own adjustment), discountAmount, netAmount (payable) and paidAmount
@@ -2856,6 +2913,11 @@ model FeeObligation {
   examFeeRate     ExamFeeRate?            @relation(fields: [examFeeRateId], references: [id], onDelete: Restrict)
   adjustmentId    String?
   adjustment      StudentFeeAdjustment?   @relation(fields: [adjustmentId], references: [id], onDelete: Restrict)
+  /// MONTHLY: the level its amount came from (null on fees charged before levels existed: STUDENT
+  /// when adjustmentId is set, else CLASS) and the section or family fee used.
+  feeLevel        FeeLevel?
+  levelFeeId      String?
+  levelFee        FeeLevelFee?            @relation(fields: [levelFeeId], references: [id], onDelete: Restrict)
   generationRunId String?
   /// GENERATED (monthly run), EXAM_ASSIGNMENT, MANUAL (another charge added by staff).
   source          String
@@ -2878,6 +2940,7 @@ model FeeObligation {
   @@index([branchId, academicYearId])
   @@index([examinationId])
   @@index([schoolId, dueDate])
+  @@index([levelFeeId, billingMonth])
 }
 
 /// A discount applied to an obligation (when it was created, or later with a change record).

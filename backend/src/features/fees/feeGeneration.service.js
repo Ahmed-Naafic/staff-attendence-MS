@@ -6,20 +6,8 @@ import { createNotifications } from '../notifications/notify.js';
 import { forbidden, HttpError } from '../../common/httpError.js';
 import { actorOf, TX } from './feeAccess.js';
 import { feeSettingsOf } from './feeSettings.js';
-import {
-  addDays,
-  addMonths,
-  applyDiscounts,
-  asDbDate,
-  chargeableMonth,
-  chargeWithdrawalMonth,
-  discountCovers,
-  fromDbDate,
-  monthLabel,
-  monthlyDueDate,
-  monthOf,
-  monthsBetween,
-} from './feeRules.js';
+import { feeFields, monthlyFees } from './feeLevels.js';
+import { addDays, addMonths, asDbDate, chargeableMonth, chargeWithdrawalMonth, discountFor, discountRows, fromDbDate, monthLabel, monthlyDueDate, monthOf, monthsBetween } from './feeRules.js';
 
 /*
  * Monthly fee generation and examination fees (docs/business-rules.md → Fee Management → Monthly fee
@@ -53,19 +41,16 @@ export function chargeableMonths(year, settings, through) {
   return first > last ? [] : monthsBetween(first, last);
 }
 
-/** Active discount assignments of students, with their policies: Map(studentId → [{ sd, policy }]). */
+/** Active discount assignments of students, with their policies: Map(studentId → [assignment]). */
 async function discountsByStudent(client, schoolId, studentIds) {
   const rows = await client.studentDiscount.findMany({ where: { schoolId, studentId: { in: studentIds }, revokedAt: null }, include: { policy: true } });
   const map = new Map();
   for (const r of rows) {
     if (!map.has(r.studentId)) map.set(r.studentId, []);
-    map.get(r.studentId).push({ sd: r, policy: r.policy });
+    map.get(r.studentId).push(r);
   }
   return map;
 }
-
-const policyDiscount = ({ sd, policy }) => ({ id: sd.id, name: policy.name, category: policy.category, type: policy.type, value: policy.value, maxAmount: policy.maxAmount, combinable: policy.combinable });
-const discountRows = (applied, obligationId) => applied.map((d) => ({ obligationId, studentDiscountId: d.id, name: d.name, category: d.category, type: d.type, value: d.value, amount: d.amount }));
 
 /**
  * Creates the monthly fees of `month` (and nothing else) inside `tx`, optionally for some students or
@@ -92,15 +77,8 @@ async function createMonthlyFees(tx, schoolId, month, settings, { studentIds, cl
   const existing = new Set(
     (await tx.feeObligation.findMany({ where: { schoolId, kind: 'MONTHLY', billingMonth: asDbDate(month), studentId: { in: enrollments.map((e) => e.studentId) } }, select: { studentId: true } })).map((o) => o.studentId),
   );
-  const structures = await tx.feeStructure.findMany({ where: { schoolId, academicYearId: year.id, status: 'ACTIVE' }, include: { rates: { where: { effectiveMonth: { lte: asDbDate(month) } }, orderBy: { effectiveMonth: 'desc' }, take: 1 } } });
-  const structureOf = new Map(structures.map((s) => [s.classId, s]));
   const ids = enrollments.map((e) => e.studentId);
-  const adjustments = await tx.studentFeeAdjustment.findMany({
-    where: { schoolId, academicYearId: year.id, studentId: { in: ids }, endedAt: null, fromMonth: { lte: asDbDate(month) }, OR: [{ toMonth: null }, { toMonth: { gte: asDbDate(month) } }] },
-    orderBy: { createdAt: 'desc' },
-  });
-  const adjustmentOf = new Map();
-  for (const a of adjustments) if (!adjustmentOf.has(a.studentId)) adjustmentOf.set(a.studentId, a);
+  const pricing = await monthlyFees(tx, { schoolId, year, settings, studentIds: ids });
   const discounts = await discountsByStudent(tx, schoolId, ids);
   const withdrawal = { policy: settings.withdrawalBilling, cutoffDay: settings.withdrawalCutoffDay };
   const rows = [];
@@ -115,24 +93,17 @@ async function createMonthlyFees(tx, schoolId, month, settings, { studentIds, cl
       details.notCharged += 1;
       continue;
     }
-    const structure = structureOf.get(e.section.classId);
-    const rate = structure?.rates[0];
-    if (!structure || !rate) {
+    const fee = await pricing.feeOf(e.studentId, month);
+    if (!fee?.structureActive) {
       details.noStructure += 1;
       continue;
     }
-    if (structure.excludedMonths.includes(month.slice(0, 7))) {
+    if (fee.excluded) {
       details.excluded += 1;
       continue;
     }
-    const adjustment = adjustmentOf.get(e.studentId);
-    const amount = adjustment ? adjustment.amount : rate.amount;
-    const disc = applyDiscounts(
-      amount,
-      (discounts.get(e.studentId) ?? []).filter((d) => discountCovers(d.sd, d.policy, { month, kind: 'MONTHLY', classId: e.section.classId, branchId: e.branchId })).map(policyDiscount),
-      { combination: settings.discountCombination, maxCombinedPercent: settings.maxCombinedDiscount },
-    );
-    const net = amount - disc.total;
+    const disc = discountFor(fee.amount, discounts.get(e.studentId) ?? [], { month, kind: 'MONTHLY', classId: e.section.classId, branchId: e.branchId }, settings);
+    const net = fee.amount - disc.total;
     // A student enrolled after the due day has until their enrollment day.
     const due = [monthlyDueDate(month, settings.dueDay), enrolledDay > monthEnd ? monthEnd : enrolledDay].sort().at(-1);
     rows.push({
@@ -146,14 +117,11 @@ async function createMonthlyFees(tx, schoolId, month, settings, { studentIds, cl
       kind: 'MONTHLY',
       billingMonth: asDbDate(month),
       title: `Monthly fee · ${monthLabel(month)}`,
-      standardAmount: rate.amount,
-      amount,
+      ...feeFields(fee),
       discountAmount: disc.total,
       netAmount: net,
       status: net === 0 ? 'PAID' : 'OPEN',
       dueDate: asDbDate(due),
-      structureRateId: rate.id,
-      adjustmentId: adjustment?.id ?? null,
       generationRunId: runId ?? null,
       source: 'GENERATED',
       createdByName: SYSTEM,
@@ -481,11 +449,7 @@ export async function syncExamFees(examinationId, { quiet = true } = {}) {
       for (const e of toCharge) {
         const rate = rateOf.get(e.section.classId);
         if (!rate) continue;
-        const disc = applyDiscounts(
-          rate.amount,
-          (discounts.get(e.studentId) ?? []).filter((d) => discountCovers(d.sd, d.policy, { month, kind: 'EXAM', classId: e.section.classId, branchId: e.branchId })).map(policyDiscount),
-          { combination: settings.discountCombination, maxCombinedPercent: settings.maxCombinedDiscount },
-        );
+        const disc = discountFor(rate.amount, discounts.get(e.studentId) ?? [], { month, kind: 'EXAM', classId: e.section.classId, branchId: e.branchId }, settings);
         rows.push({
           schoolId: exam.schoolId,
           branchId: e.branchId,
@@ -544,8 +508,11 @@ export async function syncSchoolExamFees(schoolId) {
   return created;
 }
 
-/** The fee rates or structures changed: regenerate the months they affect (only missing fees are created). */
-export async function regenerateForClass(schoolId, classId) {
+/**
+ * Fees of a class, or of some students, changed (a class, section, family or student fee): charge the
+ * months of the year up to now they are missing (fees already charged keep their amounts).
+ */
+export async function regenerate(schoolId, { classId, studentIds } = {}) {
   try {
     const prisma = getPrisma();
     const settings = await feeSettingsOf(schoolId);
@@ -555,7 +522,7 @@ export async function regenerateForClass(schoolId, classId) {
     for (const month of chargeableMonths(year, settings, today)) {
       await prisma.$transaction(async (tx) => {
         await lockSchool(tx, schoolId);
-        await createMonthlyFees(tx, schoolId, month, settings, { classId });
+        await createMonthlyFees(tx, schoolId, month, settings, { classId, studentIds });
       }, { timeout: 60000, maxWait: 30000 });
     }
   } catch (error) {

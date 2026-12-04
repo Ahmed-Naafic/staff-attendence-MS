@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Button, Checkbox, Input, Modal, RadioGroup, Select, Textarea } from '../../../components/ui';
 import { useApiData } from '../../../hooks/useApiData.js';
 import { requestFailure } from '../../../hooks/useDialogForm.js';
-import { addCharge, assignDiscount, createAdjustment, createBulkInvoices, createInvoice, loadPolicies, transferStudentBranch } from '../data/feeApi.js';
+import { addCharge, assignDiscount, createAdjustment, createBulkInvoices, createInvoice, loadFamilyOf, loadPolicies, setLevelFee, transferStudentBranch } from '../data/feeApi.js';
 import { fromCents, money, percent, toCents, yearMonths } from '../utils/feeFormat.js';
 import { StudentPicker } from './PaymentDrawer.jsx';
 
@@ -42,27 +42,160 @@ const Footer = ({ onClose, saving, onSave, label = 'Save' }) => (
   </div>
 );
 
-/** A student's own monthly fee from a month (an individual adjustment; reason required). */
-export function AdjustmentModal({ role, open, onClose, onDone, student, year, currency, standard }) {
+/** The first month of a year from today on, as a month field's default. */
+const defaultMonth = (months) => months.find((m) => m.value >= new Date().toISOString().slice(0, 7))?.value ?? months[0]?.value ?? '';
+const toMonthOptions = (months) => [{ value: '', label: t('End of the year') }, ...months];
+
+/** The From / Until month fields of a fee that runs from a month until a month (or the end of the year). */
+function MonthRange({ f, months }) {
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <Select label={t('From')} value={f.values.fromMonth} onChange={(e) => f.set('fromMonth', e.target.value)} options={months} />
+      <Select label={t('Until')} value={f.values.toMonth} onChange={(e) => f.set('toMonth', e.target.value)} options={toMonthOptions(months)} />
+    </div>
+  );
+}
+
+/**
+ * A student's own monthly fee from a month (the student level; an individual adjustment, reason
+ * required). Without `student`, the student is chosen first.
+ */
+export function AdjustmentModal({ role, open, onClose, onDone, student: preset, year, currency }) {
   const months = yearMonths(year);
-  const f = useForm(open, { monthlyFee: '', fromMonth: months.find((m) => m.value >= new Date().toISOString().slice(0, 7))?.value ?? months[0]?.value ?? '', toMonth: '', reason: '', applyToOpen: true });
+  const [picked, setPicked] = useState(null);
+  useEffect(() => setPicked(null), [open]);
+  const student = preset ?? picked;
+  const f = useForm(open, { monthlyFee: '', fromMonth: defaultMonth(months), toMonth: '', reason: '', applyToOpen: true });
   const save = () =>
     f.submit(async () => {
+      if (!student) throw fail(t('Choose the student.'));
       const cents = toCents(f.values.monthlyFee);
       if (cents === null) throw fail(t('Enter the student’s monthly fee.'));
       if (!f.values.reason.trim()) throw fail(t('Give a reason.'));
       return createAdjustment(role, student.id, { monthlyFee: cents, fromMonth: f.values.fromMonth, toMonth: f.values.toMonth || null, reason: f.values.reason.trim(), applyToOpen: f.values.applyToOpen });
     }, onDone);
   return (
-    <Modal open={open} onClose={onClose} title={t('Adjust monthly fee · {v1}', { v1: student?.name ?? '' })} description={standard !== undefined ? t('Class fee: {money}. The original amount is kept with every fee changed.', { money: money(standard, currency) }) : t('The original amount is kept with every fee changed.')} loading={f.saving} footer={<Footer onClose={onClose} saving={f.saving} onSave={save} />}>
+    <Modal open={open} onClose={onClose} title={student ? t('Student fee · {v1}', { v1: student.name }) : t('Add student fee')} description={t('This student pays this instead of their class, section or family fee. The usual amount is kept with every fee changed.')} loading={f.saving} footer={<Footer onClose={onClose} saving={f.saving} onSave={save} />}>
       <div className="flex flex-col gap-3">
-        <Input label={t('Student\'s monthly fee ({currency})', { currency })} inputMode="decimal" required value={f.values.monthlyFee} onChange={(e) => f.set('monthlyFee', e.target.value)} />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Select label={t('From')} value={f.values.fromMonth} onChange={(e) => f.set('fromMonth', e.target.value)} options={months} />
-          <Select label={t('Until')} value={f.values.toMonth} onChange={(e) => f.set('toMonth', e.target.value)} options={[{ value: '', label: t('End of the year') }, ...months]} />
-        </div>
-        <Checkbox label={t('Also change fees of these months already charged and not paid at all')} checked={f.values.applyToOpen} onChange={(e) => f.set('applyToOpen', e.target.checked)} />
-        <Textarea label={t('Reason')} required rows={2} value={f.values.reason} onChange={(e) => f.set('reason', e.target.value)} />
+        {!student ? (
+          <StudentPicker role={role} currency={currency} onPick={setPicked} />
+        ) : (
+          <>
+            <Input label={t('Student\'s monthly fee ({currency})', { currency })} inputMode="decimal" required value={f.values.monthlyFee} onChange={(e) => f.set('monthlyFee', e.target.value)} />
+            <MonthRange f={f} months={months} />
+            <Checkbox label={t('Also change fees of these months already charged and not paid at all')} checked={f.values.applyToOpen} onChange={(e) => f.set('applyToOpen', e.target.checked)} />
+            <Textarea label={t('Reason')} required rows={2} value={f.values.reason} onChange={(e) => f.set('reason', e.target.value)} />
+          </>
+        )}
+        {f.error && <Alert variant="error">{f.error}</Alert>}
+      </div>
+    </Modal>
+  );
+}
+
+/** A section's monthly fee from a month (instead of the class fee). `fee`: the current one, to change it. */
+export function SectionFeeModal({ role, open, onClose, onDone, data, currency, fee }) {
+  const months = data?.months ?? [];
+  const f = useForm(open, { section: fee?.section.id ?? data?.sectionOptions[0]?.id ?? '', amount: fromCents(fee?.amount ?? null), fromMonth: defaultMonth(months), toMonth: '', reason: '' });
+  const section = data?.sectionOptions.find((x) => x.id === f.values.section);
+  const save = () =>
+    f.submit(async () => {
+      const cents = toCents(f.values.amount);
+      if (!f.values.section) throw fail(t('Choose a section.'));
+      if (cents === null) throw fail(t('Enter the monthly fee.'));
+      return setLevelFee(role, { level: 'section', section: f.values.section, amount: cents, fromMonth: f.values.fromMonth, toMonth: f.values.toMonth || null, reason: f.values.reason.trim() || null });
+    }, onDone);
+  return (
+    <Modal open={open} onClose={onClose} title={fee ? t('Change section fee · {name}', { name: fee.section.name }) : t('Add section fee')} description={t('Students of the section pay this instead of the class fee, unless they have a family or student fee. Months already charged keep their amounts.')} loading={f.saving} footer={<Footer onClose={onClose} saving={f.saving} onSave={save} />}>
+      <div className="flex flex-col gap-3">
+        <Select label={t('Section')} required disabled={Boolean(fee)} value={f.values.section} onChange={(e) => f.set('section', e.target.value)} options={(data?.sectionOptions ?? []).map((x) => ({ value: x.id, label: `${x.name} · ${x.branch.name}` }))} hint={section ? (section.classFee === null ? t('The class has no monthly fee yet: add it on the Class tab first.') : t('Class fee: {money}', { money: money(section.classFee, currency) })) : undefined} />
+        <Input label={t('Monthly fee ({currency})', { currency })} inputMode="decimal" required value={f.values.amount} onChange={(e) => f.set('amount', e.target.value)} />
+        <MonthRange f={f} months={months} />
+        <Textarea label={t('Reason (optional)')} rows={2} value={f.values.reason} onChange={(e) => f.set('reason', e.target.value)} maxLength={500} />
+        {f.error && <Alert variant="error">{f.error}</Alert>}
+      </div>
+    </Modal>
+  );
+}
+
+/**
+ * A family's monthly fee (children with the same parent phone): one total for the family or the same
+ * fee for each child, with children marked free. The family is found from any one child. `student`:
+ * a child of a family that has a fee already, to change it.
+ */
+export function FamilyFeeModal({ role, open, onClose, onDone, data, currency, student: preset }) {
+  const months = data?.months ?? [];
+  const [picked, setPicked] = useState(null);
+  useEffect(() => setPicked(null), [open]);
+  const student = preset ?? picked;
+  const family = useApiData(() => (open && student ? loadFamilyOf(role, student.id) : Promise.resolve(null)), `family|${role}|${open}|${student?.id ?? ''}`);
+  const fam = family.data;
+  const f = useForm(open, { mode: 'total', amount: '', free: [], fromMonth: defaultMonth(months), toMonth: '', reason: '' });
+  // A family with a fee already: start from it.
+  useEffect(() => {
+    if (!fam?.current) return;
+    f.set('mode', fam.current.mode);
+    f.set('amount', fromCents(fam.current.amount));
+    f.set('free', fam.current.free);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fam]);
+  const paying = (fam?.members ?? []).filter((m) => m.enrolled && !m.ownFee && !f.values.free.includes(m.id));
+  const usual = paying.reduce((n, m) => n + (m.usual ?? 0), 0);
+  const toggleFree = (id, free) => f.set('free', free ? [...f.values.free, id] : f.values.free.filter((x) => x !== id));
+  const save = () =>
+    f.submit(async () => {
+      const cents = toCents(f.values.amount);
+      if (cents === null) throw fail(t('Enter the amount.'));
+      if (!f.values.reason.trim()) throw fail(t('Give a reason.'));
+      return setLevelFee(role, { level: 'family', student: student.id, mode: f.values.mode, amount: cents, free: f.values.free, fromMonth: f.values.fromMonth, toMonth: f.values.toMonth || null, reason: f.values.reason.trim() });
+    }, onDone);
+  const ready = fam && fam.canEdit;
+  return (
+    <Modal open={open} onClose={onClose} size="lg" title={fam?.current ? t('Change family fee') : t('Add family fee')} description={t('Children with the same parent phone. A child who joins later is added automatically. Months already charged keep their amounts.')} loading={f.saving} footer={ready ? <Footer onClose={onClose} saving={f.saving} onSave={save} /> : null}>
+      <div className="flex flex-col gap-4">
+        {!student && <StudentPicker role={role} currency={currency} onPick={setPicked} />}
+        {student && family.status === 'error' && <Alert variant="error">{requestFailure(family.error)}</Alert>}
+        {fam && !fam.canEdit && <Alert variant="warning">{t('Some children of this family are in another branch. Ask your School Owner to set their family fee.')}</Alert>}
+        {ready && (
+          <>
+            <p className="text-small text-fg-muted">{t('Parent: {parent} · {phone}', { parent: fam.parent || t('Not given'), phone: fam.phone })}</p>
+            <fieldset className="flex flex-col gap-1">
+              <legend className="mb-1 text-small font-semibold text-fg">{t('Children')}</legend>
+              {fam.members.map((m) => (
+                <div key={m.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-md border border-border-subtle px-3 py-2">
+                  <span className="min-w-0">
+                    <span className="block text-small font-medium text-fg">{m.name}</span>
+                    <span className="block text-caption text-fg-muted">
+                      {m.class ?? t('Not enrolled')}
+                      {m.usual !== null && ` · ${t('usually {money}', { money: money(m.usual, currency) })}`}
+                      {m.ownFee && ` · ${t('has their own fee')}`}
+                    </span>
+                  </span>
+                  <Checkbox label={t('Free')} checked={f.values.free.includes(m.id)} onChange={(e) => toggleFree(m.id, e.target.checked)} />
+                </div>
+              ))}
+            </fieldset>
+            <RadioGroup
+              legend={t('How the family is charged')}
+              value={f.values.mode}
+              onChange={(v) => f.set('mode', v)}
+              options={[
+                { value: 'total', label: t('One total for the family'), description: t('Shared evenly by the children who pay.') },
+                { value: 'each', label: t('The same fee for each child'), description: t('Whatever their class.') },
+              ]}
+            />
+            <Input
+              label={f.values.mode === 'total' ? t('Family pays each month ({currency})', { currency }) : t('Each child pays ({currency})', { currency })}
+              inputMode="decimal"
+              required
+              value={f.values.amount}
+              onChange={(e) => f.set('amount', e.target.value)}
+              hint={t('{count} children pay; usually {money} a month in all.', { count: paying.length, money: money(usual, currency) })}
+            />
+            <MonthRange f={f} months={months} />
+            <Textarea label={t('Reason')} required rows={2} value={f.values.reason} onChange={(e) => f.set('reason', e.target.value)} maxLength={500} />
+          </>
+        )}
         {f.error && <Alert variant="error">{f.error}</Alert>}
       </div>
     </Modal>
