@@ -60,7 +60,8 @@ function MonthRange({ f, months }) {
  * A student's own monthly fee from a month (the student level; an individual adjustment, reason
  * required). Without `student`, the student is chosen first.
  */
-export function AdjustmentModal({ role, open, onClose, onDone, student: preset, year, currency }) {
+/** A student's own monthly fee from a month (the student fee level). `title`: the dialog's title (Adjust monthly fee on the account). */
+export function AdjustmentModal({ role, open, onClose, onDone, student: preset, year, currency, title }) {
   const months = yearMonths(year);
   const [picked, setPicked] = useState(null);
   useEffect(() => setPicked(null), [open]);
@@ -75,7 +76,7 @@ export function AdjustmentModal({ role, open, onClose, onDone, student: preset, 
       return createAdjustment(role, student.id, { monthlyFee: cents, fromMonth: f.values.fromMonth, toMonth: f.values.toMonth || null, reason: f.values.reason.trim(), applyToOpen: f.values.applyToOpen });
     }, onDone);
   return (
-    <Modal open={open} onClose={onClose} title={student ? t('Student fee · {v1}', { v1: student.name }) : t('Add student fee')} description={t('This student pays this instead of their class, section or family fee. The usual amount is kept with every fee changed.')} loading={f.saving} footer={<Footer onClose={onClose} saving={f.saving} onSave={save} />}>
+    <Modal open={open} onClose={onClose} title={title ?? (student ? t('Student fee · {v1}', { v1: student.name }) : t('Add student fee'))} description={t('This student pays this instead of their class, section or family fee. The usual amount is kept with every fee changed.')} loading={f.saving} footer={<Footer onClose={onClose} saving={f.saving} onSave={save} />}>
       <div className="flex flex-col gap-3">
         {!student ? (
           <StudentPicker role={role} currency={currency} onPick={setPicked} />
