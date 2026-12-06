@@ -24,8 +24,8 @@ export const loadSections = (role, { academicYear, branch, classId, status, q } 
 /** The Owner's branches (for choosing a section's branch and filtering): [{ id, name, code, status }]. */
 export const loadOwnerBranches = async () => (await apiRequest('/owner/branches', { query: { pageSize: 100 } })).items;
 
-// ---- classes (School Owner) ----
-export const createClass = async (values) => (await apiRequest('/owner/classes', { method: 'POST', body: values })).class;
+// ---- classes (School Owner; a Manager can add one for the whole school) ----
+export const createClass = async (values, role = 'OWNER') => (await apiRequest(`${base(role)}/classes`, { method: 'POST', body: values })).class;
 export const updateClass = async (classId, values) => (await apiRequest(`/owner/classes/${id(classId)}`, { method: 'PATCH', body: values })).class;
 export const setClassActive = async (classId, active) =>
   (await apiRequest(`/owner/classes/${id(classId)}/${active ? 'reactivate' : 'deactivate'}`, { method: 'POST' })).class;

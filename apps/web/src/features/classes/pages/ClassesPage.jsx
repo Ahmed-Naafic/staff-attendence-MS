@@ -96,10 +96,10 @@ export default function ClassesPage() {
         description={
           owner
             ? t('Your school’s classes are created once and used every academic year. Sections belong to one academic year and one branch.')
-            : t('Your school’s classes, with the sections of your branch. Classes are managed by your School Owner; you manage your branch’s sections.')
+            : t('Your school’s classes, with the sections of your branch. A class you add is used by every branch of the school; you manage your branch’s sections.')
         }
         primaryAction={
-          owner && (
+          ready && (
             <Button leftIcon={Plus} onClick={() => setDialog(true)} unavailableReason={readOnly ? 'Your school is suspended: classes cannot be added until it is reactivated.' : undefined}>
              {t('Add Class')}
             </Button>
@@ -190,9 +190,8 @@ export default function ClassesPage() {
             <EmptyState
               icon={GraduationCap}
               title={t('No classes yet')}
-              description={owner ? t('Add your school’s classes once, e.g. Grade 1 to Grade 8, in their order.') : t('Your School Owner has not added any classes yet.')}
+              description={t('Add your school’s classes once, e.g. Grade 1 to Grade 8, in their order.')}
               action={
-                owner &&
                 !readOnly && (
                   <Button size="sm" onClick={() => setDialog(true)}>
                    {t('Add Class')}
@@ -213,9 +212,10 @@ export default function ClassesPage() {
         </ul>
       )}
 
-      {owner && (
+      {ready && (
         <ClassFormModal
           mode="create"
+          role={role}
           nextSequence={nextSequence}
           open={dialog}
           onClose={() => setDialog(false)}

@@ -70,8 +70,8 @@ async function runSave(form, { problems, formId, fields, request, onSaved, what 
   }
 }
 
-/** Add (mode "create") or edit a class (School Owner). `onSaved(class)` runs after success. */
-export function ClassFormModal({ mode, cls, nextSequence, open, onClose, onSaved }) {
+/** Add (mode "create": School Owner or Manager) or edit a class (School Owner). `onSaved(class)` runs after success. */
+export function ClassFormModal({ mode, cls, nextSequence, role = 'OWNER', open, onClose, onSaved }) {
   const formId = useId();
   const isCreate = mode === 'create';
   const initial = isCreate ? { name: '', description: '', sequence: String(nextSequence ?? '') } : { name: cls?.name ?? '', description: cls?.description ?? '', sequence: String(cls?.sequence ?? '') };
@@ -87,7 +87,7 @@ export function ClassFormModal({ mode, cls, nextSequence, open, onClose, onSaved
       problems: validateClass(form.values),
       formId,
       fields,
-      request: () => (isCreate ? createClass(body) : updateClass(cls.id, body)),
+      request: () => (isCreate ? createClass(body, role) : updateClass(cls.id, body)),
       onSaved,
       what: 'class',
     });
