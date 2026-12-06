@@ -139,3 +139,30 @@ test('possible duplicates → keep one is refused on the phone when the other co
   expect(screen.queryByTestId('confirm-keep')).toBeNull();
   expect(server.count('POST /api/manager/students/k1/keep-duplicate')).toBe(0);
 });
+
+test('a Manager adds a class from the Classes screen (the next order is suggested)', async () => {
+  let sent = null;
+  const server = createServer(
+    routes({
+      'GET /api/manager/sections': () => [200, { academicYear: { id: 'y', name: '2026/2027' }, items: [{ id: 'sec', displayName: 'Grade 7A', students: 30, status: 'active' }] }],
+      'GET /api/manager/classes': () => [200, { items: [{ id: 'c7', name: 'Grade 7', sequence: 7 }] }],
+      'POST /api/manager/classes': ({ body }) => {
+        sent = body;
+        return [201, { class: { id: 'c8', name: 'Grade 8', sequence: 8 } }];
+      },
+    }),
+  );
+  await renderApp(server);
+  await fireEvent.press(await screen.findByText('More'));
+  await fireEvent.press(await screen.findByText('Classes'));
+  expect(await screen.findByText('Grade 7A')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId('add-class'));
+  await fireEvent.press(screen.getByTestId('save-class'));
+  expect(await screen.findByText('Enter the class name.')).toBeOnTheScreen();
+  expect(sent).toBeNull();
+  await fireEvent.changeText(screen.getByTestId('class-name'), '  Grade 8 ');
+  expect(screen.getByTestId('class-order').props.value).toBe('8');
+  await fireEvent.press(screen.getByTestId('save-class'));
+  expect(await screen.findByText('Grade 8 was added.')).toBeOnTheScreen();
+  expect(sent).toEqual({ name: 'Grade 8', sequence: 8 });
+});

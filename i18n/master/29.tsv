@@ -93,3 +93,7 @@ Set {branch}’s staff shifts and check-out setting. Until a schedule starts, th
 The branches could not be loaded	Laamaha lama soo qaadi karin	تعذّر تحميل الفروع
 Add a branch first; each branch has its own staff schedule.	Marka hore ku dar laan; laan kastaa waxay leedahay jadwal shaqaale u gaar ah.	أضف فرعًا أولًا؛ لكل فرع جدول موظفين خاص به.
 Your school’s classes, with the sections of your branch. A class you add is used by every branch of the school; you manage your branch’s sections.	Fasallada dugsigaaga, iyo qaybaha laantaada. Fasal aad ku darto waxaa isticmaala laamaha dugsiga oo dhan; adiga ayaa maamula qaybaha laantaada.	صفوف مدرستك مع شُعب فرعك. الصف الذي تضيفه تستخدمه كل فروع المدرسة؛ وأنت تدير شُعب فرعك.
+Enter the class name.	Geli magaca fasalka.	أدخل اسم الصف.
+The order must be a whole number from 1.	Kala horreyntu waa inay noqotaa tiro dhan oo ka bilaabanta 1.	يجب أن يكون الترتيب عددًا صحيحًا من 1.
+A class you add is used by every branch of the school. Add its sections for your branch on the web.	Fasal aad ku darto waxaa isticmaala laamaha dugsiga oo dhan. Qaybihiisa laantaada ku dar shabakadda.	الصف الذي تضيفه تستخدمه كل فروع المدرسة. أضف شُعبه لفرعك من الموقع.
+{name} was added.	{name} waa la daray.	أُضيف {name}.

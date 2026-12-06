@@ -128,7 +128,6 @@ export function ReadinessPanel({ role, context, version, onTab, builder, onChang
                 <TableRow key={t.teacherId}>
                   <TableCell>
                     <span className="font-medium text-fg">{t.name}</span>
-                    <span className="block text-caption text-fg-muted">{t.staffId}</span>
                   </TableCell>
                   <TableCell>
                     <Badge variant={loadTone(t)}>
@@ -400,10 +399,6 @@ export function TeachersPanel({ role, context, days, academicYear, writable, ver
               <TableRow key={t.id}>
                 <TableCell>
                   <span className="font-medium text-fg">{t.name}</span>
-                  <span className="block text-caption text-fg-muted">
-                    {t.staffId}
-                    {t.homeBranch && t.homeBranch.id !== list.data.branch.id ? tr(' · home branch {name}', { name: t.homeBranch.name }) : ''}
-                  </span>
                 </TableCell>
                 <TableCell>
                   <Badge variant={loadTone(t)}>

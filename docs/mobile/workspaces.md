@@ -25,7 +25,7 @@ Each workspace has four bottom tabs under the shared header (`src/components/App
 
 - **Teacher:** Home (staff check-in + today's teaching) · Classes · Attendance (student lessons) · More (My Subjects, Timetable, Examinations, My attendance history).
 - **Accountant:** Home (fee dashboard) · Students · Payments · More (Fee Structures, Invoices, Receipts, Discounts & Scholarships, Cash Closing, Reports).
-- **Manager:** Home (branch dashboard) · Students (with **Possible duplicates**: the same name twice in a class, and **Delete Registration** with a reason for a child registered twice; 2026-12-05) · Attendance (staff review; student sessions and corrections) · More (Staff, Classes and timetables, Examinations, Fee Management, Staff devices).
+- **Manager:** Home (branch dashboard) · Students (with **Possible duplicates**: the same name twice in a class, and **Delete Registration** with a reason for a child registered twice; 2026-12-05) · Attendance (staff review; student sessions and corrections) · More (Staff, Classes and timetables — with **Add Class** (name and order; a school class for every branch; 2026-12-06), Examinations, Fee Management, Staff devices).
 
 Staff check-in (route `CheckIn`) and student attendance (the Attendance tab) are separate operations.
 
