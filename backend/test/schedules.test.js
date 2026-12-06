@@ -398,3 +398,36 @@ describe('audit visibility', () => {
     assert.ok(dashboard.body.recentActivity.every((e) => !e.type.startsWith('BRANCH_SCHEDULE')));
   });
 });
+
+describe('the School Owner', () => {
+  test("sets any branch's staff schedule with the same rules; the Manager sees it; never another school's branch", async () => {
+    const owner = as('OWNER_A');
+    const path = `/api/owner/branches/${branches.A2.id}/schedule`;
+    const page = await owner(path);
+    assert.equal(page.status, 200);
+    assert.equal(page.body.current, null);
+    assert.equal(page.body.canChange, true);
+    const set = await owner(path, { method: 'POST', body: change(today, { shifts: [MORNING, AFTERNOON] }) });
+    assert.equal(set.status, 200, JSON.stringify(set.body));
+    assert.equal(set.body.current.shifts.length, 2);
+    assert.equal((await as('MANAGER_A2')('/api/manager/schedule')).body.current.shifts.length, 2, 'the Manager sees the schedule the owner set');
+    const audit = await prisma.auditEvent.findFirst({ where: { targetId: branches.A2.id, action: 'BRANCH_SCHEDULE_CHANGED' } });
+    assert.equal(audit.actorRole, 'OWNER');
+    // The same rules: a later change starts tomorrow at the earliest; it can be cancelled.
+    assert.equal((await owner(path, { method: 'POST', body: change(today, { shifts: [MORNING] }) })).status, 400);
+    assert.equal((await owner(path, { method: 'POST', body: change(addDays(today, 1), { shifts: [MORNING] }) })).status, 200);
+    const history = await owner(`${path}/versions`);
+    assert.equal(history.body.items.length, 2);
+    const cancelled = await owner(`${path}/scheduled`, { method: 'DELETE' });
+    assert.equal(cancelled.status, 200);
+    assert.equal(cancelled.body.scheduled, null);
+    // Another school's branch, or no branch id: not found, nothing written.
+    assert.equal((await owner(`/api/owner/branches/${branches.B1.id}/schedule`)).status, 404);
+    const before = (await versions('B1')).length;
+    assert.equal((await owner(`/api/owner/branches/${branches.B1.id}/schedule`, { method: 'POST', body: change(addDays(today, 2)) })).status, 404);
+    assert.equal((await versions('B1')).length, before);
+    assert.equal((await owner('/api/owner/branches/not-a-branch/schedule')).status, 404);
+    // Managers cannot use the owner's routes.
+    assert.equal((await mA(path)).status, 403);
+  });
+});

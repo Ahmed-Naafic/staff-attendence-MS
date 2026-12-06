@@ -30,6 +30,8 @@ import {
 import { readTransfer } from '../features/staff/staffInput.js';
 import { STAFF_STATUSES } from '../features/staff/staff.service.js';
 import { branchShiftsOn, cancelTransfer, getSchoolStaff, listSchoolStaff, scheduleTransfer } from '../features/staff/transfers.service.js';
+import { readScheduleChange } from '../features/schedules/scheduleInput.js';
+import { cancelScheduledSchedule, getSchedule, listVersions, saveSchedule, schoolBranch } from '../features/schedules/schedules.service.js';
 import { readBranchCreation, readBranchSuspension, readBranchUpdate, readLocationChange } from '../features/branches/branchInput.js';
 import {
   BRANCH_STATUSES,
@@ -473,6 +475,21 @@ ownerRouter.post('/staff/:id/transfer', async (req, res) => {
 });
 ownerRouter.delete('/staff/:id/transfer/scheduled', async (req, res) => {
   res.json({ staff: await cancelTransfer(req.school, req.params.id, req.user, req) });
+});
+// ---- A branch's staff schedule: the same page and rules as the Manager's (docs/business-rules.md →
+// Branch schedules and shifts), for any branch of the school. Read only while it is suspended.
+ownerRouter.get('/branches/:id/schedule', async (req, res) => {
+  res.json(await getSchedule(await schoolBranch(req.school, req.params.id)));
+});
+ownerRouter.get('/branches/:id/schedule/versions', async (req, res) => {
+  res.json(await listVersions(await schoolBranch(req.school, req.params.id)));
+});
+ownerRouter.post('/branches/:id/schedule', async (req, res) => {
+  const branch = await schoolBranch(req.school, req.params.id);
+  res.json(await saveSchedule(branch, readScheduleChange(jsonBody(req)), req.user, req));
+});
+ownerRouter.delete('/branches/:id/schedule/scheduled', async (req, res) => {
+  res.json(await cancelScheduledSchedule(await schoolBranch(req.school, req.params.id), req.user, req));
 });
 // The shifts of a branch's schedule in effect on a date (to choose the destination shifts of a transfer).
 ownerRouter.get('/branches/:id/shifts', async (req, res) => {
