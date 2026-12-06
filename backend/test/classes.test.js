@@ -161,8 +161,8 @@ describe('access by role', () => {
 
   test('Managers cannot use the Owner endpoints (classes are managed by the Owner)', async () => {
     for (const [method, path, body] of ownerEndpoints) assert.equal((await managerA1(path, { method, body })).status, 403, `${method} ${path}`);
-    // There is no Manager endpoint for changing classes.
-    assert.equal((await managerA1('/api/manager/classes', { method: 'POST', body: { name: 'X', sequence: 1 } })).status, 404);
+    // A Manager can only add a class (tested below); editing and deactivating stay with the Owner.
+    assert.equal((await managerA1('/api/manager/classes/x', { method: 'PATCH', body: { name: 'X' } })).status, 404);
   });
 
   test('Owners cannot use the Manager endpoints', async () => {
@@ -224,6 +224,29 @@ describe('classes (School Owner)', () => {
     assert.equal((await ownerA(`/api/owner/classes/${theirs.id}`, { method: 'PATCH', body: { name: 'Taken' } })).status, 404);
     assert.equal((await ownerA(`/api/owner/classes/${theirs.id}/deactivate`, { method: 'POST' })).status, 404);
     assert.equal((await ownerA('/api/owner/sections', { method: 'POST', body: { classId: theirs.id, academicYearId: years.current.id, branchId: branches.A1.id, name: 'A' } })).status, 404);
+  });
+
+  test('a Manager adds a class for the whole school: same checks, audited as the Manager; refused while the branch is suspended', async () => {
+    await wipeSchool('A');
+    const res = await managerA1('/api/manager/classes', { method: 'POST', body: { name: ' Grade  9 ', sequence: 9 } });
+    assert.equal(res.status, 201, JSON.stringify(res.body));
+    assert.equal(res.body.class.name, 'Grade 9');
+    const [event] = await events(res.body.class.id);
+    assert.equal(event.action, 'CLASS_CREATED');
+    assert.equal(event.actorRole, 'MANAGER');
+    // School level: the Owner sees it; the same name or order is refused, also for the Owner.
+    assert.ok((await ownerA('/api/owner/classes')).body.items.some((c) => c.id === res.body.class.id));
+    assert.equal((await newClass('grade 9', 10)).body.code, 'NAME_TAKEN');
+    assert.equal((await managerA1('/api/manager/classes', { method: 'POST', body: { name: 'Grade Nine', sequence: 9 } })).body.code, 'SEQUENCE_TAKEN');
+    // The school cannot be chosen in the request.
+    assert.equal((await managerA1('/api/manager/classes', { method: 'POST', body: { name: 'Grade X', sequence: 30, schoolId: schools.B.id } })).status, 400);
+    await prisma.branch.update({ where: { id: branches.A1.id }, data: { status: 'SUSPENDED' } });
+    try {
+      const blocked = await managerA1('/api/manager/classes', { method: 'POST', body: { name: 'Grade 10', sequence: 10 } });
+      assert.equal(blocked.body.code, 'BRANCH_NOT_OPERATING');
+    } finally {
+      await prisma.branch.update({ where: { id: branches.A1.id }, data: { status: 'ACTIVE' } });
+    }
   });
 });
 

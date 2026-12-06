@@ -59,8 +59,9 @@ import {
   startPromotion,
   updatePromotionItems,
 } from '../features/students/promotions.service.js';
-import { readClassListQuery, readSectionCreation, readSectionListQuery, readSectionUpdate } from '../features/classes/classInput.js';
+import { readClassCreation, readClassListQuery, readSectionCreation, readSectionListQuery, readSectionUpdate } from '../features/classes/classInput.js';
 import {
+  createClass,
   createSection,
   deactivateSection,
   getClass,
@@ -203,7 +204,8 @@ managerRouter.get('/dashboard', async (req, res) => {
 // marks and excuses of the Manager's branch.
 mountStudentAttendanceRoutes(managerRouter, teachingScope, 'MANAGER');
 
-// ---- Classes (read only; the School Owner manages them) and the sections of the Manager's branch ----
+// ---- Classes (a Manager adds a class for the whole school; the School Owner edits and deactivates them)
+// and the sections of the Manager's branch ----
 const classScope = (req) => {
   const { school, ...branch } = req.branch;
   return { school, branch };
@@ -211,6 +213,9 @@ const classScope = (req) => {
 
 managerRouter.get('/classes', async (req, res) => {
   res.json(await listClasses(classScope(req), readClassListQuery(req.query, { role: 'MANAGER' })));
+});
+managerRouter.post('/classes', async (req, res) => {
+  res.status(201).json({ class: await createClass(classScope(req), readClassCreation(jsonBody(req)), req.user, req) });
 });
 managerRouter.get('/classes/:id', async (req, res) => {
   res.json(await getClass(classScope(req), req.params.id, readClassListQuery(req.query, { role: 'MANAGER' })));

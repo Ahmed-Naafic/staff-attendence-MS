@@ -590,7 +590,7 @@ When students have school. It is independent of staff schedules (Branch schedule
 - **Uniqueness:** a section name is unique per class, academic year and branch, regardless of capitalization (enforced by the database too). The same name may be used in another year, another class or another branch.
 - **Who:**
   - **School Owner:** creates, edits, deactivates and reactivates the school's classes; views and manages sections of every branch of the school (choosing the branch).
-  - **Manager:** views the school's classes (read only); creates, edits, deactivates and reactivates sections of their own branch only. The branch comes from the account; a branch in a request is refused.
+  - **Manager:** views the school's classes and can **add** a class (`POST /api/manager/classes`, approved 2026-12-06): it is a school class used by every branch, with the same checks and audit (the actor is the Manager), refused while their branch or school is suspended; editing, deactivating and reactivating classes stay with the School Owner. Creates, edits, deactivates and reactivates sections of their own branch only. The branch comes from the account; a branch in a request is refused.
   - **Staff and Super Admin:** no access (403). Super Admins read class and section events in the audit log.
   - Every class, year, branch and section id in a request is looked up inside the account's school (and a Manager's branch); anything else is not found (404).
 - **Academic years:** sections are created only in a PLANNED or CURRENT year of the school. A CLOSED year gets no new sections, and its sections are read only (409 YEAR_CLOSED). A planned year that has sections cannot be deleted (409 YEAR_IN_USE).
