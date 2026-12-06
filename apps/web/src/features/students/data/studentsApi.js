@@ -38,8 +38,8 @@ export const undoTransferOut = async (role, studentId, reason) => (await apiRequ
  * Possible duplicates → keep this registration and remove the others (with their attendance, examination
  * records and unpaid fees; never money: 409 DUPLICATE_HAS_PAYMENTS). → { kept, removed: [Student ID] }
  */
-export const keepDuplicate = (role, studentId, remove, reason) =>
-  apiRequest(`${base(role)}/students/${id(studentId)}/keep-duplicate`, { method: 'POST', body: { remove, reason, confirm: 'REMOVE' } });
+export const keepDuplicate = (role, studentId, remove, reason, merge = false) =>
+  apiRequest(`${base(role)}/students/${id(studentId)}/keep-duplicate`, { method: 'POST', body: { remove, reason, confirm: 'REMOVE', merge } });
 /** Delete a registration made by mistake; 409 STUDENT_HAS_RECORDS once anything is recorded for the student. */
 export const deleteStudent = (role, studentId, reason) => apiRequest(`${base(role)}/students/${id(studentId)}/delete`, { method: 'POST', body: { reason } });
 /**

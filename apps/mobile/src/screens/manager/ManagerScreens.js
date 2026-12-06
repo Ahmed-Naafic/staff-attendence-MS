@@ -159,11 +159,20 @@ const recordsText = (r) =>
         .join(' · ') || tr('Nothing recorded')
     : '';
 const isProtected = (r) => Boolean(r?.payments || r?.promotion);
+/** A parent phone compared as the server does: its last nine digits (7–8 digits in full; fewer: none). */
+const parentKey = (phone) => {
+  const digits = String(phone ?? '').replace(/\D/g, '');
+  if (digits.length < 7) return null;
+  return digits.length > 9 ? digits.slice(-9) : digits;
+};
+/** The same child: every copy has the kept registration's parent phone (name and class already match). */
+const sameChild = (keep, others) => Boolean(parentKey(keep?.guardianPhone)) && others.every((st) => parentKey(st.guardianPhone) === parentKey(keep.guardianPhone));
 
 /**
  * Possible duplicates: the same full name actively enrolled in the same class (the branch, current year).
  * Keep this one → a warning with what each other copy takes with it, a reason, then they are removed
- * (POST /students/:id/keep-duplicate); a copy with payments or a promotion is never removed.
+ * (POST /students/:id/keep-duplicate). The same child (same parent phone too) is merged instead: its
+ * payments, fees, attendance and examination records move to the kept one. A promotion never.
  */
 export function ManagerDuplicatesScreen({ navigation }) {
   const { colors } = useTheme();
@@ -176,15 +185,21 @@ export function ManagerDuplicatesScreen({ navigation }) {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
   const others = choice ? choice.group.students.filter((st) => st.id !== choice.keep.id) : [];
-  const blocked = others.filter((st) => isProtected(st.records));
+  // The same child (same parent phone too) is merged: payments and fees move to the kept registration.
+  const merge = choice ? sameChild(choice.keep, others) : false;
+  const blocked = others.filter((st) => st.records?.promotion || (!merge && isProtected(st.records)));
 
   async function confirmKeep() {
     if (reason.trim().length < 3) return setProblem(tr('Give a reason (at least 3 characters).'));
     setBusy(true);
     setProblem(null);
     try {
-      const { data } = await api.request(`${M}/students/${encodeURIComponent(choice.keep.id)}/keep-duplicate`, { method: 'POST', body: { remove: others.map((st) => st.id), reason: reason.trim(), confirm: 'REMOVE' } });
-      setDone(tr('Kept {kept}; removed {removed}.', { kept: data.kept.studentNumber, removed: data.removed.join(', ') }));
+      const { data } = await api.request(`${M}/students/${encodeURIComponent(choice.keep.id)}/keep-duplicate`, { method: 'POST', body: { remove: others.map((st) => st.id), reason: reason.trim(), confirm: 'REMOVE', merge } });
+      setDone(
+        data.merged
+          ? tr('Merged {removed} into {kept}.', { kept: data.kept.studentNumber, removed: data.removed.join(', ') })
+          : tr('Kept {kept}; removed {removed}.', { kept: data.kept.studentNumber, removed: data.removed.join(', ') }),
+      );
       setChoice(null);
       state.load();
     } catch (error) {
@@ -200,7 +215,17 @@ export function ManagerDuplicatesScreen({ navigation }) {
         <ScreenHeader title={tr('Keep {studentNumber}', { studentNumber: choice.keep.studentNumber })} subtitle={`${choice.group.name} · ${choice.group.class.name}`} onBack={() => setChoice(null)} />
         <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }}>
           {blocked.length ? (
-            <Notice tone="error" title={tr('This cannot be removed')} message={tr('{ids} has payments, invoices or a promotion, which are never deleted. Keep that registration instead, or reverse its payments first.', { ids: blocked.map((st) => st.studentNumber).join(', ') })} />
+            <Notice
+              tone="error"
+              title={tr('This cannot be removed')}
+              message={
+                merge
+                  ? tr('{ids} was promoted, and a promotion is never merged. Keep that registration instead.', { ids: blocked.map((st) => st.studentNumber).join(', ') })
+                  : tr('{ids} has payments, invoices or a promotion, which are never deleted. Keep that registration instead, or reverse its payments first. Only the same child (the same parent phone) can be merged with its payments.', { ids: blocked.map((st) => st.studentNumber).join(', ') })
+              }
+            />
+          ) : merge ? (
+            <Notice tone="warning" title={tr('Merge: this cannot be undone')} message={tr('Same name, class and parent phone: the same child. Their payments, invoices, fees, attendance and examination records move to {studentNumber}; a month charged to both is kept once (the paid one). Then the copies are deleted.', { studentNumber: choice.keep.studentNumber })} />
           ) : (
             <Notice tone="warning" title={tr('This cannot be undone')} message={tr('Only if they are the same child registered twice. The registrations below are deleted with their attendance, examination records and unpaid fees. Two real students can share a name: check the date of birth and guardian first.')} />
           )}
@@ -210,13 +235,13 @@ export function ManagerDuplicatesScreen({ navigation }) {
           </Card>
           {others.map((st) => (
             <Card key={st.id} style={{ gap: space(1), borderColor: colors.error, borderWidth: 1 }}>
-              <AppText variant="label">{`${tr('Removed')}: ${st.studentNumber} · ${st.section}`}</AppText>
+              <AppText variant="label">{`${merge ? tr('Merged') : tr('Removed')}: ${st.studentNumber} · ${st.section}`}</AppText>
               <AppText variant="small" color={colors.fgSecondary}>{[tr('Born {date}', { date: st.dateOfBirth }), recordsText(st.records)].join(' · ')}</AppText>
             </Card>
           ))}
           {!blocked.length ? <TextField testID="keep-reason" label={tr('Reason')} value={reason} onChangeText={setReason} placeholder={tr('Registered twice by mistake')} /> : null}
           {problem ? <Notice message={problem} /> : null}
-          {!blocked.length ? <Button testID="confirm-keep" title={tr('Remove {count} and keep {studentNumber}', { count: others.length, studentNumber: choice.keep.studentNumber })} onPress={confirmKeep} loading={busy} /> : null}
+          {!blocked.length ? <Button testID="confirm-keep" title={merge ? tr('Merge {count} into {studentNumber}', { count: others.length, studentNumber: choice.keep.studentNumber }) : tr('Remove {count} and keep {studentNumber}', { count: others.length, studentNumber: choice.keep.studentNumber })} onPress={confirmKeep} loading={busy} /> : null}
           <Button title={tr('Go back')} variant="ghost" disabled={busy} onPress={() => setChoice(null)} />
         </ScrollView>
       </Screen>

@@ -116,7 +116,7 @@ test('possible duplicates → keep one: a warning with what goes, a reason, then
   await fireEvent.changeText(screen.getByTestId('keep-reason'), 'Registered twice by mistake');
   await fireEvent.press(screen.getByTestId('confirm-keep'));
   expect(await screen.findByText('Kept C0012; removed C0040.')).toBeOnTheScreen();
-  expect(sent).toEqual({ remove: ['k2'], reason: 'Registered twice by mistake', confirm: 'REMOVE' });
+  expect(sent).toEqual({ remove: ['k2'], reason: 'Registered twice by mistake', confirm: 'REMOVE', merge: false });
 });
 
 test('possible duplicates → keep one is refused on the phone when the other copy has payments', async () => {
@@ -138,6 +138,34 @@ test('possible duplicates → keep one is refused on the phone when the other co
   expect(await screen.findByText('This cannot be removed')).toBeOnTheScreen();
   expect(screen.queryByTestId('confirm-keep')).toBeNull();
   expect(server.count('POST /api/manager/students/k1/keep-duplicate')).toBe(0);
+});
+
+test('possible duplicates → the same child (same parent phone) with payments is merged into the kept one', async () => {
+  const records = (extra) => ({ attendance: 0, examinations: 0, unpaidFees: 0, payments: 0, promotion: 0, ...extra });
+  const twins = [
+    { id: 'k1', studentNumber: 'C0012', name: 'Amina Ali', section: 'Grade 7A', dateOfBirth: '2014-01-01', guardianPhone: '+252 61 2345678', registeredAt: '2026-09-01T08:00:00.000Z', records: records() },
+    { id: 'k2', studentNumber: 'C0040', name: 'Amina Ali', section: 'Grade 7B', dateOfBirth: '2014-01-01', guardianPhone: '0612345678', registeredAt: '2026-11-30T08:00:00.000Z', records: records({ payments: 2 }) },
+  ];
+  let sent = null;
+  const server = createServer(
+    routes({
+      'GET /api/manager/students': () => [200, { items: [], total: 0 }],
+      'GET /api/manager/students/duplicates': () => [200, { academicYear: { id: 'y', name: '2026/2027' }, groups: sent ? [] : [{ class: { id: 'c7', name: 'Grade 7' }, name: 'Amina Ali', students: twins }] }],
+      'POST /api/manager/students/k1/keep-duplicate': ({ body }) => {
+        sent = body;
+        return [200, { kept: { id: 'k1', studentNumber: 'C0012' }, removed: ['C0040'], merged: true }];
+      },
+    }),
+  );
+  await renderApp(server);
+  await fireEvent.press((await screen.findAllByText('Students')).at(-1));
+  await fireEvent.press(await screen.findByTestId('manager-duplicates-link'));
+  await fireEvent.press(await screen.findByTestId('keep-C0012'));
+  expect(await screen.findByText('Merge: this cannot be undone')).toBeOnTheScreen();
+  await fireEvent.changeText(screen.getByTestId('keep-reason'), 'Registered twice by mistake');
+  await fireEvent.press(screen.getByTestId('confirm-keep'));
+  expect(await screen.findByText('Merged C0040 into C0012.')).toBeOnTheScreen();
+  expect(sent).toEqual({ remove: ['k2'], reason: 'Registered twice by mistake', confirm: 'REMOVE', merge: true });
 });
 
 test('a Manager adds a class from the Classes screen (the next order is suggested)', async () => {

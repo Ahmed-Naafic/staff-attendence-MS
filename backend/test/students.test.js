@@ -338,6 +338,62 @@ describe('enrollment', () => {
     await prisma.feePayment.delete({ where: { id: payment.id } });
   });
 
+  test('possible duplicates → merge: the same child (same parent phone) keeps its payments and fees on the kept registration', async () => {
+    const name = { firstName: `Merge${tag}`, lastName: `Twin${tag}` };
+    const keep = (await register(profile({ ...name, dateOfBirth: '2014-07-07' }))).body.student;
+    const copy = (await register(profile({ ...name, dateOfBirth: '2014-07-17' }))).body.student;
+    const stranger = (await register(profile({ ...name, dateOfBirth: '2014-08-08', guardianPhone: '+252 61 9999999' }))).body.student;
+    await enroll(keep.id, sections['6A'].id);
+    for (const s of [copy, stranger]) await managerA1(`/api/manager/students/${s.id}/enrollments`, { method: 'POST', body: { sectionId: sections['6B'].id, confirmDuplicate: true } });
+    const userId = (await prisma.user.findFirst({ where: { email: `test-st-manager-a1-${lower}@test.edutrack.example` } })).id;
+    const fee = (studentId, month, paid = 0) =>
+      prisma.feeObligation.create({
+        data: { schoolId: schools.A.id, branchId: branches.A1.id, studentId, academicYearId: years.current.id, kind: 'MONTHLY', billingMonth: new Date(`${month}-01`), title: `Monthly fee ${month}`, standardAmount: 1000, amount: 1000, netAmount: 1000, paidAmount: paid, status: paid ? 'PAID' : 'OPEN', dueDate: new Date(`${month}-10`), source: 'MANUAL' },
+      });
+    // October: unpaid on the kept registration, paid on the copy. November: unpaid on both. December: only on the copy.
+    const keptOct = await fee(keep.id, '2025-10');
+    const keptNov = await fee(keep.id, '2025-11');
+    const copyOct = await fee(copy.id, '2025-10', 1000);
+    const copyNov = await fee(copy.id, '2025-11');
+    const copyDec = await fee(copy.id, '2025-12');
+    const payment = await prisma.feePayment.create({ data: { schoolId: schools.A.id, branchId: branches.A1.id, studentId: copy.id, amount: 1000, receivedAt: new Date(), recordedById: userId, recordedByName: 'Test', recordedByRole: 'MANAGER', allocations: { create: { obligationId: copyOct.id, amount: 1000 } } } });
+    await prisma.studentExcuse.create({ data: { schoolId: schools.A.id, branchId: branches.A1.id, studentId: copy.id, startDate: new Date('2025-10-01'), endDate: new Date('2025-10-02'), reason: 'Sick', createdByName: 'Test' } });
+    try {
+      const keepOne = (remove, body = {}) => managerA1(`/api/manager/students/${keep.id}/keep-duplicate`, { method: 'POST', body: { remove, reason: 'Registered twice by mistake', confirm: 'REMOVE', ...body } });
+      // Without merge: money blocks; merge must be true or false; another parent is not the same child.
+      assert.equal((await keepOne([copy.id])).body.code, 'DUPLICATE_HAS_PAYMENTS');
+      assert.equal((await keepOne([copy.id], { merge: 'yes' })).status, 400);
+      const notSame = await keepOne([copy.id, stranger.id], { merge: true });
+      assert.equal(notSame.body.code, 'NOT_SAME_CHILD');
+      assert.deepEqual(notSame.body.details.studentNumbers, [stranger.studentNumber]);
+      assert.ok(await prisma.student.findUnique({ where: { id: copy.id } }), 'nothing changed');
+
+      const done = await keepOne([copy.id], { merge: true });
+      assert.equal(done.status, 200, JSON.stringify(done.body));
+      assert.equal(done.body.merged, true);
+      assert.equal(await prisma.student.count({ where: { id: copy.id } }), 0);
+      assert.equal((await prisma.feePayment.findUnique({ where: { id: payment.id } })).studentId, keep.id, 'the payment moved');
+      const fees = await prisma.feeObligation.findMany({ where: { studentId: keep.id }, orderBy: { billingMonth: 'asc' } });
+      assert.deepEqual(fees.map((f) => f.id), [copyOct.id, keptNov.id, copyDec.id], 'October: the paid one; November: the kept one; December moved');
+      assert.equal(await prisma.feeObligation.count({ where: { id: { in: [keptOct.id, copyNov.id] } } }), 0);
+      assert.equal(await prisma.studentExcuse.count({ where: { studentId: keep.id } }), 1, 'the excuse moved');
+      const audit = await prisma.auditEvent.findFirst({ where: { action: 'STUDENT_DELETED', targetId: copy.id } });
+      assert.match(audit.description, new RegExp(`merged into ${keep.studentNumber}: 1 payments`));
+
+      // Paid twice for the same month: a real double payment, refused.
+      const third = (await register(profile({ ...name, dateOfBirth: '2014-07-27' }))).body.student;
+      await managerA1(`/api/manager/students/${third.id}/enrollments`, { method: 'POST', body: { sectionId: sections['6B'].id, confirmDuplicate: true } });
+      const thirdOct = await fee(third.id, '2025-10', 1000);
+      const double = await keepOne([third.id], { merge: true });
+      assert.equal(double.body.code, 'DOUBLE_PAYMENT');
+      await prisma.feeObligation.delete({ where: { id: thirdOct.id } });
+    } finally {
+      await prisma.feeAllocation.deleteMany({ where: { paymentId: payment.id } });
+      await prisma.feePayment.delete({ where: { id: payment.id } });
+      await prisma.studentExcuse.deleteMany({ where: { studentId: { in: [keep.id, copy.id] } } });
+    }
+  });
+
   test('invalid year, branch, school or section are refused', async () => {
     const student = (await register()).body.student;
     assert.equal((await enroll(student.id, sections.old6A.id)).body.code, 'YEAR_CLOSED');
