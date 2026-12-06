@@ -135,7 +135,7 @@ export function AssignGrid({ role, academicYear, branch, onChanged }) {
                                   <option value="none">{tr('None (no teacher)')}</option>
                                   {options.map((t) => (
                                     <option key={t.id} value={t.id}>
-                                      {t.name} · {t.staffId}
+                                      {t.name}
                                     </option>
                                   ))}
                                 </select>
