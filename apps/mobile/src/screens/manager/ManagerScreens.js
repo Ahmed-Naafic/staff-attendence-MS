@@ -559,7 +559,7 @@ export function SessionMarksScreen({ navigation, route }) {
 
 // ---- More: staff, classes, timetables, examinations ----
 
-function SimpleList({ navigation, title, path, keyOf, titleOf, subtitleOf, empty, onPress }) {
+function SimpleList({ navigation, title, path, keyOf, titleOf, subtitleOf, empty, onPress, header = null }) {
   const { colors } = useTheme();
   const state = useManagerData(path);
   const items = Array.isArray(state.data) ? state.data : (state.data?.items ?? state.data?.examinations ?? state.data?.sections ?? []);
@@ -571,7 +571,12 @@ function SimpleList({ navigation, title, path, keyOf, titleOf, subtitleOf, empty
         keyExtractor={keyOf}
         contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(2), flexGrow: 1 }}
         refreshControl={<RefreshControl refreshing={false} onRefresh={state.load} />}
-        ListHeaderComponent={<ServerError state={state} />}
+        ListHeaderComponent={
+          <View style={{ gap: space(3) }}>
+            {header}
+            <ServerError state={state} />
+          </View>
+        }
         ListEmptyComponent={state.loading ? <LoadingView /> : <EmptyState icon="file-tray-outline" title={empty} message="" />}
         renderItem={({ item }) => (
           <Pressable disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} onPress={() => onPress?.(item)}>
@@ -590,8 +595,67 @@ export const ManagerStaffScreen = ({ navigation }) => (
   <SimpleList navigation={navigation} title={tr('Staff')} path="/staff?pageSize=100" keyOf={(s) => s.id} titleOf={(s) => s.name} subtitleOf={(s) => [s.staffId, s.jobTitle, s.status].filter(Boolean).join(' · ')} empty={tr('No staff')} />
 );
 
-export const ManagerClassesScreen = ({ navigation }) => (
+/**
+ * Add a class (POST /classes): a school class used by every branch, with a name and its order
+ * (the next free order is suggested). Editing and deactivating classes stay with the School Owner.
+ */
+function AddClassCard({ onAdded }) {
+  const { api } = useSession();
+  const classes = useManagerData('/classes');
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState('');
+  const [order, setOrder] = useState('');
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const nextOrder = String(Math.max(0, ...(classes.data?.items ?? []).map((c) => c.sequence ?? 0)) + 1);
+  function start() {
+    setName('');
+    setOrder(nextOrder);
+    setError(null);
+    setOpen(true);
+  }
+  async function save() {
+    const sequence = Number(order);
+    if (!name.trim()) return setError(tr('Enter the class name.'));
+    if (!Number.isInteger(sequence) || sequence < 1) return setError(tr('The order must be a whole number from 1.'));
+    setBusy(true);
+    setError(null);
+    try {
+      const { data } = await api.request(`${M}/classes`, { method: 'POST', body: { name: name.trim(), sequence } });
+      setBusy(false);
+      setOpen(false);
+      classes.load();
+      onAdded(data.class);
+    } catch (failure) {
+      setBusy(false);
+      setError(userMessage(failure));
+    }
+  }
+  if (!open) return <Button testID="add-class" title={tr('Add Class')} variant="secondary" icon="add-outline" onPress={start} />;
+  return (
+    <Card style={{ gap: space(3) }}>
+      <AppText variant="cardTitle">{tr('Add Class')}</AppText>
+      <AppText variant="small">{tr('A class you add is used by every branch of the school. Add its sections for your branch on the web.')}</AppText>
+      <TextField testID="class-name" label={tr('Class name')} value={name} onChangeText={setName} placeholder={tr('Grade 7')} />
+      <TextField testID="class-order" label={tr('Order')} value={order} onChangeText={setOrder} keyboardType="number-pad" />
+      {error ? <Notice message={error} /> : null}
+      <Button testID="save-class" title={tr('Save')} onPress={save} loading={busy} />
+      <Button title={tr('Cancel')} variant="ghost" disabled={busy} onPress={() => setOpen(false)} />
+    </Card>
+  );
+}
+
+export function ManagerClassesScreen({ navigation }) {
+  // A new class has no sections yet: the section list stays as it is; the class is confirmed above.
+  const [added, setAdded] = useState(null);
+  return (
   <SimpleList
+    header={
+      <>
+        {added ? <Notice tone="success" title={tr('{name} was added.', { name: added.name })} message="" /> : null}
+        <AddClassCard onAdded={setAdded} />
+      </>
+    }
     navigation={navigation}
     title={tr('Classes')}
     path="/sections?pageSize=100"
@@ -601,7 +665,8 @@ export const ManagerClassesScreen = ({ navigation }) => (
     empty={tr('No classes')}
     onPress={(s) => navigation.navigate('ManagerSectionTimetable', { sectionId: s.id, title: s.displayName ?? s.name })}
   />
-);
+  );
+}
 
 export function ManagerSectionTimetableScreen({ navigation, route }) {
   const { colors } = useTheme();
