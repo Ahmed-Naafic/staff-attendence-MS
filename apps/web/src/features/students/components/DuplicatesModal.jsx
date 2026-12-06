@@ -17,6 +17,14 @@ export function recordsText(r) {
 }
 /** Money and promotions are never removed: such a copy cannot be the one removed. */
 export const isProtected = (r) => Boolean(r?.payments || r?.promotion);
+/** A parent phone compared as the server does: its last nine digits (7–8 digits in full; fewer: none). */
+export function parentKey(phone) {
+  const digits = String(phone ?? '').replace(/\D/g, '');
+  if (digits.length < 7) return null;
+  return digits.length > 9 ? digits.slice(-9) : digits;
+}
+/** The same child: every copy has the kept registration's parent phone (name and class already match). */
+export const sameChild = (keep, others) => Boolean(parentKey(keep?.guardianPhone)) && others.every((s) => parentKey(s.guardianPhone) === parentKey(keep.guardianPhone));
 
 /**
  * Possible duplicates (docs/business-rules.md → Students → Possible duplicates): students with the same
@@ -41,7 +49,10 @@ export function DuplicatesModal({ role, owner, duplicates, open, onClose, onChan
   }, [open]);
 
   const others = choice ? choice.group.students.filter((s) => s.id !== choice.keep.id) : [];
-  const blocked = others.filter((s) => isProtected(s.records));
+  // The same child (same parent phone too): the copies are merged into the kept registration, their
+  // payments and fees included. Otherwise copies with money cannot be removed. A promotion never.
+  const merge = choice ? sameChild(choice.keep, others) : false;
+  const blocked = others.filter((s) => s.records?.promotion || (!merge && isProtected(s.records)));
 
   function choose(group, keep) {
     setChoice({ group, keep });
@@ -55,8 +66,12 @@ export function DuplicatesModal({ role, owner, duplicates, open, onClose, onChan
     setSaving(true);
     setProblem('');
     try {
-      const result = await keepDuplicate(role, choice.keep.id, others.map((s) => s.id), reason.trim());
-      setDone(t('Kept {kept}; removed {removed}.', { kept: result.kept.studentNumber, removed: result.removed.join(', ') }));
+      const result = await keepDuplicate(role, choice.keep.id, others.map((s) => s.id), reason.trim(), merge);
+      setDone(
+        result.merged
+          ? t('Merged {removed} into {kept}.', { kept: result.kept.studentNumber, removed: result.removed.join(', ') })
+          : t('Kept {kept}; removed {removed}.', { kept: result.kept.studentNumber, removed: result.removed.join(', ') }),
+      );
       setChoice(null);
       onChanged?.();
     } catch (failure) {
@@ -75,14 +90,16 @@ export function DuplicatesModal({ role, owner, duplicates, open, onClose, onChan
         title={t('Keep {studentNumber}', { studentNumber: choice.keep.studentNumber })}
         description={`${choice.group.name} · ${choice.group.class.name}`}
         loading={saving}
-        loadingLabel={t('Removing…')}
+        loadingLabel={merge ? t('Merging…') : t('Removing…')}
         footer={
           <>
             <Button variant="outline" onClick={() => setChoice(null)} disabled={saving}>
               {t('Go back')}
             </Button>
             <Button variant="danger" loading={saving} disabled={blocked.length > 0} onClick={confirm}>
-              {t('Remove {count} and keep {studentNumber}', { count: others.length, studentNumber: choice.keep.studentNumber })}
+              {merge
+                ? t('Merge {count} into {studentNumber}', { count: others.length, studentNumber: choice.keep.studentNumber })
+                : t('Remove {count} and keep {studentNumber}', { count: others.length, studentNumber: choice.keep.studentNumber })}
             </Button>
           </>
         }
@@ -90,7 +107,13 @@ export function DuplicatesModal({ role, owner, duplicates, open, onClose, onChan
         <div className="flex flex-col gap-4">
           {blocked.length > 0 ? (
             <Alert variant="error" title={t('This cannot be removed')}>
-              {t('{ids} has payments, invoices or a promotion, which are never deleted. Keep that registration instead, or reverse its payments first.', { ids: blocked.map((s) => s.studentNumber).join(', ') })}
+              {merge
+                ? t('{ids} was promoted, and a promotion is never merged. Keep that registration instead.', { ids: blocked.map((s) => s.studentNumber).join(', ') })
+                : t('{ids} has payments, invoices or a promotion, which are never deleted. Keep that registration instead, or reverse its payments first. Only the same child (the same parent phone) can be merged with its payments.', { ids: blocked.map((s) => s.studentNumber).join(', ') })}
+            </Alert>
+          ) : merge ? (
+            <Alert variant="warning" title={t('Merge: this cannot be undone')}>
+              {t('Same name, class and parent phone: the same child. Their payments, invoices, fees, attendance and examination records move to {studentNumber}; a month charged to both is kept once (the paid one). Then the copies are deleted.', { studentNumber: choice.keep.studentNumber })}
             </Alert>
           ) : (
             <Alert variant="warning" title={t('This cannot be undone')}>
@@ -107,8 +130,8 @@ export function DuplicatesModal({ role, owner, duplicates, open, onClose, onChan
             {others.map((s) => (
               <li key={s.id} className="rounded-lg border border-error/40 px-4 py-3 text-sm">
                 <p className="font-medium text-fg">
-                  {t('Removed')}: {s.studentNumber} · {s.section}
-                  {isProtected(s.records) && (
+                  {merge ? t('Merged') : t('Removed')}: {s.studentNumber} · {s.section}
+                  {!merge && isProtected(s.records) && (
                     <Badge variant="error" className="ms-2">
                       {t('Has payments or a promotion')}
                     </Badge>

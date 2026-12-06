@@ -203,7 +203,7 @@ export function readTransferOut(body) {
  * The confirmation word makes the deletion a deliberate step (it cannot be undone).
  */
 export function readKeepDuplicate(body) {
-  refuseUnknown(body, ['remove', 'reason', 'confirm']);
+  refuseUnknown(body, ['remove', 'reason', 'confirm', 'merge']);
   const values = {};
   const errors = {};
   if (!Array.isArray(body.remove) || !body.remove.length || body.remove.length > 10 || !body.remove.every(isUuid)) errors.remove = 'Choose the registrations to remove (1–10).';
@@ -211,8 +211,9 @@ export function readKeepDuplicate(body) {
   readText(body, 'reason', { label: 'Reason', required: true, max: 300 }, values, errors);
   if (!errors.reason && values.reason.length < 3) errors.reason = 'Reason must be at least 3 characters.';
   if (body.confirm !== 'REMOVE') errors.confirm = 'Confirm with "REMOVE": the removed registrations cannot be restored.';
+  if (body.merge !== undefined && typeof body.merge !== 'boolean') errors.merge = '"merge" must be true or false.';
   check(errors);
-  return { remove: values.remove, reason: values.reason };
+  return { remove: values.remove, reason: values.reason, merge: body.merge === true };
 }
 
 /** Move to another branch (School Owner): the section there and a reason. */

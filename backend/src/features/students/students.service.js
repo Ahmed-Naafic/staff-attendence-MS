@@ -10,6 +10,7 @@ import { resolveYear } from '../classes/classes.service.js';
 import { sectionDisplayName } from '../classes/classInput.js';
 import { studentNameKey } from './studentInput.js';
 import { classmatesNamed, duplicateRecords } from './studentDuplicates.js';
+import { assertSameParent, mergeStudent } from './studentMerge.js';
 import { formerNumberMatch, lockStudentNumbers, nextStudentNumber } from './studentNumber.js';
 
 /*
@@ -568,7 +569,19 @@ const DUPLICATE_BLOCKED = (numbers) =>
  * adjustments and fees nobody paid — all together or none. Money is never deleted: a copy with
  * payments, invoices, paid fees or a promotion stops it (409 DUPLICATE_HAS_PAYMENTS). Audited per copy.
  */
-export async function keepDuplicate(scope, keepId, { remove, reason }, user, req) {
+const mergeFields = (other, kept, m, reason) => [
+  { field: 'Student', from: `${fullName(other)} (${other.studentNumber})`, to: null },
+  { field: 'Merged into', from: null, to: kept.studentNumber },
+  { field: 'Payments moved', from: null, to: String(m.payments) },
+  { field: 'Invoices moved', from: null, to: String(m.invoices) },
+  { field: 'Fees moved', from: null, to: String(m.feesMoved) },
+  { field: 'Fees charged twice removed', from: null, to: String(m.feesDropped) },
+  { field: 'Attendance records moved', from: null, to: String(m.attendance) },
+  { field: 'Examination records moved', from: null, to: String(m.examinations) },
+  { field: 'Reason', from: null, to: reason },
+];
+
+export async function keepDuplicate(scope, keepId, { remove, reason, merge = false }, user, req) {
   const prisma = getPrisma();
   const kept = await findStudent(prisma, scope, keepId);
   if (remove.includes(kept.id)) throw badRequest('The registration to keep cannot also be removed.');
@@ -591,11 +604,21 @@ export async function keepDuplicate(scope, keepId, { remove, reason }, user, req
       }
       if (notTwins.length) throw conflict('NOT_DUPLICATES', `Not the same name in the same class as ${kept.studentNumber}: ${notTwins.join(', ')}.`, { studentNumbers: notTwins });
       const records = await duplicateRecords(tx, others.map((o) => o.id));
-      const blocked = others.filter((o) => records[o.id].payments || records[o.id].promotion).map((o) => o.studentNumber);
+      // Merge (the same child: same parent phone too): payments, fees, attendance and examination
+      // records move to the kept registration (studentMerge.js). A promotion is never merged.
+      if (merge) assertSameParent(kept, others);
+      const blocked = others.filter((o) => (!merge && records[o.id].payments) || records[o.id].promotion).map((o) => o.studentNumber);
       if (blocked.length) throw DUPLICATE_BLOCKED(blocked);
+      // Per academic year, the kept registration's enrollment (the active one, else the latest).
+      const keptEnrollments = new Map();
+      if (merge) {
+        const rows = await tx.enrollment.findMany({ where: { studentId: kept.id }, select: { id: true, academicYearId: true, status: true }, orderBy: { createdAt: 'asc' } });
+        for (const e of rows) if (keptEnrollments.get(e.academicYearId)?.status !== 'ACTIVE') keptEnrollments.set(e.academicYearId, e);
+      }
 
       for (const other of others) {
         const studentId = other.id;
+        const merged = merge ? await mergeStudent(tx, kept, other, keptEnrollments) : null;
         const obligations = (await tx.feeObligation.findMany({ where: { studentId }, select: { id: true } })).map((o) => o.id);
         await tx.studentAttendanceChange.deleteMany({ where: { entry: { studentId } } });
         await tx.studentAttendanceEntry.deleteMany({ where: { studentId } });
@@ -620,8 +643,10 @@ export async function keepDuplicate(scope, keepId, { remove, reason }, user, req
           scope,
           user,
           req,
-          description: `Duplicate registration ${fullName(other)} (${other.studentNumber}) removed, keeping ${kept.studentNumber}. Reason: ${reason}`,
-          fields: [
+          description: merged
+            ? `Duplicate registration ${fullName(other)} (${other.studentNumber}) merged into ${kept.studentNumber}: ${merged.payments} payments, ${merged.invoices} invoices, ${merged.feesMoved} fees, ${merged.attendance} attendance and ${merged.examinations} examination records moved. Reason: ${reason}`
+            : `Duplicate registration ${fullName(other)} (${other.studentNumber}) removed, keeping ${kept.studentNumber}. Reason: ${reason}`,
+          fields: merged ? mergeFields(other, kept, merged, reason) : [
             { field: 'Student', from: `${fullName(other)} (${other.studentNumber})`, to: null },
             { field: 'Kept registration', from: null, to: kept.studentNumber },
             { field: 'Enrollments removed', from: null, to: String(enrollments.count) },
@@ -636,7 +661,7 @@ export async function keepDuplicate(scope, keepId, { remove, reason }, user, req
     },
     { timeout: 60000, maxWait: 10000 },
   );
-  return { kept: { id: kept.id, studentNumber: kept.studentNumber }, removed };
+  return { kept: { id: kept.id, studentNumber: kept.studentNumber }, removed, merged: merge };
 }
 
 /**
