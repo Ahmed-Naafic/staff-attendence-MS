@@ -84,3 +84,11 @@ Monthly fee adjusted; {count} unpaid months updated.	Lacagta bishii waa la hagaa
 Monthly fee adjusted.	Lacagta bishii waa la hagaajiyay.	عُدّلت الرسوم الشهرية.
 Adjustment ended.	Hagaajinta waa la joojiyay.	انتهى التعديل.
 Monthly fees generated from now on use their class, section or family fee. Fees already charged keep their amounts.	Lacagaha bishii ee hadda ka dib la sameeyo waxay isticmaalayaan lacagta fasalka, qaybta ama qoyska. Lacagaha horay loo dalacay qiimahoodii ayay haystaan.	الرسوم الشهرية المُنشأة من الآن تستخدم رسوم الصف أو الشعبة أو العائلة. تحتفظ الرسوم المحتسبة سابقًا بمبالغها.
+The branch is suspended.	Laantu waa la hakiyay.	الفرع معلّق.
+The schedule cannot be changed while the branch or school is suspended.	Jadwalka lama beddeli karo inta laanta ama dugsiga la hakiyay.	لا يمكن تغيير الجدول ما دام الفرع أو المدرسة معلّقًا.
+Staff shifts and check-out for each branch.	Wareegyada shaqaalaha iyo ka-bixidda laan kasta.	ورديات الموظفين وتسجيل الخروج لكل فرع.
+Staff shifts and check-out for each branch. Times are in {timeZone}; today is {today}.	Wareegyada shaqaalaha iyo ka-bixidda laan kasta. Waqtiyadu waa {timeZone}; maanta waa {today}.	ورديات الموظفين وتسجيل الخروج لكل فرع. الأوقات بتوقيت {timeZone}؛ اليوم {today}.
+{branch}’s first schedule starts on {whenText}. Until then it has no working days.	Jadwalka ugu horreeya ee {branch} wuxuu bilaabanayaa {whenText}. Ilaa markaas ma laha maalmo shaqo.	يبدأ أول جدول لـ{branch} في {whenText}. وحتى ذلك الحين لا أيام عمل فيه.
+Set {branch}’s staff shifts and check-out setting. Until a schedule starts, the branch has no working days.	Deji wareegyada shaqaalaha iyo habka ka-bixidda ee {branch}. Ilaa jadwal bilaabmo, laantu ma laha maalmo shaqo.	حدّد ورديات موظفي {branch} وإعداد تسجيل الخروج. حتى يبدأ جدول، لا أيام عمل للفرع.
+The branches could not be loaded	Laamaha lama soo qaadi karin	تعذّر تحميل الفروع
+Add a branch first; each branch has its own staff schedule.	Marka hore ku dar laan; laan kastaa waxay leedahay jadwal shaqaale u gaar ah.	أضف فرعًا أولًا؛ لكل فرع جدول موظفين خاص به.
