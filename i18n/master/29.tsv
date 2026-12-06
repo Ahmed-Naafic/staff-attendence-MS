@@ -97,3 +97,15 @@ Enter the class name.	Geli magaca fasalka.	أدخل اسم الصف.
 The order must be a whole number from 1.	Kala horreyntu waa inay noqotaa tiro dhan oo ka bilaabanta 1.	يجب أن يكون الترتيب عددًا صحيحًا من 1.
 A class you add is used by every branch of the school. Add its sections for your branch on the web.	Fasal aad ku darto waxaa isticmaala laamaha dugsiga oo dhan. Qaybihiisa laantaada ku dar shabakadda.	الصف الذي تضيفه تستخدمه كل فروع المدرسة. أضف شُعبه لفرعك من الموقع.
 {name} was added.	{name} waa la daray.	أُضيف {name}.
+Merged {removed} into {kept}.	{removed} waxaa lagu daray {kept}.	دُمج {removed} في {kept}.
+Merging…	Waa la isku darayaa…	جارٍ الدمج…
+Merge {count} into {studentNumber}	Ku dar {count} {studentNumber}	دمج {count} في {studentNumber}
+{ids} was promoted, and a promotion is never merged. Keep that registration instead.	{ids} waa la dallacsiiyay, dallacsiinna weligeed lama isku daro. Taas hay halkii.	رُقّي {ids}، والترقية لا تُدمج أبدًا. احتفظ بذلك التسجيل بدلًا منه.
+{ids} has payments, invoices or a promotion, which are never deleted. Keep that registration instead, or reverse its payments first. Only the same child (the same parent phone) can be merged with its payments.	{ids} wuxuu leeyahay lacag-bixinno, qaansheegyo ama dallacsiin, kuwaas oo aan weligood la tirtirin. Diiwaangelintaas hay halkii, ama marka hore dib u celi lacag-bixinnadeeda. Kaliya ilmo isku mid ah (isla taleefanka waalidka) ayaa lagu dari karaa lacag-bixinnadiisa.	لدى {ids} مدفوعات أو فواتير أو ترقية، وهذه لا تُحذف أبدًا. احتفظ بذلك التسجيل بدلًا منه، أو اعكس مدفوعاته أولًا. لا يُدمج مع مدفوعاته إلا الطفل نفسه (رقم ولي الأمر نفسه).
+Merge: this cannot be undone	Isku-darka: lama celin karo	الدمج: لا يمكن التراجع عنه
+Same name, class and parent phone: the same child. Their payments, invoices, fees, attendance and examination records move to {studentNumber}; a month charged to both is kept once (the paid one). Then the copies are deleted.	Magac, fasal iyo taleefan waalid isku mid ah: waa isla ilmihii. Lacag-bixinnadooda, qaansheegyadooda, lacagaha, imaanshaha iyo diiwaannada imtixaanka waxay u guurayaan {studentNumber}; bil labadaba lagu dalacay mar keliya ayaa la hayaa (tii la bixiyay). Kadib nuqullada waa la tirtirayaa.	الاسم والصف ورقم ولي الأمر متطابقة: إنه الطفل نفسه. تنتقل مدفوعاتهم وفواتيرهم ورسومهم وسجلات الحضور والامتحانات إلى {studentNumber}؛ والشهر المحتسب على الاثنين يُحتفظ به مرة واحدة (المدفوع). ثم تُحذف النسخ.
+Merged	La isku daray	مدموج
+First, middle and last name, e.g. Ayaan Mohamed Ali.	Magaca koowaad, dhexe iyo kan ugu dambeeya, tusaale Ayaan Mohamed Ali.	الاسم الأول والأوسط والأخير، مثل Ayaan Mohamed Ali.
+Full name is required.	Magaca oo buuxa waa loo baahan yahay.	الاسم الكامل مطلوب.
+Enter at least the first and last name.	Geli ugu yaraan magaca koowaad iyo kan ugu dambeeya.	أدخل الاسم الأول والأخير على الأقل.
+Each name is at most 60 characters.	Magac kastaa ugu badnaan waa 60 xaraf.	كل اسم 60 حرفًا على الأكثر.

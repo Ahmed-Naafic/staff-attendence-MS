@@ -4,7 +4,7 @@ import { useApiData } from '../../../hooks/useApiData.js';
 import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { loadAcademicYears } from '../../academic-years';
 import { deleteStudent, enrollStudent, registerStudent, transferOut, undoTransferOut, updateEnrollment, updateStudent } from '../data/studentsApi.js';
-import { cleanProfile, EMPTY_PROFILE, PROFILE_FIELDS, validateProfile } from '../utils/studentRules.js';
+import { cleanProfile, EMPTY_PROFILE, fullNameProblem, joinFullName, PROFILE_FIELDS, splitFullName, validateProfile } from '../utils/studentRules.js';
 import { apiRequest } from '../../../lib/api.js';
 
 import { t } from '../../../i18n/index.js';
@@ -70,6 +70,8 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
   const isCreate = mode === 'create';
   const owner = role === 'OWNER';
   const [values, setValues] = useState(EMPTY_PROFILE);
+  // One Full name box; it fills first, middle and last name (splitFullName).
+  const [fullName, setFullName] = useState('');
   const [branchId, setBranchId] = useState('');
   const [errors, setErrors] = useState({});
   const [duplicate, setDuplicate] = useState(null);
@@ -78,6 +80,7 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
   useEffect(() => {
     if (!open) return;
     setValues(isCreate || !student ? EMPTY_PROFILE : Object.fromEntries(PROFILE_FIELDS.map((f) => [f, student[f] ?? ''])));
+    setFullName(isCreate || !student ? '' : joinFullName(student));
     setBranchId('');
     setErrors({});
     setDuplicate(null);
@@ -89,12 +92,22 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
     setDuplicate(null);
   };
 
+  const changeFullName = (event) => {
+    const text = event.target.value;
+    setFullName(text);
+    setValues((current) => ({ ...current, ...splitFullName(text) }));
+    setErrors(({ fullName: _removed, ...rest }) => rest);
+    setDuplicate(null);
+  };
+
   function submit(event, confirmDuplicate = false) {
     event?.preventDefault();
-    const problems = validateProfile(values);
+    const { firstName: _f, middleName: _m, lastName: _l, ...problems } = validateProfile(values);
+    const nameProblem = fullNameProblem(fullName);
+    if (nameProblem) problems.fullName = nameProblem;
     if (isCreate && owner && !branchId) problems.branchId = t('Choose a branch.');
     setErrors(problems);
-    const first = [...PROFILE_FIELDS, 'branchId'].find((f) => problems[f]);
+    const first = ['fullName', ...PROFILE_FIELDS, 'branchId'].find((f) => problems[f]);
     if (first) return document.getElementById(`${formId}-${first}`)?.focus();
     const profile = cleanProfile(values);
     const body = isCreate
@@ -109,7 +122,12 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
           setDuplicate(failed.message);
           return true;
         }
-        if (failed.details) setErrors(failed.details);
+        if (failed.details) {
+          // The server checks the three name parts; they are shown on the Full name box.
+          const { firstName, middleName, lastName, ...rest } = failed.details;
+          const name = firstName ?? middleName ?? lastName;
+          setErrors(name ? { ...rest, fullName: name } : rest);
+        }
         return false;
       },
     );
@@ -160,9 +178,17 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
             fieldClassName="sm:col-span-3"
           />
         )}
-        <Input label={t('First name')} required autoComplete="off" {...field('firstName')} />
-        <Input label={t('Middle name')} autoComplete="off" hint={t('Optional.')} {...field('middleName')} />
-        <Input label={t('Last name')} required autoComplete="off" {...field('lastName')} />
+        <Input
+          id={`${formId}-fullName`}
+          label={t('Full name')}
+          required
+          autoComplete="off"
+          value={fullName}
+          onChange={changeFullName}
+          error={errors.fullName}
+          hint={t('First, middle and last name, e.g. Ayaan Mohamed Ali.')}
+          fieldClassName="sm:col-span-3"
+        />
         <Select
           label={t('Gender')}
           required
