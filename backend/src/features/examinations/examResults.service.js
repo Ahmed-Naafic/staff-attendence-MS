@@ -391,6 +391,70 @@ export async function reportCards(scope, examId, sectionId, { student } = {}) {
   return { buffer: doc.toBuffer(), filename: `report-cards-${safe(r.examination.name)}-${safe(r.section.name)}.pdf`, missingCharacters: doc.doc.missingCharacters };
 }
 
+/**
+ * The class result sheet of a section: every student on one list (landscape), ranked, with each
+ * paper's marks, the total, percentage, grade and result, and the class figures below.
+ */
+export async function classResultSheet(scope, examId, sectionId) {
+  const prisma = getPrisma();
+  const r = await getSectionResults(scope, examId, sectionId);
+  if (!r.students.length) throw notFound('No results to print.');
+  const exam = await prisma.examination.findUnique({ where: { id: examId }, select: { academicYear: { select: { name: true } }, academicPeriod: { select: { name: true } }, school: { select: { name: true } } } });
+  const state = r.status === 'published' ? '' : r.status === 'approved' ? ' · approved, not published' : ' · DRAFT: not approved';
+  const doc = new PdfReport({ title: `Class results · ${r.examination.name}`, subtitle: `${exam.academicYear.name}${exam.academicPeriod ? ` · ${exam.academicPeriod.name}` : ''} · ${r.section.name} · ${r.section.branch.name}${state}`, school: exam.school.name, landscape: true });
+  const many = r.papers.length > 8;
+  const cell = (x) => (!x ? '—' : x.status === 'absent' ? 'AB' : x.status === 'excused' ? 'EX' : x.marks === null || x.marks === undefined ? '—' : String(x.marks));
+  const columns = [
+    { label: '#', width: 0.45, align: 'right' },
+    { label: 'Student', width: many ? 2.2 : 2.8, bold: true },
+    { label: 'Adm. No.', width: 1 },
+    ...r.papers.map((p) => ({ label: `${p.subject} (${p.maxMarks})`, width: 0.8, align: 'right' })),
+    { label: 'Total', width: 1, align: 'right' },
+    { label: '%', width: 0.7, align: 'right' },
+    { label: 'Grade', width: 0.6 },
+    { label: 'Result', width: 0.9 },
+  ];
+  if (r.settings.showRank) columns.splice(columns.length - 1, 0, { label: 'Position', width: 0.75, align: 'right' });
+  const rows = [...r.students]
+    .sort((x, y) => (x.rank ?? 1e9) - (y.rank ?? 1e9) || x.student.name.localeCompare(y.student.name))
+    .map((s, i) => {
+      const row = [
+        String(i + 1),
+        s.student.name,
+        s.student.number ?? '',
+        ...r.papers.map((p) => cell(s.papers.find((x) => x.paperId === p.id))),
+        `${s.totalMarks} / ${s.totalMax}`,
+        s.percent === null ? '—' : s.percent.toFixed(2),
+        s.grade ?? '—',
+        s.passed === null ? 'Incomplete' : s.passed ? 'Passed' : 'Not passed',
+      ];
+      if (r.settings.showRank) row.splice(row.length - 1, 0, s.rank ? String(s.rank) : '—');
+      return row;
+    });
+  doc.table(columns, rows, { size: many ? 7.5 : 8.5, minRowHeight: 16 });
+  const pct = (v) => (v === null || v === undefined ? '—' : `${Number(v).toFixed(2)} %`);
+  doc.facts(
+    [
+      ['Students', String(r.summary.students)],
+      ['Passed', `${r.summary.passed} of ${r.summary.withResult ?? r.summary.students}`],
+      ['Pass rate', pct(r.summary.passRate)],
+      ['Class average', pct(r.summary.average)],
+      ['Highest', pct(r.summary.highest)],
+      ['Lowest', pct(r.summary.lowest)],
+    ],
+    6,
+  );
+  doc.paragraph(`AB absent · EX excused. Pass marks: ${r.settings.passPercent} % a paper; ${r.settings.overallPassPercent} % overall with at most ${r.settings.maxFailedSubjects} paper(s) failed. ${r.settings.absentCountsAsZero ? 'An absent paper counts as zero.' : 'An absent paper is left out.'}`, { size: 8 });
+  doc.ensure(50);
+  doc.y += 24;
+  for (const [k, x] of [['Class teacher', 0], ['Head of school', 300]]) {
+    doc.doc.line(doc.margin + x, doc.y, doc.margin + x + 200, doc.y, '8794A8');
+    doc.doc.text(k, doc.margin + x, doc.y + 12, { size: 8, color: '6B7A90' });
+  }
+  const safe = (t) => String(t).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+  return { buffer: doc.toBuffer(), filename: `class-results-${safe(r.examination.name)}-${safe(r.section.name)}.pdf`, missingCharacters: doc.doc.missingCharacters };
+}
+
 // ---- the year's final result -------------------------------------------------------------------
 
 async function yearOf(client, scope, value) {

@@ -3507,6 +3507,7 @@ export default {
   "Replacing {replacing} with ": "Waxaa lagu beddelayaa {replacing} ",
   "Report": "Warbixin",
   "Report Card": "Shahaado",
+  "Class Results PDF": "Natiijooyinka Fasalka PDF",
   "Report Cards PDF": "Shahaadooyinka PDF",
   "Report a lost phone from another phone registered to your account.": "Ka soo sheeg taleefan lumay taleefan kale oo akoonkaaga ku diiwaangashan.",
   "Report and wipe": "Sheeg oo tirtir",

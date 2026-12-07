@@ -3507,6 +3507,7 @@ export default {
   "Replacing {replacing} with ": "استبدال {replacing} بـ",
   "Report": "التقرير",
   "Report Card": "الشهادة",
+  "Class Results PDF": "نتائج الصف PDF",
   "Report Cards PDF": "الشهادات PDF",
   "Report a lost phone from another phone registered to your account.": "أبلغ عن هاتف مفقود من هاتف آخر مسجّل في حسابك.",
   "Report and wipe": "الإبلاغ والمسح",

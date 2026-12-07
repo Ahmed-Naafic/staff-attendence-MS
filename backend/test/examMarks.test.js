@@ -328,6 +328,10 @@ describe('results', () => {
     assert.equal(cards.status, 200);
     assert.equal(cards.type, 'application/pdf');
     assert.equal((cards.buffer.toString('latin1').match(/\/Type \/Page /g) ?? []).length, 6, 'one page per student');
+    const sheet = await raw(`${R()}/${ctx.section.id}/class-sheet`, cookies.OWNER);
+    assert.equal(sheet.status, 200);
+    assert.equal(sheet.type, 'application/pdf');
+    assert.equal((sheet.buffer.toString('latin1').match(/\/Type \/Page /g) ?? []).length, 1, 'the whole class on one list');
     assert.equal((await owner(`${R()}/${ctx.section.id}/correct`, { method: 'POST', body: { reason: 'x' } })).status, 400);
     const reopened = await owner(`${R()}/${ctx.section.id}/correct`, { method: 'POST', body: { reason: 'S6 Math remarked' } });
     assert.deepEqual([reopened.body.status, reopened.body.correctionReason], ['draft', 'S6 Math remarked']);
