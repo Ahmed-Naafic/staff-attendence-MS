@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { ArrowLeft, Award, History, Trophy, Users } from 'lucide-react';
+import { ArrowLeft, Award, Eye, History, Trophy, Users } from 'lucide-react';
 import {
   Alert,
   Badge,
@@ -67,12 +67,92 @@ function CorrectModal({ open, onClose, onSave }) {
   );
 }
 
+/** One student's report (as on the report card), with that student's report card as a PDF. */
+function StudentReportModal({ role, examId, sectionId, result, row, onClose }) {
+  const [error, setError] = useState(null);
+  const open = Boolean(row);
+  const paperText = (x) => (x?.status === 'absent' && x.marks === null ? t('Absent') : x?.status === 'excused' ? t('Excused') : x?.status === 'missing' || !x ? '—' : x.marks);
+  return (
+    <Modal
+      open={open}
+      onClose={() => {
+        setError(null);
+        onClose();
+      }}
+      size="lg"
+      title={row ? row.student.name : ''}
+      description={row ? `${row.student.number} · ${result.section.name} · ${result.examination.name}` : ''}
+      error={error}
+      footer={
+        row && (
+          <>
+            <Button variant="outline" onClick={onClose}>{t('Close')}</Button>
+            <DownloadButton size="md" variant="primary" load={() => downloadReportCards(role, examId, sectionId, row.student.id)} onError={setError}>{t('Download PDF')}</DownloadButton>
+          </>
+        )
+      }
+    >
+      {row && (
+        <div className="flex flex-col gap-4">
+          <div className="overflow-x-auto">
+            <Table caption={t('Report of {name}', { name: row.student.name })}>
+              <TableHead>
+                <TableRow interactive={false}>
+                  <TableHeaderCell>{t('Subject')}</TableHeaderCell>
+                  <TableHeaderCell align="right">{t('Marks')}</TableHeaderCell>
+                  <TableHeaderCell align="right">{t('Out of')}</TableHeaderCell>
+                  <TableHeaderCell align="right">%</TableHeaderCell>
+                  <TableHeaderCell>{t('Grade')}</TableHeaderCell>
+                  <TableHeaderCell>{t('Result')}</TableHeaderCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {result.papers.map((p) => {
+                  const x = row.papers.find((y) => y.paperId === p.id);
+                  return (
+                    <TableRow key={p.id} interactive={false}>
+                      <TableCell className="font-medium">{p.subject}</TableCell>
+                      <TableCell align="right" className="tabular-nums">{paperText(x)}</TableCell>
+                      <TableCell align="right" className="tabular-nums">{x?.maxMarks ?? p.maxMarks}</TableCell>
+                      <TableCell align="right" className={x?.passed === false ? 'tabular-nums text-error-fg' : 'tabular-nums'}>{x?.percent === null || x?.percent === undefined ? '—' : pctText(x.percent)}</TableCell>
+                      <TableCell>{x?.grade ?? '—'}</TableCell>
+                      <TableCell><PassBadge passed={x?.passed} /></TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </div>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+            {[
+              [t('Total'), `${row.totalMarks ?? '—'} / ${row.totalMax ?? '—'}`],
+              [t('Percentage'), row.percent === null || row.percent === undefined ? '—' : `${pctText(row.percent)} %`],
+              [t('Grade'), row.grade ?? '—'],
+              [t('Rank'), row.rank ?? '—'],
+              [t('Result'), <PassBadge key="r" passed={row.passed} />],
+              ...(row.remark ? [[t('Remark'), row.remark]] : []),
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-caption text-fg-muted">{label}</dt>
+                <dd className="text-body font-semibold text-fg">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {result.live && <Alert variant="info">{t('Calculated from the marks: not final until the results are approved.')}</Alert>}
+          <p className="text-caption text-fg-muted">{t('The PDF is the printed report card: it adds attendance and the signatures.')}</p>
+        </div>
+      )}
+    </Modal>
+  );
+}
+
 /** One class's results: students with each paper, total, grade, result, rank; the steps; the history. */
 function SectionResults({ role, examId, sectionId, onBack, onChanged }) {
   const [version, setVersion] = useState(0);
   const [busy, setBusy] = useState('');
   const [message, setMessage] = useState(null);
   const [correcting, setCorrecting] = useState(false);
+  const [viewing, setViewing] = useState(null);
   const data = useApiData(() => loadSectionResults(role, examId, sectionId), `results|${examId}|${sectionId}|${version}`);
   const r = data.data;
   if (data.status === 'error' && !r) return <ErrorState title={t('Results could not be loaded')} description={t('Check your connection and try again.')} onRetry={data.retry} />;
@@ -138,10 +218,11 @@ function SectionResults({ role, examId, sectionId, onBack, onChanged }) {
                 <TableHeaderCell align="right">%</TableHeaderCell>
                 <TableHeaderCell>{t('Grade')}</TableHeaderCell>
                 <TableHeaderCell>{t('Result')}</TableHeaderCell>
+                <TableHeaderCell align="right"><span className="sr-only">{t('Report')}</span></TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {!r.students.length && <TableEmpty columns={6 + r.papers.length} icon={Award} title={t('No students')} />}
+              {!r.students.length && <TableEmpty columns={7 + r.papers.length} icon={Award} title={t('No students')} />}
               {[...r.students]
                 .sort((x, y) => (x.rank ?? 1e9) - (y.rank ?? 1e9) || x.student.name.localeCompare(y.student.name))
                 .map((s) => (
@@ -163,6 +244,9 @@ function SectionResults({ role, examId, sectionId, onBack, onChanged }) {
                     <TableCell align="right" className="font-medium">{pctText(s.percent)}</TableCell>
                     <TableCell>{s.grade ?? '—'}</TableCell>
                     <TableCell><PassBadge passed={s.passed} /></TableCell>
+                    <TableCell align="right">
+                      <Button size="sm" variant="ghost" iconOnly leftIcon={Eye} aria-label={t('View the report of {name}', { name: s.student.name })} title={t('View report')} onClick={() => setViewing(s)} />
+                    </TableCell>
                   </TableRow>
                 ))}
             </TableBody>
@@ -200,6 +284,7 @@ function SectionResults({ role, examId, sectionId, onBack, onChanged }) {
           </Table>
         )}
       </Card>
+      <StudentReportModal role={role} examId={examId} sectionId={sectionId} result={r} row={viewing} onClose={() => setViewing(null)} />
       <CorrectModal
         open={correcting}
         onClose={() => setCorrecting(false)}

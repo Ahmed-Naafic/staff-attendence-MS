@@ -109,3 +109,6 @@ First, middle and last name, e.g. Ayaan Mohamed Ali.	Magaca koowaad, dhexe iyo k
 Full name is required.	Magaca oo buuxa waa loo baahan yahay.	الاسم الكامل مطلوب.
 Enter at least the first and last name.	Geli ugu yaraan magaca koowaad iyo kan ugu dambeeya.	أدخل الاسم الأول والأخير على الأقل.
 Each name is at most 60 characters.	Magac kastaa ugu badnaan waa 60 xaraf.	كل اسم 60 حرفًا على الأكثر.
+Possible duplicate	Laga yaabo inuu labo jeer diiwaangashan yahay	تسجيل مكرر محتمل
+YYYY-MM-DD	SSSS-BB-MM (sannad-bil-maalin)	سنة-شهر-يوم (YYYY-MM-DD)
+Out of	Ka mid ah	من أصل

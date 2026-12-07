@@ -69,6 +69,14 @@ export async function sheetRows(client, paper, section, sheet) {
     ? seats.map((s) => ({ student: s.student, attendance: s.attendance?.toLowerCase() ?? null, seated: true }))
     : (await client.enrollment.findMany({ where: { sectionId: section.id, status: 'ACTIVE' }, select: { student: { select: { id: true, firstName: true, middleName: true, lastName: true, studentNumber: true } } } })).map((e) => ({ student: e.student, attendance: null, seated: false }));
   const marks = sheet ? await client.examMark.findMany({ where: { sheetId: sheet.id } }) : [];
+  return markRows(students, marks);
+}
+
+/**
+ * A sheet's rows from its students ({ student, attendance, seated }) and its marks: what sheetRows
+ * returns, for callers that read the students and marks of several papers at once.
+ */
+export function markRows(students, marks) {
   return students
     .map((s) => {
       const m = marks.find((x) => x.studentId === s.student.id);

@@ -194,3 +194,40 @@ test('a Manager adds a class from the Classes screen (the next order is suggeste
   expect(await screen.findByText('Grade 8 was added.')).toBeOnTheScreen();
   expect(sent).toEqual({ name: 'Grade 8', sequence: 8 });
 });
+
+test('a Manager registers a student with one Full name box (split into first, middle and last name)', async () => {
+  let sent = null;
+  let tries = 0;
+  const server = createServer(
+    routes({
+      'GET /api/manager/students': () => [200, { items: [] }],
+      'GET /api/manager/students/duplicates': () => [200, { groups: [] }],
+      'POST /api/manager/students': ({ body }) => {
+        sent = body;
+        tries += 1;
+        if (!body.confirmDuplicate) return [409, { error: 'A student with this name and date of birth is already registered (C0012).', code: 'POSSIBLE_DUPLICATE' }];
+        return [201, { student: { id: 'new', studentNumber: 'C0050', fullName: 'Ayaan Mohamed Ali' } }];
+      },
+      'GET /api/manager/students/new': () => [200, { student: { id: 'new', studentNumber: 'C0050', fullName: 'Ayaan Mohamed Ali', status: 'PENDING_ENROLLMENT' } }],
+    }),
+  );
+  await renderApp(server);
+  await fireEvent.press((await screen.findAllByText('Students')).at(-1));
+  await fireEvent.press(await screen.findByTestId('register-student'));
+  await fireEvent.changeText(await screen.findByTestId('student-full-name'), 'Ayaan');
+  await fireEvent.press(screen.getByTestId('save-student'));
+  expect(await screen.findByText('Enter at least the first and last name.')).toBeOnTheScreen();
+  expect(sent).toBeNull();
+  await fireEvent.changeText(screen.getByTestId('student-full-name'), '  Ayaan  Mohamed Ali ');
+  await fireEvent.press(screen.getByTestId('gender-MALE'));
+  await fireEvent.changeText(screen.getByTestId('student-dob'), '2015-03-21');
+  await fireEvent.changeText(screen.getByTestId('student-guardian'), 'Mohamed Ali');
+  await fireEvent.changeText(screen.getByTestId('student-guardian-phone'), '0612345678');
+  await fireEvent.press(screen.getByTestId('save-student'));
+  expect(await screen.findByText('Possible duplicate')).toBeOnTheScreen();
+  expect(sent).toEqual({ firstName: 'Ayaan', middleName: 'Mohamed', lastName: 'Ali', gender: 'MALE', dateOfBirth: '2015-03-21', guardianName: 'Mohamed Ali', guardianPhone: '0612345678', address: null });
+  await fireEvent.press(screen.getByTestId('register-anyway'));
+  expect(await screen.findByText('C0050')).toBeOnTheScreen();
+  expect(sent.confirmDuplicate).toBe(true);
+  expect(tries).toBe(2);
+});

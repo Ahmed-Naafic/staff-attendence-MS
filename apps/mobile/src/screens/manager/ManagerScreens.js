@@ -22,6 +22,7 @@ import { useSession } from '../../auth/SessionProvider';
 import { Freshness, QuickActions, SectionTitle, SkeletonGrid, StatGrid } from '../../components/dashboard';
 import { AppText, Badge, Button, Card, EmptyState, LoadingView, Notice, Screen, ScreenHeader, TextField } from '../../components/ui';
 import { formatMoney } from '../../fees/feeFormat';
+import { fullNameProblem, splitFullName } from '../../lib/fullName';
 import { useCachedResource } from '../../lib/useCachedResource';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space } from '../../theme/tokens';
@@ -122,6 +123,7 @@ export function ManagerStudentsScreen({ navigation }) {
       refreshControl={<RefreshControl refreshing={false} onRefresh={state.load} />}
       ListHeaderComponent={
         <View style={{ gap: space(3), marginBottom: space(2) }}>
+          <Button testID="register-student" title={tr('Register Student')} variant="secondary" icon="person-add-outline" onPress={() => navigation.navigate('ManagerRegisterStudent')} />
           <SearchBox testID="manager-students-search" value={q} onChangeText={setQ} placeholder={tr('Search by name or student number')} />
           {groups > 0 ? (
             <Pressable testID="manager-duplicates-link" accessibilityRole="button" onPress={() => navigation.navigate('ManagerDuplicates')}>
@@ -384,6 +386,107 @@ export function ManagerStudentScreen({ navigation, route }) {
             />
           </Card>
         ) : null}
+      </ScrollView>
+    </Screen>
+  );
+}
+
+/**
+ * Register a student in the Manager's branch (POST /students): one Full name box (split into first,
+ * middle and last name, as on the web), gender, date of birth and the guardian. No section is chosen
+ * here (enrollment is separate). A possible duplicate (same name and date of birth) is shown first;
+ * "Register anyway" sends confirmDuplicate. Then the new student's page opens.
+ */
+export function ManagerRegisterStudentScreen({ navigation }) {
+  const { api } = useSession();
+  const { colors } = useTheme();
+  const [form, setForm] = useState({ fullName: '', gender: '', dateOfBirth: '', guardianName: '', guardianPhone: '', address: '' });
+  const [errors, setErrors] = useState({});
+  const [failure, setFailure] = useState(null);
+  const [duplicateOf, setDuplicateOf] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const set = (field) => (value) => {
+    setForm((f) => ({ ...f, [field]: value }));
+    setDuplicateOf(null);
+  };
+  function check() {
+    const found = {};
+    const name = fullNameProblem(form.fullName);
+    if (name) found.fullName = name;
+    if (!form.gender) found.gender = tr('Choose Male or Female.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(form.dateOfBirth.trim())) found.dateOfBirth = tr('Date of birth is required (YYYY-MM-DD).');
+    if (!form.guardianName.trim()) found.guardianName = tr('Guardian name is required.');
+    if (!form.guardianPhone.trim()) found.guardianPhone = tr('Guardian phone is required.');
+    return found;
+  }
+  async function save(confirmDuplicate = false) {
+    const found = check();
+    setErrors(found);
+    setFailure(null);
+    if (Object.keys(found).length) return;
+    const body = {
+      ...splitFullName(form.fullName),
+      gender: form.gender,
+      dateOfBirth: form.dateOfBirth.trim(),
+      guardianName: form.guardianName.trim(),
+      guardianPhone: form.guardianPhone.trim(),
+      address: form.address.trim() || null,
+      ...(confirmDuplicate ? { confirmDuplicate: true } : {}),
+    };
+    if (!body.middleName) body.middleName = null;
+    setBusy(true);
+    try {
+      const { data } = await api.request(`${M}/students`, { method: 'POST', body });
+      setBusy(false);
+      navigation.replace('ManagerStudent', { studentId: data.student.id });
+    } catch (error) {
+      setBusy(false);
+      if (error?.code === 'POSSIBLE_DUPLICATE') return setDuplicateOf(userMessage(error));
+      // The server's field problems: a name part's problem belongs to the Full name box.
+      const details = error?.details && typeof error.details === 'object' ? error.details : {};
+      const mapped = {};
+      for (const [field, message] of Object.entries(details)) mapped[['firstName', 'middleName', 'lastName'].includes(field) ? 'fullName' : field] ??= message;
+      setErrors(mapped);
+      setFailure(userMessage(error));
+    }
+  }
+  return (
+    <Screen>
+      <ScreenHeader title={tr('Register Student')} onBack={() => navigation.goBack()} />
+      <ScrollView testID="register-student-form" contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }} keyboardShouldPersistTaps="handled">
+        <AppText variant="small" color={colors.fgSecondary}>
+          {tr('A student is registered once. Enroll them in a section afterwards, for each academic year.')}
+        </AppText>
+        <TextField testID="student-full-name" label={tr('Full name')} value={form.fullName} onChangeText={set('fullName')} error={errors.fullName} hint={tr('First, middle and last name, e.g. Ayaan Mohamed Ali.')} autoCapitalize="words" />
+        <View style={{ gap: space(1) }}>
+          <AppText variant="small" color={colors.fgSecondary}>
+            {tr('Gender')}
+          </AppText>
+          <View style={{ flexDirection: 'row', gap: space(2) }}>
+            {[
+              ['MALE', tr('Male')],
+              ['FEMALE', tr('Female')],
+            ].map(([value, label]) => (
+              <Button key={value} testID={`gender-${value}`} title={label} variant={form.gender === value ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={() => set('gender')(value)} />
+            ))}
+          </View>
+          {errors.gender ? (
+            <AppText variant="small" color={colors.errorFg ?? colors.error}>
+              {errors.gender}
+            </AppText>
+          ) : null}
+        </View>
+        <TextField testID="student-dob" label={tr('Date of birth')} value={form.dateOfBirth} onChangeText={set('dateOfBirth')} error={errors.dateOfBirth} placeholder="2015-03-21" hint={tr('YYYY-MM-DD')} keyboardType="numbers-and-punctuation" />
+        <TextField testID="student-guardian" label={tr('Guardian name')} value={form.guardianName} onChangeText={set('guardianName')} error={errors.guardianName} autoCapitalize="words" />
+        <TextField testID="student-guardian-phone" label={tr('Guardian phone')} value={form.guardianPhone} onChangeText={set('guardianPhone')} error={errors.guardianPhone} keyboardType="phone-pad" />
+        <TextField testID="student-address" label={tr('Address')} value={form.address} onChangeText={set('address')} error={errors.address} />
+        {failure ? <Notice message={failure} /> : null}
+        {duplicateOf ? <Notice tone="warning" title={tr('Possible duplicate')} message={duplicateOf} /> : null}
+        {duplicateOf ? (
+          <Button testID="register-anyway" title={tr('Register anyway')} onPress={() => save(true)} loading={busy} />
+        ) : (
+          <Button testID="save-student" title={tr('Register Student')} onPress={() => save()} loading={busy} />
+        )}
       </ScrollView>
     </Screen>
   );
