@@ -31,7 +31,7 @@ import { loadOwnerBranches } from '../../classes/data/classesApi.js';
 import { DownloadButton } from '../components/DownloadButton.jsx';
 import { NoScheduledExams } from '../components/NoScheduledExams.jsx';
 import { ExamPage, useExamRole } from '../components/ExamGate.jsx';
-import { downloadReportCards, handOverFinalResults, loadExaminations, loadFinalResults, loadResults, loadSectionResults, publishAllResults, resultsStep } from '../data/examApi.js';
+import { downloadClassResults, downloadReportCards, handOverFinalResults, loadExaminations, loadFinalResults, loadResults, loadSectionResults, publishAllResults, resultsStep } from '../data/examApi.js';
 import { pctText, RESULT_STATES } from '../utils/examRules.js';
 
 import { t } from '../../../i18n/index.js';
@@ -189,7 +189,8 @@ function SectionResults({ role, examId, sectionId, onBack, onChanged }) {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <DownloadButton load={() => downloadReportCards(role, examId, sectionId)} onError={(text) => setMessage({ variant: 'error', text })}>{t('Report Cards PDF')}</DownloadButton>
+            <DownloadButton load={() => downloadClassResults(role, examId, sectionId)} onError={(text) => setMessage({ variant: 'error', text })}>{t('Class Results PDF')}</DownloadButton>
+            <DownloadButton load={() => downloadReportCards(role, examId, sectionId)} onError={(text) => setMessage({ variant: 'error', text })}>{t('All Report Cards')}</DownloadButton>
             {a.reopen && <Button size="sm" variant="outline" loading={busy === 'reopen'} onClick={() => run('reopen', 'Results reopened.')}>{t('Reopen')}</Button>}
             {a.correct && <Button size="sm" variant="danger" onClick={() => setCorrecting(true)}>{t('Correct')}</Button>}
             {a.approve && <Button size="sm" variant="secondary" loading={busy === 'approve'} onClick={() => run('approve', 'Results approved.')}>{t('Approve Results')}</Button>}

@@ -21,7 +21,7 @@ import { getSessionAttendance, saveSessionAttendance } from './examAttendance.se
 import { examDocument, markSheetDocument, sendPdf } from './examDocuments.service.js';
 import { examAnalytics } from './examAnalytics.service.js';
 import { confirmPaperUpload, listPaperFiles, paperFileDownload, readDownloadRequest, readPaperUpload, removePaperFile, startPaperUpload } from './examFiles.service.js';
-import { approveResults, correctResults, finalResults, getSectionResults, handOverFinalResults, listResults, publishAllResults, publishResults, reopenResults, reportCards } from './examResults.service.js';
+import { approveResults, correctResults, finalResults, getSectionResults, handOverFinalResults, classResultsSheet, listResults, publishAllResults, publishResults, reopenResults, reportCards } from './examResults.service.js';
 import { approveMarkSheet, getMarkSheet, listMarkSheets, returnMarkSheet, saveMarkSheet, submitMarkSheet } from './examMarks.service.js';
 import { clearTimetable, generateTimetable, getTimetable, moveSitting, publishTimetable, sessionSeats, setInvigilators, timetableOptions } from './examTimetable.service.js';
 import { getInvigilatorMatrix, invigilatorMatrixPdf, invigilatorMatrixXlsx } from './examInvigilators.js';
@@ -269,6 +269,9 @@ export function mountExaminationRoutes(router, scopeOf, role) {
   router.get('/exams/examinations/:id/results/:sectionId/report-cards', async (req, res) => {
     const student = typeof req.query.student === 'string' && /^[0-9a-f-]{36}$/i.test(req.query.student) ? req.query.student : undefined;
     sendPdf(res, await reportCards(scopeOf(req), req.params.id, req.params.sectionId, { student }));
+  });
+  router.get('/exams/examinations/:id/results/:sectionId/class-pdf', async (req, res) => {
+    sendPdf(res, await classResultsSheet(scopeOf(req), req.params.id, req.params.sectionId));
   });
   router.get('/exams/examinations/:id/analytics', async (req, res) => {
     res.json(await examAnalytics(scopeOf(req), req.params.id, branchQuery(req)));

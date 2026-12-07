@@ -458,6 +458,62 @@ export async function reportCards(scope, examId, sectionId, { student } = {}) {
   return { buffer: doc.toBuffer(), filename: `report-cards-${safe(r.examination.name)}-${safe(r.section.name)}.pdf`, missingCharacters: doc.doc.missingCharacters };
 }
 
+/**
+ * The class's results on one sheet, as on the screen: a row per student (rank, name, each paper's %,
+ * total, %, grade, result) and the class figures. Landscape when there are many papers.
+ */
+export async function classResultsSheet(scope, examId, sectionId) {
+  const prisma = getPrisma();
+  const r = await getSectionResults(scope, examId, sectionId);
+  if (!r.students.length) throw notFound('No results to print.');
+  const exam = await prisma.examination.findUnique({ where: { id: examId }, select: { academicYear: { select: { name: true } }, academicPeriod: { select: { name: true } }, school: { select: { name: true } } } });
+  const state = r.status === 'published' ? '' : r.status === 'approved' ? ' · approved, not published' : ' · DRAFT: not approved';
+  const doc = new PdfReport({
+    title: `Class results · ${r.examination.name}`,
+    subtitle: `${exam.academicYear.name}${exam.academicPeriod ? ` · ${exam.academicPeriod.name}` : ''} · ${r.section.name} · ${r.section.branch.name}${state}`,
+    school: exam.school.name,
+    landscape: r.papers.length > 5,
+  });
+  const pct = (v) => (v === null || v === undefined ? '—' : v.toFixed(2));
+  const paperCell = (x) => (!x || x.status === 'missing' ? '—' : x.status === 'excused' ? 'EX' : x.status === 'absent' && x.marks === null ? 'AB' : pct(x.percent));
+  const rows = [...r.students].sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || a.student.name.localeCompare(b.student.name));
+  doc.table(
+    [
+      { label: 'Rank', width: 0.65, align: 'right' },
+      { label: 'Student', width: 1.8, bold: true },
+      { label: 'Adm. No.', width: 1 },
+      ...r.papers.map((p) => ({ label: p.subject, width: 1.15, align: 'right' })),
+      { label: 'Total', width: 0.9, align: 'right' },
+      { label: '%', width: 0.7, align: 'right' },
+      { label: 'Grade', width: 0.75 },
+      { label: 'Result', width: 0.9 },
+    ],
+    rows.map((s) => [
+      s.rank ? String(s.rank) : '—',
+      s.student.name,
+      s.student.number ?? '',
+      ...r.papers.map((p) => paperCell(s.papers.find((x) => x.paperId === p.id))),
+      `${s.totalMarks ?? '—'}/${s.totalMax ?? '—'}`,
+      pct(s.percent),
+      s.grade ?? '—',
+      s.passed === null || s.passed === undefined ? 'Incomplete' : s.passed ? 'Passed' : 'Not passed',
+    ]),
+    { size: r.papers.length > 6 ? 7.5 : 8.5, wrapHeader: true },
+  );
+  doc.facts(
+    [
+      ['Students', String(r.summary.students)],
+      ['Passed', `${r.summary.passed}${r.summary.passRate === null ? '' : ` (${pct(r.summary.passRate)} %)`}`],
+      ['Average', r.summary.average === null ? '—' : `${pct(r.summary.average)} %`],
+      ['Highest · lowest', `${pct(r.summary.highest)} · ${pct(r.summary.lowest)}`],
+    ],
+    4,
+  );
+  doc.paragraph(`Subject columns are percentages. AB absent · EX excused · — no mark. Pass marks: ${r.settings.passPercent} % a paper; ${r.settings.overallPassPercent} % overall with at most ${r.settings.maxFailedSubjects} paper(s) failed.`, { size: 8 });
+  const safe = (t) => String(t).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+  return { buffer: doc.toBuffer(), filename: `class-results-${safe(r.examination.name)}-${safe(r.section.name)}.pdf`, missingCharacters: doc.doc.missingCharacters };
+}
+
 // ---- the year's final result -------------------------------------------------------------------
 
 async function yearOf(client, scope, value) {
