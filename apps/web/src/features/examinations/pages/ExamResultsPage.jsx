@@ -25,6 +25,7 @@ import {
   Tabs,
   Textarea,
 } from '../../../components/ui';
+import { cn } from '../../../lib/cn.js';
 import { requestFailure, useDialogForm } from '../../../hooks/useDialogForm.js';
 import { useApiData } from '../../../hooks/useApiData.js';
 import { loadOwnerBranches } from '../../classes/data/classesApi.js';
@@ -35,6 +36,9 @@ import { downloadClassResults, downloadReportCards, handOverFinalResults, loadEx
 import { pctText, RESULT_STATES } from '../utils/examRules.js';
 
 import { t } from '../../../i18n/index.js';
+// The class results table's compact cells (subject names wrap instead of widening the page).
+const HEAD = 'h-auto px-2 py-2 align-bottom whitespace-normal leading-tight';
+const CELL = 'h-10 px-2 py-1.5';
 const StateBadge = ({ status }) => <Badge variant={RESULT_STATES[status]?.variant}>{RESULT_STATES[status]?.label ?? status}</Badge>;
 const PassBadge = ({ passed }) => (passed === null || passed === undefined ? <span className="text-fg-muted">—</span> : <Badge variant={passed ? 'success' : 'error'}>{passed ? t('Passed') : t('Not passed')}</Badge>);
 
@@ -207,19 +211,20 @@ function SectionResults({ role, examId, sectionId, onBack, onChanged }) {
           <li><KpiCard label={t('Highest · lowest')} value={`${pctText(r.summary.highest)} · ${pctText(r.summary.lowest)}`} icon={Trophy} tone="warning" /></li>
         </ul>
         <div className="overflow-x-auto">
+          {/* Compact so a class with many subjects fits the screen: subject names wrap, cells are narrow. */}
           <Table caption={t('Results of {name}', { name: r.section.name })}>
             <TableHead>
               <TableRow interactive={false}>
-                <TableHeaderCell>{t('Rank')}</TableHeaderCell>
-                <TableHeaderCell>{t('Student')}</TableHeaderCell>
+                <TableHeaderCell className={HEAD}>{t('Rank')}</TableHeaderCell>
+                <TableHeaderCell className={HEAD}>{t('Student')}</TableHeaderCell>
                 {r.papers.map((p) => (
-                  <TableHeaderCell key={p.id} align="right">{p.subject} %</TableHeaderCell>
+                  <TableHeaderCell key={p.id} align="right" className={HEAD} title={`${p.subject} %`}>{p.subject}</TableHeaderCell>
                 ))}
-                <TableHeaderCell align="right">{t('Total')}</TableHeaderCell>
-                <TableHeaderCell align="right">%</TableHeaderCell>
-                <TableHeaderCell>{t('Grade')}</TableHeaderCell>
-                <TableHeaderCell>{t('Result')}</TableHeaderCell>
-                <TableHeaderCell align="right"><span className="sr-only">{t('Report')}</span></TableHeaderCell>
+                <TableHeaderCell align="right" className={HEAD}>{t('Total')}</TableHeaderCell>
+                <TableHeaderCell align="right" className={HEAD}>%</TableHeaderCell>
+                <TableHeaderCell className={HEAD}>{t('Grade')}</TableHeaderCell>
+                <TableHeaderCell className={HEAD}>{t('Result')}</TableHeaderCell>
+                <TableHeaderCell align="right" className={HEAD}><span className="sr-only">{t('Report')}</span></TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -228,24 +233,24 @@ function SectionResults({ role, examId, sectionId, onBack, onChanged }) {
                 .sort((x, y) => (x.rank ?? 1e9) - (y.rank ?? 1e9) || x.student.name.localeCompare(y.student.name))
                 .map((s) => (
                   <TableRow key={s.student.id} interactive={false}>
-                    <TableCell className="tabular-nums">{s.rank ?? '—'}</TableCell>
-                    <TableCell>
+                    <TableCell className={`${CELL} tabular-nums`}>{s.rank ?? '—'}</TableCell>
+                    <TableCell className={`${CELL} min-w-[9rem]`}>
                       {s.student.name}
                       <span className="block text-caption text-fg-muted">{s.student.number}</span>
                     </TableCell>
                     {r.papers.map((p) => {
                       const x = s.papers.find((y) => y.paperId === p.id);
                       return (
-                        <TableCell key={p.id} align="right" className={x?.passed === false ? 'text-error-fg' : undefined}>
+                        <TableCell key={p.id} align="right" className={cn(CELL, x?.passed === false && 'text-error-fg')}>
                           {x?.status === 'absent' ? t('AB') : x?.status === 'excused' ? t('EX') : x?.status === 'missing' ? '—' : pctText(x?.percent)}
                         </TableCell>
                       );
                     })}
-                    <TableCell align="right">{s.totalMarks}/{s.totalMax}</TableCell>
-                    <TableCell align="right" className="font-medium">{pctText(s.percent)}</TableCell>
-                    <TableCell>{s.grade ?? '—'}</TableCell>
-                    <TableCell><PassBadge passed={s.passed} /></TableCell>
-                    <TableCell align="right">
+                    <TableCell align="right" className={`${CELL} whitespace-nowrap`}>{s.totalMarks}/{s.totalMax}</TableCell>
+                    <TableCell align="right" className={`${CELL} font-medium`}>{pctText(s.percent)}</TableCell>
+                    <TableCell className={CELL}>{s.grade ?? '—'}</TableCell>
+                    <TableCell className={CELL}><PassBadge passed={s.passed} /></TableCell>
+                    <TableCell align="right" className={CELL}>
                       <Button size="sm" variant="ghost" iconOnly leftIcon={Eye} aria-label={t('View the report of {name}', { name: s.student.name })} title={t('View report')} onClick={() => setViewing(s)} />
                     </TableCell>
                   </TableRow>
