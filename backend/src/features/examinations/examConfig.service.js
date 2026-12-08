@@ -11,8 +11,9 @@ import { examNameKey } from './examInput.js';
 
 /*
  * Examination configuration (docs/business-rules.md → Examinations → Configuration): academic
- * periods, examination types, grading scales and the result formula. The School Owner changes them;
- * Managers read them (403 for changes). Never deleted: deactivated, and results keep the values they
+ * periods, examination types, grading scales and the result formula. Periods and types: the School
+ * Owner and Managers (for the whole school); grading scales and the formula: the School Owner (Managers
+ * read them, 403 for changes). Never deleted: deactivated, and results keep the values they
  * were calculated with. Each change is one audit event in the same transaction.
  */
 
@@ -80,7 +81,6 @@ const writableYear = (year) => {
 };
 
 export async function createPeriod(scope, values, user, req) {
-  ownerOnly(scope);
   try {
     const id = await getPrisma().$transaction(async (tx) => {
       await lockActiveSchool(tx, scope.school);
@@ -113,7 +113,6 @@ async function findPeriod(client, scope, id) {
 }
 
 export async function updatePeriod(scope, id, values, user, req) {
-  ownerOnly(scope);
   try {
     await getPrisma().$transaction(async (tx) => {
       await lockActiveSchool(tx, scope.school);
@@ -138,7 +137,6 @@ export async function updatePeriod(scope, id, values, user, req) {
 }
 
 export async function setPeriodActive(scope, id, active, user, req) {
-  ownerOnly(scope);
   await getPrisma().$transaction(async (tx) => {
     await lockActiveSchool(tx, scope.school);
     const row = await findPeriod(tx, scope, id);
@@ -302,7 +300,6 @@ async function checkScale(tx, scope, scaleId) {
 }
 
 export async function createType(scope, values, user, req) {
-  ownerOnly(scope);
   try {
     const id = await getPrisma().$transaction(async (tx) => {
       await lockActiveSchool(tx, scope.school);
@@ -338,7 +335,6 @@ export async function createType(scope, values, user, req) {
 }
 
 export async function updateType(scope, id, values, user, req) {
-  ownerOnly(scope);
   try {
     await getPrisma().$transaction(async (tx) => {
       await lockActiveSchool(tx, scope.school);
@@ -378,7 +374,6 @@ export async function updateType(scope, id, values, user, req) {
 }
 
 export async function setTypeActive(scope, id, active, user, req) {
-  ownerOnly(scope);
   await getPrisma().$transaction(async (tx) => {
     await lockActiveSchool(tx, scope.school);
     const row = await findType(tx, scope, id);

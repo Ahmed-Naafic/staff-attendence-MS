@@ -165,11 +165,14 @@ describe('configuration (School Owner; Managers read)', () => {
     assert.equal((await add('Outside', 290, 400)).status, 400, 'inside the year');
     const list = await manager1(`${M}/periods`);
     assert.deepEqual(list.body.items.map((p) => [p.name, p.sequence]), [['Term 1', 1], ['Term 2', 2]]);
-    assert.equal((await manager1(`${M}/periods`, { method: 'POST', body: { academicYear: year.id, name: 'X', startDate: addDays(today, 260), endDate: addDays(today, 270) } })).status, 403, 'Managers read only');
     const off = await owner(`${O}/periods/${t1.body.period.id}/deactivate`, { method: 'POST' });
     assert.equal(off.body.period.status, 'inactive');
     assert.deepEqual((await owner(`${O}/periods`)).body.items.map((p) => p.name), ['Term 2']);
     assert.equal((await owner(`${O}/periods/${t1.body.period.id}/reactivate`, { method: 'POST' })).body.period.sequence, 1);
+    // Managers add, change and deactivate periods too (for the whole school).
+    const byManager = await manager1(`${M}/periods`, { method: 'POST', body: { academicYear: year.id, name: 'Extra Term', startDate: addDays(today, 260), endDate: addDays(today, 270) } });
+    assert.equal(byManager.status, 201, JSON.stringify(byManager.body));
+    assert.equal((await manager1(`${M}/periods/${byManager.body.period.id}/deactivate`, { method: 'POST' })).body.period.status, 'inactive');
   });
 
   test('grading scales: the first is the default; bands checked; default cannot be deactivated', async () => {
@@ -209,7 +212,8 @@ describe('configuration (School Owner; Managers read)', () => {
     assert.equal((await owner(`${O}/grading-scales/${passFail.id}/deactivate`, { method: 'POST' })).body.code, 'SCALE_IN_USE', 'used by an active type');
     assert.equal((await owner(`${O}/types/${unit.body.type.id}`, { method: 'PATCH', body: { gradingScale: null } })).body.type.gradingScale, null);
     assert.equal((await manager1(`${M}/types`)).body.items.length, 2);
-    assert.equal((await manager1(`${M}/types/${unit.body.type.id}`, { method: 'PATCH', body: { defaultMaxMarks: 30 } })).status, 403);
+    const changed = await manager1(`${M}/types/${unit.body.type.id}`, { method: 'PATCH', body: { defaultMaxMarks: 25 } });
+    assert.equal(changed.status, 200, 'Managers change examination types too');
   });
 
   test('result formula: weights add up to 100 and name active types and periods of the year', async () => {

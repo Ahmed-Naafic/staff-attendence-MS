@@ -189,6 +189,21 @@ test('only the School Owner transfers (T1, T11): Managers, staff and Super Admin
   assert.equal(await prisma.staffTransfer.count({ where: { staffUserId: people.S1.id } }), 0);
 });
 
+test('the School Owner adds a staff member to a branch of the school (the branch’s next Staff ID); never to another school’s branch', async () => {
+  const body = { name: `Owner Added ${tag}`, phone: `${phonePrefix.slice(0, -2)}77`, jobTitle: 'Teacher', email: `test-xfer-owner-added-${lower}@test.edutrack.example`, password: `Temp-${randomBytes(6).toString('hex')}` };
+  assert.equal((await as(people.OA, '/api/owner/staff', { method: 'POST', body })).status, 400, 'a branch is required');
+  assert.equal((await as(people.OA, '/api/owner/staff', { method: 'POST', body: { ...body, branchId: branches.B1.id } })).status, 404, 'another school’s branch');
+  assert.equal((await as(people.MA1, '/api/owner/staff', { method: 'POST', body: { ...body, branchId: branches.A2.id } })).status, 403, 'Managers add staff on their own route');
+  const added = await as(people.OA, '/api/owner/staff', { method: 'POST', body: { ...body, branchId: branches.A2.id } });
+  assert.equal(added.status, 201, JSON.stringify(added.body));
+  assert.ok(added.body.staff.staffId.startsWith(`${branches.A2.code}-ST`) && /ST\d{3}$/.test(added.body.staff.staffId), added.body.staff.staffId);
+  const row = await prisma.user.findUnique({ where: { id: added.body.staff.id }, select: { role: true, branchId: true, mustChangePassword: true } });
+  assert.deepEqual(row, { role: 'STAFF', branchId: branches.A2.id, mustChangePassword: true });
+  assert.equal(await prisma.auditEvent.count({ where: { action: 'STAFF_CREATED', targetId: added.body.staff.id, actorId: people.OA.id } }), 1);
+  await prisma.auditEvent.deleteMany({ where: { targetId: added.body.staff.id } });
+  await prisma.user.delete({ where: { id: added.body.staff.id } });
+});
+
 test('cross-school: another school’s staff member or branch is never accepted, and nothing is readable across schools', async () => {
   assert.equal((await as(people.OA, `/api/owner/staff/${people.SB.id}/transfer`, { method: 'POST', body: transferBody('A2') })).status, 404);
   const toOtherSchool = await as(people.OA, `/api/owner/staff/${people.S2.id}/transfer`, { method: 'POST', body: transferBody('B1') });
