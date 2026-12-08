@@ -42,8 +42,9 @@ export function mountExaminationRoutes(router, scopeOf, role) {
     res.json(await getExamOverview(scopeOf(req)));
   });
   router.use('/exams', requireExaminations((req) => scopeOf(req).school.id));
-  // The configuration is the School Owner's: a Manager's change is refused before its content is read.
-  const CONFIG = /^\/(periods|types|grading-scales|formula)(\/|$)/;
+  // Grading scales and the year's result formula are the School Owner's: a Manager's change is refused
+  // before its content is read. Periods and types: the School Owner and Managers (2026-12-08).
+  const CONFIG = /^\/(grading-scales|formula)(\/|$)/;
   router.use('/exams', (req, res, next) => (role === 'MANAGER' && req.method !== 'GET' && CONFIG.test(req.path) ? next(forbidden('Only the School Owner changes the examination configuration.')) : next()));
 
   // Settings (layered: school, and a branch for what the school allows).
