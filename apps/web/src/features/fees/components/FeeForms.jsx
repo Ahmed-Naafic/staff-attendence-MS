@@ -109,7 +109,7 @@ export function SectionFeeModal({ role, open, onClose, onDone, data, currency, f
   return (
     <Modal open={open} onClose={onClose} title={fee ? t('Change section fee · {name}', { name: fee.section.name }) : t('Add section fee')} description={t('Students of the section pay this instead of the class fee, unless they have a family or student fee. Months already charged keep their amounts.')} loading={f.saving} footer={<Footer onClose={onClose} saving={f.saving} onSave={save} />}>
       <div className="flex flex-col gap-3">
-        <Select label={t('Section')} required disabled={Boolean(fee)} value={f.values.section} onChange={(e) => f.set('section', e.target.value)} options={(data?.sectionOptions ?? []).map((x) => ({ value: x.id, label: `${x.name} · ${x.branch.name}` }))} hint={section ? (section.classFee === null ? t('The class has no monthly fee yet: add it on the Class tab first.') : t('Class fee: {money}', { money: money(section.classFee, currency) })) : undefined} />
+        <Select label={t('Section')} required disabled={Boolean(fee)} value={f.values.section} onChange={(e) => f.set('section', e.target.value)} options={(data?.sectionOptions ?? []).map((x) => ({ value: x.id, label: `${x.name} · ${x.branch.name}` }))} hint={section ? (section.classFee === null ? t('The class has no class fee: this section fee applies on its own.') : t('Class fee: {money}', { money: money(section.classFee, currency) })) : undefined} />
         <Input label={t('Monthly fee ({currency})', { currency })} inputMode="decimal" required value={f.values.amount} onChange={(e) => f.set('amount', e.target.value)} />
         <MonthRange f={f} months={months} />
         <Textarea label={t('Reason (optional)')} rows={2} value={f.values.reason} onChange={(e) => f.set('reason', e.target.value)} maxLength={500} />
@@ -269,7 +269,7 @@ export function ChargeModal({ role, open, onClose, onDone, student, currency, mo
           required
           value={f.values.amount}
           onChange={(e) => f.set('amount', e.target.value)}
-          hint={monthly ? (chosen?.usualFee != null ? t('Usual monthly fee: {money}.', { money: money(chosen.usualFee, currency) }) : t('This class has no monthly fee for that month.')) : undefined}
+          hint={monthly ? (chosen?.usualFee != null ? t('Usual monthly fee: {money}.', { money: money(chosen.usualFee, currency) }) : t('No monthly fee is set for this student for that month: enter the amount.')) : undefined}
         />
         <Input label={t('Due date')} type="date" value={f.values.dueDate} onChange={(e) => f.set('dueDate', e.target.value)} hint={monthly ? t("Empty: the month's due day (today at the earliest).") : t('Empty: today.')} />
         {changed && <Alert variant="warning" className="sm:col-span-2">{t("This differs from the usual monthly fee. Managers may only lower it, within the school's limit.")}</Alert>}

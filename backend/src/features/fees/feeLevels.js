@@ -59,8 +59,9 @@ export function feeFields(fee, amount = fee?.amount) {
 /**
  * Loads what the levels need for some students of a school year, once, and answers their monthly fee
  * for any month: feeOf(studentId, month, { skip }) → { amount, level, standard, structureRateId,
- * adjustmentId, levelFeeId, excluded, structureActive } or null (no enrollment, or no class fee for
- * the month). `skip`: levels to leave out (e.g. ['STUDENT'] for what the student would otherwise pay).
+ * adjustmentId, levelFeeId, excluded, structureActive } or null (no enrollment, or no fee at any level
+ * for the month). A class fee is not needed: a student, family or section fee applies on its own (the
+ * class's months without a fee and status still apply when the class has a fee structure). `skip`: levels to leave out (e.g. ['STUDENT'] for what the student would otherwise pay).
  * Use it inside the transaction that charges, so a family's shares see the fees already charged.
  */
 export async function monthlyFees(client, { schoolId, year, settings, studentIds }) {
@@ -110,9 +111,11 @@ export async function monthlyFees(client, { schoolId, year, settings, studentIds
       const done = new Set(charged.map((o) => o.studentId));
       const pays = (id) => {
         if (done.has(id) || fee.freeStudentIds.includes(id) || ownFee(id, month)) return false;
-        const c = classFee(id, month);
-        if (!c || c.s.status !== 'ACTIVE' || c.s.excludedMonths.includes(month.slice(0, 7))) return false;
-        return chargeableMonth(month, { enrolledDay: dayOf(c.e.enrolledAt), endedDay: dayOf(c.e.endedAt), status: c.e.status }, withdrawal);
+        const e = enrollmentOf.get(id);
+        if (!e) return false;
+        const s = structureOf.get(e.section.classId);
+        if (s && (s.status !== 'ACTIVE' || s.excludedMonths.includes(month.slice(0, 7)))) return false;
+        return chargeableMonth(month, { enrolledDay: dayOf(e.enrolledAt), endedDay: dayOf(e.endedAt), status: e.status }, withdrawal);
       };
       shares.set(cacheKey, { left: Math.max(0, fee.amount - already), payers: members.filter(pays) });
     }
@@ -130,16 +133,21 @@ export async function monthlyFees(client, { schoolId, year, settings, studentIds
     /** The class fee structure of a class this year (months without a fee, status), or undefined. */
     structure: (classId) => structureOf.get(classId),
     async feeOf(studentId, month, { skip = [] } = {}) {
+      const e = enrollmentOf.get(studentId);
+      if (!e) return null;
+      // The class fee, when the class has one for the month; else the other levels stand alone (the
+      // fee's own amount is then its standard amount).
       const c = classFee(studentId, month);
-      if (!c) return null;
-      const base = { standard: c.rate.amount, structureRateId: c.rate.id, excluded: c.s.excludedMonths.includes(month.slice(0, 7)), structureActive: c.s.status === 'ACTIVE', adjustmentId: null, levelFeeId: null };
+      const s = c?.s ?? structureOf.get(e.section.classId);
+      const base = { standard: c?.rate.amount ?? null, structureRateId: c?.rate.id ?? null, excluded: Boolean(s?.excludedMonths.includes(month.slice(0, 7))), structureActive: s ? s.status === 'ACTIVE' : true, adjustmentId: null, levelFeeId: null };
+      const withStandard = (fee) => ({ ...fee, standard: fee.standard ?? fee.amount });
       const own = !skip.includes('STUDENT') && ownFee(studentId, month);
-      if (own) return { ...base, level: 'STUDENT', amount: own.amount, adjustmentId: own.id };
+      if (own) return withStandard({ ...base, level: 'STUDENT', amount: own.amount, adjustmentId: own.id });
       const family = !skip.includes('FAMILY') && familyFee(studentId, month);
-      if (family) return { ...base, level: 'FAMILY', amount: await familyAmount(family, studentId, month), levelFeeId: family.id };
-      const section = !skip.includes('SECTION') && sectionFee(c.e.sectionId, month);
-      if (section) return { ...base, level: 'SECTION', amount: section.amount, levelFeeId: section.id };
-      return { ...base, level: 'CLASS', amount: c.rate.amount };
+      if (family) return withStandard({ ...base, level: 'FAMILY', amount: await familyAmount(family, studentId, month), levelFeeId: family.id });
+      const section = !skip.includes('SECTION') && sectionFee(e.sectionId, month);
+      if (section) return withStandard({ ...base, level: 'SECTION', amount: section.amount, levelFeeId: section.id });
+      return c ? { ...base, level: 'CLASS', amount: c.rate.amount } : null;
     },
   };
 }

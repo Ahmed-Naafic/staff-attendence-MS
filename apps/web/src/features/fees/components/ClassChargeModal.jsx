@@ -13,7 +13,7 @@ const SKIP_REASON = {
   charged: t('Already charged'),
   cancelled: t('Cancelled (reinstate it on their account)'),
   left: t('Left before that month'),
-  no_fee: t('No monthly fee for their class'),
+  no_fee: t('No monthly fee set for them (class, section, family or own fee)'),
 };
 
 const CHARGE_BY = [

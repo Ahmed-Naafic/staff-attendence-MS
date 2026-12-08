@@ -272,7 +272,7 @@ function Account({ status }) {
           <Card>
             <CardHeader
               title={tr('Monthly fee')}
-              description={a.monthlyFee ? <span className="inline-flex flex-wrap items-center gap-2"><span className="font-semibold text-fg tabular-nums">{money(a.monthlyFee.amount, currency)}</span><LevelBadge level={a.monthlyFee.level} />{a.monthlyFee.name}{a.monthlyFee.level !== 'class' && <span>{tr('Class fee: {money}', { money: money(a.monthlyFee.standard, currency) })}</span>}</span> : tr('No monthly fee this month.')}
+              description={a.monthlyFee ? <span className="inline-flex flex-wrap items-center gap-2"><span className="font-semibold text-fg tabular-nums">{money(a.monthlyFee.amount, currency)}</span><LevelBadge level={a.monthlyFee.level} />{a.monthlyFee.name}{a.monthlyFee.level !== 'class' && a.monthlyFee.standard !== a.monthlyFee.amount && <span>{tr('Class fee: {money}', { money: money(a.monthlyFee.standard, currency) })}</span>}</span> : tr('No monthly fee this month.')}
               action={
                 <span className="flex flex-wrap gap-2">
                   {p.adjust && <Button size="sm" leftIcon={SlidersHorizontal} onClick={() => setDialog({ type: 'adjust' })}>{tr('Adjust')}</Button>}

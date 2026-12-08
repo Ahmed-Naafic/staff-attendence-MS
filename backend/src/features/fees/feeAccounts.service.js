@@ -407,8 +407,8 @@ export async function createAdjustment(scope, studentId, values, user, req) {
     if (!enrollment) throw conflict('NOT_ENROLLED', `${fullName(student)} is not enrolled in ${year.name}.`);
     // The fee the student would pay without their own fee (family, section or class fee).
     const usual = await (await monthlyFees(tx, { schoolId: scope.school.id, year, settings, studentIds: [student.id] })).feeOf(student.id, values.fromMonth, { skip: ['STUDENT'] });
-    if (!usual) throw conflict('NO_STRUCTURE', 'This class has no monthly fee yet. Add its fee structure first.');
-    const standard = usual.amount;
+    // No other fee (the class has no monthly fee): the student's own fee stands alone.
+    const standard = usual?.amount ?? values.amount;
     checkManagerLimit(scope, settings, standard, values.amount);
     // One active adjustment at a time: the previous one ends.
     const previous = await tx.studentFeeAdjustment.findMany({ where: { studentId: student.id, academicYearId: year.id, endedAt: null } });
