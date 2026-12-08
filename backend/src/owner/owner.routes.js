@@ -27,8 +27,8 @@ import {
   setBranchWeekdaysAllowed,
   updateEntry,
 } from '../features/academic-calendar/calendar.service.js';
-import { readTransfer } from '../features/staff/staffInput.js';
-import { STAFF_STATUSES } from '../features/staff/staff.service.js';
+import { readStaffCreation, readTransfer } from '../features/staff/staffInput.js';
+import { createStaff, STAFF_STATUSES } from '../features/staff/staff.service.js';
 import { branchShiftsOn, cancelTransfer, getSchoolStaff, listSchoolStaff, scheduleTransfer } from '../features/staff/transfers.service.js';
 import { readScheduleChange } from '../features/schedules/scheduleInput.js';
 import { cancelScheduledSchedule, getSchedule, listVersions, saveSchedule, schoolBranch } from '../features/schedules/schedules.service.js';
@@ -466,6 +466,14 @@ ownerRouter.post('/promotions/:id/retry', async (req, res) => {
 ownerRouter.get('/staff', async (req, res) => {
   const { q, status, page, pageSize } = readListQuery(req.query, { statuses: STAFF_STATUSES, defaultPageSize: 10 });
   res.json(await listSchoolStaff(req.school, { q, status, page, pageSize, branch: optionalId(req.query, 'branch') }));
+});
+// Add a staff member to one of the school's branches (as the branch's Manager does): { branchId, name,
+// phone, jobTitle, email?, password }. The Staff ID is the branch's next number.
+ownerRouter.post('/staff', async (req, res) => {
+  const { branchId, ...details } = jsonBody(req);
+  if (!branchId) throw badRequest('Choose a branch.', { branchId: 'Choose a branch.' });
+  const branch = await schoolBranch(req.school, branchId);
+  res.status(201).json({ staff: await createStaff(branch, readStaffCreation(details), req.user, req) });
 });
 ownerRouter.get('/staff/:id', async (req, res) => {
   res.json({ staff: await getSchoolStaff(req.school, req.params.id) });
