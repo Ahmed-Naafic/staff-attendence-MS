@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { changedMarks, countsText, draftFrom, markProblems, markRemaining, needsReason, sessionBadge, settingsChanges } from './attendanceRules.js';
+import { changedMarks, countsText, draftCounts, draftFrom, markProblems, markRemaining, needsAttendance, needsReason, sessionBadge, settingsChanges } from './attendanceRules.js';
 
 const s = (id, status = null, extra = {}) => ({ student: { id }, status, reason: null, note: null, version: status ? 1 : 0, ...extra });
 const students = [s('a'), s('b', 'absent'), s('c', 'present')];
@@ -37,5 +37,21 @@ describe('display', () => {
 
   test('settings: only changed values are sent; empty means "use the level above"', () => {
     assert.deepEqual(settingsChanges({ a: 1, b: null, c: true }, { a: 1, b: 5, c: null }), { b: 5, c: null });
+  });
+});
+
+describe('live counts and sections needing attendance', () => {
+  test('counts follow the unsaved marks; an excuse covers an absent or unmarked student', () => {
+    const st = (id, status = null, excuse = null) => ({ student: { id }, status, excuse });
+    const students = [st('a', 'present'), st('b'), st('c', null, { reason: 'ill' }), st('d', 'absent', { reason: 'ill' }), st('e')];
+    assert.deepEqual(draftCounts(students, { b: { status: 'late' } }), { total: 5, present: 1, late: 1, absent: 0, excused: 2, notMarked: 1 });
+    assert.deepEqual(draftCounts(students, { a: { status: 'absent' }, e: { status: 'present' } }).absent, 1);
+  });
+  test('a section needs attendance while an open, past-due or missed session is not complete', () => {
+    assert.equal(needsAttendance({ halves: [{ state: 'open', session: null }] }), true);
+    assert.equal(needsAttendance({ halves: [{ state: 'overdue', session: { complete: false } }] }), true);
+    assert.equal(needsAttendance({ halves: [{ state: 'open', session: { complete: true } }, { state: 'upcoming', session: null }] }), false);
+    assert.equal(needsAttendance({ halves: [{ state: 'suspended', session: null }] }), false);
+    assert.equal(needsAttendance({ halves: [] }), false);
   });
 });

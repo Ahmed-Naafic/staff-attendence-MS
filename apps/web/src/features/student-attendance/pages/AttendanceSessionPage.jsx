@@ -9,19 +9,45 @@ import { formatDateTime, formatFullDay } from '../../../lib/format.js';
 import { useSession } from '../../auth';
 import { LoadFailure } from '../components/FeatureState.jsx';
 import { loadAttendanceSession, loadSessionHistory, refreshClassList, saveAttendanceMarks } from '../data/studentAttendanceApi.js';
-import { changedMarks, countsText, draftFrom, EFFECTIVE_LABELS, EFFECTIVE_VARIANTS, markProblems, markRemaining, needsReason, STATE_LABELS, STATUS_OPTIONS } from '../utils/attendanceRules.js';
+import { changedMarks, countsText, draftCounts, draftFrom, EFFECTIVE_LABELS, EFFECTIVE_VARIANTS, markProblems, markRemaining, needsReason, STATE_LABELS, STATUS_OPTIONS } from '../utils/attendanceRules.js';
 
 import { t } from '../../../i18n/index.js';
-/** The checked circle of each status takes the status colour. */
-const RADIO_TONES = {
-  present: 'checked:border-success',
-  absent: 'checked:border-error',
-  late: 'checked:border-warning',
-  excused: 'checked:border-info',
+/** The chosen mark's button takes the status colour; large enough to tap on a phone or tablet. */
+const CHOSEN = {
+  present: 'border-success bg-success-soft text-success-fg ring-1 ring-success',
+  absent: 'border-error bg-error-soft text-error-fg ring-1 ring-error',
+  late: 'border-warning bg-warning-soft text-warning-fg ring-1 ring-warning',
+  excused: 'border-info bg-info-soft text-info-fg ring-1 ring-info',
 };
-const radioClass =
-  'size-5 shrink-0 cursor-pointer appearance-none rounded-pill border-2 border-border-input bg-surface transition-colors checked:border-[6px] hover:border-fg-muted ' +
+const markButton =
+  'inline-flex h-10 min-w-10 items-center justify-center rounded-md border px-3 text-body-sm font-semibold transition-colors ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+
+/** Present / Absent / Late / Excused for one student: a row of buttons (one letter on phones). */
+function MarkButtons({ name, value, onChange }) {
+  return (
+    <div role="radiogroup" aria-label={t('Attendance of {name}', { name })} className="flex gap-1.5">
+      {STATUS_OPTIONS.map((o) => {
+        const on = value === o.value;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            aria-label={o.label}
+            title={o.label}
+            onClick={() => onChange(o.value)}
+            className={cn(markButton, on ? CHOSEN[o.value] : 'border-border-input bg-surface text-fg-secondary hover:bg-muted')}
+          >
+            <span className="sm:hidden" aria-hidden="true">{o.short}</span>
+            <span className="hidden sm:inline" aria-hidden="true">{o.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 /** Who saved the marks shown, once for the whole list: the names and the latest time. */
 function markersOf(students) {
@@ -48,6 +74,7 @@ export default function AttendanceSessionPage() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     if (!loaded.data) return;
@@ -58,6 +85,8 @@ export default function AttendanceSessionPage() {
 
   const pending = useMemo(() => (data ? changedMarks(data.students, draft) : []), [data, draft]);
   const markers = useMemo(() => (data ? markersOf(data.students) : null), [data]);
+  // The summary follows the marks on screen, unsaved changes included.
+  const live = useMemo(() => (data ? draftCounts(data.students, draft) : null), [data, draft]);
 
   if (!data) {
     return (
@@ -88,7 +117,7 @@ export default function AttendanceSessionPage() {
     setSaving(true);
     setMessage(null);
     try {
-      apply(await saveAttendanceMarks(session.id, pending), `${pending.length} mark${pending.length === 1 ? '' : 's'} saved.`);
+      apply(await saveAttendanceMarks(session.id, pending), pending.length === 1 ? t('1 mark saved.') : t('{n} marks saved.', { n: pending.length }));
     } catch (error) {
       if (error.code === 'STALE_MARKS') {
         setMessage({ variant: 'warning', text: error.message });
@@ -114,7 +143,7 @@ export default function AttendanceSessionPage() {
     setSaving(true);
     try {
       const result = await refreshClassList(session.id);
-      apply(result, result.added ? `${result.added} newly enrolled student${result.added === 1 ? '' : 's'} added.` : t('No newly enrolled students.'));
+      apply(result, !result.added ? t('No newly enrolled students.') : result.added === 1 ? t('1 newly enrolled student added.') : t('{n} newly enrolled students added.', { n: result.added }));
     } catch (error) {
       setMessage({ variant: 'error', text: error.message || t('The class list could not be updated.') });
     } finally {
@@ -141,7 +170,7 @@ export default function AttendanceSessionPage() {
         <Badge variant={session.state === 'open' ? 'info' : session.state === 'overdue' ? 'warning' : 'neutral'}>{STATE_LABELS[session.state]}</Badge>
         <span className="text-body-sm text-fg-secondary">{t('Due')} {formatDateTime(session.deadlineAt)}</span>
         {session.state === 'overdue' && <span className="text-body-sm text-fg-secondary">{t('Late entries and corrections until')} {formatDateTime(session.editableUntil)}</span>}
-        <span className="text-body-sm font-medium">{countsText(counts)}</span>
+        <span className="text-body-sm font-medium" aria-live="polite">{countsText(canMark ? live : counts)}</span>
       </Card>
 
       {!canMark && (
@@ -170,6 +199,7 @@ export default function AttendanceSessionPage() {
         {canMark && (
           <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
             <span className="me-auto text-body-sm text-fg-secondary">{t('Everyone starts as present: change only the students who are absent, late or excused.')}</span>
+            {students.length > 10 && <Input label={t('Find a student')} hideLabel type="search" placeholder={t('Find a student…')} value={query} onChange={(e) => setQuery(e.target.value)} fieldClassName="w-full sm:w-56" />}
             <Button size="sm" variant="ghost" leftIcon={UserPlus} disabled={saving} onClick={addNewStudents}>
              {t('Add newly enrolled students')}
             </Button>
@@ -178,6 +208,7 @@ export default function AttendanceSessionPage() {
         {!students.length && <p className="p-6 text-center text-fg-muted">{t('No students were enrolled in this section when the attendance was opened.')}</p>}
         <ul aria-label={t('Students')} className="divide-y divide-border">
           {students.map((s, i) => {
+            if (query.trim() && !s.student.name.toLowerCase().includes(query.trim().toLowerCase())) return null;
             const d = draft[s.student.id] ?? {};
             const changed = pending.some((m) => m.student === s.student.id);
             const showReason = canMark && needsReason(s, d, data);
@@ -200,21 +231,7 @@ export default function AttendanceSessionPage() {
                 </div>
                 {canMark && (
                   <div className="flex flex-col gap-2 sm:items-end">
-                    <div role="radiogroup" aria-label={t('Attendance of {name}', { name: s.student.name })} className="flex flex-wrap gap-x-4 gap-y-2">
-                      {STATUS_OPTIONS.map((o) => (
-                        <label key={o.value} className="inline-flex cursor-pointer items-center gap-1.5 text-body-sm">
-                          <input
-                            type="radio"
-                            name={`mark-${s.student.id}`}
-                            value={o.value}
-                            checked={d.status === o.value}
-                            onChange={() => edit(s.student.id, { status: o.value })}
-                            className={cn(radioClass, RADIO_TONES[o.value])}
-                          />
-                          {o.label}
-                        </label>
-                      ))}
-                    </div>
+                    <MarkButtons name={s.student.name} value={d.status} onChange={(status) => edit(s.student.id, { status })} />
                     {showReason && (
                       <Input
                         label={d.status === 'excused' ? t('Reason for the excuse') : t('Reason for the change')}
@@ -234,12 +251,13 @@ export default function AttendanceSessionPage() {
         </ul>
         {markers && (
           <p className="border-t border-border px-3 py-2 text-caption text-fg-muted">
-            {t('Marked by {names} Â· last saved {time}', { names: markers.names.join(', '), time: markers.last ? formatDateTime(markers.last) : 'â€”' })}
+            {t('Marked by {names} · last saved {time}', { names: markers.names.join(', '), time: markers.last ? formatDateTime(markers.last) : '—' })}
           </p>
         )}
         {canMark && (
           <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-border bg-elevated p-3">
-            <span className="text-body-sm text-fg-secondary">{pending.length ? t('{length} unsaved change{v2}', { length: pending.length, v2: pending.length === 1 ? '' : 's' }) : t('All changes saved')}</span>
+            <span className="me-auto text-body-sm text-fg-secondary">{live && countsText(live)}</span>
+            <span className="text-body-sm text-fg-secondary">{!pending.length ? t('All changes saved') : pending.length === 1 ? t('1 unsaved change') : t('{n} unsaved changes', { n: pending.length })}</span>
             <Button variant="outline" disabled={!pending.length || saving} onClick={() => setDraft(startDraft(data))}>
              {t('Undo changes')}
             </Button>

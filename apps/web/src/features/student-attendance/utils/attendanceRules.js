@@ -73,12 +73,41 @@ export function markRemaining(students, draft, status) {
 /** The starting draft: each student's saved mark. */
 export const draftFrom = (students) => Object.fromEntries(students.map((s) => [s.student.id, { status: s.status, reason: s.reason ?? '', note: s.note ?? '' }]));
 
+const COUNT_LABELS = [
+  ['present', (n) => t('{n} present', { n })],
+  ['late', (n) => t('{n} late', { n })],
+  ['absent', (n) => t('{n} absent', { n })],
+  ['excused', (n) => t('{n} excused', { n })],
+  ['notMarked', (n) => t('{n} not marked', { n })],
+];
+
 /** "12 present · 1 absent · 2 not marked" */
 export function countsText(counts) {
   const parts = [];
-  for (const [key, label] of [['present', 'present'], ['late', 'late'], ['absent', 'absent'], ['excused', 'excused'], ['notMarked', 'not marked']]) if (counts[key]) parts.push(`${counts[key]} ${label}`);
+  for (const [key, label] of COUNT_LABELS) if (counts[key]) parts.push(label(counts[key]));
   return parts.join(' · ') || t('No students');
 }
+
+/**
+ * The counts as the marks now stand on screen (saved marks with the unsaved changes), so the summary
+ * follows each click. An excuse covers an absent or unmarked student (as the server counts it).
+ */
+export function draftCounts(students, draft) {
+  const counts = { total: students.length, present: 0, late: 0, absent: 0, excused: 0, notMarked: 0 };
+  for (const s of students) {
+    const status = draft[s.student.id]?.status ?? s.status ?? null;
+    if (s.excuse && (!status || status === 'absent')) counts.excused += 1;
+    else if (status && status in counts) counts[status] += 1;
+    else counts.notMarked += 1;
+  }
+  return counts;
+}
+
+/**
+ * Whether a section still needs attendance on the day: a session that is open, past due or missed and
+ * not complete (not yet open and suspended sessions do not count).
+ */
+export const needsAttendance = (item) => (item.halves ?? []).some((h) => h.state !== 'upcoming' && h.state !== 'suspended' && !h.session?.complete);
 
 /** Settings form: values that differ from what is stored at this level → the request body. */
 export function settingsChanges(stored, form) {
