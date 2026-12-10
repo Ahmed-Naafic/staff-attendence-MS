@@ -177,13 +177,13 @@ export function BrandingPreview({ draft, palettes, logos, mode, lang }) {
 
 function Paper({ title, icon: Icon, logo, name, bar, heading = false, children }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-md bg-white text-[#0d1932] shadow-subtle" style={{ fontFamily: 'var(--font-sans)' }}>
+    <div className="flex flex-col overflow-hidden rounded-md bg-[#ffffff] text-[#0d1932] shadow-subtle" style={{ fontFamily: 'var(--font-sans)' }}>
       <div style={{ background: bar, height: 6 }} />
       <div className="flex items-center gap-2 px-3 pt-3">
         {logo ? <img src={logo} alt="" className="size-9 object-contain" /> : <Icon aria-hidden="true" className="size-6" />}
         <p className="text-small font-bold">{name}</p>
       </div>
-      {heading ? <p className="mx-3 mt-2 rounded px-2 py-1 text-center text-caption font-bold text-white" style={{ background: bar }}>{title}</p> : <p className="px-3 pt-2 text-caption font-semibold text-[#5b6b80]">{title}</p>}
+      {heading ? <p className="mx-3 mt-2 rounded px-2 py-1 text-center text-caption font-bold text-[#ffffff]" style={{ background: bar }}>{title}</p> : <p className="px-3 pt-2 text-caption font-semibold text-[#5b6b80]">{title}</p>}
       <dl className="flex flex-col gap-1 p-3 text-caption">{children}</dl>
     </div>
   );
