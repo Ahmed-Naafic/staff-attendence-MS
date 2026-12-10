@@ -25,7 +25,8 @@ export const ASSET_RULES = {
   LOGO_DARK: { area: 'brandingLogos', ext: ['png', 'jpg', 'webp'], maxBytes: 1024 * 1024, min: 64, max: 4096, label: 'Dark mode logo' },
   LOGO_PDF: { area: 'brandingLogos', ext: ['jpg'], maxBytes: 300 * 1024, min: 64, max: 2048, label: 'Logo for documents' },
   FAVICON: { area: 'brandingFavicon', ext: ['png'], maxBytes: 256 * 1024, min: 32, max: 512, square: true, label: 'Favicon' },
-  APP_ICON: { area: 'brandingAppIcon', ext: ['png'], maxBytes: 1024 * 1024, exact: 1024, label: 'App icon' },
+  // 2 MB: a detailed 1024 × 1024 PNG is often over 1 MB; the installed app downloads it once.
+  APP_ICON: { area: 'brandingAppIcon', ext: ['png'], maxBytes: 2 * 1024 * 1024, exact: 1024, label: 'App icon' },
 };
 export const ASSET_SLOTS = { logoLight: 'LOGO_LIGHT', logoDark: 'LOGO_DARK', logoPdf: 'LOGO_PDF', favicon: 'FAVICON', appIcon: 'APP_ICON' };
 

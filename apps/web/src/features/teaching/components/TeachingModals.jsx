@@ -192,7 +192,8 @@ export function AssignModal({ context, open, onClose, onSaved, onRegister }) {
             { value: '', label: teachers.status === 'loading' && !list.length ? tr('Loading…') : list.length ? 'Choose a teacher' : everyone ? 'No staff found' : 'No teachers found' },
             ...list.map((t) => ({
               value: t.id,
-              label: tr('{name} ({staffId}){v3}{v4} · {liveAssignments} assignment{v6}', { name: t.name, staffId: t.staffId, v3: t.jobTitle ? ` · ${t.jobTitle}` : '', v4: context.role === 'OWNER' && t.homeBranch ? ` · ${t.homeBranch.name}` : '', liveAssignments: t.liveAssignments, v6: t.liveAssignments === 1 ? '' : 's' }),
+              // Only the teacher's name (searching by Staff ID or phone still works above).
+              label: t.name,
             })),
           ]}
           value={v.teacher}

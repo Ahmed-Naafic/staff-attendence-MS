@@ -31,7 +31,9 @@ export function Topbar({ context, search, actions, user }) {
 
       <div className="ms-auto flex items-center gap-1 sm:gap-2">
         {actions}
-        <LanguageSwitcher className="hidden sm:inline-flex" />
+        <div className="hidden sm:block">
+          <LanguageSwitcher />
+        </div>
         <ThemeToggle />
         {user && <div className="ms-1 border-s border-border ps-2 sm:ps-3">{user}</div>}
       </div>

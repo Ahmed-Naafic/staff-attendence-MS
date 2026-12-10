@@ -115,8 +115,9 @@ export const publishAllResults = (role, examId, branch) => apiRequest(results(ro
 /** { section, status, revision, live, papers, students, summary, revisions, settings, actions } */
 export const loadSectionResults = (role, examId, sectionId) => apiRequest(results(role, examId, `/${id(sectionId)}`));
 export const resultsStep = (role, examId, sectionId, step, body) => apiRequest(results(role, examId, `/${id(sectionId)}/${step}`), { method: 'POST', body });
-export const downloadClassResults = (role, examId, sectionId) => apiDownload(results(role, examId, `/${id(sectionId)}/class-sheet`));
 export const downloadReportCards = (role, examId, sectionId, student) => apiDownload(results(role, examId, `/${id(sectionId)}/report-cards`), { query: { student } });
+/** The class's results on one sheet (a row per student), as on the screen. */
+export const downloadClassResults = (role, examId, sectionId) => apiDownload(results(role, examId, `/${id(sectionId)}/class-pdf`));
 /** { academicYear, section, formula, passPercent, examinations, students: [{ student, exams, percent, grade, passed, basis, enrollmentResult }] } */
 export const loadFinalResults = (role, { academicYear, section }) => apiRequest(`${base(role)}/final-results`, { query: { academicYear, section } });
 export const handOverFinalResults = (role, body) => apiRequest(`${base(role)}/final-results/hand-over`, { method: 'POST', body });

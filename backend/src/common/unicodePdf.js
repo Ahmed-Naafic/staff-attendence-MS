@@ -490,7 +490,7 @@ export class PdfReport {
     }
   }
 
-  table(columns, rows, { size = 9, zebra = true, minRowHeight = 18 } = {}) {
+  table(columns, rows, { size = 9, zebra = true, minRowHeight = 18, wrapHeader = false } = {}) {
     const total = columns.reduce((n, c) => n + (c.width ?? 1), 0);
     const widths = columns.map((c) => ((c.width ?? 1) / total) * this.inner);
     const pad = 4;
@@ -502,14 +502,17 @@ export class PdfReport {
       lefts.push(edge);
       if (!this.rtl) edge += w;
     }
+    // `wrapHeader`: long column names wrap onto more lines instead of being cut short.
+    const labels = columns.map((c, i) => (wrapHeader ? wrapText(c.label, 'bold', size, widths[i] - pad * 2) : [fitText(c.label, 'bold', size, widths[i] - pad * 2)]));
+    const headerHeight = Math.max(18, Math.max(...labels.map((l) => l.length)) * (size + 3) + 7);
     const header = () => {
-      this.doc.rect(this.margin, this.y, this.inner, 18, 'EEF2F7');
+      this.doc.rect(this.margin, this.y, this.inner, headerHeight, 'EEF2F7');
       columns.forEach((c, i) => {
-        this.doc.text(fitText(c.label, 'bold', size, widths[i] - pad * 2), lefts[i] + pad, this.y + 12.5, { font: 'bold', size, color: '45556C', align: this.#align(c.align), width: widths[i] - pad * 2 });
+        labels[i].forEach((line, l) => this.doc.text(line, lefts[i] + pad, this.y + 12.5 + l * (size + 3), { font: 'bold', size, color: '45556C', align: this.#align(c.align), width: widths[i] - pad * 2 }));
       });
-      this.y += 18;
+      this.y += headerHeight;
     };
-    this.ensure(36);
+    this.ensure(headerHeight + 18);
     header();
     rows.forEach((row, r) => {
       const cells = row.map((cell, i) => wrapText(cell ?? '', columns[i].bold ? 'bold' : 'regular', size, widths[i] - pad * 2));

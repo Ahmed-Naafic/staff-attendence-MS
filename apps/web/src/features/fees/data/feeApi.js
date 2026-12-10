@@ -35,9 +35,16 @@ export const saveExamFees = (role, body) => apiRequest(`${base(role)}/exam-fees`
 export const loadAccounts = (role, filters) => apiRequest(`${base(role)}/students`, { query: q(filters) });
 export const loadAccount = (role, studentId, academicYear) => apiRequest(`${base(role)}/students/${id(studentId)}`, { query: q({ academicYear }) });
 export const loadPayable = (role, studentId) => apiRequest(`${base(role)}/students/${id(studentId)}/payable`);
+// Section and family fees (the class level is the structures, the student level the adjustments).
+export const loadLevelFees = (role, academicYear) => apiRequest(`${base(role)}/level-fees`, { query: q({ academicYear }) });
+export const loadFamilyOf = (role, studentId) => apiRequest(`${base(role)}/level-fees/family`, { query: q({ student: studentId }) });
+export const setLevelFee = (role, body) => apiRequest(`${base(role)}/level-fees`, { method: 'POST', body });
+export const endLevelFee = (role, feeId, reason) => apiRequest(`${base(role)}/level-fees/${id(feeId)}/end`, { method: 'POST', body: { reason } });
 export const createAdjustment = (role, studentId, body) => apiRequest(`${base(role)}/students/${id(studentId)}/adjustments`, { method: 'POST', body });
 export const endAdjustment = (role, adjustmentId, reason) => apiRequest(`${base(role)}/adjustments/${id(adjustmentId)}/end`, { method: 'POST', body: { reason } });
 export const addCharge = (role, studentId, body) => apiRequest(`${base(role)}/students/${id(studentId)}/charges`, { method: 'POST', body });
+export const previewClassMonthlyCharge = (role, body) => apiRequest(`${base(role)}/monthly-charges/preview`, { method: 'POST', body });
+export const chargeClassMonthly = (role, body) => apiRequest(`${base(role)}/monthly-charges`, { method: 'POST', body });
 export const adjustObligation = (role, obligationId, body) => apiRequest(`${base(role)}/obligations/${id(obligationId)}/adjust`, { method: 'POST', body });
 export const cancelObligation = (role, obligationId, reason) => apiRequest(`${base(role)}/obligations/${id(obligationId)}/cancel`, { method: 'POST', body: { reason } });
 export const reinstateObligation = (role, obligationId, reason) => apiRequest(`${base(role)}/obligations/${id(obligationId)}/reinstate`, { method: 'POST', body: { reason } });
@@ -46,8 +53,10 @@ export const reinstateObligation = (role, obligationId, reason) => apiRequest(`$
 export const searchPayers = (role, text) => apiRequest(`${base(role)}/payers`, { query: q({ q: text }) });
 export const loadPayments = (role, filters) => apiRequest(`${base(role)}/payments`, { query: q(filters) });
 export const recordPayment = (role, body) => apiRequest(`${base(role)}/payments`, { method: 'POST', body });
+export const recordFamilyPayment = (role, body) => apiRequest(`${base(role)}/family-payments`, { method: 'POST', body });
 export const reversePayment = (role, paymentId, reason) => apiRequest(`${base(role)}/payments/${id(paymentId)}/reverse`, { method: 'POST', body: { reason } });
 export const downloadReceipt = (role, receiptId, format) => apiDownload(`${base(role)}/receipts/${id(receiptId)}/pdf`, { query: q({ format }) });
+export const downloadReceipts = (role, ids, format) => apiDownload(`${base(role)}/receipts/pdf`, { query: q({ ids: ids.join(','), format }) });
 export const markReceiptPrinted = (role, receiptId) => apiRequest(`${base(role)}/receipts/${id(receiptId)}/printed`, { method: 'POST' });
 
 // Discounts and scholarships.

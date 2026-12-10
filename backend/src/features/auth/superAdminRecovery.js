@@ -2,6 +2,7 @@ import { getPrisma } from '../../config/prisma.js';
 import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { hashPassword } from './password.js';
+import { notifySuperAdmins } from '../notifications/platformAlerts.js';
 
 /*
  * Super Admin password recovery, used only by scripts/reset-super-admin-password.js (there is no
@@ -32,7 +33,7 @@ export async function findSuperAdmin(email, client = getPrisma()) {
  */
 export async function resetSuperAdminPassword(userId, password, context) {
   const passwordHash = await hashPassword(password);
-  return getPrisma().$transaction(async (tx) => {
+  const result = await getPrisma().$transaction(async (tx) => {
     const user = await tx.user.findUnique({ where: { id: userId }, select: { id: true, name: true, role: true } });
     if (user?.role !== 'SUPER_ADMIN') throw new NotASuperAdminError();
     // Role checked again in the write itself: only a SUPER_ADMIN row can change.
@@ -48,6 +49,9 @@ export async function resetSuperAdminPassword(userId, password, context) {
         `Super Admin password reset from the command line (${context.tool}) on host "${context.host}" ` +
         `by operating-system user "${context.osUser}". ${sessionsEnded === 1 ? '1 session was' : `${sessionsEnded} sessions were`} ended.`,
     });
-    return { sessionsEnded };
+    return { sessionsEnded, name: user.name };
   });
+  // Security alert to every Super Admin (the reset account included): a reset they did not expect is visible at once.
+  await notifySuperAdmins('SUPER_ADMIN_PASSWORD_RESET', { name: result.name, by: `${CLI_ACTOR_NAME} (${context.osUser}@${context.host})` }, { dedupeKey: `admin-password-reset:${userId}:${Date.now()}` });
+  return { sessionsEnded: result.sessionsEnded };
 }

@@ -26,6 +26,8 @@ export const readerLanguage = (user) => (user?.language ? user.language.toLowerC
 export async function notificationViewer(user) {
   const prisma = getPrisma();
   await settleIfDue();
+  // A Super Admin has no school: they see only the platform notifications addressed to them.
+  if (user.role === 'SUPER_ADMIN') return { userId: user.id, role: 'SUPER_ADMIN', schoolId: null, branchId: null, language: readerLanguage(user) };
   if (user.role === 'OWNER') {
     const school = await prisma.school.findUnique({ where: { ownerId: user.id }, select: { id: true } });
     if (!school) throw forbidden('No school is linked to your account.');

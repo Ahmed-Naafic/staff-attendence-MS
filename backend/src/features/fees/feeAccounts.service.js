@@ -6,7 +6,10 @@ import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { calendarToday } from '../academic-calendar/calendar.service.js';
 import { actorOf, findScopedStudent, lockOperating, lockStudentAccount, permissions, studentScope, TX, yearOf } from './feeAccess.js';
 import { clearancePolicy, feeSettingsOf } from './feeSettings.js';
-import { applyDiscounts, asDbDate, discountCovers, evaluateClearance, formatMoney, fromDbDate, invoiceStatus, isOverdue, monthLabel, monthOf, monthsBetween, monthShort } from './feeRules.js';
+import { feeFields, levelOf, monthlyFees, shownMonth } from './feeLevels.js';
+import { asDbDate, discountFor, discountRows, evaluateClearance, formatMoney, fromDbDate, invoiceStatus, isOverdue, monthLabel, monthlyDueDate, monthOf, monthsBetween, monthShort } from './feeRules.js';
+import { formerNumberMatch } from '../students/studentNumber.js';
+import { guardianPhoneKey, phoneSearchKey, studentIdsByPhoneKey } from '../students/guardianPhone.js';
 
 /*
  * Student financial accounts (docs/business-rules.md → Fee Management → Student fees): every
@@ -27,6 +30,8 @@ export const toObligation = (o, today, graceDays) => ({
   examination: o.examination ? { id: o.examination.id, name: o.examination.name } : o.examinationId ? { id: o.examinationId, name: null } : null,
   standardAmount: o.standardAmount,
   amount: o.amount,
+  // Monthly fees: the level the amount came from (class, section, family or student).
+  level: o.kind === 'MONTHLY' ? levelOf(o).toLowerCase() : null,
   discountAmount: o.discountAmount,
   netAmount: o.netAmount,
   paidAmount: o.paidAmount,
@@ -96,6 +101,9 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
   const settings = await feeSettingsOf(scope.school.id);
   const today = await calendarToday();
   const words = q ? q.split(/\s+/).filter(Boolean) : [];
+  // A phone number typed in the search finds every student of that parent.
+  const phoneIds = await studentIdsByPhoneKey(prisma, { schoolId: scope.school.id, branchId: scope.branch?.id, key: phoneSearchKey(q) });
+  const nameMatch = words.length ? { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { middleName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) } : null;
   const enrollments = await prisma.enrollment.findMany({
     where: {
       schoolId: scope.school.id,
@@ -105,7 +113,7 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
       student: {
         ...studentScope(scope),
         ...(branch && { branchId: branch }),
-        ...(words.length && { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { middleName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }] })) }),
+        ...(nameMatch && (phoneIds.length ? { OR: [nameMatch, { id: { in: phoneIds } }] } : nameMatch)),
       },
     },
     select: {
@@ -167,6 +175,36 @@ export async function listAccounts(scope, filters) {
 
 // ---- one account ---------------------------------------------------------------------------------------
 
+/**
+ * The other students of the same parent (same guardian phone, compared on its last nine digits) that
+ * the role can see, with their current class and what they still owe (every year), so a parent paying
+ * for several children is served from any one of them. → { phone, students: [...] }
+ */
+export async function familyOf(client, scope, student) {
+  const key = guardianPhoneKey(student.guardianPhone);
+  const ids = (await studentIdsByPhoneKey(client, { schoolId: scope.school.id, branchId: scope.branch?.id, key })).filter((id) => id !== student.id);
+  if (!ids.length) return { phone: student.guardianPhone, total: 0, students: [] };
+  const [students, balances] = await Promise.all([
+    client.student.findMany({
+      where: { id: { in: ids }, ...studentScope(scope) },
+      include: { enrollments: { where: { status: 'ACTIVE' }, include: { section: { include: { class: true } } }, take: 1 }, branch: { select: { id: true, name: true } } },
+      orderBy: [{ firstName: 'asc' }, { lastName: 'asc' }],
+      take: 20,
+    }),
+    client.feeObligation.groupBy({ by: ['studentId'], where: { studentId: { in: ids }, status: 'OPEN' }, _sum: { netAmount: true, paidAmount: true } }),
+  ]);
+  return {
+    phone: student.guardianPhone,
+    // All the other children; `students` lists the first 20 (by name).
+    total: ids.length,
+    students: students.map((s) => {
+      const b = balances.find((x) => x.studentId === s.id);
+      const e = s.enrollments[0];
+      return { id: s.id, name: fullName(s), studentNumber: s.studentNumber, status: s.status.toLowerCase(), guardianName: s.guardianName, branch: s.branch, class: e ? `${e.section.class.name}${e.section.name}` : null, balance: (b?._sum.netAmount ?? 0) - (b?._sum.paidAmount ?? 0) };
+    }),
+  };
+}
+
 export const toPayment = (p) => ({
   id: p.id,
   amount: p.amount,
@@ -188,15 +226,37 @@ export const toPayment = (p) => ({
 export const paymentInclude = { branch: { select: { id: true, name: true } }, receipt: { select: { id: true, number: true, voidedAt: true, printCount: true } }, allocations: { include: { obligation: { select: { id: true, title: true, kind: true, billingMonth: true } } } } };
 
 /** The month grid of a year: each month's monthly fee state (paid, partial, unpaid, overdue, not charged). */
-function monthGrid(year, obligations, settings, today) {
+function monthGrid(year, obligations, settings, today, fees = new Map()) {
   if (!year) return [];
   return monthsBetween(fromDbDate(year.startDate), fromDbDate(year.endDate)).map((m) => {
     const o = obligations.find((x) => x.kind === 'MONTHLY' && fromDbDate(x.billingMonth) === m);
     let state = 'not_charged';
     if (o) state = o.status === 'CANCELLED' ? 'cancelled' : o.paidAmount >= o.netAmount ? 'paid' : isOverdue({ ...o, dueDate: fromDbDate(o.dueDate) }, today, settings.overdueGraceDays) ? 'overdue' : o.paidAmount > 0 ? 'partial' : 'unpaid';
     else if (m > monthOf(today)) state = 'upcoming';
-    return { month: m, label: monthShort(m), fullLabel: monthLabel(m), state, obligationId: o?.id ?? null, netAmount: o?.netAmount ?? null, paidAmount: o?.paidAmount ?? null };
+    // usualFee: what a monthly fee charged by hand would be before discounts (months not charged only);
+    // level: where the month's amount comes (or came) from.
+    const fee = fees.get(m);
+    return { month: m, label: monthShort(m), fullLabel: monthLabel(m), state, obligationId: o?.id ?? null, netAmount: o?.netAmount ?? null, paidAmount: o?.paidAmount ?? null, usualFee: o ? null : (fee?.amount ?? null), level: (o ? levelOf(o) : fee?.level)?.toLowerCase() ?? null };
   });
+}
+
+/** The student's monthly fee of each month of a year (feeLevels.js): Map(month → fee or null). */
+async function feesOfYear(client, scope, settings, year, studentId) {
+  if (!year) return new Map();
+  const pricing = await monthlyFees(client, { schoolId: scope.school.id, year, settings, studentIds: [studentId] });
+  const months = monthsBetween(fromDbDate(year.startDate), fromDbDate(year.endDate));
+  return new Map(await Promise.all(months.map(async (m) => [m, await pricing.feeOf(studentId, m)])));
+}
+
+/**
+ * A monthly fee as accounts show it (feeLevels.js feeOf): its amount, the class fee and where it comes
+ * from, with the section or family fee's name. Null without a fee.
+ */
+export async function describeFee(client, fee) {
+  if (!fee) return null;
+  const levelFee = fee.levelFeeId ? await client.feeLevelFee.findUnique({ where: { id: fee.levelFeeId }, include: { section: { include: { class: true } } } }) : null;
+  const name = levelFee ? (levelFee.familyName ?? `${levelFee.section.class.name}${levelFee.section.name}`) : null;
+  return { amount: fee.amount, standard: fee.standard, level: fee.level.toLowerCase(), name };
 }
 
 export async function getAccount(scope, studentId, { academicYear } = {}) {
@@ -217,6 +277,8 @@ export async function getAccount(scope, studentId, { academicYear } = {}) {
     prisma.feeClearanceException.findMany({ where: { studentId: student.id }, include: { examination: { select: { id: true, name: true } } }, orderBy: { createdAt: 'desc' } }),
     prisma.feeReminderLog.findMany({ where: { studentId: student.id }, orderBy: { sentAt: 'desc' }, take: 20 }),
   ]);
+  const family = await familyOf(prisma, scope, student);
+  const fees = enrollment ? await feesOfYear(prisma, scope, settings, year, student.id) : new Map();
   const yearObligations = year ? obligations.filter((o) => o.academicYearId === year.id) : obligations;
   const totals = totalsOf(yearObligations, today, settings.overdueGraceDays);
   const allTotals = totalsOf(obligations, today, settings.overdueGraceDays);
@@ -247,13 +309,16 @@ export async function getAccount(scope, studentId, { academicYear } = {}) {
       guardianPhone: student.guardianPhone,
       branch: student.branch,
     },
+    family,
     academicYear: year ? { id: year.id, name: year.name } : null,
     enrollment: enrollment ? { id: enrollment.id, status: enrollment.status.toLowerCase(), section: { id: enrollment.section.id, name: enrollment.section.name, displayName: `${enrollment.section.class.name}${enrollment.section.name}` }, class: { id: enrollment.section.class.id, name: enrollment.section.class.name }, branch: enrollment.branch, enrolledAt: enrollment.enrolledAt.toISOString() } : null,
     totals,
     allTotals,
     status: accountStatus(totals),
     clearance,
-    months: monthGrid(year, yearObligations, settings, today),
+    months: monthGrid(year, yearObligations, settings, today, fees),
+    // The monthly fee now (this month of the year shown).
+    monthlyFee: year ? await describeFee(prisma, fees.get(shownMonth(year, today))) : null,
     obligations: obligations.map((o) => toObligation(o, today, settings.overdueGraceDays)),
     payments: payments.map(toPayment),
     discounts: discounts.map((d) => ({
@@ -280,13 +345,13 @@ export async function getAccount(scope, studentId, { academicYear } = {}) {
 
 // ---- adjustments ---------------------------------------------------------------------------------------
 
-const readReason = (body, errors, field = 'reason') => {
+export const readReason = (body, errors, field = 'reason') => {
   const r = typeof body[field] === 'string' ? body[field].trim() : '';
   if (!r) errors[field] = 'Give a reason.';
   else if (r.length > 500) errors[field] = 'At most 500 characters.';
   return r;
 };
-const readMonth = (value, errors, field, { required = true } = {}) => {
+export const readMonth = (value, errors, field, { required = true } = {}) => {
   if (value === undefined || value === null || value === '') {
     if (required) errors[field] = 'Choose a month.';
     return null;
@@ -297,7 +362,7 @@ const readMonth = (value, errors, field, { required = true } = {}) => {
   }
   return `${value}-01`;
 };
-const fail = (errors) => {
+export const fail = (errors) => {
   if (Object.keys(errors).length) throw badRequest('Check the highlighted fields.', errors);
 };
 
@@ -312,12 +377,6 @@ export function readStudentAdjustment(body) {
   if (body.applyToOpen !== undefined && typeof body.applyToOpen !== 'boolean') errors.applyToOpen = 'Yes or no.';
   fail(errors);
   return { amount, fromMonth, toMonth, reason, applyToOpen: body.applyToOpen !== false };
-}
-
-/** The class rate of a month for an enrollment, or null. */
-async function classRate(client, yearId, classId, month) {
-  const s = await client.feeStructure.findUnique({ where: { academicYearId_classId: { academicYearId: yearId, classId } }, include: { rates: { where: { effectiveMonth: { lte: asDbDate(month) } }, orderBy: { effectiveMonth: 'desc' }, take: 1 } } });
-  return s?.rates[0]?.amount ?? null;
 }
 
 /** A Manager's reduction must stay within the school's limit (percent of the standard amount). */
@@ -344,10 +403,12 @@ export async function createAdjustment(scope, studentId, values, user, req) {
     const year = await yearOf(tx, scope, 'current');
     if (!year) throw conflict('NO_CURRENT_YEAR', 'There is no current academic year.');
     if (values.fromMonth < monthOf(fromDbDate(year.startDate)) || values.fromMonth > fromDbDate(year.endDate)) throw conflict('OUTSIDE_YEAR', `Choose a month of ${year.name}.`);
-    const enrollment = await tx.enrollment.findUnique({ where: { studentId_academicYearId: { studentId: student.id, academicYearId: year.id } }, include: { section: true } });
+    const enrollment = await tx.enrollment.findUnique({ where: { studentId_academicYearId: { studentId: student.id, academicYearId: year.id } } });
     if (!enrollment) throw conflict('NOT_ENROLLED', `${fullName(student)} is not enrolled in ${year.name}.`);
-    const standard = await classRate(tx, year.id, enrollment.section.classId, values.fromMonth);
-    if (standard === null) throw conflict('NO_STRUCTURE', 'This class has no monthly fee yet. Add its fee structure first.');
+    // The fee the student would pay without their own fee (family, section or class fee).
+    const usual = await (await monthlyFees(tx, { schoolId: scope.school.id, year, settings, studentIds: [student.id] })).feeOf(student.id, values.fromMonth, { skip: ['STUDENT'] });
+    // No other fee (the class has no monthly fee): the student's own fee stands alone.
+    const standard = usual?.amount ?? values.amount;
     checkManagerLimit(scope, settings, standard, values.amount);
     // One active adjustment at a time: the previous one ends.
     const previous = await tx.studentFeeAdjustment.findMany({ where: { studentId: student.id, academicYearId: year.id, endedAt: null } });
@@ -474,6 +535,9 @@ export async function reinstateObligation(scope, obligationId, { reason }, user,
 }
 
 export function readCharge(body) {
+  const type = body.type === undefined ? 'other' : body.type;
+  if (type === 'monthly') return readMonthlyCharge(body);
+  if (type !== 'other') throw badRequest('Check the highlighted fields.', { type: 'Choose a monthly fee or another charge.' });
   const errors = {};
   const title = typeof body.title === 'string' ? body.title.trim() : '';
   if (!title) errors.title = 'Name the charge (e.g. Uniform, Transport).';
@@ -486,11 +550,132 @@ export function readCharge(body) {
   }
   const reason = readReason(body, errors);
   fail(errors);
-  return { title, amount: body.amount, dueDate, reason };
+  return { type: 'other', title, amount: body.amount, dueDate, reason };
 }
 
-/** Adds another charge (uniform, transport, a fine…) to a student's account for the current year. */
+const readDay = (value, errors, field = 'dueDate') => {
+  if (value === undefined || value === null || value === '') return null;
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value))) {
+    errors[field] = 'Choose a date.';
+    return null;
+  }
+  return value;
+};
+
+/** A monthly fee charged by hand: { month, amount? (empty: the student's monthly fee), dueDate?, reason? }. */
+function readMonthlyCharge(body) {
+  const errors = {};
+  const month = readMonth(body.month, errors, 'month');
+  let amount = null;
+  if (body.amount !== undefined && body.amount !== null && body.amount !== '') {
+    if (!Number.isInteger(body.amount) || body.amount <= 0 || body.amount > 100_000_000) errors.amount = 'Enter an amount above 0.';
+    else amount = body.amount;
+  }
+  const dueDate = readDay(body.dueDate, errors);
+  // No reason needed: the month and amount say what was charged (an optional note is kept when sent).
+  const given = typeof body.reason === 'string' ? body.reason.trim() : '';
+  if (given.length > 500) errors.reason = 'At most 500 characters.';
+  fail(errors);
+  return { type: 'monthly', month, amount, dueDate, reason: given || null };
+}
+
+/**
+ * Charges one month's monthly fee to a student by hand (a month the monthly run did not charge: a late
+ * enrollment, a month before the school's first charged month, a month the class has no fee…). Same
+ * rules as a generated fee: one per student and month (a cancelled one is reinstated, not charged
+ * again), the student's usual monthly fee by default (feeLevels.js), discounts applied. A different
+ * amount follows the adjustment rules (Managers only when allowed, only lower, within the limit).
+ */
+async function addMonthlyFee(scope, studentId, values, user, req) {
+  const prisma = getPrisma();
+  const settings = await feeSettingsOf(scope.school.id);
+  if (!permissions(scope, settings).charge) throw forbidden('Only the School Owner or a Manager adds charges.');
+  const today = await calendarToday();
+  const month = values.month;
+  try {
+    return await prisma.$transaction(async (tx) => {
+      await lockOperating(tx, scope);
+      const student = await findScopedStudent(tx, scope, studentId);
+      await lockStudentAccount(tx, student.id);
+      const year = await yearOf(tx, scope, 'current');
+      if (!year) throw conflict('NO_CURRENT_YEAR', 'There is no current academic year.');
+      if (month < monthOf(fromDbDate(year.startDate)) || month > fromDbDate(year.endDate)) throw conflict('OUTSIDE_YEAR', `Choose a month of ${year.name}.`);
+      const enrollment = await tx.enrollment.findUnique({ where: { studentId_academicYearId: { studentId: student.id, academicYearId: year.id } }, include: { section: true } });
+      if (!enrollment) throw conflict('NOT_ENROLLED', `${fullName(student)} is not enrolled in ${year.name}.`);
+      if (enrollment.status === 'TRANSFERRED_OUT' && enrollment.endedAt && month > monthOf(fromDbDate(enrollment.endedAt))) {
+        throw conflict('AFTER_WITHDRAWAL', `${fullName(student)} withdrew in ${monthLabel(monthOf(fromDbDate(enrollment.endedAt)))}; later months are not charged.`);
+      }
+      const existing = await tx.feeObligation.findFirst({ where: { studentId: student.id, kind: 'MONTHLY', billingMonth: asDbDate(month) } });
+      if (existing) {
+        throw conflict(
+          'MONTH_CHARGED',
+          existing.status === 'CANCELLED' ? `The monthly fee of ${monthLabel(month)} was cancelled. Reinstate it from the fee list instead.` : `${monthLabel(month)} is already charged.`,
+          { obligationId: existing.id },
+        );
+      }
+      const classId = enrollment.section.classId;
+      const fee = await (await monthlyFees(tx, { schoolId: scope.school.id, year, settings, studentIds: [student.id] })).feeOf(student.id, month);
+      const usual = fee?.amount ?? null;
+      const amount = values.amount ?? usual;
+      if (amount === null) throw conflict('NO_STRUCTURE', 'This class has no monthly fee for that month. Enter the amount.');
+      if (amount === 0) throw conflict('NOTHING_TO_CHARGE', `The monthly fee of ${monthLabel(month)} is 0.`);
+      const changed = usual !== null && amount !== usual;
+      if (changed) {
+        if (!permissions(scope, settings).adjust) throw forbidden('Your school does not let Managers change fee amounts. Leave the amount empty to charge the usual monthly fee.');
+        checkManagerLimit(scope, settings, fee?.standard ?? usual, amount);
+      }
+      const ds = await tx.studentDiscount.findMany({ where: { studentId: student.id, revokedAt: null }, include: { policy: true } });
+      const disc = discountFor(amount, ds, { month, kind: 'MONTHLY', classId, branchId: enrollment.branchId }, settings);
+      // Default due date: the month's due day, never before today (a past month is not overdue at once).
+      const dueDate = values.dueDate ?? [monthlyDueDate(month, settings.dueDay), today].sort().at(-1);
+      const net = amount - disc.total;
+      const title = `Monthly fee · ${monthLabel(month)}`;
+      const o = await tx.feeObligation.create({
+        data: {
+          schoolId: scope.school.id,
+          branchId: enrollment.branchId,
+          studentId: student.id,
+          enrollmentId: enrollment.id,
+          academicYearId: year.id,
+          classId,
+          sectionId: enrollment.sectionId,
+          kind: 'MONTHLY',
+          billingMonth: asDbDate(month),
+          title,
+          ...feeFields(fee, amount),
+          discountAmount: disc.total,
+          netAmount: net,
+          status: net === 0 ? 'PAID' : 'OPEN',
+          dueDate: asDbDate(dueDate),
+          source: 'MANUAL',
+          createdById: user.id,
+          createdByName: user.name,
+          discounts: { create: discountRows(disc.applied) },
+        },
+      });
+      await tx.feeObligationChange.create({ data: { obligationId: o.id, type: 'CHARGED', toAmount: net, reason: values.reason, actorId: user.id, actorName: user.name, actorRole: user.role } });
+      await audit(
+        tx,
+        AUDIT_ACTIONS.FEE_CHARGE_ADDED,
+        scope,
+        user,
+        req,
+        student,
+        `${title} of ${formatMoney(amount, settings.currency)} charged by hand${changed ? ` (usual ${formatMoney(usual, settings.currency)})` : ''}.${values.reason ? ` Reason: ${values.reason}` : ''}`,
+        changed ? { fields: [{ field: 'Monthly fee', from: formatMoney(usual, settings.currency), to: formatMoney(amount, settings.currency) }] } : undefined,
+      );
+      return { id: o.id };
+    }, TX);
+  } catch (error) {
+    // The monthly run charged the same month at the same moment (one monthly fee per student and month).
+    if (error?.code === 'P2002') throw conflict('MONTH_CHARGED', `${monthLabel(month)} is already charged.`);
+    throw error;
+  }
+}
+
+/** Adds a charge to a student's account for the current year: a monthly fee or another charge. */
 export async function addCharge(scope, studentId, values, user, req) {
+  if (values.type === 'monthly') return addMonthlyFee(scope, studentId, values, user, req);
   const prisma = getPrisma();
   const settings = await feeSettingsOf(scope.school.id);
   if (!permissions(scope, settings).charge) throw forbidden('Only the School Owner or a Manager adds charges.');
@@ -504,11 +689,7 @@ export async function addCharge(scope, studentId, values, user, req) {
     const enrollment = await tx.enrollment.findUnique({ where: { studentId_academicYearId: { studentId: student.id, academicYearId: year.id } }, include: { section: true } });
     const month = monthOf(values.dueDate ?? today);
     const ds = await tx.studentDiscount.findMany({ where: { studentId: student.id, revokedAt: null }, include: { policy: true } });
-    const disc = applyDiscounts(
-      values.amount,
-      ds.filter((d) => discountCovers(d, d.policy, { month, kind: 'OTHER', classId: enrollment?.section.classId, branchId: student.branchId })).map((d) => ({ id: d.id, name: d.policy.name, category: d.policy.category, type: d.policy.type, value: d.policy.value, maxAmount: d.policy.maxAmount, combinable: d.policy.combinable })),
-      { combination: settings.discountCombination, maxCombinedPercent: settings.maxCombinedDiscount },
-    );
+    const disc = discountFor(values.amount, ds, { month, kind: 'OTHER', classId: enrollment?.section.classId, branchId: student.branchId }, settings);
     const o = await tx.feeObligation.create({
       data: {
         schoolId: scope.school.id,
@@ -529,7 +710,7 @@ export async function addCharge(scope, studentId, values, user, req) {
         source: 'MANUAL',
         createdById: user.id,
         createdByName: user.name,
-        discounts: { create: disc.applied.map((d) => ({ studentDiscountId: d.id, name: d.name, category: d.category, type: d.type, value: d.value, amount: d.amount })) },
+        discounts: { create: discountRows(disc.applied) },
       },
     });
     await tx.feeObligationChange.create({ data: { obligationId: o.id, type: 'CHARGED', toAmount: o.netAmount, reason: values.reason, actorId: user.id, actorName: user.name, actorRole: user.role } });

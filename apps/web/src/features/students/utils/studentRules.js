@@ -59,6 +59,25 @@ export const EMPTY_PROFILE = {
 };
 export const PROFILE_FIELDS = Object.keys(EMPTY_PROFILE);
 
+/**
+ * One "Full name" box for the three name fields: the first word is the first name, the last word the
+ * last name, the words between the middle name ("Ayaan Mohamed Ali Hassan" → Ayaan · Mohamed Ali · Hassan).
+ */
+export function splitFullName(text) {
+  const words = String(text ?? '').trim().split(/\s+/).filter(Boolean);
+  return { firstName: words[0] ?? '', middleName: words.slice(1, -1).join(' '), lastName: words.length > 1 ? words.at(-1) : '' };
+}
+export const joinFullName = (p) => [p?.firstName, p?.middleName, p?.lastName].filter(Boolean).join(' ');
+
+/** The full name's problem (at least a first and a last name; each part at most 60 characters), or null. */
+export function fullNameProblem(text) {
+  const { firstName, middleName, lastName } = splitFullName(text);
+  if (!firstName) return tr('Full name is required.');
+  if (!lastName) return tr('Enter at least the first and last name.');
+  if ([firstName, middleName, lastName].some((part) => part.length > 60)) return tr('Each name is at most 60 characters.');
+  return null;
+}
+
 /** The values the API takes: trimmed text, empty optional fields as null, gender in capitals. */
 export function cleanProfile(values) {
   const out = {};

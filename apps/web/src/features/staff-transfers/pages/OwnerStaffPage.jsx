@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeftRight, ArrowRight, SearchX, Users } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, Plus, SearchX, Users } from 'lucide-react';
 import { PageContainer, PageHeader } from '../../../components/layout';
 import {
   Alert,
@@ -26,6 +26,7 @@ import {
 import { useApiData } from '../../../hooks/useApiData.js';
 import { formatUtc } from '../../branches';
 import { dayList, whenText } from '../../schedules/utils/scheduleRules.js';
+import { StaffFormModal } from '../../staff/components/StaffFormModal.jsx';
 import { StaffStatusBadge } from '../../staff/components/StaffTable.jsx';
 import { TeachingList } from '../../teaching';
 import { TransferModal } from '../components/TransferModal.jsx';
@@ -91,7 +92,7 @@ function StaffDetails({ id, onClose, onTransfer, onChanged, version }) {
             <div>
               <dt className="text-caption text-fg-muted">{tr('Current branch')}</dt>
               <dd className="text-body text-fg">
-                {staff.branch.name} ({staff.branch.code})
+                {staff.branch.name}
               </dd>
             </div>
             <div>
@@ -181,7 +182,7 @@ function StaffDetails({ id, onClose, onTransfer, onChanged, version }) {
 /**
  * School Owner: the school's staff and their transfers between branches (docs/business-rules.md →
  * Staff transfers). Staff accounts are managed by each branch's Manager; here the Owner sees who
- * works where and moves staff between the school's branches.
+ * works where, adds staff to a branch and moves staff between the school's branches.
  */
 export default function OwnerStaffPage() {
   const [filters, setFilters] = useState({ query: '', branch: '', status: '' });
@@ -189,10 +190,11 @@ export default function OwnerStaffPage() {
   const [version, setVersion] = useState(0);
   const [selected, setSelected] = useState(null);
   const [transferring, setTransferring] = useState(null);
+  const [adding, setAdding] = useState(false);
   const [notice, setNotice] = useState('');
   const { status, data, retry } = useApiData(() => loadSchoolStaff(filters, page), `${JSON.stringify(filters)}|${page}|${version}`, { delayMs: filters.query ? 250 : 0 });
   const branches = useApiData(() => loadSchoolBranches(), 'branches');
-  const branchOptions = [{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))];
+  const branchOptions = [{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))];
   const filtered = Boolean(filters.query || filters.branch || filters.status);
   const update = (change) => {
     setFilters((f) => ({ ...f, ...change }));
@@ -206,7 +208,11 @@ export default function OwnerStaffPage() {
 
   return (
     <PageContainer>
-      <PageHeader title={tr('Staff')} description={tr('Who works at each branch of your school. Move staff between branches here; each branch’s Manager manages their accounts.')} />
+      <PageHeader
+        title={tr('Staff')}
+        description={tr('Who works at each branch of your school. Add staff to a branch and move staff between branches here; each branch’s Manager manages their accounts and shifts.')}
+        primaryAction={<Button leftIcon={Plus} onClick={() => setAdding(true)} disabled={!branches.data?.length}>{tr('Add Staff')}</Button>}
+      />
       {notice && (
         <Alert variant="success" onDismiss={() => setNotice('')}>
           {notice}
@@ -238,7 +244,7 @@ export default function OwnerStaffPage() {
                   columns={COLUMNS}
                   icon={filtered ? SearchX : Users}
                   title={filtered ? tr('No staff found') : tr('No staff yet')}
-                  description={filtered ? tr('No staff match your search and filters.') : tr('Staff are created by each branch’s Manager.')}
+                  description={filtered ? tr('No staff match your search and filters.') : tr('Add staff to a branch with Add Staff, or let the branch’s Manager add them.')}
                 />
               )}
               {data &&
@@ -255,7 +261,7 @@ export default function OwnerStaffPage() {
                     <TableCell>
                       <div className="flex flex-col">
                         <span>
-                          {s.branch.name} ({s.branch.code})
+                          {s.branch.name}
                         </span>
                         {s.scheduledTransfer && (
                           <span className="text-caption text-warning-fg">
@@ -294,6 +300,17 @@ export default function OwnerStaffPage() {
           }}
         />
       )}
+      <StaffFormModal
+        mode="create"
+        open={adding}
+        branches={(branches.data ?? []).filter((b) => b.status !== 'suspended')}
+        onClose={() => setAdding(false)}
+        onSaved={(staff) => {
+          setAdding(false);
+          setNotice(tr('{name} was added with Staff ID {staffId}. Give them their temporary password; the branch’s Manager can set their shifts.', { name: staff.name, staffId: staff.staffId }));
+          setVersion((v) => v + 1);
+        }}
+      />
       {transferring && (
         <TransferModal
           staff={transferring}

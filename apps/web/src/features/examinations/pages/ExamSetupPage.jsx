@@ -15,10 +15,11 @@ const STATUS_OPTIONS = [
   { value: 'all', label: tr('All') },
 ];
 
-/** Examinations → Types & Periods: the academic periods of a year and the examination types (School Owner manages; Managers read). */
+/** Examinations → Types & Periods: the academic periods of a year and the examination types (the School Owner and Managers manage them). */
 export default function ExamSetupPage() {
   const role = useExamRole();
-  const owner = role === 'OWNER';
+  // The School Owner and Managers both manage the school's periods and types (grading scales: Owner).
+  const manage = role === 'OWNER' || role === 'MANAGER';
   const [version, setVersion] = useState(0);
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
@@ -44,7 +45,7 @@ export default function ExamSetupPage() {
   return (
     <ExamPage
       title={tr('Types & Periods')}
-      description={owner ? tr('The terms or semesters of each academic year, and the kinds of examinations your school holds.') : tr('Your school’s academic periods and examination types. They are managed by your School Owner.')}
+      description={manage ? tr('The terms or semesters of each academic year, and the kinds of examinations your school holds.') : tr('Your school’s academic periods and examination types. They are managed by your School Owner.')}
     >
       {() => (
         <>
@@ -58,7 +59,7 @@ export default function ExamSetupPage() {
               title={<span id="periods-title">{tr('Academic periods')}</span>}
               description={tr('Terms or semesters. Examinations and report cards belong to a period. Periods of a year never overlap.')}
               action={
-                owner && selectedYear && (
+                manage && selectedYear && (
                   <Button size="sm" leftIcon={Plus} onClick={() => setDialog({ type: 'period' })} unavailableReason={closed ? tr('{name} is closed.', { name: selectedYear.name }) : undefined}>
                    {tr('Add Period')}
                   </Button>
@@ -87,7 +88,7 @@ export default function ExamSetupPage() {
                       <TableHeaderCell>{tr('Starts')}</TableHeaderCell>
                       <TableHeaderCell>{tr('Ends')}</TableHeaderCell>
                       <TableHeaderCell>{tr('Status')}</TableHeaderCell>
-                      <TableHeaderCell align="right">{owner ? tr('Actions') : ''}</TableHeaderCell>
+                      <TableHeaderCell align="right">{manage ? tr('Actions') : ''}</TableHeaderCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -97,7 +98,7 @@ export default function ExamSetupPage() {
                         columns={6}
                         icon={CalendarRange}
                         title={years.data && !years.data.items.length ? tr('No academic years yet') : tr('No periods')}
-                        description={years.data && !years.data.items.length ? tr('Add an academic year under School Schedule first.') : owner ? tr('Add the terms or semesters of this year, e.g. Term 1 and Term 2.') : tr('Your School Owner has not added periods for this year.')}
+                        description={years.data && !years.data.items.length ? tr('Add an academic year under School Schedule first.') : manage ? tr('Add the terms or semesters of this year, e.g. Term 1 and Term 2.') : tr('Your School Owner has not added periods for this year.')}
                       />
                     )}
                     {periodItems.map((p) => (
@@ -108,7 +109,7 @@ export default function ExamSetupPage() {
                         <TableCell className="tabular-nums">{p.endDate}</TableCell>
                         <TableCell><StatusBadge status={p.status} /></TableCell>
                         <TableCell align="right">
-                          {owner && !closed && (
+                          {manage && !closed && (
                             <TableActions>
                               <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'period', period: p })}>{tr('Edit')}</Button>
                               <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'period-status', period: p })}>{p.status === 'active' ? tr('Deactivate') : tr('Reactivate')}</Button>
@@ -127,7 +128,7 @@ export default function ExamSetupPage() {
             <CardHeader
               title={<span id="types-title">{tr('Examination types')}</span>}
               description={tr('Mid-Term, Final, Monthly Test… Only types that stop normal lessons stop the timetable on examination days.')}
-              action={owner && <Button size="sm" leftIcon={Plus} onClick={() => setDialog({ type: 'type' })}>{tr('Add Type')}</Button>}
+              action={manage && <Button size="sm" leftIcon={Plus} onClick={() => setDialog({ type: 'type' })}>{tr('Add Type')}</Button>}
             />
             <div className="grid grid-cols-1 gap-3 px-5 pt-4 sm:w-1/3">
               <Select label={tr('Status')} options={STATUS_OPTIONS} value={typeStatus} onChange={(e) => setTypeStatus(e.target.value)} />
@@ -144,13 +145,13 @@ export default function ExamSetupPage() {
                       <TableHeaderCell>{tr('Lessons')}</TableHeaderCell>
                       <TableHeaderCell>{tr('Grading scale')}</TableHeaderCell>
                       <TableHeaderCell>{tr('Status')}</TableHeaderCell>
-                      <TableHeaderCell align="right">{owner ? tr('Actions') : ''}</TableHeaderCell>
+                      <TableHeaderCell align="right">{manage ? tr('Actions') : ''}</TableHeaderCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     {!types.data && <TableLoading columns={6} />}
                     {types.data && !typeItems.length && (
-                      <TableEmpty columns={6} icon={Tags} title={tr('No examination types')} description={owner ? tr('Add the kinds of examinations your school holds, e.g. Mid-Term and Final.') : tr('Your School Owner has not added examination types yet.')} />
+                      <TableEmpty columns={6} icon={Tags} title={tr('No examination types')} description={manage ? tr('Add the kinds of examinations your school holds, e.g. Mid-Term and Final.') : tr('Your School Owner has not added examination types yet.')} />
                     )}
                     {typeItems.map((t) => (
                       <TableRow key={t.id}>
@@ -165,7 +166,7 @@ export default function ExamSetupPage() {
                         <TableCell className="text-fg-secondary">{t.gradingScale?.name ?? tr('School default')}</TableCell>
                         <TableCell><StatusBadge status={t.status} /></TableCell>
                         <TableCell align="right">
-                          {owner && (
+                          {manage && (
                             <TableActions>
                               <Button size="sm" variant="outline" onClick={() => setDialog({ type: 'type', examType: t })}>{tr('Edit')}</Button>
                               <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'type-status', examType: t })}>{t.status === 'active' ? tr('Deactivate') : tr('Reactivate')}</Button>
@@ -180,7 +181,7 @@ export default function ExamSetupPage() {
             )}
           </Card>
 
-          {owner && (
+          {manage && (
             <>
               <PeriodModal role={role} year={selectedYear} period={dialog?.period} open={dialog?.type === 'period'} onClose={() => setDialog(null)} onSaved={done((p) => tr('{name} was saved.', { name: p.name }))} />
               <ExamTypeModal

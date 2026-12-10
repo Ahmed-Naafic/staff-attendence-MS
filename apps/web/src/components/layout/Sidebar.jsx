@@ -7,6 +7,7 @@ import { cn } from '../../lib/cn.js';
 import { Tooltip } from '../ui/Tooltip.jsx';
 import { useDialog } from '../ui/useDialog.js';
 import { useAppShell } from './AppShell.jsx';
+import { LanguageSwitcher } from './LanguageSwitcher.jsx';
 
 import { t } from '../../i18n/index.js';
 /**
@@ -80,6 +81,10 @@ export function Sidebar({ brand, roleLabel, sections, footer }) {
           footer={footer}
           onNavigate={closeMobileNav}
         />
+        {/* Phones: the top bar has no room for the language picker, so it lives here. */}
+        <div className="border-t border-sidebar-border px-5 py-3 sm:hidden">
+          <LanguageSwitcher className="text-sidebar-fg-muted" />
+        </div>
       </dialog>
     </>
   );
@@ -138,7 +143,8 @@ function SidebarContent({ brand, roleLabel, sections, footer, collapsed = false,
         {!collapsed && (
           <div className="flex min-w-0 flex-col items-start">
             {/* Long names wrap (even a single long word) instead of widening the sidebar. */}
-            <span className="max-w-full text-section-title text-sidebar-fg-strong wrap-anywhere">{brand.name}</span>
+            {/* A long school name is shown by its short name; the full name is the tooltip. */}
+            <span className="max-w-full text-section-title text-sidebar-fg-strong wrap-anywhere" title={brand.title && brand.title !== brand.name ? brand.title : undefined}>{brand.name}</span>
             {brand.subtitle && <span className="text-caption text-sidebar-fg-muted">{brand.subtitle}</span>}
             {roleLabel && (
               <span className="mt-1.5 rounded-sm border border-accent/60 px-1.5 py-px text-caption font-medium text-sidebar-badge-fg">

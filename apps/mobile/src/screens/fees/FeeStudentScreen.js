@@ -4,7 +4,7 @@
  */
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useState } from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { userMessage } from '../../api/errors';
 import { useSession } from '../../auth/SessionProvider';
 import { AppText, Badge, Button, Card, LoadingView, Notice, Screen, ScreenHeader } from '../../components/ui';
@@ -13,7 +13,7 @@ import { formatMoney } from '../../fees/feeFormat';
 import { formatDayTime } from '../../lib/format';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
-import { useFeeWorkspace } from './feeCommon';
+import { LevelBadge, useFeeWorkspace } from './feeCommon';
 
 import { t } from '../../i18n/index.js';
 export default function FeeStudentScreen({ navigation, route }) {
@@ -54,8 +54,16 @@ export default function FeeStudentScreen({ navigation, route }) {
               </AppText>
               <AppText variant="section">{formatMoney(p.totals.outstanding, cur)}</AppText>
               {p.totals.overdue ? <AppText variant="small" color={colors.errorFg}>{t('Overdue {formatMoney}', { formatMoney: formatMoney(p.totals.overdue, cur) })}</AppText> : null}
+              {p.monthlyFee ? (
+                <View testID="monthly-fee" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space(2), marginTop: space(1) }}>
+                  <AppText variant="small" color={colors.fgSecondary}>{t('Monthly fee {money}', { money: formatMoney(p.monthlyFee.amount, cur) })}</AppText>
+                  <LevelBadge level={p.monthlyFee.level} />
+                  {p.monthlyFee.name ? <AppText variant="caption" color={colors.fgMuted}>{p.monthlyFee.name}</AppText> : null}
+                </View>
+              ) : null}
             </Card>
             {p.items.length ? <Button testID="record-payment" title={t('Record payment')} icon="add-circle-outline" onPress={() => navigation.navigate('RecordPayment', { studentId })} /> : <Notice tone="success" message={t('Nothing is owed.')} />}
+            <FamilyCard family={p.family} selfId={studentId} selfOwes={p.totals.outstanding} currency={cur} colors={colors} onPay={(s) => navigation.navigate('RecordPayment', { studentId: s.id })} onPayAll={(others) => navigation.navigate('RecordPayment', { studentId, include: others })} onOpen={(s) => navigation.push('FeeStudent', { studentId: s.id, name: s.name })} />
             <AppText variant="label" color={colors.fgSecondary}>
              {t('Open fees')}
             </AppText>
@@ -65,6 +73,7 @@ export default function FeeStudentScreen({ navigation, route }) {
                   <AppText variant="cardTitle" style={{ flex: 1 }}>
                     {o.period}
                   </AppText>
+                  {o.level && o.level !== 'class' ? <LevelBadge level={o.level} /> : null}
                   {o.overdue ? <Badge label={t('Overdue')} tone="error" /> : null}
                 </View>
                 <AppText variant="small" color={colors.fgSecondary}>
@@ -92,5 +101,37 @@ export default function FeeStudentScreen({ navigation, route }) {
         ) : null}
       </ScrollView>
     </Screen>
+  );
+}
+
+/**
+ * The other children of the same parent (same parent phone): name, class, what they owe and a payment
+ * for them, plus one payment for all of them. The student whose account is open is not listed again.
+ */
+function FamilyCard({ family, selfId, selfOwes, currency, colors, onPay, onPayAll, onOpen }) {
+  const others = (family?.students ?? []).filter((s) => s.id !== selfId);
+  if (!others.length) return null;
+  const owing = others.filter((s) => s.balance > 0);
+  return (
+    <Card style={{ gap: space(2) }}>
+      <AppText variant="cardTitle">{t('Same parent ({count} more)', { count: family.total ?? others.length })}</AppText>
+      {owing.length + (selfOwes > 0 ? 1 : 0) >= 2 ? (
+        <Button testID="pay-all-children" title={t('Pay for all children')} icon="people-outline" onPress={() => onPayAll(owing.map((s) => ({ id: s.id, name: s.name, class: s.class })))} />
+      ) : null}
+      {others.map((s) => (
+        <View key={s.id} style={{ gap: space(1), paddingTop: space(2), borderTopWidth: 1, borderTopColor: colors.borderSubtle ?? colors.border }}>
+          <Pressable accessibilityRole="button" testID={`sibling-${s.id}`} onPress={() => onOpen(s)}>
+            <AppText variant="body" style={{ fontWeight: '600' }}>{s.name}</AppText>
+            <AppText variant="small" color={colors.fgSecondary}>{s.class ?? t('Not enrolled')}</AppText>
+          </Pressable>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space(2) }}>
+            <AppText variant="small" color={s.balance ? colors.errorFg : colors.successFg} style={{ fontWeight: '600' }}>
+              {s.balance ? t('{money} owed', { money: formatMoney(s.balance, currency) }) : t('Nothing owed')}
+            </AppText>
+            {s.balance > 0 ? <Button testID={`pay-sibling-${s.id}`} title={t('Record payment')} variant="secondary" onPress={() => onPay(s)} /> : null}
+          </View>
+        </View>
+      ))}
+    </Card>
   );
 }

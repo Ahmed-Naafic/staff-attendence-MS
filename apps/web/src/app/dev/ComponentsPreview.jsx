@@ -115,8 +115,8 @@ export default function ComponentsPreview() {
       </ContentSection>
 
       <ContentSection title="Form controls">
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Demo title="Inputs" className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <Demo title="Inputs" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input label="Text" placeholder="Enter text" hint="Helper text under the field." />
             <Input label="Required" required placeholder="Required field" />
             <Input label="Password" type="password" defaultValue="secret-value" />
@@ -131,14 +131,14 @@ export default function ComponentsPreview() {
           </Demo>
 
           <div className="flex flex-col gap-6">
-            <Demo title="Select" className="grid gap-4 sm:grid-cols-2">
+            <Demo title="Select" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Select label="Default" placeholder="Choose an option" options={selectOptions} defaultValue="" />
               <Select label="Selected" options={selectOptions} defaultValue="b" />
               <Select label="Disabled" options={selectOptions} disabled defaultValue="a" />
               <Select label="With error" options={selectOptions} error="Choose an option." defaultValue="a" />
             </Demo>
 
-            <Demo title="Checkbox, radio and switch" className="grid gap-6 sm:grid-cols-3">
+            <Demo title="Checkbox, radio and switch" className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               <div className="flex flex-col gap-3">
                 <Checkbox label="Unchecked" />
                 <Checkbox label="Checked" defaultChecked />
@@ -201,7 +201,7 @@ export default function ComponentsPreview() {
       </ContentSection>
 
       <ContentSection title="Cards">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <Card>
             <CardHeader title="Default card" description="Border and a soft shadow." action={<Badge variant="info">Info</Badge>} />
             <CardContent>
@@ -310,7 +310,7 @@ export default function ComponentsPreview() {
       </ContentSection>
 
       <ContentSection title="Tabs, menus and overlays">
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Demo title="Tabs" className="flex flex-col gap-4">
             <Tabs
               id={tabsId}

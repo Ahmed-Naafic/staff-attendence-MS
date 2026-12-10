@@ -9,13 +9,15 @@ import { SignInForm } from './SignInForm.jsx';
 /**
  * The sign-in page of a school's own address (its subdomain or custom domain): the school's logo,
  * name and tagline in its colours (docs/branding/branding.md → Sign-in pages). The central address
- * keeps EduTrack's landing page. Anyone can sign in here; the account decides the school.
+ * keeps EduTrack's landing page, except in the installed app of a school (docs/pwa.md): there it shows
+ * the device's school, with "Not your school?" to forget it. Anyone can sign in here; the account
+ * decides the school.
  *
  * Wide screens: a panel in the school's primary colour (logo, name, tagline) beside the form.
  * Phones and tablets: the form alone, under the school's logo and name.
  */
 export function SchoolSignInPage({ next }) {
-  const { displayName, tagline, logo, platformName } = useBranding();
+  const { displayName, tagline, logo, platformName, schoolSource, forgetDeviceSchool } = useBranding();
 
   useEffect(() => {
     document.title = t('Sign in · {name}', { name: displayName });
@@ -63,6 +65,11 @@ export function SchoolSignInPage({ next }) {
               <p className="text-body text-fg-secondary">{t('Sign in to continue to {name}.', { name: displayName })}</p>
             </div>
             <SignInForm next={next} />
+            {schoolSource === 'device' && (
+              <button type="button" onClick={forgetDeviceSchool} className="self-center text-small text-fg-secondary underline underline-offset-2 hover:text-fg">
+                {t('Not your school? Use the {name} sign-in', { name: platformName })}
+              </button>
+            )}
           </div>
         </div>
         <p className="pb-6 text-center text-caption text-fg-muted lg:hidden">{t('Powered by {name}', { name: platformName })}</p>

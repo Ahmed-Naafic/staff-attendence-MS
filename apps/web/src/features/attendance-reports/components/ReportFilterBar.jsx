@@ -59,7 +59,7 @@ export function ReportFilterBar({ role, view, update, reset, filtered, today, op
         {owner && (
           <Select
             label={t('Branch')}
-            options={[{ value: '', label: t('All branches') }, ...branches.map((b) => ({ value: b.id, label: `${b.name} (${b.code})${statusLabel(b.status)}` }))]}
+            options={[{ value: '', label: t('All branches') }, ...branches.map((b) => ({ value: b.id, label: `${b.name}${statusLabel(b.status)}` }))]}
             value={view.branch}
             onChange={(event) => update({ branch: event.target.value, staff: '' })}
           />

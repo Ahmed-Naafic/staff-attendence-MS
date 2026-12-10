@@ -3,10 +3,10 @@ import { Alert, Button, Input, Modal, Select, Textarea } from '../../../componen
 import { useApiData } from '../../../hooks/useApiData.js';
 import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { loadAcademicYears } from '../../academic-years';
-import { enrollStudent, registerStudent, transferOut, updateEnrollment, updateStudent } from '../data/studentsApi.js';
-import { cleanProfile, EMPTY_PROFILE, PROFILE_FIELDS, validateProfile } from '../utils/studentRules.js';
+import { deleteStudent, enrollStudent, registerStudent, transferOut, undoTransferOut, updateEnrollment, updateStudent } from '../data/studentsApi.js';
+import { cleanProfile, EMPTY_PROFILE, fullNameProblem, joinFullName, PROFILE_FIELDS, splitFullName, validateProfile } from '../utils/studentRules.js';
 import { apiRequest } from '../../../lib/api.js';
-
+
 import { t } from '../../../i18n/index.js';
 const KNOWN = [
   'POSSIBLE_DUPLICATE',
@@ -70,6 +70,8 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
   const isCreate = mode === 'create';
   const owner = role === 'OWNER';
   const [values, setValues] = useState(EMPTY_PROFILE);
+  // One Full name box; it fills first, middle and last name (splitFullName).
+  const [fullName, setFullName] = useState('');
   const [branchId, setBranchId] = useState('');
   const [errors, setErrors] = useState({});
   const [duplicate, setDuplicate] = useState(null);
@@ -78,6 +80,7 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
   useEffect(() => {
     if (!open) return;
     setValues(isCreate || !student ? EMPTY_PROFILE : Object.fromEntries(PROFILE_FIELDS.map((f) => [f, student[f] ?? ''])));
+    setFullName(isCreate || !student ? '' : joinFullName(student));
     setBranchId('');
     setErrors({});
     setDuplicate(null);
@@ -89,12 +92,22 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
     setDuplicate(null);
   };
 
+  const changeFullName = (event) => {
+    const text = event.target.value;
+    setFullName(text);
+    setValues((current) => ({ ...current, ...splitFullName(text) }));
+    setErrors(({ fullName: _removed, ...rest }) => rest);
+    setDuplicate(null);
+  };
+
   function submit(event, confirmDuplicate = false) {
     event?.preventDefault();
-    const problems = validateProfile(values);
+    const { firstName: _f, middleName: _m, lastName: _l, ...problems } = validateProfile(values);
+    const nameProblem = fullNameProblem(fullName);
+    if (nameProblem) problems.fullName = nameProblem;
     if (isCreate && owner && !branchId) problems.branchId = t('Choose a branch.');
     setErrors(problems);
-    const first = [...PROFILE_FIELDS, 'branchId'].find((f) => problems[f]);
+    const first = ['fullName', ...PROFILE_FIELDS, 'branchId'].find((f) => problems[f]);
     if (first) return document.getElementById(`${formId}-${first}`)?.focus();
     const profile = cleanProfile(values);
     const body = isCreate
@@ -109,7 +122,12 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
           setDuplicate(failed.message);
           return true;
         }
-        if (failed.details) setErrors(failed.details);
+        if (failed.details) {
+          // The server checks the three name parts; they are shown on the Full name box.
+          const { firstName, middleName, lastName, ...rest } = failed.details;
+          const name = firstName ?? middleName ?? lastName;
+          setErrors(name ? { ...rest, fullName: name } : rest);
+        }
         return false;
       },
     );
@@ -153,16 +171,24 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
             id={`${formId}-branchId`}
             label={t('Branch')}
             required
-            options={[{ value: '', label: t('Choose a branch') }, ...(branches ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+            options={[{ value: '', label: t('Choose a branch') }, ...(branches ?? []).map((b) => ({ value: b.id, label: b.name }))]}
             value={branchId}
             error={errors.branchId}
             onChange={(event) => setBranchId(event.target.value)}
             fieldClassName="sm:col-span-3"
           />
         )}
-        <Input label={t('First name')} required autoComplete="off" {...field('firstName')} />
-        <Input label={t('Middle name')} autoComplete="off" hint={t('Optional.')} {...field('middleName')} />
-        <Input label={t('Last name')} required autoComplete="off" {...field('lastName')} />
+        <Input
+          id={`${formId}-fullName`}
+          label={t('Full name')}
+          required
+          autoComplete="off"
+          value={fullName}
+          onChange={changeFullName}
+          error={errors.fullName}
+          hint={t('First, middle and last name, e.g. Ayaan Mohamed Ali.')}
+          fieldClassName="sm:col-span-3"
+        />
         <Select
           label={t('Gender')}
           required
@@ -190,7 +216,7 @@ export function StudentFormModal({ role, mode, student, branches, open, onClose,
  * Enroll a student (Manager): choose the academic year, then the section directly ("Grade 7A"): the
  * class follows from the section. Only active sections of planned or current years in the branch.
  */
-export function EnrollModal({ student, open, onClose, onDone }) {
+export function EnrollModal({ role, student, open, onClose, onDone }) {
   const formId = useId();
   const save = useSave(open);
   const years = useApiData(() => (open ? loadAcademicYears('MANAGER') : Promise.resolve(null)), `years|${open}`);
@@ -198,9 +224,14 @@ export function EnrollModal({ student, open, onClose, onDone }) {
   const [yearId, setYearId] = useState('');
   const [sectionId, setSectionId] = useState('');
   const [problem, setProblem] = useState('');
+  // The same name already in the class: usually the same child registered twice.
+  const [duplicate, setDuplicate] = useState(null);
   const chosenYear = yearId || writable.find((y) => y.status === 'current')?.id || writable[0]?.id || '';
   const sections = useApiData(
-    () => (open && chosenYear ? apiRequest('/manager/sections', { query: { academicYear: chosenYear, status: 'active' } }) : Promise.resolve(null)),
+    () =>
+      open && chosenYear
+        ? apiRequest(role === 'OWNER' ? '/owner/sections' : '/manager/sections', { query: { academicYear: chosenYear, status: 'active', branch: role === 'OWNER' ? student.branch.id : undefined } })
+        : Promise.resolve(null),
     `sections|${open}|${chosenYear}`,
   );
   useEffect(() => {
@@ -208,13 +239,18 @@ export function EnrollModal({ student, open, onClose, onDone }) {
     setYearId('');
     setSectionId('');
     setProblem('');
+    setDuplicate(null);
   }, [open]);
   const taken = new Set((student?.enrollments ?? []).map((e) => e.academicYear.id));
 
-  const submit = (event) => {
-    event.preventDefault();
+  const submit = (event, confirmDuplicate = false) => {
+    event?.preventDefault();
     if (!sectionId) return setProblem(t('Choose a section.'));
-    return save.run(async () => onDone(await enrollStudent(student.id, sectionId)), 'enrollment');
+    return save.run(async () => onDone(await enrollStudent(role, student.id, sectionId, confirmDuplicate)), 'enrollment', (failed) => {
+      if (failed.code !== 'POSSIBLE_DUPLICATE') return false;
+      setDuplicate(failed.message);
+      return true;
+    });
   };
 
   return (
@@ -226,8 +262,26 @@ export function EnrollModal({ student, open, onClose, onDone }) {
       loading={save.saving}
       loadingLabel={t('Enrolling…')}
       error={save.error}
-      footer={<Footer onClose={onClose} saving={save.saving} formId={formId} label={t('Enroll')} />}
+      footer={
+        duplicate ? (
+          <>
+            <Button variant="outline" onClick={() => setDuplicate(null)} disabled={save.saving}>
+              {t('Go back')}
+            </Button>
+            <Button variant="secondary" loading={save.saving} onClick={() => submit(null, true)}>
+              {t('Enroll anyway')}
+            </Button>
+          </>
+        ) : (
+          <Footer onClose={onClose} saving={save.saving} formId={formId} label={t('Enroll')} />
+        )
+      }
     >
+      {duplicate && (
+        <Alert variant="warning" title={t('This may be a duplicate')}>
+          {duplicate}
+        </Alert>
+      )}
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
         <Select
           label={t('Academic year')}
@@ -248,6 +302,7 @@ export function EnrollModal({ student, open, onClose, onDone }) {
           onChange={(event) => {
             setSectionId(event.target.value);
             setProblem('');
+            setDuplicate(null);
           }}
         />
       </form>
@@ -255,14 +310,17 @@ export function EnrollModal({ student, open, onClose, onDone }) {
   );
 }
 
-/** Change an active enrollment: its section (same academic year) and its year-end result. */
-export function EnrollmentModal({ enrollment, open, onClose, onDone }) {
+/** Change an active enrollment: its section (same academic year and branch) and its year-end result. */
+export function EnrollmentModal({ role, enrollment, open, onClose, onDone }) {
   const formId = useId();
   const save = useSave(open);
   const [sectionId, setSectionId] = useState('');
   const [result, setResult] = useState('');
   const sections = useApiData(
-    () => (open && enrollment ? apiRequest('/manager/sections', { query: { academicYear: enrollment.academicYear.id, status: 'active' } }) : Promise.resolve(null)),
+    () =>
+      open && enrollment
+        ? apiRequest(role === 'OWNER' ? '/owner/sections' : '/manager/sections', { query: { academicYear: enrollment.academicYear.id, status: 'active', branch: role === 'OWNER' ? enrollment.branch.id : undefined } })
+        : Promise.resolve(null),
     `enrollment-sections|${open}|${enrollment?.id}`,
   );
   useEffect(() => {
@@ -278,7 +336,7 @@ export function EnrollmentModal({ enrollment, open, onClose, onDone }) {
     if (sectionId !== enrollment.section.id) body.sectionId = sectionId;
     if ((result || null) !== (enrollment.result ?? null)) body.result = result ? result.toUpperCase() : null;
     if (!Object.keys(body).length) return onDone(enrollment);
-    return save.run(async () => onDone(await updateEnrollment(enrollment.id, body)), 'enrollment');
+    return save.run(async () => onDone(await updateEnrollment(role, enrollment.id, body)), 'enrollment');
   };
   const options = (sections.data?.items ?? []).map((s) => ({ value: s.id, label: s.displayName }));
   if (enrollment && !options.some((o) => o.value === enrollment.section.id)) options.unshift({ value: enrollment.section.id, label: enrollment.section.displayName });
@@ -320,7 +378,7 @@ export function EnrollmentModal({ enrollment, open, onClose, onDone }) {
 }
 
 /** Transfer a student out (Manager): the active enrollment ends; everything is kept. */
-export function TransferOutModal({ student, open, onClose, onDone }) {
+export function TransferOutModal({ role, student, open, onClose, onDone }) {
   const formId = useId();
   const save = useSave(open);
   const [reason, setReason] = useState('');
@@ -333,7 +391,7 @@ export function TransferOutModal({ student, open, onClose, onDone }) {
   const submit = (event) => {
     event.preventDefault();
     if (reason.trim().length < 3) return setProblem(t('Give a reason (at least 3 characters).'));
-    return save.run(async () => onDone(await transferOut(student.id, reason.trim())), 'student');
+    return save.run(async () => onDone(await transferOut(role, student.id, reason.trim())), 'student');
   };
   return (
     <Modal
@@ -353,5 +411,84 @@ export function TransferOutModal({ student, open, onClose, onDone }) {
         <Textarea label={t('Reason')} required rows={3} value={reason} error={problem} onChange={(event) => setReason(event.target.value)} />
       </form>
     </Modal>
+  );
+}
+
+/** A short form with a reason (at least 3 characters), shared by Undo Transfer Out and Delete Registration. */
+function ReasonModal({ student, open, onClose, title, intro, label, loadingLabel, variant, run }) {
+  const formId = useId();
+  const save = useSave(open);
+  const [reason, setReason] = useState('');
+  const [problem, setProblem] = useState('');
+  useEffect(() => {
+    if (!open) return;
+    setReason('');
+    setProblem('');
+  }, [open]);
+  const submit = (event) => {
+    event.preventDefault();
+    if (reason.trim().length < 3) return setProblem(t('Give a reason (at least 3 characters).'));
+    return save.run(() => run(reason.trim()), 'student');
+  };
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={title}
+      description={student && `${student.fullName} · ${student.studentNumber}`}
+      loading={save.saving}
+      loadingLabel={loadingLabel}
+      error={save.error}
+      footer={<Footer onClose={onClose} saving={save.saving} formId={formId} label={label} variant={variant} />}
+    >
+      <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
+        {intro}
+        <Textarea label={t('Reason')} required rows={3} value={reason} error={problem} onChange={(event) => setReason(event.target.value)} />
+      </form>
+    </Modal>
+  );
+}
+
+/** Undo a transfer out made by mistake (School Owner or Manager). */
+export function UndoTransferOutModal({ role, student, open, onClose, onDone }) {
+  return (
+    <ReasonModal
+      student={student}
+      open={open}
+      onClose={onClose}
+      title={t('Undo Transfer Out')}
+      label={t('Undo Transfer Out')}
+      loadingLabel={t('Saving…')}
+      run={async (reason) => onDone(await undoTransferOut(role, student.id, reason))}
+      intro={
+        <p className="rounded-md border border-info/30 bg-info-soft px-4 py-3 text-small text-info-fg">
+          {t('The student comes back to the same class and section, and the fees the transfer out cancelled are charged again. This is not possible once that academic year is closed.')}
+        </p>
+      }
+    />
+  );
+}
+
+/** Delete a registration made by mistake (School Owner or Manager); refused once anything is recorded for the student. */
+export function DeleteStudentModal({ role, student, open, onClose, onDone }) {
+  return (
+    <ReasonModal
+      student={student}
+      open={open}
+      onClose={onClose}
+      title={t('Delete Registration')}
+      label={t('Delete Registration')}
+      loadingLabel={t('Deleting…')}
+      variant="danger"
+      run={async (reason) => {
+        await deleteStudent(role, student.id, reason);
+        onDone();
+      }}
+      intro={
+        <p className="rounded-md border border-error/30 bg-error-soft px-4 py-3 text-small text-error-fg">
+          {t('Only for a student registered by mistake. The student, their enrollment and fees nobody has paid or changed are removed for good; the audit log keeps who deleted them and why. A student with attendance, examination, promotion or fee records cannot be deleted: transfer them out instead.')}
+        </p>
+      }
+    />
   );
 }

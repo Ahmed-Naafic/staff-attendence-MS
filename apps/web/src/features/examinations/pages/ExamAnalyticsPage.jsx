@@ -45,6 +45,26 @@ function FiguresTable({ caption, rows, first }) {
 }
 
 /** Examinations → Analytics: how an examination went (pass rates, grades, classes, subjects, branches). */
+// More classes than this: the pass rate chart shows a row per class instead of upright bars.
+const MANY = 10;
+
+/** A row per item: its name, a bar and the value (%), in two columns on wide screens. */
+function RowBars({ rows, label, color = 'var(--color-success)' }) {
+  return (
+    <ul aria-label={label} className="grid grid-cols-1 gap-x-8 gap-y-1.5 md:grid-cols-2">
+      {rows.map((r) => (
+        <li key={r.key} className="grid grid-cols-[minmax(0,9rem)_1fr_3rem] items-center gap-3 text-small">
+          <span className="truncate text-fg-secondary" title={r.label}>{r.label}</span>
+          <span className="h-3 overflow-hidden rounded-sm bg-muted" aria-hidden="true">
+            <span className="block h-full rounded-sm" style={{ width: `${Math.max(0, Math.min(100, r.value ?? 0))}%`, backgroundColor: color }} />
+          </span>
+          <span className="text-end font-semibold tabular-nums text-fg">{r.value === null || r.value === undefined ? '—' : `${Math.round(r.value)}%`}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function ExamAnalyticsPage() {
   const role = useExamRole();
   const owner = role === 'OWNER';
@@ -88,7 +108,7 @@ export default function ExamAnalyticsPage() {
                 <li><KpiCard label={tr('Failure rate')} value={percent(a.overall.failureRate)} icon={TrendingDown} tone="error" note={tr('{failed} not passed', { failed: a.overall.failed })} /></li>
               </ul>
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <Card as="section" aria-labelledby="grades-title">
+                <Card as="section" aria-labelledby="grades-title" className="min-w-0">
                   <CardHeader title={<span id="grades-title">{tr('Results by grade')}</span>} />
                   <div className="flex flex-wrap items-center gap-6 px-5 pb-5">
                     <DonutChart segments={a.grades.map((g, i) => ({ key: g.grade, value: g.count, color: GRADE_COLORS[i % GRADE_COLORS.length] }))} centerValue={a.overall.withResult} centerLabel={tr('Students')} />
@@ -104,17 +124,26 @@ export default function ExamAnalyticsPage() {
                     </ul>
                   </div>
                 </Card>
-                <Card as="section" aria-labelledby="classes-chart">
+                {/* Many classes: one row per class across the full width (upright bars would not fit). */}
+                <Card as="section" aria-labelledby="classes-chart" className={a.classes.length > MANY ? 'min-w-0 overflow-hidden lg:col-span-2' : 'min-w-0 overflow-hidden'}>
                   <CardHeader title={<span id="classes-chart">{tr('Pass rate by class')}</span>} />
                   <div className="px-5 pb-5">
-                    <BarChart data={a.classes.map((c) => ({ label: c.section.name, value: c.passRate ?? 0 }))} label={tr('Pass rate by class (%)')} color="var(--color-success)" showValues formatValue={(v) => `${Math.round(v)}%`} />
+                    {a.classes.length > MANY ? (
+                      <RowBars rows={a.classes.map((c) => ({ key: c.section.id, label: owner ? `${c.section.name} · ${c.section.branch.name}` : c.section.name, value: c.passRate }))} label={tr('Pass rate by class (%)')} />
+                    ) : (
+                      <BarChart data={a.classes.map((c) => ({ label: c.section.name, value: c.passRate ?? 0 }))} label={tr('Pass rate by class (%)')} color="var(--color-success)" showValues formatValue={(v) => `${Math.round(v)}%`} />
+                    )}
                   </div>
                 </Card>
               </div>
-              <Card as="section" aria-labelledby="subjects-title" className="overflow-hidden">
+              <Card as="section" aria-labelledby="subjects-title" className="min-w-0 overflow-hidden">
                 <CardHeader title={<span id="subjects-title">{tr('Subjects')}</span>} description={tr('Average and pass rate of each subject’s papers.')} />
                 <div className="px-5 pb-4">
-                  <BarChart data={a.subjects.map((s) => ({ label: s.subject, value: s.average ?? 0 }))} label={tr('Average by subject (%)')} showValues formatValue={(v) => `${Math.round(v)}%`} />
+                  {a.subjects.length > MANY ? (
+                    <RowBars rows={a.subjects.map((s) => ({ key: s.subject, label: s.subject, value: s.average }))} label={tr('Average by subject (%)')} color="var(--color-chart-1)" />
+                  ) : (
+                    <BarChart data={a.subjects.map((s) => ({ label: s.subject, value: s.average ?? 0 }))} label={tr('Average by subject (%)')} showValues formatValue={(v) => `${Math.round(v)}%`} />
+                  )}
                 </div>
                 <FiguresTable caption={tr('Subjects')} first="Subject" rows={a.subjects.map((s) => ({ key: s.subject, label: s.subject, students: s.sat, average: s.average, passRate: s.passRate, highest: null, lowest: null }))} />
               </Card>

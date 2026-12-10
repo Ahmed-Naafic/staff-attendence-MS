@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { loadFresh } from '../stale/staleBuild.js';
 import { createBrowserRouter, Navigate, RouterProvider, useSearchParams } from 'react-router';
 import { AcademicYearsPage } from '../../features/academic-years';
 import { AcademicCalendarPage } from '../../features/academic-calendar';
@@ -109,7 +110,7 @@ const routes = [
         children: [{ path: ':schoolId', element: <></> }],
       },
       // Platform → Schools → school → Branding (docs/branding/).
-      { path: 'schools/:schoolId/branding', lazy: async () => ({ Component: (await import('../../features/school-branding/pages/SchoolBrandingPage.jsx')).default }), handle: { title: t('School branding'), roles: SUPER_ADMIN } },
+      { path: 'schools/:schoolId/branding', lazy: async () => ({ Component: (await loadFresh(() => import('../../features/school-branding/pages/SchoolBrandingPage.jsx'))).default }), handle: { title: t('School branding'), roles: SUPER_ADMIN } },
       {
         path: 'school-owners',
         element: <SchoolOwnersPage />,
@@ -146,7 +147,7 @@ const routes = [
 
       // MANAGER — branch scope
       { path: 'my-branch', element: <MyBranchPage />, handle: { title: t('My Branch'), roles: MANAGER } },
-      { path: 'schedule', element: <SchedulePage />, handle: { title: t('Schedule'), roles: MANAGER } },
+      { path: 'schedule', element: <SchedulePage />, handle: { title: t('Staff Schedule'), roles: OWNER_OR_MANAGER } },
       {
         path: 'staff',
         element: <StaffRoute />,
@@ -197,7 +198,8 @@ const routes = [
       // OWNER and MANAGER — phones of the mobile app (the API decides the scope)
       { path: 'staff-devices', element: <StaffDevicesPage />, handle: { title: t('Staff Devices'), roles: OWNER_OR_MANAGER } },
       // OWNER and MANAGER — notification centre (each sees only their own notifications, decided by the API)
-      { path: 'notifications', element: <NotificationsPage />, handle: { title: t('Notifications'), roles: FEE_ROLES } },
+      // Super Admins see their platform alerts here too.
+      { path: 'notifications', element: <NotificationsPage />, handle: { title: t('Notifications'), roles: [...FEE_ROLES, 'SUPER_ADMIN'] } },
 
       // Fee Management (OWNER, MANAGER, ACCOUNTANT)
       { path: 'fees', element: <FeeOverviewPage />, handle: { title: t('Fee Management'), roles: FEE_ROLES } },
@@ -224,14 +226,14 @@ if (import.meta.env.DEV) {
     path: '/design-system',
     // Shown while the lazily loaded preview downloads on first visit.
     HydrateFallback: () => null,
-    lazy: async () => ({ Component: (await import('../dev/DesignSystemLayout.jsx')).default }),
+    lazy: async () => ({ Component: (await loadFresh(() => import('../dev/DesignSystemLayout.jsx'))).default }),
     children: [
-      { index: true, lazy: async () => ({ Component: (await import('../dev/FoundationsPreview.jsx')).default }) },
+      { index: true, lazy: async () => ({ Component: (await loadFresh(() => import('../dev/FoundationsPreview.jsx'))).default }) },
       {
         path: 'components',
-        lazy: async () => ({ Component: (await import('../dev/ComponentsPreview.jsx')).default }),
+        lazy: async () => ({ Component: (await loadFresh(() => import('../dev/ComponentsPreview.jsx'))).default }),
       },
-      { path: 'layout', lazy: async () => ({ Component: (await import('../dev/LayoutPreview.jsx')).default }) },
+      { path: 'layout', lazy: async () => ({ Component: (await loadFresh(() => import('../dev/LayoutPreview.jsx'))).default }) },
     ],
   });
 }

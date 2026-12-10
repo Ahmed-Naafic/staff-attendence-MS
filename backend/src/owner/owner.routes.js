@@ -27,9 +27,11 @@ import {
   setBranchWeekdaysAllowed,
   updateEntry,
 } from '../features/academic-calendar/calendar.service.js';
-import { readTransfer } from '../features/staff/staffInput.js';
-import { STAFF_STATUSES } from '../features/staff/staff.service.js';
+import { readStaffCreation, readTransfer } from '../features/staff/staffInput.js';
+import { createStaff, STAFF_STATUSES } from '../features/staff/staff.service.js';
 import { branchShiftsOn, cancelTransfer, getSchoolStaff, listSchoolStaff, scheduleTransfer } from '../features/staff/transfers.service.js';
+import { readScheduleChange } from '../features/schedules/scheduleInput.js';
+import { cancelScheduledSchedule, getSchedule, listVersions, saveSchedule, schoolBranch } from '../features/schedules/schedules.service.js';
 import { readBranchCreation, readBranchSuspension, readBranchUpdate, readLocationChange } from '../features/branches/branchInput.js';
 import {
   BRANCH_STATUSES,
@@ -89,10 +91,12 @@ import {
   updateClass,
   updateSection,
 } from '../features/classes/classes.service.js';
-import { readBranchTransfer, readStudentListQuery, readStudentRegistration, readStudentUpdate } from '../features/students/studentInput.js';
-import { getStudent, listStudents, registerStudent, transferStudentBranch, updateStudent } from '../features/students/students.service.js';
-import { syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
-import { getPromotion, listPromotions } from '../features/students/promotions.service.js';
+import { readBranchTransfer, readBulkRegistration, readEnrollment, readEnrollmentUpdate, readPromotionChanges, readPromotionConfirm, readPromotionStart, readStudentListQuery, readStudentRegistration, readStudentUpdate, readTransferOut, readKeepDuplicate } from '../features/students/studentInput.js';
+import { previewBulkRegistration, registerStudentsInBulk } from '../features/students/studentBulk.service.js';
+import { duplicatesQuery, listPossibleDuplicates } from '../features/students/studentDuplicates.js';
+import { deleteStudent, enrollStudent, keepDuplicate, getStudent, listStudents, registerStudent, transferOutStudent, transferStudentBranch, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
+import { afterBulkEnrollment, afterEnrollment, afterTransferOutUndone, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
+import { confirmPromotion, getPromotion, listPromotions, processPromotion, refreshPromotion, retryPromotion, startPromotion, updatePromotionItems } from '../features/students/promotions.service.js';
 import { readAcademicYearCreation, readAcademicYearStart, readAcademicYearUpdate } from '../features/academic-years/academicYearInput.js';
 import {
   applyAcademicYearFilter,
@@ -356,11 +360,15 @@ ownerRouter.post('/sections/:id/reactivate', async (req, res) => {
   res.json({ section: await reactivateSection(classScope(req), req.params.id, req.user, req) });
 });
 
-// ---- Students of every branch of the school (profiles; enrollment and promotion are the Managers') ----
+// ---- Students of every branch of the school (profiles, enrollments, transfers out and their undoing, deleting a registration made by mistake, promotions) ----
 const studentScope = (req) => ({ school: req.school, branch: null });
 
 ownerRouter.get('/students', async (req, res) => {
   res.json(await listStudents(studentScope(req), readStudentListQuery(req.query, { role: 'OWNER' })));
+});
+// Possible duplicates: the same full name actively enrolled in the same class (the school or a branch, a year).
+ownerRouter.get('/students/duplicates', async (req, res) => {
+  res.json(await listPossibleDuplicates(studentScope(req), duplicatesQuery(req.query, true)));
 });
 ownerRouter.get('/students/:id', async (req, res) => {
   res.json({ student: await getStudent(studentScope(req), req.params.id) });
@@ -373,18 +381,84 @@ ownerRouter.patch('/students/:id', async (req, res) => {
   const today = new Date().toISOString().slice(0, 10);
   res.json({ student: await updateStudent(studentScope(req), req.params.id, readStudentUpdate(jsonBody(req), { today }), req.user, req) });
 });
+// Bulk registration: preview every row (nothing is saved), then register them all (and enroll them in a section).
+ownerRouter.post('/students/bulk/preview', async (req, res) => {
+  const today = new Date().toISOString().slice(0, 10);
+  res.json(await previewBulkRegistration(studentScope(req), readBulkRegistration(jsonBody(req), { role: 'OWNER' }), { today }));
+});
+ownerRouter.post('/students/bulk', async (req, res) => {
+  const today = new Date().toISOString().slice(0, 10);
+  const result = await registerStudentsInBulk(studentScope(req), readBulkRegistration(jsonBody(req), { role: 'OWNER' }), req.user, req, { today });
+  if (result.section) await afterBulkEnrollment(req.school.id, result.students.map((s) => s.id));
+  res.status(201).json(result);
+});
 // Move an enrolled student to another branch (their financial account goes with them; examination fees follow).
 ownerRouter.post('/students/:id/transfer-branch', async (req, res) => {
   const student = await transferStudentBranch(studentScope(req), req.params.id, readBranchTransfer(jsonBody(req)), req.user, req);
   await syncStudentExamFees(req.school.id, student.id).catch(() => {});
   res.json({ student: { id: student.id, branch: student.branch } });
 });
-// Promotions of every branch (read only).
+// Enroll a student in a section of their own branch (re-admission after a transfer out too).
+ownerRouter.post('/students/:id/enrollments', async (req, res) => {
+  const enrollment = await enrollStudent(studentScope(req), req.params.id, readEnrollment(jsonBody(req)), req.user, req);
+  // Fee Management: monthly fees from the enrollment month, examination fees (never fails the enrollment).
+  await afterEnrollment(req.school.id, req.params.id);
+  res.status(201).json({ enrollment });
+});
+// Change an active enrollment of any branch: its section (same year and branch) or its year-end result.
+ownerRouter.patch('/enrollments/:id', async (req, res) => {
+  const enrollment = await updateEnrollment(studentScope(req), req.params.id, readEnrollmentUpdate(jsonBody(req)), req.user, req);
+  // A new section may change which examinations the student sits (and so their examination fees).
+  await syncStudentExamFees(req.school.id, enrollment.studentId).catch(() => {});
+  res.json({ enrollment });
+});
+// Transfer out: the student leaves the school (their active enrollment ends; everything is kept).
+ownerRouter.post('/students/:id/transfer-out', async (req, res) => {
+  const student = await transferOutStudent(studentScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req);
+  // Fee Management: no fees after an official withdrawal; the withdrawal month by the school's policy.
+  await afterWithdrawal(req.school.id, req.params.id);
+  res.json({ student });
+});
+// Undo a transfer out made by mistake: the enrollment it ended is active again, and the fees it cancelled come back.
+ownerRouter.post('/students/:id/undo-transfer-out', async (req, res) => {
+  const { student, since } = await undoTransferOut(studentScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req);
+  await afterTransferOutUndone(req.school.id, student.id, since);
+  res.json({ student });
+});
+// Delete a registration made by mistake (only while nothing is recorded for the student; else 409 STUDENT_HAS_RECORDS).
+// Possible duplicates → keep this registration and remove the others named (with what only they have; never money).
+ownerRouter.post('/students/:id/keep-duplicate', async (req, res) => {
+  res.json(await keepDuplicate(studentScope(req), req.params.id, readKeepDuplicate(jsonBody(req)), req.user, req));
+});
+ownerRouter.post('/students/:id/delete', async (req, res) => {
+  res.json(await deleteStudent(studentScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req));
+});
+// Promotions of every branch: started for a branch the Owner chooses, then the same steps as a Manager's.
 ownerRouter.get('/promotions', async (req, res) => {
   res.json(await listPromotions(studentScope(req)));
 });
+ownerRouter.post('/promotions', async (req, res) => {
+  res.json(await startPromotion(studentScope(req), readPromotionStart(jsonBody(req), { role: 'OWNER' }), req.user, req));
+});
 ownerRouter.get('/promotions/:id', async (req, res) => {
   res.json(await getPromotion(studentScope(req), req.params.id));
+});
+ownerRouter.post('/promotions/:id/refresh', async (req, res) => {
+  res.json(await refreshPromotion(studentScope(req), req.params.id));
+});
+ownerRouter.patch('/promotions/:id/items', async (req, res) => {
+  res.json(await updatePromotionItems(studentScope(req), req.params.id, readPromotionChanges(jsonBody(req))));
+});
+ownerRouter.post('/promotions/:id/confirm', async (req, res) => {
+  readPromotionConfirm(jsonBody(req));
+  res.json(await confirmPromotion(studentScope(req), req.params.id, req.user, req));
+});
+// Processes for a limited time per call and reports progress; the web app calls again until nothing is waiting.
+ownerRouter.post('/promotions/:id/process', async (req, res) => {
+  res.json(await processPromotion(studentScope(req), req.params.id, req.user, req));
+});
+ownerRouter.post('/promotions/:id/retry', async (req, res) => {
+  res.json(await retryPromotion(studentScope(req), req.params.id));
 });
 
 // ---- Staff transfers between the school's branches (T1: School Owner only) ----
@@ -392,6 +466,14 @@ ownerRouter.get('/promotions/:id', async (req, res) => {
 ownerRouter.get('/staff', async (req, res) => {
   const { q, status, page, pageSize } = readListQuery(req.query, { statuses: STAFF_STATUSES, defaultPageSize: 10 });
   res.json(await listSchoolStaff(req.school, { q, status, page, pageSize, branch: optionalId(req.query, 'branch') }));
+});
+// Add a staff member to one of the school's branches (as the branch's Manager does): { branchId, name,
+// phone, jobTitle, email?, password }. The Staff ID is the branch's next number.
+ownerRouter.post('/staff', async (req, res) => {
+  const { branchId, ...details } = jsonBody(req);
+  if (!branchId) throw badRequest('Choose a branch.', { branchId: 'Choose a branch.' });
+  const branch = await schoolBranch(req.school, branchId);
+  res.status(201).json({ staff: await createStaff(branch, readStaffCreation(details), req.user, req) });
 });
 ownerRouter.get('/staff/:id', async (req, res) => {
   res.json({ staff: await getSchoolStaff(req.school, req.params.id) });
@@ -401,6 +483,21 @@ ownerRouter.post('/staff/:id/transfer', async (req, res) => {
 });
 ownerRouter.delete('/staff/:id/transfer/scheduled', async (req, res) => {
   res.json({ staff: await cancelTransfer(req.school, req.params.id, req.user, req) });
+});
+// ---- A branch's staff schedule: the same page and rules as the Manager's (docs/business-rules.md →
+// Branch schedules and shifts), for any branch of the school. Read only while it is suspended.
+ownerRouter.get('/branches/:id/schedule', async (req, res) => {
+  res.json(await getSchedule(await schoolBranch(req.school, req.params.id)));
+});
+ownerRouter.get('/branches/:id/schedule/versions', async (req, res) => {
+  res.json(await listVersions(await schoolBranch(req.school, req.params.id)));
+});
+ownerRouter.post('/branches/:id/schedule', async (req, res) => {
+  const branch = await schoolBranch(req.school, req.params.id);
+  res.json(await saveSchedule(branch, readScheduleChange(jsonBody(req)), req.user, req));
+});
+ownerRouter.delete('/branches/:id/schedule/scheduled', async (req, res) => {
+  res.json(await cancelScheduledSchedule(await schoolBranch(req.school, req.params.id), req.user, req));
 });
 // The shifts of a branch's schedule in effect on a date (to choose the destination shifts of a transfer).
 ownerRouter.get('/branches/:id/shifts', async (req, res) => {

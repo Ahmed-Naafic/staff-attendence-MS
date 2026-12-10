@@ -2,8 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Installable web app (docs/pwa.md): the manifest is generated for the address it is requested on
+         (a school's own address), else for the signed-in account's school (the session cookie is sent:
+         use-credentials), else EduTrack. BrandingProvider updates it and the icons for the shown school. -->
+    <link rel="manifest" href="/api/pwa/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="icon" href="/icons/favicon-48.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#001d31" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="EduTrack" />
     <title>EduTrack</title>
     <script>
       // Apply the saved (or system) theme before first paint to avoid a flash.

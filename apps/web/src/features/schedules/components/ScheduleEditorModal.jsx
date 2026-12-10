@@ -32,7 +32,7 @@ import { t as tr } from '../../../i18n/index.js';
  * too (any time after now, today or later); otherwise the change starts at 00:00 of its date.
  * `page` is the schedule page data from the API. `onSaved(page)` runs after success.
  */
-export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
+export function ScheduleEditorModal({ page, branchId = null, open, onClose, onSaved }) {
   const formId = useId();
   const [effectiveFrom, setEffectiveFrom] = useState('');
   const [effectiveTime, setEffectiveTime] = useState('');
@@ -94,7 +94,7 @@ export function ScheduleEditorModal({ page, open, onClose, onSaved }) {
     }
     setSaving(true);
     try {
-      const updated = await saveSchedule({ effectiveFrom, ...(page.timedChanges && { effectiveTime }), checkOutEnabled, shifts: toRequestShifts(rows) });
+      const updated = await saveSchedule({ effectiveFrom, ...(page.timedChanges && { effectiveTime }), checkOutEnabled, shifts: toRequestShifts(rows) }, branchId);
       setSaving(false);
       onSaved(updated);
     } catch (error) {

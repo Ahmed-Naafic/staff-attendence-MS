@@ -10,7 +10,7 @@ import { mountExaminationRoutes } from '../features/examinations/examinations.ro
 import { mountFeeRoutes } from '../features/fees/fees.routes.js';
 import { mountDeviceAdminRoutes } from '../features/devices/devices.routes.js';
 import { readDashboardQuery, schoolDashboard } from '../features/dashboard/schoolDashboard.service.js';
-import { afterEnrollment, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
+import { afterBulkEnrollment, afterEnrollment, afterTransferOutUndone, afterWithdrawal, syncStudentExamFees } from '../features/fees/feeGeneration.service.js';
 import { mountTimetableBuilderRoutes } from '../features/timetable-builder/builder.routes.js';
 import { mountStudentAttendanceRoutes } from '../features/student-attendance/studentAttendance.routes.js';
 import { assignTeaching, cancelAssignment, eligibleTeachers, listTeachingAssignments, sectionTeaching, setAssignmentEnd } from '../features/teaching/teaching.service.js';
@@ -34,6 +34,7 @@ import { readExportQuery, readOptionsQuery, readRecordsQuery, readSummaryQuery }
 import { operatingState } from '../features/branches/branches.service.js';
 import { applyAcademicYearFilter, listAcademicYears } from '../features/academic-years/academicYears.service.js';
 import {
+  readBulkRegistration,
   readEnrollment,
   readEnrollmentUpdate,
   readPromotionChanges,
@@ -43,8 +44,11 @@ import {
   readStudentRegistration,
   readStudentUpdate,
   readTransferOut,
+  readKeepDuplicate,
 } from '../features/students/studentInput.js';
-import { enrollStudent, getStudent, listStudents, registerStudent, transferOutStudent, updateEnrollment, updateStudent } from '../features/students/students.service.js';
+import { previewBulkRegistration, registerStudentsInBulk } from '../features/students/studentBulk.service.js';
+import { duplicatesQuery, listPossibleDuplicates } from '../features/students/studentDuplicates.js';
+import { deleteStudent, enrollStudent, keepDuplicate, getStudent, listStudents, registerStudent, transferOutStudent, undoTransferOut, updateEnrollment, updateStudent } from '../features/students/students.service.js';
 import {
   confirmPromotion,
   getPromotion,
@@ -55,8 +59,9 @@ import {
   startPromotion,
   updatePromotionItems,
 } from '../features/students/promotions.service.js';
-import { readClassListQuery, readSectionCreation, readSectionListQuery, readSectionUpdate } from '../features/classes/classInput.js';
+import { readClassCreation, readClassListQuery, readSectionCreation, readSectionListQuery, readSectionUpdate } from '../features/classes/classInput.js';
 import {
+  createClass,
   createSection,
   deactivateSection,
   getClass,
@@ -199,7 +204,8 @@ managerRouter.get('/dashboard', async (req, res) => {
 // marks and excuses of the Manager's branch.
 mountStudentAttendanceRoutes(managerRouter, teachingScope, 'MANAGER');
 
-// ---- Classes (read only; the School Owner manages them) and the sections of the Manager's branch ----
+// ---- Classes (a Manager adds a class for the whole school; the School Owner edits and deactivates them)
+// and the sections of the Manager's branch ----
 const classScope = (req) => {
   const { school, ...branch } = req.branch;
   return { school, branch };
@@ -207,6 +213,9 @@ const classScope = (req) => {
 
 managerRouter.get('/classes', async (req, res) => {
   res.json(await listClasses(classScope(req), readClassListQuery(req.query, { role: 'MANAGER' })));
+});
+managerRouter.post('/classes', async (req, res) => {
+  res.status(201).json({ class: await createClass(classScope(req), readClassCreation(jsonBody(req)), req.user, req) });
 });
 managerRouter.get('/classes/:id', async (req, res) => {
   res.json(await getClass(classScope(req), req.params.id, readClassListQuery(req.query, { role: 'MANAGER' })));
@@ -236,6 +245,10 @@ const todayDay = () => new Date().toISOString().slice(0, 10);
 managerRouter.get('/students', async (req, res) => {
   res.json(await listStudents(classScope(req), readStudentListQuery(req.query, { role: 'MANAGER' })));
 });
+// Possible duplicates: the same full name actively enrolled in the same class (the branch, a year).
+managerRouter.get('/students/duplicates', async (req, res) => {
+  res.json(await listPossibleDuplicates(classScope(req), duplicatesQuery(req.query, false)));
+});
 managerRouter.get('/students/:id', async (req, res) => {
   res.json({ student: await getStudent(classScope(req), req.params.id) });
 });
@@ -244,6 +257,17 @@ managerRouter.post('/students', async (req, res) => {
 });
 managerRouter.patch('/students/:id', async (req, res) => {
   res.json({ student: await updateStudent(classScope(req), req.params.id, readStudentUpdate(jsonBody(req), { today: todayDay() }), req.user, req) });
+});
+// Bulk registration: preview every row (nothing is saved), then register them all (and enroll them in a section).
+managerRouter.post('/students/bulk/preview', async (req, res) => {
+  const today = new Date().toISOString().slice(0, 10);
+  res.json(await previewBulkRegistration(classScope(req), readBulkRegistration(jsonBody(req), { role: 'MANAGER' }), { today }));
+});
+managerRouter.post('/students/bulk', async (req, res) => {
+  const today = new Date().toISOString().slice(0, 10);
+  const result = await registerStudentsInBulk(classScope(req), readBulkRegistration(jsonBody(req), { role: 'MANAGER' }), req.user, req, { today });
+  if (result.section) await afterBulkEnrollment(req.branch.school.id, result.students.map((s) => s.id));
+  res.status(201).json(result);
 });
 managerRouter.post('/students/:id/enrollments', async (req, res) => {
   const enrollment = await enrollStudent(classScope(req), req.params.id, readEnrollment(jsonBody(req)), req.user, req);
@@ -257,10 +281,24 @@ managerRouter.post('/students/:id/transfer-out', async (req, res) => {
   await afterWithdrawal(req.branch.school.id, req.params.id);
   res.json({ student });
 });
+// Undo a transfer out made by mistake: the enrollment it ended is active again, and the fees it cancelled come back.
+managerRouter.post('/students/:id/undo-transfer-out', async (req, res) => {
+  const { student, since } = await undoTransferOut(classScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req);
+  await afterTransferOutUndone(req.branch.school.id, student.id, since);
+  res.json({ student });
+});
+// Delete a registration made by mistake (only while nothing is recorded for the student; else 409 STUDENT_HAS_RECORDS).
+// Possible duplicates → keep this registration and remove the others named (with what only they have; never money).
+managerRouter.post('/students/:id/keep-duplicate', async (req, res) => {
+  res.json(await keepDuplicate(classScope(req), req.params.id, readKeepDuplicate(jsonBody(req)), req.user, req));
+});
+managerRouter.post('/students/:id/delete', async (req, res) => {
+  res.json(await deleteStudent(classScope(req), req.params.id, readTransferOut(jsonBody(req)), req.user, req));
+});
 managerRouter.patch('/enrollments/:id', async (req, res) => {
   const enrollment = await updateEnrollment(classScope(req), req.params.id, readEnrollmentUpdate(jsonBody(req)), req.user, req);
   // A new section may change which examinations the student sits (and so their examination fees).
-  await syncStudentExamFees(req.branch.school.id, enrollment.studentId ?? null).catch(() => {});
+  await syncStudentExamFees(req.branch.school.id, enrollment.studentId).catch(() => {});
   res.json({ enrollment });
 });
 

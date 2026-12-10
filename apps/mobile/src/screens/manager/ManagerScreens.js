@@ -5,7 +5,9 @@
  *
  * - Home: the branch dashboard (GET /dashboard), kept on the phone for offline viewing and marked
  *   with its freshness (fee figures as not live).
- * - Students: the branch's students (GET /students, /students/:id).
+ * - Students: the branch's students (GET /students, /students/:id), possible duplicates (GET
+ *   /students/duplicates: the same name twice in a class) and deleting a registration made by mistake
+ *   (POST /students/:id/delete, with a reason; refused once anything is recorded for the student).
  * - Attendance: staff attendance of a day (GET /attendance/records, review only: staff attendance
  *   corrections do not exist on the server) and student attendance (GET /student-attendance/day,
  *   sessions and corrections with PUT /student-attendance/sessions/:id/marks; an excuse needs a reason).
@@ -18,8 +20,9 @@ import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput,
 import { userMessage } from '../../api/errors';
 import { useSession } from '../../auth/SessionProvider';
 import { Freshness, QuickActions, SectionTitle, SkeletonGrid, StatGrid } from '../../components/dashboard';
-import { AppText, Badge, Button, Card, EmptyState, LoadingView, Notice, Screen, ScreenHeader } from '../../components/ui';
+import { AppText, Badge, Button, Card, EmptyState, LoadingView, Notice, Screen, ScreenHeader, TextField } from '../../components/ui';
 import { formatMoney } from '../../fees/feeFormat';
+import { fullNameProblem, splitFullName } from '../../lib/fullName';
 import { useCachedResource } from '../../lib/useCachedResource';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space } from '../../theme/tokens';
@@ -109,6 +112,8 @@ export function ManagerStudentsScreen({ navigation }) {
   const { colors } = useTheme();
   const [q, setQ] = useState('');
   const state = useManagerData(`/students?pageSize=50${q ? `&q=${encodeURIComponent(q)}` : ''}`);
+  const duplicates = useManagerData('/students/duplicates');
+  const groups = duplicates.data?.groups?.length ?? 0;
   return (
     <FlatList
       testID="manager-students"
@@ -118,7 +123,21 @@ export function ManagerStudentsScreen({ navigation }) {
       refreshControl={<RefreshControl refreshing={false} onRefresh={state.load} />}
       ListHeaderComponent={
         <View style={{ gap: space(3), marginBottom: space(2) }}>
+          <Button testID="register-student" title={tr('Register Student')} variant="secondary" icon="person-add-outline" onPress={() => navigation.navigate('ManagerRegisterStudent')} />
           <SearchBox testID="manager-students-search" value={q} onChangeText={setQ} placeholder={tr('Search by name or student number')} />
+          {groups > 0 ? (
+            <Pressable testID="manager-duplicates-link" accessibilityRole="button" onPress={() => navigation.navigate('ManagerDuplicates')}>
+              <Card style={[styles.row, { borderColor: colors.warning, borderWidth: 1 }]}>
+                <View style={{ flex: 1 }}>
+                  <AppText variant="cardTitle">{tr('Possible duplicates')}</AppText>
+                  <AppText variant="small" color={colors.fgSecondary}>
+                    {tr('Students with the same name in the same class. Check them and delete any registered twice.')}
+                  </AppText>
+                </View>
+                <Badge label={String(groups)} tone="warning" />
+              </Card>
+            </Pressable>
+          ) : null}
           <ServerError state={state} />
         </View>
       }
@@ -135,10 +154,189 @@ export function ManagerStudentsScreen({ navigation }) {
   );
 }
 
+const recordsText = (r) =>
+  r
+    ? [r.attendance ? tr('{count} attendance records', { count: r.attendance }) : null, r.examinations ? tr('{count} examination records', { count: r.examinations }) : null, r.unpaidFees ? tr('{count} unpaid fees', { count: r.unpaidFees }) : null, r.payments ? tr('{count} payments', { count: r.payments }) : null]
+        .filter(Boolean)
+        .join(' · ') || tr('Nothing recorded')
+    : '';
+const isProtected = (r) => Boolean(r?.payments || r?.promotion);
+/** A parent phone compared as the server does: its last nine digits (7–8 digits in full; fewer: none). */
+const parentKey = (phone) => {
+  const digits = String(phone ?? '').replace(/\D/g, '');
+  if (digits.length < 7) return null;
+  return digits.length > 9 ? digits.slice(-9) : digits;
+};
+/** The same child: every copy has the kept registration's parent phone (name and class already match). */
+const sameChild = (keep, others) => Boolean(parentKey(keep?.guardianPhone)) && others.every((st) => parentKey(st.guardianPhone) === parentKey(keep.guardianPhone));
+
+/**
+ * Possible duplicates: the same full name actively enrolled in the same class (the branch, current year).
+ * Keep this one → a warning with what each other copy takes with it, a reason, then they are removed
+ * (POST /students/:id/keep-duplicate). The same child (same parent phone too) is merged instead: its
+ * payments, fees, attendance and examination records move to the kept one. A promotion never.
+ */
+export function ManagerDuplicatesScreen({ navigation }) {
+  const { colors } = useTheme();
+  const { api } = useSession();
+  const state = useManagerData('/students/duplicates');
+  const groups = state.data?.groups ?? [];
+  const [choice, setChoice] = useState(null);
+  const [reason, setReason] = useState('');
+  const [problem, setProblem] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(null);
+  const others = choice ? choice.group.students.filter((st) => st.id !== choice.keep.id) : [];
+  // The same child (same parent phone too) is merged: payments and fees move to the kept registration.
+  const merge = choice ? sameChild(choice.keep, others) : false;
+  const blocked = others.filter((st) => st.records?.promotion || (!merge && isProtected(st.records)));
+
+  async function confirmKeep() {
+    if (reason.trim().length < 3) return setProblem(tr('Give a reason (at least 3 characters).'));
+    setBusy(true);
+    setProblem(null);
+    try {
+      const { data } = await api.request(`${M}/students/${encodeURIComponent(choice.keep.id)}/keep-duplicate`, { method: 'POST', body: { remove: others.map((st) => st.id), reason: reason.trim(), confirm: 'REMOVE', merge } });
+      setDone(
+        data.merged
+          ? tr('Merged {removed} into {kept}.', { kept: data.kept.studentNumber, removed: data.removed.join(', ') })
+          : tr('Kept {kept}; removed {removed}.', { kept: data.kept.studentNumber, removed: data.removed.join(', ') }),
+      );
+      setChoice(null);
+      state.load();
+    } catch (error) {
+      setProblem(userMessage(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (choice) {
+    return (
+      <Screen>
+        <ScreenHeader title={tr('Keep {studentNumber}', { studentNumber: choice.keep.studentNumber })} subtitle={`${choice.group.name} · ${choice.group.class.name}`} onBack={() => setChoice(null)} />
+        <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }}>
+          {blocked.length ? (
+            <Notice
+              tone="error"
+              title={tr('This cannot be removed')}
+              message={
+                merge
+                  ? tr('{ids} was promoted, and a promotion is never merged. Keep that registration instead.', { ids: blocked.map((st) => st.studentNumber).join(', ') })
+                  : tr('{ids} has payments, invoices or a promotion, which are never deleted. Keep that registration instead, or reverse its payments first. Only the same child (the same parent phone) can be merged with its payments.', { ids: blocked.map((st) => st.studentNumber).join(', ') })
+              }
+            />
+          ) : merge ? (
+            <Notice tone="warning" title={tr('Merge: this cannot be undone')} message={tr('Same name, class and parent phone: the same child. Their payments, invoices, fees, attendance and examination records move to {studentNumber}; a month charged to both is kept once (the paid one). Then the copies are deleted.', { studentNumber: choice.keep.studentNumber })} />
+          ) : (
+            <Notice tone="warning" title={tr('This cannot be undone')} message={tr('Only if they are the same child registered twice. The registrations below are deleted with their attendance, examination records and unpaid fees. Two real students can share a name: check the date of birth and guardian first.')} />
+          )}
+          <Card style={{ gap: space(1), borderColor: colors.success, borderWidth: 1 }}>
+            <AppText variant="label">{`${tr('Kept')}: ${choice.keep.studentNumber} · ${choice.keep.section}`}</AppText>
+            <AppText variant="small" color={colors.fgSecondary}>{recordsText(choice.keep.records)}</AppText>
+          </Card>
+          {others.map((st) => (
+            <Card key={st.id} style={{ gap: space(1), borderColor: colors.error, borderWidth: 1 }}>
+              <AppText variant="label">{`${merge ? tr('Merged') : tr('Removed')}: ${st.studentNumber} · ${st.section}`}</AppText>
+              <AppText variant="small" color={colors.fgSecondary}>{[tr('Born {date}', { date: st.dateOfBirth }), recordsText(st.records)].join(' · ')}</AppText>
+            </Card>
+          ))}
+          {!blocked.length ? <TextField testID="keep-reason" label={tr('Reason')} value={reason} onChangeText={setReason} placeholder={tr('Registered twice by mistake')} /> : null}
+          {problem ? <Notice message={problem} /> : null}
+          {!blocked.length ? <Button testID="confirm-keep" title={merge ? tr('Merge {count} into {studentNumber}', { count: others.length, studentNumber: choice.keep.studentNumber }) : tr('Remove {count} and keep {studentNumber}', { count: others.length, studentNumber: choice.keep.studentNumber })} onPress={confirmKeep} loading={busy} /> : null}
+          <Button title={tr('Go back')} variant="ghost" disabled={busy} onPress={() => setChoice(null)} />
+        </ScrollView>
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen>
+      <ScreenHeader title={tr('Possible duplicates')} subtitle={state.data?.academicYear?.name} onBack={() => navigation.goBack()} />
+      <FlatList
+        testID="manager-duplicates"
+        data={groups}
+        keyExtractor={(g) => `${g.class.id}|${g.name}`}
+        contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3), flexGrow: 1 }}
+        refreshControl={<RefreshControl refreshing={false} onRefresh={state.load} />}
+        ListHeaderComponent={
+          <View style={{ gap: space(3), marginBottom: space(1) }}>
+            <ServerError state={state} />
+            {done ? <Notice tone="success" message={done} /> : null}
+            {groups.length ? (
+              <Notice
+                tone="info"
+                message={tr('If a child was registered twice, choose Keep this one on the registration to keep (usually the one with attendance, marks or payments); the others are removed. Two real students can share a name.')}
+              />
+            ) : null}
+          </View>
+        }
+        ListEmptyComponent={state.loading ? <LoadingView /> : <EmptyState icon="checkmark-circle-outline" title={tr('No possible duplicates')} message={tr('No two students with the same name are in the same class.')} />}
+        renderItem={({ item: group }) => (
+          <Card style={{ gap: space(2) }}>
+            <View style={styles.row}>
+              <AppText variant="cardTitle" style={{ flex: 1 }}>
+                {group.name}
+              </AppText>
+              <Badge label={tr('{count} in {className}', { count: group.students.length, className: group.class.name })} tone="warning" />
+            </View>
+            {group.students.map((st) => (
+              <Pressable key={st.id} testID={`duplicate-${st.studentNumber}`} accessibilityRole="button" onPress={() => navigation.navigate('ManagerStudent', { studentId: st.id })} style={[styles.duplicate, { borderColor: colors.border }]}>
+                <View style={{ flex: 1 }}>
+                  <AppText variant="label">{`${st.studentNumber} · ${st.section}`}</AppText>
+                  <AppText variant="small" color={colors.fgSecondary}>
+                    {[tr('Born {date}', { date: st.dateOfBirth }), tr('Guardian {phone}', { phone: st.guardianPhone ?? '—' }), tr('Registered {date}', { date: st.registeredAt.slice(0, 10) })].join(' · ')}
+                  </AppText>
+                  <AppText variant="small" color={colors.fgSecondary}>
+                    {recordsText(st.records)}
+                  </AppText>
+                </View>
+                <Pressable
+                  testID={`keep-${st.studentNumber}`}
+                  accessibilityRole="button"
+                  hitSlop={8}
+                  onPress={() => {
+                    setChoice({ group, keep: st });
+                    setReason('');
+                    setProblem(null);
+                    setDone(null);
+                  }}
+                >
+                  <AppText variant="label" color={colors.interactive}>
+                    {tr('Keep this one')}
+                  </AppText>
+                </Pressable>
+              </Pressable>
+            ))}
+          </Card>
+        )}
+      />
+    </Screen>
+  );
+}
+
 export function ManagerStudentScreen({ navigation, route }) {
   const { colors } = useTheme();
+  const { api } = useSession();
   const state = useManagerData(`/students/${encodeURIComponent(route.params.studentId)}`);
   const s = state.data?.student ?? state.data;
+  // Delete a registration made by mistake (e.g. a child registered twice): a reason, then confirm.
+  const [deleting, setDeleting] = useState(false);
+  const [reason, setReason] = useState('');
+  const [deleteError, setDeleteError] = useState(null);
+  const [busy, setBusy] = useState(false);
+  async function confirmDelete() {
+    if (reason.trim().length < 3) return setDeleteError(tr('Give a reason (at least 3 characters).'));
+    setBusy(true);
+    setDeleteError(null);
+    try {
+      await api.request(`${M}/students/${encodeURIComponent(s.id)}/delete`, { method: 'POST', body: { reason: reason.trim() } });
+      navigation.goBack();
+    } catch (error) {
+      setBusy(false);
+      setDeleteError(userMessage(error));
+    }
+  }
   return (
     <Screen>
       <ScreenHeader title={s?.fullName ?? tr('Student')} subtitle={s?.studentNumber} onBack={() => navigation.goBack()} />
@@ -167,6 +365,128 @@ export function ManagerStudentScreen({ navigation, route }) {
           </Card>
         ) : null}
         {s ? <Button title={tr('Fee account')} variant="secondary" icon="cash-outline" onPress={() => navigation.navigate('FeeStudent', { studentId: s.id, name: s.fullName })} /> : null}
+        {s && !deleting ? <Button testID="delete-registration" title={tr('Delete Registration')} variant="danger" icon="trash-outline" onPress={() => setDeleting(true)} /> : null}
+        {s && deleting ? (
+          <Card style={{ gap: space(3) }}>
+            <AppText variant="cardTitle">{tr('Delete Registration')}</AppText>
+            <AppText variant="small" color={colors.fgSecondary}>
+              {tr('Only for a registration made by mistake, such as a child registered twice. It cannot be undone. A student with attendance, marks or payments cannot be deleted: transfer them out instead.')}
+            </AppText>
+            <TextField testID="delete-reason" label={tr('Reason')} value={reason} onChangeText={setReason} placeholder={tr('Registered twice by mistake')} />
+            {deleteError ? <Notice message={deleteError} /> : null}
+            <Button testID="confirm-delete" title={tr('Delete')} variant="primary" onPress={confirmDelete} loading={busy} />
+            <Button
+              title={tr('Cancel')}
+              variant="ghost"
+              disabled={busy}
+              onPress={() => {
+                setDeleting(false);
+                setDeleteError(null);
+              }}
+            />
+          </Card>
+        ) : null}
+      </ScrollView>
+    </Screen>
+  );
+}
+
+/**
+ * Register a student in the Manager's branch (POST /students): one Full name box (split into first,
+ * middle and last name, as on the web), gender, date of birth and the guardian. No section is chosen
+ * here (enrollment is separate). A possible duplicate (same name and date of birth) is shown first;
+ * "Register anyway" sends confirmDuplicate. Then the new student's page opens.
+ */
+export function ManagerRegisterStudentScreen({ navigation }) {
+  const { api } = useSession();
+  const { colors } = useTheme();
+  const [form, setForm] = useState({ fullName: '', gender: '', dateOfBirth: '', guardianName: '', guardianPhone: '', address: '' });
+  const [errors, setErrors] = useState({});
+  const [failure, setFailure] = useState(null);
+  const [duplicateOf, setDuplicateOf] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const set = (field) => (value) => {
+    setForm((f) => ({ ...f, [field]: value }));
+    setDuplicateOf(null);
+  };
+  function check() {
+    const found = {};
+    const name = fullNameProblem(form.fullName);
+    if (name) found.fullName = name;
+    if (!form.gender) found.gender = tr('Choose Male or Female.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(form.dateOfBirth.trim())) found.dateOfBirth = tr('Date of birth is required (YYYY-MM-DD).');
+    if (!form.guardianName.trim()) found.guardianName = tr('Guardian name is required.');
+    if (!form.guardianPhone.trim()) found.guardianPhone = tr('Guardian phone is required.');
+    return found;
+  }
+  async function save(confirmDuplicate = false) {
+    const found = check();
+    setErrors(found);
+    setFailure(null);
+    if (Object.keys(found).length) return;
+    const body = {
+      ...splitFullName(form.fullName),
+      gender: form.gender,
+      dateOfBirth: form.dateOfBirth.trim(),
+      guardianName: form.guardianName.trim(),
+      guardianPhone: form.guardianPhone.trim(),
+      address: form.address.trim() || null,
+      ...(confirmDuplicate ? { confirmDuplicate: true } : {}),
+    };
+    if (!body.middleName) body.middleName = null;
+    setBusy(true);
+    try {
+      const { data } = await api.request(`${M}/students`, { method: 'POST', body });
+      setBusy(false);
+      navigation.replace('ManagerStudent', { studentId: data.student.id });
+    } catch (error) {
+      setBusy(false);
+      if (error?.code === 'POSSIBLE_DUPLICATE') return setDuplicateOf(userMessage(error));
+      // The server's field problems: a name part's problem belongs to the Full name box.
+      const details = error?.details && typeof error.details === 'object' ? error.details : {};
+      const mapped = {};
+      for (const [field, message] of Object.entries(details)) mapped[['firstName', 'middleName', 'lastName'].includes(field) ? 'fullName' : field] ??= message;
+      setErrors(mapped);
+      setFailure(userMessage(error));
+    }
+  }
+  return (
+    <Screen>
+      <ScreenHeader title={tr('Register Student')} onBack={() => navigation.goBack()} />
+      <ScrollView testID="register-student-form" contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(3) }} keyboardShouldPersistTaps="handled">
+        <AppText variant="small" color={colors.fgSecondary}>
+          {tr('A student is registered once. Enroll them in a section afterwards, for each academic year.')}
+        </AppText>
+        <TextField testID="student-full-name" label={tr('Full name')} value={form.fullName} onChangeText={set('fullName')} error={errors.fullName} hint={tr('First, middle and last name, e.g. Ayaan Mohamed Ali.')} autoCapitalize="words" />
+        <View style={{ gap: space(1) }}>
+          <AppText variant="small" color={colors.fgSecondary}>
+            {tr('Gender')}
+          </AppText>
+          <View style={{ flexDirection: 'row', gap: space(2) }}>
+            {[
+              ['MALE', tr('Male')],
+              ['FEMALE', tr('Female')],
+            ].map(([value, label]) => (
+              <Button key={value} testID={`gender-${value}`} title={label} variant={form.gender === value ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={() => set('gender')(value)} />
+            ))}
+          </View>
+          {errors.gender ? (
+            <AppText variant="small" color={colors.errorFg ?? colors.error}>
+              {errors.gender}
+            </AppText>
+          ) : null}
+        </View>
+        <TextField testID="student-dob" label={tr('Date of birth')} value={form.dateOfBirth} onChangeText={set('dateOfBirth')} error={errors.dateOfBirth} placeholder="2015-03-21" hint={tr('YYYY-MM-DD')} keyboardType="numbers-and-punctuation" />
+        <TextField testID="student-guardian" label={tr('Guardian name')} value={form.guardianName} onChangeText={set('guardianName')} error={errors.guardianName} autoCapitalize="words" />
+        <TextField testID="student-guardian-phone" label={tr('Guardian phone')} value={form.guardianPhone} onChangeText={set('guardianPhone')} error={errors.guardianPhone} keyboardType="phone-pad" />
+        <TextField testID="student-address" label={tr('Address')} value={form.address} onChangeText={set('address')} error={errors.address} />
+        {failure ? <Notice message={failure} /> : null}
+        {duplicateOf ? <Notice tone="warning" title={tr('Possible duplicate')} message={duplicateOf} /> : null}
+        {duplicateOf ? (
+          <Button testID="register-anyway" title={tr('Register anyway')} onPress={() => save(true)} loading={busy} />
+        ) : (
+          <Button testID="save-student" title={tr('Register Student')} onPress={() => save()} loading={busy} />
+        )}
       </ScrollView>
     </Screen>
   );
@@ -367,7 +687,7 @@ export function SessionMarksScreen({ navigation, route }) {
 
 // ---- More: staff, classes, timetables, examinations ----
 
-function SimpleList({ navigation, title, path, keyOf, titleOf, subtitleOf, empty, onPress }) {
+function SimpleList({ navigation, title, path, keyOf, titleOf, subtitleOf, empty, onPress, header = null }) {
   const { colors } = useTheme();
   const state = useManagerData(path);
   const items = Array.isArray(state.data) ? state.data : (state.data?.items ?? state.data?.examinations ?? state.data?.sections ?? []);
@@ -379,7 +699,12 @@ function SimpleList({ navigation, title, path, keyOf, titleOf, subtitleOf, empty
         keyExtractor={keyOf}
         contentContainerStyle={{ padding: space(5), paddingTop: 0, gap: space(2), flexGrow: 1 }}
         refreshControl={<RefreshControl refreshing={false} onRefresh={state.load} />}
-        ListHeaderComponent={<ServerError state={state} />}
+        ListHeaderComponent={
+          <View style={{ gap: space(3) }}>
+            {header}
+            <ServerError state={state} />
+          </View>
+        }
         ListEmptyComponent={state.loading ? <LoadingView /> : <EmptyState icon="file-tray-outline" title={empty} message="" />}
         renderItem={({ item }) => (
           <Pressable disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} onPress={() => onPress?.(item)}>
@@ -398,8 +723,67 @@ export const ManagerStaffScreen = ({ navigation }) => (
   <SimpleList navigation={navigation} title={tr('Staff')} path="/staff?pageSize=100" keyOf={(s) => s.id} titleOf={(s) => s.name} subtitleOf={(s) => [s.staffId, s.jobTitle, s.status].filter(Boolean).join(' · ')} empty={tr('No staff')} />
 );
 
-export const ManagerClassesScreen = ({ navigation }) => (
+/**
+ * Add a class (POST /classes): a school class used by every branch, with a name and its order
+ * (the next free order is suggested). Editing and deactivating classes stay with the School Owner.
+ */
+function AddClassCard({ onAdded }) {
+  const { api } = useSession();
+  const classes = useManagerData('/classes');
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState('');
+  const [order, setOrder] = useState('');
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const nextOrder = String(Math.max(0, ...(classes.data?.items ?? []).map((c) => c.sequence ?? 0)) + 1);
+  function start() {
+    setName('');
+    setOrder(nextOrder);
+    setError(null);
+    setOpen(true);
+  }
+  async function save() {
+    const sequence = Number(order);
+    if (!name.trim()) return setError(tr('Enter the class name.'));
+    if (!Number.isInteger(sequence) || sequence < 1) return setError(tr('The order must be a whole number from 1.'));
+    setBusy(true);
+    setError(null);
+    try {
+      const { data } = await api.request(`${M}/classes`, { method: 'POST', body: { name: name.trim(), sequence } });
+      setBusy(false);
+      setOpen(false);
+      classes.load();
+      onAdded(data.class);
+    } catch (failure) {
+      setBusy(false);
+      setError(userMessage(failure));
+    }
+  }
+  if (!open) return <Button testID="add-class" title={tr('Add Class')} variant="secondary" icon="add-outline" onPress={start} />;
+  return (
+    <Card style={{ gap: space(3) }}>
+      <AppText variant="cardTitle">{tr('Add Class')}</AppText>
+      <AppText variant="small">{tr('A class you add is used by every branch of the school. Add its sections for your branch on the web.')}</AppText>
+      <TextField testID="class-name" label={tr('Class name')} value={name} onChangeText={setName} placeholder={tr('Grade 7')} />
+      <TextField testID="class-order" label={tr('Order')} value={order} onChangeText={setOrder} keyboardType="number-pad" />
+      {error ? <Notice message={error} /> : null}
+      <Button testID="save-class" title={tr('Save')} onPress={save} loading={busy} />
+      <Button title={tr('Cancel')} variant="ghost" disabled={busy} onPress={() => setOpen(false)} />
+    </Card>
+  );
+}
+
+export function ManagerClassesScreen({ navigation }) {
+  // A new class has no sections yet: the section list stays as it is; the class is confirmed above.
+  const [added, setAdded] = useState(null);
+  return (
   <SimpleList
+    header={
+      <>
+        {added ? <Notice tone="success" title={tr('{name} was added.', { name: added.name })} message="" /> : null}
+        <AddClassCard onAdded={setAdded} />
+      </>
+    }
     navigation={navigation}
     title={tr('Classes')}
     path="/sections?pageSize=100"
@@ -409,7 +793,8 @@ export const ManagerClassesScreen = ({ navigation }) => (
     empty={tr('No classes')}
     onPress={(s) => navigation.navigate('ManagerSectionTimetable', { sectionId: s.id, title: s.displayName ?? s.name })}
   />
-);
+  );
+}
 
 export function ManagerSectionTimetableScreen({ navigation, route }) {
   const { colors } = useTheme();
@@ -451,4 +836,5 @@ const styles = StyleSheet.create({
   segment: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: space(4), minHeight: 36, justifyContent: 'center' },
   chip: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: space(3), minHeight: 32, justifyContent: 'center' },
   reason: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space(3), minHeight: 44 },
+  duplicate: { flexDirection: 'row', alignItems: 'center', gap: space(2), borderTopWidth: StyleSheet.hairlineWidth, paddingTop: space(2) },
 });

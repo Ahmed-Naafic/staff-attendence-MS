@@ -65,7 +65,7 @@ export default function AttendanceResultScreen({ navigation, route }) {
           ) : null}
           <Card>
             {recorded && event.shift?.name ? <InfoRow icon="calendar-outline" label={t('Shift')} value={event.shift.start ? `${event.shift.start} – ${event.shift.end} (${event.shift.name})` : event.shift.name} /> : null}
-            {profile ? <InfoRow icon="location-outline" label={t('Location')} value={profile.branch.code} /> : null}
+            {profile ? <InfoRow icon="location-outline" label={t('Location')} value={profile.branch.name ?? profile.branch.code} /> : null}
             <InfoRow icon="navigate-outline" label={t('Distance')} value={formatMeters(recorded ? event.distanceMeters : distance)} />
             <InfoRow icon="locate-outline" label={t('Accuracy')} value={formatMeters(accuracy)} last />
           </Card>

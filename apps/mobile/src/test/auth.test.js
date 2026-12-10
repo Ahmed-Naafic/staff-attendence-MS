@@ -33,7 +33,7 @@ test('sign in with phone and password: the token goes to secure storage and Home
   expect(await screen.findByText('Ayaan Ahmed')).toBeOnTheScreen();
   expect(await screen.findByText('Teaching Assistant')).toBeOnTheScreen();
   expect(await screen.findByText('Main Shift')).toBeOnTheScreen();
-  expect(screen.getByText('CIT-001-B001')).toBeOnTheScreen();
+  expect(screen.getAllByText('Main Campus').length).toBeGreaterThan(0);
   const login = server.calls.find((c) => c.key === 'POST /api/auth/login');
   expect(login.body).toEqual({ identifier: '0612345678', password: 'correct-horse-battery', client: 'mobile', device: { installationId: expect.stringMatching(/^[0-9a-f-]{36}$/), name: expect.any(String), platform: expect.any(String), model: null, appVersion: expect.any(String) } });
   expect(global.__secureStore.get('edutrack.session.token')).toBe(TOKEN);
@@ -47,6 +47,22 @@ test('wrong credentials or a suspended account: the server’s message, nothing 
   await signIn();
   expect(await screen.findByText('The email, phone number or password is incorrect.')).toBeOnTheScreen();
   expect([...global.__secureStore.keys()].filter((k) => k.startsWith('edutrack.session.'))).toEqual([]);
+});
+
+test('a teacher in two schools: choose the school, then sign in to it', async () => {
+  const schools = [{ id: '11111111-1111-4111-8111-111111111111', name: 'Hilaal Academy' }, { id: '22222222-2222-4222-8222-222222222222', name: 'Tigaad Institute' }];
+  const server = createServer({
+    'POST /api/auth/login': ({ body }) =>
+      body.schoolId ? loginOk()() : [409, { error: 'You work in more than one school. Choose the school to sign in to.', code: 'CHOOSE_SCHOOL', details: { schools } }],
+  });
+  await renderApp(server);
+  await signIn();
+  expect(await screen.findByText('Choose your school')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId(`school-${schools[1].id}`));
+  expect(await screen.findByText('Ayaan Ahmed')).toBeOnTheScreen();
+  const logins = server.calls.filter((c) => c.key === 'POST /api/auth/login');
+  expect(logins.map((c) => c.body.schoolId)).toEqual([undefined, schools[1].id]);
+  expect(logins[1].body.password).toBe('correct-horse-battery');
 });
 
 test('no connection at sign-in: a plain message', async () => {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Download, Eye, RefreshCw, Trash2, Upload, X } from 'lucide-react';
-import { Alert, Badge, Button, ConfirmModal, LoadingState, Modal, Select, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../../../components/ui';
+import { Alert, Badge, Button, ConfirmModal, LoadingState, Modal, Select, Table, TableBody, TableCell, TableContainer, TableHead, TableHeaderCell, TableRow } from '../../../components/ui';
 import { useApiData } from '../../../hooks/useApiData.js';
 import { loadPaperFiles, paperFileLink, removePaperFile, uploadPaperFile } from '../data/examApi.js';
 
@@ -175,6 +175,7 @@ export function PaperFilesModal({ role, paper, className, open, onClose }) {
             {!d.files.length ? (
               <p className="text-small text-fg-muted">{t('No files yet.')}</p>
             ) : (
+              <TableContainer label={t('Files of this paper')}>
               <Table caption={t('Files of this paper')}>
                 <TableHead>
                   <TableRow interactive={false}>
@@ -253,6 +254,7 @@ export function PaperFilesModal({ role, paper, className, open, onClose }) {
                   })}
                 </TableBody>
               </Table>
+              </TableContainer>
             )}
           </div>
         )}

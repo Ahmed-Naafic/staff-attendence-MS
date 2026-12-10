@@ -1,11 +1,11 @@
-import { badRequest, conflict, notFound } from '../../common/httpError.js';
+import { badRequest, conflict, forbidden, notFound } from '../../common/httpError.js';
 import { isUuid } from '../../common/validate.js';
 import { getPrisma } from '../../config/prisma.js';
 import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { calendarToday } from '../academic-calendar/calendar.service.js';
-import { actorOf, lockOperating, TX, yearOf } from './feeAccess.js';
-import { assertOwner, regenerateForClass, syncSchoolExamFees } from './feeGeneration.service.js';
+import { actorOf, lockOperating, permissions, TX, yearOf } from './feeAccess.js';
+import { regenerate, syncSchoolExamFees } from './feeGeneration.service.js';
 import { feeSettingsOf } from './feeSettings.js';
 import { addMonths, asDbDate, formatMoney, fromDbDate, monthLabel, monthOf, monthsBetween } from './feeRules.js';
 
@@ -18,6 +18,12 @@ import { addMonths, asDbDate, formatMoney, fromDbDate, monthLabel, monthOf, mont
 
 const toRate = (r) => ({ id: r.id, effectiveMonth: fromDbDate(r.effectiveMonth), amount: r.amount, reason: r.reason, createdAt: r.createdAt.toISOString(), createdBy: r.createdByName });
 
+/** The School Owner, and Managers when the school lets them (setting managersSetStructures). */
+const canSetStructures = async (scope) => permissions(scope, await feeSettingsOf(scope.school.id)).setStructures;
+async function assertCanSetStructures(scope) {
+  if (!(await canSetStructures(scope))) throw forbidden('Your school does not let Managers set fee structures. Ask your School Owner.');
+}
+
 /** The rate in force for a month (rates sorted newest first). */
 const rateFor = (rates, month) => rates.find((r) => fromDbDate(r.effectiveMonth) <= month) ?? null;
 
@@ -26,7 +32,7 @@ export async function listStructures(scope, { academicYear }) {
   const year = await yearOf(prisma, scope, academicYear);
   const today = await calendarToday();
   const classes = await prisma.schoolClass.findMany({ where: { schoolId: scope.school.id }, orderBy: { sequence: 'asc' }, select: { id: true, name: true, status: true } });
-  if (!year) return { academicYear: null, items: [], classesWithout: classes.filter((c) => c.status === 'ACTIVE'), canEdit: scope.role === 'OWNER' };
+  if (!year) return { academicYear: null, items: [], classesWithout: classes.filter((c) => c.status === 'ACTIVE'), canEdit: (await canSetStructures(scope)) };
   const [structures, examRates, charged] = await Promise.all([
     prisma.feeStructure.findMany({ where: { schoolId: scope.school.id, academicYearId: year.id }, include: { rates: { orderBy: { effectiveMonth: 'desc' } } } }),
     prisma.examFeeRate.findMany({ where: { academicYearId: year.id, schoolId: scope.school.id }, include: { examType: { select: { id: true, name: true } } } }),
@@ -59,12 +65,13 @@ export async function listStructures(scope, { academicYear }) {
     .sort((a, b) => a.sequence - b.sequence);
   const withStructure = new Set(structures.map((s) => s.classId));
   return {
+    currency: (await feeSettingsOf(scope.school.id)).currency,
     academicYear: { id: year.id, name: year.name, startDate: fromDbDate(year.startDate), endDate: fromDbDate(year.endDate), status: year.status.toLowerCase() },
     months: monthsBetween(fromDbDate(year.startDate), fromDbDate(year.endDate)).map((m) => ({ value: m.slice(0, 7), label: monthLabel(m) })),
     today,
     items,
     classesWithout: classes.filter((c) => c.status === 'ACTIVE' && !withStructure.has(c.id)),
-    canEdit: scope.role === 'OWNER' && year.status !== 'CLOSED',
+    canEdit: (await canSetStructures(scope)) && year.status !== 'CLOSED',
   };
 }
 
@@ -122,7 +129,7 @@ const audit = (tx, action, scope, user, req, target, description, change) =>
   recordAuditEvent({ client: tx, action, actor: actorOf(user), target, schoolId: scope.school.id, description, change, req });
 
 export async function createStructure(scope, values, user, req) {
-  assertOwner(scope);
+  await assertCanSetStructures(scope);
   const prisma = getPrisma();
   const currency = (await feeSettingsOf(scope.school.id)).currency;
   const created = await prisma.$transaction(async (tx) => {
@@ -142,7 +149,7 @@ export async function createStructure(scope, values, user, req) {
     await audit(tx, AUDIT_ACTIONS.FEE_STRUCTURE_CREATED, scope, user, req, { type: 'feeStructure', id: structure.id, name: `${cls.name} · ${year.name}` }, `Monthly fee of ${cls.name} for ${year.name} set to ${formatMoney(values.monthlyFee, currency)} from ${monthLabel(effective)}.`);
     return structure;
   }, TX);
-  await regenerateForClass(scope.school.id, created.classId);
+  await regenerate(scope.school.id, { classId: created.classId });
   return created;
 }
 
@@ -151,7 +158,7 @@ export async function createStructure(scope, values, user, req) {
  * fees keep their amounts), excluded months (only months not charged yet), notes, status.
  */
 export async function updateStructure(scope, id, values, user, req) {
-  assertOwner(scope);
+  await assertCanSetStructures(scope);
   if (!isUuid(id)) throw notFound('Fee structure not found.');
   const prisma = getPrisma();
   const currency = (await feeSettingsOf(scope.school.id)).currency;
@@ -195,7 +202,7 @@ export async function updateStructure(scope, id, values, user, req) {
     await audit(tx, AUDIT_ACTIONS.FEE_STRUCTURE_UPDATED, scope, user, req, { type: 'feeStructure', id: s.id, name: `${s.class.name} · ${s.academicYear.name}` }, `Fee structure of ${s.class.name} changed: ${fields.map((f) => f.field).join('; ')}.${values.reason ? ` Reason: ${values.reason}` : ''}`, { fields });
     return s;
   }, TX);
-  await regenerateForClass(scope.school.id, updated.classId);
+  await regenerate(scope.school.id, { classId: updated.classId });
   return updated;
 }
 
@@ -214,7 +221,7 @@ export async function listExamFees(scope, { academicYear }) {
     classes,
     examTypes: types,
     rates: rates.map((r) => ({ id: r.id, classId: r.classId, examTypeId: r.examTypeId, amount: r.amount, updatedAt: r.updatedAt.toISOString(), updatedBy: r.updatedByName })),
-    canEdit: scope.role === 'OWNER' && year && year.status !== 'CLOSED',
+    canEdit: (await canSetStructures(scope)) && year && year.status !== 'CLOSED',
   };
 }
 
@@ -234,7 +241,7 @@ export function readExamFees(body) {
 
 /** Saves examination fees (amount null removes a fee not used yet; a used one is set to its new amount for future charges). */
 export async function saveExamFees(scope, { academicYear, rates }, user, req) {
-  assertOwner(scope);
+  await assertCanSetStructures(scope);
   const prisma = getPrisma();
   const currency = (await feeSettingsOf(scope.school.id)).currency;
   await prisma.$transaction(async (tx) => {

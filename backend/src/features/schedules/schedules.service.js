@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { badRequest, conflict, notFound } from '../../common/httpError.js';
+import { isUuid } from '../../common/validate.js';
 import { getPrisma } from '../../config/prisma.js';
 import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { recordAuditEvent } from '../audit-logs/auditService.js';
@@ -327,6 +328,21 @@ export async function saveSchedule(branch, { effectiveFrom, effectiveTime = null
   }, BRANCH_TX);
   await dispatch(outbox);
   return getSchedule(branch);
+}
+
+/**
+ * A branch of the School Owner's school, in the shape the Manager's branch has (requireManagerBranch),
+ * so the School Owner manages any branch's staff schedule with the same rules. 404 for another school's.
+ */
+export async function schoolBranch(school, branchId) {
+  const branch = isUuid(branchId)
+    ? await getPrisma().branch.findFirst({
+        where: { id: branchId, schoolId: school.id },
+        select: { id: true, code: true, name: true, address: true, city: true, phone: true, status: true, school: { select: { id: true, code: true, name: true, status: true } } },
+      })
+    : null;
+  if (!branch) throw notFound('Branch not found.');
+  return branch;
 }
 
 /** Cancels the scheduled version (404 when there is none). */

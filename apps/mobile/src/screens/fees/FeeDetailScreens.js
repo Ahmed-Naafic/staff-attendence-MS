@@ -10,12 +10,12 @@ import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { userMessage } from '../../api/errors';
 import { useSession } from '../../auth/SessionProvider';
 import { AppText, Badge, Card, Divider, ListRow, LoadingView, Notice, Screen, ScreenHeader } from '../../components/ui';
-import { loadInvoice, loadInvoices, loadPayment, loadPolicies, loadReport, loadStructures, loadStudentDiscounts, REPORTS } from '../../fees/feeApi';
+import { loadInvoice, loadInvoices, loadLevelFees, loadPayment, loadPolicies, loadReport, loadStructures, loadStudentDiscounts, REPORTS } from '../../fees/feeApi';
 import { cellText, formatMoney, formatRate } from '../../fees/feeFormat';
-import { formatDayTime } from '../../lib/format';
+import { formatDayTime, formatMonth } from '../../lib/format';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
-import { ServerList, useFeeWorkspace } from './feeCommon';
+import { LevelBadge, ServerList, useFeeWorkspace } from './feeCommon';
 
 import { t } from '../../i18n/index.js';
 /** Loads one server answer for a detail screen (online only). */
@@ -130,23 +130,88 @@ export function InvoiceDetailScreen({ navigation, route }) {
   );
 }
 
+/** A month range of a dated fee: "Sep 2026 – end of year". */
+const period = (x) => `${formatMonth(x.fromMonth)} – ${x.toMonth ? formatMonth(x.toMonth) : t('end of year')}`;
+
+/** One fee level's list on the Fee Structures screen (a title, then its cards, or why there are none). */
+function LevelSection({ level, title, items, empty, children }) {
+  const { colors } = useTheme();
+  return (
+    <>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(2), marginTop: space(2) }}>
+        <AppText variant="label" color={colors.fgSecondary}>
+          {title}
+        </AppText>
+        <LevelBadge level={level} />
+      </View>
+      {items.length ? items.map(children) : <AppText variant="small" color={colors.fgMuted}>{empty}</AppText>}
+    </>
+  );
+}
+
+/**
+ * Monthly fees by class, section, family and student (read only; set in the web app). Each month a
+ * student pays the most specific one: student, then family, then section, then class.
+ */
 export function FeeStructuresScreen({ navigation }) {
   const { colors } = useTheme();
-  const state = useServer((api, ws) => loadStructures(api, ws), []);
+  const state = useServer(async (api, ws) => {
+    const [structures, levels] = await Promise.all([loadStructures(api, ws), loadLevelFees(api, ws)]);
+    return { ...structures, levels };
+  }, []);
   return (
     <DetailFrame title={t('Fee Structures')} subtitle={state.data?.academicYear?.name} navigation={navigation} state={state}>
-      {(d) =>
-        d.items.length ? (
-          d.items.map((s) => (
-            <Card key={s.id ?? s.class.id}>
-              <AppText variant="cardTitle">{s.class.name}</AppText>
-              <AppText variant="small" color={colors.fgSecondary}>{t('Monthly {formatMoney}{v2}', { formatMoney: formatMoney(s.monthlyFee, d.currency), v2: s.examFee ? ` · exam fee up to ${formatMoney(s.examFee, d.currency)}` : '' })}</AppText>
-            </Card>
-          ))
-        ) : (
-          <Notice tone="info" message={t('No fee structures for this year yet. The School Owner sets them in the web app.')} />
-        )
-      }
+      {(d) => {
+        const cur = d.currency;
+        const l = d.levels;
+        return (
+          <>
+            <Notice tone="info" message={t('Each month a student pays the most specific fee: their own, then their family\'s, then their section\'s, then their class fee. Fees are set in the web app.')} />
+            <LevelSection level="class" title={t('By class')} items={d.items} empty={t('No fee structures for this year yet. The School Owner sets them in the web app.')}>
+              {(s) => (
+                <Card key={s.id ?? s.class.id}>
+                  <AppText variant="cardTitle">{s.class.name}</AppText>
+                  <AppText variant="small" color={colors.fgSecondary}>{t('Monthly {formatMoney}{v2}', { formatMoney: formatMoney(s.monthlyFee, cur), v2: s.examFee ? ` · exam fee up to ${formatMoney(s.examFee, cur)}` : '' })}</AppText>
+                </Card>
+              )}
+            </LevelSection>
+            <LevelSection level="section" title={t('By section')} items={l.sections} empty={t('No section fees: every section pays its class fee.')}>
+              {(x) => (
+                <Card key={x.id}>
+                  <AppText variant="cardTitle">{`${x.section.name} · ${x.section.branch.name}`}</AppText>
+                  <AppText variant="small" color={colors.fgSecondary}>{`${formatMoney(x.amount, cur)} · ${t('Class fee: {money}', { money: formatMoney(x.classFee, cur) })}`}</AppText>
+                  <AppText variant="caption" color={colors.fgMuted}>{`${period(x)} · ${t('{count} students', { count: x.students })}`}</AppText>
+                </Card>
+              )}
+            </LevelSection>
+            <LevelSection level="family" title={t('By family')} items={l.families} empty={t('No family fees.')}>
+              {(x) => (
+                <Card key={x.id} style={{ gap: space(1) }}>
+                  <AppText variant="cardTitle">{x.parent || x.phone}</AppText>
+                  <AppText variant="small" color={colors.fgSecondary}>
+                    {x.mode === 'total' ? `${t('One total for the family')} · ${formatMoney(x.amount, cur)}` : t('{money} for each child', { money: formatMoney(x.amount, cur) })}
+                  </AppText>
+                  {x.members.map((m) => (
+                    <AppText key={m.id} variant="caption" color={colors.fgSecondary}>
+                      {`${m.name}${m.class ? ` · ${m.class}` : ''} · ${m.free ? t('Free') : m.ownFee ? t('own fee') : m.pays !== null ? formatMoney(m.pays, cur) : '—'}`}
+                    </AppText>
+                  ))}
+                  <AppText variant="caption" color={colors.fgMuted}>{`${x.phone} · ${period(x)}`}</AppText>
+                </Card>
+              )}
+            </LevelSection>
+            <LevelSection level="student" title={t('By student')} items={l.students} empty={t('No student fees.')}>
+              {(x) => (
+                <Card key={x.id}>
+                  <AppText variant="cardTitle">{x.student.name}</AppText>
+                  <AppText variant="small" color={colors.fgSecondary}>{t('{money} instead of {usual}', { money: formatMoney(x.amount, cur), usual: formatMoney(x.wouldPay, cur) })}</AppText>
+                  <AppText variant="caption" color={colors.fgMuted}>{`${period(x)} · ${x.reason}`}</AppText>
+                </Card>
+              )}
+            </LevelSection>
+          </>
+        );
+      }}
     </DetailFrame>
   );
 }

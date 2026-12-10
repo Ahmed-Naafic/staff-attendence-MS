@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
-import { Plus, SearchX, Users } from 'lucide-react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router';
+import { CopyCheck, Plus, SearchX, Users } from 'lucide-react';
 import { PageContainer, PageHeader } from '../../../components/layout';
 import {
   Alert,
@@ -27,9 +27,11 @@ import { apiRequest } from '../../../lib/api.js';
 import { loadAcademicYears } from '../../academic-years';
 import { useSession } from '../../auth';
 import { StudentFormModal } from '../components/StudentModals.jsx';
-import { loadStudents } from '../data/studentsApi.js';
+import { BulkRegisterModal } from '../components/BulkRegisterModal.jsx';
+import { DuplicatesModal } from '../components/DuplicatesModal.jsx';
+import { loadPossibleDuplicates, loadStudents } from '../data/studentsApi.js';
 import { STUDENT_STATUS } from '../utils/studentRules.js';
-
+
 import { t } from '../../../i18n/index.js';
 const PAGE_SIZE = 20;
 const YEAR_SUFFIX = { current: ' (current)', planned: ' (planned)', closed: ' (closed)' };
@@ -58,7 +60,9 @@ export default function StudentsPage() {
     );
   // ?new=1 (e.g. the dashboard's Add Student) opens the registration form.
   const [registering, setRegistering] = useState(() => params.get('new') === '1');
-  const [notice, setNotice] = useState('');
+  // A message handed over by the page we came from (e.g. after deleting a registration).
+  const location = useLocation();
+  const [notice, setNotice] = useState(() => (typeof location.state?.notice === 'string' ? location.state.notice : ''));
 
   const years = useApiData(() => loadAcademicYears(role), `years|${role}`);
   const yearList = years.data?.items ?? [];
@@ -75,6 +79,10 @@ export default function StudentsPage() {
     pageSize: PAGE_SIZE,
   };
   const students = useApiData(() => loadStudents(role, filters), JSON.stringify(filters), { delayMs: 200 });
+  // The same name twice in a class (usually a child registered twice): counted on the button, listed in a dialog.
+  const [showDuplicates, setShowDuplicates] = useState(false);
+  const duplicates = useApiData(() => loadPossibleDuplicates(role, { academicYear: filters.academicYear, branch: filters.branch }), `duplicates|${role}|${filters.academicYear}|${filters.branch}`);
+  const duplicateCount = duplicates.data?.groups?.length ?? 0;
   const year = students.data?.academicYear;
   const sections = useApiData(
     () => (year ? apiRequest(`/${owner ? 'owner' : 'manager'}/sections`, { query: { academicYear: year.id, branch: owner ? filters.branch || undefined : undefined } }) : Promise.resolve(null)),
@@ -90,6 +98,21 @@ export default function StudentsPage() {
       <PageHeader
         title={t('Students')}
         description={owner ? t('Students of every branch of your school. Each student is registered once; enrollment is per academic year.') : t('Students of your branch. Register a student once, then enroll them in a section for each academic year.')}
+        secondaryActions={
+          <>
+            <Button variant="outline" leftIcon={CopyCheck} onClick={() => setShowDuplicates(true)}>
+              {t('Possible duplicates')}
+              {duplicateCount > 0 && (
+                <Badge variant="warning" className="ms-2">
+                  {duplicateCount}
+                </Badge>
+              )}
+            </Button>
+            <Button variant="outline" leftIcon={Users} onClick={() => setRegistering('bulk')}>
+              {t('Register in bulk')}
+            </Button>
+          </>
+        }
         primaryAction={
           <Button leftIcon={Plus} onClick={() => setRegistering(true)}>
            {t('Register Student')}
@@ -114,7 +137,7 @@ export default function StudentsPage() {
           {owner && (
             <Select
               label={t('Branch')}
-              options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+              options={[{ value: '', label: t('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]}
               value={filters.branch}
               onChange={(event) => set({ branch: event.target.value, section: '' })}
             />
@@ -129,7 +152,7 @@ export default function StudentsPage() {
             label={t('Section')}
             options={[
               { value: '', label: t('All sections') },
-              ...sectionList.filter((s) => !filters.classId || s.class.id === filters.classId).map((s) => ({ value: s.id, label: owner ? `${s.displayName} · ${s.branch.code}` : s.displayName })),
+              ...sectionList.filter((s) => !filters.classId || s.class.id === filters.classId).map((s) => ({ value: s.id, label: owner ? `${s.displayName} · ${s.branch.name}` : s.displayName })),
             ]}
             value={filters.sectionId}
             onChange={(event) => set({ section: event.target.value })}
@@ -216,12 +239,35 @@ export default function StudentsPage() {
         role={role}
         mode="create"
         branches={branches.data}
-        open={registering}
+        open={registering === true}
         onClose={() => setRegistering(false)}
         onSaved={(student) => {
           setRegistering(false);
           setNotice(t('{fullName} was registered with Student ID {studentNumber}.', { fullName: student.fullName, studentNumber: student.studentNumber }));
           navigate(`/students/${student.id}`);
+        }}
+      />
+      <DuplicatesModal
+        role={role}
+        owner={owner}
+        duplicates={duplicates}
+        open={showDuplicates}
+        onClose={() => setShowDuplicates(false)}
+        onChanged={() => {
+          duplicates.retry?.();
+          students.retry?.();
+        }}
+      />
+      <BulkRegisterModal
+        role={role}
+        branches={branches.data}
+        open={registering === 'bulk'}
+        onClose={() => setRegistering(false)}
+        onDone={(result) => {
+          setRegistering(false);
+          const ids = result.students.length > 1 ? `${result.students[0].studentNumber}–${result.students.at(-1).studentNumber}` : result.students[0].studentNumber;
+          setNotice(result.section ? t('{count} students were registered ({ids}) and enrolled in {section}.', { count: result.students.length, ids, section: result.section.displayName }) : t('{count} students were registered ({ids}), pending enrollment.', { count: result.students.length, ids }));
+          students.retry?.();
         }}
       />
     </PageContainer>

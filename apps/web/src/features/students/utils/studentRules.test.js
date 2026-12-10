@@ -1,7 +1,7 @@
 // Student rules in the web app. Run with `npm run test:web`.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cleanProfile, EMPTY_PROFILE, groupChange, targetChoices, validateProfile } from './studentRules.js';
+import { cleanProfile, EMPTY_PROFILE, fullNameProblem, groupChange, joinFullName, splitFullName, targetChoices, validateProfile } from './studentRules.js';
 
 const valid = { ...EMPTY_PROFILE, firstName: ' Ayaan ', lastName: 'Ali', gender: 'female', dateOfBirth: '2014-03-01', guardianName: 'Hodan', guardianPhone: '+252 61 2345678' };
 
@@ -34,4 +34,15 @@ test('group decisions keep each student on their own suggested section; choices 
   assert.deepEqual(targetChoices(targets, rows[0], 'PROMOTE').map((t) => t.id), ['b', 'c']);
   assert.deepEqual(targetChoices(targets, rows[0], 'REPEAT').map((t) => t.id), ['a']);
   assert.deepEqual(targetChoices(targets, rows[0], 'PENDING'), []);
+});
+
+test('one Full name box: first word, middle words, last word', () => {
+  assert.deepEqual(splitFullName('  Ayaan   Mohamed Ali  Hassan '), { firstName: 'Ayaan', middleName: 'Mohamed Ali', lastName: 'Hassan' });
+  assert.deepEqual(splitFullName('Ayaan Ali'), { firstName: 'Ayaan', middleName: '', lastName: 'Ali' });
+  assert.deepEqual(splitFullName('Ayaan'), { firstName: 'Ayaan', middleName: '', lastName: '' });
+  assert.equal(joinFullName({ firstName: 'Ayaan', middleName: null, lastName: 'Ali' }), 'Ayaan Ali');
+  assert.match(fullNameProblem(''), /required/);
+  assert.match(fullNameProblem('Ayaan'), /first and last/);
+  assert.match(fullNameProblem(`Ayaan ${'x'.repeat(61)}`), /60/);
+  assert.equal(fullNameProblem('Ayaan Mohamed Ali'), null);
 });

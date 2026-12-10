@@ -38,6 +38,7 @@ export function permissions(scope, settings) {
   const manager = role === 'MANAGER';
   return {
     configure: owner,
+    setStructures: owner || (manager && settings.managersSetStructures),
     manageAccountants: owner,
     transferBranch: owner,
     adjust: owner || (manager && settings.managersAdjustFees),

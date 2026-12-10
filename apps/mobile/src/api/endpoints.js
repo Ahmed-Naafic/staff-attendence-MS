@@ -3,9 +3,10 @@
  */
 import { checkExamDuties, checkExamRoom, checkMarkSheet, checkMarkSheets, checkEventResponse, checkHistory, checkLessonMarks, checkLessons, checkLogin, checkProfile, checkSession, checkTeaching, checkTimetable, checkToday, checkUser } from './contracts';
 
-export const signIn = (api, { phone, password, device }) =>
+/** A teacher's phone in several schools → 409 CHOOSE_SCHOOL (details.schools); then again with `schoolId`. */
+export const signIn = (api, { phone, password, device, schoolId }) =>
   api
-    .request('/api/auth/login', { method: 'POST', auth: false, body: { identifier: phone, password, client: 'mobile', ...(device && { device }) } })
+    .request('/api/auth/login', { method: 'POST', auth: false, body: { identifier: phone, password, client: 'mobile', ...(device && { device }), ...(schoolId && { schoolId }) } })
     .then(({ data }) => checkLogin(data));
 
 export const readSession = (api) => api.request('/api/auth/session').then(({ data }) => checkSession(data).user);

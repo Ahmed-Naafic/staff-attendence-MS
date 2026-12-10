@@ -9,9 +9,12 @@ export async function fetchSession() {
   return { user: data?.user ?? null, context: data?.context ?? null };
 }
 
-/** identifier: an email (any account) or a phone number (staff). → { user, context }. */
-export const signIn = async (identifier, password) => {
-  const data = await apiRequest('/auth/login', { method: 'POST', body: { identifier, password }, quietUnauthorized: true });
+/**
+ * identifier: an email (any account) or a phone number (staff). → { user, context }. A teacher's phone
+ * in several schools fails with 409 CHOOSE_SCHOOL (details.schools); then again with that `schoolId`.
+ */
+export const signIn = async (identifier, password, schoolId) => {
+  const data = await apiRequest('/auth/login', { method: 'POST', body: { identifier, password, ...(schoolId && { schoolId }) }, quietUnauthorized: true });
   return { user: data.user, context: data.context ?? null };
 };
 

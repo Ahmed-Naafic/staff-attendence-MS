@@ -22,15 +22,17 @@ import {
 import { clearanceExams, examClearance, grantException, listStudentClearance, readClearanceQuery, readException, revokeException, studentClearance } from './feeClearance.service.js';
 import { closeCash, correctClosing, getClosing, listClosings, myClosing, readClosing, readClosingsQuery, readCorrection } from './feeClosings.service.js';
 import { assignDiscount, createPolicy, listPolicies, listStudentDiscounts, readAssignment, readPolicy, revokeDiscount, setPolicyActive, updatePolicy } from './feeDiscounts.service.js';
-import { invoicesPdf, localizeReport, receiptPdf, reportPdf, reportXlsx } from './feeDocuments.js';
+import { endLevelFee, familyOfStudent, listLevelFees, readLevelFee, setLevelFee } from './feeLevelFees.service.js';
+import { invoicesPdf, localizeReport, receiptPdf, receiptsPdf, reportPdf, reportXlsx } from './feeDocuments.js';
 import { requestLanguage } from '../../common/i18n.js';
 import { ensureGenerated, generationStatus, runGenerationByHand } from './feeGeneration.service.js';
 import { cancelInvoice, createBulkInvoices, createInvoice, findScopedInvoice, getInvoice, invoicesForPdf, issueInvoice, listInvoices, readInvoiceRequest, readInvoicesQuery } from './feeInvoices.service.js';
 import { logReminder, parentReminders, readReminderLog } from './feeJobs.js';
-import { findScopedReceipt, getPayment, listPayments, markReceiptPrinted, payableObligations, readPayment, readPaymentsQuery, recordPayment, reversePayment, searchPayers } from './feePayments.service.js';
+import { findScopedReceipt, findScopedReceipts, getPayment, listPayments, markReceiptPrinted, payableObligations, readFamilyPayment, readPayment, readPaymentsQuery, recordFamilyPayment, recordPayment, reversePayment, searchPayers } from './feePayments.service.js';
 import { buildReport, feeOverview, readReportQuery, REPORTS } from './feeReports.service.js';
 import { documentIdentity, feeSettingsOf, getBranding, getFeeSettings, readBranding, readFeeSettingsChange, saveBranding, saveFeeSettings } from './feeSettings.js';
 import { createStructure, listExamFees, listStructures, readExamFees, readStructure, saveExamFees, updateStructure } from './feeStructures.service.js';
+import { chargeClassMonthly, previewClassMonthlyCharge, readClassMonthlyCharge } from './feeMonthlyCharges.service.js';
 
 /*
  * Fee Management routes (docs/business-rules.md → Fee Management), the same for the School Owner
@@ -81,7 +83,8 @@ export function mountFeeRoutes(router, scopeOf, role) {
 
   router.use('/fees', requireFees(scopeOf));
   // School-wide policies are the School Owner's: a branch role's change is refused before its content is read.
-  const OWNER_ONLY = /^\/(settings|branding|structures|exam-fees|discount-policies)(\/|$)/;
+  // Fee structures and examination fees: also Managers when the school allows it (checked by the service).
+  const OWNER_ONLY = /^\/(settings|branding|discount-policies)(\/|$)/;
   router.use('/fees', (req, res, next) => (role !== 'OWNER' && req.method !== 'GET' && OWNER_ONLY.test(req.path) ? next(forbidden('Only the School Owner changes school fee policies.')) : next()));
 
   // Overview and generation.
@@ -109,6 +112,14 @@ export function mountFeeRoutes(router, scopeOf, role) {
     const updated = await updateStructure(scope(req), req.params.id, readStructure(jsonBody(req), { creating: false }), req.user, req);
     res.json(await listStructures(scope(req), { academicYear: updated.academicYearId }));
   });
+  // Section and family fees (the class and student levels are the structures and the adjustments).
+  router.get('/fees/level-fees', async (req, res) => res.json(await listLevelFees(scope(req), { academicYear: req.query.academicYear })));
+  router.get('/fees/level-fees/family', async (req, res) => res.json(await familyOfStudent(scope(req), req.query.student)));
+  router.post('/fees/level-fees', async (req, res) => res.status(201).json(await setLevelFee(scope(req), readLevelFee(jsonBody(req)), req.user, req)));
+  router.post('/fees/level-fees/:id/end', async (req, res) => {
+    await endLevelFee(scope(req), req.params.id, readReasonOnly(jsonBody(req)), req.user, req);
+    res.json({ ok: true });
+  });
   router.get('/fees/exam-fees', async (req, res) => res.json(await listExamFees(scope(req), { academicYear: req.query.academicYear })));
   router.put('/fees/exam-fees', async (req, res) => res.json(await saveExamFees(scope(req), readExamFees(jsonBody(req)), req.user, req)));
 
@@ -122,6 +133,9 @@ export function mountFeeRoutes(router, scopeOf, role) {
     res.json({ ok: true });
   });
   router.post('/fees/students/:id/charges', async (req, res) => res.status(201).json(await addCharge(scope(req), req.params.id, readCharge(jsonBody(req)), req.user, req)));
+  // A month's monthly fee for a whole class or section: preview (nothing changes), then charge.
+  router.post('/fees/monthly-charges/preview', async (req, res) => res.json(await previewClassMonthlyCharge(scope(req), readClassMonthlyCharge(jsonBody(req), { preview: true }))));
+  router.post('/fees/monthly-charges', async (req, res) => res.status(201).json(await chargeClassMonthly(scope(req), readClassMonthlyCharge(jsonBody(req)), req.user, req)));
   router.post('/fees/obligations/:id/adjust', async (req, res) => {
     await adjustObligation(scope(req), req.params.id, readObligationAdjustment(jsonBody(req)), req.user, req);
     res.json({ ok: true });
@@ -142,8 +156,21 @@ export function mountFeeRoutes(router, scopeOf, role) {
     const result = await recordPayment(scope(req), readPayment(jsonBody(req)), req.user, req);
     res.status(result.repeated ? 200 : 201).json(result);
   });
+  // One parent paying for several children at once: a payment and receipt per child, all or none.
+  router.post('/fees/family-payments', async (req, res) => {
+    const result = await recordFamilyPayment(scope(req), readFamilyPayment(jsonBody(req)), req.user, req);
+    res.status(result.repeated ? 200 : 201).json(result);
+  });
   router.get('/fees/payments/:id', async (req, res) => res.json(await getPayment(scope(req), req.params.id)));
   router.post('/fees/payments/:id/reverse', async (req, res) => res.json(await reversePayment(scope(req), req.params.id, readReasonOnly(jsonBody(req)), req.user, req)));
+  // Several receipts in one PDF (a family payment): /fees/receipts/pdf?ids=a,b,c
+  router.get('/fees/receipts/pdf', async (req, res) => {
+    const ids = typeof req.query.ids === 'string' ? req.query.ids.split(',').filter(Boolean) : [];
+    const receipts = await findScopedReceipts(scope(req), ids);
+    const settings = await feeSettingsOf(scope(req).school.id);
+    const format = ['a4', 'a5', 'thermal'].includes(req.query.format) ? req.query.format : settings.receiptFormat;
+    sendFile(res, receiptsPdf(receipts, { format, lang: requestLanguage(req) }), PDF);
+  });
   router.get('/fees/receipts/:id/pdf', async (req, res) => {
     const receipt = await findScopedReceipt(scope(req), req.params.id);
     const settings = await feeSettingsOf(scope(req).school.id);

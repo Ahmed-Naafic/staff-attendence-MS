@@ -28,6 +28,8 @@ export const loadAssignmentHistory = (id) => apiRequest(path(id, '/assignments')
 
 /** values: { name, phone, jobTitle, email?, password } */
 export const createStaff = async (values) => (await apiRequest('/manager/staff', { method: 'POST', body: values })).staff;
+/** School Owner: add a staff member to one of the school's branches. */
+export const createStaffInBranch = async (branchId, values) => (await apiRequest('/owner/staff', { method: 'POST', body: { ...values, branchId } })).staff;
 /** values: any of { name, phone, jobTitle, email } */
 export const updateStaff = async (id, values) => (await apiRequest(path(id), { method: 'PATCH', body: values })).staff;
 export const suspendStaff = async (id, reason) => (await apiRequest(path(id, '/suspend'), { method: 'POST', body: { reason } })).staff;

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { BellRing, CheckCircle2, Clock, MessageCircle, Send, Users, XCircle } from 'lucide-react';
+import { BellRing, CalendarPlus, CheckCircle2, Clock, MessageCircle, Send, Users, XCircle } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Alert, Badge, Button, Card, ErrorState, Input, Pagination, Table, TableBody, TableCell, TableEmpty, TableHead, TableHeaderCell, TableLoading, TableRow, Tabs } from '../../../components/ui';
 import { useApiData } from '../../../hooks/useApiData.js';
 import { requestFailure } from '../../../hooks/useDialogForm.js';
+import { ClassChargeModal } from '../components/ClassChargeModal.jsx';
 import { FeeFilters, FeePage, Money, Stat, StatRow, StatusBadge, useFeeRole } from '../components/FeeShell.jsx';
 import { loadAccounts, loadReminders, logReminder } from '../data/feeApi.js';
 import { ACCOUNT_STATUS, dateTimeText, dayText, money } from '../utils/feeFormat.js';
@@ -17,12 +18,12 @@ const STATUS_TABS = [
   { value: 'cleared', label: tr('Cleared') },
 ];
 
-function Accounts({ status }) {
+function Accounts({ status, version = 0 }) {
   const role = useFeeRole();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [filters, setFilters] = useState({ academicYear: '', branch: '', class: '', section: '', q: '', status: params.get('status') ?? 'all', page: 1, pageSize: 20 });
-  const data = useApiData(() => loadAccounts(role, filters), `accounts|${JSON.stringify(filters)}`, { delayMs: filters.q ? 250 : 0 });
+  const data = useApiData(() => loadAccounts(role, filters), `accounts|${JSON.stringify(filters)}|${version}`, { delayMs: filters.q ? 250 : 0 });
   const d = data.data;
   const currency = status.currency;
   const set = (k, v) => setFilters((f) => ({ ...f, [k]: v, page: k === 'page' ? v : 1 }));
@@ -38,7 +39,7 @@ function Accounts({ status }) {
       )}
       <Card className="p-4">
         <FeeFilters status={status} value={filters} onChange={setFilters}>
-          <Input label={tr('Search')} type="search" size="sm" placeholder={tr('Name or Student ID…')} value={filters.q} onChange={(e) => set('q', e.target.value)} fieldClassName="sm:col-span-2" />
+          <Input label={tr('Search')} type="search" size="sm" placeholder={tr('Name, Student ID or parent phone…')} value={filters.q} onChange={(e) => set('q', e.target.value)} fieldClassName="sm:col-span-2" />
         </FeeFilters>
       </Card>
       <Card className="overflow-hidden">
@@ -160,13 +161,35 @@ function Reminders({ status }) {
 }
 
 export default function StudentFeesPage() {
+  const role = useFeeRole();
   const [tab, setTab] = useState('accounts');
+  const [charging, setCharging] = useState(false);
+  const [version, setVersion] = useState(0);
+  const [notice, setNotice] = useState('');
   return (
-    <FeePage title={tr('Student Fees')} description={tr('Every student\'s financial account: what they owe, what they paid, and what is overdue.')}>
+    <FeePage
+      title={tr('Student Fees')}
+      description={tr('Every student\'s financial account: what they owe, what they paid, and what is overdue.')}
+      primaryAction={(s) => s.permissions.charge && <Button leftIcon={CalendarPlus} onClick={() => setCharging(true)}>{tr('Charge monthly fee')}</Button>}
+    >
       {(status) => (
         <div className="flex flex-col gap-4">
+          {notice && <Alert variant="success" onDismiss={() => setNotice('')}>{notice}</Alert>}
           <Tabs id="student-fees" label={tr('Student fees')} value={tab} onChange={setTab} tabs={[{ value: 'accounts', label: tr('Accounts') }, { value: 'reminders', label: tr('Parent reminders') }]} />
-          {tab === 'accounts' ? <Accounts status={status} /> : <Reminders status={status} />}
+          {tab === 'accounts' ? <Accounts status={status} version={version} /> : <Reminders status={status} />}
+          {status.permissions.charge && (
+            <ClassChargeModal
+              role={role}
+              status={status}
+              open={charging}
+              onClose={() => setCharging(false)}
+              onDone={(r) => {
+                setCharging(false);
+                setVersion((n) => n + 1);
+                setNotice(tr('Monthly fee charged to {count} students ({money}).', { count: r.charged, money: money(r.total, status.currency) }));
+              }}
+            />
+          )}
         </div>
       )}
     </FeePage>

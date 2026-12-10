@@ -116,6 +116,34 @@ export function readStudentRegistration(body, { role, today }) {
   return { profile: values, branchId: owner ? body.branchId : undefined, confirmDuplicate: body.confirmDuplicate === true };
 }
 
+/** One row of a bulk registration: its profile (other columns are ignored) → { values, errors }. */
+export function readProfileRow(row, today) {
+  const picked = Object.fromEntries(PROFILE_FIELDS.filter((f) => row?.[f] !== undefined).map((f) => [f, row[f]]));
+  return readProfile(picked, { partial: false, today });
+}
+
+export const BULK_MAX_ROWS = 500;
+
+/**
+ * A bulk registration: { rows: [profile], branchId (Owner), sectionId? (enroll them all there),
+ * confirm?: [row numbers registered although a possible duplicate] }. Rows are checked one by one by
+ * the service (readProfileRow), so every row's problems can be shown.
+ */
+export function readBulkRegistration(body, { role }) {
+  const owner = role === 'OWNER';
+  refuseUnknown(body, ['rows', 'sectionId', 'confirm', ...(owner ? ['branchId'] : [])], owner ? {} : { branchId: 'Students are registered in your own branch; the branch comes from your account.' });
+  const errors = {};
+  if (!Array.isArray(body.rows) || !body.rows.length) errors.rows = 'Add at least one student.';
+  else if (body.rows.length > BULK_MAX_ROWS) errors.rows = `At most ${BULK_MAX_ROWS} students at once.`;
+  else if (body.rows.some((r) => !r || typeof r !== 'object' || Array.isArray(r))) errors.rows = 'Each row is one student.';
+  if (owner && !isUuid(body.branchId)) errors.branchId = 'Choose a branch.';
+  if (body.sectionId !== undefined && body.sectionId !== null && !isUuid(body.sectionId)) errors.sectionId = 'Choose a section.';
+  const confirm = body.confirm ?? [];
+  if (!Array.isArray(confirm) || confirm.some((n) => !Number.isInteger(n))) errors.confirm = 'Confirm rows by number.';
+  check(errors);
+  return { rows: body.rows, branchId: owner ? body.branchId : undefined, sectionId: body.sectionId || null, confirm: new Set(confirm) };
+}
+
 /** Any profile fields. The Student ID, school, branch and status never change here. */
 export function readStudentUpdate(body, { today }) {
   refuseUnknown(body, PROFILE_FIELDS, { branchId: 'A student’s branch cannot be changed.' });
@@ -125,15 +153,19 @@ export function readStudentUpdate(body, { today }) {
   return values;
 }
 
-/** Enrollment: { sectionId } — the academic year, class and branch are the section's. */
+/**
+ * Enrollment: { sectionId, confirmDuplicate? } — the academic year, class and branch are the section's.
+ * `confirmDuplicate: true` enrolls even when a student with the same full name is already in the class.
+ */
 export function readEnrollment(body) {
-  refuseUnknown(body, ['sectionId'], {
+  refuseUnknown(body, ['sectionId', 'confirmDuplicate'], {
     academicYearId: 'The academic year is the section’s; choose a section of that year.',
     classId: 'The class is the section’s; choose a section of that class.',
     branchId: 'The branch is the section’s.',
   });
   if (!isUuid(body.sectionId)) throw badRequest('Choose a section.', { sectionId: 'Choose a section.' });
-  return { sectionId: body.sectionId };
+  if (body.confirmDuplicate !== undefined && typeof body.confirmDuplicate !== 'boolean') throw badRequest('"confirmDuplicate" must be true or false.');
+  return { sectionId: body.sectionId, confirmDuplicate: body.confirmDuplicate === true };
 }
 
 /** Enrollment change: { sectionId?, result? ('PASSED' | 'FAILED' | null) }. */
@@ -164,6 +196,24 @@ export function readTransferOut(body) {
   if (!errors.reason && values.reason.length < 3) errors.reason = 'Reason must be at least 3 characters.';
   check(errors);
   return values;
+}
+
+/**
+ * Possible duplicates → keep one: { remove: [student id] (1–10), reason (3–300), confirm: 'REMOVE' }.
+ * The confirmation word makes the deletion a deliberate step (it cannot be undone).
+ */
+export function readKeepDuplicate(body) {
+  refuseUnknown(body, ['remove', 'reason', 'confirm', 'merge']);
+  const values = {};
+  const errors = {};
+  if (!Array.isArray(body.remove) || !body.remove.length || body.remove.length > 10 || !body.remove.every(isUuid)) errors.remove = 'Choose the registrations to remove (1–10).';
+  else values.remove = [...new Set(body.remove)];
+  readText(body, 'reason', { label: 'Reason', required: true, max: 300 }, values, errors);
+  if (!errors.reason && values.reason.length < 3) errors.reason = 'Reason must be at least 3 characters.';
+  if (body.confirm !== 'REMOVE') errors.confirm = 'Confirm with "REMOVE": the removed registrations cannot be restored.';
+  if (body.merge !== undefined && typeof body.merge !== 'boolean') errors.merge = '"merge" must be true or false.';
+  check(errors);
+  return { remove: values.remove, reason: values.reason, merge: body.merge === true };
 }
 
 /** Move to another branch (School Owner): the section there and a reason. */
@@ -205,14 +255,17 @@ export function readStudentListQuery(query, { role }) {
 // ---- promotion ----------------------------------------------------------------------------------
 
 /** New batch: { fromYearId, toYearId } (the branch is the Manager's). */
-export function readPromotionStart(body) {
-  refuseUnknown(body, ['fromYearId', 'toYearId'], { branchId: 'The branch comes from your account.' });
+/** { fromYearId, toYearId }, and the branch for the School Owner ({ role: 'OWNER' }: branchId required). */
+export function readPromotionStart(body, { role } = {}) {
+  const owner = role === 'OWNER';
+  refuseUnknown(body, ['fromYearId', 'toYearId', ...(owner ? ['branchId'] : [])], owner ? {} : { branchId: 'The branch comes from your account.' });
   const errors = {};
+  if (owner && !isUuid(body.branchId)) errors.branchId = 'Choose the branch.';
   if (!isUuid(body.fromYearId)) errors.fromYearId = 'Choose the previous academic year.';
   if (!isUuid(body.toYearId)) errors.toYearId = 'Choose the new academic year.';
   if (!errors.fromYearId && body.fromYearId === body.toYearId) errors.toYearId = 'Choose a different academic year.';
   check(errors);
-  return { fromYearId: body.fromYearId, toYearId: body.toYearId };
+  return { fromYearId: body.fromYearId, toYearId: body.toYearId, ...(owner && { branchId: body.branchId }) };
 }
 
 /** Decision changes: { items: [{ id, decision, targetSectionId? }] } (1–2000 at once). */

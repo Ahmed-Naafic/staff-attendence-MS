@@ -10,7 +10,7 @@ import { lockActiveSchool, lockOperatingBranch } from '../branches/branches.serv
 import { sectionDisplayName } from '../classes/classInput.js';
 import { createNotifications } from '../notifications/notify.js';
 import { findExam } from './examinations.service.js';
-import { sheetRows } from './examMarks.service.js';
+import { markRows } from './examMarks.service.js';
 import { effectiveExamSettings } from './examSettings.js';
 import { computeSection, gradeFor, summarize, yearFinal } from './resultsEngine.js';
 
@@ -44,30 +44,63 @@ async function bandsFor(client, schoolId, examTypeId) {
   return { name: scale?.name ?? null, bands: (scale?.bands ?? []).map((b) => ({ label: b.label, minPercent: num(b.minPercent), maxPercent: num(b.maxPercent), points: num(b.points), passes: b.passes, remark: b.remark })) };
 }
 
-/** Everything the calculation needs for one section: papers, students, entries, sheets' states, settings, scale. */
-async function sectionInputs(client, exam, section) {
-  const papers = await client.examPaper.findMany({ where: { examinationId: exam.id, classId: section.classId }, include: { subject: { select: { id: true, name: true } } }, orderBy: { subject: { name: 'asc' } } });
-  const sheets = await client.examMarkSheet.findMany({ where: { examinationId: exam.id, sectionId: section.id } });
-  const students = new Map();
-  const entries = new Map();
-  for (const p of papers) {
-    const rows = await sheetRows(client, { id: p.id }, { id: section.id }, sheets.find((s) => s.paperId === p.id) ?? null);
-    for (const r of rows) {
-      students.set(r.student.id, r.student);
-      entries.set(`${p.id}|${r.student.id}`, { marks: r.marks, absent: r.absent, excused: r.excused });
+/**
+ * Everything the calculation needs for each of `sections` of one examination: papers, students,
+ * entries, sheets' states, settings, scale. Read for all the sections at once (a handful of queries
+ * however many classes; one by one, a school with many classes waited for hundreds of queries).
+ * `parallel` (outside a transaction): the reads run at the same time. → Map(section id → inputs).
+ */
+async function sectionsInputs(client, exam, sections, { parallel = false } = {}) {
+  const out = new Map();
+  if (!sections.length) return out;
+  const run = async (reads) => (parallel ? Promise.all(reads.map((r) => r())) : reads.reduce(async (done, r) => [...(await done), await r()], Promise.resolve([])));
+  const sectionIds = sections.map((s) => s.id);
+  const branchIds = [...new Set(sections.map((s) => s.branchId))];
+  const [papers, sheets, scale, ...branchSettings] = await run([
+    () => client.examPaper.findMany({ where: { examinationId: exam.id, classId: { in: [...new Set(sections.map((s) => s.classId))] } }, include: { subject: { select: { id: true, name: true } } }, orderBy: { subject: { name: 'asc' } } }),
+    () => client.examMarkSheet.findMany({ where: { examinationId: exam.id, sectionId: { in: sectionIds } } }),
+    () => bandsFor(client, exam.schoolId, exam.examTypeId),
+    ...branchIds.map((b) => () => effectiveExamSettings(exam.schoolId, b, client)),
+  ]);
+  const settingsOf = new Map(branchIds.map((b, i) => [b, branchSettings[i]]));
+  // Each paper's rows as sheetRows gives them: its seated students (else the section's active
+  // students) and the marks of its sheet.
+  const student = { select: { id: true, firstName: true, middleName: true, lastName: true, studentNumber: true } };
+  const [seats, enrolled, marks] = await run([
+    () => (papers.length ? client.examSeat.findMany({ where: { sectionId: { in: sectionIds }, sitting: { paperId: { in: papers.map((p) => p.id) } } }, select: { attendance: true, sectionId: true, sitting: { select: { paperId: true } }, student } }) : []),
+    () => client.enrollment.findMany({ where: { sectionId: { in: sectionIds }, status: 'ACTIVE' }, select: { sectionId: true, student } }),
+    () => (sheets.length ? client.examMark.findMany({ where: { sheetId: { in: sheets.map((x) => x.id) } } }) : []),
+  ]);
+  for (const section of sections) {
+    const own = papers.filter((p) => p.classId === section.classId);
+    const ownSheets = sheets.filter((x) => x.sectionId === section.id);
+    const ownSeats = seats.filter((x) => x.sectionId === section.id);
+    const ownEnrolled = enrolled.filter((e) => e.sectionId === section.id);
+    const students = new Map();
+    const entries = new Map();
+    for (const p of own) {
+      const sheet = ownSheets.find((x) => x.paperId === p.id);
+      const seated = ownSeats.filter((x) => x.sitting.paperId === p.id);
+      const list = seated.length ? seated.map((x) => ({ student: x.student, attendance: x.attendance?.toLowerCase() ?? null, seated: true })) : ownEnrolled.map((e) => ({ student: e.student, attendance: null, seated: false }));
+      for (const r of markRows(list, sheet ? marks.filter((m) => m.sheetId === sheet.id) : [])) {
+        students.set(r.student.id, r.student);
+        entries.set(`${p.id}|${r.student.id}`, { marks: r.marks, absent: r.absent, excused: r.excused });
+      }
     }
+    out.set(section.id, {
+      papers: own.map((p) => ({ id: p.id, subject: p.subject.name, maxMarks: p.maxMarks })),
+      students: [...students.values()].sort((a, b) => a.name.localeCompare(b.name)),
+      entries,
+      settings: settingsOf.get(section.branchId),
+      scale,
+      sheets: { approved: own.filter((p) => ownSheets.some((x) => x.paperId === p.id && x.status === 'APPROVED')).length, total: own.length },
+    });
   }
-  const [settings, scale] = await Promise.all([effectiveExamSettings(exam.schoolId, section.branchId, client), bandsFor(client, exam.schoolId, exam.examTypeId)]);
-  const approved = papers.filter((p) => sheets.some((s) => s.paperId === p.id && s.status === 'APPROVED')).length;
-  return {
-    papers: papers.map((p) => ({ id: p.id, subject: p.subject.name, maxMarks: p.maxMarks })),
-    students: [...students.values()].sort((a, b) => a.name.localeCompare(b.name)),
-    entries,
-    settings,
-    scale,
-    sheets: { approved, total: papers.length },
-  };
+  return out;
 }
+
+/** One section's inputs (see sectionsInputs). */
+const sectionInputs = async (client, exam, section, options) => (await sectionsInputs(client, exam, [section], options)).get(section.id);
 
 const toStored = (r) => ({
   student: r.student,
@@ -88,6 +121,53 @@ async function storedResults(client, set, revision) {
   return rows
     .map((r) => toStored({ ...r, student: { id: r.student.id, name: studentName(r.student), number: r.student.studentNumber } }))
     .sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || a.student.name.localeCompare(b.student.name));
+}
+
+/**
+ * The stored results of several result sets at once: [[set, revision]] → Map(set id → rows, as
+ * storedResults). `figuresOnly`: only what the class figures need (percent, passed, grade, rank),
+ * without each paper and the student (a fraction of the data).
+ */
+async function storedResultsOf(client, wanted, { figuresOnly = false } = {}) {
+  const out = new Map(wanted.map(([set]) => [set.id, []]));
+  if (!wanted.length) return out;
+  const where = { OR: wanted.map(([set, revision]) => ({ resultSetId: set.id, revision })) };
+  if (figuresOnly) {
+    const rows = await client.examResult.findMany({ where, select: { resultSetId: true, studentId: true, percent: true, passed: true, grade: true, rank: true } });
+    for (const r of rows) out.get(r.resultSetId).push({ student: { id: r.studentId, name: '' }, papers: [], percent: num(r.percent), passed: r.passed, grade: r.grade, rank: r.rank });
+    return out;
+  }
+  const rows = await client.examResult.findMany({ where, include: { student: { select: { id: true, firstName: true, middleName: true, lastName: true, studentNumber: true } } } });
+  for (const r of rows) out.get(r.resultSetId).push(toStored({ ...r, student: { id: r.student.id, name: studentName(r.student), number: r.student.studentNumber } }));
+  for (const list of out.values()) list.sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || a.student.name.localeCompare(b.student.name));
+  return out;
+}
+
+const shownRevision = (set, status) => (status === 'approved' ? set.revision + 1 : set.revision);
+
+/**
+ * Several sections' results as they stand (resultsForSection for each), read together, outside a
+ * transaction. → [{ status, provisional, papers, students, summary, sheets, set }] in the sections'
+ * order. `figuresOnly`: stored results carry only what the summary needs (see storedResultsOf).
+ */
+export async function resultsForSections(client, exam, sections, { figuresOnly = false } = {}) {
+  const sets = sections.length ? await client.examResultSet.findMany({ where: { examinationId: exam.id, sectionId: { in: sections.map((s) => s.id) } } }) : [];
+  const setOf = new Map(sets.map((x) => [x.sectionId, x]));
+  const statusOf = (s) => STATUS(setOf.get(s.id)?.status);
+  const drafts = sections.filter((s) => statusOf(s) === 'draft');
+  const stored = sections.filter((s) => statusOf(s) !== 'draft').map((s) => [setOf.get(s.id), shownRevision(setOf.get(s.id), statusOf(s))]);
+  const [inputs, rows] = await Promise.all([sectionsInputs(client, exam, drafts, { parallel: true }), storedResultsOf(client, stored, { figuresOnly })]);
+  return sections.map((s) => {
+    const status = statusOf(s);
+    if (status === 'draft') {
+      const input = inputs.get(s.id);
+      const computed = computeSection({ ...input, bands: input.scale.bands });
+      return { status, provisional: true, papers: input.papers, students: computed.students, summary: computed.summary, sheets: input.sheets, set: setOf.get(s.id) ?? null };
+    }
+    const students = rows.get(setOf.get(s.id).id);
+    const papers = students[0]?.papers.map((p) => ({ id: p.paperId, subject: p.subject, maxMarks: p.maxMarks })) ?? [];
+    return { status, provisional: status !== 'published', papers, students, summary: summarize(students.map((r) => ({ ...r, missingPapers: 0 })), []), sheets: null, set: setOf.get(s.id) };
+  });
 }
 
 /**
@@ -134,23 +214,10 @@ export async function listResults(scope, examId, { branch }) {
     select: { id: true, name: true, classId: true, branchId: true, class: { select: { name: true, sequence: true } }, branch: { select: { id: true, name: true } } },
     orderBy: [{ class: { sequence: 'asc' } }, { nameKey: 'asc' }],
   });
-  const sets = await prisma.examResultSet.findMany({ where: { examinationId: exam.id, sectionId: { in: sections.map((s) => s.id) } } });
-  const items = [];
-  for (const s of sections) {
-    const set = sets.find((x) => x.sectionId === s.id) ?? null;
-    const status = STATUS(set?.status);
-    let summary;
-    let sheets;
-    if (status === 'draft') {
-      const input = await sectionInputs(prisma, exam, s);
-      summary = computeSection({ ...input, bands: input.scale.bands }).summary;
-      sheets = input.sheets;
-    } else {
-      const stored = await storedResults(prisma, set, status === 'approved' ? set.revision + 1 : set.revision);
-      summary = summarize(stored.map((r) => ({ ...r, missingPapers: 0 })), []);
-      sheets = null;
-    }
-    items.push({
+  const results = await resultsForSections(prisma, exam, sections, { figuresOnly: true });
+  const items = sections.map((s, i) => {
+    const { status, set, summary, sheets } = results[i];
+    return {
       section: { id: s.id, name: sectionName(s), branch: s.branch, class: { id: s.classId, name: s.class.name } },
       status,
       revision: set?.revision ?? 0,
@@ -158,8 +225,8 @@ export async function listResults(scope, examId, { branch }) {
       summary: { students: summary.students, passed: summary.passed, passRate: summary.passRate, average: summary.average },
       publishedAt: set?.publishedAt?.toISOString() ?? null,
       actions: { approve: status === 'draft' && sheets?.approved === sheets?.total && sheets?.total > 0, publish: status === 'approved' && canPublish(scope, exam) },
-    });
-  }
+    };
+  });
   const counts = { draft: 0, approved: 0, published: 0 };
   for (const i of items) counts[i.status] += 1;
   return { examination: { id: exam.id, name: exam.name, level: exam.branchId ? 'branch' : 'school', status: exam.status.toLowerCase() }, counts, items };
@@ -172,7 +239,7 @@ export async function getSectionResults(scope, examId, sectionId) {
   const section = await sectionOf(prisma, scope, exam, sectionId);
   const [set, today] = await Promise.all([prisma.examResultSet.findUnique({ where: { examinationId_sectionId: { examinationId: exam.id, sectionId: section.id } }, include: { revisions: { orderBy: { revision: 'desc' } } } }), calendarToday()]);
   const status = STATUS(set?.status);
-  const input = await sectionInputs(prisma, exam, section);
+  const input = await sectionInputs(prisma, exam, section, { parallel: true });
   let students;
   let papers = input.papers;
   if (status === 'draft') students = computeSection({ ...input, bands: input.scale.bands }).students;
@@ -392,65 +459,57 @@ export async function reportCards(scope, examId, sectionId, { student } = {}) {
 }
 
 /**
- * The class result sheet of a section: every student on one list (landscape), ranked, with each
- * paper's marks, the total, percentage, grade and result, and the class figures below.
+ * The class's results on one sheet, as on the screen: a row per student (rank, name, each paper's %,
+ * total, %, grade, result) and the class figures. Landscape when there are many papers.
  */
-export async function classResultSheet(scope, examId, sectionId) {
+export async function classResultsSheet(scope, examId, sectionId) {
   const prisma = getPrisma();
   const r = await getSectionResults(scope, examId, sectionId);
   if (!r.students.length) throw notFound('No results to print.');
   const exam = await prisma.examination.findUnique({ where: { id: examId }, select: { academicYear: { select: { name: true } }, academicPeriod: { select: { name: true } }, school: { select: { name: true } } } });
   const state = r.status === 'published' ? '' : r.status === 'approved' ? ' · approved, not published' : ' · DRAFT: not approved';
-  const doc = new PdfReport({ title: `Class results · ${r.examination.name}`, subtitle: `${exam.academicYear.name}${exam.academicPeriod ? ` · ${exam.academicPeriod.name}` : ''} · ${r.section.name} · ${r.section.branch.name}${state}`, school: exam.school.name, landscape: true });
-  const many = r.papers.length > 8;
-  const cell = (x) => (!x ? '—' : x.status === 'absent' ? 'AB' : x.status === 'excused' ? 'EX' : x.marks === null || x.marks === undefined ? '—' : String(x.marks));
-  const columns = [
-    { label: '#', width: 0.45, align: 'right' },
-    { label: 'Student', width: many ? 2.2 : 2.8, bold: true },
-    { label: 'Adm. No.', width: 1 },
-    ...r.papers.map((p) => ({ label: `${p.subject} (${p.maxMarks})`, width: 0.8, align: 'right' })),
-    { label: 'Total', width: 1, align: 'right' },
-    { label: '%', width: 0.7, align: 'right' },
-    { label: 'Grade', width: 0.6 },
-    { label: 'Result', width: 0.9 },
-  ];
-  if (r.settings.showRank) columns.splice(columns.length - 1, 0, { label: 'Position', width: 0.75, align: 'right' });
-  const rows = [...r.students]
-    .sort((x, y) => (x.rank ?? 1e9) - (y.rank ?? 1e9) || x.student.name.localeCompare(y.student.name))
-    .map((s, i) => {
-      const row = [
-        String(i + 1),
-        s.student.name,
-        s.student.number ?? '',
-        ...r.papers.map((p) => cell(s.papers.find((x) => x.paperId === p.id))),
-        `${s.totalMarks} / ${s.totalMax}`,
-        s.percent === null ? '—' : s.percent.toFixed(2),
-        s.grade ?? '—',
-        s.passed === null ? 'Incomplete' : s.passed ? 'Passed' : 'Not passed',
-      ];
-      if (r.settings.showRank) row.splice(row.length - 1, 0, s.rank ? String(s.rank) : '—');
-      return row;
-    });
-  doc.table(columns, rows, { size: many ? 7.5 : 8.5, minRowHeight: 16 });
-  const pct = (v) => (v === null || v === undefined ? '—' : `${Number(v).toFixed(2)} %`);
+  const doc = new PdfReport({
+    title: `Class results · ${r.examination.name}`,
+    subtitle: `${exam.academicYear.name}${exam.academicPeriod ? ` · ${exam.academicPeriod.name}` : ''} · ${r.section.name} · ${r.section.branch.name}${state}`,
+    school: exam.school.name,
+    landscape: r.papers.length > 5,
+  });
+  const pct = (v) => (v === null || v === undefined ? '—' : v.toFixed(2));
+  const paperCell = (x) => (!x || x.status === 'missing' ? '—' : x.status === 'excused' ? 'EX' : x.status === 'absent' && x.marks === null ? 'AB' : pct(x.percent));
+  const rows = [...r.students].sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || a.student.name.localeCompare(b.student.name));
+  doc.table(
+    [
+      { label: 'Rank', width: 0.65, align: 'right' },
+      { label: 'Student', width: 1.8, bold: true },
+      { label: 'Adm. No.', width: 1 },
+      ...r.papers.map((p) => ({ label: p.subject, width: 1.15, align: 'right' })),
+      { label: 'Total', width: 0.9, align: 'right' },
+      { label: '%', width: 0.7, align: 'right' },
+      { label: 'Grade', width: 0.75 },
+      { label: 'Result', width: 0.9 },
+    ],
+    rows.map((s) => [
+      s.rank ? String(s.rank) : '—',
+      s.student.name,
+      s.student.number ?? '',
+      ...r.papers.map((p) => paperCell(s.papers.find((x) => x.paperId === p.id))),
+      `${s.totalMarks ?? '—'}/${s.totalMax ?? '—'}`,
+      pct(s.percent),
+      s.grade ?? '—',
+      s.passed === null || s.passed === undefined ? 'Incomplete' : s.passed ? 'Passed' : 'Not passed',
+    ]),
+    { size: r.papers.length > 6 ? 7.5 : 8.5, wrapHeader: true },
+  );
   doc.facts(
     [
       ['Students', String(r.summary.students)],
-      ['Passed', `${r.summary.passed} of ${r.summary.withResult ?? r.summary.students}`],
-      ['Pass rate', pct(r.summary.passRate)],
-      ['Class average', pct(r.summary.average)],
-      ['Highest', pct(r.summary.highest)],
-      ['Lowest', pct(r.summary.lowest)],
+      ['Passed', `${r.summary.passed}${r.summary.passRate === null ? '' : ` (${pct(r.summary.passRate)} %)`}`],
+      ['Average', r.summary.average === null ? '—' : `${pct(r.summary.average)} %`],
+      ['Highest · lowest', `${pct(r.summary.highest)} · ${pct(r.summary.lowest)}`],
     ],
-    6,
+    4,
   );
-  doc.paragraph(`AB absent · EX excused. Pass marks: ${r.settings.passPercent} % a paper; ${r.settings.overallPassPercent} % overall with at most ${r.settings.maxFailedSubjects} paper(s) failed. ${r.settings.absentCountsAsZero ? 'An absent paper counts as zero.' : 'An absent paper is left out.'}`, { size: 8 });
-  doc.ensure(50);
-  doc.y += 24;
-  for (const [k, x] of [['Class teacher', 0], ['Head of school', 300]]) {
-    doc.doc.line(doc.margin + x, doc.y, doc.margin + x + 200, doc.y, '8794A8');
-    doc.doc.text(k, doc.margin + x, doc.y + 12, { size: 8, color: '6B7A90' });
-  }
+  doc.paragraph(`Subject columns are percentages. AB absent · EX excused · — no mark. Pass marks: ${r.settings.passPercent} % a paper; ${r.settings.overallPassPercent} % overall with at most ${r.settings.maxFailedSubjects} paper(s) failed.`, { size: 8 });
   const safe = (t) => String(t).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
   return { buffer: doc.toBuffer(), filename: `class-results-${safe(r.examination.name)}-${safe(r.section.name)}.pdf`, missingCharacters: doc.doc.missingCharacters };
 }

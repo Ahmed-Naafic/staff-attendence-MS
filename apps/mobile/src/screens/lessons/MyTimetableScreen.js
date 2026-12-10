@@ -73,6 +73,8 @@ export default function MyTimetableScreen({ navigation }) {
         refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}
         contentContainerStyle={{ padding: space(5), paddingTop: 0, flexGrow: 1 }}
         stickySectionHeadersEnabled={false}
+        // A teacher's week is a few dozen lessons: render it all at once so every day is there without waiting.
+        initialNumToRender={80}
         ListHeaderComponent={
           <View style={{ gap: space(3), marginBottom: space(2) }}>
             {!data && error ? <Notice title={t('Your week could not be loaded')} message={userMessage(error)} onRetry={load} /> : null}

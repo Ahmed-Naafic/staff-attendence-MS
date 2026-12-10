@@ -240,7 +240,7 @@ export function PaperModal({ role, examId, classes, options, paper, classId, ope
               label={tr('Subject')}
               required
               placeholder={tr('Choose a subject')}
-              options={(options?.subjects ?? []).filter((s) => !taken.includes(s.id)).map((s) => ({ value: s.id, label: s.code ? `${s.name} (${s.code})` : s.name }))}
+              options={(options?.subjects ?? []).filter((s) => !taken.includes(s.id)).map((s) => ({ value: s.id, label: s.code ? s.name : s.name }))}
               {...field('subject')}
             />
           </>

@@ -12,12 +12,28 @@ import { loadAttendanceSession, loadSessionHistory, refreshClassList, saveAttend
 import { changedMarks, countsText, draftFrom, EFFECTIVE_LABELS, EFFECTIVE_VARIANTS, markProblems, markRemaining, needsReason, STATE_LABELS, STATUS_OPTIONS } from '../utils/attendanceRules.js';
 
 import { t } from '../../../i18n/index.js';
-const TONES = {
-  present: 'border-success bg-success-soft text-success-fg',
-  absent: 'border-error bg-error-soft text-error-fg',
-  late: 'border-warning bg-warning-soft text-warning-fg',
-  excused: 'border-info bg-info-soft text-info-fg',
+/** The checked circle of each status takes the status colour. */
+const RADIO_TONES = {
+  present: 'checked:border-success',
+  absent: 'checked:border-error',
+  late: 'checked:border-warning',
+  excused: 'checked:border-info',
 };
+const radioClass =
+  'size-5 shrink-0 cursor-pointer appearance-none rounded-pill border-2 border-border-input bg-surface transition-colors checked:border-[6px] hover:border-fg-muted ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+
+/** Who saved the marks shown, once for the whole list: the names and the latest time. */
+function markersOf(students) {
+  const marked = students.filter((s) => s.markedBy);
+  if (!marked.length) return null;
+  const names = [...new Set(marked.map((s) => s.markedBy))];
+  const last = marked.map((s) => s.markedAt).filter(Boolean).sort().at(-1);
+  return { names, last };
+}
+
+/** Managers start from everyone present: only the exceptions need a click. */
+const startDraft = (data) => (data.canMark ? markRemaining(data.students, draftFrom(data.students), 'present') : draftFrom(data.students));
 
 /** One session: the class list fixed when it opened, each student's mark, and (Managers) marking. */
 export default function AttendanceSessionPage() {
@@ -36,12 +52,12 @@ export default function AttendanceSessionPage() {
   useEffect(() => {
     if (!loaded.data) return;
     setData(loaded.data);
-    setDraft(draftFrom(loaded.data.students));
+    setDraft(startDraft(loaded.data));
     setProblems({});
   }, [loaded.data]);
 
   const pending = useMemo(() => (data ? changedMarks(data.students, draft) : []), [data, draft]);
-  const unmarked = data ? data.students.filter((s) => !draft[s.student.id]?.status).length : 0;
+  const markers = useMemo(() => (data ? markersOf(data.students) : null), [data]);
 
   if (!data) {
     return (
@@ -59,7 +75,7 @@ export default function AttendanceSessionPage() {
   };
   const apply = (next, text) => {
     setData(next);
-    setDraft(draftFrom(next.students));
+    setDraft(startDraft(next));
     setProblems({});
     setMessage(text ? { variant: 'success', text } : null);
   };
@@ -153,9 +169,7 @@ export default function AttendanceSessionPage() {
       <Card className="overflow-hidden">
         {canMark && (
           <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
-            <Button size="sm" variant="outline" disabled={!unmarked} onClick={() => setDraft((d) => markRemaining(students, d, 'present'))}>
-             {t('Mark the rest present')}{unmarked ? ` (${unmarked})` : ''}
-            </Button>
+            <span className="me-auto text-body-sm text-fg-secondary">{t('Everyone starts as present: change only the students who are absent, late or excused.')}</span>
             <Button size="sm" variant="ghost" leftIcon={UserPlus} disabled={saving} onClick={addNewStudents}>
              {t('Add newly enrolled students')}
             </Button>
@@ -170,9 +184,10 @@ export default function AttendanceSessionPage() {
             return (
               <li key={s.student.id} className={cn('flex flex-col gap-2 p-3 sm:flex-row sm:items-start sm:justify-between', changed && 'bg-interactive-soft/40')}>
                 <div className="min-w-0">
-                  <span className="me-2 text-caption tabular-nums text-fg-muted">{i + 1}</span>
-                  <span className="font-medium">{s.student.name}</span>
-                  <span className="ms-2 text-caption text-fg-muted">{s.student.number}</span>
+                  <p>
+                    <span className="me-2 text-caption tabular-nums text-fg-muted">{i + 1}</span>
+                    <span className="font-medium">{s.student.name}</span>
+                  </p>
                   <div className="mt-1 flex flex-wrap gap-2">
                     {!canMark || !changed ? <Badge variant={EFFECTIVE_VARIANTS[s.effective]}>{EFFECTIVE_LABELS[s.effective]}</Badge> : <Badge variant="accent">{t('Not saved')}</Badge>}
                     {s.excuse && <Badge variant="info">{t('Excused:')} {s.excuse.reason}</Badge>}
@@ -182,30 +197,23 @@ export default function AttendanceSessionPage() {
                   </div>
                   {s.reason && !showReason && <p className="mt-1 text-caption text-fg-secondary">{t('Reason:')} {s.reason}</p>}
                   {s.note && <p className="text-caption text-fg-secondary">{t('Note:')} {s.note}</p>}
-                  {s.markedBy && <p className="text-caption text-fg-muted">{t('Marked by {markedBy},', { markedBy: s.markedBy })} {formatDateTime(s.markedAt)}</p>}
                 </div>
                 {canMark && (
                   <div className="flex flex-col gap-2 sm:items-end">
-                    <div role="radiogroup" aria-label={t('Attendance of {name}', { name: s.student.name })} className="flex gap-1">
-                      {STATUS_OPTIONS.map((o) => {
-                        const on = d.status === o.value;
-                        return (
-                          <button
-                            key={o.value}
-                            type="button"
-                            role="radio"
-                            aria-checked={on}
-                            title={o.label}
-                            onClick={() => edit(s.student.id, { status: o.value })}
-                            className={cn(
-                              'min-w-20 rounded-md border px-2 py-1.5 text-body-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
-                              on ? TONES[o.value] : 'border-border bg-surface text-fg-secondary hover:bg-muted',
-                            )}
-                          >
-                            {o.label}
-                          </button>
-                        );
-                      })}
+                    <div role="radiogroup" aria-label={t('Attendance of {name}', { name: s.student.name })} className="flex flex-wrap gap-x-4 gap-y-2">
+                      {STATUS_OPTIONS.map((o) => (
+                        <label key={o.value} className="inline-flex cursor-pointer items-center gap-1.5 text-body-sm">
+                          <input
+                            type="radio"
+                            name={`mark-${s.student.id}`}
+                            value={o.value}
+                            checked={d.status === o.value}
+                            onChange={() => edit(s.student.id, { status: o.value })}
+                            className={cn(radioClass, RADIO_TONES[o.value])}
+                          />
+                          {o.label}
+                        </label>
+                      ))}
                     </div>
                     {showReason && (
                       <Input
@@ -224,10 +232,15 @@ export default function AttendanceSessionPage() {
             );
           })}
         </ul>
+        {markers && (
+          <p className="border-t border-border px-3 py-2 text-caption text-fg-muted">
+            {t('Marked by {names} Â· last saved {time}', { names: markers.names.join(', '), time: markers.last ? formatDateTime(markers.last) : 'â€”' })}
+          </p>
+        )}
         {canMark && (
           <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-border bg-elevated p-3">
             <span className="text-body-sm text-fg-secondary">{pending.length ? t('{length} unsaved change{v2}', { length: pending.length, v2: pending.length === 1 ? '' : 's' }) : t('All changes saved')}</span>
-            <Button variant="outline" disabled={!pending.length || saving} onClick={() => setDraft(draftFrom(students))}>
+            <Button variant="outline" disabled={!pending.length || saving} onClick={() => setDraft(startDraft(data))}>
              {t('Undo changes')}
             </Button>
             <Button loading={saving} disabled={!pending.length} onClick={save}>

@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { CalendarClock, Pencil } from 'lucide-react';
 import { PageContainer, PageHeader } from '../../../components/layout';
-import { Alert, Badge, Button, Card, EmptyState, ErrorState, Modal, Skeleton, Spinner } from '../../../components/ui';
+import { Alert, Badge, Button, Card, EmptyState, ErrorState, Modal, Select, Skeleton, Spinner } from '../../../components/ui';
+import { useSession } from '../../auth';
+import { loadOwnerBranches } from '../../classes/data/classesApi.js';
 import { useApiData } from '../../../hooks/useApiData.js';
 import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { ScheduleEditorModal } from '../components/ScheduleEditorModal.jsx';
@@ -11,7 +14,7 @@ import { whenText } from '../utils/scheduleRules.js';
 
 import { t } from '../../../i18n/index.js';
 const NOT_OPERATING = {
-  branch_suspended: t('Your branch is suspended.'),
+  branch_suspended: t('The branch is suspended.'),
   school_suspended: t('Your school is suspended.'),
 };
 const STATES = {
@@ -39,8 +42,8 @@ function VersionCard({ title, version, action }) {
 }
 
 /** Every version, newest effective date first, with the period it applies (or that it was cancelled). */
-function History({ version }) {
-  const { status, data, retry } = useApiData(loadVersions, `versions|${version}`);
+function History({ version, branchId }) {
+  const { status, data, retry } = useApiData(() => loadVersions(branchId), `versions|${branchId ?? ''}|${version}`);
   if (!data) {
     if (status === 'loading') return <Spinner size="sm" label={t('Loading schedule history')} />;
     return (
@@ -73,7 +76,7 @@ function History({ version }) {
   );
 }
 
-function CancelScheduledModal({ scheduled, open, onClose, onDone }) {
+function CancelScheduledModal({ scheduled, branchId, open, onClose, onDone }) {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveOnce] = useState(createSingleFlight);
@@ -87,7 +90,7 @@ function CancelScheduledModal({ scheduled, open, onClose, onDone }) {
     setError('');
     setSaving(true);
     try {
-      const page = await cancelScheduledSchedule();
+      const page = await cancelScheduledSchedule(branchId);
       setSaving(false);
       onDone(page);
     } catch (failed) {
@@ -124,33 +127,82 @@ function CancelScheduledModal({ scheduled, open, onClose, onDone }) {
 }
 
 /**
- * Manager schedule: the schedule in effect, a scheduled change, and the history of versions for
- * the Manager's own branch, with Change Schedule and Cancel Scheduled Change. Read only while the
- * branch or school is suspended. Times are in the platform time zone.
+ * Staff schedule: the schedule in effect, a scheduled change, and the history of versions of a
+ * branch, with Set/Change Schedule and Cancel Scheduled Change. Manager: their own branch. School
+ * Owner: any branch of the school, chosen above (`?branch=`, the first branch by default), same rules.
+ * Read only while the branch or school is suspended. Times are in the platform time zone.
  */
 export default function SchedulePage() {
+  const { user } = useSession();
+  const owner = user.role === 'OWNER';
+  const [params, setParams] = useSearchParams();
+  const branches = useApiData(() => (owner ? loadOwnerBranches() : Promise.resolve([])), `schedule-branches|${owner}`);
+  const branchList = branches.data ?? [];
+  const chosen = params.get('branch');
+  const branchId = owner ? (branchList.some((b) => b.id === chosen) ? chosen : (branchList[0]?.id ?? null)) : null;
+  const branch = branchList.find((b) => b.id === branchId);
   const [version, setVersion] = useState(0);
-  const { status, data, retry } = useApiData(loadSchedule, `schedule|${version}`);
+  const { status, data, retry } = useApiData(
+    () => (owner && !branchId ? Promise.resolve(null) : loadSchedule(branchId)),
+    `schedule|${branchId ?? ''}|${version}`,
+  );
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
-  const blocked = data && !data.canChange ? t('The schedule cannot be changed while your branch or school is suspended.') : undefined;
+  const blocked = data && !data.canChange ? t('The schedule cannot be changed while the branch or school is suspended.') : undefined;
   const done = (message) => () => {
     setDialog(null);
     setNotice(message);
     setVersion((n) => n + 1);
   };
+  const chooseBranch = (id) => {
+    setNotice('');
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      next.set('branch', id);
+      return next;
+    });
+  };
+  const noBranches = owner && branches.status === 'success' && !branchList.length;
 
   return (
     <PageContainer>
       <PageHeader
-        title={t('Schedule')}
-        description={data ? t('Shifts and check-out for your branch. Times are in {timeZone}; today is {today}.', { timeZone: data.timeZone, today: data.today }) : t('Shifts and check-out for your branch.')}
+        title={owner ? t('Staff Schedule') : t('Schedule')}
+        description={
+          owner
+            ? data
+              ? t('Staff shifts and check-out for each branch. Times are in {timeZone}; today is {today}.', { timeZone: data.timeZone, today: data.today })
+              : t('Staff shifts and check-out for each branch.')
+            : data
+              ? t('Shifts and check-out for your branch. Times are in {timeZone}; today is {today}.', { timeZone: data.timeZone, today: data.today })
+              : t('Shifts and check-out for your branch.')
+        }
         primaryAction={
           <Button leftIcon={Pencil} onClick={() => setDialog('edit')} unavailableReason={blocked} disabled={!data}>
             {data?.current || data?.scheduled ? t('Change Schedule') : t('Set Schedule')}
           </Button>
         }
       />
+
+      {owner && branchList.length > 0 && (
+        <Select
+          label={t('Branch')}
+          fieldClassName="w-full sm:w-72"
+          options={branchList.map((b) => ({ value: b.id, label: b.name }))}
+          value={branchId ?? ''}
+          onChange={(e) => chooseBranch(e.target.value)}
+        />
+      )}
+      {owner && branches.status === 'error' && (
+        <Card>
+          <ErrorState title={t('The branches could not be loaded')} description={t('Check your connection and try again.')} onRetry={branches.retry} />
+        </Card>
+      )}
+      {noBranches && (
+        <Card>
+          <EmptyState icon={CalendarClock} title={t('No branches yet')} description={t('Add a branch first; each branch has its own staff schedule.')} />
+        </Card>
+      )}
 
       {data && !data.canChange && (
         <Alert variant="warning" title={t('Read only')}>
@@ -168,7 +220,7 @@ export default function SchedulePage() {
           <ErrorState title={t('The schedule could not be loaded')} description={t('Check your connection and try again.')} onRetry={retry} />
         </Card>
       )}
-      {!data && status !== 'error' && (
+      {!data && status !== 'error' && !noBranches && branches.status !== 'error' && (
         <div aria-busy="true" aria-label={t('Loading the schedule')} className="flex flex-col gap-4">
           <Skeleton className="h-40" />
           <Skeleton className="h-24" />
@@ -185,9 +237,13 @@ export default function SchedulePage() {
                 icon={CalendarClock}
                 title={t('No schedule in effect')}
                 description={
-                  data.scheduled
-                    ? t('Your branch\'s first schedule starts on {whenText}. Until then it has no working days.', { whenText: whenText(data.scheduled) })
-                    : t('Set your branch’s shifts and check-out setting. Until a schedule starts, your branch has no working days.')
+                  owner
+                    ? data.scheduled
+                      ? t('{branch}’s first schedule starts on {whenText}. Until then it has no working days.', { branch: branch?.name ?? '', whenText: whenText(data.scheduled) })
+                      : t('Set {branch}’s staff shifts and check-out setting. Until a schedule starts, the branch has no working days.', { branch: branch?.name ?? '' })
+                    : data.scheduled
+                      ? t('Your branch\'s first schedule starts on {whenText}. Until then it has no working days.', { whenText: whenText(data.scheduled) })
+                      : t('Set your branch’s shifts and check-out setting. Until a schedule starts, your branch has no working days.')
                 }
               />
             </Card>
@@ -207,13 +263,14 @@ export default function SchedulePage() {
             <h2 id="schedule-history" className="text-card-title text-fg">
               {t('History')}
             </h2>
-            <History version={version} />
+            <History version={version} branchId={branchId} />
           </section>
         </>
       )}
 
       <ScheduleEditorModal
         page={data}
+        branchId={branchId}
         open={dialog === 'edit'}
         onClose={() => setDialog(null)}
         onSaved={(page) =>
@@ -226,7 +283,7 @@ export default function SchedulePage() {
           )()
         }
       />
-      <CancelScheduledModal scheduled={data?.scheduled} open={dialog === 'cancel'} onClose={() => setDialog(null)} onDone={done('The scheduled change was cancelled.')} />
+      <CancelScheduledModal scheduled={data?.scheduled} branchId={branchId} open={dialog === 'cancel'} onClose={() => setDialog(null)} onDone={done('The scheduled change was cancelled.')} />
     </PageContainer>
   );
 }

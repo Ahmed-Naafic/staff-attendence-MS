@@ -20,6 +20,16 @@ import { ThemeProvider } from './app/providers/ThemeProvider.jsx';
 import { SessionProvider } from './features/auth/SessionProvider.jsx';
 import { BrandingProvider } from './features/branding';
 import './index.css';
+import { registerServiceWorker, watchInstall } from './pwa/pwaState.js';
+import { PwaUpdateBanner } from './pwa/PwaComponents.jsx';
+import { watchStaleBuild } from './app/stale/staleBuild.js';
+
+// Installable web app (docs/pwa.md): the install offer is caught as early as possible; the service
+// worker (static files only, never /api) runs in production builds only.
+// A tab left open across a deploy reloads onto the new build (app/stale/staleBuild.js).
+watchStaleBuild();
+watchInstall();
+registerServiceWorker({ enabled: import.meta.env.PROD });
 
 // The page's language and direction (Arabic: right to left) before anything renders.
 document.documentElement.lang = getLanguage();
@@ -31,6 +41,7 @@ createRoot(document.getElementById('root')).render(
       <BrandingProvider>
         <SessionProvider>
           <AppRouter />
+          <PwaUpdateBanner />
         </SessionProvider>
       </BrandingProvider>
     </ThemeProvider>

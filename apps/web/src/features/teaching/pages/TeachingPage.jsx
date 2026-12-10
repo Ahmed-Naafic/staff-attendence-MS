@@ -38,16 +38,9 @@ import { ASSIGNMENT_STATES, assignmentActions, periodText, ROLE_LABELS } from '.
 import { t as tr } from '../../../i18n/index.js';
 const YEAR_SUFFIX = { current: ' (current)', planned: ' (planned)', closed: ' (closed)' };
 
-function TeacherName({ a, showHome }) {
-  return (
-    <span className="flex flex-col">
-      <span className="font-medium text-fg">{a.teacher.name}</span>
-      <span className="text-caption text-fg-muted">
-        {a.teacher.staffId}
-        {showHome && a.teacher.homeBranch && a.teacher.homeBranch.id !== a.branch.id ? tr(' · home branch {name}', { name: a.teacher.homeBranch.name }) : ''}
-      </span>
-    </span>
-  );
+/** The Teacher column shows only the teacher's name. */
+function TeacherName({ a }) {
+  return <span className="font-medium text-fg">{a.teacher.name}</span>;
 }
 
 /** Actions for one assignment: change the last day, cancel (not started), or why not. */
@@ -118,10 +111,7 @@ function TeachersPanel({ role, owner, year, branch, version, onView }) {
               {items.map((t) => (
                 <TableRow key={t.id}>
                   <TableCell>
-                    <span className="flex flex-col">
-                      <span className="font-medium text-fg">{t.name}</span>
-                      <span className="text-caption text-fg-muted">{t.staffId}</span>
-                    </span>
+                    <span className="font-medium text-fg">{t.name}</span>
                   </TableCell>
                   <TableCell className="text-fg-secondary">{t.jobTitle}</TableCell>
                   {owner && <TableCell className="text-fg-secondary">{t.homeBranch?.name ?? '—'}</TableCell>}
@@ -256,7 +246,7 @@ export default function TeachingPage({ fixedTab = null }) {
           {owner && (
             <Select
               label={tr('Branch')}
-              options={[{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+              options={[{ value: '', label: tr('All branches') }, ...(branches.data ?? []).map((b) => ({ value: b.id, label: b.name }))]}
               value={branch}
               onChange={(e) => set('branch', e.target.value)}
             />
@@ -311,7 +301,7 @@ export default function TeachingPage({ fixedTab = null }) {
               {data.classTeachers.map((a) => (
                 <li key={a.id} className="flex flex-wrap items-center justify-between gap-3">
                   <span className="flex flex-wrap items-center gap-3">
-                    <TeacherName a={a} showHome />
+                    <TeacherName a={a} />
                     <Badge variant={ASSIGNMENT_STATES[a.state].variant}>{ASSIGNMENT_STATES[a.state].label}</Badge>
                     <span className="text-small text-fg-muted">{periodText(a)}</span>
                   </span>
@@ -352,7 +342,7 @@ export default function TeachingPage({ fixedTab = null }) {
                         <ul className="flex flex-col gap-2">
                           {row.teachers.map((a) => (
                             <li key={a.id} className="flex flex-wrap items-center gap-3">
-                              <TeacherName a={a} showHome />
+                              <TeacherName a={a} />
                               <Badge variant={ASSIGNMENT_STATES[a.state].variant}>{ASSIGNMENT_STATES[a.state].label}</Badge>
                               <span className="text-small text-fg-muted">{periodText(a)}</span>
                               {rowActions(a)}
@@ -462,7 +452,7 @@ export default function TeachingPage({ fixedTab = null }) {
                       </TableCell>
                       <TableCell>{a.role === 'class' ? ROLE_LABELS.class : a.subject.name}</TableCell>
                       <TableCell>
-                        <TeacherName a={a} showHome />
+                        <TeacherName a={a} />
                       </TableCell>
                       <TableCell className="whitespace-nowrap text-fg-secondary">{periodText(a)}</TableCell>
                       <TableCell>

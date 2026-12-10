@@ -7,6 +7,7 @@ import { OPERATION_TIMEOUT_MS, PRODUCTION_CONFIRMATION, stampName } from './back
 import { providerHttpError, startOperation } from './backups.service.js';
 import * as neon from './neon.js';
 import { verifyStagedDatabase } from './verify.js';
+import { notifySuperAdmins } from '../notifications/platformAlerts.js';
 
 /*
  * Restore Management (docs/data-backup/recovery-procedures.md). Two separate, explicit steps:
@@ -60,6 +61,7 @@ async function fail(op, code, message, { actor, req, now = new Date(), cleanup =
   const prisma = getPrisma();
   if (cleanup && op.branchId) await neon.deleteBranch(op.branchId).catch(() => {});
   await prisma.backupOperation.update({ where: { id: op.id }, data: { status: 'FAILED', finishedAt: now, errorCode: code, errorMessage: String(message).slice(0, 300) } });
+  await notifySuperAdmins('RESTORE_FAILED', { reason: String(message).slice(0, 200) }, { dedupeKey: `restore-failed:${op.id}` });
   await recordAuditEvent({
     action: AUDIT_ACTIONS.RESTORE_FAILED,
     result: 'FAILURE',

@@ -20,13 +20,13 @@ export function Card({ variant = 'default', as: Tag = 'div', className, children
 /** Title row with optional description and an action on the right (e.g. "View all"). */
 export function CardHeader({ title, description, action, titleAs: Title = 'h3', className, children }) {
   return (
-    <div className={cn('flex items-start justify-between gap-4 px-5 pt-5', className)}>
-      <div className="flex min-w-0 flex-col gap-0.5">
+    <div className={cn('flex flex-wrap items-start justify-between gap-x-4 gap-y-3 px-5 pt-5', className)}>
+      <div className="flex min-w-0 flex-[1_1_14rem] flex-col gap-0.5">
         {title && <Title className="text-card-title text-fg">{title}</Title>}
         {description && <p className="text-small text-fg-muted">{description}</p>}
         {children}
       </div>
-      {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
+      {action && <div className="flex max-w-full flex-wrap items-center gap-2">{action}</div>}
     </div>
   );
 }

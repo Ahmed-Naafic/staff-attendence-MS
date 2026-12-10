@@ -26,6 +26,7 @@ import { localDateTime, zonedInstant } from '../../src/common/zonedTime.js';
 import { nameKey } from '../../src/features/branches/branchInput.js';
 import { phoneKey } from '../../src/features/schools/schoolInput.js';
 import { studentNameKey } from '../../src/features/students/studentInput.js';
+import { formatStudentNumber } from '../../src/features/students/studentNumber.js';
 import { addDays, AREAS, dbDate, FAMILY, FEMALE, insertMany, iso, MALE, newId, pad, rngFrom, weekday } from './util.js';
 
 const DAY_ORDER = ['SAT', 'SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI'];
@@ -206,9 +207,10 @@ export async function seedBase(prisma, ctx, log) {
   const existingEnrollments = await prisma.enrollment.findMany({ where: { academicYearId: cur.id } });
   const students = [];
   const enrollments = [];
-  const studentSeq = Object.fromEntries(branches.map((b) => [b.id, b.studentSequence]));
+  // Student IDs are numbered per school (C0001â€¦), shared by all branches.
+  let studentSeq = (await prisma.school.findUnique({ where: { id: school.id }, select: { studentSequence: true } })).studentSequence;
   const addStudent = (branch, cls, registeredOn, ageAt, extra = {}) => {
-    studentSeq[branch.id] += 1;
+    studentSeq += 1;
     const gender = rng() < 0.5 ? 'MALE' : 'FEMALE';
     const firstName = pick(gender === 'MALE' ? MALE : FEMALE);
     const middleName = pick(MALE);
@@ -218,7 +220,7 @@ export async function seedBase(prisma, ctx, log) {
       id: newId(),
       schoolId: school.id,
       branchId: branch.id,
-      studentNumber: `${branch.code}-S${pad(studentSeq[branch.id], 4)}`,
+      studentNumber: formatStudentNumber(school, studentSeq),
       firstName,
       middleName,
       lastName,
@@ -375,7 +377,8 @@ export async function seedBase(prisma, ctx, log) {
       // People.
       await createMany('user', [...managers, ...staff]);
       await createMany('managerAssignment', managers.map((m) => ({ id: newId(), managerId: m.id, branchId: m.branchId, startedAt: m.createdAt })));
-      for (const b of branches) await tx.branch.update({ where: { id: b.id }, data: { staffSequence: staffSeq[b.id], studentSequence: studentSeq[b.id] } });
+      for (const b of branches) await tx.branch.update({ where: { id: b.id }, data: { staffSequence: staffSeq[b.id] } });
+      await tx.school.update({ where: { id: school.id }, data: { studentSequence: studentSeq } });
 
       // Students, enrollments, promotion.
       await createMany('student', students);

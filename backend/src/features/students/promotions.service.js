@@ -46,6 +46,14 @@ async function findBatch(client, scope, id) {
   return batch;
 }
 
+/**
+ * Locks the student records of a promotion's branch: the Manager's own branch, or (School Owner) the
+ * branch of the promotion.
+ */
+async function lockPromotionBranch(tx, scope, id) {
+  await lockBranchForStudents(tx, scope, scope.branch?.id ?? (await findBatch(tx, scope, id)).branchId);
+}
+
 async function findYear(client, scope, id, label) {
   const year = isUuid(id) ? await client.academicYear.findFirst({ where: { id, schoolId: scope.school.id } }) : null;
   if (!year) throw notFound(`${label} not found.`);
@@ -202,7 +210,7 @@ export async function getPromotion(scope, id) {
   };
 }
 
-// ---- preparing (Manager, own branch) ---------------------------------------------------------------
+// ---- preparing (Manager: own branch; School Owner: the branch chosen) -----------------------------
 
 /** Adds items for eligible enrollments not in the batch yet, drops draft items no longer eligible, and refreshes recommendations. */
 async function syncItems(tx, scope, batch) {
@@ -239,9 +247,11 @@ async function syncItems(tx, scope, batch) {
 
 /**
  * Step 1–3: starts the branch's promotion from one academic year to a later one, or resumes the existing
- * one (one per branch and pair of years). The new year must be planned or current.
+ * one (one per branch and pair of years). The new year must be planned or current. The branch: the
+ * Manager's, or the one the School Owner chose (branchId).
  */
-export async function startPromotion(scope, { fromYearId, toYearId }, user, req) {
+export async function startPromotion(scope, { fromYearId, toYearId, branchId: chosen }, user, req) {
+  const branchId = scope.branch?.id ?? chosen;
   const prisma = getPrisma();
   const fromYear = await findYear(prisma, scope, fromYearId, 'Previous academic year');
   const toYear = await findYear(prisma, scope, toYearId, 'New academic year');
@@ -250,14 +260,14 @@ export async function startPromotion(scope, { fromYearId, toYearId }, user, req)
 
   const id = await prisma.$transaction(
     async (tx) => {
-      await lockBranchForStudents(tx, scope, scope.branch.id);
+      await lockBranchForStudents(tx, scope, branchId);
       let batch = await tx.promotionBatch.findUnique({
-        where: { branchId_fromYearId_toYearId: { branchId: scope.branch.id, fromYearId, toYearId } },
+        where: { branchId_fromYearId_toYearId: { branchId, fromYearId, toYearId } },
         include: { fromYear: true, toYear: true, branch: { select: { id: true, name: true, code: true } } },
       });
       if (!batch) {
         batch = await tx.promotionBatch.create({
-          data: { schoolId: scope.school.id, branchId: scope.branch.id, fromYearId, toYearId, createdById: user.id, createdByName: user.name },
+          data: { schoolId: scope.school.id, branchId, fromYearId, toYearId, createdById: user.id, createdByName: user.name },
           include: { fromYear: true, toYear: true, branch: { select: { id: true, name: true, code: true } } },
         });
         await recordAuditEvent({
@@ -283,7 +293,7 @@ export async function refreshPromotion(scope, id) {
   const prisma = getPrisma();
   await prisma.$transaction(
     async (tx) => {
-      await lockBranchForStudents(tx, scope, scope.branch.id);
+      await lockPromotionBranch(tx, scope, id);
       const batch = await findBatch(tx, scope, id);
       if (batch.status !== 'DRAFT') throw conflict('NOT_DRAFT', 'This promotion has been confirmed; it can no longer be changed.');
       await syncItems(tx, scope, batch);
@@ -302,7 +312,7 @@ export async function updatePromotionItems(scope, id, changes) {
   const prisma = getPrisma();
   await prisma.$transaction(
     async (tx) => {
-      await lockBranchForStudents(tx, scope, scope.branch.id);
+      await lockPromotionBranch(tx, scope, id);
       const batch = await findBatch(tx, scope, id);
       if (batch.status !== 'DRAFT') throw conflict('NOT_DRAFT', 'This promotion has been confirmed; decisions can no longer be changed.');
       const items = await tx.promotionItem.findMany({ where: { batchId: batch.id, id: { in: changes.map((c) => c.id) } }, include: { fromSection: { include: { class: true } } } });
@@ -342,7 +352,7 @@ export async function confirmPromotion(scope, id, user, req) {
   const prisma = getPrisma();
   await prisma.$transaction(
     async (tx) => {
-      await lockBranchForStudents(tx, scope, scope.branch.id);
+      await lockPromotionBranch(tx, scope, id);
       const batch = await findBatch(tx, scope, id);
       if (batch.status !== 'DRAFT') throw conflict('NOT_DRAFT', 'This promotion has already been confirmed.');
       if (batch.toYear.status === 'CLOSED') throw conflict('YEAR_CLOSED', `${batch.toYear.name} is closed. Students cannot be enrolled in it.`);

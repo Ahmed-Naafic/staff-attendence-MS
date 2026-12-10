@@ -84,7 +84,7 @@ export default function TimetableBuilderPage({ embedded = false, part = null, on
           />
           )}
           {owner && !embedded && (
-            <Select label={tr('Branch')} options={(branches.data ?? []).map((x) => ({ value: x.id, label: `${x.name} (${x.code})` }))} value={branch} onChange={(e) => set('branch', e.target.value)} />
+            <Select label={tr('Branch')} options={(branches.data ?? []).map((x) => ({ value: x.id, label: x.name }))} value={branch} onChange={(e) => set('branch', e.target.value)} />
           )}
           <Input
             label={tr('Plan for')}

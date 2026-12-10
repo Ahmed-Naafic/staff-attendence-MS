@@ -198,7 +198,7 @@ export function EntryModal({ role, year, entry, defaultType, context, open, onCl
           <Select
             label={tr('Branch')}
             required={v.type !== 'school_day'}
-            options={[{ value: '', label: v.type === 'school_day' ? tr('Whole school (every branch)') : tr('Choose a branch') }, ...(context.branches ?? []).map((b) => ({ value: b.id, label: `${b.name} (${b.code})` }))]}
+            options={[{ value: '', label: v.type === 'school_day' ? tr('Whole school (every branch)') : tr('Choose a branch') }, ...(context.branches ?? []).map((b) => ({ value: b.id, label: b.name }))]}
             fieldClassName="sm:col-span-2"
             {...field('branch')}
           />

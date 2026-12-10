@@ -14,7 +14,7 @@ const SHIFTS = [
 ];
 
 test('destinations: active branches of the school except the current one', () => {
-  assert.deepEqual(destinationOptions(BRANCHES, 'b1'), [{ value: 'b2', label: 'North (S-B002)' }]);
+  assert.deepEqual(destinationOptions(BRANCHES, 'b1'), [{ value: 'b2', label: 'North' }]);
 });
 
 test('validation: destination required; the date from tomorrow to a year ahead', () => {

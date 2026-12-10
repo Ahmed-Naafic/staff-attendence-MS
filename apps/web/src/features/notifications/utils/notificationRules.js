@@ -21,6 +21,7 @@ export const CATEGORY_LABELS = {
   TRANSFER: t('Staff transfers'),
   STUDENT_ATTENDANCE: t('Student attendance'),
   EXAMINATION: t('Examinations'),
+  PLATFORM: t('Platform alerts'),
 };
 
 export const CATEGORY_DESCRIPTIONS = {
@@ -36,6 +37,7 @@ export const CATEGORY_DESCRIPTIONS = {
   TRANSFER: t('A staff member is joining your branch, or a transfer was cancelled.'),
   STUDENT_ATTENDANCE: t('Student attendance not taken or incomplete (Managers), and each day’s summary across branches (Owners).'),
   EXAMINATION: t('Invigilation duties and returned marks (staff); results waiting for publication (Owners) or published (Managers).'),
+  PLATFORM: t('New schools, failed backups or restores, and security alerts (Super Admins).'),
 };
 
 /** Owner and Manager pages show absolute times in UTC, labelled (docs/business-rules.md → Owner date display). */

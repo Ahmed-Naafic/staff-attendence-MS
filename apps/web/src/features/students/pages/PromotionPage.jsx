@@ -26,7 +26,7 @@ import { useSession } from '../../auth';
 import { confirmPromotion, loadPromotion, processPromotion, refreshPromotion, retryPromotion, updatePromotionItems } from '../data/studentsApi.js';
 import { DECISION, groupChange, ITEM_STATUS, needsTarget, targetChoices } from '../utils/studentRules.js';
 import { BATCH_STATUS } from './PromotionsPage.jsx';
-
+
 import { t as tr } from '../../../i18n/index.js';
 const PAGE_SIZE = 50;
 const DECISIONS = ['PROMOTE', 'REPEAT', 'TRANSFER_OUT', 'GRADUATE', 'PENDING'];
@@ -77,7 +77,6 @@ export default function PromotionPage() {
   const { batchId } = useParams();
   const { user } = useSession();
   const role = user.role === 'OWNER' ? 'OWNER' : 'MANAGER';
-  const manager = role === 'MANAGER';
   const [data, setData] = useState(null);
   const [loadError, setLoadError] = useState(null);
   const [error, setError] = useState('');
@@ -114,14 +113,14 @@ export default function PromotionPage() {
   // Processing runs call after call (each call works for a limited time) until nothing is waiting.
   const status = data?.batch.status;
   useEffect(() => {
-    if (!manager || status !== 'processing' || processing.current) return undefined;
+    if (status !== 'processing' || processing.current) return undefined;
     let active = true;
     processing.current = true;
     (async () => {
       try {
         let result = data;
         while (active && result.batch.status === 'processing') {
-          result = await processPromotion(batchId);
+          result = await processPromotion(role, batchId);
           if (active) setData(result);
         }
       } catch (failed) {
@@ -134,7 +133,7 @@ export default function PromotionPage() {
       active = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [manager, status, batchId]);
+  }, [status, batchId]);
 
   const items = data?.items ?? [];
   const visible = useMemo(() => {
@@ -170,11 +169,11 @@ export default function PromotionPage() {
 
   const { batch, summary, groups, targets } = data;
   const draft = batch.status === 'draft';
-  const editable = manager && draft;
+  const editable = draft;
   const step = draft ? (summary.missingTargets || summary.decisions.PENDING ? 3 : 4) : 5;
   const processed = summary.status.done + summary.status.failed;
   const toProcess = summary.total - summary.status.excluded;
-  const change = (changes) => act(() => updatePromotionItems(batch.id, changes), tr('The decisions could not be saved. Try again.'));
+  const change = (changes) => act(() => updatePromotionItems(role, batch.id, changes), tr('The decisions could not be saved. Try again.'));
   const shown = visible.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
@@ -185,7 +184,7 @@ export default function PromotionPage() {
         description={tr('{name} ({code}) · prepared by {createdByName}{v4}', { name: batch.branch.name, code: batch.branch.code, createdByName: batch.createdByName, v4: batch.confirmedByName ? ` · confirmed by ${batch.confirmedByName}` : '' })}
         secondaryActions={
           editable && (
-            <Button variant="outline" leftIcon={RefreshCw} loading={busy} onClick={() => act(() => refreshPromotion(batch.id), 'The students could not be reloaded. Try again.')}>
+            <Button variant="outline" leftIcon={RefreshCw} loading={busy} onClick={() => act(() => refreshPromotion(role, batch.id), 'The students could not be reloaded. Try again.')}>
              {tr('Reload Students')}
             </Button>
           )
@@ -237,13 +236,11 @@ export default function PromotionPage() {
           {summary.status.failed > 0 && batch.status === 'completed' && (
             <Alert variant="warning" title={tr('{failed} student(s) were not processed', { failed: summary.status.failed })}>
              {tr('Their errors are listed below (filter “Needs attention”). Fix the cause, then retry: students already processed are never processed twice.')}
-              {manager && (
-                <div className="mt-3">
-                  <Button size="sm" variant="secondary" loading={busy} onClick={() => act(() => retryPromotion(batch.id), 'Retry could not start. Try again.')}>
-                   {tr('Retry Failed Students')}
-                  </Button>
-                </div>
-              )}
+              <div className="mt-3">
+                <Button size="sm" variant="secondary" loading={busy} onClick={() => act(() => retryPromotion(role, batch.id), 'Retry could not start. Try again.')}>
+                  {tr('Retry Failed Students')}
+                </Button>
+              </div>
             </Alert>
           )}
         </Card>
@@ -440,7 +437,7 @@ export default function PromotionPage() {
               disabled={typed !== 'PROCESS'}
               loading={busy}
               onClick={async () => {
-                await act(() => confirmPromotion(batch.id), 'The promotion could not be confirmed. Try again.');
+                await act(() => confirmPromotion(role, batch.id), 'The promotion could not be confirmed. Try again.');
                 setConfirming(false);
               }}
             >

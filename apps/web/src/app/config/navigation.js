@@ -77,7 +77,7 @@ const scheduleGroup = {
 
 /**
  * Everything about staff under one menu: the staff list, their work shifts (Staff Schedule,
- * Manager only: shifts are set per branch) and their attendance reports.
+ * per branch: the Manager their own, the School Owner any branch) and their attendance reports.
  */
 const staffGroup = (role) => ({
   id: 'staff',
@@ -85,7 +85,7 @@ const staffGroup = (role) => ({
   icon: Users,
   children: [
     { to: '/staff', label: t('Staff List'), icon: UserRound },
-    ...(role === 'MANAGER' ? [{ to: '/schedule', label: t('Staff Schedule'), icon: CalendarClock }] : []),
+    { to: '/schedule', label: t('Staff Schedule'), icon: CalendarClock },
     { to: '/attendance', label: t('Staff Attendance'), icon: ClipboardCheck },
     // Phones of the mobile app (at most three per person; revoke, lost or stolen with remote wipe).
     { to: '/staff-devices', label: t('Staff Devices'), icon: Smartphone },

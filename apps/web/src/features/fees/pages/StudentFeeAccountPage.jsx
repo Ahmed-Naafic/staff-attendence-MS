@@ -7,8 +7,10 @@ import { requestFailure } from '../../../hooks/useDialogForm.js';
 import { saveFile } from '../../attendance-reports/utils/exportRules.js';
 import { InvoicePreview, ReasonModal } from '../components/FeeDialogs.jsx';
 import { AdjustmentModal, ChargeModal, GiveDiscountModal, InvoiceCreateModal, MoveBranchModal } from '../components/FeeForms.jsx';
+import { LevelBadge } from '../components/FeeLevelPanels.jsx';
 import { Facts, FeePage, Money, printBlob, Stat, StatRow, StatusBadge, useFeeRole } from '../components/FeeShell.jsx';
 import { PaymentDrawer } from '../components/PaymentDrawer.jsx';
+import { FamilyCard } from '../components/FamilyCard.jsx';
 import { adjustObligation, cancelObligation, downloadReceipt, endAdjustment, loadAccount, markReceiptPrinted, reinstateObligation, revokeDiscount, reversePayment } from '../data/feeApi.js';
 import { ACCOUNT_STATUS, CLEARANCE, dateTimeText, dayText, fromCents, INVOICE_STATUS, KIND_LABEL, money, monthName, obligationState, PAYMENT_STATE, percent, toCents } from '../utils/feeFormat.js';
 
@@ -47,7 +49,6 @@ function Account({ status }) {
   const t = a.totals;
   const current = status.academicYears.find((y) => y.id === a.academicYear?.id) ?? status.academicYears.find((y) => y.status === 'current');
   const student = { id: a.student.id, name: a.student.name, studentNumber: a.student.studentNumber, class: a.enrollment?.section.displayName };
-  const standard = a.obligations.filter((o) => o.kind === 'monthly' && o.status !== 'cancelled').at(-1)?.standardAmount;
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-2 text-small text-fg-muted">
@@ -72,6 +73,7 @@ function Account({ status }) {
             items={[
               { label: tr('New invoice'), icon: FilePlus, onSelect: () => setDialog({ type: 'invoice' }) },
               p.adjust && { label: tr('Adjust monthly fee'), icon: SlidersHorizontal, onSelect: () => setDialog({ type: 'adjust' }) },
+              p.adjust && { label: tr('Set this student\'s fee'), icon: UserRound, onSelect: () => navigate('/fees/structures?tab=student') },
               p.charge && { label: tr('Add a charge'), icon: Plus, onSelect: () => setDialog({ type: 'charge' }) },
               p.assignDiscounts && { label: tr('Give a discount'), icon: Percent, onSelect: () => setDialog({ type: 'discount' }) },
               { label: tr('Clearance details'), icon: ShieldCheck, onSelect: () => navigate(`/fees/clearance/${a.student.id}`) },
@@ -80,6 +82,8 @@ function Account({ status }) {
           />
         </div>
       </Card>
+
+      <FamilyCard family={a.family} currency={currency} selfId={a.student.id} selfBalance={a.allTotals.balance} canPay={p.recordPayments} onPay={(s) => setDialog({ type: 'pay', student: { id: s.id, name: s.name, studentNumber: s.studentNumber, class: s.class } })} onPayAll={() => setDialog({ type: 'pay', include: a.family.students.filter((s) => s.balance > 0) })} />
 
       <Tabs
         id="account-tabs"
@@ -168,7 +172,7 @@ function Account({ status }) {
                   <TableCell>{dayText(o.dueDate)}</TableCell>
                   <TableCell align="right">
                     <Money value={o.standardAmount} currency={currency} />
-                    {o.amount !== o.standardAmount && <span className="block text-caption text-fg-muted">{tr('adjusted')} {money(o.amount, currency)}</span>}
+                    {o.level && o.level !== 'class' && <span className="mt-0.5 flex items-center justify-end gap-1.5 text-caption text-fg-muted"><LevelBadge level={o.level} />{money(o.amount, currency)}</span>}
                   </TableCell>
                   <TableCell align="right">{o.discountAmount ? <span title={o.discounts.map((d) => `${d.name}: ${money(d.amount, currency)}`).join('\n')}>-{money(o.discountAmount, currency)}<span className="block text-caption text-fg-muted">{o.discounts.map((d) => d.name).join(', ')}</span></span> : '—'}</TableCell>
                   <TableCell align="right"><Money value={o.netAmount} currency={currency} /></TableCell>
@@ -266,9 +270,18 @@ function Account({ status }) {
             </ul>
           </Card>
           <Card>
-            <CardHeader title={tr('Individual fee adjustments')} action={p.adjust && <Button size="sm" leftIcon={SlidersHorizontal} onClick={() => setDialog({ type: 'adjust' })}>{tr('Adjust')}</Button>} />
+            <CardHeader
+              title={tr('Monthly fee')}
+              description={a.monthlyFee ? <span className="inline-flex flex-wrap items-center gap-2"><span className="font-semibold text-fg tabular-nums">{money(a.monthlyFee.amount, currency)}</span><LevelBadge level={a.monthlyFee.level} />{a.monthlyFee.name}{a.monthlyFee.level !== 'class' && a.monthlyFee.standard !== a.monthlyFee.amount && <span>{tr('Class fee: {money}', { money: money(a.monthlyFee.standard, currency) })}</span>}</span> : tr('No monthly fee this month.')}
+              action={
+                <span className="flex flex-wrap gap-2">
+                  {p.adjust && <Button size="sm" leftIcon={SlidersHorizontal} onClick={() => setDialog({ type: 'adjust' })}>{tr('Adjust')}</Button>}
+                  <Button size="sm" variant="outline" onClick={() => navigate('/fees/structures?tab=student')}>{tr('Fee Structures')}</Button>
+                </span>
+              }
+            />
             <ul className="divide-y divide-border-subtle px-5 pb-3 text-small">
-              {!a.adjustments.length && <li className="py-3 text-fg-muted">{tr('No adjustments: the class fee applies.')}</li>}
+              {!a.adjustments.length && <li className="py-3 text-fg-muted">{tr('No student fee: their class, section or family fee applies.')}</li>}
               {a.adjustments.map((x) => (
                 <li key={x.id} className="flex items-start justify-between gap-3 py-2.5">
                   <span className="min-w-0">
@@ -276,7 +289,14 @@ function Account({ status }) {
                     <span className="block text-caption text-fg-muted">{monthName(x.fromMonth)} – {x.toMonth ? monthName(x.toMonth) : tr('end of year')} · {x.reason}</span>
                     <span className="block text-caption text-fg-muted">{tr('By {createdBy} (', { createdBy: x.createdBy })}{x.createdByRole?.toLowerCase()}{tr(') on')} {dateTimeText(x.createdAt)}{x.endedAt ? tr(' · ended: {endReason}', { endReason: x.endReason }) : ''}</span>
                   </span>
-                  {x.active ? p.adjust && <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'endAdjustment', adjustment: x })}>{tr('End')}</Button> : <Badge variant="neutral">{tr('Ended')}</Badge>}
+                  {x.active ? (
+                    <span className="flex shrink-0 items-center gap-2">
+                      <LevelBadge level="student" />
+                      {p.adjust && <Button size="sm" variant="ghost" onClick={() => setDialog({ type: 'endAdjustment', adjustment: x })}>{tr('End')}</Button>}
+                    </span>
+                  ) : (
+                    <Badge variant="neutral">{tr('Ended')}</Badge>
+                  )}
                 </li>
               ))}
             </ul>
@@ -303,11 +323,21 @@ function Account({ status }) {
         </Card>
       )}
 
-      <PaymentDrawer role={role} currency={currency} open={dialog?.type === 'pay'} student={student} onClose={() => refresh()} onRecorded={() => setVersion((n) => n + 1)} />
+      <PaymentDrawer role={role} currency={currency} open={dialog?.type === 'pay'} student={dialog?.student ?? student} include={dialog?.include} onClose={() => refresh()} onRecorded={() => setVersion((n) => n + 1)} />
       <InvoiceCreateModal role={role} open={dialog?.type === 'invoice'} status={status} student={student} onClose={() => setDialog(null)} onDone={(r) => setDialog({ type: 'preview', invoiceId: r.single.invoice.id })} />
       <InvoicePreview role={role} invoiceId={dialog?.invoiceId} open={dialog?.type === 'preview'} onClose={() => refresh()} onChanged={() => setVersion((n) => n + 1)} />
-      <AdjustmentModal role={role} open={dialog?.type === 'adjust'} student={student} year={current} currency={currency} standard={standard} onClose={() => setDialog(null)} onDone={(r) => refresh(`Monthly fee adjusted${r.changed ? `; ${r.changed} unpaid month${r.changed === 1 ? '' : 's'} updated` : ''}.`)} />
-      <ChargeModal role={role} open={dialog?.type === 'charge'} student={student} currency={currency} onClose={() => setDialog(null)} onDone={() => refresh('Charge added.')} />
+      <AdjustmentModal
+        role={role}
+        open={dialog?.type === 'adjust'}
+        title={tr('Adjust monthly fee · {name}', { name: student.name })}
+        student={student}
+        year={current}
+        currency={currency}
+        onClose={() => setDialog(null)}
+        onDone={(r) => refresh(r.changed ? tr('Monthly fee adjusted; {count} unpaid months updated.', { count: r.changed }) : tr('Monthly fee adjusted.'))}
+      />
+      <ReasonModal open={dialog?.type === 'endAdjustment'} onClose={() => setDialog(null)} title={tr('End this adjustment?')} description={tr('Monthly fees generated from now on use their class, section or family fee. Fees already charged keep their amounts.')} confirmLabel={tr('End adjustment')} run={({ reason }) => endAdjustment(role, dialog.adjustment.id, reason)} onDone={() => refresh(tr('Adjustment ended.'))} />
+      <ChargeModal role={role} open={dialog?.type === 'charge'} student={student} currency={currency} months={a.enrollment && current?.status === 'current' ? a.months : null} onClose={() => setDialog(null)} onDone={() => refresh('Charge added.')} />
       <GiveDiscountModal role={role} open={dialog?.type === 'discount'} student={student} year={current} currency={currency} onClose={() => setDialog(null)} onDone={(r) => refresh(`Discount given${r.changed ? `; ${r.changed} unpaid fee${r.changed === 1 ? '' : 's'} reduced` : ''}.`)} />
       {p.transferBranch && <MoveBranchModal open={dialog?.type === 'move'} student={student} status={status} currentBranchId={a.student.branch.id} onClose={() => setDialog(null)} onDone={() => refresh(`${student.name} moved. Their account and history came with them.`)} />}
       <ReasonModal open={dialog?.type === 'reverse'} onClose={() => setDialog(null)} title={tr('Reverse payment {v1}?', { v1: dialog?.payment?.receipt?.number ?? '' })} description={tr('{money} goes back onto the fees it paid. The payment stays on record and its receipt is marked VOID.', { money: money(dialog?.payment?.amount, currency) })} confirmLabel={tr('Reverse payment')} run={({ reason }) => reversePayment(role, dialog.payment.id, reason)} onDone={() => refresh('Payment reversed; the receipt is void.')} />
@@ -315,7 +345,6 @@ function Account({ status }) {
       <ReasonModal open={dialog?.type === 'cancelOne'} onClose={() => setDialog(null)} title={tr('Cancel {v1}?', { v1: dialog?.obligation?.title ?? '' })} description={tr('It is no longer owed. It stays on record; anything already paid towards it is kept.')} confirmLabel={tr('Cancel fee')} run={({ reason }) => cancelObligation(role, dialog.obligation.id, reason)} onDone={() => refresh('Fee cancelled.')} />
       <ReasonModal open={dialog?.type === 'reinstate'} onClose={() => setDialog(null)} variant="primary" title={tr('Reinstate {v1}?', { v1: dialog?.obligation?.title ?? '' })} confirmLabel={tr('Reinstate')} run={({ reason }) => reinstateObligation(role, dialog.obligation.id, reason)} onDone={() => refresh('Fee reinstated.')} />
       <ReasonModal open={dialog?.type === 'revokeDiscount'} onClose={() => setDialog(null)} title={tr('Revoke {v1}?', { v1: dialog?.discount?.policy.name ?? '' })} description={tr('Fees not paid at all from the current month lose it. Fees already paid keep their discount.')} confirmLabel={tr('Revoke')} run={({ reason }) => revokeDiscount(role, dialog.discount.id, { reason })} onDone={() => refresh('Discount revoked.')} />
-      <ReasonModal open={dialog?.type === 'endAdjustment'} onClose={() => setDialog(null)} title={tr('End this adjustment?')} description={tr('Monthly fees generated from now on use the class fee. Fees already charged keep their amounts.')} confirmLabel={tr('End adjustment')} run={({ reason }) => endAdjustment(role, dialog.adjustment.id, reason)} onDone={() => refresh('Adjustment ended.')} />
     </div>
   );
 }

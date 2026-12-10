@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { History, Pencil, Plus, Receipt } from 'lucide-react';
-import { Alert, Badge, Button, Card, CardHeader, Checkbox, ErrorState, Input, Modal, Select, Table, TableActions, TableBody, TableCell, TableEmpty, TableHead, TableHeaderCell, TableLoading, TableRow, Textarea } from '../../../components/ui';
+import { Alert, Badge, Button, Card, CardHeader, Checkbox, ErrorState, Input, Modal, Select, Table, TableActions, TableBody, TableCell, TableEmpty, TableHead, TableHeaderCell, TableLoading, TableRow, Tabs, Textarea } from '../../../components/ui';
 import { useApiData } from '../../../hooks/useApiData.js';
 import { requestFailure } from '../../../hooks/useDialogForm.js';
 import { FeePage, Money, useFeeRole } from '../components/FeeShell.jsx';
-import { createStructure, loadExamFees, loadStructures, saveExamFees, updateStructure } from '../data/feeApi.js';
+import { createStructure, endAdjustment, endLevelFee, loadExamFees, loadLevelFees, loadStructures, saveExamFees, updateStructure } from '../data/feeApi.js';
+import { ReasonModal } from '../components/FeeDialogs.jsx';
+import { AdjustmentModal, FamilyFeeModal, SectionFeeModal } from '../components/FeeForms.jsx';
+import { FamilyFeesPanel, SectionFeesPanel, StudentFeesPanel } from '../components/FeeLevelPanels.jsx';
 import { dayText, fromCents, money, monthName, toCents } from '../utils/feeFormat.js';
-
+
 import { t as tr } from '../../../i18n/index.js';
 /** Add or change a class's monthly fee (a change starts from a month not charged yet). */
 function StructureModal({ role, open, onClose, onSaved, structure, data, currency }) {
@@ -127,7 +131,27 @@ function ExamFeesCard({ role, currency, onNotice }) {
       ) : !d.examTypes.length ? (
         <p className="p-5 text-small text-fg-muted">{tr('Add examination types under Examinations → Types & Periods first.')}</p>
       ) : (
-        <div className="overflow-x-auto px-5 pb-5 pt-3" role="region" aria-label={tr('Examination fees')} tabIndex={0}>
+        <>
+        {/* Phones: one block per class with a field per examination type. */}
+        <div className="flex flex-col divide-y divide-border-subtle px-5 pb-5 pt-3 md:hidden">
+          {d.classes.map((c) => (
+            <fieldset key={c.id} className="py-3">
+              <legend className="mb-2 text-small font-medium">{c.name}</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {d.examTypes.map((t) => {
+                  const key = `${c.id}|${t.id}`;
+                  return d.canEdit ? (
+                    <Input key={t.id} label={t.name} size="sm" inputMode="decimal" placeholder={tr('No fee')} value={values[key] ?? ''} onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))} />
+                  ) : (
+                    <div key={t.id} className="text-small"><span className="block text-caption text-fg-muted">{t.name}</span><span className="tabular-nums">{values[key] ? money(toCents(values[key]), currency) : '—'}</span></div>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ))}
+          {error && <Alert variant="error" className="mt-3">{error}</Alert>}
+        </div>
+        <div className="hidden overflow-x-auto px-5 pb-5 pt-3 md:block" role="region" aria-label={tr('Examination fees')} tabIndex={0}>
           <table className="w-full text-small">
             <thead>
               <tr className="text-start text-fg-muted">
@@ -153,35 +177,64 @@ function ExamFeesCard({ role, currency, onNotice }) {
           </table>
           {error && <Alert variant="error" className="mt-3">{error}</Alert>}
         </div>
+        </>
       )}
     </Card>
   );
 }
 
+/** The fee levels, most general first; a student pays the most specific one that applies. */
+const TABS = ['class', 'section', 'family', 'student'];
+
 function Structures({ status }) {
   const role = useFeeRole();
+  const [params, setParams] = useSearchParams();
+  const tab = TABS.includes(params.get('tab')) ? params.get('tab') : 'class';
   const [version, setVersion] = useState(0);
   const [year, setYear] = useState('');
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
   const data = useApiData(() => loadStructures(role, year), `structures|${year}|${version}`);
+  const levels = useApiData(() => (tab === 'class' ? Promise.resolve(null) : loadLevelFees(role, year)), `level-fees|${year}|${version}|${tab === 'class'}`);
   const d = data.data;
   const currency = status.currency;
+  const currentYear = status.academicYears.find((y) => y.status === 'current');
   const done = (message) => {
     setDialog(null);
     setNotice(message);
     setVersion((n) => n + 1);
   };
+  const yearPicker = <Select label={tr('Academic year')} hideLabel size="sm" value={year} onChange={(e) => setYear(e.target.value)} options={[{ value: '', label: tr('Current year') }, ...status.academicYears.map((y) => ({ value: y.id, label: y.name }))]} />;
   return (
     <div className="flex flex-col gap-5">
       {notice && <Alert variant="success" onDismiss={() => setNotice('')}>{notice}</Alert>}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <Tabs
+          id="fee-levels"
+          label={tr('Fee level')}
+          value={tab}
+          onChange={(value) => setParams(value === 'class' ? {} : { tab: value }, { replace: true })}
+          tabs={[
+            { value: 'class', label: tr('Class') },
+            { value: 'section', label: tr('Section') },
+            { value: 'family', label: tr('Family') },
+            { value: 'student', label: tr('Student') },
+          ]}
+        />
+        {tab !== 'class' && yearPicker}
+      </div>
+      {tab === 'section' && <SectionFeesPanel data={levels} currency={currency} onAdd={() => setDialog({ type: 'section' })} onEdit={(fee) => setDialog({ type: 'section', fee })} onEnd={(fee) => setDialog({ type: 'endLevel', fee, name: fee.section.name })} />}
+      {tab === 'family' && <FamilyFeesPanel data={levels} currency={currency} onAdd={() => setDialog({ type: 'family' })} onEdit={(fee) => setDialog({ type: 'family', student: fee.members[0] })} onEnd={(fee) => setDialog({ type: 'endLevel', fee, name: fee.parent || fee.phone })} />}
+      {tab === 'student' && <StudentFeesPanel data={levels} currency={currency} onAdd={() => setDialog({ type: 'student' })} onEnd={(fee) => setDialog({ type: 'endStudent', fee })} />}
+      {tab === 'class' && (
+      <>
       <Card as="section" className="overflow-hidden">
         <CardHeader
           title={tr('Monthly fees by class')}
           description={d?.academicYear ? tr('{name} · a change applies from the month you choose; months already charged keep their amounts.', { name: d.academicYear.name }) : tr('Fee structures belong to an academic year.')}
           action={
-            <div className="flex items-center gap-2">
-              <Select label={tr('Academic year')} hideLabel size="sm" value={year} onChange={(e) => setYear(e.target.value)} options={[{ value: '', label: tr('Current year') }, ...status.academicYears.map((y) => ({ value: y.id, label: y.name }))]} />
+            <div className="flex flex-wrap items-center gap-2">
+              {yearPicker}
               {d?.canEdit && <Button size="sm" leftIcon={Plus} disabled={!d.classesWithout.length} onClick={() => setDialog({ type: 'form' })}>{tr('Add Fee Structure')}</Button>}
             </div>
           }
@@ -189,7 +242,45 @@ function Structures({ status }) {
         {data.status === 'error' && !d ? (
           <ErrorState title={tr('Fee structures could not be loaded')} onRetry={data.retry} />
         ) : (
-          <div className="mt-4 overflow-x-auto" role="region" aria-label={tr('Fee structures')} tabIndex={0}>
+          <>
+          {/* Phones: one card per class instead of a seven-column table. */}
+          <div className="mt-4 md:hidden">
+            {!d && <div className="px-5"><TableLoading columns={2} /></div>}
+            {d && !d.items.length && (
+              <div className="px-5 py-8 text-center">
+                <Receipt className="mx-auto size-8 text-fg-muted" aria-hidden="true" />
+                <p className="mt-2 font-medium">{tr('No fee structures yet')}</p>
+                <p className="text-small text-fg-muted">{d.canEdit ? tr('Add the monthly fee of each class. Monthly fees are then generated on the 1st of every month.') : tr('Your School Owner has not set the fees yet.')}</p>
+              </div>
+            )}
+            {d?.items.length > 0 && (
+              <ul className="divide-y divide-border-subtle border-y border-border-subtle" aria-label={tr('Monthly fee per class')}>
+                {d.items.map((s) => (
+                  <li key={s.id} className="flex flex-col gap-2 px-5 py-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-medium">{s.class.name}</p>
+                        <Badge variant={s.status === 'active' ? 'success' : 'neutral'}>{s.status === 'active' ? tr('Active') : tr('Inactive')}</Badge>
+                      </div>
+                      <div className="text-end">
+                        <Money value={s.monthlyFee} currency={currency} className="text-body font-semibold" />
+                        <span className="block text-caption text-fg-muted">{tr('Monthly fee')}</span>
+                        {s.upcoming && <span className="block text-caption text-fg-muted">{money(s.upcoming.amount, currency)} {tr('from')} {monthName(s.upcoming.effectiveMonth)}</span>}
+                      </div>
+                    </div>
+                    <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-small">
+                      <dt className="text-fg-muted">{tr('Examination fee')}</dt>
+                      <dd className="text-end">{s.examFees.length ? s.examFees.map((e) => <span key={e.id} className="block"><Money value={e.amount} currency={currency} /> <span className="text-caption text-fg-muted">{e.examType.name}</span></span>) : '—'}</dd>
+                      <dt className="text-fg-muted">{tr('Months without fee')}</dt>
+                      <dd className="text-end">{s.excludedMonths.length ? s.excludedMonths.map(monthName).join(', ') : '—'}</dd>
+                    </dl>
+                    {d.canEdit ? <Button size="sm" variant="outline" leftIcon={Pencil} className="self-start" onClick={() => setDialog({ type: 'form', structure: s })}>{tr('Edit')}</Button> : <span className="text-caption text-fg-muted">{tr('Charged')} {s.charged}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className="mt-4 hidden overflow-x-auto md:block" role="region" aria-label={tr('Fee structures')} tabIndex={0}>
             <Table caption={tr('Monthly fee per class')}>
               <TableHead>
                 <TableRow interactive={false}>
@@ -226,18 +317,26 @@ function Structures({ status }) {
               </TableBody>
             </Table>
           </div>
+          </>
         )}
-        {d && <p className="px-5 pb-4 pt-2 text-caption text-fg-muted">{tr('Today')} {dayText(d.today)} {tr('· students are charged from their enrollment month; individual adjustments are made on a student\'s account.')}</p>}
+        {d && <p className="px-5 pb-4 pt-2 text-caption text-fg-muted">{tr('Today')} {dayText(d.today)} {tr('· students are charged from their enrollment month. A section, family or student fee on the other tabs takes the place of the class fee.')}</p>}
       </Card>
       <ExamFeesCard role={role} currency={currency} onNotice={setNotice} />
+      </>
+      )}
       {d?.academicYear && <StructureModal role={role} open={dialog?.type === 'form'} structure={dialog?.structure} data={d} currency={currency} onClose={() => setDialog(null)} onSaved={done} />}
+      <SectionFeeModal role={role} open={dialog?.type === 'section'} fee={dialog?.fee} data={levels.data} currency={currency} onClose={() => setDialog(null)} onDone={() => done(tr('Section fee saved. Months already charged keep their amounts.'))} />
+      <FamilyFeeModal role={role} open={dialog?.type === 'family'} student={dialog?.student} data={levels.data} currency={currency} onClose={() => setDialog(null)} onDone={() => done(tr('Family fee saved. Months already charged keep their amounts.'))} />
+      <AdjustmentModal role={role} open={dialog?.type === 'student'} year={currentYear} currency={currency} onClose={() => setDialog(null)} onDone={(r) => done(r.changed ? tr('Student fee saved; {count} unpaid months updated.', { count: r.changed }) : tr('Student fee saved.'))} />
+      <ReasonModal open={dialog?.type === 'endLevel'} onClose={() => setDialog(null)} title={tr('End the fee of {name}?', { name: dialog?.name ?? '' })} description={tr('Months charged from now on use the next fee that applies. Fees already charged keep their amounts.')} confirmLabel={tr('End fee')} run={({ reason }) => endLevelFee(role, dialog.fee.id, reason)} onDone={() => done(tr('Fee ended.'))} />
+      <ReasonModal open={dialog?.type === 'endStudent'} onClose={() => setDialog(null)} title={tr('End the fee of {name}?', { name: dialog?.fee?.student.name ?? '' })} description={tr('Months charged from now on use the next fee that applies. Fees already charged keep their amounts.')} confirmLabel={tr('End fee')} run={({ reason }) => endAdjustment(role, dialog.fee.id, reason)} onDone={() => done(tr('Fee ended.'))} />
     </div>
   );
 }
 
 export default function FeeStructuresPage() {
   return (
-    <FeePage title={tr('Fee Structures')} description={tr('The monthly fee of each class for the academic year, and examination fees by class and examination type.')}>
+    <FeePage title={tr('Fee Structures')} description={tr('Monthly fees by class, section, family and student, and examination fees by class and examination type.')}>
       {(status) => <Structures status={status} />}
     </FeePage>
   );

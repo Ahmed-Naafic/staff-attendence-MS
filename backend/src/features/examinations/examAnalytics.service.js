@@ -1,6 +1,6 @@
 import { getPrisma } from '../../config/prisma.js';
 import { sectionDisplayName } from '../classes/classInput.js';
-import { resultsForSection } from './examResults.service.js';
+import { resultsForSections } from './examResults.service.js';
 import { findExam } from './examinations.service.js';
 import { effectiveExamSettings } from './examSettings.js';
 
@@ -66,13 +66,15 @@ export async function examAnalytics(scope, examId, { branch }) {
   const all = [];
   const classes = [];
   let provisional = false;
-  for (const s of sections) {
-    const r = await resultsForSection(prisma, exam, s);
+  // All the sections read together (one by one was slow with many classes).
+  const results = await resultsForSections(prisma, exam, sections);
+  sections.forEach((s, i) => {
+    const r = results[i];
     if (r.provisional) provisional = true;
     const name = sectionDisplayName(s.class.name, s.name);
     all.push(...r.students.map((x) => ({ ...x, section: { id: s.id, name }, branch: s.branch })));
     classes.push({ section: { id: s.id, name, branch: s.branch }, status: r.status, ...figures(r.students), ...(advanced && { subjects: bySubject(r.students) }) });
-  }
+  });
   const grades = {};
   for (const s of all) if (s.grade) grades[s.grade] = (grades[s.grade] ?? 0) + 1;
   const withResult = all.filter((s) => s.percent !== null);

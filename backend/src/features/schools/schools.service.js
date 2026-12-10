@@ -7,6 +7,7 @@ import { AUDIT_ACTIONS } from '../audit-logs/auditActions.js';
 import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { dispatch, enqueue, OUTBOX } from '../notifications/outbox.js';
 import { codePrefix } from './schoolInput.js';
+import { notifySuperAdmins } from '../notifications/platformAlerts.js';
 
 const schoolSelect = {
   id: true,
@@ -128,6 +129,8 @@ export async function registerSchool(values, user, req) {
       });
       return created;
     });
+    // The other Super Admins are told (after the school exists; an alert never blocks it).
+    await notifySuperAdmins('SCHOOL_REGISTERED', { schoolName: school.name, schoolCode: school.code, by: user.name }, { dedupeKey: `school-registered:${school.id}`, exceptUserId: user.id });
     return toSchool(school);
   } catch (error) {
     if (isUniqueViolation(error)) {

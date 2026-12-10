@@ -2,12 +2,12 @@ import { useEffect, useId, useState } from 'react';
 import { Button, Input, Modal, Select } from '../../../components/ui';
 import { createSingleFlight } from '../../../lib/singleFlight.js';
 import { PASSWORD_MIN, passwordProblem } from '../../auth/passwordRules.js';
-import { createStaff, updateStaff } from '../data/staffApi.js';
+import { createStaff, createStaffInBranch, updateStaff } from '../data/staffApi.js';
 import { cleanStaffValues, JOB_TITLES, jobTitleFields, jobTitleFrom, OTHER_JOB_TITLE, validateStaff } from '../utils/staffRules.js';
 
 import { t as tr } from '../../../i18n/index.js';
 const DETAILS = ['name', 'phone', 'jobTitle', 'email'];
-const EMPTY = { name: '', phone: '', jobTitleChoice: '', jobTitleOther: '', email: '', password: '' };
+const EMPTY = { branchId: '', name: '', phone: '', jobTitleChoice: '', jobTitleOther: '', email: '', password: '' };
 const fromStaff = (s) => ({ name: s.name, phone: s.phone, ...jobTitleFields(s.jobTitle), email: s.email, password: '' });
 const JOB_TITLE_OPTIONS = [...JOB_TITLES.map((t) => ({ value: t, label: t })), { value: OTHER_JOB_TITLE, label: tr('Other') }];
 
@@ -15,9 +15,10 @@ const JOB_TITLE_OPTIONS = [...JOB_TITLES.map((t) => ({ value: t, label: t })), {
  * Add a staff member (mode "create": details and a temporary password; the account is active at
  * once and its Staff ID is generated) or edit one (mode "edit": details only). `onSaved(staff)` runs
  * after success. `jobTitle` presets a new member's job title (the Teaching page registers teachers
- * here: "Teacher"); `title`, `description` and `submitLabel` change the wording.
+ * here: "Teacher"); `title`, `description` and `submitLabel` change the wording. `branches` (School
+ * Owner, adding): the school's branches; the new member's branch is chosen first.
  */
-export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, title, description, submitLabel }) {
+export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, title, description, submitLabel, branches }) {
   const formId = useId();
   const isCreate = mode === 'create';
   const [values, setValues] = useState(EMPTY);
@@ -28,10 +29,11 @@ export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, 
 
   useEffect(() => {
     if (!open) return;
-    setValues(isCreate || !staff ? { ...EMPTY, ...(jobTitle && jobTitleFields(jobTitle)) } : fromStaff(staff));
+    setValues(isCreate || !staff ? { ...EMPTY, ...(branches?.length === 1 && { branchId: branches[0].id }), ...(jobTitle && jobTitleFields(jobTitle)) } : fromStaff(staff));
     setErrors({});
     setFormError('');
     setSaving(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, isCreate, staff, jobTitle]);
 
   const isOther = values.jobTitleChoice === OTHER_JOB_TITLE;
@@ -43,7 +45,7 @@ export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, 
     if (errors[key]) setErrors(({ [key]: _removed, ...rest }) => rest);
   };
   const focusFirst = (problems) => {
-    const first = [...DETAILS, 'password'].find((field) => problems[field]);
+    const first = ['branchId', ...DETAILS, 'password'].find((field) => problems[field]);
     const target = first === 'jobTitle' ? (isOther ? 'jobTitleOther' : 'jobTitleChoice') : first;
     if (target) document.getElementById(`${formId}-${target}`)?.focus();
   };
@@ -53,6 +55,7 @@ export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, 
     const cleaned = cleanStaffValues({ ...values, jobTitle: jobTitleFrom(values) }, DETAILS);
     const problems = validateStaff(cleaned, DETAILS);
     if (problems.jobTitle && !cleaned.jobTitle) problems.jobTitle = isOther ? tr('Enter the job title.') : tr('Choose a job title.');
+    if (isCreate && branches && !values.branchId) problems.branchId = tr('Choose a branch.');
     if (isCreate) {
       const problem = passwordProblem(values.password, { label: 'a temporary password' });
       if (problem) problems.password = problem;
@@ -65,7 +68,7 @@ export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, 
     setSaving(true);
     try {
       const body = { ...cleaned, email: cleaned.email || (isCreate ? undefined : '') };
-      const saved = isCreate ? await createStaff({ ...body, password: values.password }) : await updateStaff(staff.id, body);
+      const saved = !isCreate ? await updateStaff(staff.id, body) : branches ? await createStaffInBranch(values.branchId, { ...body, password: values.password }) : await createStaff({ ...body, password: values.password });
       setSaving(false);
       setValues(EMPTY);
       onSaved(saved);
@@ -112,6 +115,9 @@ export function StaffFormModal({ mode, staff, open, onClose, onSaved, jobTitle, 
           return saveOnce(save);
         }}
       >
+        {isCreate && branches && (
+          <Select label={tr('Branch')} required placeholder={tr('Choose a branch')} options={branches.map((b) => ({ value: b.id, label: b.name }))} {...field('branchId')} fieldClassName="sm:col-span-2" hint={tr('The Staff ID is that branch’s next number.')} />
+        )}
         <Input label={tr('Full name')} required autoComplete="off" {...field('name')} fieldClassName="sm:col-span-2" />
         <Input label={tr('Phone')} type="tel" required autoComplete="off" placeholder="+252 61 2345678" hint={tr('Staff sign in with this number; it must be unique.')} {...field('phone')} />
         <Select label={tr('Job title')} required placeholder={tr('Choose a job title')} options={JOB_TITLE_OPTIONS} {...field('jobTitleChoice', { error: isOther ? undefined : errors.jobTitle })} />

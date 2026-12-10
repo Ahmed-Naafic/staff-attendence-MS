@@ -49,7 +49,7 @@ function DigestView({ data }) {
               {digest.branches.map((b) => (
                 <TableRow key={b.code} interactive={false}>
                   <TableCell>
-                    {b.name} <span className="text-fg-muted">({b.code})</span>
+                    {b.name}
                   </TableCell>
                   <TableCell align="right">{b.checkIns}</TableCell>
                   <TableCell align="right">{b.late}</TableCell>

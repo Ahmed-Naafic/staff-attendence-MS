@@ -444,12 +444,12 @@ export function SchoolDashboardSkeleton() {
           <Skeleton key={i} className="h-24" />
         ))}
       </div>
-      <div className="grid gap-4 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         <Skeleton className="h-72 xl:col-span-5" />
         <Skeleton className="h-72 xl:col-span-4" />
         <Skeleton className="h-72 xl:col-span-3" />
       </div>
-      <div className="grid gap-4 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         <Skeleton className="h-64 xl:col-span-5" />
         <Skeleton className="h-64 xl:col-span-4" />
         <Skeleton className="h-64 xl:col-span-3" />

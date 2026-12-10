@@ -14,13 +14,13 @@ test('navigation: the school schedule pages (year, calendar, bells, timetables) 
     for (const to of SCHEDULE_PAGES) assert.ok(!top.some((i) => i.to === to), `${role}: ${to} is only in the group`);
     const all = links(role).map((l) => l.to);
     assert.equal(new Set(all).size, all.length, `${role}: no page twice`);
-    assert.ok(!all.includes('/schedule') || role === 'MANAGER', 'Staff Schedule is only the Manager menu');
+    assert.ok(!all.includes('/schedule') || role === 'MANAGER' || role === 'OWNER', 'Staff Schedule is the Manager and School Owner menu');
     for (const l of links(role)) assert.ok(l.to && l.label && l.icon, `${role}: ${l.label}`);
   }
 });
 
 test('navigation: staff pages (list, Staff Schedule, Staff Attendance, Staff Devices) are under one Staff menu; Staff Schedule only for Managers', () => {
-  const expected = { OWNER: ['/staff', '/attendance', '/staff-devices'], MANAGER: ['/staff', '/schedule', '/attendance', '/staff-devices'] };
+  const expected = { OWNER: ['/staff', '/schedule', '/attendance', '/staff-devices'], MANAGER: ['/staff', '/schedule', '/attendance', '/staff-devices'] };
   for (const [role, pages] of Object.entries(expected)) {
     const top = navigationByRole[role].flatMap((s) => s.items);
     const group = top.find((i) => i.id === 'staff');

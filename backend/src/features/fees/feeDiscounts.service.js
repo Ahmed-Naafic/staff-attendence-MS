@@ -8,7 +8,8 @@ import { actorOf, findScopedStudent, lockOperating, lockStudentAccount, permissi
 import { fullName, refreshInvoicesOf } from './feeAccounts.service.js';
 import { assertOwner } from './feeGeneration.service.js';
 import { feeSettingsOf } from './feeSettings.js';
-import { applyDiscounts, asDbDate, discountCovers, formatMoney, formatPercent, fromDbDate, monthLabel, monthOf } from './feeRules.js';
+import { asDbDate, discountFor, discountRows, formatMoney, formatPercent, fromDbDate, monthLabel, monthOf } from './feeRules.js';
+import { formerNumberMatch } from '../students/studentNumber.js';
 
 /*
  * Discounts and scholarships (docs/business-rules.md → Fee Management → Discounts & scholarships).
@@ -187,7 +188,7 @@ export async function listStudentDiscounts(scope, { status = 'active', policy, q
       ...(status === 'active' && { revokedAt: null }),
       ...(status === 'revoked' && { revokedAt: { not: null } }),
       ...(policy && isUuid(policy) && { policyId: policy }),
-      student: { ...studentScope(scope), ...(words.length && { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }] })) }) },
+      student: { ...studentScope(scope), ...(words.length && { AND: words.map((w) => ({ OR: [{ firstName: { contains: w, mode: 'insensitive' } }, { lastName: { contains: w, mode: 'insensitive' } }, { studentNumber: { contains: w, mode: 'insensitive' } }, formerNumberMatch(w)] })) }) },
     },
     include: { policy: true, student: { include: { branch: { select: { id: true, name: true } }, enrollments: { where: { status: 'ACTIVE' }, include: { section: { include: { class: true } } }, take: 1 } } }, applied: { select: { amount: true, obligation: { select: { status: true } } } } },
     orderBy: { createdAt: 'desc' },
@@ -299,14 +300,10 @@ async function reapplyDiscounts(tx, student, settings, user, reason, { from, to 
   for (const o of open) {
     const month = o.billingMonth ? fromDbDate(o.billingMonth) : monthOf(fromDbDate(o.dueDate));
     if (month < from || (to && month > to)) continue;
-    const disc = applyDiscounts(
-      o.amount,
-      held.filter((d) => discountCovers(d, d.policy, { month, kind: o.kind, classId: o.classId, branchId: o.branchId })).map((d) => ({ id: d.id, name: d.policy.name, category: d.policy.category, type: d.policy.type, value: d.policy.value, maxAmount: d.policy.maxAmount, combinable: d.policy.combinable })),
-      { combination: settings.discountCombination, maxCombinedPercent: settings.maxCombinedDiscount },
-    );
+    const disc = discountFor(o.amount, held, { month, kind: o.kind, classId: o.classId, branchId: o.branchId }, settings);
     if (disc.total === o.discountAmount) continue;
     await tx.feeObligationDiscount.deleteMany({ where: { obligationId: o.id } });
-    if (disc.applied.length) await tx.feeObligationDiscount.createMany({ data: disc.applied.map((d) => ({ obligationId: o.id, studentDiscountId: d.id, name: d.name, category: d.category, type: d.type, value: d.value, amount: d.amount })) });
+    if (disc.applied.length) await tx.feeObligationDiscount.createMany({ data: discountRows(disc.applied, o.id) });
     const net = o.amount - disc.total;
     await tx.feeObligation.update({ where: { id: o.id }, data: { discountAmount: disc.total, netAmount: net, status: net === 0 ? 'PAID' : 'OPEN' } });
     await tx.feeObligationChange.create({ data: { obligationId: o.id, type: disc.total > o.discountAmount ? 'DISCOUNT_APPLIED' : 'DISCOUNT_REMOVED', fromAmount: o.netAmount, toAmount: net, reason: `${reason}${o.discounts.length ? ` (was: ${o.discounts.map((d) => `${d.name} ${formatMoney(d.amount, settings.currency)}`).join(', ')})` : ''}`, actorId: user.id, actorName: user.name, actorRole: user.role } });

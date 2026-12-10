@@ -24,7 +24,7 @@ const prisma = getPrisma();
 const ORIGIN = 'http://localhost:5173';
 const tag = randomBytes(3).toString('hex').toUpperCase();
 const lower = tag.toLowerCase();
-// A unique phone prefix per run, so runs never collide on the platform-wide staff phone index.
+// A unique phone prefix per run, so runs never collide on a school's staff phones.
 const prefix = `+99${String(parseInt(randomBytes(3).toString('hex'), 16)).padStart(8, '0')}`;
 let phones = 0;
 let savedTimedChanges;
@@ -52,7 +52,7 @@ const withCookie = (cookie) => (path, options = {}) => call(path, { ...options, 
 const mA1 = as('MANAGER_A1');
 const mA2 = as('MANAGER_A2');
 const mB1 = as('MANAGER_B1');
-const signIn = (identifier, password) => call('/api/auth/login', { method: 'POST', body: { identifier, password } });
+const signIn = (identifier, password, schoolId) => call('/api/auth/login', { method: 'POST', body: { identifier, password, ...(schoolId && { schoolId }) } });
 const temp = () => `Temp-${randomBytes(9).toString('base64url')}`;
 const valid = (overrides = {}) => ({ name: `Staff Member ${tag}`, phone: nextPhone(), jobTitle: 'Teacher', password: temp(), ...overrides });
 async function create(who = mA1, overrides = {}) {
@@ -218,14 +218,20 @@ describe('creating staff', () => {
     assert.equal(await prisma.user.count({ where: { role: 'STAFF', branchId: branches.A1.id } }), before);
   });
 
-  test('a phone number belongs to one staff account on the platform, compared by its digits; emails are unique', async () => {
+  test('a phone number belongs to one staff account per school, compared by its digits; another school may use it; emails are unique', async () => {
     const { phone } = await create();
     const spaced = `${phone.slice(0, 4)} ${phone.slice(4, 8)}-${phone.slice(8)}`;
-    for (const who of [mA1, mB1]) {
+    for (const who of [mA1, mA2]) {
       const res = await who('/api/manager/staff', { method: 'POST', body: valid({ phone: spaced }) });
-      assert.equal(res.status, 409);
+      assert.equal(res.status, 409, 'the same school, any branch');
       assert.equal(res.body.code, 'PHONE_TAKEN');
     }
+    assert.equal((await mB1('/api/manager/staff', { method: 'POST', body: valid({ phone: spaced }) })).status, 201, 'another school');
+    // Simultaneous creation in one school: the database check lets one through.
+    const fresh = nextPhone();
+    const both = await Promise.all([mA1, mA2].map((who) => who('/api/manager/staff', { method: 'POST', body: valid({ phone: fresh }) })));
+    assert.deepEqual(both.map((r) => r.status).sort(), [201, 409]);
+    assert.equal(both.find((r) => r.status === 409).body.code, 'PHONE_TAKEN');
     const email = await mA1('/api/manager/staff', { method: 'POST', body: valid({ email: accounts.OWNER_A.email.toUpperCase() }) });
     assert.equal(email.body.code, 'EMAIL_TAKEN');
   });
@@ -239,8 +245,10 @@ describe('creating staff', () => {
   });
 
   test('numbers are per branch; Staff IDs are never reused', async () => {
+    // Branch B1's own count (earlier tests may have added staff there), not branch A1's.
+    const { staffSequence } = await prisma.branch.findUnique({ where: { id: branches.B1.id }, select: { staffSequence: true } });
     const b = await create(mB1);
-    assert.equal(b.staff.staffId, `${branches.B1.code}-ST001`);
+    assert.equal(b.staff.staffId, `${branches.B1.code}-ST${String(staffSequence + 1).padStart(3, '0')}`);
     const a = await create();
     await mA1(`/api/manager/staff/${a.staff.id}/suspend`, { method: 'POST', body: { reason: 'Leaving soon' } });
     const next = await create();
@@ -273,6 +281,37 @@ describe('branch isolation', () => {
 });
 
 describe('phone sign-in and the temporary password', () => {
+  test('a teacher in two schools (same phone): one password → straight in; the same password → choose the school', async () => {
+    const shared = nextPhone();
+    const password = temp();
+    const inA = await create(mA1, { phone: shared, password, email: undefined });
+    const inB = await create(mB1, { phone: shared, password, email: undefined });
+    const choose = await signIn(shared, password);
+    assert.equal(choose.status, 409);
+    assert.equal(choose.body.code, 'CHOOSE_SCHOOL');
+    assert.deepEqual(choose.body.details.schools.map((x) => x.id).sort(), [schools.A.id, schools.B.id].sort());
+    assert.equal(choose.cookie, undefined, 'no session yet');
+    const toB = await signIn(shared, password, schools.B.id);
+    assert.equal(toB.status, 200);
+    assert.equal(toB.body.user.id, inB.staff.id);
+    assert.equal((await signIn(shared, password, schools.A.id)).body.user.id, inA.staff.id);
+    assert.equal((await signIn(shared, password, accounts.OWNER_A.id)).body.code, 'CHOOSE_SCHOOL', 'a school id not among the accounts');
+    assert.equal((await signIn(shared, password, 'nope')).status, 400);
+    // Wrong password: the same answer as for any failure, no school names.
+    const wrong = await signIn(shared, 'wrong-password-123');
+    assert.equal(wrong.status, 401);
+    assert.ok(!wrong.text.includes(schools.A.name));
+    // Different passwords: the password picks the account.
+    const other = nextPhone();
+    const a = await create(mA1, { phone: other, email: undefined });
+    await create(mB1, { phone: other, email: undefined });
+    assert.equal((await signIn(other, a.password)).body.user.id, a.staff.id);
+    // A suspended account does not count.
+    await prisma.user.update({ where: { id: inA.staff.id }, data: { status: 'SUSPENDED' } });
+    assert.equal((await signIn(shared, password)).body.user.id, inB.staff.id);
+    resetLimiter();
+  });
+
   test('staff sign in with their phone (any formatting) and must change the temporary password first', async () => {
     const { staff, phone, password } = await create(mA1, { email: undefined });
     const formatted = `${phone.slice(0, 4)} ${phone.slice(4)}`;

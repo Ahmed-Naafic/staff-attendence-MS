@@ -29,8 +29,10 @@ export const CATEGORIES = [
   'STUDENT_ATTENDANCE',
   'EXAMINATION',
   'FEES',
+  'PLATFORM',
 ];
-export const MANDATORY_CATEGORIES = ['STATUS', 'MANAGER_ASSIGNMENT', 'ANNOUNCEMENT', 'TRANSFER'];
+// PLATFORM: the Super Admin's platform alerts (school registrations, backup and restore failures, security).
+export const MANDATORY_CATEGORIES = ['STATUS', 'MANAGER_ASSIGNMENT', 'ANNOUNCEMENT', 'TRANSFER', 'PLATFORM'];
 
 /**
  * The notification center's filter groups (web and mobile): each category belongs to one group.
@@ -43,7 +45,7 @@ export const NOTIFICATION_GROUPS = {
   examinations: ['EXAMINATION'],
   finance: ['FEES'],
   general: ['ATTENDANCE', 'MISSING_CHECK_OUT', 'DIGEST', 'ASSIGNMENT', 'SCHEDULE', 'TRANSFER', 'MANAGER_ASSIGNMENT'],
-  system: ['STATUS', 'BRANCH_SETUP', 'ANNOUNCEMENT'],
+  system: ['STATUS', 'BRANCH_SETUP', 'ANNOUNCEMENT', 'PLATFORM'],
 };
 export const groupOf = (category) => Object.keys(NOTIFICATION_GROUPS).find((g) => NOTIFICATION_GROUPS[g].includes(category)) ?? 'general';
 export const isMandatory = (category) => MANDATORY_CATEGORIES.includes(category);
@@ -54,6 +56,8 @@ export const ROLE_CATEGORIES = {
   MANAGER: ['ATTENDANCE', 'DIGEST', 'BRANCH_SETUP', 'MANAGER_ASSIGNMENT', 'TRANSFER', 'STATUS', 'ANNOUNCEMENT', 'STUDENT_ATTENDANCE', 'EXAMINATION', 'FEES'],
   OWNER: ['DIGEST', 'BRANCH_SETUP', 'STATUS', 'ANNOUNCEMENT', 'STUDENT_ATTENDANCE', 'EXAMINATION', 'FEES'],
   ACCOUNTANT: ['STATUS', 'ANNOUNCEMENT', 'FEES'],
+  // Platform-level events only: never a school's attendance, fees, examinations or students.
+  SUPER_ADMIN: ['PLATFORM'],
 };
 
 /** Notification type → category. The 11 approved Phase 1 events (N3) plus the digests (N6–N8). */
@@ -86,6 +90,10 @@ export const NOTIFICATION_TYPES = {
   FEE_GENERATION_FAILED: 'FEES', // the School Owner: monthly fee generation keeps failing
   DEVICE_REPORTED_LOST: 'STATUS', // the Owner and the branch's Managers: a staff phone reported lost or stolen (remote wipe)
   DEVICE_APPROVAL_NEEDED: 'STATUS', // the Owner and the branch's Managers: an account asks to use another phone
+  SCHOOL_REGISTERED: 'PLATFORM', // the other Super Admins: a school was registered on the platform
+  BACKUP_FAILED: 'PLATFORM', // every Super Admin: a backup (or its deletion) failed
+  RESTORE_FAILED: 'PLATFORM', // every Super Admin: a restore failed
+  SUPER_ADMIN_PASSWORD_RESET: 'PLATFORM', // every Super Admin: a Super Admin password was reset from the command line (security)
   EXAM_RESULTS_PUBLISHED: 'EXAMINATION', // the branch's Managers: the School Owner published results // the section's teachers of the subject: marks returned to correct // an invigilator: their duties when an examination timetable is published (again)
 };
 export const categoryOf = (type) => NOTIFICATION_TYPES[type];
