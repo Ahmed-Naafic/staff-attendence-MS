@@ -2,6 +2,23 @@ import { createContext, useCallback, useContext, useMemo, useState } from 'react
 
 import { t } from '../../i18n/index.js';
 const AppShellContext = createContext(null);
+const COLLAPSED_KEY = 'edutrack-sidebar-collapsed';
+
+function readCollapsed() {
+  try {
+    return globalThis.localStorage?.getItem(COLLAPSED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function storeCollapsed(collapsed) {
+  try {
+    globalThis.localStorage?.setItem(COLLAPSED_KEY, collapsed ? '1' : '0');
+  } catch {
+    // Storage may be unavailable: the sidebar still collapses, it just isn't remembered.
+  }
+}
 
 /**
  * Page frame: sidebar + topbar + main content. Role-agnostic; each role passes its own
@@ -16,11 +33,19 @@ const AppShellContext = createContext(null);
  */
 export function AppShell({ sidebar, topbar, children }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  // The collapsed sidebar is remembered on this browser across page loads.
+  const [collapsed, setCollapsed] = useState(readCollapsed);
 
   const openMobileNav = useCallback(() => setMobileNavOpen(true), []);
   const closeMobileNav = useCallback(() => setMobileNavOpen(false), []);
-  const toggleCollapsed = useCallback(() => setCollapsed((value) => !value), []);
+  const toggleCollapsed = useCallback(
+    () =>
+      setCollapsed((value) => {
+        storeCollapsed(!value);
+        return !value;
+      }),
+    [],
+  );
 
   const value = useMemo(
     () => ({ mobileNavOpen, openMobileNav, closeMobileNav, collapsed, toggleCollapsed }),

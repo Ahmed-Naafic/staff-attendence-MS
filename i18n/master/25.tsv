@@ -28,3 +28,11 @@ Choose a PNG, JPEG or WebP image.	Dooro sawir PNG, JPEG ama WebP ah.	اختر ص
 The image is too large to use (at most 5 MB).	Sawirku aad buu u weyn yahay (ugu badnaan 5 MB).	الصورة كبيرة جدًا (5 ميغابايت على الأكثر).
 That file could not be read as an image.	Faylkaas looma akhriyi karin sidii sawir.	تعذّرت قراءة هذا الملف كصورة.
 The image is still too large after resizing (at most {kb} KB). Try a simpler image.	Sawirku weli wuu weyn yahay xitaa markii la yareeyay (ugu badnaan {kb} KB). Isku day sawir fudud.	ما زالت الصورة كبيرة بعد تصغيرها ({kb} كيلوبايت على الأكثر). جرّب صورة أبسط.
+# Sidebar: section headings and Find a page
+People	Dadka	الأشخاص
+Academics	Waxbarasho	الشؤون الأكاديمية
+Finance	Maaliyadda	المالية
+Find a page	Raadi bog	ابحث عن صفحة
+Find a page…	Raadi bog…	ابحث عن صفحة…
+Matching pages	Bogagga ku habboon	الصفحات المطابقة
+No pages match your search.	Ma jiro bog ku habboon raadintaada.	لا توجد صفحات تطابق بحثك.

@@ -1,7 +1,8 @@
-import { useEffect, useId, useState } from 'react';
-import { NavLink, useLocation } from 'react-router';
+import { useEffect, useId, useMemo, useState } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router';
 import { groupChildren, isWithin } from './groupChildren.js';
-import { BookOpen, ChevronDown, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
+import { flattenLinks, searchLinks, SEARCH_FROM } from './navSearch.js';
+import { BookOpen, ChevronDown, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react';
 import { cn } from '../../lib/cn.js';
 import { Tooltip } from '../ui/Tooltip.jsx';
 import { useDialog } from '../ui/useDialog.js';
@@ -86,6 +87,34 @@ export function Sidebar({ brand, roleLabel, sections, footer }) {
 
 function SidebarContent({ brand, roleLabel, sections, footer, collapsed = false, onNavigate }) {
   const Logo = brand.logo;
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  // One menu open at a time: the one holding the current page, or the one last opened.
+  const activeGroup = sections
+    .flatMap((s) => s.items)
+    .find((item) => item.children?.some((c) => isWithin(pathname, c.to)));
+  const activeKey = activeGroup ? groupKey(activeGroup) : null;
+  const [openGroup, setOpenGroup] = useState(activeKey);
+  // Opening one of its pages (a link elsewhere, the back button) opens its menu and closes the others.
+  useEffect(() => {
+    if (activeKey) setOpenGroup(activeKey);
+  }, [activeKey]);
+
+  const links = useMemo(() => flattenLinks(sections), [sections]);
+  const searchable = links.length >= SEARCH_FROM;
+  const [query, setQuery] = useState('');
+  const results = searchable && !collapsed && query.trim() ? searchLinks(links, query) : null;
+  const navigated = () => {
+    setQuery('');
+    onNavigate?.();
+  };
+  const openFirstResult = () => {
+    if (!results?.length) return;
+    navigate(results[0].to);
+    navigated();
+  };
+
   return (
     <>
       <div className={cn('flex items-center gap-3 px-5 pt-6 pb-5', collapsed && 'justify-center px-0')}>
@@ -106,34 +135,47 @@ function SidebarContent({ brand, roleLabel, sections, footer, collapsed = false,
         )}
       </div>
 
+      {searchable && !collapsed && <PageSearch query={query} onChange={setQuery} onSubmit={openFirstResult} />}
+
       <nav
         aria-label={t('Main')}
         // Collapsed: no scroll container, so the icon tooltips can extend past the sidebar.
         className={cn('flex flex-1 flex-col gap-4 px-3 pb-4', collapsed ? 'overflow-visible' : 'overflow-y-auto')}
       >
-        {sections.map((section, index) => (
-          <div
-            key={section.label ?? index}
-            className={cn('flex flex-col gap-1', index > 0 && 'border-t border-sidebar-border pt-4')}
-          >
-            {section.label && !collapsed && (
-              <p className="px-3 pb-1 text-caption font-semibold tracking-wide text-sidebar-fg-muted uppercase">
-                {section.label}
-              </p>
-            )}
-            <ul className="flex flex-col gap-1">
-              {section.items.map((item) =>
-                item.children ? (
-                  <SidebarGroup key={item.id ?? item.label} group={item} collapsed={collapsed} onNavigate={onNavigate} />
-                ) : (
-                  <li key={item.to}>
-                    <SidebarLink item={item} collapsed={collapsed} onNavigate={onNavigate} />
-                  </li>
-                ),
+        {results ? (
+          <SearchResults results={results} onNavigate={navigated} />
+        ) : (
+          sections.map((section, index) => (
+            <div
+              key={section.label ?? index}
+              className={cn('flex flex-col gap-1', index > 0 && 'border-t border-sidebar-border pt-4')}
+            >
+              {section.label && !collapsed && (
+                <p className="px-3 pb-1 text-caption font-semibold tracking-wide text-sidebar-fg-muted uppercase">
+                  {section.label}
+                </p>
               )}
-            </ul>
-          </div>
-        ))}
+              <ul className="flex flex-col gap-1">
+                {section.items.map((item) =>
+                  item.children ? (
+                    <SidebarGroup
+                      key={groupKey(item)}
+                      group={item}
+                      collapsed={collapsed}
+                      open={openGroup === groupKey(item)}
+                      onToggle={() => setOpenGroup((current) => (current === groupKey(item) ? null : groupKey(item)))}
+                      onNavigate={onNavigate}
+                    />
+                  ) : (
+                    <li key={item.to}>
+                      <SidebarLink item={item} collapsed={collapsed} onNavigate={onNavigate} />
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          ))
+        )}
       </nav>
 
       {footer && !collapsed && <div className="border-t border-sidebar-border p-4">{footer}</div>}
@@ -141,16 +183,64 @@ function SidebarContent({ brand, roleLabel, sections, footer, collapsed = false,
   );
 }
 
-function SidebarGroup({ group, collapsed, onNavigate }) {
+const groupKey = (group) => group.id ?? group.label;
+
+/** "Find a page": filters every link of the menu as you type; Enter opens the first match, Escape clears. */
+function PageSearch({ query, onChange, onSubmit }) {
+  return (
+    <form
+      role="search"
+      className="px-3 pb-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit();
+      }}
+    >
+      <div className="relative">
+      <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-sidebar-fg-muted" />
+      <input
+        type="search"
+        aria-label={t('Find a page')}
+        placeholder={t('Find a page…')}
+        value={query}
+        onChange={(event) => onChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && query) {
+            event.preventDefault();
+            onChange('');
+          }
+        }}
+        className="h-9 w-full rounded-md border border-sidebar-border bg-sidebar-hover ps-9 pe-3 text-small text-sidebar-fg-strong placeholder:text-sidebar-fg-muted [&::-webkit-search-cancel-button]:hidden"
+      />
+      </div>
+    </form>
+  );
+}
+
+function SearchResults({ results, onNavigate }) {
+  if (results.length === 0) {
+    return (
+      <p role="status" className="px-3 py-2 text-small text-sidebar-fg-muted">
+        {t('No pages match your search.')}
+      </p>
+    );
+  }
+  return (
+    <ul aria-label={t('Matching pages')} className="flex flex-col gap-1">
+      {results.map((link) => (
+        <li key={link.to}>
+          <SidebarLink item={link} hint={link.group} onNavigate={onNavigate} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function SidebarGroup({ group, collapsed, open, onToggle, onNavigate }) {
   const { pathname } = useLocation();
   const active = group.children.some((c) => isWithin(pathname, c.to));
   const children = groupChildren(group.children, pathname);
-  const [open, setOpen] = useState(active);
   const listId = useId();
-  // Opening one of its pages (a link elsewhere, the back button) opens the group.
-  useEffect(() => {
-    if (active) setOpen(true);
-  }, [active]);
 
   if (collapsed) {
     // Icons only: no room for a sub-menu, so each page keeps its own icon (and its tooltip).
@@ -165,7 +255,7 @@ function SidebarGroup({ group, collapsed, onNavigate }) {
     <li>
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={onToggle}
         aria-expanded={open}
         aria-controls={listId}
         className={cn(
@@ -188,7 +278,8 @@ function SidebarGroup({ group, collapsed, onNavigate }) {
   );
 }
 
-function SidebarLink({ item, collapsed, onNavigate, nested = false }) {
+/** hint: the menu a search result sits in, shown after its name (Fees, Examinations…). */
+function SidebarLink({ item, collapsed, onNavigate, nested = false, hint }) {
   const Icon = item.icon;
   const link = (
     <NavLink
@@ -209,6 +300,7 @@ function SidebarLink({ item, collapsed, onNavigate, nested = false }) {
     >
       {Icon && <Icon aria-hidden="true" className="size-[1.125rem] shrink-0" />}
       {!collapsed && <span className="truncate">{item.label}</span>}
+      {hint && <span className="ms-auto shrink-0 text-caption font-normal opacity-75">{hint}</span>}
     </NavLink>
   );
 
