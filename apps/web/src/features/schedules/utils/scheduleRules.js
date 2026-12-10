@@ -81,8 +81,8 @@ export const toRequestShifts = (rows) =>
 export function validateSchedule({ effectiveFrom, rows }, { earliest, latest }) {
   const errors = {};
   if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveFrom ?? '')) errors.effectiveFrom = tr('Choose the date the schedule takes effect.');
-  else if (effectiveFrom < earliest) errors.effectiveFrom = `Choose ${earliest} or later.`;
-  else if (effectiveFrom > latest) errors.effectiveFrom = `Choose ${latest} or earlier (at most one year ahead).`;
+  else if (effectiveFrom < earliest) errors.effectiveFrom = tr('Choose {earliest} or later.', { earliest });
+  else if (effectiveFrom > latest) errors.effectiveFrom = tr('Choose {latest} or earlier (at most one year ahead).', { latest });
   if (!rows.length) errors.shifts = tr('Add at least one shift.');
   if (rows.length > MAX_SHIFTS) errors.shifts = tr('A schedule can have at most {MAX_SHIFTS} shifts.', { MAX_SHIFTS });
 
@@ -91,7 +91,7 @@ export function validateSchedule({ effectiveFrom, rows }, { earliest, latest }) 
   shifts.forEach((s, i) => {
     const key = (field) => `shifts.${i}.${field}`;
     if (!s.name) errors[key('name')] = tr('Choose the shift.');
-    else if (!shiftNameOptions(rows[i]).includes(s.name)) errors[key('name')] = `Choose ${TEMPLATE_NAMES.slice(0, -1).join(', ')} or ${TEMPLATE_NAMES.at(-1)}.`;
+    else if (!shiftNameOptions(rows[i]).includes(s.name)) errors[key('name')] = tr('Choose {names} or {last}.', { names: TEMPLATE_NAMES.slice(0, -1).map((n) => tr(n)).join(', '), last: tr(TEMPLATE_NAMES.at(-1)) });
     else if (s.name.length > 60) errors[key('name')] = tr('The shift name must be at most 60 characters.');
     else if (CONTROL.test(s.name)) errors[key('name')] = tr('The shift name cannot contain control characters.');
     else {
@@ -123,7 +123,7 @@ export function validateSchedule({ effectiveFrom, rows }, { earliest, latest }) 
       if (!valid(i)) continue;
       const shared = a.days.filter((d) => b.days.includes(d));
       if (shared.length && toMinutes(a.start) < toMinutes(b.end) && toMinutes(b.start) < toMinutes(a.end)) {
-        errors[`shifts.${j}.start`] = `Overlaps "${a.name}" (${a.start}–${a.end}) on ${dayList(shared)}. Shifts on the same day cannot overlap.`;
+        errors[`shifts.${j}.start`] = tr('Overlaps "{name}" ({start}–{end}) on {days}. Shifts on the same day cannot overlap.', { name: a.name, start: a.start, end: a.end, days: dayList(shared) });
         break;
       }
     }
@@ -162,7 +162,7 @@ export const absentAfter = (shift) => {
  * Settings → Scheduling & Assignments): 'Tomorrow (2026-11-02)' for 1 day, otherwise
  * '2026-11-04 (3 days from today)'. Used by the schedule, assignment and transfer forms.
  */
-export const earliestText = (earliest, delayDays = 1) => (delayDays === 1 ? `Tomorrow (${earliest})` : `${earliest} (${delayDays} days from today)`);
+export const earliestText = (earliest, delayDays = 1) => (delayDays === 1 ? `Tomorrow (${earliest})` : tr('{earliest} ({delayDays} days from today)', { earliest, delayDays }));
 
 /**
  * The effective-date hint: `first` (nothing in effect today), `what` 'schedule' | 'assignments',
@@ -170,15 +170,15 @@ export const earliestText = (earliest, delayDays = 1) => (delayDays === 1 ? `Tom
  * A first one that may start today says so; otherwise the earliest date and why.
  */
 export function effectiveDateHint({ first, today, earliest, delayDays, what, timedChanges = false }) {
-  if (timedChanges) return `Today (${today}) or later, at a time after now. Platform Settings let changes take effect at their scheduled time.`;
+  if (timedChanges) return tr('Today ({today}) or later, at a time after now. Platform Settings let changes take effect at their scheduled time.', { today });
   if (first && earliest === today) {
     return what === 'schedule' ? tr('Your branch has no schedule in effect: it can start today ({today}).', { today }) : tr('No assignments in effect: they can start today ({today}).', { today });
   }
   const when = earliestText(earliest, delayDays);
-  if (first) return `${when} at the earliest (the platform's effective delay).`;
+  if (first) return tr("{when} at the earliest (the platform's effective delay).", { when });
   return what === 'schedule'
-    ? `${when} at the earliest, so today's schedule does not change during the day. Until then the current schedule stays in effect.`
-    : `${when} at the earliest, so today's assignments do not change during the day. Until then the current assignments stay in effect.`;
+    ? tr("{when} at the earliest, so today's schedule does not change during the day. Until then the current schedule stays in effect.", { when })
+    : tr("{when} at the earliest, so today's assignments do not change during the day. Until then the current assignments stay in effect.", { when });
 }
 
 /** 'From'-style date of a version, set or transfer: '2026-11-01 13:30', or just the date when it starts at 00:00. */

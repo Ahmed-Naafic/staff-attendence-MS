@@ -117,7 +117,7 @@ export default function AttendanceSessionPage() {
     setSaving(true);
     setMessage(null);
     try {
-      apply(await saveAttendanceMarks(session.id, pending), pending.length === 1 ? t('1 mark saved.') : t('{n} marks saved.', { n: pending.length }));
+      apply(await saveAttendanceMarks(session.id, pending), pending.length === 1 ? t('1 mark saved.') : t('{count} marks saved.', { count: pending.length }));
     } catch (error) {
       if (error.code === 'STALE_MARKS') {
         setMessage({ variant: 'warning', text: error.message });
@@ -143,7 +143,7 @@ export default function AttendanceSessionPage() {
     setSaving(true);
     try {
       const result = await refreshClassList(session.id);
-      apply(result, !result.added ? t('No newly enrolled students.') : result.added === 1 ? t('1 newly enrolled student added.') : t('{n} newly enrolled students added.', { n: result.added }));
+      apply(result, result.added ? result.added === 1 ? t('1 newly enrolled student added.') : t('{count} newly enrolled students added.', { count: result.added }) : t('No newly enrolled students.'));
     } catch (error) {
       setMessage({ variant: 'error', text: error.message || t('The class list could not be updated.') });
     } finally {

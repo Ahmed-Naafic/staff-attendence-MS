@@ -40,8 +40,8 @@ export function PeriodModal({ role, year, period, open, onClose, onSaved }) {
     if (!v.startDate) problems.startDate = t('Choose the date.');
     if (!v.endDate) problems.endDate = t('Choose the date.');
     if (v.startDate && v.endDate && v.endDate < v.startDate) problems.endDate = t('The end is before the start.');
-    if (year && v.startDate && (v.startDate < year.startDate || v.startDate > year.endDate)) problems.startDate = `Inside ${year.name}: ${year.startDate} to ${year.endDate}.`;
-    if (year && v.endDate && (v.endDate > year.endDate || v.endDate < year.startDate)) problems.endDate = `Inside ${year.name}: ${year.startDate} to ${year.endDate}.`;
+    if (year && v.startDate && (v.startDate < year.startDate || v.startDate > year.endDate)) problems.startDate = t('Inside {name}: {startDate} to {endDate}.', { name: year.name, startDate: year.startDate, endDate: year.endDate });
+    if (year && v.endDate && (v.endDate > year.endDate || v.endDate < year.startDate)) problems.endDate = t('Inside {name}: {startDate} to {endDate}.', { name: year.name, startDate: year.startDate, endDate: year.endDate });
     const values = { name, startDate: v.startDate, endDate: v.endDate };
     if (period) {
       const body = changed(values, period);

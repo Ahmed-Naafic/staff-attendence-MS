@@ -276,9 +276,9 @@ export default function SchedulePage() {
         onSaved={(page) =>
           done(
             page.scheduled
-              ? `The schedule change from ${whenText(page.scheduled)} is scheduled.`
+              ? t('The schedule change from {when} is scheduled.', { when: whenText(page.scheduled) })
               : page.current
-                ? `The schedule is in effect from ${whenText(page.current)}.`
+                ? t('The schedule is in effect from {when}.', { when: whenText(page.current) })
                 : 'The schedule was saved.',
           )()
         }

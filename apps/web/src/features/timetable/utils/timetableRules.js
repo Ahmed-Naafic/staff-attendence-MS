@@ -36,7 +36,7 @@ export function generatePeriods({ start, lessonMinutes, lessons, breakAfter, bre
   return rows;
 }
 
-const rowLabel = (r) => (r.kind === 'lesson' ? `Period ${r.number}` : r.name || 'Break');
+const rowLabel = (r) => (r.kind === 'lesson' ? tr('Period {number}', { number: r.number }) : r.name || tr('Break'));
 
 /** { 'periods.<i>' | 'periods': message } for the rows of a bell times form. */
 export function validatePeriodRows(rows) {
@@ -61,9 +61,9 @@ export function validatePeriodRows(rows) {
     let last = null;
     items.forEach((p, k) => {
       const prev = items[k - 1];
-      if (prev && p.startMinute < prev.endMinute) put(p.index, `Overlaps ${rowLabel(prev)} on ${WEEKDAY_SHORT[day]}.`);
+      if (prev && p.startMinute < prev.endMinute) put(p.index, tr('Overlaps {row} on {day}.', { row: rowLabel(prev), day: WEEKDAY_SHORT[day] }));
       if (p.kind === 'lesson') {
-        if (seen.has(p.number)) put(p.index, `Period ${p.number} appears twice on ${WEEKDAY_SHORT[day]}.`);
+        if (seen.has(p.number)) put(p.index, tr('Period {number} appears twice on {day}.', { number: p.number, day: WEEKDAY_SHORT[day] }));
         else if (last && p.number < last) put(p.index, tr('Number the periods in time order ({v1}).', { v1: WEEKDAY_SHORT[day] }));
         seen.add(p.number);
         last = p.number;

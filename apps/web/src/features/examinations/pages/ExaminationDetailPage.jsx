@@ -263,7 +263,7 @@ export default function ExaminationDetailPage() {
                 confirmLabel={t('Schedule')}
                 variant="primary"
                 run={() => scheduleExamination(role, exam.id)}
-                onDone={() => refresh(`${exam.name} is scheduled.`)}
+                onDone={() => refresh(t('{name} is scheduled.', { name: exam.name }))}
               />
               <ConfirmModal
                 open={dialog?.type === 'unschedule'}
@@ -273,7 +273,7 @@ export default function ExaminationDetailPage() {
                 confirmLabel={t('Back to Draft')}
                 variant="primary"
                 run={() => unscheduleExamination(role, exam.id)}
-                onDone={() => refresh(`${exam.name} is a draft again.`)}
+                onDone={() => refresh(t('{name} is a draft again.', { name: exam.name }))}
               />
               <ExamStopModal
                 role={role}
@@ -281,7 +281,7 @@ export default function ExaminationDetailPage() {
                 mode={dialog?.mode}
                 open={dialog?.type === 'stop'}
                 onClose={() => setDialog(null)}
-                onDone={() => refresh(dialog?.mode === 'end' ? `${exam.name} ended early.` : `${exam.name} is cancelled.`)}
+                onDone={() => refresh(dialog?.mode === 'end' ? t('{name} ended early.', { name: exam.name }) : t('{name} is cancelled.', { name: exam.name }))}
               />
             </>
           )}

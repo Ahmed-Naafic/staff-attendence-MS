@@ -119,10 +119,6 @@ The class has no class fee: this section fee applies on its own.	Fasalku ma laha
 No monthly fee is set for this student for that month: enter the amount.	Ardaygan looma qorin lacag bille ah bishaas: geli qaddarka.	لا توجد رسوم شهرية محددة لهذا الطالب في ذلك الشهر: أدخل المبلغ.
 The Staff ID is that branch’s next number.	Aqoonsiga shaqaalaha waa lambarka xiga ee laantaas.	رقم الموظف هو الرقم التالي لذلك الفرع.
 {name} was added with Staff ID {staffId}. Give them their temporary password; the branch’s Manager can set their shifts.	{name} waa lagu daray, aqoonsiga shaqaalaha {staffId}. Sii eraygooda sirta ah ee ku meel gaarka ah; maamulaha laanta ayaa dejin kara wareegyadooda.	تمت إضافة {name} برقم الموظف {staffId}. أعطه كلمة المرور المؤقتة؛ يمكن لمدير الفرع تحديد ورديات عمله.
-1 mark saved.	1 calaamad ayaa la keydiyay.	تم حفظ علامة واحدة.
-{n} marks saved.	{n} calaamadood ayaa la keydiyay.	تم حفظ {n} علامات.
-1 newly enrolled student added.	1 arday cusub oo la diiwaangeliyay ayaa lagu daray.	تمت إضافة طالب واحد مسجل حديثًا.
-{n} newly enrolled students added.	{n} arday cusub oo la diiwaangeliyay ayaa lagu daray.	تمت إضافة {n} طلاب مسجلين حديثًا.
 Find a student…	Raadi arday…	ابحث عن طالب…
 1 unsaved change	1 isbeddel aan la keydin	تغيير واحد غير محفوظ
 Needs attendance	Wuxuu u baahan yahay xaadiris	يحتاج إلى تسجيل الحضور

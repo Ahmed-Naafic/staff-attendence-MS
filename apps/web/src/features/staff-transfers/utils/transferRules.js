@@ -57,7 +57,7 @@ export function overlapProblems(form, shiftList) {
     for (const a of chosen.slice(0, j)) {
       const shared = form.shifts[a.key].filter((d) => form.shifts[b.key].includes(d));
       if (shared.length && minutes(a.start) < minutes(b.end) && minutes(b.start) < minutes(a.end)) {
-        problems[b.key] = `Overlaps "${a.name}" on a shared day.`;
+        problems[b.key] = tr('Overlaps "{name}" on a shared day.', { name: a.name });
         break;
       }
     }

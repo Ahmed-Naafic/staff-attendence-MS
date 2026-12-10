@@ -106,10 +106,10 @@ export function BackupHistory({ configured, onChanged, onRestore, activeRestore 
   const verify = (b) =>
     run(
       () => verifyBackup(b.id),
-      (r) => (r.verification.ok ? `Backup ${b.name} checked at Neon: complete and available.` : `Backup ${b.name} did not pass the check. See its details.`),
+      (r) => (r.verification.ok ? t('Backup {name} checked at Neon: complete and available.', { name: b.name }) : t('Backup {name} did not pass the check. See its details.', { name: b.name })),
     ).then((r) => r && details?.id === b.id && setDetails({ ...b, verification: r.verification, verifiedAt: r.verification.checkedAt }));
 
-  const protect = (b, value) => run(() => setProtection(b.id, value), value ? `Backup ${b.name} protected: it no longer expires and cannot be deleted.` : t('Protection removed from {name}.', { name: b.name }));
+  const protect = (b, value) => run(() => setProtection(b.id, value), value ? t('Backup {name} protected: it no longer expires and cannot be deleted.', { name: b.name }) : t('Protection removed from {name}.', { name: b.name }));
 
   async function confirmDelete() {
     setModalError('');

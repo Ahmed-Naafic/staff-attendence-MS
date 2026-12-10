@@ -58,7 +58,7 @@ export default function StaffPage() {
     setVersion((n) => n + 1);
   };
   const created = (staff) => {
-    done((s) => `${s.name} was added with Staff ID ${s.staffId} and is active. Give them the temporary password; they sign in with their phone number.`)(staff);
+    done((s) => t('{name} was added with Staff ID {staffId} and is active. Give them the temporary password; they sign in with their phone number.', { name: s.name, staffId: s.staffId }))(staff);
     navigate({ pathname: `/staff/${staff.id}`, search });
   };
 
@@ -181,7 +181,7 @@ export default function StaffPage() {
             onResetPassword={open('password')}
             onSuspend={open('suspend')}
             onReactivate={open('reactivate')}
-            onCancelled={done((s) => `The scheduled assignment change for ${s.name} was cancelled.`)}
+            onCancelled={done((s) => t('The scheduled assignment change for {name} was cancelled.', { name: s.name }))}
           />
         </>
       )}
@@ -192,26 +192,26 @@ export default function StaffPage() {
         staff={dialog?.type === 'edit' ? dialog.staff : null}
         open={dialog?.type === 'create' || dialog?.type === 'edit'}
         onClose={closeDialog}
-        onSaved={dialog?.type === 'edit' ? done((s) => `${s.name} was updated.`) : created}
+        onSaved={dialog?.type === 'edit' ? done((s) => t('{name} was updated.', { name: s.name })) : created}
       />
       <AssignmentEditorModal
         staff={dialog?.type === 'assign' ? dialog.staff : null}
         open={dialog?.type === 'assign'}
         onClose={closeDialog}
         onSaved={done((s) =>
-          s.assignments.scheduled ? `The shift assignments of ${s.name} change from ${whenText(s.assignments.scheduled)}.` : `The shift assignments of ${s.name} were saved.`,
+          s.assignments.scheduled ? t('The shift assignments of {name} change from {when}.', { name: s.name, when: whenText(s.assignments.scheduled) }) : t('The shift assignments of {name} were saved.', { name: s.name }),
         )}
       />
       <ResetStaffPasswordModal
         staff={dialog?.staff}
         open={dialog?.type === 'password'}
         onClose={closeDialog}
-        onDone={done((s) => `A new temporary password was set for ${s.name}. They were signed out and must change it at the next sign-in.`)}
+        onDone={done((s) => t('A new temporary password was set for {name}. They were signed out and must change it at the next sign-in.', { name: s.name }))}
       />
       <BulkAssignmentModal
         open={dialog?.type === 'bulk'}
         onClose={closeDialog}
-        onDone={done(({ saved, skipped, failed }) => `Shifts assigned: ${saved} staff saved, ${skipped} skipped${failed ? `, ${failed} not saved (see the reasons when assigning again)` : ''}.`)}
+        onDone={done(({ saved, skipped, failed }) => failed ? t('Shifts assigned: {saved} staff saved, {skipped} skipped, {failed} not saved (see the reasons when assigning again).', { saved, skipped, failed }) : t('Shifts assigned: {saved} staff saved, {skipped} skipped.', { saved, skipped }))}
       />
       <SampleStaffModal
         sample={sample.data}

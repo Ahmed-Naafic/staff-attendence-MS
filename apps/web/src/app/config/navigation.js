@@ -132,6 +132,29 @@ const examGroup = {
 };
 
 /**
+ * The School Owner's and Manager's sidebar: the overview links, then People, Academics (in the order a
+ * school is set up: classes, subjects, who teaches, the schedule and timetable, then examinations) and
+ * Finance, each under a heading so the long menu reads in parts.
+ */
+const schoolSections = (role, overview) => [
+  { items: overview },
+  { label: t('People'), items: [staffGroup(role), studentGroup] },
+  {
+    label: t('Academics'),
+    items: [
+      { to: '/classes', label: t('Classes'), icon: GraduationCap },
+      { to: '/subjects', label: t('Subjects'), icon: BookOpen },
+      { to: '/teaching', label: t('Teaching'), icon: Presentation },
+      scheduleGroup,
+      // Every page needed to build a timetable, as steps in tabs (its own menu item).
+      { to: '/timetable', label: t('Timetable'), icon: ListOrdered },
+      examGroup,
+    ],
+  },
+  { label: t('Finance'), items: [feeGroup] },
+];
+
+/**
  * Sidebar sections per role: [{ label?, items: [item] }], an item being a link { to, label, icon }
  * or a group { id, label, icon, children: [link] } shown as a menu that opens and closes.
  */
@@ -156,46 +179,18 @@ export const navigationByRole = {
     },
   ],
   // School scope: their own school only. Attendance: read-only reports for every branch of the school.
-  OWNER: [
-    {
-      items: [
-        // School-wide overview (every branch, or one): figures, trends, alerts and shortcuts.
-        { to: '/dashboard', label: t('Dashboard'), icon: House },
-        { to: '/branches', label: t('Branches'), icon: Building2 },
-        { to: '/managers', label: t('Managers'), icon: UserCog },
-        staffGroup('OWNER'),
-        scheduleGroup,
-        // Every page needed to build a timetable, as steps in tabs (its own menu item).
-        { to: '/timetable', label: t('Timetable'), icon: ListOrdered },
-        { to: '/classes', label: t('Classes'), icon: GraduationCap },
-        { to: '/subjects', label: t('Subjects'), icon: BookOpen },
-        { to: '/teaching', label: t('Teaching'), icon: Presentation },
-        studentGroup,
-        examGroup,
-        feeGroup,
-      ],
-    },
-  ],
+  OWNER: schoolSections('OWNER', [
+    // School-wide overview (every branch, or one): figures, trends, alerts and shortcuts.
+    { to: '/dashboard', label: t('Dashboard'), icon: House },
+    { to: '/branches', label: t('Branches'), icon: Building2 },
+    { to: '/managers', label: t('Managers'), icon: UserCog },
+  ]),
   // Branch scope: their own branch only. Attendance: read-only reports for that branch.
-  MANAGER: [
-    {
-      items: [
-        // The branch's overview and the day's operations.
-        { to: '/dashboard', label: t('Dashboard'), icon: House },
-        { to: '/my-branch', label: t('My Branch'), icon: Building2 },
-        staffGroup('MANAGER'),
-        scheduleGroup,
-        // Every page needed to build a timetable, as steps in tabs (its own menu item).
-        { to: '/timetable', label: t('Timetable'), icon: ListOrdered },
-        { to: '/classes', label: t('Classes'), icon: GraduationCap },
-        { to: '/subjects', label: t('Subjects'), icon: BookOpen },
-        { to: '/teaching', label: t('Teaching'), icon: Presentation },
-        studentGroup,
-        examGroup,
-        feeGroup,
-      ],
-    },
-  ],
+  MANAGER: schoolSections('MANAGER', [
+    // The branch's overview and the day's operations.
+    { to: '/dashboard', label: t('Dashboard'), icon: House },
+    { to: '/my-branch', label: t('My Branch'), icon: Building2 },
+  ]),
   // Branch scope, Fee Management only (payments, receipts, invoices, cash closing, reports).
   // Fee Management is the Accountant's whole workspace: its pages directly, not inside a group. What
   // each page lets them do is decided by the API (permissions in /fees/status; every change re-checked).

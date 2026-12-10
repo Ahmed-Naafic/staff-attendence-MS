@@ -60,7 +60,7 @@ export default function ExamSetupPage() {
               description={tr('Terms or semesters. Examinations and report cards belong to a period. Periods of a year never overlap.')}
               action={
                 manage && selectedYear && (
-                  <Button size="sm" leftIcon={Plus} onClick={() => setDialog({ type: 'period' })} unavailableReason={closed ? `${selectedYear.name} is closed.` : undefined}>
+                  <Button size="sm" leftIcon={Plus} onClick={() => setDialog({ type: 'period' })} unavailableReason={closed ? tr('{name} is closed.', { name: selectedYear.name }) : undefined}>
                    {tr('Add Period')}
                   </Button>
                 )
@@ -183,7 +183,7 @@ export default function ExamSetupPage() {
 
           {manage && (
             <>
-              <PeriodModal role={role} year={selectedYear} period={dialog?.period} open={dialog?.type === 'period'} onClose={() => setDialog(null)} onSaved={done((p) => `${p.name} was saved.`)} />
+              <PeriodModal role={role} year={selectedYear} period={dialog?.period} open={dialog?.type === 'period'} onClose={() => setDialog(null)} onSaved={done((p) => tr('{name} was saved.', { name: p.name }))} />
               <ExamTypeModal
                 role={role}
                 type={dialog?.examType}
@@ -191,7 +191,7 @@ export default function ExamSetupPage() {
                 maxMarksLimit={settings.data?.school?.effective?.maxMarksLimit ?? 1000}
                 open={dialog?.type === 'type'}
                 onClose={() => setDialog(null)}
-                onSaved={done((t) => `${t.name} was saved.`)}
+                onSaved={done((type) => tr('{name} was saved.', { name: type.name }))}
               />
               <ConfirmModal
                 open={dialog?.type === 'period-status'}
@@ -201,7 +201,7 @@ export default function ExamSetupPage() {
                 confirmLabel={dialog?.period?.status === 'active' ? tr('Deactivate') : tr('Reactivate')}
                 variant={dialog?.period?.status === 'active' ? 'danger' : 'secondary'}
                 run={() => setPeriodActive(role, dialog.period.id, dialog.period.status !== 'active')}
-                onDone={done((p) => `${p.name} is now ${p.status}.`)}
+                onDone={done((p) => tr('{name} is now {status}.', { name: p.name, status: p.status }))}
               />
               <ConfirmModal
                 open={dialog?.type === 'type-status'}
@@ -211,7 +211,7 @@ export default function ExamSetupPage() {
                 confirmLabel={dialog?.examType?.status === 'active' ? tr('Deactivate') : tr('Reactivate')}
                 variant={dialog?.examType?.status === 'active' ? 'danger' : 'secondary'}
                 run={() => setExamTypeActive(role, dialog.examType.id, dialog.examType.status !== 'active')}
-                onDone={done((t) => `${t.name} is now ${t.status}.`)}
+                onDone={done((type) => tr('{name} is now {status}.', { name: type.name, status: type.status }))}
               />
             </>
           )}

@@ -45,7 +45,7 @@ export default function SchoolsPage() {
   };
   // A new school is newest, so it is first in the unfiltered list; its panel opens.
   const registered = (school) => {
-    done((s) => `${s.name} was registered and is active.`)(school);
+    done((s) => t('{name} was registered and is active.', { name: s.name }))(school);
     navigate({ pathname: `/schools/${school.id}` });
   };
 
@@ -149,13 +149,13 @@ export default function SchoolsPage() {
         open={dialog?.type === 'create' || dialog?.type === 'edit'}
         cities={data?.locations ?? []}
         onClose={closeDialog}
-        onSaved={dialog?.type === 'edit' ? done((s) => `${s.name} was updated.`) : registered}
+        onSaved={dialog?.type === 'edit' ? done((s) => t('{name} was updated.', { name: s.name })) : registered}
       />
       <SuspendSchoolModal
         school={dialog?.school}
         open={dialog?.type === 'suspend'}
         onClose={closeDialog}
-        onDone={done((s) => `${s.name} was suspended.`)}
+        onDone={done((s) => t('{name} was suspended.', { name: s.name }))}
       />
       <SchoolFeatureModal
         school={dialog?.school}
@@ -163,13 +163,13 @@ export default function SchoolsPage() {
         open={dialog?.type === 'feature'}
         onClose={closeDialog}
         feature={dialog?.feature ?? 'studentAttendance'}
-        onDone={done((s) => `${FEATURE_NAMES[dialog?.feature ?? 'studentAttendance']} is now ${s.features[dialog?.feature ?? 'studentAttendance'] ? 'on' : 'off'} for ${s.name}.`)}
+        onDone={done((s) => s.features[dialog?.feature ?? 'studentAttendance'] ? t('{feature} is now on for {name}.', { feature: FEATURE_NAMES[dialog?.feature ?? 'studentAttendance'], name: s.name }) : t('{feature} is now off for {name}.', { feature: FEATURE_NAMES[dialog?.feature ?? 'studentAttendance'], name: s.name }))}
       />
       <ReactivateSchoolModal
         school={dialog?.school}
         open={dialog?.type === 'reactivate'}
         onClose={closeDialog}
-        onDone={done((s) => `${s.name} was reactivated and is active.`)}
+        onDone={done((s) => t('{name} was reactivated and is active.', { name: s.name }))}
       />
     </PageContainer>
   );

@@ -32,9 +32,9 @@ export function KpiCard({ label, value, icon: Icon, tone = 'info', changePercent
   const ChangeIcon = change.icon;
 
   return (
-    <Card as="li" className="flex-row gap-3 p-4">
+    <Card as="li" className="flex-row gap-4 p-5">
       {Icon && (
-        <span className={cn('grid size-10 shrink-0 place-items-center rounded-md', style.tile)}>
+        <span className={cn('grid size-11 shrink-0 place-items-center rounded-lg', style.tile)}>
           <Icon aria-hidden="true" className="size-5" />
         </span>
       )}

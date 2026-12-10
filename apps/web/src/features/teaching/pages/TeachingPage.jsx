@@ -473,7 +473,7 @@ export default function TeachingPage({ fixedTab = null }) {
           context={dialog.context}
           open
           onClose={() => setDialog(null)}
-          onSaved={(a) => done(`${a.teacher.name} now teaches ${a.subject ? a.subject.name : 'as class teacher'} in ${a.section.displayName} from ${a.startDate}.`)}
+          onSaved={(a) => done(a.subject ? tr('{name} now teaches {subject} in {section} from {date}.', { name: a.teacher.name, subject: a.subject.name, section: a.section.displayName, date: a.startDate }) : tr('{name} now teaches as class teacher in {section} from {date}.', { name: a.teacher.name, section: a.section.displayName, date: a.startDate }))}
           onRegister={owner ? undefined : (values) => setDialog({ type: 'register', back: { ...dialog.context, values } })}
         />
       )}
@@ -488,7 +488,7 @@ export default function TeachingPage({ fixedTab = null }) {
         submitLabel={tr('Register Teacher')}
         onClose={() => setDialog(dialog?.back ? { type: 'assign', context: dialog.back } : null)}
         onSaved={(staff) => {
-          setNotice(`${staff.name} (${staff.staffId}) is registered as a teacher and is also listed under Staff. Give them their work shifts there.`);
+          setNotice(tr('{name} ({staffId}) is registered as a teacher and is also listed under Staff. Give them their work shifts there.', { name: staff.name, staffId: staff.staffId }));
           setVersion((n) => n + 1);
           setDialog(dialog?.back ? { type: 'assign', context: { ...dialog.back, teacher: staff.id, teacherQuery: staff.staffId } } : null);
         }}
@@ -500,7 +500,7 @@ export default function TeachingPage({ fixedTab = null }) {
         yearEnd={year?.endDate}
         open={dialog?.type === 'end'}
         onClose={() => setDialog(null)}
-        onSaved={(a) => done(`${a.teacher.name}'s last day is now ${a.endDate ?? 'the end of the year'}.`)}
+        onSaved={(a) => done(a.endDate ? tr("{name}'s last day is now {date}.", { name: a.teacher.name, date: a.endDate }) : tr("{name}'s last day is now the end of the year.", { name: a.teacher.name }))}
       />
       <ConfirmModal
         open={dialog?.type === 'cancel'}

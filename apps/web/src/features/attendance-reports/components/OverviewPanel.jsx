@@ -25,8 +25,8 @@ export function OverviewPanel({ summary }) {
   // Counts are whole numbers: with small values, use fewer axis ticks so none repeat (e.g. 0, 1, 2).
   const ticks = (key) => Math.min(4, Math.max(1, ...byDay.map((d) => d[key])));
   const extra = [
-    totals.checkOutOpen > 0 && `${totals.checkOutOpen.toLocaleString()} not checked out yet (a check-out can still be recorded or uploaded)`,
-    totals.checkOutNotRequired > 0 && `${totals.checkOutNotRequired.toLocaleString()} on days when check-out was not required`,
+    totals.checkOutOpen > 0 && t('{count} not checked out yet (a check-out can still be recorded or uploaded)', { count: totals.checkOutOpen.toLocaleString() }),
+    totals.checkOutNotRequired > 0 && t('{count} on days when check-out was not required', { count: totals.checkOutNotRequired.toLocaleString() }),
   ].filter(Boolean);
 
   return (

@@ -49,7 +49,7 @@ function CurrentYearCard({ year, isOwner }) {
       ? t('Starts in {startsIn} day{v2}.', { startsIn: progress.startsIn, v2: progress.startsIn === 1 ? '' : 's' })
       : progress.phase === 'ended'
         ? t('The end date has passed. The year stays current until it is closed.')
-        : `${progress.daysLeft} day${progress.daysLeft === 1 ? '' : 's'} left.`;
+        : progress.daysLeft === 1 ? t('1 day left.') : t('{count} days left.', { count: progress.daysLeft });
   return (
     <Card as="section" aria-labelledby="current-year" className="flex flex-col gap-4 p-6">
       <div className="flex flex-wrap items-center gap-3">
@@ -238,7 +238,7 @@ export default function AcademicYearsPage() {
             year={dialog?.year}
             open={dialog?.type === 'create' || dialog?.type === 'edit'}
             onClose={closeDialog}
-            onSaved={(year) => done(dialog?.type === 'edit' ? `${year.name} was saved.` : `${year.name} was planned. Start it when it should become current.`)}
+            onSaved={(year) => done(dialog?.type === 'edit' ? t('{name} was saved.', { name: year.name }) : t('{name} was planned. Start it when it should become current.', { name: year.name }))}
           />
           <StartAcademicYearModal
             year={dialog?.year}
@@ -249,16 +249,16 @@ export default function AcademicYearsPage() {
               done(
                 result.closed
                   ? `${result.academicYear.name} is now the current year; ${result.closed.name} was closed.`
-                  : `${result.academicYear.name} is now the current year.`,
+                  : t('{name} is now the current year.', { name: result.academicYear.name }),
               )
             }
           />
-          <CloseAcademicYearModal year={dialog?.year} open={dialog?.type === 'close'} onClose={closeDialog} onDone={(year) => done(`${year.name} was closed.`)} />
+          <CloseAcademicYearModal year={dialog?.year} open={dialog?.type === 'close'} onClose={closeDialog} onDone={(year) => done(t('{name} was closed.', { name: year.name }))} />
           <DeleteAcademicYearModal
             year={dialog?.year}
             open={dialog?.type === 'delete'}
             onClose={closeDialog}
-            onDone={() => done(`${dialog?.year?.name ?? 'The planned year'} was deleted.`)}
+            onDone={() => done(dialog?.year?.name ? t('{name} was deleted.', { name: dialog.year.name }) : t('The planned year was deleted.'))}
           />
         </>
       )}

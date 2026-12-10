@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import {
   Activity,
@@ -8,6 +9,7 @@ import {
   Banknote,
   BellRing,
   Building2,
+  CalendarRange,
   ChartColumn,
   CircleAlert,
   ClipboardList,
@@ -25,7 +27,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { DonutChart, LineChart, MultiLineChart } from '../../../../components/charts';
-import { Badge, Card, CardContent, CardHeader, EmptyState, KpiCard, Select, Input, Skeleton } from '../../../../components/ui';
+import { Badge, Button, Card, CardContent, CardHeader, EmptyState, KpiCard, Select, Input, Skeleton } from '../../../../components/ui';
 import { cn } from '../../../../lib/cn.js';
 import { formatDay, formatRelative } from '../../../../lib/format.js';
 import { money } from '../../../fees/utils/feeFormat.js';
@@ -49,6 +51,7 @@ export function DashboardFilters({ role, data, filters, onChange }) {
   const years = data?.filters.academicYears ?? [];
   const branches = data?.filters.branches ?? [];
   const set = (key) => (event) => onChange({ ...filters, [key]: event.target.value });
+  const [showDates, setShowDates] = useState(Boolean(filters.from || filters.to));
   return (
     <div className="flex flex-wrap items-end gap-2">
       {role === 'OWNER' ? (
@@ -62,12 +65,26 @@ export function DashboardFilters({ role, data, filters, onChange }) {
         )
       )}
       <Select label={t('Academic year')} hideLabel size="sm" value={filters.academicYear} onChange={set('academicYear')} options={[{ value: '', label: t('Current year') }, ...years.map((y) => ({ value: y.id, label: `${y.name}${y.status === 'current' ? ' (current)' : ''}` }))]} fieldClassName="w-44" />
-      <Input label={t('From')} hideLabel type="date" size="sm" value={filters.from} max={filters.to || undefined} onChange={set('from')} fieldClassName="w-38" aria-label={t('From date')} />
-      <Input label={t('To')} hideLabel type="date" size="sm" value={filters.to} min={filters.from || undefined} onChange={set('to')} fieldClassName="w-38" aria-label={t('To date')} />
-      {(filters.from || filters.to) && (
-        <button type="button" onClick={() => onChange({ ...filters, from: '', to: '' })} className="h-9 rounded-md px-2 text-small font-medium text-interactive hover:underline">
-         {t('Clear dates')}
-        </button>
+      {/* The date range is rarely needed: one button opens it, so two bare date boxes don't crowd the header. */}
+      {showDates ? (
+        <>
+          <Input label={t('From')} hideLabel type="date" size="sm" value={filters.from} max={filters.to || undefined} onChange={set('from')} fieldClassName="w-38" aria-label={t('From date')} />
+          <Input label={t('To')} hideLabel type="date" size="sm" value={filters.to} min={filters.from || undefined} onChange={set('to')} fieldClassName="w-38" aria-label={t('To date')} />
+          <button
+            type="button"
+            onClick={() => {
+              onChange({ ...filters, from: '', to: '' });
+              setShowDates(false);
+            }}
+            className="h-9 rounded-md px-2 text-small font-medium text-interactive hover:underline"
+          >
+            {t('Clear dates')}
+          </button>
+        </>
+      ) : (
+        <Button variant="outline" size="sm" leftIcon={CalendarRange} onClick={() => setShowDates(true)}>
+          {t('Custom dates')}
+        </Button>
       )}
     </div>
   );
@@ -86,19 +103,29 @@ export function KpiRow({ role, kpis, modules }) {
     { key: 'classes', label: t('Classes'), value: kpis.classes.value, icon: GraduationCap, tone: 'steel' },
     role === 'OWNER' ? { key: 'branches', label: t('Branches'), value: kpis.branches?.value ?? 0, icon: Landmark, tone: 'gold' } : { key: 'sections', label: t('Sections'), value: kpis.sections.value, icon: Layers, tone: 'gold' },
   ];
-  if (modules.fees) {
-    cards.push(
-      { key: 'expected', label: t('Expected Fees'), value: fees ? money(fees.expected, currency) : '—', icon: Receipt, tone: 'steel' },
-      { key: 'collected', label: t('Collected{v1}', { v1: fees ? ` (${percentText(fees.rate)})` : '' }), value: fees ? money(fees.collected, currency) : '—', icon: Wallet, tone: 'gold' },
-      { key: 'outstanding', label: t('Outstanding{v1}', { v1: fees && fees.expected ? ` (${percentText(100 - fees.rate)})` : '' }), value: fees ? money(fees.outstanding, currency) : '—', icon: AlertTriangle, tone: 'warning' },
-    );
-  }
+  const feeCards = modules.fees
+    ? [
+        { key: 'expected', label: t('Expected Fees'), value: fees ? money(fees.expected, currency) : '—', icon: Receipt, tone: 'steel' },
+        { key: 'collected', label: t('Collected{v1}', { v1: fees ? ` (${percentText(fees.rate)})` : '' }), value: fees ? money(fees.collected, currency) : '—', icon: Wallet, tone: 'gold' },
+        { key: 'outstanding', label: t('Outstanding{v1}', { v1: fees && fees.expected ? ` (${percentText(100 - fees.rate)})` : '' }), value: fees ? money(fees.outstanding, currency) : '—', icon: AlertTriangle, tone: 'warning' },
+      ]
+    : [];
+  // People and structure on one row of four, money on a row of three: both rows stay full.
   return (
-    <ul aria-label={t('Key figures')} className={cn('grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 md:grid-cols-4', modules.fees ? '2xl:grid-cols-7' : '')}>
-      {cards.map(({ key, ...card }) => (
-        <KpiCard key={key} {...card} />
-      ))}
-    </ul>
+    <div className="flex flex-col gap-3">
+      <ul aria-label={t('Key figures')} className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
+        {cards.map(({ key, ...card }) => (
+          <KpiCard key={key} {...card} />
+        ))}
+      </ul>
+      {feeCards.length > 0 && (
+        <ul aria-label={t('Fee figures')} className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {feeCards.map(({ key, ...card }) => (
+            <KpiCard key={key} {...card} />
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 

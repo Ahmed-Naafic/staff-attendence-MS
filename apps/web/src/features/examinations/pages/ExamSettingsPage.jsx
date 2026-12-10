@@ -87,7 +87,7 @@ function ScalesCard({ role, onNotice }) {
       )}
       {owner && (
         <>
-          <ScaleModal role={role} scale={dialog?.scale} open={dialog?.type === 'form'} onClose={() => setDialog(null)} onSaved={done((s) => `${s.name} was saved.`)} />
+          <ScaleModal role={role} scale={dialog?.scale} open={dialog?.type === 'form'} onClose={() => setDialog(null)} onSaved={done((s) => tr('{name} was saved.', { name: s.name }))} />
           <ConfirmModal
             open={dialog?.type === 'status'}
             onClose={() => setDialog(null)}
@@ -96,7 +96,7 @@ function ScalesCard({ role, onNotice }) {
             confirmLabel={dialog?.scale?.status === 'active' ? tr('Deactivate') : tr('Reactivate')}
             variant={dialog?.scale?.status === 'active' ? 'danger' : 'secondary'}
             run={() => setScaleActive(role, dialog.scale.id, dialog.scale.status !== 'active')}
-            onDone={done((s) => `${s.name} is now ${s.status}.`)}
+            onDone={done((s) => tr('{name} is now {status}.', { name: s.name, status: s.status }))}
           />
         </>
       )}

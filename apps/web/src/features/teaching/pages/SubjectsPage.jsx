@@ -147,7 +147,7 @@ export default function SubjectsPage() {
       </Card>
       {owner && (
         <>
-          <SubjectModal subject={dialog?.subject} open={dialog?.type === 'form'} onClose={() => setDialog(null)} onSaved={done((s) => `${s.name} was saved.`)} />
+          <SubjectModal subject={dialog?.subject} open={dialog?.type === 'form'} onClose={() => setDialog(null)} onSaved={done((s) => t('{name} was saved.', { name: s.name }))} />
           <ConfirmModal
             open={dialog?.type === 'status'}
             onClose={() => setDialog(null)}
@@ -160,7 +160,7 @@ export default function SubjectsPage() {
             confirmLabel={dialog?.subject?.status === 'active' ? t('Deactivate') : t('Reactivate')}
             variant={dialog?.subject?.status === 'active' ? 'danger' : 'secondary'}
             run={() => setSubjectActive(dialog.subject.id, dialog.subject.status !== 'active')}
-            onDone={done((s) => `${s.name} is now ${s.status}.`)}
+            onDone={done((s) => t('{name} is now {status}.', { name: s.name, status: s.status }))}
           />
         </>
       )}

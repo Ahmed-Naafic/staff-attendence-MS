@@ -104,7 +104,7 @@ function Invoices({ status, creating, setCreating }) {
           setVersion((n) => n + 1);
           if (r.single) setPreview(r.single.invoice.id);
           else {
-            setNotice(`${r.bulk.created} invoice${r.bulk.created === 1 ? '' : 's'} created (${r.bulk.skipped} skipped: nothing to invoice).`);
+            setNotice(r.bulk.created === 1 ? t('1 invoice created ({skipped} skipped: nothing to invoice).', { skipped: r.bulk.skipped }) : t('{count} invoices created ({skipped} skipped: nothing to invoice).', { count: r.bulk.created, skipped: r.bulk.skipped }));
             if (r.bulk.created) batchPdf(r.bulk.batchId);
           }
         }}

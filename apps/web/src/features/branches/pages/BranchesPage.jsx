@@ -52,7 +52,7 @@ export default function BranchesPage() {
     setVersion((n) => n + 1);
   };
   const created = (branch) => {
-    done((b) => `${b.name} was added with code ${b.code} and is active.`)(branch);
+    done((b) => t('{name} was added with code {code} and is active.', { name: b.name, code: b.code }))(branch);
     navigate({ pathname: `/branches/${branch.id}`, search });
   };
 
@@ -179,26 +179,26 @@ export default function BranchesPage() {
         open={dialog?.type === 'create' || dialog?.type === 'edit'}
         cities={data?.cities ?? []}
         onClose={closeDialog}
-        onSaved={dialog?.type === 'edit' ? done((b) => `${b.name} was updated.`) : created}
+        onSaved={dialog?.type === 'edit' ? done((b) => t('{name} was updated.', { name: b.name })) : created}
       />
       <ChangeLocationModal
         branch={dialog?.branch}
         open={dialog?.type === 'location'}
         onClose={closeDialog}
-        onDone={done((b) => (b.scheduledLocation ? `The location change for ${b.name} is scheduled.` : `The location of ${b.name} was saved.`))}
+        onDone={done((b) => (b.scheduledLocation ? t('The location change for {name} is scheduled.', { name: b.name }) : t('The location of {name} was saved.', { name: b.name })))}
       />
       <CancelScheduledLocationModal
         branch={dialog?.branch}
         open={dialog?.type === 'cancel-location'}
         onClose={closeDialog}
-        onDone={done((b) => `The scheduled location change for ${b.name} was cancelled.`)}
+        onDone={done((b) => t('The scheduled location change for {name} was cancelled.', { name: b.name }))}
       />
-      <SuspendBranchModal branch={dialog?.branch} open={dialog?.type === 'suspend'} onClose={closeDialog} onDone={done((b) => `${b.name} was suspended.`)} />
+      <SuspendBranchModal branch={dialog?.branch} open={dialog?.type === 'suspend'} onClose={closeDialog} onDone={done((b) => t('{name} was suspended.', { name: b.name }))} />
       <ReactivateBranchModal
         branch={dialog?.branch}
         open={dialog?.type === 'reactivate'}
         onClose={closeDialog}
-        onDone={done((b) => `${b.name} was reactivated and is active.`)}
+        onDone={done((b) => t('{name} was reactivated and is active.', { name: b.name }))}
       />
     </PageContainer>
   );

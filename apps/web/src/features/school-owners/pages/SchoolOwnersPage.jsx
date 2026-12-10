@@ -46,7 +46,7 @@ export default function SchoolOwnersPage() {
   };
   // A new owner is newest, so first in the unfiltered list; their panel opens.
   const added = (owner) => {
-    done((o) => `${o.name} was added as the owner of ${o.school?.name ?? 'the school'} and is active.`)(owner);
+    done((o) => o.school?.name ? t('{name} was added as the owner of {school} and is active.', { name: o.name, school: o.school.name }) : t('{name} was added as the owner of the school and is active.', { name: o.name }))(owner);
     navigate({ pathname: `/school-owners/${owner.id}` });
   };
 
@@ -145,19 +145,19 @@ export default function SchoolOwnersPage() {
         owner={dialog?.type === 'edit' ? dialog.owner : null}
         open={dialog?.type === 'create' || dialog?.type === 'edit'}
         onClose={closeDialog}
-        onSaved={dialog?.type === 'edit' ? done((o) => `${o.name} was updated.`) : added}
+        onSaved={dialog?.type === 'edit' ? done((o) => t('{name} was updated.', { name: o.name })) : added}
       />
       <SuspendOwnerModal
         owner={dialog?.owner}
         open={dialog?.type === 'suspend'}
         onClose={closeDialog}
-        onDone={done((o) => `${o.name} was suspended and signed out.`)}
+        onDone={done((o) => t('{name} was suspended and signed out.', { name: o.name }))}
       />
       <ReactivateOwnerModal
         owner={dialog?.owner}
         open={dialog?.type === 'reactivate'}
         onClose={closeDialog}
-        onDone={done((o) => `${o.name} was reactivated and can sign in again.`)}
+        onDone={done((o) => t('{name} was reactivated and can sign in again.', { name: o.name }))}
       />
     </PageContainer>
   );

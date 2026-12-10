@@ -21,6 +21,7 @@ import {
   SchoolDashboardSkeleton,
 } from '../components/school/SchoolCards.jsx';
 import { dashboardRequest, quickActions, STUDENT_STATUS } from '../utils/schoolDashboard.js';
+import { greeting, todayText } from '../utils/greeting.js';
 
 import { t } from '../../../i18n/index.js';
 /**
@@ -39,7 +40,8 @@ export default function SchoolDashboardPage() {
   return (
     <PageContainer>
       <PageHeader
-        title={owner ? t('Owner Dashboard') : t('Manager Dashboard')}
+        eyebrow={todayText()}
+        title={greeting(user.name)}
         description={owner ? (data?.branch ? t('{name}: branch overview and performance.', { name: data.branch.name }) : t('School-wide overview and performance.')) : t('Branch overview and daily operations.')}
         secondaryActions={<DashboardFilters role={role} data={data} filters={filters} onChange={setFilters} />}
       />
@@ -91,23 +93,24 @@ function OwnerDashboard({ data }) {
           <QuickActionsCard actions={quickActions('OWNER', data.modules)} />
         </div>
       </div>
+      {/* Branch Performance gets the width its table needs; what needs attention sits beside it. */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <div className="xl:col-span-5">
+        <div className="xl:col-span-7">
           <BranchPerformanceCard performance={data.branchPerformance} feesEnabled={data.modules.fees} />
         </div>
-        <div className="xl:col-span-4">
-          <RecentActivityCard items={data.recentActivity} currency={currency} />
-        </div>
-        <div className="xl:col-span-3">
+        <div className="xl:col-span-5">
           <AlertsCard alerts={data.alerts} />
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <div className="xl:col-span-7">
-          <EnrollmentTrendCard trend={data.enrollmentTrend} />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-12">
+        <div className="xl:col-span-4">
+          <RecentActivityCard items={data.recentActivity} currency={currency} />
         </div>
-        <div className="xl:col-span-5">
+        <div className="xl:col-span-4">
           <ExaminationsCard exams={data.examinations} enabled={data.modules.examinations} />
+        </div>
+        <div className="lg:col-span-2 xl:col-span-4">
+          <EnrollmentTrendCard trend={data.enrollmentTrend} />
         </div>
       </div>
     </>
