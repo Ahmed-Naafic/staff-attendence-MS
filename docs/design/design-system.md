@@ -51,11 +51,11 @@ Two themes, switched with `data-theme="light|dark"` on `<html>`. The choice is s
 | `overlay` | Modal/drawer backdrop | | |
 | `tooltip` | Tooltip background (text: `fg-inverse`) | Navy 900 | Steel 100 |
 | `chart-1`, `chart-2` | Chart data series (added Phase 3) | Navy 800 / Blue `#2B7FC1` | Gold 400 / Gold 300 |
-| `sidebar*` | Sidebar background, text, hover, active, border, focus | Page background; navy text; hover navy-700 / white; active navy-800 / white | Page background (`#071C2B`); light text; hover muted olive-gold `#5B5326` / white; active gold `#FBBF24` / navy |
+| `sidebar*` | Sidebar background, text, hover, active, border, focus | Navy 900 (`#001D31`); light text; hover soft white wash / white; active gold 400 / navy | Page background (`#071C2B`); light text; hover soft white wash / white; active gold `#FBBF24` / navy. Border, role chip and focus follow the sidebar text colour (they stay readable on a school's branded sidebar) |
 | `primary-action`, `primary-action-hover`, `on-primary-action` | Primary button and current page in pagination | Navy 800 / white text | Gold `#E5B13B` / navy text |
 | `on-primary` | Text on `bg-primary` (report headers, logo tiles) | White | White |
 
-**Light theme:** near-white page (`#F8FAFC`) shared by the sidebar, white surfaces, subtle borders, controlled shadows, navy primary actions, gold accents.
+**Light theme:** cool light-grey page (`#F2F5F9`), deep-navy sidebar, white surfaces with soft shadows, subtle borders, navy primary actions, gold accents.
 **Dark theme:** deep-navy page (`#071C2B`) shared by the sidebar, slightly lighter navy surfaces with a three-step hierarchy (`page` → `surface` → `elevated`), borders instead of heavy shadows, brighter gold and blue for contrast. It is designed separately, not inverted.
 
 ## Typography
@@ -64,14 +64,14 @@ Font: **Inter** (variable, self-hosted via `@fontsource-variable/inter`), fallin
 
 | Class | Use | Size / line height | Weight |
 |---|---|---|---|
-| `text-display` | Key figures (statistics) | 30 / 38 px, −0.02em | 700 |
-| `text-page-title` | Page title (`h1`) | 26 / 32 px, −0.015em | 700 |
-| `text-section-title` | Section, modal and drawer titles | 18 / 26 px, −0.01em | 600 |
-| `text-card-title` | Card titles | 15 / 22 px | 600 |
-| `text-body` | Default text, form values | 14 / 22 px | 400 |
-| `text-small` | Secondary information, descriptions | 13 / 20 px | 400 |
-| `text-table` | Table cells | 13 / 20 px | 400 |
-| `text-label` | Form labels | 13 / 20 px | 500 |
+| `text-display` | Key figures (statistics) | 32 / 40 px, −0.02em | 700 |
+| `text-page-title` | Page title (`h1`) | 28 / 36 px, −0.015em | 700 |
+| `text-section-title` | Section, modal and drawer titles | 19 / 28 px, −0.01em | 600 |
+| `text-card-title` | Card titles | 16 / 24 px | 600 |
+| `text-body` | Default text, form values | 15 / 24 px | 400 |
+| `text-small` | Secondary information, descriptions | 14 / 21 px | 400 |
+| `text-table` | Table cells | 14 / 22 px | 400 |
+| `text-label` | Form labels | 14 / 21 px | 500 |
 | `text-button` | Buttons | 14 / 20 px | 600 |
 | `text-caption` | Helper text, badges, table headers | 12 / 16 px | 400 |
 
@@ -98,17 +98,17 @@ Tailwind's 4px scale (`1` = 4px). Standard uses:
 
 | Token | Size | Used for |
 |---|---|---|
-| `rounded-sm` | 4px | Badges, checkboxes, menu items |
-| `rounded-md` | 6px | Buttons, inputs, selects, menus, tooltips, alerts |
-| `rounded-lg` | 10px | Cards, tables, modals, drawers |
+| `rounded-sm` | 6px | Badges, checkboxes, menu items |
+| `rounded-md` | 8px | Buttons, inputs, selects, menus, tooltips, alerts |
+| `rounded-lg` | 14px | Cards, tables, modals, drawers |
 | `rounded-pill` | full | Switches, radios, avatars, dots |
 
 ## Shadows
 
 | Token | Used for |
 |---|---|
-| `shadow-none` | Default for cards and tables (borders define them) |
-| `shadow-subtle` | Primary buttons, switch thumb |
+| `shadow-none` | Flat elements inside cards |
+| `shadow-subtle` | Cards, tables, KPI cards, primary buttons, switch thumb |
 | `shadow-medium` | Elevated and hovered interactive cards, tooltips |
 | `shadow-large` | Modals, drawers, dropdown menus |
 
@@ -160,7 +160,7 @@ Chart colors: `chart-1` for the main series, `chart-2` for a second series, stat
 | Component | Purpose |
 |---|---|
 | **AppShell** | Sidebar + topbar + main area; "Skip to main content" link; shares sidebar state (collapsed, mobile open). Role-agnostic. |
-| **Sidebar** | Navigation on the page background showing product, subtitle, current role badge and grouped links. Light: navy text; hover navy-700 with white text; active navy-800 with white text and a gold left bar. Dark: light text; hover muted olive-gold with white text; active bright gold with navy text (`aria-current="page"`). Hover never changes the active item. Collapsible to icons (tooltips show labels). Each role passes its own sections. |
+| **Sidebar** | Navigation on a deep-navy panel showing product, subtitle, current role badge and grouped links. Both themes: light text; hover a soft white wash; active bright gold with navy text and a navy left bar (`aria-current="page"`). Hover never changes the active item. Collapsible to icons (tooltips show labels). Each role passes its own sections. |
 | **Topbar** | Sticky bar with slots: `context`, `search`, `actions` (e.g. notifications once approved), `user`; theme toggle always present; menu button on tablet/phone. |
 | **UserMenu** | Avatar, name and role with a dropdown; the caller supplies the items. |
 | **ThemeToggle** | Light/dark switch. |

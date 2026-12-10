@@ -18,7 +18,7 @@ import { t } from '../../i18n/index.js';
 /** Bordered, rounded wrapper. Scrolls horizontally on small screens instead of squashing columns. */
 export function TableContainer({ label, className, children }) {
   return (
-    <div className={cn('overflow-hidden rounded-lg border border-border bg-surface', className)}>
+    <div className={cn('overflow-hidden rounded-lg border border-border bg-surface shadow-subtle', className)}>
       <div role="region" aria-label={label} tabIndex={0} className="relative overflow-x-auto focus-visible:outline-offset-[-2px]">
         {children}
       </div>

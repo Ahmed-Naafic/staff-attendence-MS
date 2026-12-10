@@ -89,7 +89,7 @@ function SidebarContent({ brand, roleLabel, sections, footer, collapsed = false,
   return (
     <>
       <div className={cn('flex items-center gap-3 px-5 pt-6 pb-5', collapsed && 'justify-center px-0')}>
-        <span className="grid size-10 shrink-0 place-items-center rounded-md border border-accent/50 bg-primary text-accent">
+        <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-accent/50 bg-primary text-accent">
           {brand.logoUrl ? <img src={brand.logoUrl} alt="" className="size-8 object-contain" /> : Logo ? <Logo aria-hidden="true" className="size-6" /> : <BookOpen aria-hidden="true" className="size-5" />}
         </span>
         {!collapsed && (
