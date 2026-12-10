@@ -318,7 +318,7 @@ export default function OwnerStaffPage() {
           onClose={() => setTransferring(null)}
           onDone={(transfer) => {
             setTransferring(null);
-            setNotice(`Transfer scheduled: ${transferring.name} moves to ${transfer.toBranch.name} on ${whenText(transfer)}. The staff member and the branch’s Managers were notified.`);
+            setNotice(tr('Transfer scheduled: {name} moves to {branch} on {when}. The staff member and the branch’s Managers were notified.', { name: transferring.name, branch: transfer.toBranch.name, when: whenText(transfer) }));
             setVersion((v) => v + 1);
           }}
         />

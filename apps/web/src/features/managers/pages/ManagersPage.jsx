@@ -183,27 +183,27 @@ export default function ManagersPage() {
         branches={branches}
         open={dialog?.type === 'create' || dialog?.type === 'edit'}
         onClose={closeDialog}
-        onSaved={dialog?.type === 'edit' ? done((m) => `${m.name} was updated.`) : created}
+        onSaved={dialog?.type === 'edit' ? done((m) => t('{name} was updated.', { name: m.name })) : created}
       />
       <TransferManagerModal
         manager={dialog?.manager}
         branches={branches}
         open={dialog?.type === 'transfer'}
         onClose={closeDialog}
-        onDone={done((m) => `${m.name} was transferred to ${branchLabel(m.branch)}.`)}
+        onDone={done((m) => t('{name} was transferred to {branch}.', { name: m.name, branch: branchLabel(m.branch) }))}
       />
       <ResetPasswordModal
         manager={dialog?.manager}
         open={dialog?.type === 'password'}
         onClose={closeDialog}
-        onDone={done((m) => `A new temporary password was set for ${m.name}. They were signed out and must change it at the next sign-in.`)}
+        onDone={done((m) => t('A new temporary password was set for {name}. They were signed out and must change it at the next sign-in.', { name: m.name }))}
       />
-      <SuspendManagerModal manager={dialog?.manager} open={dialog?.type === 'suspend'} onClose={closeDialog} onDone={done((m) => `${m.name} was suspended and signed out.`)} />
+      <SuspendManagerModal manager={dialog?.manager} open={dialog?.type === 'suspend'} onClose={closeDialog} onDone={done((m) => t('{name} was suspended and signed out.', { name: m.name }))} />
       <ReactivateManagerModal
         manager={dialog?.manager}
         open={dialog?.type === 'reactivate'}
         onClose={closeDialog}
-        onDone={done((m) => `${m.name} was reactivated and can sign in again.`)}
+        onDone={done((m) => t('{name} was reactivated and can sign in again.', { name: m.name }))}
       />
     </PageContainer>
   );

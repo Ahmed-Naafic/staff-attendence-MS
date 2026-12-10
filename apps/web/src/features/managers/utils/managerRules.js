@@ -29,9 +29,9 @@ export function cleanManagerValues(values, fields) {
 
 function detailProblem(field, value) {
   const rule = MANAGER_FIELDS[field];
-  if (!value) return `${rule.label} is required.`;
-  if (value.length > rule.max) return `${rule.label} must be at most ${rule.max} characters.`;
-  if (rule.min && value.length < rule.min) return `${rule.label} must be at least ${rule.min} characters.`;
+  if (!value) return t('{label} is required.', { label: rule.label });
+  if (value.length > rule.max) return t('{label} must be at most {max} characters.', { label: rule.label, max: rule.max });
+  if (rule.min && value.length < rule.min) return t('{label} must be at least {min} characters.', { label: rule.label, min: rule.min });
   if (field === 'email' && !EMAIL_PATTERN.test(value)) return t('Enter a valid email address.');
   if (field === 'phone') {
     const digits = value.replace(/\D/g, '').length;

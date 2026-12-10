@@ -20,7 +20,7 @@ const KNOWN = [
   'INVALID_STATUS',
   'BRANCH_NOT_OPERATING',
 ];
-const failure = (error, what) => (KNOWN.includes(error.code) || error.status === 0 ? error.message : error.status === 404 ? `This ${what} no longer exists, or is not part of your scope.` : `The ${what} could not be saved. Try again.`);
+const failure = (error, what) => (KNOWN.includes(error.code) || error.status === 0 ? error.message : error.status === 404 ? t('This {what} no longer exists, or is not part of your scope.', { what }) : t('The {what} could not be saved. Try again.', { what }));
 
 /** Shared dialog state with one save at a time. */
 function useSave(open) {

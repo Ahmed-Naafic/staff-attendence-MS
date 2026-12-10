@@ -16,7 +16,7 @@ export function Topbar({ context, search, actions, user }) {
   const { openMobileNav } = useAppShell();
 
   return (
-    <header className="sticky top-0 z-20 flex h-topbar shrink-0 items-center gap-3 border-b border-border bg-surface px-4 sm:px-6">
+    <header className="sticky top-0 z-20 flex h-topbar shrink-0 items-center gap-3 border-b border-border bg-surface/85 px-4 backdrop-blur-md sm:px-6">
       <button
         type="button"
         onClick={openMobileNav}

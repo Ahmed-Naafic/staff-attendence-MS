@@ -196,7 +196,7 @@ export default function PromotionPage() {
                 setTyped('');
                 setConfirming(true);
               }}
-              unavailableReason={summary.missingTargets ? `${summary.missingTargets} student(s) have no destination section.` : summary.total === 0 ? 'There are no students to process.' : undefined}
+              unavailableReason={summary.missingTargets ? tr('{missingTargets} student(s) have no destination section.', { missingTargets: summary.missingTargets }) : summary.total === 0 ? 'There are no students to process.' : undefined}
             >
              {tr('Review & Confirm')}
             </Button>

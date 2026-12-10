@@ -126,7 +126,7 @@ export default function ExamRoomsPage() {
             defaultBranch={filters.branch}
             open={dialog?.type === 'form'}
             onClose={() => setDialog(null)}
-            onSaved={done((r) => `${r.name} was saved.`)}
+            onSaved={done((r) => t('{name} was saved.', { name: r.name }))}
           />
           <ConfirmModal
             open={dialog?.type === 'status'}
@@ -136,7 +136,7 @@ export default function ExamRoomsPage() {
             confirmLabel={dialog?.room?.status === 'active' ? t('Deactivate') : t('Reactivate')}
             variant={dialog?.room?.status === 'active' ? 'danger' : 'secondary'}
             run={() => setRoomActive(role, dialog.room.id, dialog.room.status !== 'active')}
-            onDone={done((r) => `${r.name} is now ${r.status}.`)}
+            onDone={done((r) => t('{name} is now {status}.', { name: r.name, status: r.status }))}
           />
         </>
       )}

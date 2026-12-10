@@ -131,7 +131,7 @@ const shift = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_0
 export function validateExamination(values, { year, period, today, locked = [], creating }) {
   const problems = {};
   const name = (values.name ?? '').trim().replace(/\s+/g, ' ');
-  if (name && (name.length < 2 || name.length > EXAM_NAME_MAX)) problems.name = `Name: 2–${EXAM_NAME_MAX} characters.`;
+  if (name && (name.length < 2 || name.length > EXAM_NAME_MAX)) problems.name = tr('Name: 2–{EXAM_NAME_MAX} characters.', { EXAM_NAME_MAX });
   if (!creating && !name) problems.name = tr('Name is required.');
   if (!values.examType) problems.examType = tr('Choose the examination type.');
   if ((values.description ?? '').trim().length > 300) problems.description = tr('At most 300 characters.');
@@ -140,8 +140,8 @@ export function validateExamination(values, { year, period, today, locked = [], 
   if (!endDate) problems.endDate = tr('Choose the last day.');
   if (startDate && endDate) {
     if (endDate < startDate) problems.endDate = tr('The last day is before the first day.');
-    else if (year && (startDate < year.startDate || endDate > year.endDate)) problems[startDate < year.startDate ? 'startDate' : 'endDate'] = `Inside ${year.name}: ${year.startDate} to ${year.endDate}.`;
-    else if (period && (startDate < period.startDate || endDate > period.endDate)) problems[startDate < period.startDate ? 'startDate' : 'endDate'] = `Inside ${period.name}: ${period.startDate} to ${period.endDate}.`;
+    else if (year && (startDate < year.startDate || endDate > year.endDate)) problems[startDate < year.startDate ? 'startDate' : 'endDate'] = tr('Inside {name}: {startDate} to {endDate}.', { name: year.name, startDate: year.startDate, endDate: year.endDate });
+    else if (period && (startDate < period.startDate || endDate > period.endDate)) problems[startDate < period.startDate ? 'startDate' : 'endDate'] = tr('Inside {name}: {startDate} to {endDate}.', { name: period.name, startDate: period.startDate, endDate: period.endDate });
     else if (!locked.includes('startDate') && startDate < today) problems.startDate = tr('Days before today are fixed. Choose {today} or later.', { today });
     else if (locked.includes('startDate') && !locked.includes('endDate') && endDate < shift(today, -1)) problems.endDate = tr('Days before today are fixed. Choose {shift} or later.', { shift: shift(today, -1) });
   }

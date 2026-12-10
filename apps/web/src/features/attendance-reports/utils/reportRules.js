@@ -144,7 +144,7 @@ export function viewRange(view, today, year = null) {
   if (view.range === YEAR_PRESET.value) {
     if (!year) return none();
     range = yearWindow(year, today);
-    if (!range) return none({ range: `${year.name} has not started yet (it starts on ${year.startDate}).` });
+    if (!range) return none({ range: t('{name} has not started yet (it starts on {startDate}).', { name: year.name, startDate: year.startDate }) });
   } else if (view.range === 'custom') {
     const errors = validateRange(view.from, view.to, today);
     if (Object.keys(errors).length) return none(errors);

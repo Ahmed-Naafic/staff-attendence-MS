@@ -110,7 +110,7 @@ export function TimetableEditor({ role, sectionId, writable, onNotice }) {
     if (saving) return;
     const problems = {};
     if (!form.effectiveFrom) problems.effectiveFrom = tr('Choose the date the timetable applies from.');
-    else if (form.effectiveFrom < tt.firstEditableDate) problems.effectiveFrom = `Choose ${tt.firstEditableDate} or a later date.`;
+    else if (form.effectiveFrom < tt.firstEditableDate) problems.effectiveFrom = tr('Choose {firstEditableDate} or a later date.', { firstEditableDate: tt.firstEditableDate });
     if (!form.bellSchedule) problems.bellSchedule = tr('Choose a bell schedule.');
     else if (!times) problems.bellSchedule = tr('This bell schedule has no times on that date. Set its times first.');
     setFieldErrors(problems);

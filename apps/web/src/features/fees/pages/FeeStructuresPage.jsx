@@ -38,7 +38,7 @@ function StructureModal({ role, open, onClose, onSaved, structure, data, currenc
       } else {
         await createStructure(role, { class: form.class, monthlyFee: cents, effectiveMonth: form.effectiveMonth, excludedMonths: form.excluded, notes: form.notes || null, academicYear: data.academicYear.id });
       }
-      onSaved(editing ? `${structure.class.name}: fee structure saved.` : tr('Fee structure added. Monthly fees are generated for its students.'));
+      onSaved(editing ? tr('{name}: fee structure saved.', { name: structure.class.name }) : tr('Fee structure added. Monthly fees are generated for its students.'));
     } catch (e) {
       setError(requestFailure(e));
     } finally {
@@ -111,7 +111,7 @@ function ExamFeesCard({ role, currency, onNotice }) {
           continue;
         }
         const cents = toCents(v);
-        if (cents === null) throw Object.assign(new Error(`${c.name} · ${t.name}: enter an amount.`), { status: 400 });
+        if (cents === null) throw Object.assign(new Error(tr('{name} · {type}: enter an amount.', { name: c.name, type: t.name })), { status: 400 });
         if (!had || had.amount !== cents) rates.push({ class: c.id, examType: t.id, amount: cents });
       }
       await saveExamFees(role, { rates });

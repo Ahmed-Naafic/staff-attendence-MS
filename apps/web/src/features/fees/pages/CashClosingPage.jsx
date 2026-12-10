@@ -176,7 +176,7 @@ function ClosingDrawer({ role, currency, id, onClose, onChanged, canCorrect }) {
           </section>
         </div>
       )}
-      <ReasonModal open={correcting} onClose={() => setCorrecting(false)} variant="primary" title={t('Correct the cash count')} description={t('The closing keeps its first values as a revision; the correction is in the audit log.')} amount={c ? fromCents(c.countedAmount) : ''} amountLabel={`Corrected count (${currency})`} confirmLabel={t('Save correction')} run={({ reason, value }) => correctClosing(role, c.id, { counted: toCents(value) ?? -1, reason, explanation: reason })} onDone={() => { setCorrecting(false); setVersion((n) => n + 1); onChanged?.(); }} />
+      <ReasonModal open={correcting} onClose={() => setCorrecting(false)} variant="primary" title={t('Correct the cash count')} description={t('The closing keeps its first values as a revision; the correction is in the audit log.')} amount={c ? fromCents(c.countedAmount) : ''} amountLabel={t('Corrected count ({currency})', { currency })} confirmLabel={t('Save correction')} run={({ reason, value }) => correctClosing(role, c.id, { counted: toCents(value) ?? -1, reason, explanation: reason })} onDone={() => { setCorrecting(false); setVersion((n) => n + 1); onChanged?.(); }} />
     </Drawer>
   );
 }

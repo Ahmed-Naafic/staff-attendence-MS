@@ -82,7 +82,7 @@ export function PaperFilesModal({ role, paper, className, open, onClose }) {
     return act(
       'upload',
       () => uploadPaperFile(role, paper.id, file, { kind, replaces: target?.id, signal: controller.signal, onProgress: (value) => setProgress((p) => p && { ...p, value }) }),
-      target ? `${target.fileName} was replaced by ${file.name}.` : `${file.name} uploaded.`,
+      target ? t('{fileName} was replaced by {name}.', { fileName: target.fileName, name: file.name }) : `${file.name} uploaded.`,
     );
   };
 

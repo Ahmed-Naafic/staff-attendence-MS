@@ -28,3 +28,75 @@ Choose a PNG, JPEG or WebP image.	Dooro sawir PNG, JPEG ama WebP ah.	اختر ص
 The image is too large to use (at most 5 MB).	Sawirku aad buu u weyn yahay (ugu badnaan 5 MB).	الصورة كبيرة جدًا (5 ميغابايت على الأكثر).
 That file could not be read as an image.	Faylkaas looma akhriyi karin sidii sawir.	تعذّرت قراءة هذا الملف كصورة.
 The image is still too large after resizing (at most {kb} KB). Try a simpler image.	Sawirku weli wuu weyn yahay xitaa markii la yareeyay (ugu badnaan {kb} KB). Isku day sawir fudud.	ما زالت الصورة كبيرة بعد تصغيرها ({kb} كيلوبايت على الأكثر). جرّب صورة أبسط.
+# Sidebar: section headings and Find a page
+People	Dadka	الأشخاص
+Academics	Waxbarasho	الشؤون الأكاديمية
+Finance	Maaliyadda	المالية
+Find a page	Raadi bog	ابحث عن صفحة
+Find a page…	Raadi bog…	ابحث عن صفحة…
+Matching pages	Bogagga ku habboon	الصفحات المطابقة
+No pages match your search.	Ma jiro bog ku habboon raadintaada.	لا توجد صفحات تطابق بحثك.
+# Dashboard greeting and sign-in pages
+Good morning, {name}	Subax wanaagsan, {name}	صباح الخير، {name}
+Good afternoon, {name}	Galab wanaagsan, {name}	مساء الخير، {name}
+Good evening, {name}	Fiid wanaagsan, {name}	مساء الخير، {name}
+Fee figures	Tirooyinka khidmadaha	أرقام الرسوم
+Welcome back	Ku soo dhowow mar kale	مرحبًا بعودتك
+Sign in to continue to {name}.	Gal si aad ugu sii wadato {name}.	سجّل الدخول للمتابعة إلى {name}.
+{name} was saved.	{name} waa la kaydiyay.	تم حفظ {name}.
+{name} now ends earlier.	{name} hadda wuxuu dhammaanayaa goor hore.	ينتهي {name} الآن في وقت أبكر.
+{name} was cancelled.	{name} waa la joojiyay.	تم إلغاء {name}.
+{name} was planned. Start it when it should become current.	{name} waa la qorsheeyay. Bilow marka uu noqonayo sanadka hadda.	تم التخطيط لـ {name}. ابدأه عندما يجب أن يصبح العام الحالي.
+{name} is now the current year.	{name} hadda waa sanadka hadda socda.	أصبح {name} الآن العام الحالي.
+{name} was closed.	{name} waa la xiray.	تم إغلاق {name}.
+{name} was deleted.	{name} waa la tirtiray.	تم حذف {name}.
+The planned year was deleted.	Sanadkii la qorsheeyay waa la tirtiray.	تم حذف العام المخطط له.
+{count} not checked out yet (a check-out can still be recorded or uploaded)	{count} weli bixitaan lama diiwaangelin (bixitaanka weli waa la diiwaangelin karaa ama la diri karaa)	{count} لم يُسجَّل انصرافهم بعد (لا يزال من الممكن تسجيل الانصراف أو رفعه)
+{name} was added with code {code} and is active.	{name} waa lagu daray koodhka {code} waana firfircoon yahay.	تمت إضافة {name} بالرمز {code} وهو نشط.
+{name} was updated.	{name} waa la cusboonaysiiyay.	تم تحديث {name}.
+The location change for {name} is scheduled.	Isbeddelka goobta {name} waa la qorsheeyay.	تمت جدولة تغيير موقع {name}.
+The scheduled location change for {name} was cancelled.	Isbeddelka goobta ee la qorsheeyay ee {name} waa la joojiyay.	تم إلغاء تغيير الموقع المجدول لـ {name}.
+{name} was suspended.	{name} waa la hakiyay.	تم إيقاف {name}.
+{name} was reactivated and is active.	{name} dib ayaa loo hawlgeliyay waana firfircoon yahay.	تمت إعادة تفعيل {name} وهو نشط.
+The {what} could not be saved. Try again.	{what} lama kaydin karin. Isku day mar kale.	تعذّر حفظ {what}. حاول مرة أخرى.
+{name} is now {status}.	{name} hadda waa {status}.	أصبح {name} الآن {status}.
+{displayName} was added for {name} at {name2}.	{displayName} waa lagu daray {name} ee {name2}.	تمت إضافة {displayName} لـ {name} في {name2}.
+{displayName} was saved.	{displayName} waa la kaydiyay.	تم حفظ {displayName}.
+{displayName} is now {status}.	{displayName} hadda waa {status}.	أصبح {displayName} الآن {status}.
+{name} was added.	{name} waa lagu daray.	تمت إضافة {name}.
+The platform time zone ({timeZone}) is shown beside it.	Aagga waqtiga madasha ({timeZone}) ayaa ag yaal.	تظهر المنطقة الزمنية للمنصة ({timeZone}) بجانبه.
+{name} is scheduled.	{name} waa la qorsheeyay.	تمت جدولة {name}.
+{name} ended early.	{name} wuxuu dhammaaday goor hore.	انتهى {name} مبكرًا.
+{name} is cancelled.	{name} waa la joojiyay.	تم إلغاء {name}.
+{name} now has Fee Management access for {branch}.	{name} hadda wuxuu leeyahay gelitaanka Maaraynta Lacagaha ee {branch}.	لدى {name} الآن صلاحية إدارة الرسوم لـ {branch}.
+The staff member now has Fee Management access for their branch.	Shaqaaluhu hadda wuxuu leeyahay gelitaanka Maaraynta Lacagaha ee laantiisa.	لدى الموظف الآن صلاحية إدارة الرسوم لفرعه.
+Fee Management access taken back from {name}.	Gelitaanka Maaraynta Lacagaha waa laga qaaday {name}.	تم سحب صلاحية إدارة الرسوم من {name}.
+Fee Management access taken back from the staff member.	Gelitaanka Maaraynta Lacagaha waa laga qaaday shaqaalaha.	تم سحب صلاحية إدارة الرسوم من الموظف.
+Corrected count ({currency})	Tirinta la saxay ({currency})	العدّ المصحَّح ({currency})
+Monthly fees ({count})	Lacagaha bishii ({count})	الرسوم الشهرية ({count})
+Examination fees ({count})	Lacagaha imtixaanka ({count})	رسوم الامتحانات ({count})
+Other charges ({count})	Kharashyo kale ({count})	رسوم أخرى ({count})
+A new temporary password was set for {name}. They were signed out and must change it at the next sign-in.	Furaha sirta ku meel gaarka ah oo cusub ayaa loo dejiyay {name}. Waa laga saaray waana inuu beddelaa marka xiga ee uu soo galo.	تم تعيين كلمة مرور مؤقتة جديدة لـ {name}. تم تسجيل خروجه ويجب تغييرها عند تسجيل الدخول التالي.
+{name} was suspended and signed out.	{name} waa la hakiyay waana laga saaray.	تم إيقاف {name} وتسجيل خروجه.
+{name} was reactivated and can sign in again.	{name} dib ayaa loo hawlgeliyay wuuna soo geli karaa mar kale.	تمت إعادة تفعيل {name} ويمكنه تسجيل الدخول مرة أخرى.
+The schedule change from {when} is scheduled.	Isbeddelka jadwalka ee laga bilaabo {when} waa la qorsheeyay.	تمت جدولة تغيير الجدول اعتبارًا من {when}.
+The schedule is in effect from {when}.	Jadwalku wuxuu dhaqan galayaa laga bilaabo {when}.	الجدول ساري المفعول اعتبارًا من {when}.
+Today ({today}) or later, at a time after now. Platform Settings let changes take effect at their scheduled time.	Maanta ({today}) ama ka dib, waqti ka dambeeya hadda. Dejinta madasha waxay u oggolaataa isbeddellada inay dhaqan galaan waqtigooda la qorsheeyay.	اليوم ({today}) أو بعده، في وقت بعد الآن. تسمح إعدادات المنصة بسريان التغييرات في وقتها المجدول.
+{when} at the earliest (the platform's effective delay).	{when} ugu horrayn (dib-u-dhigista dhaqan galka ee madasha).	{when} على أقرب تقدير (مهلة السريان في المنصة).
+{name} was registered and is active.	{name} waa la diiwaangeliyay waana firfircoon yahay.	تم تسجيل {name} وهو نشط.
+{feature} is now off for {name}.	{feature} hadda waa ka dansan yahay {name}.	{feature} متوقفة الآن لـ {name}.
+1 mark saved.	1 calaamad ayaa la kaydiyay.	تم حفظ علامة واحدة.
+{count} marks saved.	{count} calaamadood ayaa la kaydiyay.	تم حفظ {count} من العلامات.
+1 newly enrolled student added.	1 arday cusub oo la diiwaangeliyay ayaa lagu daray.	تمت إضافة طالب واحد مسجَّل حديثًا.
+{count} newly enrolled students added.	{count} arday cusub oo la diiwaangeliyay ayaa lagu daray.	تمت إضافة {count} من الطلاب المسجَّلين حديثًا.
+{name} is excused ({covers}).	{name} wuxuu leeyahay fasax ({covers}).	{name} لديه عذر ({covers}).
+{missingTargets} student(s) have no destination section.	{missingTargets} arday ma laha qayb loo wareejiyo.	{missingTargets} من الطلاب ليس لديهم شعبة وجهة.
+{fullName} was registered with Student ID {studentNumber}.	{fullName} waa la diiwaangeliyay, aqoonsiga ardayga {studentNumber}.	تم تسجيل {fullName} برقم الطالب {studentNumber}.
+{name} now teaches {subject} in {section} from {date}.	{name} hadda wuxuu dhigayaa {subject} {section} laga bilaabo {date}.	يدرّس {name} الآن {subject} في {section} اعتبارًا من {date}.
+{name} ({staffId}) is registered as a teacher and is also listed under Staff. Give them their work shifts there.	{name} ({staffId}) waxaa loo diiwaangeliyay macallin, waxaana sidoo kale ku jira Shaqaalaha. Halkaas ka sii wareegyada shaqadiisa.	تم تسجيل {name} ({staffId}) كمعلم وهو مدرج أيضًا ضمن الموظفين. امنحه نوبات عمله هناك.
+Period {number}	Xiisadda {number}	الحصة {number}
+{name} now teaches {name2} in {displayName}.	{name} hadda wuxuu dhigayaa {name2} {displayName}.	يدرّس {name} الآن {name2} في {displayName}.
+{name}’s limits were saved.	Xadadka {name} waa la kaydiyay.	تم حفظ حدود {name}.
+{name} was added with Staff ID {staffId} and is active. Give them the temporary password; they sign in with their phone number.	{name} waa lagu daray aqoonsiga shaqaalaha {staffId} waana firfircoon yahay. Sii furaha sirta ku meel gaarka ah; wuxuu ku soo galayaa lambarka taleefankiisa.	تمت إضافة {name} برقم الموظف {staffId} وهو نشط. أعطه كلمة المرور المؤقتة؛ يسجّل الدخول برقم هاتفه.
+Shifts assigned: {saved} staff saved, {skipped} skipped, {failed} not saved (see the reasons when assigning again).	Wareegyada waa la qoondeeyay: {saved} shaqaale ayaa la kaydiyay, {skipped} waa laga booday, {failed} lama kaydin (sababaha ka eeg marka aad mar kale qoondeyso).	تم تعيين النوبات: حُفظ {saved} من الموظفين، وتم تخطي {skipped}، ولم يُحفظ {failed} (راجع الأسباب عند التعيين مرة أخرى).
+Shifts assigned: {saved} staff saved, {skipped} skipped.	Wareegyada waa la qoondeeyay: {saved} shaqaale ayaa la kaydiyay, {skipped} waa laga booday.	تم تعيين النوبات: حُفظ {saved} من الموظفين، وتم تخطي {skipped}.

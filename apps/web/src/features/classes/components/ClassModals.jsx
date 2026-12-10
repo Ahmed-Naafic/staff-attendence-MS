@@ -19,8 +19,8 @@ const MESSAGE_CODES = [
 /** The message a failed save shows above the form (field problems are shown on the fields). */
 function failureMessage(error, what) {
   if (MESSAGE_CODES.includes(error.code) || error.status === 0) return error.message;
-  if (error.status === 404) return `This ${what} no longer exists, or is not part of your school.`;
-  return `The ${what} could not be saved. Try again.`;
+  if (error.status === 404) return t('This {what} no longer exists, or is not part of your school.', { what });
+  return t('The {what} could not be saved. Try again.', { what });
 }
 
 export function StatusBadge({ status }) {

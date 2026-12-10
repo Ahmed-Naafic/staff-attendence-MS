@@ -69,9 +69,9 @@ export function cleanStaffValues(values, fields) {
 
 function problem(field, value) {
   const rule = STAFF_FIELDS[field];
-  if (!value) return rule.required ? `${rule.label} is required.` : null;
-  if (value.length > rule.max) return `${rule.label} must be at most ${rule.max} characters.`;
-  if (rule.min && value.length < rule.min) return `${rule.label} must be at least ${rule.min} characters.`;
+  if (!value) return rule.required ? tr('{label} is required.', { label: rule.label }) : null;
+  if (value.length > rule.max) return tr('{label} must be at most {max} characters.', { label: rule.label, max: rule.max });
+  if (rule.min && value.length < rule.min) return tr('{label} must be at least {min} characters.', { label: rule.label, min: rule.min });
   if (field === 'email' && !EMAIL_PATTERN.test(value)) return tr('Enter a valid email address.');
   if (field === 'phone') {
     const digits = value.replace(/\D/g, '').length;
@@ -118,8 +118,8 @@ export const toRequestAssignments = (picked) =>
 export function validateAssignments({ effectiveFrom, picked, schedule }, { earliest, latest }) {
   const errors = {};
   if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveFrom ?? '')) errors.effectiveFrom = tr('Choose the date the assignments take effect.');
-  else if (effectiveFrom < earliest) errors.effectiveFrom = `Choose ${earliest} or later.`;
-  else if (effectiveFrom > latest) errors.effectiveFrom = `Choose ${latest} or earlier (at most one year ahead).`;
+  else if (effectiveFrom < earliest) errors.effectiveFrom = tr('Choose {earliest} or later.', { earliest });
+  else if (effectiveFrom > latest) errors.effectiveFrom = tr('Choose {latest} or earlier (at most one year ahead).', { latest });
   else if (!schedule && toRequestAssignments(picked).length) errors.effectiveFrom = tr('Your branch has no schedule in effect on that date. Set the schedule first.');
   return errors;
 }

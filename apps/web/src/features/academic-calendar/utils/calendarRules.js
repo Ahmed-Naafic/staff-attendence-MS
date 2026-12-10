@@ -45,7 +45,7 @@ export function validateWeekdays({ days, effectiveFrom, followsSchool }, { earli
   const problems = {};
   if (!followsSchool && !days?.length) problems.days = t('Choose at least one school day.');
   if (!effectiveFrom) problems.effectiveFrom = t('Choose the date the days apply from.');
-  else if (effectiveFrom < earliest) problems.effectiveFrom = `Choose ${earliest} or a later date.`;
+  else if (effectiveFrom < earliest) problems.effectiveFrom = t('Choose {earliest} or a later date.', { earliest });
   else if (effectiveFrom < yearStart || effectiveFrom > yearEnd) problems.effectiveFrom = t('Choose a date within the year ({yearStart} to {yearEnd}).', { yearStart, yearEnd });
   return problems;
 }

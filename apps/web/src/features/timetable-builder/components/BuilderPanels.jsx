@@ -433,7 +433,7 @@ export function TeachersPanel({ role, context, days, academicYear, writable, ver
         onClose={() => setEditing(null)}
         onSaved={() => {
           setEditing(null);
-          onChanged(`${editing.name}’s limits were saved.`);
+          onChanged(tr('{name}’s limits were saved.', { name: editing.name }));
         }}
       />
     </Card>

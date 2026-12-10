@@ -1,7 +1,7 @@
 import { cn } from '../../lib/cn.js';
 
 const variants = {
-  default: 'border border-border bg-surface',
+  default: 'border border-border bg-surface shadow-subtle',
   elevated: 'border border-border-subtle bg-elevated shadow-medium',
   // Whole card is clickable: render as a <button> or <a> via `as`.
   interactive:

@@ -233,7 +233,7 @@ function StudentClearance({ status }) {
             <Card>
               <CardHeader title={t('Fee summary')} description={a.academicYear?.name} />
               <div className="p-5">
-                <Facts className="sm:grid-cols-1" items={[[`Monthly fees (${a.totals.monthly.count})`, money(a.totals.monthly.due, currency)], [`Examination fees (${a.totals.exam.count})`, money(a.totals.exam.due, currency)], a.totals.other.count ? ['Other charges', money(a.totals.other.due, currency)] : null, ['Total due', money(a.totals.due, currency)], ['Total paid', money(a.totals.paid, currency)], ['Remaining balance', money(a.totals.balance, currency)]].filter(Boolean)} />
+                <Facts className="sm:grid-cols-1" items={[[t('Monthly fees ({count})', { count: a.totals.monthly.count }), money(a.totals.monthly.due, currency)], [t('Examination fees ({count})', { count: a.totals.exam.count }), money(a.totals.exam.due, currency)], a.totals.other.count ? ['Other charges', money(a.totals.other.due, currency)] : null, ['Total due', money(a.totals.due, currency)], ['Total paid', money(a.totals.paid, currency)], ['Remaining balance', money(a.totals.balance, currency)]].filter(Boolean)} />
               </div>
             </Card>
           </div>

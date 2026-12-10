@@ -57,7 +57,7 @@ function PolicyModal({ role, open, onClose, onSaved, policy, status }) {
       const body = { name: f.name.trim(), description: f.description || null, category: f.category, type: f.type, value, appliesTo: f.appliesTo, classIds: f.classIds, branchIds: f.branchIds, eligibility: f.eligibility || null, startDate: f.startDate || null, endDate: f.endDate || null, maxAmount: f.maxAmount ? toCents(f.maxAmount) : null, maxStudents: f.maxStudents ? Number(f.maxStudents) : null, combinable: f.combinable, managersAssign: f.managersAssign };
       if (editing) await updatePolicy(role, policy.id, body);
       else await createPolicy(role, body);
-      onSaved(`${body.name} was saved.`);
+      onSaved(t('{name} was saved.', { name: body.name }));
     } catch (e) {
       setError(requestFailure(e));
     } finally {

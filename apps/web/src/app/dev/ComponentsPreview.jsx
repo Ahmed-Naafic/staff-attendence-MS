@@ -203,7 +203,7 @@ export default function ComponentsPreview() {
       <ContentSection title="Cards">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <Card>
-            <CardHeader title="Default card" description="Border, no shadow." action={<Badge variant="info">Info</Badge>} />
+            <CardHeader title="Default card" description="Border and a soft shadow." action={<Badge variant="info">Info</Badge>} />
             <CardContent>
               <p className="text-small text-fg-secondary">Card content uses 20px padding.</p>
             </CardContent>

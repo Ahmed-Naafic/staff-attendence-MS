@@ -190,7 +190,7 @@ export function BellTimesModal({ role, bell, start, seed, earliest, open, onClos
   const save = () => {
     const problems = validatePeriodRows(rows);
     if (!form.values.effectiveFrom) problems.effectiveFrom = t('Choose the date the times apply from.');
-    else if (form.values.effectiveFrom < earliest) problems.effectiveFrom = `Choose ${earliest} or a later date.`;
+    else if (form.values.effectiveFrom < earliest) problems.effectiveFrom = t('Choose {earliest} or a later date.', { earliest });
     const fields = ['effectiveFrom', 'periods', ...rows.map((_, i) => `periods.${i}`)];
     return form.submit(problems, fields, () => saveBellTimes(role, bell.id, { effectiveFrom: form.values.effectiveFrom, periods: periodsBody(rows) }), onSaved);
   };

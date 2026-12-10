@@ -81,7 +81,7 @@ export function BackupConfiguration({ configuration, timeZone, onSaved }) {
           <Select label={t('Backup frequency')} options={FREQUENCY_OPTIONS} value={draft.frequency} onChange={set('frequency')} disabled={!configured || saving} error={errors.frequency} />
           <Select
             label={t('Execution time')}
-            hint={t('Neon\'s schedule is in UTC. {v1} Neon may start within the hour.', { v1: timeZone && timeZone !== 'UTC' ? `The platform time zone (${timeZone}) is shown beside it.` : '' })}
+            hint={t('Neon\'s schedule is in UTC. {v1} Neon may start within the hour.', { v1: timeZone && timeZone !== 'UTC' ? t('The platform time zone ({timeZone}) is shown beside it.', { timeZone }) : '' })}
             options={hourOptions(timeZone)}
             value={draft.hour}
             onChange={set('hour')}
