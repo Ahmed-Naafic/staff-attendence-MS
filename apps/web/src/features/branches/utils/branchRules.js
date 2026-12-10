@@ -25,9 +25,9 @@ export const nameKey = (name) => normalizeText(name).normalize('NFKC').toUpperCa
 
 function problem(field, value) {
   const rule = BRANCH_FIELDS[field];
-  if (!value) return rule.required ? `${rule.label} is required.` : null;
-  if (value.length > rule.max) return `${rule.label} must be at most ${rule.max} characters.`;
-  if (CONTROL.test(value)) return `${rule.label} cannot contain control characters.`;
+  if (!value) return rule.required ? t('{label} is required.', { label: rule.label }) : null;
+  if (value.length > rule.max) return t('{label} must be at most {max} characters.', { label: rule.label, max: rule.max });
+  if (CONTROL.test(value)) return t('{label} cannot contain control characters.', { label: rule.label });
   if (field === 'phone') {
     const digits = value.replace(/\D/g, '').length;
     if (!PHONE_PATTERN.test(value) || digits < 7 || digits > 15) return t('Enter a valid phone number, e.g. +252 61 2345678.');

@@ -23,8 +23,8 @@ function problem(field, value) {
     if (value.length > MAX_PASSWORD_LENGTH) return t('Use at most {MAX_PASSWORD_LENGTH} characters.', { MAX_PASSWORD_LENGTH });
     return null;
   }
-  if (!value) return `${LABELS[field]} is required.`;
-  if (value.length > MAX[field]) return `${LABELS[field]} must be at most ${MAX[field]} characters.`;
+  if (!value) return t('{label} is required.', { label: LABELS[field] });
+  if (value.length > MAX[field]) return t('{label} must be at most {max} characters.', { label: LABELS[field], max: MAX[field] });
   if (field === 'name' && value.length < 2) return t('Full name must be at least 2 characters.');
   if (field === 'email' && !EMAIL_PATTERN.test(value)) return t('Enter a valid email address.');
   if (field === 'phone') {

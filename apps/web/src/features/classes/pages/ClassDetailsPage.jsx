@@ -89,7 +89,7 @@ export default function ClassDetailsPage() {
   const addReason = schoolSuspended
     ? t('Your school is suspended.')
     : cls?.status === 'inactive'
-      ? `${cls.name} is inactive. Reactivate it to add sections.`
+      ? t('{name} is inactive. Reactivate it to add sections.', { name: cls.name })
       : !hasWritableYear
         ? t('Plan an academic year first: sections belong to a planned or current year.')
         : undefined;
@@ -229,7 +229,7 @@ export default function ClassDetailsPage() {
                 )}
                 {sections.map((s) => {
                   const locked = s.readOnly || schoolSuspended;
-                  const why = s.readOnly ? `${s.academicYear.name} is closed.` : schoolSuspended ? t('Your school is suspended.') : undefined;
+                  const why = s.readOnly ? t('{name} is closed.', { name: s.academicYear.name }) : schoolSuspended ? t('Your school is suspended.') : undefined;
                   return (
                     <TableRow key={s.id} selected={selected?.id === s.id}>
                       <TableCell className="font-medium whitespace-nowrap">{s.displayName}</TableCell>
@@ -288,8 +288,8 @@ export default function ClassDetailsPage() {
 
       {cls && owner && (
         <>
-          <ClassFormModal mode="edit" cls={cls} open={dialog?.type === 'edit-class'} onClose={() => setDialog(null)} onSaved={done((c) => `${c.name} was saved.`)} />
-          <StatusModal role={role} kind="class" target={cls} open={dialog?.type === 'class-status'} onClose={() => setDialog(null)} onDone={done((c) => `${c.name} is now ${c.status}.`)} />
+          <ClassFormModal mode="edit" cls={cls} open={dialog?.type === 'edit-class'} onClose={() => setDialog(null)} onSaved={done((c) => t('{name} was saved.', { name: c.name }))} />
+          <StatusModal role={role} kind="class" target={cls} open={dialog?.type === 'class-status'} onClose={() => setDialog(null)} onDone={done((c) => t('{name} is now {status}.', { name: c.name, status: c.status }))} />
         </>
       )}
       {cls && (
@@ -304,7 +304,7 @@ export default function ClassDetailsPage() {
             defaultBranchId={branchFilter}
             open={dialog?.type === 'add-section'}
             onClose={() => setDialog(null)}
-            onSaved={done((s) => `${s.displayName} was added for ${s.academicYear.name} at ${s.branch.name}.`)}
+            onSaved={done((s) => t('{displayName} was added for {name} at {name2}.', { displayName: s.displayName, name: s.academicYear.name, name2: s.branch.name }))}
           />
           <SectionFormModal
             role={role}
@@ -312,7 +312,7 @@ export default function ClassDetailsPage() {
             section={dialog?.section}
             open={dialog?.type === 'edit-section'}
             onClose={() => setDialog(null)}
-            onSaved={done((s) => `${s.displayName} was saved.`)}
+            onSaved={done((s) => t('{displayName} was saved.', { displayName: s.displayName }))}
           />
           <StatusModal
             role={role}
@@ -320,7 +320,7 @@ export default function ClassDetailsPage() {
             target={dialog?.section}
             open={dialog?.type === 'section-status'}
             onClose={() => setDialog(null)}
-            onDone={done((s) => `${s.displayName} is now ${s.status}.`)}
+            onDone={done((s) => t('{displayName} is now {status}.', { displayName: s.displayName, status: s.status }))}
           />
         </>
       )}

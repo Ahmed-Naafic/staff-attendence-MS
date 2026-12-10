@@ -74,7 +74,7 @@ export function validateProfile(values, { now = today() } = {}) {
   const v = cleanProfile(values);
   const problems = {};
   const required = { firstName: 'First name', lastName: 'Last name', guardianName: 'Guardian name', guardianPhone: tr('Guardian phone') };
-  for (const [field, label] of Object.entries(required)) if (!v[field]) problems[field] = `${label} is required.`;
+  for (const [field, label] of Object.entries(required)) if (!v[field]) problems[field] = tr('{label} is required.', { label });
   for (const [field, max] of Object.entries({ firstName: 60, middleName: 60, lastName: 60, address: 200, guardianName: 120, guardianRelationship: 40, emergencyContactName: 120 })) {
     if (v[field] && v[field].length > max) problems[field] = tr('At most {max} characters.', { max });
   }

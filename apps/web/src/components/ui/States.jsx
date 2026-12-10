@@ -51,7 +51,7 @@ export function ErrorState({
 }
 
 /** Centered spinner with a visible label for whole-section loading. */
-export function LoadingState({ label = 'Loading…', className }) {
+export function LoadingState({ label = t('Loading…'), className }) {
   return (
     <div role="status" className={cn('flex flex-col items-center gap-3 py-14 text-fg-muted', className)}>
       <Spinner size="lg" />

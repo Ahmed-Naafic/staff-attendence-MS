@@ -220,7 +220,7 @@ export default function StudentsPage() {
         onClose={() => setRegistering(false)}
         onSaved={(student) => {
           setRegistering(false);
-          setNotice(`${student.fullName} was registered with Student ID ${student.studentNumber}.`);
+          setNotice(t('{fullName} was registered with Student ID {studentNumber}.', { fullName: student.fullName, studentNumber: student.studentNumber }));
           navigate(`/students/${student.id}`);
         }}
       />

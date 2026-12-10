@@ -221,7 +221,7 @@ export default function ClassesPage() {
           onClose={() => setDialog(false)}
           onSaved={(cls) => {
             setDialog(false);
-            setNotice(`${cls.name} was added.`);
+            setNotice(t('{name} was added.', { name: cls.name }));
             setVersion((n) => n + 1);
             navigate(`/classes/${cls.id}${search}`);
           }}

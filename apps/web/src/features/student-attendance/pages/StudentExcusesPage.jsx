@@ -168,7 +168,7 @@ export default function StudentExcusesPage() {
         onClose={() => setCreating(false)}
         onDone={(excuse) => {
           setCreating(false);
-          setNotice(`${excuse.student.name} is excused (${excuse.covers}).`);
+          setNotice(t('{name} is excused ({covers}).', { name: excuse.student.name, covers: excuse.covers }));
           list.retry();
         }}
       />

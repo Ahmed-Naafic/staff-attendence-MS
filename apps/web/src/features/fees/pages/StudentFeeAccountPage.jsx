@@ -111,9 +111,9 @@ function Account({ status }) {
                 <Facts
                   className="sm:grid-cols-1"
                   items={[
-                    [`Monthly fees (${t.monthly.count})`, money(t.monthly.due, currency)],
-                    [`Examination fees (${t.exam.count})`, money(t.exam.due, currency)],
-                    t.other.count && [`Other charges (${t.other.count})`, money(t.other.due, currency)],
+                    [tr('Monthly fees ({count})', { count: t.monthly.count }), money(t.monthly.due, currency)],
+                    [tr('Examination fees ({count})', { count: t.exam.count }), money(t.exam.due, currency)],
+                    t.other.count && [tr('Other charges ({count})', { count: t.other.count }), money(t.other.due, currency)],
                     ['Standard fees', money(t.standard, currency)],
                     ['Discounts', `-${money(t.discounts, currency)}`],
                     t.adjustments ? ['Individual adjustments', `-${money(t.adjustments, currency)}`] : null,

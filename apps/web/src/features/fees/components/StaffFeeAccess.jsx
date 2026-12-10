@@ -82,7 +82,7 @@ export function StaffFeeAccess({ onNotice }) {
           if (!chosen) return Promise.reject(Object.assign(new Error('Choose a staff member.'), { status: 409 }));
           return setStaffFeeAccess(chosen.id, true);
         }}
-        onDone={() => done(`${chosen?.name ?? 'The staff member'} now has Fee Management access for ${chosen?.branch.name ?? 'their branch'}.`)}
+        onDone={() => done(chosen ? t('{name} now has Fee Management access for {branch}.', { name: chosen.name, branch: chosen.branch.name }) : t('The staff member now has Fee Management access for their branch.'))}
       >
         <div className="flex flex-col gap-3">
           <Input label={t('Find a staff member')} size="sm" placeholder={t('Name, Staff ID, job title or branch')} value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -105,7 +105,7 @@ export function StaffFeeAccess({ onNotice }) {
         description={t('They can no longer open Fee Management. Their payments, receipts and cash closings stay. If they still hold cash, ask them to close it first.')}
         confirmLabel={t('Take back access')}
         run={() => setStaffFeeAccess(dialog.staff.id, false)}
-        onDone={() => done(`Fee Management access taken back from ${dialog?.staff?.name ?? 'the staff member'}.`)}
+        onDone={() => done(dialog?.staff?.name ? t('Fee Management access taken back from {name}.', { name: dialog.staff.name }) : t('Fee Management access taken back from the staff member.'))}
       />
     </Card>
   );

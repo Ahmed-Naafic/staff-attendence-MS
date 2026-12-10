@@ -19,9 +19,9 @@ export const SCHOOL_FIELDS = {
 
 function problem(field, value) {
   const rule = SCHOOL_FIELDS[field];
-  if (!value) return rule.required ? `${rule.label} is required.` : null;
-  if (value.length > rule.max) return `${rule.label} must be at most ${rule.max} characters.`;
-  if (rule.min && value.length < rule.min) return `${rule.label} must be at least ${rule.min} characters.`;
+  if (!value) return rule.required ? t('{label} is required.', { label: rule.label }) : null;
+  if (value.length > rule.max) return t('{label} must be at most {max} characters.', { label: rule.label, max: rule.max });
+  if (rule.min && value.length < rule.min) return t('{label} must be at least {min} characters.', { label: rule.label, min: rule.min });
   if (field === 'code' && !CODE_PATTERN.test(value)) return t('Use uppercase letters, digits and single hyphens, e.g. JHA-001.');
   if (field === 'email' && !EMAIL_PATTERN.test(value)) return t('Enter a valid email address.');
   if (field === 'phone') {

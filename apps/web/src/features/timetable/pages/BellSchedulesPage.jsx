@@ -291,7 +291,7 @@ export default function BellSchedulesPage() {
         onClose={() => setDialog(null)}
         onSaved={(b, seed) => {
           const created = dialog?.type === 'create';
-          done(created ? `${b.name} was added. ${seed ? 'Check the times filled in from the shift, then save them.' : 'Set its times next.'}` : `${b.name} was saved.`);
+          done(created ? `${b.name} was added. ${seed ? 'Check the times filled in from the shift, then save them.' : 'Set its times next.'}` : t('{name} was saved.', { name: b.name }));
           if (created) select(b.id);
           // Started from a staff shift: open its times straight away, filled in from the shift.
           if (created && seed) setDialog({ type: 'times', seed });
@@ -306,7 +306,7 @@ export default function BellSchedulesPage() {
           earliest={detail.data.firstEditableDate}
           open
           onClose={() => setDialog(null)}
-          onSaved={(res) => done(`Times of ${bell.name} saved.`, res.warnings ?? [])}
+          onSaved={(res) => done(t('Times of {name} saved.', { name: bell.name }), res.warnings ?? [])}
         />
       )}
       <ConfirmModal
@@ -316,7 +316,7 @@ export default function BellSchedulesPage() {
         description={dialog?.type === 'deactivate' ? t('It can then not be chosen for timetables. A schedule still used by a section’s timetable cannot be deactivated.') : t('It can then be chosen for timetables again.')}
         confirmLabel={dialog?.type === 'deactivate' ? t('Deactivate') : t('Reactivate')}
         run={() => setBellScheduleActive(role, dialog.bell.id, dialog.type === 'reactivate')}
-        onDone={(b) => done(`${b.name} is now ${b.status}.`)}
+        onDone={(b) => done(t('{name} is now {status}.', { name: b.name, status: b.status }))}
       />
       <ConfirmModal
         open={dialog?.type === 'cancel-times'}

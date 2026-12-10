@@ -399,7 +399,7 @@ export default function AcademicCalendarPage() {
             context={context}
             open={dialog?.type === 'entry'}
             onClose={() => setDialog(null)}
-            onSaved={(entry) => done(`${entry.name} was saved.`)}
+            onSaved={(entry) => done(t('{name} was saved.', { name: entry.name }))}
           />
           {dialog?.type === 'weekdays' && (
             <WeekdaysModal
@@ -425,7 +425,7 @@ export default function AcademicCalendarPage() {
             }
             confirmLabel={dialog?.mode === 'end' ? t('End early') : t('Cancel entry')}
             run={dialog?.type === 'cancel-entry' ? cancelEntryAction(role, dialog.entry) : () => null}
-            onDone={() => done(dialog?.mode === 'end' ? `${dialog.entry.name} now ends earlier.` : `${dialog.entry.name} was cancelled.`)}
+            onDone={() => done(dialog?.mode === 'end' ? t('{name} now ends earlier.', { name: dialog.entry.name }) : t('{name} was cancelled.', { name: dialog.entry.name }))}
           >
             {dialog?.entry?.type === 'holiday' && <p className="text-body text-fg-secondary">{t('Branch reopenings of this holiday lose the same days.')}</p>}
           </ConfirmModal>

@@ -48,7 +48,7 @@ export function AssignGrid({ role, academicYear, branch, onChanged }) {
     try {
       await saveSetup(role, { academicYear, branch }, { noTeacher: { [k]: on } });
       setVersion((n) => n + 1);
-      onChanged?.(on ? `${subject.name} in ${section.displayName} has no teacher: its lessons are placed without one.` : tr('Choose a teacher for {name} in {displayName}.', { name: subject.name, displayName: section.displayName }));
+      onChanged?.(on ? tr('{name} in {displayName} has no teacher: its lessons are placed without one.', { name: subject.name, displayName: section.displayName }) : tr('Choose a teacher for {name} in {displayName}.', { name: subject.name, displayName: section.displayName }));
     } catch (error) {
       setErrors((e) => ({ ...e, [k]: error.message }));
     } finally {
@@ -64,7 +64,7 @@ export function AssignGrid({ role, academicYear, branch, onChanged }) {
       const a = await assignTeaching(role, { role: 'subject', teacher: teacherId, section: section.id, subject: subject.id });
       if (none.has(k)) await saveSetup(role, { academicYear, branch }, { noTeacher: { [k]: false } }).catch(() => {});
       setVersion((n) => n + 1);
-      onChanged?.(`${a.teacher.name} now teaches ${subject.name} in ${section.displayName}.`);
+      onChanged?.(tr('{name} now teaches {name2} in {displayName}.', { name: a.teacher.name, name2: subject.name, displayName: section.displayName }));
     } catch (error) {
       setErrors((e) => ({ ...e, [k]: error.message }));
     } finally {
