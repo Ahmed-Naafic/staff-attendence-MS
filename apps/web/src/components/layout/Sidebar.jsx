@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
 import { groupChildren, isWithin } from './groupChildren.js';
 import { flattenLinks, searchLinks, SEARCH_FROM } from './navSearch.js';
@@ -101,6 +101,20 @@ function SidebarContent({ brand, roleLabel, sections, footer, collapsed = false,
     if (activeKey) setOpenGroup(activeKey);
   }, [activeKey]);
 
+  // The current page stays in sight: a long menu scrolls to it (only as far as needed), again when the
+  // menu's height changes (the school's logo and name load after the first paint).
+  const navRef = useRef(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return undefined;
+    const reveal = () => nav.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
+    reveal();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(reveal);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [pathname, openGroup]);
+
   const links = useMemo(() => flattenLinks(sections), [sections]);
   const searchable = links.length >= SEARCH_FROM;
   const [query, setQuery] = useState('');
@@ -138,6 +152,7 @@ function SidebarContent({ brand, roleLabel, sections, footer, collapsed = false,
       {searchable && !collapsed && <PageSearch query={query} onChange={setQuery} onSubmit={openFirstResult} />}
 
       <nav
+        ref={navRef}
         aria-label={t('Main')}
         // Collapsed: no scroll container, so the icon tooltips can extend past the sidebar.
         className={cn('flex flex-1 flex-col gap-4 px-3 pb-4', collapsed ? 'overflow-visible' : 'overflow-y-auto')}
@@ -210,7 +225,9 @@ function PageSearch({ query, onChange, onSubmit }) {
             onChange('');
           }
         }}
-        className="h-9 w-full rounded-md border border-sidebar-border bg-sidebar-hover ps-9 pe-3 text-small text-sidebar-fg-strong placeholder:text-sidebar-fg-muted [&::-webkit-search-cancel-button]:hidden"
+        // A faint tint of the sidebar's own text colour: readable on EduTrack's navy sidebar and on a
+        // school's branded (possibly light) one, whose hover colour may be a solid fill.
+        className="h-9 w-full rounded-md border border-sidebar-border bg-[color-mix(in_srgb,var(--color-sidebar-fg)_7%,transparent)] ps-9 pe-3 text-small text-sidebar-fg-strong placeholder:text-sidebar-fg-muted [&::-webkit-search-cancel-button]:hidden"
       />
       </div>
     </form>
