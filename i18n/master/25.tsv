@@ -36,3 +36,10 @@ Find a page	Raadi bog	ابحث عن صفحة
 Find a page…	Raadi bog…	ابحث عن صفحة…
 Matching pages	Bogagga ku habboon	الصفحات المطابقة
 No pages match your search.	Ma jiro bog ku habboon raadintaada.	لا توجد صفحات تطابق بحثك.
+# Dashboard greeting and sign-in pages
+Good morning, {name}	Subax wanaagsan, {name}	صباح الخير، {name}
+Good afternoon, {name}	Galab wanaagsan, {name}	مساء الخير، {name}
+Good evening, {name}	Fiid wanaagsan, {name}	مساء الخير، {name}
+Fee figures	Tirooyinka khidmadaha	أرقام الرسوم
+Welcome back	Ku soo dhowow mar kale	مرحبًا بعودتك
+Sign in to continue to {name}.	Gal si aad ugu sii wadato {name}.	سجّل الدخول للمتابعة إلى {name}.

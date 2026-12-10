@@ -8,12 +8,14 @@ import { t } from '../../i18n/index.js';
  * breadcrumbs:     [{ label, to? }]  — last item is the current page
  * primaryAction:   usually one <Button variant="primary">
  * secondaryActions: other buttons/filters shown before the primary action
+ * eyebrow:         a short line above the title (e.g. today's date on a dashboard)
  */
-export function PageHeader({ title, description, breadcrumbs, primaryAction, secondaryActions, className }) {
+export function PageHeader({ title, description, eyebrow, breadcrumbs, primaryAction, secondaryActions, className }) {
   return (
     <div className={cn('flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between', className)}>
       <div className="flex min-w-0 flex-col gap-1">
         {breadcrumbs?.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+        {eyebrow && <p className="text-small font-medium text-accent-fg">{eyebrow}</p>}
         <h1 className="text-page-title text-fg">{title}</h1>
         {description && <p className="text-body text-fg-secondary">{description}</p>}
       </div>

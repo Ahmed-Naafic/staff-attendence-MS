@@ -9,11 +9,17 @@ import { t } from '../../../i18n/index.js';
  */
 export function SignInDialog({ open, onClose, name, logoUrl, next }) {
   return (
-    <Modal open={open} onClose={onClose} size="sm" title={t('Sign in')} description={t('{name} — school management', { name })}>
+    <Modal open={open} onClose={onClose} size="sm" title={t('Sign in')}>
       <div className="flex flex-col gap-5">
-        <span className="mx-auto grid size-12 place-items-center overflow-hidden rounded-md border border-accent/50 bg-primary" aria-hidden="true">
-          {logoUrl ? <img src={logoUrl} alt="" className="size-full bg-white object-contain p-1" /> : <EduTrackMark className="size-8" />}
-        </span>
+        <div className="flex flex-col items-center gap-3 text-center">
+          <span className="grid size-16 place-items-center overflow-hidden rounded-lg border border-accent/50 bg-primary shadow-medium" aria-hidden="true">
+            {logoUrl ? <img src={logoUrl} alt="" className="size-full bg-logo-tile object-contain p-1.5" /> : <EduTrackMark className="size-10" />}
+          </span>
+          <div className="flex flex-col gap-0.5">
+            <p className="text-section-title text-fg">{t('Welcome back')}</p>
+            <p className="text-small text-fg-muted">{t('Sign in to continue to {name}.', { name })}</p>
+          </div>
+        </div>
         {open && <SignInForm next={next} />}
       </div>
     </Modal>

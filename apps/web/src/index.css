@@ -71,6 +71,8 @@
   --color-on-primary-action: #ffffff;
   /* Text on bg-primary (navy in both themes): report headers, logo tiles */
   --color-on-primary: #ffffff;
+  /* White in both themes: tiles behind school logos (usually drawn for a light background). */
+  --color-logo-tile: #ffffff;
 
   /* Backgrounds */
   --color-page: #f2f5f9;
