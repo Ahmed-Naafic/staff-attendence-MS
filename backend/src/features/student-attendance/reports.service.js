@@ -24,11 +24,16 @@ import { excuseCoversSession } from './halfDay.service.js';
 
 export const MAX_REPORT_DAYS = 93;
 export const SOURCES = ['manager', 'lessons'];
+/** Students with at least one mark of a status (`status` filter): the count it is read from. */
+export const STATUS_FILTERS = { present: 'present', late: 'late', absent: 'absent', excused: 'excused', not_marked: 'notMarked' };
 const KINDS = { manager: 'HALF_DAY', lessons: 'LESSON' };
 
 const single = (v) => (Array.isArray(v) ? v[0] : v);
 
-/** Filters: from/to (default this month to today), source, branch (Owner), section, class, subject (lessons), below (rate %), page. */
+/**
+ * Filters: from/to (default this month to today), source, branch (Owner), section, class, subject
+ * (lessons), below (rate %), status (students with at least one such mark, most first), page.
+ */
 export function readReportQuery(query, { today, role }) {
   const errors = {};
   const to = single(query.to) || today;
@@ -58,12 +63,14 @@ export function readReportQuery(query, { today, role }) {
     below = Number(single(query.below));
     if (!Number.isFinite(below) || below <= 0 || below > 100) errors.below = 'Enter a percentage from 1 to 100.';
   }
+  const status = single(query.status) || undefined;
+  if (status && !STATUS_FILTERS[status]) errors.status = `Choose one of: ${Object.keys(STATUS_FILTERS).join(', ')}.`;
   const page = Number(single(query.page) ?? 1);
   const pageSize = Number(single(query.pageSize) ?? 25);
   if (!Number.isInteger(page) || page < 1) errors.page = 'Invalid page.';
   if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 200) errors.pageSize = 'Page size must be 1–200.';
   if (Object.keys(errors).length) throw badRequest('Check the highlighted fields.', errors);
-  return { from, to, source, branch, section, classId, subject, below, page, pageSize };
+  return { from, to, source, branch, section, classId, subject, below, status, page, pageSize };
 }
 
 const emptyCounts = () => ({ present: 0, late: 0, absent: 0, excused: 0, notMarked: 0, total: 0 });
@@ -141,11 +148,14 @@ export async function buildReport(scope, filters) {
 
   const perStudent = new Map();
   const totals = emptyCounts();
+  const perDay = new Map();
   for (const e of entries) {
     const date = toDay(e.session.date);
     const excused = (excuses.get(e.studentId) ?? []).some((x) => excuseCoversSession(x, date, e.session));
     const effective = effectiveStatus(STATUS_FROM_DB[e.status], { excused, overdue: now > e.session.deadlineAt });
     tally(totals, effective);
+    if (!perDay.has(date)) perDay.set(date, emptyCounts());
+    tally(perDay.get(date), effective);
     if (!perStudent.has(e.studentId)) perStudent.set(e.studentId, { counts: emptyCounts(), sectionIds: new Set() });
     const p = perStudent.get(e.studentId);
     tally(p.counts, effective);
@@ -166,7 +176,10 @@ export async function buildReport(scope, filters) {
       };
     })
     .filter((r) => filters.below === undefined || (r.rate !== null && r.rate < filters.below))
-    .sort((a, b) => (a.rate ?? 101) - (b.rate ?? 101) || a.student.name.localeCompare(b.student.name));
+    .filter((r) => !filters.status || r.counts[STATUS_FILTERS[filters.status]] > 0)
+    // With a status filter: the most such marks first; otherwise the lowest rate first.
+    .sort((a, b) => (filters.status ? b.counts[STATUS_FILTERS[filters.status]] - a.counts[STATUS_FILTERS[filters.status]] : 0) || (a.rate ?? 101) - (b.rate ?? 101) || a.student.name.localeCompare(b.student.name));
+  const byDay = [...perDay.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([date, c]) => ({ date, ...c, rate: attendanceRate(c) }));
 
   const sections = [...sectionMap.values()].map((s) => ({ ...s, rate: attendanceRate(s.counts) })).sort((a, b) => a.section.branch.name.localeCompare(b.section.branch.name) || a.section.displayName.localeCompare(b.section.displayName));
   const subjects = source === 'lessons' ? [...new Map(days.rows.flatMap((r) => r.lessons.map((l) => [l.subject.id, l.subject]))).values()].sort((a, b) => a.name.localeCompare(b.name)) : [];
@@ -174,10 +187,11 @@ export async function buildReport(scope, filters) {
   const classes = [...new Map(days.rows.map((r) => [r.section.class.id, { id: r.section.class.id, name: r.section.class.name, sequence: r.section.class.sequence }])).values()].sort((a, b) => a.sequence - b.sequence);
   const completion = completionTotals(rows.flatMap((r) => (source === 'manager' ? r.halves : r.lessons.filter((l) => !subject || l.subject.id === subject))));
   return {
-    filters: { from, to, source, branch: filters.branch ?? null, section: section ?? null, class: classId ?? null, subject: subject ?? null, below: filters.below ?? null },
+    filters: { from, to, source, branch: filters.branch ?? null, section: section ?? null, class: classId ?? null, subject: subject ?? null, below: filters.below ?? null, status: filters.status ?? null },
     branches,
     totals: { ...totals, rate: attendanceRate(totals), students: perStudent.size, completion },
     sections,
+    byDay,
     students: studentRows,
     options: { sections: allSections, classes, subjects },
   };
@@ -195,7 +209,7 @@ export async function studentAttendanceReport(scope, filters) {
 export async function studentAttendanceHistory(scope, studentId, { from, to }) {
   const prisma = getPrisma();
   const student = isUuid(studentId)
-    ? await prisma.student.findFirst({ where: { id: studentId, schoolId: scope.school.id, ...(scope.branch && { branchId: scope.branch.id }) }, select: { id: true, studentNumber: true, firstName: true, middleName: true, lastName: true } })
+    ? await prisma.student.findFirst({ where: { id: studentId, schoolId: scope.school.id, ...(scope.branch && { branchId: scope.branch.id }) }, select: { id: true, studentNumber: true, firstName: true, middleName: true, lastName: true, guardianName: true, guardianPhone: true } })
     : null;
   if (!student) throw notFound('Student not found.');
   const now = new Date();
@@ -236,7 +250,8 @@ export async function studentAttendanceHistory(scope, studentId, { from, to }) {
   const counts = { manager: emptyCounts(), lessons: emptyCounts() };
   for (const i of items) tally(counts[i.kind === 'lesson' ? 'lessons' : 'manager'], i.effective);
   return {
-    student: { id: student.id, number: student.studentNumber, name: studentName(student) },
+    // The guardian, so staff can call or message the family about the student's attendance.
+    student: { id: student.id, number: student.studentNumber, name: studentName(student), guardianName: student.guardianName, guardianPhone: student.guardianPhone },
     from,
     to,
     summary: { manager: { ...counts.manager, rate: attendanceRate(counts.manager) }, lessons: { ...counts.lessons, rate: attendanceRate(counts.lessons) } },

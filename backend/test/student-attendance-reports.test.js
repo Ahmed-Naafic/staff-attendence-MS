@@ -164,6 +164,11 @@ describe('reports', () => {
     assert.equal(row(res, 'Cawo').counts.notMarked, 1);
     const below = await manager(`/api/manager/student-attendance/reports?from=${day}&to=${day}&below=60`);
     assert.deepEqual(below.body.students.items.map((r) => r.student.name), ['Bilal Student']);
+    // The rate day by day, and students by a status (at least one such mark, most first).
+    assert.deepEqual(res.body.byDay.map((d) => [d.date, d.absent, d.rate]), [[day, 2, 50]]);
+    const excused = await manager(`/api/manager/student-attendance/reports?from=${day}&to=${day}&status=excused`);
+    assert.deepEqual(excused.body.students.items.map((r) => r.student.name), ['Asha Student']);
+    assert.equal((await manager(`/api/manager/student-attendance/reports?status=sleeping`)).status, 400);
   });
 
   test('lesson attendance by subject; the Owner sees every branch, a Manager only theirs', async () => {
@@ -188,6 +193,7 @@ describe('reports', () => {
     ]);
     assert.equal(res.body.items[1].excuse, 'Clinic');
     assert.equal(res.body.summary.manager.rate, 100);
+    assert.deepEqual([res.body.student.guardianName, res.body.student.guardianPhone], ['G', '+252 61 2345678'], 'the guardian, to call or message');
   });
 
   test('exports: CSV and Excel of every student, no contact details', async () => {
@@ -204,6 +210,11 @@ describe('reports', () => {
     const bytes = Buffer.from(await xlsx.arrayBuffer());
     assert.equal(bytes.subarray(0, 2).toString(), 'PK');
     assert.equal(xlsx.headers.get('x-export-rows'), '3');
+    const pdf = await call(`/api/manager/student-attendance/reports/export.pdf?from=${day}&to=${day}&status=absent`, { cookie: cookies.MANAGER, raw: true });
+    assert.equal(pdf.status, 200);
+    assert.equal(pdf.headers.get('content-type'), 'application/pdf');
+    assert.match(pdf.headers.get('content-disposition'), /student-attendance-.*\.pdf/);
+    assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0, 5).toString(), '%PDF-');
   });
 
   test('switched off: 403 FEATURE_DISABLED', async () => {
