@@ -6,7 +6,8 @@ import { dayOverview, getSession, openSession, refreshRoster, saveMarks, session
 import { openLessonSession } from './lessonAttendance.service.js';
 import { completion, readCompletionQuery } from './completion.js';
 import { buildReport, readHistoryQuery, readReportQuery, studentAttendanceHistory, studentAttendanceReport } from './reports.service.js';
-import { sendReportCsv, sendReportXlsx } from './reportExport.js';
+import { sendPdf } from '../examinations/examDocuments.service.js';
+import { reportPdf, sendReportCsv, sendReportXlsx } from './reportExport.js';
 import { forbidden } from '../../common/httpError.js';
 import { getSettings, readSettingsChange, saveBranchSettings, saveSchoolSettings } from './settings.js';
 import { readDayQuery, readExcuseCreation, readExcuseQuery, readMarks, readSessionOpening } from './studentAttendanceInput.js';
@@ -53,6 +54,10 @@ export function mountStudentAttendanceRoutes(router, scopeOf, role) {
   router.get('/student-attendance/reports/export.csv', enabled, async (req, res) => {
     const { report, code } = await exportContext(req);
     sendReportCsv(res, { role, report, code });
+  });
+  router.get('/student-attendance/reports/export.pdf', enabled, async (req, res) => {
+    const { report, code, context } = await exportContext(req);
+    sendPdf(res, reportPdf({ role, report, code, context }));
   });
   router.get('/student-attendance/reports/export.xlsx', enabled, async (req, res) => {
     const { report, code, context } = await exportContext(req);
