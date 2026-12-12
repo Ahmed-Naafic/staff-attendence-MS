@@ -1,15 +1,16 @@
 import { Router } from 'express';
-import { forbidden } from '../common/httpError.js';
+import { badRequest, forbidden } from '../common/httpError.js';
 import { jsonBody } from '../common/validate.js';
 import { getPrisma } from '../config/prisma.js';
 import { calendarToday } from '../features/academic-calendar/calendar.service.js';
 import { saveLessonMarks, teacherDay } from '../features/student-attendance/lessonAttendance.service.js';
-import { readLessonMarks, readTeacherDayQuery } from '../features/student-attendance/studentAttendanceInput.js';
+import { readLessonMarks, readMarks, readSessionOpening, readTeacherDayQuery } from '../features/student-attendance/studentAttendanceInput.js';
+import { classTeacherDay, classTeacherSession, openClassTeacherSession, saveClassTeacherMarks } from '../features/student-attendance/classTeacher.service.js';
 import { settleIfDue } from '../features/staff/transfers.service.js';
 import { requireAuth, requireRole } from '../middleware/requireAuth.js';
 import { requireStudentAttendance } from '../middleware/requireStudentAttendance.js';
 import { myTimetable } from '../features/timetable-builder/views.service.js';
-import { myTeaching } from './teacher.service.js';
+import { myTeaching, sectionStudents } from './teacher.service.js';
 import { saveTeacherAttendance, teacherDuties, teacherRoom } from '../features/examinations/examAttendance.service.js';
 import { saveTeacherMarks, submitTeacherMarks, teacherSheet, teacherSheets } from '../features/examinations/examMarks.service.js';
 import { readExamAttendance, readMarkEntries } from '../features/examinations/examInput.js';
@@ -48,6 +49,10 @@ teacherRouter.get('/timetable', async (req, res) => {
 teacherRouter.get('/teaching', async (req, res) => {
   res.json(await myTeaching(req.teacher, { date: dayParam(req) }));
 });
+// The students of a class the teacher teaches (name, number, gender). Academic setup too.
+teacherRouter.get('/sections/:id/students', async (req, res) => {
+  res.json(await sectionStudents(req.teacher, req.params.id));
+});
 // Examinations (invigilation duties and their attendance; marks): need Examinations switched on,
 // not Student Attendance, so they sit before that gate.
 const exams = Router();
@@ -85,4 +90,22 @@ teacherRouter.get('/lessons', async (req, res) => {
 teacherRouter.put('/lessons/marks', async (req, res) => {
   const receivedAt = new Date();
   res.json(await saveLessonMarks(req.teacher, readLessonMarks(jsonBody(req)), receivedAt, req));
+});
+
+// The class teacher's daily attendance of their own class (docs/business-rules.md → Student
+// attendance → Class teachers): the day, opening a session, the session and its marks.
+teacherRouter.get('/class-attendance', async (req, res) => {
+  res.json(await classTeacherDay(req.teacher, readTeacherDayQuery(req.query, { today: await calendarToday() })));
+});
+teacherRouter.post('/class-attendance/sessions', async (req, res) => {
+  const values = readSessionOpening(jsonBody(req));
+  if (values.period !== undefined) throw badRequest('Check the highlighted fields.', { period: 'Lesson attendance is taken from My lessons.' });
+  const result = await openClassTeacherSession(req.teacher, values, req);
+  res.status(result.created ? 201 : 200).json(result);
+});
+teacherRouter.get('/class-attendance/sessions/:id', async (req, res) => {
+  res.json(await classTeacherSession(req.teacher, req.params.id));
+});
+teacherRouter.put('/class-attendance/sessions/:id/marks', async (req, res) => {
+  res.json(await saveClassTeacherMarks(req.teacher, req.params.id, readMarks(jsonBody(req)), req));
 });

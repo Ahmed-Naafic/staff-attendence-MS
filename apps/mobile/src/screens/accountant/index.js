@@ -18,7 +18,7 @@ export const accountantTabs = [
   { name: 'FeeHome', label: t('Home'), component: FeeHomeScreen, icon: 'home' },
   { name: 'FeeStudentsTab', label: t('Students'), component: FeeStudentsScreen, icon: 'people' },
   { name: 'PaymentsTab', label: t('Payments'), component: PaymentsScreen, icon: 'cash' },
-  { name: 'More', component: MoreScreen, icon: 'grid' },
+  { name: 'More', label: t('More'), component: MoreScreen, icon: 'grid' },
 ];
 
 /** Stack screens of Fee Management (Accountant workspace and Managers' Fee Management). */

@@ -1,7 +1,7 @@
 /*
  * The API routes the Staff app uses (docs/architecture.md → API). Each returns checked data.
  */
-import { checkExamDuties, checkExamRoom, checkMarkSheet, checkMarkSheets, checkEventResponse, checkHistory, checkLessonMarks, checkLessons, checkLogin, checkProfile, checkSession, checkTeaching, checkTimetable, checkToday, checkUser } from './contracts';
+import { checkExamDuties, checkExamRoom, checkMarkSheet, checkMarkSheets, checkEventResponse, checkHistory, checkLessonMarks, checkLessons, checkLogin, checkClassDay, checkClassSession, checkSectionStudents, checkProfile, checkSession, checkTeaching, checkTimetable, checkToday, checkUser } from './contracts';
 
 /** A teacher's phone in several schools → 409 CHOOSE_SCHOOL (details.schools); then again with `schoolId`. */
 export const signIn = (api, { phone, password, device, schoolId }) =>
@@ -73,3 +73,17 @@ export const fetchMarkSheets = (api, options) => api.request('/api/teacher/exams
 export const fetchMarkSheet = (api, paperId, sectionId) => api.request(`/api/teacher/exams/marks/${paperId}/${sectionId}`).then(({ data }) => checkMarkSheet(data));
 export const putMarks = (api, paperId, sectionId, marks) => api.request(`/api/teacher/exams/marks/${paperId}/${sectionId}`, { method: 'PUT', body: { marks } }).then(({ data }) => checkMarkSheet(data));
 export const submitMarks = (api, paperId, sectionId) => api.request(`/api/teacher/exams/marks/${paperId}/${sectionId}/submit`, { method: 'POST' }).then(({ data }) => checkMarkSheet(data));
+
+// ---- the class teacher's daily attendance (/api/teacher/class-attendance): online only ----
+
+/** The teacher's own classes (as class teacher) on a day with their daily sessions. */
+export const fetchClassDay = (api, date, options) =>
+  api.request(`/api/teacher/class-attendance${date ? `?date=${date}` : ''}`, options).then(({ data }) => checkClassDay(data));
+/** Opens (or returns) a daily session: { section, date, half } → the session. */
+export const openClassSession = (api, body) => api.request('/api/teacher/class-attendance/sessions', { method: 'POST', body }).then(({ data }) => checkClassSession(data));
+export const fetchClassSession = (api, id) => api.request(`/api/teacher/class-attendance/sessions/${id}`).then(({ data }) => checkClassSession(data));
+/** marks: [{ student, status, version }] → the session again. */
+export const putClassMarks = (api, id, marks) => api.request(`/api/teacher/class-attendance/sessions/${id}/marks`, { method: 'PUT', body: { marks } }).then(({ data }) => checkClassSession(data));
+
+/** The students of a class the teacher teaches. */
+export const fetchSectionStudents = (api, sectionId) => api.request(`/api/teacher/sections/${sectionId}/students`).then(({ data }) => checkSectionStudents(data));

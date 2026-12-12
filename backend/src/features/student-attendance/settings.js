@@ -36,6 +36,13 @@ export const SETTINGS = {
   correctionReasonRequired: { label: 'A reason is needed to change a mark after it is due', kind: 'boolean', fallback: true },
   lessonOpensBeforeMinutes: { label: 'Lesson attendance can be taken from (minutes before the lesson)', kind: 'minutes', min: 0, max: 60, fallback: 5, phase: 'teachers' },
   lessonDeadlineAfterMinutes: { label: 'Lesson attendance due by (minutes after the lesson ends)', kind: 'minutes', min: 0, max: 720, fallback: 30, phase: 'teachers' },
+  classTeacherDaily: {
+    label: 'Class teachers take their class’s daily attendance on the mobile app',
+    kind: 'boolean',
+    fallback: true,
+    phase: 'teachers',
+    help: 'Until the deadline; Managers can still correct it and record excuses.',
+  },
   teacherCorrectionMinutes: { label: 'Teachers can correct their own marks for (minutes)', kind: 'minutes', min: 0, max: 1440, fallback: 60, phase: 'teachers' },
   offlineGraceMinutes: { label: 'Offline marks can be uploaded until (minutes after the deadline)', kind: 'minutes', min: 0, max: 4320, fallback: 1440, phase: 'teachers' },
   teacherReminders: { label: 'Remind teachers when a lesson’s attendance was not taken', kind: 'boolean', fallback: true, phase: 'notifications', help: 'Sent once after the lesson’s deadline, while offline marks can still be uploaded.' },

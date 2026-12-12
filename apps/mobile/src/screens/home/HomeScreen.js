@@ -176,8 +176,8 @@ function AttendanceSection({ day, today, zone, opening, open }) {
   const confirmed = shown.source === 'server';
   const time = formatTime(shown.occurredAt, zone);
   const state = !confirmed ? 'pending' : isCheckIn ? 'confirmed' : 'complete';
-  const label = !confirmed ? 'Saved' : isCheckIn ? t('Checked In') : t('Checked Out');
-  const what = isCheckIn ? 'check-in' : 'check-out';
+  const label = !confirmed ? t('Saved') : isCheckIn ? t('Checked In') : t('Checked Out');
+  const what = isCheckIn ? t('check-in') : t('check-out');
 
   return (
     <View style={{ gap: space(3) }}>
@@ -186,7 +186,7 @@ function AttendanceSection({ day, today, zone, opening, open }) {
         state={state}
         label={label}
         time={time}
-        accessibilityLabel={confirmed ? t('{v1} at {time}. Recorded by the server.', { v1: isCheckIn ? 'Checked in' : 'Checked out', time }) : t('Your {what} at {time} is saved on this phone and waiting to upload. It is not recorded yet.', { what, time })}
+        accessibilityLabel={confirmed ? t('{v1} at {time}. Recorded by the server.', { v1: isCheckIn ? t('Checked in') : t('Checked out'), time }) : t('Your {what} at {time} is saved on this phone and waiting to upload. It is not recorded yet.', { what, time })}
       />
       {confirmed ? (
         <AttendanceStateCard

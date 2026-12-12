@@ -19,7 +19,6 @@ export const MORE_ITEMS = {
     { route: 'MySubjects', label: t('My Subjects'), icon: 'library-outline' },
     { route: 'Timetable', label: t('Timetable'), icon: 'calendar-outline' },
     { route: 'ExamDuties', label: t('Examinations: invigilation duties'), icon: 'clipboard-outline' },
-    { route: 'ExamMarks', label: t('Examinations: marks entry'), icon: 'create-outline' },
     { route: 'History', label: t('My attendance history'), icon: 'time-outline' },
   ],
   accountant: [
@@ -49,8 +48,8 @@ export default function MoreScreen({ navigation }) {
   const waiting = (pendingCount ?? 0) + (lessonPendingCount ?? 0);
   const items = MORE_ITEMS[workspace] ?? [];
   const shared = [
-    { route: 'Notifications', label: t('Notifications'), icon: 'notifications-outline', value: unreadCount ? `${unreadCount} unread` : undefined },
-    ...(user?.role === 'STAFF' ? [{ route: 'Sync', label: t('Sync status'), icon: 'sync-outline', value: waiting ? `${waiting} waiting` : undefined }] : []),
+    { route: 'Notifications', label: t('Notifications'), icon: 'notifications-outline', value: unreadCount ? t('{n} unread', { n: unreadCount }) : undefined },
+    ...(user?.role === 'STAFF' ? [{ route: 'Sync', label: t('Sync status'), icon: 'sync-outline', value: waiting ? t('{n} waiting', { n: waiting }) : undefined }] : []),
     { route: 'Devices', label: t('My devices'), icon: 'phone-portrait-outline' },
     { route: 'Profile', label: t('Profile'), icon: 'person-circle-outline' },
     { route: 'Settings', label: t('Settings'), icon: 'settings-outline' },
@@ -73,8 +72,8 @@ export default function MoreScreen({ navigation }) {
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.content}>
-        {items.length ? group('Workspace', items) : null}
-        {group('General', shared)}
+        {items.length ? group(t('Workspace'), items) : null}
+        {group(t('General'), shared)}
       </ScrollView>
     </Screen>
   );

@@ -36,6 +36,7 @@ import { loadOwnerBranches } from '../../classes/data/classesApi.js';
 import { LoadFailure } from '../components/FeatureState.jsx';
 import { downloadReport, loadReport, loadStudentHistory } from '../data/studentAttendanceApi.js';
 import { EFFECTIVE_LABELS, EFFECTIVE_VARIANTS } from '../utils/attendanceRules.js';
+import { familyMessage, whatsappLink } from '../utils/familyMessage.js';
 import { presetRange, RANGE_PRESETS } from '../utils/reportRange.js';
 
 import { t as tr } from '../../../i18n/index.js';
@@ -362,6 +363,9 @@ function StudentDrawer({ role, student, range, onClose }) {
   const h = history.data;
   const items = (h?.items ?? []).filter((i) => !show || i.effective === show);
   const phone = (h?.student.guardianPhone ?? '').replace(/[^\d+]/g, '');
+  // The message follows "Show": absences, late arrivals, or both (all sessions or excused shown).
+  const message = h ? familyMessage({ student: h.student, items: h.items, show }) : null;
+  const whatsapp = whatsappLink(phone, message);
   const counts = h ? { absent: h.items.filter((i) => i.effective === 'absent').length, late: h.items.filter((i) => i.effective === 'late').length } : null;
   return (
     <Drawer
@@ -389,12 +393,19 @@ function StudentDrawer({ role, student, range, onClose }) {
                   <a href={`tel:${phone}`} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-body-sm font-medium text-fg hover:bg-muted">
                     <Phone aria-hidden="true" className="size-4" /> {tr('Call')}
                   </a>
-                  <a href={`https://wa.me/${phone.replace(/^\+/, '')}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-body-sm font-medium text-fg hover:bg-muted">
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" title={message ? tr('Opens WhatsApp with the message below') : undefined} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-body-sm font-medium text-fg hover:bg-muted">
                     <MessageCircle aria-hidden="true" className="size-4" /> {tr('WhatsApp')}
                   </a>
                 </div>
               )}
             </Card>
+          )}
+          {phone && message && (
+            <div className="rounded-md border border-border-subtle bg-muted/50 p-3">
+              <p className="text-caption text-fg-muted">{tr('WhatsApp message ({what})', { what: show === 'absent' ? tr('absences') : show === 'late' ? tr('late arrivals') : tr('absences and late arrivals') })}</p>
+              <p className="mt-1 text-body-sm text-fg" lang="so">{message}</p>
+              <p className="mt-1 text-caption text-fg-muted">{tr('Change "Show" below to send only the absences or only the late arrivals. You can edit the text in WhatsApp before sending.')}</p>
+            </div>
           )}
           <div className="grid grid-cols-2 gap-3">
             <Card className="p-3">

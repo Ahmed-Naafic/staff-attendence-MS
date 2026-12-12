@@ -19,8 +19,9 @@ import { useAttendance } from '../../attendance/AttendanceProvider';
 import { readValue, writeValue } from '../../db/database';
 import { addToOutbox, getOutboxItem, pendingOutbox } from '../../sync/outbox';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
-import { AppText, Badge, Button, LoadingView, Notice, Screen, ScreenHeader } from '../../components/ui';
-import { markChanges, SHEET_LABELS, SHEET_TONES } from '../../exams/examRules';
+import { AppText, Badge, Button, Icon, LoadingView, Notice, Screen, ScreenHeader } from '../../components/ui';
+import { markChanges, SHEET_LABELS, SHEET_TONES, submitBlockedReason } from '../../exams/examRules';
+import { matching } from '../../lessons/classAttendanceRules';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space, TOUCH } from '../../theme/tokens';
 
@@ -39,6 +40,7 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
   const [absent, setAbsent] = useState({});
   const [busy, setBusy] = useState('');
   const [message, setMessage] = useState(null);
+  const [query, setQuery] = useState('');
   const countDrafts = useCallback(async () => {
     const mine = (await pendingOutbox(await openDatabase(), user.id)).filter((i) => i.kind === 'exam-marks' && i.payload.paperId === paperId && i.payload.sectionId === sectionId);
     setWaitingDrafts(mine.length);
@@ -70,6 +72,7 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
   const max = sheet.paper.maxMarks;
   const { entries, errors } = markChanges(sheet.students, typed, absent, max);
   const edit = sheet.actions.edit;
+  const submitReason = submitBlockedReason({ sheet, unsaved: entries.length, waitingDrafts, online, saved });
   // Save: a draft record in the outbox, uploaded at once when online (src/sync/outboxSync.js).
   const saveDraft = async () => {
     setBusy('save');
@@ -127,7 +130,7 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
       <ScreenHeader title={`${sheet.paper.subject.name} · ${sheet.section.name}`} subtitle={tr('Out of {max} · due {deadline}', { max, deadline: sheet.deadline })} onBack={() => navigation.goBack()} />
       <FlatList
         testID="mark-sheet"
-        data={sheet.students}
+        data={matching(sheet.students, query)}
         keyExtractor={(s) => s.student.id}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ padding: space(5), paddingTop: 0, flexGrow: 1 }}
@@ -142,8 +145,14 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
             {!edit ? <Notice tone="info" message={sheet.status === 'submitted' ? tr('Submitted for approval. Your Manager returns it if something needs correcting.') : sheet.status === 'approved' ? tr('Approved.') : tr('The deadline ({deadline}) has passed. Your Manager enters these marks now.', { deadline: sheet.deadline })} /> : null}
             {saved ? <Notice tone="warning" icon="wifi" title={tr('Saved copy of this sheet')} message={tr('You’re working offline. Saved marks upload when you’re back online.')} /> : null}
             {replacesId ? <Notice tone="info" title={tr('Correcting refused marks')} message={tr('Your correction is a new upload; the refused one stays in Sync status.')} /> : null}
-            {waitingDrafts ? <Notice tone="info" icon="cloud-upload-outline" message={tr('{waitingDrafts} saved change{v2} waiting to upload. Submit once {v3} uploaded.', { waitingDrafts, v2: waitingDrafts === 1 ? ' is' : 's are', v3: waitingDrafts === 1 ? 'it has' : 'they have' })} /> : null}
+            {waitingDrafts ? <Notice tone="info" icon="cloud-upload-outline" message={waitingDrafts === 1 ? tr('1 saved change is waiting to upload. Submit once it has uploaded.') : tr('{n} saved changes are waiting to upload. Submit once they have uploaded.', { n: waitingDrafts })} /> : null}
             {message ? <Notice tone={message.tone} message={message.text} /> : null}
+            {sheet.students.length > 8 ? (
+              <View style={[styles.search, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+                <Icon name="search" size={18} color={colors.fgMuted} />
+                <TextInput value={query} onChangeText={setQuery} placeholder={tr('Find a student')} placeholderTextColor={colors.fgMuted} accessibilityLabel={tr('Find a student')} style={[styles.searchInput, { color: colors.fg }]} />
+              </View>
+            ) : null}
           </View>
         }
         renderItem={({ item }) => {
@@ -192,7 +201,12 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
           edit ? (
             <View style={{ gap: space(2), marginTop: space(5) }}>
               <Button testID="save-marks" title={entries.length ? tr('Save {length}', { length: entries.length }) : tr('Save marks')} icon="checkmark" loading={busy === 'save'} disabled={!entries.length || Object.keys(errors).length > 0} onPress={saveDraft} />
-              <Button testID="submit-marks" title={tr('Submit for approval')} variant="ghost" loading={busy === 'submit'} disabled={!sheet.actions.submit || entries.length > 0 || waitingDrafts > 0 || !online || saved} onPress={() => run('submit', () => submitMarks(api, paperId, sectionId), 'Submitted for approval.')} />
+              <Button testID="submit-marks" title={tr('Submit for approval')} variant="ghost" loading={busy === 'submit'} disabled={!sheet.actions.submit || entries.length > 0 || waitingDrafts > 0 || !online || saved} onPress={() => run('submit', () => submitMarks(api, paperId, sectionId), tr('Submitted for approval.'))} />
+              {submitReason ? (
+                <AppText variant="caption" color={colors.fgMuted} style={{ textAlign: 'center' }}>
+                  {submitReason}
+                </AppText>
+              ) : null}
             </View>
           ) : null
         }
@@ -204,5 +218,7 @@ export default function ExamMarkSheetScreen({ navigation, route }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   input: { width: 72, minHeight: TOUCH, borderWidth: 1.5, borderRadius: radius.md, textAlign: 'center', fontSize: 16 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: space(2), borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space(3), minHeight: TOUCH },
+  searchInput: { flex: 1, fontSize: 16, paddingVertical: space(2) },
   absent: { minHeight: TOUCH, paddingHorizontal: space(2), borderWidth: 1.5, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
 });

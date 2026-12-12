@@ -11,6 +11,7 @@ import { fetchLessons } from '../../api/endpoints';
 import { userMessage } from '../../api/errors';
 import { useAttendance } from '../../attendance/AttendanceProvider';
 import { useSession } from '../../auth/SessionProvider';
+import { MyClassToday, useClassDay } from '../../components/MyClassToday';
 import { AppText, Badge, Card, EmptyState, Icon, LoadingView, Notice, Screen } from '../../components/ui';
 import { readValue, writeValue } from '../../db/database';
 import { formatDay } from '../../lib/format';
@@ -32,6 +33,7 @@ export default function LessonsScreen({ navigation }) {
   const [loading, setLoading] = useState(false);
   const [offlineCopy, setOfflineCopy] = useState(false);
   const { branchId, branches, version } = useWorkspace();
+  const day = useClassDay();
 
   const load = useCallback(async () => {
     const db = await openDatabase();
@@ -77,7 +79,15 @@ export default function LessonsScreen({ navigation }) {
       <FlatList
         data={(data?.lessons ?? []).filter((l) => branches.length < 2 || inBranch(l, branchId))}
         keyExtractor={(l) => l.key}
-        refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={loading}
+            onRefresh={() => {
+              load();
+              day.reload();
+            }}
+          />
+        }
         contentContainerStyle={{ padding: space(5), paddingTop: 0, flexGrow: 1 }}
         ItemSeparatorComponent={() => <View style={{ height: space(3) }} />}
         ListHeaderComponent={
@@ -87,8 +97,14 @@ export default function LessonsScreen({ navigation }) {
             {offlineCopy ? <Notice tone="warning" icon="wifi" title={online ? t('Showing saved lessons') : t('You’re offline')} message={t('Marks you take are saved on this phone and uploaded when you’re back online.')} /> : null}
             {lessonPendingCount ? (
               <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Sync')}>
-                <Notice tone="info" icon="cloud-upload-outline" message={t('{lessonPendingCount} lesson mark{v2} waiting to upload.', { lessonPendingCount, v2: lessonPendingCount === 1 ? '' : 's' })} />
+                <Notice tone="info" icon="cloud-upload-outline" message={lessonPendingCount === 1 ? t('1 lesson mark waiting to upload.') : t('{n} lesson marks waiting to upload.', { n: lessonPendingCount })} />
               </Pressable>
+            ) : null}
+            <MyClassToday navigation={navigation} day={day} />
+            {day.items.length ? (
+              <AppText variant="label" color={colors.fgSecondary} style={{ marginTop: space(2) }}>
+                {t('Today’s lessons')}
+              </AppText>
             ) : null}
           </View>
         }

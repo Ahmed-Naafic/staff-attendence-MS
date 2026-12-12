@@ -194,6 +194,8 @@ describe('reports', () => {
     assert.equal(res.body.items[1].excuse, 'Clinic');
     assert.equal(res.body.summary.manager.rate, 100);
     assert.deepEqual([res.body.student.guardianName, res.body.student.guardianPhone], ['G', '+252 61 2345678'], 'the guardian, to call or message');
+    assert.equal(res.body.student.gender, 'female');
+    assert.ok(res.body.items.every((i) => typeof i.night === 'boolean' && 'start' in i), 'each session says whether it is at night');
   });
 
   test('exports: CSV and Excel of every student, no contact details', async () => {

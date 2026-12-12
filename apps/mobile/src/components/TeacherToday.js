@@ -46,7 +46,7 @@ export function TeacherToday({ navigation }) {
   const actions = [
     { key: 'attendance', label: t('Take attendance'), icon: 'checkbox-outline', onPress: () => navigation.navigate('Attendance') },
     { key: 'timetable', label: t('Timetable'), icon: 'calendar-outline', onPress: () => navigation.navigate('Timetable') },
-    { key: 'marks', label: t('Marks entry'), icon: 'create-outline', onPress: () => navigation.navigate('ExamMarks') },
+    { key: 'marks', label: t('Marks entry'), icon: 'create-outline', onPress: () => navigation.navigate('Marks') },
   ];
   if (!resource.data && !resource.loading) return null;
   return (

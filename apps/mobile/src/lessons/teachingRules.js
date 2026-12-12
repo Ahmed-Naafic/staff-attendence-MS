@@ -29,17 +29,17 @@ export const assignmentTitle = (a) => (a.role === 'class' ? t('Class teacher') :
 /** "4 lessons a week · 4 in your timetable", "… · not in the timetable yet", or '' (class teacher). */
 export function lessonsText(a) {
   if (a.role === 'class') return '';
-  const planned = a.weeklyLessons == null ? null : `${a.weeklyLessons} lesson${a.weeklyLessons === 1 ? '' : 's'} a week`;
+  const planned = a.weeklyLessons == null ? null : a.weeklyLessons === 1 ? t('1 lesson a week') : t('{n} lessons a week', { n: a.weeklyLessons });
   let placed = null;
-  if (a.inTimetable === 0) placed = 'not in the timetable yet';
-  else if (a.inTimetable != null) placed = `${a.inTimetable} in your timetable`;
+  if (a.inTimetable === 0) placed = t('not in the timetable yet');
+  else if (a.inTimetable != null) placed = t('{n} in your timetable', { n: a.inTimetable });
   return [planned, placed].filter(Boolean).join(' · ');
 }
 
 /** "From 2026-09-01", "From 2026-09-01 to 2027-01-31", "Starts 2027-01-05" (scheduled). */
 export function datesText(a) {
-  const to = a.endDate ? ` to ${a.endDate}` : '';
-  return a.state === 'scheduled' ? `Starts ${a.startDate}${to}` : `From ${a.startDate}${to}`;
+  if (a.state === 'scheduled') return a.endDate ? t('Starts {start} to {end}', { start: a.startDate, end: a.endDate }) : t('Starts {start}', { start: a.startDate });
+  return a.endDate ? t('From {start} to {end}', { start: a.startDate, end: a.endDate }) : t('From {start}', { start: a.startDate });
 }
 
 /** "3 classes · 5 subjects" over the list. */
@@ -47,5 +47,5 @@ export function teachingSummary(view) {
   const items = view?.items ?? [];
   const classes = new Set(items.map((a) => a.section.id)).size;
   const subjects = items.filter((a) => a.role === 'subject').length;
-  return `${classes} class${classes === 1 ? '' : 'es'} · ${subjects} subject${subjects === 1 ? '' : 's'}`;
+  return [classes === 1 ? t('1 class') : t('{n} classes', { n: classes }), subjects === 1 ? t('1 subject') : t('{n} subjects', { n: subjects })].join(' · ');
 }
