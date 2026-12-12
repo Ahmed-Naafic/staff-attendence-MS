@@ -145,7 +145,6 @@ export default {
   "Use at most {MAX_PASSWORD_LENGTH} characters.": "Isticmaal ugu badnaan {MAX_PASSWORD_LENGTH} xaraf.",
   "VOID": "BURAY",
   "Version {version} is already the published branding.": "Nooca {version} horey ayuu u ahaa astaanta la daabacay.",
-  "Website URL must be at most {URL_MAX} characters.": "Cinwaanka bogga internetku waa inuu ahaadaa ugu badnaan {URL_MAX} xaraf.",
   "Your School Owner has not allowed branches to set their own school days in {name}. Your branch follows the school's days.": "Milkiilaha dugsigaagu uma oggolaan laamaha inay dejiyaan maalmahooda dugsiga {name}. Laantaadu waxay raacdaa maalmaha dugsiga.",
   "rates in %": "heerarka %",
   "{date} is not a school day in {name}.": "{date} ma aha maalin dugsi {name}.",

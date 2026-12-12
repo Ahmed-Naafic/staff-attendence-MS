@@ -9,6 +9,7 @@ const SECTION_OF = {
   supportEmail: 'information',
   supportPhone: 'information',
   websiteUrl: 'information',
+  androidAppUrl: 'information',
   timezone: 'localization',
   language: 'localization',
   dateFormat: 'localization',

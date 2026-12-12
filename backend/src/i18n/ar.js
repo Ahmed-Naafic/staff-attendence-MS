@@ -145,7 +145,6 @@ export default {
   "Use at most {MAX_PASSWORD_LENGTH} characters.": "استخدم {MAX_PASSWORD_LENGTH} حرفًا على الأكثر.",
   "VOID": "ملغى",
   "Version {version} is already the published branding.": "الإصدار {version} هو الهوية المنشورة بالفعل.",
-  "Website URL must be at most {URL_MAX} characters.": "يجب ألا يتجاوز رابط الموقع {URL_MAX} حرفًا.",
   "Your School Owner has not allowed branches to set their own school days in {name}. Your branch follows the school's days.": "لم يسمح مالك مدرستك للفروع بتحديد أيام دراستها في {name}. يتبع فرعك أيام المدرسة.",
   "rates in %": "النسب بـ %",
   "{date} is not a school day in {name}.": "{date} ليس يوم دراسة في {name}.",

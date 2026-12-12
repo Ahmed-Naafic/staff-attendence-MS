@@ -80,7 +80,7 @@ after(async () => {
 });
 
 describe('public branding endpoint', () => {
-  test('returns only { platformName, logoUrl, faviconUrl, school } (school is null on the central address), without sign-in', async () => {
+  test('returns only { platformName, logoUrl, faviconUrl, androidAppUrl, school } (school is null on the central address), without sign-in', async () => {
     await prisma.platformSettings.upsert({
       where: { id: 'platform' },
       create: { id: 'platform', platformName: `Public ${tag}`, supportEmail: `hidden-${tag}@example.com`, description: `Hidden ${tag}` },
@@ -88,7 +88,7 @@ describe('public branding endpoint', () => {
     });
     const res = await call('/api/branding');
     assert.equal(res.status, 200);
-    assert.deepEqual(Object.keys(res.body), ['platformName', 'logoUrl', 'faviconUrl', 'school']);
+    assert.deepEqual(Object.keys(res.body), ['platformName', 'logoUrl', 'faviconUrl', 'androidAppUrl', 'school']);
     assert.deepEqual((({ platformName, school }) => ({ platformName, school }))(res.body), { platformName: `Public ${tag}`, school: null });
     assert.ok(!res.text.includes(`hidden-${tag}`) && !res.text.includes(`Hidden ${tag}`), 'no other settings');
   });

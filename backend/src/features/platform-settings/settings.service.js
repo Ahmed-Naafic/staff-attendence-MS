@@ -13,7 +13,7 @@ import { MIN_PASSWORD_LENGTH } from '../auth/password.js';
 import { MAX_FAILURES, WINDOW_MS } from '../auth/rateLimit.js';
 import { BRANDING_IMAGES, decodeBrandingImage, platformNameProblem } from './brandingInput.js';
 import { schedulingSettings } from './schedulingPolicy.js';
-import { DATE_FORMATS, FIELD_LABELS, GENERAL_FIELDS, isValidTimeZone, readField, TIME_FORMATS } from './generalInput.js';
+import { androidAppUrlProblem, DATE_FORMATS, FIELD_LABELS, GENERAL_FIELDS, isValidTimeZone, readField, TIME_FORMATS } from './generalInput.js';
 
 const { version } = JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'));
 
@@ -47,7 +47,7 @@ export async function getSettings() {
  */
 export async function getPublicBranding() {
   const [row] = await getPrisma().$queryRaw`
-    SELECT "platformName", "logo" IS NOT NULL AS "hasLogo", "favicon" IS NOT NULL AS "hasFavicon", "updatedAt"
+    SELECT "platformName", "logo" IS NOT NULL AS "hasLogo", "favicon" IS NOT NULL AS "hasFavicon", "androidAppUrl", "updatedAt"
     FROM "PlatformSettings" WHERE "id" = 'platform'`;
   const name = row?.platformName ?? null;
   const version = row ? row.updatedAt.getTime().toString(36) : '';
@@ -55,6 +55,8 @@ export async function getPublicBranding() {
     platformName: name !== null && !platformNameProblem(name) ? name.trim() : null,
     logoUrl: row?.hasLogo ? `/branding/logo?v=${version}` : null,
     faviconUrl: row?.hasFavicon ? `/branding/favicon?v=${version}` : null,
+    // The Android staff app's download link (Platform Settings → General), when set and valid.
+    androidAppUrl: row?.androidAppUrl && !androidAppUrlProblem(row.androidAppUrl) ? row.androidAppUrl : null,
   };
 }
 
@@ -300,6 +302,7 @@ function generalSettings(row) {
       supportEmail: value('supportEmail'),
       supportPhone: value('supportPhone'),
       websiteUrl: value('websiteUrl'),
+      androidAppUrl: value('androidAppUrl'),
     },
     localization: {
       timezone: value('timezone'),

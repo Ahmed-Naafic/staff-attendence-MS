@@ -9,7 +9,7 @@
  * {
  *   isDemo,
  *   settings: {
- *     information:   { platformName, description, supportEmail, supportPhone, websiteUrl },
+ *     information:   { platformName, description, supportEmail, supportPhone, websiteUrl, androidAppUrl },
  *     localization:  { timezone, language, dateFormat, timeFormat, firstDayOfWeek },
  *     configuration: { allowSchoolRegistration, requireSchoolApproval, allowOwnerCreation,
  *                      auditLogging, emailNotifications, smsNotifications, maintenanceMode },   booleans
@@ -29,6 +29,7 @@ export function createMockSettings() {
         supportEmail: 'support@edutrack.example',
         supportPhone: '+252 61 2345678',
         websiteUrl: 'https://edutrack.example',
+        androidAppUrl: '',
       },
       localization: {
         timezone: 'Africa/Mogadishu',

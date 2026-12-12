@@ -43,6 +43,22 @@ function emailProblem(email) {
 const phoneProblem = (phone) =>
   /^\+[1-9][0-9]{1,14}$/.test(phone) ? null : t('Support phone must be in international format: + and up to 15 digits, with no spaces, such as +252612345678.');
 
+/** The Android app's download link: a full https:// address. */
+function androidAppUrlProblem(url) {
+  const message = t('Android app link must be a full https:// address, such as https://www.example.com.');
+  if (textLength(url) > URL_MAX) return t('Android app link must be at most {URL_MAX} characters.', { URL_MAX });
+  if (/\s/u.test(url) || CONTROL.test(url)) return message;
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return message;
+  }
+  if (parsed.protocol !== 'https:' || !/^https:\/\//i.test(url) || !validHostname(parsed.hostname)) return message;
+  if (parsed.username || parsed.password) return t('Android app link cannot contain a user name or password.');
+  return null;
+}
+
 function websiteProblem(url) {
   const message = t('Website URL must be a full https:// address, such as https://www.example.com.');
   if (textLength(url) > URL_MAX) return t('Website URL must be at most {URL_MAX} characters.', { URL_MAX });
@@ -64,6 +80,7 @@ const TEXT = {
   supportEmail: { normalize: (v) => v.toLowerCase(), problem: emailProblem },
   supportPhone: { normalize: (v) => v, problem: phoneProblem },
   websiteUrl: { normalize: (v) => v, problem: websiteProblem },
+  androidAppUrl: { normalize: (v) => v, problem: androidAppUrlProblem },
 };
 
 const timeZones = () => {

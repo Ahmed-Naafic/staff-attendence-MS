@@ -1477,8 +1477,6 @@ export default {
   "Waiting for your Manager or School Owner": "Sugaya maamulahaaga ama milkiilaha dugsiga",
   "Waiting to upload": "Sugaya in la diro",
   "Waiting to upload… {formatDuration} left": "Sugaya in la diro… {formatDuration} ayaa haray",
-  "Website URL cannot contain a user name or password.": "Cinwaanka bogga internetku ma yeelan karo magac isticmaale ama furaha sirta.",
-  "Website URL must be at most {URL_MAX} characters.": "Cinwaanka bogga internetku waa inuu ahaadaa ugu badnaan {URL_MAX} xaraf.",
   "Wednesday": "Arbaco",
   "We’ll verify your location to record your attendance.": "Waxaan xaqiijin doonnaa goobtaada si aan u diiwaangelinno imaanshahaaga.",
   "When an event saved without internet is close to the 24-hour upload limit.": "Marka dhacdo internet la'aan lagu kaydiyay ay ku dhowdahay xadka 24-ka saac ee dirista.",
