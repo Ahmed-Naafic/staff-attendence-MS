@@ -345,7 +345,7 @@ async function lockSessionForChange(tx, scope, id, timeZone) {
  * written. After the deadline, changing a mark needs a reason when the school requires it. A mark
  * sent with an outdated `version` is refused (409 STALE_MARKS: someone else changed it).
  */
-export async function saveMarks(scope, id, { marks }, user, req) {
+export async function saveMarks(scope, id, { marks }, user, req, { source = 'WEB' } = {}) {
   if (!scope.branch) throw MANAGERS_ONLY();
   const timeZone = await platformTimeZone();
   await getPrisma().$transaction(async (tx) => {
@@ -382,7 +382,7 @@ export async function saveMarks(scope, id, { marks }, user, req) {
       UPDATE "StudentAttendanceEntry" AS e
       SET "status" = v.status::"StudentAttendanceStatus", "reason" = v.reason, "note" = v.note,
           "markedAt" = ${now}, "markedById" = ${user.id}, "markedByName" = ${user.name}, "markedByRole" = ${user.role}::"Role",
-          "occurredAt" = ${now}, "syncedAt" = NULL, "source" = 'WEB', "version" = e."version" + 1
+          "occurredAt" = ${now}, "syncedAt" = NULL, "source" = ${source}::"AttendanceMarkSource", "version" = e."version" + 1
       FROM (VALUES ${Prisma.join(rows)}) AS v(id, status, reason, note)
       WHERE e."id" = v.id`;
     await tx.studentAttendanceChange.createMany({
@@ -397,7 +397,7 @@ export async function saveMarks(scope, id, { marks }, user, req) {
         actorId: user.id,
         actorName: user.name,
         actorRole: user.role,
-        source: 'WEB',
+        source,
         occurredAt: now,
         afterDeadline,
       })),

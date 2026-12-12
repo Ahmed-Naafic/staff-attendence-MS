@@ -61,3 +61,40 @@ export function markChanges(students, typed, absent, max) {
   }
   return { entries, errors };
 }
+
+/**
+ * The teacher's papers to mark, grouped by examination (in the server's order: by deadline), narrowed
+ * to one class (`sectionId`) and a search over subject and class. → [{ key, title, data: items }].
+ */
+export function sheetGroups(items, { sectionId, query } = {}) {
+  const q = String(query ?? '').trim().toLowerCase();
+  const groups = new Map();
+  for (const i of items) {
+    if (sectionId && i.section.id !== sectionId) continue;
+    if (q && !`${i.paper.subject?.name ?? ''} ${i.section.name ?? ''}`.toLowerCase().includes(q)) continue;
+    const key = i.examination?.id ?? i.examination?.name ?? '-';
+    if (!groups.has(key)) groups.set(key, { key, title: i.examination?.name ?? tr('Examination'), data: [] });
+    groups.get(key).data.push(i);
+  }
+  return [...groups.values()];
+}
+
+/** Why a paper's marks cannot be typed now, or null when they can. */
+export function sheetLockReason(item) {
+  if (!item.opened) return item.satOn ? tr('Opens after the paper is sat on {date}.', { date: item.satOn }) : tr('Opens after the paper is sat.');
+  if (item.status === 'submitted') return tr('Submitted. Your Manager approves it or returns it.');
+  if (item.status === 'approved') return tr('Approved.');
+  if (!item.canEdit) return tr('The deadline has passed. Your Manager enters these marks now.');
+  return null;
+}
+
+/** Why "Submit for approval" is not available on a sheet, or null. */
+export function submitBlockedReason({ sheet, unsaved, waitingDrafts, online, saved }) {
+  if (!sheet.actions.edit) return null;
+  if (unsaved > 0) return tr('Save your marks first.');
+  if (waitingDrafts > 0) return tr('Wait until your saved marks have uploaded.');
+  if (!online || saved) return tr('Connect to the internet to submit.');
+  if (!sheet.actions.submit) return sheet.stats.entered < sheet.stats.students ? tr('Enter marks (or Absent) for every student first.') : tr('This sheet cannot be submitted now.');
+  return null;
+}
+

@@ -21,9 +21,9 @@ The account is checked again every five minutes while the app is open and whenev
 
 ## Navigation
 
-Each workspace has four bottom tabs under the shared header (`src/components/AppHeader.js`). The header holds the brand, the workspace picker, the branch picker, one notification bell for every workspace, and the profile button.
+Each workspace has four or five bottom tabs under the shared header (`src/components/AppHeader.js`). The header holds the brand, the workspace picker, the branch picker, one notification bell for every workspace, and the profile button.
 
-- **Teacher:** Home (staff check-in + today's teaching) · Classes · Attendance (student lessons) · More (My Subjects, Timetable, Examinations, My attendance history).
+- **Teacher:** Home (staff check-in + today's teaching) · Classes (a card per class: students, class teacher and subjects, today's daily attendance; Attendance, Marks and Students actions) · Attendance (the class teacher's daily attendance of their class, then the day's lessons) · Marks (examination papers grouped by examination, with progress and why a paper is locked) · More (My Subjects, Timetable, Invigilation duties, My attendance history).
 - **Accountant:** Home (fee dashboard) · Students · Payments · More (Fee Structures, Invoices, Receipts, Discounts & Scholarships, Cash Closing, Reports).
 - **Manager:** Home (branch dashboard) · Students (with **Possible duplicates**: the same name twice in a class, and **Delete Registration** with a reason for a child registered twice; 2026-12-05) · Attendance (staff review; student sessions and corrections) · More (Staff, Classes and timetables — with **Add Class** (name and order; a school class for every branch; 2026-12-06), Examinations, Fee Management, Staff devices).
 

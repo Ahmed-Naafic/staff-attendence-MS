@@ -149,3 +149,24 @@ export function checkMarkSheet(data) {
   for (const s of data.students) check(isObject(s) && isObject(s.student) && isString(s.student.id) && (s.marks === null || isNumber(s.marks)) && typeof s.absent === 'boolean', 'student marks');
   return data;
 }
+
+/** The class teacher's day: { date, items: [{ section, students, allowed, schoolDay, halves: [...] }] }. */
+export function checkClassDay(data) {
+  check(isObject(data) && isDay(data.date) && Array.isArray(data.items), 'class attendance');
+  for (const i of data.items) check(isObject(i) && isObject(i.section) && isString(i.section.id) && Array.isArray(i.halves), 'class attendance item');
+  return data;
+}
+
+/** One daily session as the class teacher sees it. */
+export function checkClassSession(data) {
+  check(isObject(data) && isObject(data.session) && isString(data.session.id) && isObject(data.section) && Array.isArray(data.students) && isObject(data.counts), 'class attendance session');
+  for (const s of data.students) check(isObject(s) && isObject(s.student) && isString(s.student.id), 'class attendance student');
+  return data;
+}
+
+/** The students of a class: { section, students: [{ id, number, name, gender }] }. */
+export function checkSectionStudents(data) {
+  check(isObject(data) && isObject(data.section) && Array.isArray(data.students), 'class students');
+  for (const s of data.students) check(isObject(s) && isString(s.id) && isString(s.name), 'student');
+  return data;
+}

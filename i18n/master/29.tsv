@@ -146,3 +146,94 @@ How is the attendance rate counted?	Sidee loo xisaabiyaa heerka xaadiriska?	كي
 All sessions	Dhammaan fadhiyada	كل الحصص
 Call	Wac	اتصال
 Last month	Bishii hore	الشهر الماضي
+Opens WhatsApp with the message below	Wuxuu furayaa WhatsApp oo wata fariinta hoose	يفتح واتساب مع الرسالة أدناه
+WhatsApp message ({what})	Fariinta WhatsApp ({what})	رسالة واتساب ({what})
+absences	maqnaanshaha	الغياب
+late arrivals	soo daahitaanka	التأخر
+absences and late arrivals	maqnaanshaha iyo soo daahitaanka	الغياب والتأخر
+Change "Show" below to send only the absences or only the late arrivals. You can edit the text in WhatsApp before sending.	Beddel "Muuji" hoose si aad u dirto maqnaanshaha oo keliya ama soo daahitaanka oo keliya. Qoraalka waad ku beddeli kartaa WhatsApp ka hor intaadan dirin.	غيّر "عرض" أدناه لإرسال الغياب فقط أو التأخر فقط. يمكنك تعديل النص في واتساب قبل الإرسال.
+My class · daily attendance	Fasalkayga · imaanshaha maalinlaha ah	صفي · الحضور اليومي
+1 student	1 arday	طالب واحد
+Your Manager takes this class’s daily attendance.	Maamulahaaga ayaa qaada imaanshaha maalinlaha ah ee fasalkan.	يأخذ مديرك الحضور اليومي لهذا الصف.
+No school today.	Maanta iskuul ma jiro.	لا دراسة اليوم.
+{present} present · {absent} absent · {late} late	{present} jooga · {absent} maqan · {late} daahay	{present} حاضر · {absent} غائب · {late} متأخر
+Opens after the paper is sat on {date}.	Waxay furmaysaa marka imtixaanka la galo {date}.	يُفتح بعد أداء الورقة في {date}.
+Opens after the paper is sat.	Waxay furmaysaa marka imtixaanka la galo.	يُفتح بعد أداء الورقة.
+Submitted. Your Manager approves it or returns it.	Waa la gudbiyay. Maamulahaaga ayaa ansixiya ama soo celiya.	تم الإرسال. يعتمده مديرك أو يعيده.
+The deadline has passed. Your Manager enters these marks now.	Waqtigii waa dhammaaday. Maamulahaaga ayaa hadda gelinaya buundooyinkan.	انتهى الموعد النهائي. يُدخل مديرك هذه الدرجات الآن.
+Wait until your saved marks have uploaded.	Sug inta buundooyinkaaga la keydiyay la soo dirayo.	انتظر حتى تُرفع درجاتك المحفوظة.
+Enter marks (or Absent) for every student first.	Marka hore geli buundada (ama Maqan) arday kasta.	أدخل الدرجات (أو غائب) لكل طالب أولاً.
+This sheet cannot be submitted now.	Warqaddan hadda lama gudbin karo.	لا يمكن إرسال هذا الكشف الآن.
+To take	La qaado	للأخذ
+Starts {start}	Wuxuu bilaabmayaa {start}	يبدأ {start}
+From {start}	Laga bilaabo {start}	من {start}
+Starts {start} to {end}	Wuxuu bilaabmayaa {start} ilaa {end}	يبدأ {start} حتى {end}
+From {start} to {end}	Laga bilaabo {start} ilaa {end}	من {start} حتى {end}
+1 class	1 fasal	صف واحد
+{n} classes	{n} fasal	{n} صفوف
+1 subject	1 maaddo	مادة واحدة
+{n} subjects	{n} maaddo	{n} مواد
+More	Wax kale	المزيد
+Submitted for approval.	Waa loo gudbiyay ansixin.	أُرسل للاعتماد.
+Examinations are not on	Imtixaanaadku ma shaqeeyaan	الامتحانات غير مفعّلة
+Your school has not switched on examinations yet.	Iskuulkaagu weli ma shidin imtixaanaadka.	لم تفعّل مدرستك الامتحانات بعد.
+Only {name}	{name} oo keliya	{name} فقط
+this class	fasalkan	هذا الصف
+No paper matches	Warqad u dhiganta ma jirto	لا توجد ورقة مطابقة
+Change the search or show every class.	Beddel raadinta ama muuji fasal kasta.	غيّر البحث أو اعرض كل الصفوف.
+{entered}/{students} entered · out of {max}	{entered}/{students} la geliyay · {max} meelood	{entered}/{students} مُدخل · من {max}
+Due {deadline}	Waqtiga: {deadline}	الموعد {deadline}
+Saved	La keydiyay	محفوظ
+check-in	imaanshaha	تسجيل الحضور
+check-out	ka bixitaanka	تسجيل الانصراف
+Opening the class list…	Liiska fasalka ayaa la furayaa…	جارٍ فتح قائمة الصف…
+The attendance could not be opened	Imaanshaha lama furi karin	تعذّر فتح الحضور
+Counts	Tirooyinka	الأعداد
+This attendance cannot be taken yet.	Imaanshahan weli lama qaadi karo.	لا يمكن أخذ هذا الحضور بعد.
+This attendance is closed for teachers. Your Manager corrects it and records excuses.	Imaanshahan waa u xiran yahay macallimiinta. Maamulahaaga ayaa saxa oo diiwaangeliya cudurdaarrada.	هذا الحضور مغلق أمام المعلمين. يصححه مديرك ويسجل الأعذار.
+Mark the rest present ({n})	Inta kale calaamadee jooga ({n})	سجّل الباقين حاضرين ({n})
+No student matches the search.	Arday raadinta u dhigma ma jiro.	لا يوجد طالب يطابق البحث.
+Set by {name}	Waxaa dejiyay {name}	حدده {name}
+1 mark was not accepted. See the student marked below.	1 calaamad lama aqbalin. Eeg ardayga hoos lagu calaamadeeyay.	لم تُقبل علامة واحدة. انظر الطالب المحدد أدناه.
+{n} marks were not accepted. See the students marked below.	{n} calaamadood lama aqbalin. Eeg ardayda hoos lagu calaamadeeyay.	لم تُقبل {n} علامات. انظر الطلاب المحددين أدناه.
+Saved on this phone. 1 mark will upload when you’re back online.	Waxaa lagu keydiyay telefoonkan. 1 calaamad ayaa la soo diri doonaa marka aad internetka ku soo laabato.	حُفظ على هذا الهاتف. ستُرفع علامة واحدة عند عودتك للاتصال.
+Saved on this phone. {n} marks will upload when you’re back online.	Waxaa lagu keydiyay telefoonkan. {n} calaamadood ayaa la soo diri doonaa marka aad internetka ku soo laabato.	حُفظ على هذا الهاتف. ستُرفع {n} علامات عند عودتك للاتصال.
+1 lesson mark waiting to upload.	1 calaamad cashar ayaa sugaysa in la soo diro.	علامة حصة واحدة بانتظار الرفع.
+{n} lesson marks waiting to upload.	{n} calaamadood cashar ayaa sugaya in la soo diro.	{n} علامات حصص بانتظار الرفع.
+1 saved change is waiting to upload. Submit once it has uploaded.	1 isbeddel oo la keydiyay ayaa sugaya in la soo diro. Gudbi marka la soo diro.	تغيير محفوظ واحد بانتظار الرفع. أرسل بعد رفعه.
+{n} saved changes are waiting to upload. Submit once they have uploaded.	{n} isbeddel oo la keydiyay ayaa sugaya in la soo diro. Gudbi marka la soo diro.	{n} تغييرات محفوظة بانتظار الرفع. أرسل بعد رفعها.
+Daily attendance today	Imaanshaha maalinlaha ah ee maanta	الحضور اليومي اليوم
+1 boy	1 wiil	ولد واحد
+{n} boys	{n} wiil	{n} أولاد
+1 girl	1 gabar	بنت واحدة
+{n} girls	{n} gabdhood	{n} بنات
+Loading the students…	Ardayda ayaa la soo rarayaa…	جارٍ تحميل الطلاب…
+The students could not be loaded	Ardayda lama soo rari karin	تعذّر تحميل الطلاب
+Showing the saved list	Waxaa la muujinayaa liiska la keydiyay	عرض القائمة المحفوظة
+Girl	Gabar	بنت
+Boy	Wiil	ولد
+{n} unread	{n} aan la akhrin	{n} غير مقروءة
+{n} waiting	{n} sugaya	{n} بالانتظار
+Find a subject or class	Raadi maaddo ama fasal	ابحث عن مادة أو صف
+1 paper to mark	1 warqad oo la saxayo	ورقة واحدة للتصحيح
+{n} papers to mark	{n} waraaqood oo la saxayo	{n} أوراق للتصحيح
+Save your marks first.	Marka hore keydi buundooyinkaaga.	احفظ درجاتك أولاً.
+Connect to the internet to submit.	Ku xirnow internetka si aad u gudbiso.	اتصل بالإنترنت للإرسال.
+Daily attendance is saved online. Connect to save these marks.	Imaanshaha maalinlaha ah waxaa lagu keydiyaa internetka. Ku xirnow si aad u keydiso calaamadahan.	يُحفظ الحضور اليومي عبر الإنترنت. اتصل لحفظ هذه العلامات.
+Save 1 mark	Keydi 1 calaamad	احفظ علامة واحدة
+Save {n} marks	Keydi {n} calaamadood	احفظ {n} علامات
+No students in this class yet	Fasalkan weli arday kuma jiraan	لا يوجد طلاب في هذا الصف بعد
+Today’s lessons	Casharrada maanta	حصص اليوم
+1 lesson a week	1 cashar toddobaadkii	حصة واحدة في الأسبوع
+{n} lessons a week	{n} cashar toddobaadkii	{n} حصص في الأسبوع
+not in the timetable yet	weli kuma jiro jadwalka	ليست في الجدول بعد
+{n} in your timetable	{n} jadwalkaaga ku jira	{n} في جدولك
+Your school has not let class teachers take daily attendance. Your Manager takes it.	Iskuulkaagu uma oggolaan macallimiinta fasallada inay qaadaan imaanshaha maalinlaha ah. Maamulahaaga ayaa qaada.	لم تسمح مدرستك لمعلمي الصفوف بأخذ الحضور اليومي. يأخذه مديرك.
+This attendance is past its deadline. Your Manager takes or corrects it now.	Imaanshahan waqtigiisii waa dhaafay. Maamulahaaga ayaa hadda qaada ama saxa.	تجاوز هذا الحضور موعده النهائي. يأخذه مديرك أو يصححه الآن.
+You are not the class teacher of this section on that day.	Maalintaas adigu ma ahayn macallinka fasalkan.	لست معلم هذا الصف في ذلك اليوم.
+This class has no such attendance on that day.	Fasalkani maalintaas imaanshahaas ma laha.	لا يوجد لهذا الصف هذا الحضور في ذلك اليوم.
+Class teachers mark present, absent or late. Excuses are recorded by a Manager.	Macallimiinta fasalladu waxay calaamadeeyaan jooga, maqan ama daahay. Cudurdaarrada waxaa diiwaangeliya Maamule.	يسجل معلمو الصفوف حاضر أو غائب أو متأخر. يسجل المدير الأعذار.
+A Manager marked this student. Ask them to change it.	Maamule ayaa ardaygan calaamadeeyay. Weydii inuu beddelo.	سجّل مدير هذا الطالب. اطلب منه تغييره.
+Lesson attendance is taken from My lessons.	Imaanshaha casharka waxaa laga qaadaa Casharradayda.	يؤخذ حضور الحصص من حصصي.
+Class teachers take their class’s daily attendance on the mobile app	Macallimiinta fasalladu waxay ku qaadaan imaanshaha maalinlaha ah ee fasalkooda barnaamijka mobaylka	يأخذ معلمو الصفوف الحضور اليومي لصفهم على تطبيق الجوال
+Until the deadline; Managers can still correct it and record excuses.	Ilaa waqtiga kama dambaysta ah; Maamulayaashu weli way saxi karaan oo diiwaangelin karaan cudurdaarrada.	حتى الموعد النهائي؛ ويظل بإمكان المديرين تصحيحه وتسجيل الأعذار.

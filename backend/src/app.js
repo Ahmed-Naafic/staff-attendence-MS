@@ -33,7 +33,7 @@ if (env.onVercel) app.set('trust proxy', 1);
 const smallJson = express.json({ limit: '10kb' });
 // Student attendance marks for a whole class (up to 300 students) need more room than other requests.
 const marksJson = express.json({ limit: '64kb' });
-const MARKS_PATH = /^\/api\/(teacher\/lessons\/marks|manager\/student-attendance\/sessions\/[^/]+\/marks)$/;
+const MARKS_PATH = /^\/api\/(teacher\/lessons\/marks|teacher\/class-attendance\/sessions\/[^/]+\/marks|manager\/student-attendance\/sessions\/[^/]+\/marks)$/;
 // Logos arrive as base64 data URLs: the platform logo and favicon (at most 300 KB of image, about
 // 400 KB as text) and the receipt and invoice design with its school logo (at most 300,000 characters;
 // only the School Owner saves it).

@@ -1,3 +1,5 @@
+import { notFound } from '../common/httpError.js';
+import { isUuid } from '../common/validate.js';
 import { getPrisma } from '../config/prisma.js';
 import { liveTeachingOf } from '../features/teaching/teaching.service.js';
 import { myTimetable } from '../features/timetable-builder/views.service.js';
@@ -24,6 +26,8 @@ export async function myTeaching(teacher, { date }) {
     const key = `${l.section.id}|${l.subject?.id}`;
     inTimetable.set(key, (inTimetable.get(key) ?? 0) + 1);
   }
+  const sectionIds = [...new Set(assignments.map((a) => a.section.id))];
+  const enrolled = sectionIds.length ? await prisma.enrollment.groupBy({ by: ['sectionId'], where: { sectionId: { in: sectionIds }, status: 'ACTIVE' }, _count: { _all: true } }) : [];
   const currentYear = week.academicYear?.id ?? null;
   return {
     date: week.date,
@@ -33,6 +37,8 @@ export async function myTeaching(teacher, { date }) {
       role: a.role,
       subject: a.subject && { id: a.subject.id, name: a.subject.name, code: a.subject.code },
       section: { id: a.section.id, displayName: a.section.displayName, className: a.section.class.name },
+      // Students enrolled in the section now.
+      students: enrolled.find((e) => e.sectionId === a.section.id)?._count._all ?? 0,
       branch: a.branch,
       academicYear: a.academicYear,
       startDate: a.startDate,
@@ -43,4 +49,23 @@ export async function myTeaching(teacher, { date }) {
       inTimetable: a.subject && a.academicYear.id === currentYear ? inTimetable.get(`${a.section.id}|${a.subject.id}`) ?? 0 : null,
     })),
   };
+}
+
+/**
+ * The students of a section the teacher teaches (a live assignment, as class or subject teacher):
+ * [{ id, number, name, gender }] by name, active enrollments only. 404 for any other section.
+ */
+export async function sectionStudents(teacher, sectionId) {
+  const prisma = getPrisma();
+  const mine = isUuid(sectionId) ? (await liveTeachingOf(teacher.id)).find((a) => a.section.id === sectionId) : null;
+  if (!mine) throw notFound('Section not found.');
+  const rows = await prisma.enrollment.findMany({
+    where: { sectionId, schoolId: teacher.school.id, status: 'ACTIVE' },
+    select: { student: { select: { id: true, studentNumber: true, firstName: true, middleName: true, lastName: true, gender: true } } },
+  });
+  const students = rows
+    .map((r) => r.student)
+    .sort((a, b) => a.firstName.localeCompare(b.firstName) || a.lastName.localeCompare(b.lastName))
+    .map((s) => ({ id: s.id, number: s.studentNumber, name: [s.firstName, s.middleName, s.lastName].filter(Boolean).join(' '), gender: s.gender.toLowerCase() }));
+  return { section: { id: mine.section.id, displayName: mine.section.displayName }, branch: mine.branch, students };
 }

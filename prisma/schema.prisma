@@ -1758,6 +1758,8 @@ model StudentAttendanceSettings {
   teacherReminders            Boolean?
   /// Notifications: tell the branch's Managers when a day's attendance is incomplete.
   managerAlerts               Boolean?
+  /// Class teachers take their own class's daily attendance (before/after the break, or once) on the mobile app.
+  classTeacherDaily           Boolean?
   /// School row only: the settings the school's Managers may change for their branch.
   branchOverridable           String[]             @default([])
   updatedById                 String?

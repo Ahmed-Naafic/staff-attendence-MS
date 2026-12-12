@@ -12,6 +12,7 @@ import { useAttendance } from '../../attendance/AttendanceProvider';
 import { useSession } from '../../auth/SessionProvider';
 import { AppText, Badge, Button, Notice, Screen, ScreenHeader } from '../../components/ui';
 import { readValue, writeValue } from '../../db/database';
+import { saveLabel } from '../../lessons/classAttendanceRules';
 import { allPresent, changedMarks, countText, lessonState, STATUS_LABELS, STATUS_TONES, withPhoneMarks } from '../../lessons/lessonRules';
 import { enqueueMarks, lessonOutstanding } from '../../lessons/lessonQueue';
 import { useTheme } from '../../theme/ThemeProvider';
@@ -75,8 +76,8 @@ export default function LessonScreen({ navigation, route }) {
       const left = await lessonOutstanding(db2, user.id, ref);
       const waiting = left.filter((m) => m.state === 'pending').length;
       const refused = left.filter((m) => m.state === 'rejected').length;
-      if (refused) setMessage({ tone: 'error', text: t('{refused} mark{v2} not accepted. See the students marked below.', { refused, v2: refused === 1 ? ' was' : 's were' }) });
-      else if (waiting) setMessage({ tone: 'warning', text: t('Saved on this phone. {waiting} mark{v2} will upload when you’re back online.', { waiting, v2: waiting === 1 ? '' : 's' }) });
+      if (refused) setMessage({ tone: 'error', text: refused === 1 ? t('1 mark was not accepted. See the student marked below.') : t('{n} marks were not accepted. See the students marked below.', { n: refused }) });
+      else if (waiting) setMessage({ tone: 'warning', text: waiting === 1 ? t('Saved on this phone. 1 mark will upload when you’re back online.') : t('Saved on this phone. {n} marks will upload when you’re back online.', { n: waiting }) });
       else setMessage({ tone: 'success', text: t('Attendance saved.') });
     } catch {
       setMessage({ tone: 'error', text: t('The marks could not be saved on this phone. Try again.') });
@@ -152,7 +153,7 @@ export default function LessonScreen({ navigation, route }) {
         }}
         ListFooterComponent={
           editable ? (
-            <Button testID="save-lesson" title={changes.length ? t('Save {length} mark{v2}', { length: changes.length, v2: changes.length === 1 ? '' : 's' }) : t('Save attendance')} icon="checkmark" onPress={save} loading={saving} disabled={!changes.length} style={{ marginTop: space(5) }} />
+            <Button testID="save-lesson" title={saveLabel(changes.length)} icon="checkmark" onPress={save} loading={saving} disabled={!changes.length} style={{ marginTop: space(5) }} />
           ) : null
         }
       />

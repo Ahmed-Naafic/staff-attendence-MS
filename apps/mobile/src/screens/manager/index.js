@@ -23,7 +23,7 @@ export const managerTabs = [
   { name: 'ManagerHome', label: t('Home'), component: ManagerHomeScreen, icon: 'home' },
   { name: 'ManagerStudentsTab', label: t('Students'), component: ManagerStudentsScreen, icon: 'school' },
   { name: 'ManagerAttendanceTab', label: t('Attendance'), component: ManagerAttendanceScreen, icon: 'checkbox' },
-  { name: 'More', component: MoreScreen, icon: 'grid' },
+  { name: 'More', label: t('More'), component: MoreScreen, icon: 'grid' },
 ];
 
 export const managerStack = [

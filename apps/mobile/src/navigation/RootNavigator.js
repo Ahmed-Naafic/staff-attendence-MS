@@ -3,9 +3,9 @@
  * change while a temporary password is in use, and the open workspace for a ready session. Signed-in
  * screens are never mounted without a session.
  *
- * Workspaces (docs/mobile/workspaces.md) each have four bottom tabs under the shared app header
+ * Workspaces (docs/mobile/workspaces.md) each have four or five bottom tabs under the shared app header
  * (src/components/AppHeader.js):
- *   Teacher     Home · Classes · Attendance · More
+ *   Teacher     Home · Classes · Attendance · Marks · More
  *   Accountant  Home · Students · Payments · More
  *   Manager     Home · Students · Attendance · More
  * Detail screens open on one shared stack; each checks its own data with the server.
@@ -32,11 +32,13 @@ import ExamMarksScreen from '../screens/exams/ExamMarksScreen';
 import ExamRoomScreen from '../screens/exams/ExamRoomScreen';
 import HistoryScreen from '../screens/history/HistoryScreen';
 import HomeScreen from '../screens/home/HomeScreen';
+import ClassAttendanceScreen from '../screens/lessons/ClassAttendanceScreen';
 import LessonScreen from '../screens/lessons/LessonScreen';
 import LessonsScreen from '../screens/lessons/LessonsScreen';
 import MySubjectsScreen from '../screens/lessons/MySubjectsScreen';
 import MyTeachingScreen from '../screens/lessons/MyTeachingScreen';
 import MyTimetableScreen from '../screens/lessons/MyTimetableScreen';
+import SectionStudentsScreen from '../screens/lessons/SectionStudentsScreen';
 import { managerStack, managerTabs } from '../screens/manager';
 import MoreScreen from '../screens/more/MoreScreen';
 import NotificationDetailScreen from '../screens/notifications/NotificationDetailScreen';
@@ -57,10 +59,11 @@ const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
 
 export const teacherTabs = [
-  { name: 'Home', component: HomeScreen, icon: 'home' },
-  { name: 'Classes', component: MyTeachingScreen, icon: 'people' },
-  { name: 'Attendance', component: LessonsScreen, icon: 'checkbox' },
-  { name: 'More', component: MoreScreen, icon: 'grid' },
+  { name: 'Home', label: tr('Home'), component: HomeScreen, icon: 'home' },
+  { name: 'Classes', label: tr('Classes'), component: MyTeachingScreen, icon: 'people' },
+  { name: 'Attendance', label: tr('Attendance'), component: LessonsScreen, icon: 'checkbox' },
+  { name: 'Marks', label: tr('Marks'), component: ExamMarksScreen, icon: 'create' },
+  { name: 'More', label: tr('More'), component: MoreScreen, icon: 'grid' },
 ];
 
 const TABS = { teacher: teacherTabs, accountant: accountantTabs, manager: managerTabs };
@@ -122,6 +125,8 @@ const sharedStack = [
   ['CheckIn', AttendanceScreen],
   ['AttendanceResult', AttendanceResultScreen],
   ['Lesson', LessonScreen],
+  ['ClassAttendance', ClassAttendanceScreen],
+  ['SectionStudents', SectionStudentsScreen],
   ['Timetable', MyTimetableScreen],
   ['Teaching', MyTeachingScreen],
   ['MySubjects', MySubjectsScreen],
