@@ -118,9 +118,9 @@ describe('who may read and change General settings', () => {
     assert.deepEqual(pick(await row()), START);
   });
 
-  test('the public branding endpoint exposes no General setting', async () => {
+  test('the public branding endpoint exposes no General setting but the Android app link', async () => {
     const res = await call('/api/branding');
-    assert.deepEqual(Object.keys(res.body), ['platformName', 'logoUrl', 'faviconUrl', 'school']);
+    assert.deepEqual(Object.keys(res.body), ['platformName', 'logoUrl', 'faviconUrl', 'androidAppUrl', 'school']);
     assert.ok(!res.text.includes(tag));
   });
 });
@@ -267,8 +267,8 @@ describe('validation (server side)', () => {
     const res = await save({ description: '   ', supportEmail: '', supportPhone: null, websiteUrl: '\n' });
     assert.equal(res.status, 200);
     const r = await row();
-    assert.deepEqual([r.description, r.supportEmail, r.supportPhone, r.websiteUrl], [null, null, null, null]);
-    assert.deepEqual(res.body.general.information, { platformName: r.platformName ?? '', description: '', supportEmail: '', supportPhone: '', websiteUrl: '' });
+    assert.deepEqual([r.description, r.supportEmail, r.supportPhone, r.websiteUrl, r.androidAppUrl], [null, null, null, null, null]);
+    assert.deepEqual(res.body.general.information, { platformName: r.platformName ?? '', description: '', supportEmail: '', supportPhone: '', websiteUrl: '', androidAppUrl: '' });
   });
 });
 
@@ -416,5 +416,21 @@ describe('platform time zone', () => {
       await prisma.platformSettings.update({ where: { id: 'platform' }, data: { timezone } });
       assert.equal((await display()).timeZone, 'UTC', String(timezone));
     }
+  });
+});
+
+describe('the Android app link', () => {
+  beforeEach(() => reset());
+
+  test('an https:// link is saved and shown publicly; anything else is refused', async () => {
+    const link = `https://expo.dev/artifacts/eas/${tag}.apk`;
+    assert.equal((await save({ androidAppUrl: 'http://example.com/app.apk' })).status, 400);
+    assert.equal((await save({ androidAppUrl: 'not a link' })).status, 400);
+    const res = await save({ androidAppUrl: link });
+    assert.equal(res.status, 200);
+    assert.equal(res.body.general.information.androidAppUrl, link);
+    assert.equal((await call('/api/branding')).body.androidAppUrl, link);
+    await save({ androidAppUrl: null });
+    assert.equal((await call('/api/branding')).body.androidAppUrl, null);
   });
 });

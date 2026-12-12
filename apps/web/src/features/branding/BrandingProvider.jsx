@@ -13,10 +13,11 @@ const fromResponse = (data) => ({
   name: validPlatformName(data?.platformName),
   logoPath: validImagePath(data?.logoUrl),
   faviconPath: validImagePath(data?.faviconUrl),
+  androidAppUrl: typeof data?.androidAppUrl === 'string' && /^https:\/\//i.test(data.androidAppUrl) ? data.androidAppUrl : null,
   host: data?.school ?? null,
   loaded: true,
 });
-const EMPTY = { name: null, logoPath: null, faviconPath: null, host: null, loaded: true };
+const EMPTY = { name: null, logoPath: null, faviconPath: null, androidAppUrl: null, host: null, loaded: true };
 
 /**
  * Platform and school branding (docs/branding/branding.md → Web).
@@ -129,6 +130,8 @@ export function BrandingProvider({ children }) {
       platformName,
       logoUrl: platformLogoUrl,
       faviconUrl: platformFaviconUrl,
+      /** The Android staff app's download link (Platform Settings → General), or null. */
+      androidAppUrl: state.androidAppUrl ?? null,
       loaded: state.loaded,
       setPlatformName,
       setBrandingImages,

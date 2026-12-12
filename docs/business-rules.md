@@ -413,6 +413,7 @@ Approved for Branding only; these rules do not extend to other settings.
   - Support email: optional; trimmed; at most 254 characters; a valid address with no spaces or control characters; saved in lower case. No verification email.
   - Support phone: optional; international E.164 format (`+` and at most 15 digits, e.g. `+252612345678`); no spaces, letters or extensions.
   - Website URL: optional; at most 2,048 characters; an absolute `https://` address with a valid host name; no user name, password or control characters.
+  - Android app link: optional; the same rules as the Website URL. The download link of the latest Android staff app (Naafic APP, an APK); public in `GET /api/branding` (`androidAppUrl`) and offered to every school's users under Install app → Phone app. Empty: the phone app is not offered.
   - Time zone: an IANA identifier supported by the server (e.g. `Africa/Mogadishu`, `UTC`); the identifier is stored, never a fixed offset.
   - Language: `en` only. Date format: `YYYY-MM-DD`, `DD/MM/YYYY` or `MM/DD/YYYY`. Time format: 12-hour or 24-hour. First day of week: Monday or Sunday.
   - Empty optional text means **Not set**. Choices cannot be unset once saved. Invalid values are refused (400), never replaced by a default; unknown fields are refused. A request with any invalid field saves nothing.

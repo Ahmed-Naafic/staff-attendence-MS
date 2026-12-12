@@ -1477,8 +1477,6 @@ export default {
   "Waiting for your Manager or School Owner": "بانتظار مديرك أو مالك المدرسة",
   "Waiting to upload": "بانتظار الرفع",
   "Waiting to upload… {formatDuration} left": "بانتظار الرفع… متبقٍ {formatDuration}",
-  "Website URL cannot contain a user name or password.": "لا يمكن أن يحتوي رابط الموقع على اسم مستخدم أو كلمة مرور.",
-  "Website URL must be at most {URL_MAX} characters.": "يجب ألا يتجاوز رابط الموقع {URL_MAX} حرفًا.",
   "Wednesday": "الأربعاء",
   "We’ll verify your location to record your attendance.": "سنتحقق من موقعك لتسجيل حضورك.",
   "When an event saved without internet is close to the 24-hour upload limit.": "عندما يقترب حدث محفوظ دون إنترنت من مهلة الرفع البالغة 24 ساعة.",

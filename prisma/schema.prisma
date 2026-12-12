@@ -576,6 +576,9 @@ model PlatformSettings {
   supportEmail             String?
   supportPhone             String?
   websiteUrl               String?
+  /// Download link of the Android staff app (an https:// address, e.g. the latest APK build). Shown in
+  /// the web app's "Install app" choices. Null: the phone app is not offered.
+  androidAppUrl            String?
   timezone                 String?
   language                 String?
   dateFormat               String?

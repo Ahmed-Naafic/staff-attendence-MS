@@ -5,7 +5,7 @@ import { badRequest } from '../../common/httpError.js';
  * below; any other field is refused. The web app applies the same rules for immediate feedback
  * (apps/web/src/features/platform-settings/utils/generalRules.js); these are the ones that count.
  *
- * Optional text (description, supportEmail, supportPhone, websiteUrl): text or null; trimmed, and
+ * Optional text (description, supportEmail, supportPhone, websiteUrl, androidAppUrl): text or null; trimmed, and
  * empty means "Not set" (stored as null). Choices (timezone, language, dateFormat, timeFormat,
  * firstDayOfWeek) must be one of the approved values; they cannot be unset. Invalid values are
  * refused, never replaced by a default.
@@ -61,8 +61,15 @@ export const phoneProblem = (phone) =>
   /^\+[1-9][0-9]{1,14}$/.test(phone) ? null : 'Support phone must be in international format: + and up to 15 digits, with no spaces, such as +252612345678.';
 
 export function websiteProblem(url) {
-  const message = 'Website URL must be a full https:// address, such as https://www.example.com.';
-  if (length(url) > URL_MAX) return `Website URL must be at most ${URL_MAX} characters.`;
+  return httpsLinkProblem(url, 'Website URL');
+}
+
+/** The Android app's download link: a full https:// address like the website. */
+export const androidAppUrlProblem = (url) => httpsLinkProblem(url, 'Android app link');
+
+function httpsLinkProblem(url, label) {
+  const message = `${label} must be a full https:// address, such as https://www.example.com.`;
+  if (length(url) > URL_MAX) return `${label} must be at most ${URL_MAX} characters.`;
   if (/\s/u.test(url) || CONTROL.test(url)) return message;
   let parsed;
   try {
@@ -71,7 +78,7 @@ export function websiteProblem(url) {
     return message;
   }
   if (parsed.protocol !== 'https:' || !/^https:\/\//i.test(url)) return message;
-  if (parsed.username || parsed.password) return 'Website URL cannot contain a user name or password.';
+  if (parsed.username || parsed.password) return `${label} cannot contain a user name or password.`;
   if (!validHostname(parsed.hostname)) return message;
   return null;
 }
@@ -81,6 +88,7 @@ const TEXT_FIELDS = {
   supportEmail: { label: 'Support email', normalize: (v) => v.toLowerCase(), problem: emailProblem },
   supportPhone: { label: 'Support phone', normalize: (v) => v, problem: phoneProblem },
   websiteUrl: { label: 'Website URL', normalize: (v) => v, problem: websiteProblem },
+  androidAppUrl: { label: 'Android app link', normalize: (v) => v, problem: androidAppUrlProblem },
 };
 
 const CHOICE_FIELDS = {

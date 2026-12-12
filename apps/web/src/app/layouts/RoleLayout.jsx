@@ -11,7 +11,7 @@ import { NotificationBell } from '../../features/notifications';
 import { getNavigationForRole, getRoleProfile } from '../config/navigation.js';
 import { DisplaySettingsProvider } from '../providers/DisplaySettingsProvider.jsx';
 import NotFoundPage from '../router/NotFoundPage.jsx';
-import { useInstallMenuItem } from '../../pwa/PwaComponents.jsx';
+import { MOBILE_APP_NAME, useInstallMenuItem } from '../../pwa/PwaComponents.jsx';
 import { sidebarName } from '../../features/branding/sidebarName.js';
 
 import { t } from '../../i18n/index.js';
@@ -23,11 +23,11 @@ import { t } from '../../i18n/index.js';
 export default function RoleLayout() {
   const { user, signOut } = useSession();
   // The school's display name and logo (its published branding), else the platform name; the Super Admin keeps EduTrack's.
-  const { displayName: platformName, shortName, loaded, logo } = useBranding();
+  const { displayName: platformName, shortName, loaded, logo, androidAppUrl } = useBranding();
   const navigate = useNavigate();
   const profile = getRoleProfile(user.role);
-  // "Install app" (every signed-in role, teachers included): adds an icon only, never any access.
-  const install = useInstallMenuItem(platformName);
+  // "Install app" (every signed-in role of every school): the web app or the phone app; adds an icon only, never any access.
+  const install = useInstallMenuItem(platformName, androidAppUrl);
   const handleSignOut = async () => {
     try {
       await signOut();
@@ -46,7 +46,7 @@ export default function RoleLayout() {
     return (
       <main className="grid min-h-dvh place-items-center bg-page p-6">
         <EmptyState
-          title={user.role === 'STAFF' ? t('Staff use the EduTrack mobile app') : t('No web workspace for this role yet')}
+          title={user.role === 'STAFF' ? t('Staff use the {name} phone app', { name: MOBILE_APP_NAME }) : t('No web workspace for this role yet')}
           description={
             user.role === 'STAFF'
               ? t('Check in and see your attendance in the mobile app. If you take fees for your branch, ask your School Owner to give you Fee Management access, then sign in here again.')

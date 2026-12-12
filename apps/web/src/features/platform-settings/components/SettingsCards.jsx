@@ -80,6 +80,14 @@ export function PlatformInfoCard({ values, errors, conflicts, onChange, disabled
           placeholder={t('https://www.example.com')}
           hint={conflictHint(conflicts.websiteUrl) || t('Optional. A full https:// address.')}
         />
+        <Input
+          label={t('Android app link')}
+          type="url"
+          autoComplete="off"
+          {...field('androidAppUrl')}
+          placeholder="https://expo.dev/artifacts/eas/….apk"
+          hint={conflictHint(conflicts.androidAppUrl) || t('Optional. The download link of the latest Android app (APK). Every school’s users see it under Install app.')}
+        />
       </CardContent>
     </Card>
   );

@@ -11,8 +11,11 @@ Every signed-in user: Super Admin, School Owner, Manager, Accountant and staff. 
 install it too, but their workspace stays in the Staff app (the web app shows them the same "Staff use the
 EduTrack mobile app" page, now with an Install button).
 
-The **Install app** action is in the user menu (and on the staff page). It uses the browser's own install
-dialog where the browser offers one (Chrome, Edge, Android browsers), and otherwise shows short steps:
+The **Install app** action is in the user menu of every signed-in account of every school (and on the staff
+page). It opens two choices: the **Web app** (below) and the **Phone app** — "Naafic APP" for Android,
+downloaded from the link the Super Admin sets in Platform Settings → General → Android app link (not
+offered while the link is empty). The web app uses the browser's own install dialog where the browser
+offers one (Chrome, Edge, Android browsers), and otherwise shows short steps:
 
 | Browser | How |
 |---|---|

@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { BellRing, Download, RefreshCw, X } from 'lucide-react';
-import { Alert, Button, Card, CardContent, CardHeader, Modal, Switch } from '../components/ui';
+import { BellRing, Download, Globe, RefreshCw, Smartphone, X } from 'lucide-react';
+import { Alert, Button, buttonClassName, Card, CardContent, CardHeader, Modal, Switch } from '../components/ui';
 import { applyUpdate, getPwaState, installMode, isStandalone, promptInstall, subscribePwa } from './pwaState.js';
 import { disablePush, enablePush, pushStatus } from './webPushClient.js';
 
@@ -21,47 +21,87 @@ const STEPS = {
   manual: () => [t('Open your browser’s menu (⋮ or …).'), t('Choose Install app or Add to Home screen.')],
 };
 
-/**
- * "Install EduTrack": the browser's own dialog where it offers one, else short instructions for this
- * browser, or a note that it cannot install. Installing only adds an icon: it gives no new access.
- */
-export function InstallAppDialog({ open, onClose, appName }) {
-  const mode = useInstallMode();
-  const steps = STEPS[mode]?.() ?? [];
+/** The phone app's name on the home screen (apps/mobile/app.json). */
+export const MOBILE_APP_NAME = 'Naafic APP';
+
+/** One choice in the Install app dialog. */
+function InstallChoice({ icon: Icon, title, description, children }) {
   return (
-    <Modal open={open} onClose={onClose} title={t('Install {name}', { name: appName })} description={t('Open it from your home screen or desktop like an app. You still sign in, and you see only what your account allows.')}>
+    <section className="flex flex-col gap-3 rounded-lg border border-border p-4">
+      <div className="flex items-start gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-interactive-soft text-interactive">
+          <Icon className="size-5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <h3 className="font-semibold text-fg">{title}</h3>
+          <p className="text-small text-fg-secondary">{description}</p>
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * "Install app": two choices — the web app (the browser's own install, or short instructions for
+ * this browser) and the phone app (the Android download link from Platform Settings → General, when
+ * set). Installing only adds an icon: it gives no new access; every account still signs in.
+ */
+export function InstallAppDialog({ open, onClose, appName, androidAppUrl }) {
+  const mode = useInstallMode();
+  const [showSteps, setShowSteps] = useState(false);
+  const steps = STEPS[mode]?.() ?? [];
+  const installWeb = async () => {
+    if (mode === 'prompt' && (await promptInstall()) !== 'unavailable') return onClose();
+    setShowSteps(true);
+  };
+  return (
+    <Modal open={open} onClose={onClose} title={t('Install app')} description={t('Choose how to open {name} on this device. You still sign in, and you see only what your account allows.', { name: appName })}>
       <div className="flex flex-col gap-3 text-small">
-        {mode === 'installed' && <Alert variant="success">{t('This app is already installed on this device.')}</Alert>}
-        {mode === 'unsupported' && <Alert variant="info">{t('This browser cannot install apps. Use Chrome or Edge on a computer, or your phone’s browser.')}</Alert>}
-        {steps.length > 0 && (
-          <ol className="flex list-decimal flex-col gap-1.5 ps-5 text-fg">
-            {steps.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-        )}
+        <InstallChoice icon={Globe} title={t('Web app')} description={t('For computers and phones: opens {name} from your home screen or desktop like an app.', { name: appName })}>
+          {mode === 'installed' ? (
+            <Alert variant="success">{t('This app is already installed on this device.')}</Alert>
+          ) : mode === 'unsupported' ? (
+            <Alert variant="info">{t('This browser cannot install apps. Use Chrome or Edge on a computer, or your phone’s browser.')}</Alert>
+          ) : (
+            <>
+              <Button variant="outline" leftIcon={Download} onClick={installWeb} className="self-start">
+                {t('Install web app')}
+              </Button>
+              {(showSteps || mode !== 'prompt') && steps.length > 0 && (
+                <ol className="flex list-decimal flex-col gap-1.5 ps-5 text-fg">
+                  {steps.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ol>
+              )}
+            </>
+          )}
+        </InstallChoice>
+        <InstallChoice icon={Smartphone} title={t('Phone app · {name}', { name: MOBILE_APP_NAME })} description={t('For Android phones: staff check-in, class attendance and marks, also offline.')}>
+          {androidAppUrl ? (
+            <>
+              <a href={androidAppUrl} target="_blank" rel="noopener noreferrer" className={buttonClassName({ variant: 'primary', className: 'self-start' })}>
+                <Smartphone className="size-[1.125rem]" aria-hidden="true" />
+                {t('Download for Android')}
+              </a>
+              <p className="text-caption text-fg-muted">{t('Open the downloaded file on your Android phone to install it. If the phone asks, allow installing from this source.')}</p>
+            </>
+          ) : (
+            <Alert variant="info">{t('The phone app is not available for download yet.')}</Alert>
+          )}
+        </InstallChoice>
         <p className="text-caption text-fg-muted">{t('An internet connection is needed to use the school’s information. Nothing private is kept on the device.')}</p>
       </div>
     </Modal>
   );
 }
 
-/** The user-menu item: { label, icon, onSelect } or null when there is nothing to do (already installed). */
-export function useInstallMenuItem(appName) {
-  const mode = useInstallMode();
+/** The user-menu item "Install app" ({ label, icon, onSelect }) and its dialog with the two choices. */
+export function useInstallMenuItem(appName, androidAppUrl = null) {
   const [dialog, setDialog] = useState(false);
-  const item =
-    mode === 'installed'
-      ? null
-      : {
-          label: t('Install app'),
-          icon: Download,
-          onSelect: async () => {
-            if (mode === 'prompt' && (await promptInstall()) !== 'unavailable') return;
-            setDialog(true);
-          },
-        };
-  return { item, dialog: <InstallAppDialog open={dialog} onClose={() => setDialog(false)} appName={appName} /> };
+  const item = { label: t('Install app'), icon: Download, onSelect: () => setDialog(true) };
+  return { item, dialog: <InstallAppDialog open={dialog} onClose={() => setDialog(false)} appName={appName} androidAppUrl={androidAppUrl} /> };
 }
 
 /**
