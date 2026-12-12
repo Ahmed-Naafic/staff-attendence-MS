@@ -4,6 +4,7 @@ import { getPrisma } from '../../config/prisma.js';
 import { calendarToday } from '../academic-calendar/calendar.service.js';
 import { addDays, asDbDay, daysBetween, toDay } from '../academic-calendar/schoolDays.js';
 import { parseDay } from '../academic-years/academicYearInput.js';
+import { platformTimeZone } from '../platform-settings/settings.service.js';
 import { sectionDisplayName } from '../classes/classInput.js';
 import { completionTotals, loadAttendanceDays } from './attendanceDays.js';
 import { effectiveStatus, HALF_FROM_DB, HALF_LABELS, STATUS_FROM_DB } from './attendanceRules.js';
@@ -85,6 +86,10 @@ export const attendanceRate = (c) => {
   return counted ? Math.round(((c.present + c.late) / counted) * 1000) / 10 : null;
 };
 const studentName = (s) => [s.firstName, s.middleName, s.lastName].filter(Boolean).join(' ');
+/** A session starting from 17:00 (school time) is a night session (evening and night classes). */
+export const NIGHT_FROM_HOUR = 17;
+/** "HH:MM" of an instant in a time zone. */
+const localTime = (instant, timeZone) => new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(instant);
 
 async function branchesOf(prisma, scope, branchId) {
   if (scope.branch) return [{ id: scope.branch.id, name: scope.branch.name, code: scope.branch.code }];
@@ -209,11 +214,11 @@ export async function studentAttendanceReport(scope, filters) {
 export async function studentAttendanceHistory(scope, studentId, { from, to }) {
   const prisma = getPrisma();
   const student = isUuid(studentId)
-    ? await prisma.student.findFirst({ where: { id: studentId, schoolId: scope.school.id, ...(scope.branch && { branchId: scope.branch.id }) }, select: { id: true, studentNumber: true, firstName: true, middleName: true, lastName: true, guardianName: true, guardianPhone: true } })
+    ? await prisma.student.findFirst({ where: { id: studentId, schoolId: scope.school.id, ...(scope.branch && { branchId: scope.branch.id }) }, select: { id: true, studentNumber: true, firstName: true, middleName: true, lastName: true, gender: true, guardianName: true, guardianPhone: true } })
     : null;
   if (!student) throw notFound('Student not found.');
   const now = new Date();
-  const [entries, excuses] = await Promise.all([
+  const [entries, excuses, timeZone] = await Promise.all([
     prisma.studentAttendanceEntry.findMany({
       where: { studentId: student.id, schoolId: scope.school.id, session: { date: { gte: asDbDay(from), lte: asDbDay(to) } } },
       select: {
@@ -221,10 +226,11 @@ export async function studentAttendanceHistory(scope, studentId, { from, to }) {
         reason: true,
         markedByName: true,
         markedAt: true,
-        session: { select: { id: true, kind: true, date: true, half: true, periodNumber: true, deadlineAt: true, subject: { select: { name: true } }, section: { select: { name: true, class: { select: { name: true } } } } } },
+        session: { select: { id: true, kind: true, date: true, half: true, periodNumber: true, deadlineAt: true, startsAt: true, subject: { select: { name: true } }, section: { select: { name: true, class: { select: { name: true } } } } } },
       },
     }),
     activeExcuses(prisma, scope.school.id, [student.id], from, to),
+    platformTimeZone(),
   ]);
   const items = entries
     .map((e) => {
@@ -238,6 +244,9 @@ export async function studentAttendanceHistory(scope, studentId, { from, to }) {
         label: e.session.kind === 'LESSON' ? `Period ${e.session.periodNumber} · ${e.session.subject?.name ?? 'Lesson'}` : HALF_LABELS[HALF_FROM_DB[e.session.half]],
         order: e.session.kind === 'LESSON' ? 10 + e.session.periodNumber : { WHOLE_DAY: 0, BEFORE_BREAK: 1, AFTER_BREAK: 9 }[e.session.half],
         section: sectionDisplayName(e.session.section.class.name, e.session.section.name),
+        // School time the session started, and whether it is a night session (for messages to the family).
+        start: e.session.startsAt ? localTime(e.session.startsAt, timeZone) : null,
+        night: e.session.startsAt ? Number(localTime(e.session.startsAt, timeZone).slice(0, 2)) >= NIGHT_FROM_HOUR : false,
         status,
         effective: effectiveStatus(status, { excused: Boolean(excuse), overdue: now > e.session.deadlineAt }),
         reason: e.reason,
@@ -251,7 +260,7 @@ export async function studentAttendanceHistory(scope, studentId, { from, to }) {
   for (const i of items) tally(counts[i.kind === 'lesson' ? 'lessons' : 'manager'], i.effective);
   return {
     // The guardian, so staff can call or message the family about the student's attendance.
-    student: { id: student.id, number: student.studentNumber, name: studentName(student), guardianName: student.guardianName, guardianPhone: student.guardianPhone },
+    student: { id: student.id, number: student.studentNumber, name: studentName(student), gender: student.gender.toLowerCase(), guardianName: student.guardianName, guardianPhone: student.guardianPhone },
     from,
     to,
     summary: { manager: { ...counts.manager, rate: attendanceRate(counts.manager) }, lessons: { ...counts.lessons, rate: attendanceRate(counts.lessons) } },
