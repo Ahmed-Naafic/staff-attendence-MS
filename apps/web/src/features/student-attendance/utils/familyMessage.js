@@ -6,6 +6,7 @@
  * "excused", not absent, so it is never in the message. A day with two absent sessions is one day.
  * Night sessions (`night`, from 17:00) count as habeen, the others as maalin. Late arrivals count
  * each late session (jeer). Daily attendance is used; lessons only when there is no daily attendance.
+ * The message is signed with the student's school (`student.schoolName`), so the family knows who writes.
  * → the text, or null when there is nothing to tell (no absence or late arrival to report).
  */
 
@@ -38,7 +39,9 @@ export function familyMessage({ student, items, show = '' }) {
   if (wantLate) facts.push(`${wantAbsent ? (male ? 'wuxuuna' : 'waxayna') : male ? 'wuxuu' : 'waxay'} ${male ? 'soo daahay' : 'soo daahday'} ${late.length} jeer`);
   const greeting = student.guardianName ? `ASC ${student.guardianName}, waxaan rajeyneynaa inaad fiican tahay.` : 'ASC, waxaan rajeyneynaa inaad fiican tahay.';
   const excuse = wantAbsent ? ', wax cudurdaar ahna ma haysto' : '';
-  return `${greeting} ${child} ${facts.join(', ')}${excuse}. Fadlan la soco haddii aadan ka war hayn.`;
+  const school = String(student.schoolName ?? '').trim();
+  const sign = school ? ` Mahadsanid, ${school}.` : '';
+  return `${greeting} ${child} ${facts.join(', ')}${excuse}. Fadlan la soco haddii aadan ka war hayn.${sign}`;
 }
 
 /** The wa.me link for a phone (digits; a leading + is dropped) with the message, if any. */

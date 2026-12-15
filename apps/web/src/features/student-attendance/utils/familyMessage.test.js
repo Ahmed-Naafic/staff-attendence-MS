@@ -46,6 +46,12 @@ describe('message to the guardian', () => {
     assert.match(familyMessage({ student: boy, items: [mark('2026-12-01', 'absent', { kind: 'lesson' })], show: 'absent' }), /maqnaa 1 maalin/);
   });
 
+  test('signed with the school name when the history has it', () => {
+    const msg = familyMessage({ student: { ...boy, schoolName: 'City School' }, items, show: 'late' });
+    assert.ok(msg.endsWith('Fadlan la soco haddii aadan ka war hayn. Mahadsanid, City School.'), msg);
+    assert.ok(!familyMessage({ student: { ...boy, schoolName: '  ' }, items, show: 'late' }).includes('Mahadsanid'));
+  });
+
   test('the WhatsApp link: digits only, the message encoded', () => {
     assert.equal(whatsappLink('+252 61 234-5678', 'ASC Maryan'), 'https://wa.me/252612345678?text=ASC%20Maryan');
     assert.equal(whatsappLink('+252 61 2345678', null), 'https://wa.me/252612345678');
