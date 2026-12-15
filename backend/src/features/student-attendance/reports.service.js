@@ -214,7 +214,7 @@ export async function studentAttendanceReport(scope, filters) {
 export async function studentAttendanceHistory(scope, studentId, { from, to }) {
   const prisma = getPrisma();
   const student = isUuid(studentId)
-    ? await prisma.student.findFirst({ where: { id: studentId, schoolId: scope.school.id, ...(scope.branch && { branchId: scope.branch.id }) }, select: { id: true, studentNumber: true, firstName: true, middleName: true, lastName: true, gender: true, guardianName: true, guardianPhone: true } })
+    ? await prisma.student.findFirst({ where: { id: studentId, schoolId: scope.school.id, ...(scope.branch && { branchId: scope.branch.id }) }, select: { id: true, studentNumber: true, firstName: true, middleName: true, lastName: true, gender: true, guardianName: true, guardianPhone: true, school: { select: { name: true } } } })
     : null;
   if (!student) throw notFound('Student not found.');
   const now = new Date();
@@ -259,8 +259,9 @@ export async function studentAttendanceHistory(scope, studentId, { from, to }) {
   const counts = { manager: emptyCounts(), lessons: emptyCounts() };
   for (const i of items) tally(counts[i.kind === 'lesson' ? 'lessons' : 'manager'], i.effective);
   return {
-    // The guardian, so staff can call or message the family about the student's attendance.
-    student: { id: student.id, number: student.studentNumber, name: studentName(student), gender: student.gender.toLowerCase(), guardianName: student.guardianName, guardianPhone: student.guardianPhone },
+    // The guardian, so staff can call or message the family about the student's attendance (the
+    // message names the student's school).
+    student: { id: student.id, number: student.studentNumber, name: studentName(student), gender: student.gender.toLowerCase(), guardianName: student.guardianName, guardianPhone: student.guardianPhone, schoolName: student.school.name },
     from,
     to,
     summary: { manager: { ...counts.manager, rate: attendanceRate(counts.manager) }, lessons: { ...counts.lessons, rate: attendanceRate(counts.lessons) } },
