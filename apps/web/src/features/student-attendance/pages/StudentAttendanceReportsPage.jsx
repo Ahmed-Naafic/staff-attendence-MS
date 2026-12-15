@@ -37,7 +37,7 @@ import { LoadFailure } from '../components/FeatureState.jsx';
 import { downloadReport, loadReport, loadStudentHistory } from '../data/studentAttendanceApi.js';
 import { EFFECTIVE_LABELS, EFFECTIVE_VARIANTS } from '../utils/attendanceRules.js';
 import { familyMessage, whatsappLink } from '../utils/familyMessage.js';
-import { presetRange, RANGE_PRESETS } from '../utils/reportRange.js';
+import { pickedMonth, presetRange, RANGE_PRESETS } from '../utils/reportRange.js';
 
 import { t as tr } from '../../../i18n/index.js';
 const SOURCES = [
@@ -99,10 +99,11 @@ export default function StudentAttendanceReportsPage() {
       },
       { replace: true },
     );
-  const range = params.get('range') || 'this_month';
+  // An unknown range (an old link, e.g. the removed "Last 30 days") shows this month.
+  const range = RANGE_PRESETS.some((p) => p.value === params.get('range')) ? params.get('range') : 'this_month';
   const tab = params.get('tab') || 'students';
   const [today, setToday] = useState(localToday);
-  const dates = range === 'custom' ? { from: params.get('from') || undefined, to: params.get('to') || undefined } : presetRange(range, today);
+  const dates = range === 'custom' ? { from: params.get('from') || undefined, to: params.get('to') || undefined } : presetRange(range, today, params.get('month'));
   const filters = {
     from: dates.from,
     to: dates.to,
@@ -177,9 +178,15 @@ export default function StudentAttendanceReportsPage() {
             label={tr('Dates')}
             options={RANGE_PRESETS}
             value={range}
-            onChange={(e) => set(e.target.value === 'custom' ? { range: 'custom', from: data?.filters.from ?? dates.from, to: data?.filters.to ?? dates.to } : { range: e.target.value === 'this_month' ? '' : e.target.value, from: '', to: '' })}
+            onChange={(e) => {
+              const value = e.target.value;
+              if (value === 'custom') set({ range: 'custom', from: data?.filters.from ?? dates.from, to: data?.filters.to ?? dates.to, month: '' });
+              else if (value === 'month') set({ range: 'month', month: pickedMonth(params.get('month'), today), from: '', to: '' });
+              else set({ range: value === 'this_month' ? '' : value, from: '', to: '', month: '' });
+            }}
             hint={data ? `${formatDay(data.filters.from)} – ${formatDay(data.filters.to)}` : undefined}
           />
+          {range === 'month' && <Input label={tr('Month')} type="month" max={today.slice(0, 7)} value={pickedMonth(params.get('month'), today)} onChange={(e) => e.target.value && set({ month: e.target.value })} />}
           {range === 'custom' && (
             <>
               <Input label={tr('From')} type="date" value={params.get('from') ?? ''} onChange={(e) => set({ from: e.target.value })} />
