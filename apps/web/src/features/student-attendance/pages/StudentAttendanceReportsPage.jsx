@@ -37,7 +37,7 @@ import { LoadFailure } from '../components/FeatureState.jsx';
 import { downloadReport, loadReport, loadStudentHistory } from '../data/studentAttendanceApi.js';
 import { EFFECTIVE_LABELS, EFFECTIVE_VARIANTS } from '../utils/attendanceRules.js';
 import { familyMessage, whatsappLink } from '../utils/familyMessage.js';
-import { pickedMonth, presetRange, RANGE_PRESETS } from '../utils/reportRange.js';
+import { DAY_PRESETS, daysBetween, narrowToDay, pickedMonth, presetRange, RANGE_PRESETS } from '../utils/reportRange.js';
 
 import { t as tr } from '../../../i18n/index.js';
 const SOURCES = [
@@ -103,7 +103,10 @@ export default function StudentAttendanceReportsPage() {
   const range = RANGE_PRESETS.some((p) => p.value === params.get('range')) ? params.get('range') : 'this_month';
   const tab = params.get('tab') || 'students';
   const [today, setToday] = useState(localToday);
-  const dates = range === 'custom' ? { from: params.get('from') || undefined, to: params.get('to') || undefined } : presetRange(range, today, params.get('month'));
+  // This month and Monthly can be narrowed to one of their days (the Day list).
+  const monthRange = DAY_PRESETS.includes(range) ? presetRange(range, today, params.get('month')) : null;
+  const pickedDay = monthRange && narrowToDay(monthRange, params.get('day')) !== monthRange ? params.get('day') : '';
+  const dates = range === 'custom' ? { from: params.get('from') || undefined, to: params.get('to') || undefined } : monthRange ? narrowToDay(monthRange, pickedDay) : presetRange(range, today);
   const filters = {
     from: dates.from,
     to: dates.to,
@@ -180,13 +183,21 @@ export default function StudentAttendanceReportsPage() {
             value={range}
             onChange={(e) => {
               const value = e.target.value;
-              if (value === 'custom') set({ range: 'custom', from: data?.filters.from ?? dates.from, to: data?.filters.to ?? dates.to, month: '' });
-              else if (value === 'month') set({ range: 'month', month: pickedMonth(params.get('month'), today), from: '', to: '' });
-              else set({ range: value === 'this_month' ? '' : value, from: '', to: '', month: '' });
+              if (value === 'custom') set({ range: 'custom', from: data?.filters.from ?? dates.from, to: data?.filters.to ?? dates.to, month: '', day: '' });
+              else if (value === 'month') set({ range: 'month', month: pickedMonth(params.get('month'), today), from: '', to: '', day: '' });
+              else set({ range: value === 'this_month' ? '' : value, from: '', to: '', month: '', day: '' });
             }}
             hint={data ? `${formatDay(data.filters.from)} – ${formatDay(data.filters.to)}` : undefined}
           />
-          {range === 'month' && <Input label={tr('Month')} type="month" max={today.slice(0, 7)} value={pickedMonth(params.get('month'), today)} onChange={(e) => e.target.value && set({ month: e.target.value })} />}
+          {range === 'month' && <Input label={tr('Month')} type="month" max={today.slice(0, 7)} value={pickedMonth(params.get('month'), today)} onChange={(e) => e.target.value && set({ month: e.target.value, day: '' })} />}
+          {monthRange && (
+            <Select
+              label={tr('Day')}
+              options={[{ value: '', label: tr('All days') }, ...daysBetween(monthRange.from, monthRange.to).map((d) => ({ value: d, label: formatFullDay(d) }))]}
+              value={pickedDay}
+              onChange={(e) => set({ day: e.target.value })}
+            />
+          )}
           {range === 'custom' && (
             <>
               <Input label={tr('From')} type="date" value={params.get('from') ?? ''} onChange={(e) => set({ from: e.target.value })} />
