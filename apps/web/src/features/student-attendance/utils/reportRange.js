@@ -7,6 +7,8 @@ import { t } from '../../../i18n/index.js';
  */
 
 export const RANGE_PRESETS = [
+  { value: 'today', label: t('Today') },
+  { value: 'yesterday', label: t('Yesterday') },
   { value: 'this_month', label: t('This month') },
   { value: 'last_7', label: t('Last 7 days') },
   { value: 'last_month', label: t('Last month') },
@@ -32,6 +34,11 @@ export function pickedMonth(month, today) {
 
 /** { from, to } of a preset (`month`: the picked month, YYYY-MM); unknown presets fall back to this month. */
 export function presetRange(preset, today, month) {
+  if (preset === 'today') return { from: today, to: today };
+  if (preset === 'yesterday') {
+    const y = addDays(today, -1);
+    return { from: y, to: y };
+  }
   if (preset === 'last_7') return { from: addDays(today, -6), to: today };
   if (preset === 'month') {
     const m = pickedMonth(month, today);
@@ -44,4 +51,19 @@ export function presetRange(preset, today, month) {
     return { from: `${day(lastOfPrevious).slice(0, 8)}01`, to: day(lastOfPrevious) };
   }
   return { from: `${today.slice(0, 8)}01`, to: today };
+}
+
+/** The presets whose month can be narrowed to one of its days (the Day list). */
+export const DAY_PRESETS = ['this_month', 'month'];
+
+/** Every day (YYYY-MM-DD) from `from` to `to`, in order. */
+export function daysBetween(from, to) {
+  const out = [];
+  for (let d = from; d <= to; d = addDays(d, 1)) out.push(d);
+  return out;
+}
+
+/** The range narrowed to `picked` when it is one of its days; otherwise the range. */
+export function narrowToDay(range, picked) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(picked ?? '') && picked >= range.from && picked <= range.to ? { from: picked, to: picked } : range;
 }
