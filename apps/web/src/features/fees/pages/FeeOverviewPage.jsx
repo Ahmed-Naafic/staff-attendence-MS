@@ -47,12 +47,14 @@ function TrendChart({ data, currency }) {
 
 function Overview({ status }) {
   const role = useFeeRole();
-  const [filters, setFilters] = useState({ academicYear: '', branch: '', class: '', section: '', from: '', to: '' });
+  const [filters, setFilters] = useState({ academicYear: '', branch: '', class: '', section: '', month: '', from: '', to: '' });
   const [version, setVersion] = useState(0);
   const [paying, setPaying] = useState(false);
   const [notice, setNotice] = useState('');
   const [running, setRunning] = useState(false);
-  const data = useApiData(() => loadOverview(role, filters), `fee-overview|${JSON.stringify(filters)}|${version}`);
+  // The Month choice only fills from and to; the API gets the dates.
+  const { month: _month, ...apiFilters } = filters;
+  const data = useApiData(() => loadOverview(role, apiFilters), `fee-overview|${JSON.stringify(apiFilters)}|${version}`);
   const d = data.data;
   const currency = status.currency;
   const p = status.permissions;
@@ -79,7 +81,7 @@ function Overview({ status }) {
       {notice && <Alert variant="info" onDismiss={() => setNotice('')}>{notice}</Alert>}
       {role === 'ACCOUNTANT' && <AccountantDay role={role} currency={currency} overview={d} version={version} />}
       <Card className="p-4">
-        <FeeFilters status={status} value={filters} onChange={setFilters} show={['academicYear', 'branch', 'class', 'section', 'dates']} />
+        <FeeFilters status={status} value={filters} onChange={setFilters} show={['academicYear', 'branch', 'class', 'section', 'months']} />
       </Card>
       {!d.academicYear ? (
         <Alert variant="warning" title={t('No current academic year')}>{t('Fees are charged within an academic year. Start one under Academic Years.')}</Alert>
