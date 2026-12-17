@@ -815,6 +815,7 @@ export default {
   "Not accepted:": "Lama aqbalin:",
   "Not allowed": "Lama oggola",
   "Not allowed.": "Lama oggola.",
+  "Not charged": "Lama dalacin",
   "Not enrolled": "Lama qorin",
   "Not marked": "Lama calaamadin",
   "Not marked yet": "Weli lama calaamadin",

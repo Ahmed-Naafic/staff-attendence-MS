@@ -69,7 +69,8 @@ export const ACCOUNT_STATUS = {
   cleared: { label: t('Cleared'), variant: 'success' },
   partial: { label: t('Partially paid'), variant: 'warning' },
   outstanding: { label: t('Outstanding'), variant: 'error' },
-  none: { label: t('No fees'), variant: 'neutral' },
+  not_charged: { label: t('Not charged'), variant: 'info' },
+  free: { label: t('No fees'), variant: 'neutral' },
 };
 export const PAYMENT_STATE = {
   paid: { label: t('Paid'), variant: 'success' },

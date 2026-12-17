@@ -815,6 +815,7 @@ export default {
   "Not accepted:": "غير مقبول:",
   "Not allowed": "غير مسموح",
   "Not allowed.": "غير مسموح.",
+  "Not charged": "غير مفروض",
   "Not enrolled": "غير مقيد",
   "Not marked": "غير مسجّل",
   "Not marked yet": "لم يُسجّل بعد",

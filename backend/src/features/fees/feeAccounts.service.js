@@ -76,8 +76,16 @@ export function totalsOf(obligations, today, graceDays) {
   };
 }
 
-/** A student's fee status from their totals: cleared (nothing owed), partial (some paid), outstanding, none. */
-export const accountStatus = (t) => (!t.count ? 'none' : t.balance <= 0 ? 'cleared' : t.paid > 0 ? 'partial' : 'outstanding');
+/**
+ * A student's fee status from their totals: cleared (nothing owed), partial (some paid), outstanding.
+ * With no fees this year: not_charged when their usual monthly fee now (feeLevels.js) is above 0, so
+ * a fee is missing; free when it is 0 (a free child of a family, an own fee of 0) or no fee is set.
+ */
+export const accountStatus = (t, usualFee = 0) => (!t.count ? (usualFee > 0 ? 'not_charged' : 'free') : t.balance <= 0 ? 'cleared' : t.paid > 0 ? 'partial' : 'outstanding');
+
+/** Account statuses a list can be filtered by; 'none' is both statuses of students without fees. */
+export const ACCOUNT_FILTERS = ['all', 'cleared', 'partial', 'outstanding', 'overdue', 'not_charged', 'free', 'none'];
+export const matchesStatus = (r, status) => status === 'all' || (status === 'overdue' ? r.totals.overdue > 0 : status === 'none' ? !r.totals.count : r.status === status);
 
 // ---- list --------------------------------------------------------------------------------------------
 
@@ -86,7 +94,7 @@ export function readAccountsQuery(query, { role }) {
   const errors = {};
   const out = { academicYear: one('academicYear') ?? 'current', classId: one('class'), sectionId: one('section'), branch: role === 'OWNER' ? one('branch') : undefined, q: one('q')?.trim().slice(0, 80), status: one('status') ?? 'all' };
   for (const k of ['classId', 'sectionId', 'branch']) if (out[k] && !isUuid(out[k])) errors[k] = 'Choose from the list.';
-  if (!['all', 'cleared', 'partial', 'outstanding', 'overdue', 'none'].includes(out.status)) errors.status = 'Unknown status.';
+  if (!ACCOUNT_FILTERS.includes(out.status)) errors.status = 'Unknown status.';
   out.page = Math.max(1, Number.parseInt(one('page') ?? '1', 10) || 1);
   out.pageSize = Math.min(100, Math.max(5, Number.parseInt(one('pageSize') ?? '20', 10) || 20));
   if (Object.keys(errors).length) throw badRequest('Check the filters.', errors);
@@ -134,6 +142,14 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
     if (!byStudent.has(o.studentId)) byStudent.set(o.studentId, []);
     byStudent.get(o.studentId).push(o);
   }
+  // Students without fees this year: their usual monthly fee now tells "not charged yet" from "free".
+  const uncharged = ids.filter((id) => !byStudent.has(id));
+  const usual = new Map();
+  if (uncharged.length) {
+    const pricing = await monthlyFees(prisma, { schoolId: scope.school.id, year, settings, studentIds: uncharged });
+    const month = shownMonth(year, today);
+    for (const id of uncharged) usual.set(id, (await pricing.feeOf(id, month))?.amount ?? 0);
+  }
   const rows = enrollments.map((e) => {
     const totals = totalsOf(byStudent.get(e.student.id) ?? [], today, settings.overdueGraceDays);
     return {
@@ -143,7 +159,7 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
       section: { id: e.section.id, name: e.section.name, displayName: `${e.section.class.name}${e.section.name}` },
       enrollmentStatus: e.status.toLowerCase(),
       totals,
-      status: accountStatus(totals),
+      status: accountStatus(totals, usual.get(e.student.id)),
       obligations: byStudent.get(e.student.id) ?? [],
     };
   });
@@ -153,12 +169,13 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
 
 export async function listAccounts(scope, filters) {
   const { year, rows, settings } = await accountRows(scope, filters);
-  const counts = { all: rows.length, cleared: 0, partial: 0, outstanding: 0, overdue: 0, none: 0 };
+  const counts = { all: rows.length, cleared: 0, partial: 0, outstanding: 0, overdue: 0, not_charged: 0, free: 0, none: 0 };
   for (const r of rows) {
     counts[r.status] += 1;
     if (r.totals.overdue > 0) counts.overdue += 1;
+    if (!r.totals.count) counts.none += 1;
   }
-  const filtered = rows.filter((r) => filters.status === 'all' || (filters.status === 'overdue' ? r.totals.overdue > 0 : r.status === filters.status));
+  const filtered = rows.filter((r) => matchesStatus(r, filters.status));
   const start = (filters.page - 1) * filters.pageSize;
   const sum = (f) => filtered.reduce((n, r) => n + f(r), 0);
   return {
@@ -314,7 +331,7 @@ export async function getAccount(scope, studentId, { academicYear } = {}) {
     enrollment: enrollment ? { id: enrollment.id, status: enrollment.status.toLowerCase(), section: { id: enrollment.section.id, name: enrollment.section.name, displayName: `${enrollment.section.class.name}${enrollment.section.name}` }, class: { id: enrollment.section.class.id, name: enrollment.section.class.name }, branch: enrollment.branch, enrolledAt: enrollment.enrolledAt.toISOString() } : null,
     totals,
     allTotals,
-    status: accountStatus(totals),
+    status: accountStatus(totals, fees.get(year ? shownMonth(year, today) : null)?.amount),
     clearance,
     months: monthGrid(year, yearObligations, settings, today, fees),
     // The monthly fee now (this month of the year shown).
