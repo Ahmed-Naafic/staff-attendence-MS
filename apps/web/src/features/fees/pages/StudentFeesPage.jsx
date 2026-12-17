@@ -16,6 +16,8 @@ const STATUS_TABS = [
   { value: 'partial', label: tr('Partially paid') },
   { value: 'overdue', label: tr('Overdue') },
   { value: 'cleared', label: tr('Cleared') },
+  { value: 'not_charged', label: tr('Not charged') },
+  { value: 'free', label: tr('No fees') },
 ];
 
 function Accounts({ status, version = 0 }) {

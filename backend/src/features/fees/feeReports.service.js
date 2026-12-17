@@ -380,7 +380,7 @@ export async function feeOverview(scope, f) {
   for (const [studentId, mine] of byStudent) {
     const st = totalsOf(mine, today, grace);
     const s = accountStatus(st);
-    if (s !== 'none') statusCounts[s] += 1;
+    if (s in statusCounts) statusCounts[s] += 1;
     if (st.overdue > 0) overdueRows.push({ studentId, overdue: st.overdue, oldest: mine.filter((o) => isOverdue({ ...o, dueDate: fromDbDate(o.dueDate) }, today, grace)).map((o) => fromDbDate(o.dueDate)).sort()[0], className: mine.find((o) => o.class)?.class?.name ?? null });
   }
   overdueRows.sort((a, b) => b.overdue - a.overdue);
