@@ -408,7 +408,6 @@ export default {
   "Counts": "الأعداد",
   "Create a new password": "أنشئ كلمة مرور جديدة",
   "Current time {v1}": "الوقت الحالي {v1}",
-  "Custom domains cannot be activated yet: the hosting connection (VERCEL_API_TOKEN and VERCEL_WEB_PROJECT_ID) is not configured on the server.": "لا يمكن تفعيل النطاقات المخصصة بعد: اتصال الاستضافة (VERCEL_API_TOKEN وVERCEL_WEB_PROJECT_ID) غير مُعدّ على الخادم.",
   "Daily attendance": "الحضور اليومي",
   "Daily attendance is saved online. Connect to save these marks.": "يُحفظ الحضور اليومي عبر الإنترنت. اتصل لحفظ هذه العلامات.",
   "Daily attendance today": "الحضور اليومي اليوم",

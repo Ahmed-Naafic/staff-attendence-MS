@@ -244,12 +244,16 @@ async function lookup(fn, host) {
   }
 }
 
+/** Vercel's own CNAME targets: cname.vercel-dns.com and a project's, e.g. 31bfa55ed9220195.vercel-dns-017.com. */
+const VERCEL_TARGET = /^[a-z0-9-]+\.vercel-dns(-\d+)?\.com$/;
+const routesHere = (cname) => cname === env.customDomainCnameTarget || VERCEL_TARGET.test(cname);
+
 /** Whether the domain's DNS records are in place: { txt, routing, problems }. */
 async function checkDns(d) {
   const txt = flat(await lookup(deps.resolveTxt, `${TXT_PREFIX}.${d.hostname}`)).includes(TXT_VALUE(d.verificationToken));
   const cnames = (await lookup(deps.resolveCname, d.hostname)).map((c) => c.toLowerCase().replace(/\.$/, ''));
   const addresses = cnames.length ? [] : await lookup(deps.resolve4, d.hostname);
-  const routing = cnames.includes(env.customDomainCnameTarget) || addresses.includes(APEX_ADDRESS);
+  const routing = cnames.some(routesHere) || addresses.includes(APEX_ADDRESS);
   const problems = [];
   if (!txt) problems.push(`The TXT record ${TXT_PREFIX}.${d.hostname} with the value ${TXT_VALUE(d.verificationToken)} was not found.`);
   if (!routing) problems.push(`${d.hostname} does not point to ${env.customDomainCnameTarget} (CNAME) or ${APEX_ADDRESS} (A record).`);
@@ -283,16 +287,47 @@ export async function verifyDomain(schoolId, domainId, user, req) {
 }
 
 /**
- * POST …/domains/:domainId/activate: adds a VERIFIED domain to the web project (Vercel Domains API);
- * Vercel then issues its HTTPS certificate. 503 HOSTING_NOT_CONFIGURED without VERCEL_API_TOKEN and
- * VERCEL_WEB_PROJECT_ID (nothing is changed then).
+ * Whether https://<hostname> already serves EduTrack (the web app proxies /api to this server): its
+ * /api/health answers as ours. Used when the Super Admin added the domain to the web project in Vercel
+ * by hand (no hosting connection).
+ */
+async function servesEduTrack(hostname) {
+  try {
+    const response = await deps.fetch(`https://${hostname}/api/health`, { method: 'GET', redirect: 'manual', signal: AbortSignal.timeout(10_000) });
+    if (!response.ok) return false;
+    const body = await response.json().catch(() => null);
+    return body?.status === 'ok' && typeof body?.storage?.configured === 'boolean';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * POST …/domains/:domainId/activate: makes a VERIFIED domain the school's address.
+ *   - With the hosting connection (VERCEL_API_TOKEN and VERCEL_WEB_PROJECT_ID): adds it to the web
+ *     project through the Vercel Domains API; Vercel then issues its HTTPS certificate.
+ *   - Without it: the Super Admin adds the domain to the web project in Vercel by hand (Settings →
+ *     Domains); activation then checks that https://<domain> already opens EduTrack (409
+ *     DOMAIN_NOT_SERVED otherwise, nothing changed). The DNS ownership check (TXT) applies either way.
  */
 export async function activateDomain(schoolId, domainId, user, req) {
   const prisma = getPrisma();
   const school = await prisma.school.findUnique({ where: { id: schoolId }, select: { id: true, name: true } });
   const d = await liveDomain(prisma, schoolId, domainId);
   if (d.status !== 'VERIFIED') throw conflict('DOMAIN_NOT_VERIFIED', 'Verify the DNS records first.');
-  if (!hostingConfigured()) throw new HttpError(503, 'HOSTING_NOT_CONFIGURED', 'Custom domains cannot be activated yet: the hosting connection (VERCEL_API_TOKEN and VERCEL_WEB_PROJECT_ID) is not configured on the server.');
+  if (!hostingConfigured()) {
+    if (!(await servesEduTrack(d.hostname))) {
+      const message = `https://${d.hostname} does not open EduTrack yet. Add the domain to the web project in Vercel (Settings → Domains), wait until Vercel shows it as valid, then try again.`;
+      await prisma.schoolDomain.update({ where: { id: d.id }, data: { lastCheckedAt: new Date(), lastError: message } });
+      throw conflict('DOMAIN_NOT_SERVED', message);
+    }
+    await prisma.$transaction(async (tx) => {
+      await tx.schoolDomain.update({ where: { id: d.id }, data: { status: 'ACTIVE', hostingAdded: false, activatedAt: new Date(), sslStatus: 'ISSUED_BY_HOSTING', lastCheckedAt: new Date(), lastError: null } });
+      await audit(tx, AUDIT_ACTIONS.SCHOOL_DOMAIN_ACTIVATED, user, school, `Custom domain ${d.hostname} of ${school.name} activated (added to the hosting by hand).`, { domainId: d.id, hostname: d.hostname, sslStatus: 'ISSUED_BY_HOSTING', manual: true }, req);
+    });
+    invalidateOrigins();
+    return domainsOf(schoolId);
+  }
   const added = await vercel('POST', `/v10/projects/${encodeURIComponent(env.vercelProjectId)}/domains`, { name: d.hostname });
   // 409: the domain is already on a project — fine when it is this one (an earlier activation).
   const already = added.status === 409 && (await vercel('GET', `/v9/projects/${encodeURIComponent(env.vercelProjectId)}/domains/${encodeURIComponent(d.hostname)}`)).ok;

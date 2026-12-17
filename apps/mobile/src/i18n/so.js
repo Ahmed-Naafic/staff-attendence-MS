@@ -408,7 +408,6 @@ export default {
   "Counts": "Tirooyinka",
   "Create a new password": "Samee furaha sirta cusub",
   "Current time {v1}": "Waqtiga hadda {v1}",
-  "Custom domains cannot be activated yet: the hosting connection (VERCEL_API_TOKEN and VERCEL_WEB_PROJECT_ID) is not configured on the server.": "Domain-yada gaarka ah weli lama hawlgelin karo: xiriirka martigelinta (VERCEL_API_TOKEN iyo VERCEL_WEB_PROJECT_ID) laguma habayn server-ka.",
   "Daily attendance": "Imaanshaha maalinlaha ah",
   "Daily attendance is saved online. Connect to save these marks.": "Imaanshaha maalinlaha ah waxaa lagu keydiyaa internetka. Ku xirnow si aad u keydiso calaamadahan.",
   "Daily attendance today": "Imaanshaha maalinlaha ah ee maanta",

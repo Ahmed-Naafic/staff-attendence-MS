@@ -71,7 +71,7 @@ export function DomainsPanel({ schoolId }) {
 
       <Card className="p-5">
         <CardHeader title={t('Custom domain')} description={t('One domain per school, e.g. portal.yourschool.edu.so. It needs two DNS records at the school\'s DNS provider, then activation.')} />
-        {!data.hostingConfigured && <Alert variant="warning" className="mt-3">{t('The hosting connection is not configured (VERCEL_API_TOKEN, VERCEL_WEB_PROJECT_ID): domains can be added and verified, but not activated yet.')}</Alert>}
+        {!data.hostingConfigured && <Alert variant="info" className="mt-3">{t('Add the domain in Vercel by hand: the web project → Settings → Domains → Add. When Vercel shows it as valid and the DNS records here are verified, press Activate: EduTrack checks that the domain opens it.')}</Alert>}
         {live ? (
           <div className="mt-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-3">
@@ -111,7 +111,7 @@ export function DomainsPanel({ schoolId }) {
             <p className="text-caption text-fg-muted">{t('Added {when} by {who} · last checked {checked}', { when: new Date(live.createdAt).toLocaleString(), who: live.createdBy ?? '—', checked: live.lastCheckedAt ? new Date(live.lastCheckedAt).toLocaleString() : '—' })}</p>
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" leftIcon={RefreshCw} loading={busy === 'verify'} disabled={Boolean(busy)} onClick={() => act('verify', () => verifyDomain(schoolId, live.id)).catch(() => {})}>{live.status === 'ACTIVE' ? t('Check again') : t('Verify DNS records')}</Button>
-              {live.status === 'VERIFIED' && <Button leftIcon={ShieldCheck} loading={busy === 'activate'} disabled={Boolean(busy) || !data.hostingConfigured} onClick={() => act('activate', () => activateDomain(schoolId, live.id), t('Domain activated. HTTPS is issued by the host once DNS has spread.')).catch(() => {})}>{t('Activate')}</Button>}
+              {live.status === 'VERIFIED' && <Button leftIcon={ShieldCheck} loading={busy === 'activate'} disabled={Boolean(busy)} onClick={() => act('activate', () => activateDomain(schoolId, live.id), data.hostingConfigured ? t('Domain activated. HTTPS is issued by the host once DNS has spread.') : t("Domain activated. The school's users can work at it now.")).catch(() => {})}>{t('Activate')}</Button>}
               <Button variant="danger" leftIcon={Trash2} disabled={Boolean(busy)} onClick={() => setRemoving(live)}>{t('Remove')}</Button>
             </div>
           </div>

@@ -67,11 +67,14 @@ const fake = {
 };
 const dnsRecords = { txt: new Map(), cname: new Map(), a: new Map() };
 const vercelCalls = [];
+const served = new Set(); // hosts whose https://<host>/api/health answers as EduTrack
 const fakeDns = {
   resolveTxt: async (h) => dnsRecords.txt.get(h) ?? [],
   resolveCname: async (h) => dnsRecords.cname.get(h) ?? [],
   resolve4: async (h) => dnsRecords.a.get(h) ?? [],
   fetch: async (url, init) => {
+    const health = url.match(/^https:\/\/([^/]+)\/api\/health$/);
+    if (health) return served.has(health[1]) ? new Response(JSON.stringify({ status: 'ok', storage: { configured: true } }), { status: 200 }) : new Response('Not found', { status: 404 });
     vercelCalls.push([init.method, url]);
     if (init.method === 'GET' && url.includes('/config')) return new Response(JSON.stringify({ misconfigured: false }), { status: 200 });
     return new Response(JSON.stringify({ name: 'ok' }), { status: init.method === 'POST' ? 200 : 200 });
@@ -400,8 +403,9 @@ describe('domains and origins', () => {
     env.vercelApiToken = undefined;
     env.vercelProjectId = undefined;
     const noHosting = await admin(`${P()}/domains/${d.id}/activate`, { method: 'POST' });
-    assert.equal(noHosting.status, 503);
-    assert.equal(noHosting.body.code, 'HOSTING_NOT_CONFIGURED');
+    assert.equal(noHosting.status, 409, 'no hosting connection and not added in Vercel by hand');
+    assert.equal(noHosting.body.code, 'DOMAIN_NOT_SERVED');
+    assert.equal(await isAllowedOrigin(`https://${host}`), false);
     env.vercelApiToken = 'test-token';
     env.vercelProjectId = 'prj_test';
     const active = await admin(`${P()}/domains/${d.id}/activate`, { method: 'POST' });
@@ -412,6 +416,36 @@ describe('domains and origins', () => {
     assert.equal((await call(`/api/branding?host=${host}`)).body.school.version, 3);
     assert.equal((await owner('/api/auth/session')).body.context.homeOrigin, `https://${host}`, 'the custom domain becomes home');
     state.custom = { id: d.id, host };
+  });
+
+  test('without the hosting connection: activated once the domain added in Vercel by hand opens EduTrack', async () => {
+    const host = `manual-${tag}.example`;
+    const d = (await admin(`${P('B')}/domains`, { method: 'POST', body: { hostname: host } })).body.domains[0];
+    dnsRecords.txt.set(`_edutrack-verify.${host}`, [[d.records.txt.value]]);
+    dnsRecords.cname.set(host, ['cname.vercel-dns.co.']);
+    assert.equal((await admin(`${P('B')}/domains/${d.id}/verify`, { method: 'POST' })).body.domains[0].status, 'PENDING', 'a typo is not Vercel');
+    dnsRecords.cname.set(host, ['31bfa55ed9220195.vercel-dns-017.com.']);
+    assert.equal((await admin(`${P('B')}/domains/${d.id}/verify`, { method: 'POST' })).body.domains[0].status, 'VERIFIED', "Vercel's project-specific target");
+    env.vercelApiToken = undefined;
+    env.vercelProjectId = undefined;
+    try {
+      const notYet = await admin(`${P('B')}/domains/${d.id}/activate`, { method: 'POST' });
+      assert.equal(notYet.body.code, 'DOMAIN_NOT_SERVED');
+      assert.equal((await admin(`${P('B')}/domains`)).body.domains[0].status, 'VERIFIED', 'nothing changed');
+      served.add(host);
+      const calls = vercelCalls.length;
+      const active = await admin(`${P('B')}/domains/${d.id}/activate`, { method: 'POST' });
+      assert.equal(active.status, 200, JSON.stringify(active.body));
+      assert.equal(active.body.domains[0].status, 'ACTIVE');
+      assert.equal(vercelCalls.length, calls, 'no Vercel API call');
+      assert.equal(await isAllowedOrigin(`https://${host}`), true);
+      const removed = await admin(`${P('B')}/domains/${d.id}`, { method: 'DELETE' });
+      assert.equal(removed.status, 200, 'removed without the hosting connection (the Super Admin removes it in Vercel)');
+      assert.equal(vercelCalls.length, calls);
+    } finally {
+      env.vercelApiToken = 'test-token';
+      env.vercelProjectId = 'prj_test';
+    }
   });
 
   test('state-changing requests: exact EduTrack https origins only', async () => {
