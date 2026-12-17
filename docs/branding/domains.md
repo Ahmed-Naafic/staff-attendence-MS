@@ -22,9 +22,18 @@ One per school, e.g. `portal.yourschool.edu.so`:
 3. **Activate**: the server adds the domain to the Vercel project through the Vercel API. HTTPS is issued
    by Vercel once DNS has spread.
 
-Activation needs `VERCEL_API_TOKEN` and `VERCEL_WEB_PROJECT_ID` (and `VERCEL_TEAM_ID` for a team
-project). **None of these are configured yet, so custom domains can be added and verified but not
-activated.** Removing a domain stops it at once and keeps the record in the history.
+With `VERCEL_API_TOKEN` and `VERCEL_WEB_PROJECT_ID` (and `VERCEL_TEAM_ID` for a team project) the server
+adds the domain to Vercel itself. **Without them (the current setup) the domain is added by hand:**
+
+1. In Vercel: the web project → Settings → Domains → Add `tigaad.example.com`. Create the DNS record Vercel
+   asks for (its project-specific CNAME such as `31bfa55ed9220195.vercel-dns-017.com`; the DNS check
+   accepts it as well as `cname.vercel-dns.com`; at Cloudflare set it to DNS only, not proxied) and wait until Vercel shows it as valid.
+2. In EduTrack: Verify DNS records, then **Activate**. The server checks that
+   `https://<domain>/api/health` answers as EduTrack (the web app proxies `/api` here); otherwise
+   409 `DOMAIN_NOT_SERVED` and nothing changes.
+
+Removing a domain stops it at once and keeps the record in the history. A domain added by hand is removed
+from Vercel by hand too.
 
 ## Allowed origins
 
