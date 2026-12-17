@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
   addMonths,
+  billedMonths,
   applyDiscounts,
   chargeableMonth,
   chargeWithdrawalMonth,
@@ -48,6 +49,20 @@ describe('months and dates', () => {
     assert.equal(formatMoney(123450, 'USD'), '$1,234.50');
     assert.equal(formatMoney(-2000, 'USD'), '-$20.00');
     assert.equal(formatMoney(5000, 'DJF'), 'Fdj50');
+  });
+});
+
+describe('months the monthly run should have charged', () => {
+  const year = { startDate: '2026-09-01', endDate: '2027-06-30' };
+  test('from the start of the year to this month', () => {
+    assert.deepEqual(billedMonths(year, '2026-11-15'), ['2026-09-01', '2026-10-01', '2026-11-01']);
+  });
+  test('none before the year starts; the whole year once it is over', () => {
+    assert.deepEqual(billedMonths(year, '2026-08-20'), []);
+    assert.equal(billedMonths(year, '2027-08-01').length, 10);
+  });
+  test('the school\'s first billed month leaves earlier months out', () => {
+    assert.deepEqual(billedMonths(year, '2026-12-01', '2026-11'), ['2026-11-01', '2026-12-01']);
   });
 });
 

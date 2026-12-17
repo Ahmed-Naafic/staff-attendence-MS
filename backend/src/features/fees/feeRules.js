@@ -33,6 +33,15 @@ export function monthsBetween(from, to) {
   return months;
 }
 
+/**
+ * The months of a year the monthly run should have charged by `today`: from the year's first month (or
+ * the school's first billed month, 'YYYY-MM', when later) to this month, within the year.
+ */
+export function billedMonths({ startDate, endDate }, today, billingStartMonth = null) {
+  const first = billingStartMonth ? `${billingStartMonth}-01` : null;
+  return monthsBetween(startDate, endDate).filter((m) => m <= monthOf(today) && (!first || m >= first));
+}
+
 export function addDays(day, n) {
   const d = asDbDate(day);
   d.setUTCDate(d.getUTCDate() + n);

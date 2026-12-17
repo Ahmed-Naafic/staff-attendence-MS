@@ -254,3 +254,6 @@ The phone app is not available for download yet.	Barnaamijka telefoonka weli lam
 Staff use the {name} phone app	Shaqaaluhu waxay isticmaalaan barnaamijka telefoonka {name}	يستخدم الموظفون تطبيق الهاتف {name}
 Add the domain in Vercel by hand: the web project → Settings → Domains → Add. When Vercel shows it as valid and the DNS records here are verified, press Activate: EduTrack checks that the domain opens it.	Domain-ka gacanta ku dar Vercel: project-ka website-ka → Settings → Domains → Add. Marka Vercel uu muujiyo inuu sax yahay oo DNS records-ka halkan la xaqiijiyo, riix Activate: EduTrack wuxuu hubinayaa in domain-ku uu furo.	أضف النطاق في Vercel يدويًا: مشروع الويب ← Settings ← Domains ← Add. عندما يظهره Vercel صالحًا ويتم التحقق من سجلات DNS هنا، اضغط تفعيل: يتحقق EduTrack من أن النطاق يفتحه.
 Domain activated. The school's users can work at it now.	Domain-ka waa la hawlgeliyay. Isticmaalayaasha dugsigu hadda way ka shaqayn karaan.	تم تفعيل النطاق. يمكن لمستخدمي المدرسة العمل عليه الآن.
+Missing months	Bilo maqan	أشهر ناقصة
+1 month not charged	1 bil lama dalacin	شهر واحد غير مفروض
+{count} months not charged	{count} bilood lama dalacin	{count} أشهر غير مفروضة
