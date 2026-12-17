@@ -7,7 +7,7 @@ import { requestFailure } from '../../../hooks/useDialogForm.js';
 import { ClassChargeModal } from '../components/ClassChargeModal.jsx';
 import { FeeFilters, FeePage, Money, Stat, StatRow, StatusBadge, useFeeRole } from '../components/FeeShell.jsx';
 import { loadAccounts, loadReminders, logReminder } from '../data/feeApi.js';
-import { ACCOUNT_STATUS, dateTimeText, dayText, money } from '../utils/feeFormat.js';
+import { ACCOUNT_STATUS, dateTimeText, dayText, money, monthName } from '../utils/feeFormat.js';
 
 import { t as tr } from '../../../i18n/index.js';
 const STATUS_TABS = [
@@ -16,6 +16,7 @@ const STATUS_TABS = [
   { value: 'partial', label: tr('Partially paid') },
   { value: 'overdue', label: tr('Overdue') },
   { value: 'cleared', label: tr('Cleared') },
+  { value: 'missing', label: tr('Missing months') },
   { value: 'not_charged', label: tr('Not charged') },
   { value: 'free', label: tr('No fees') },
 ];
@@ -85,7 +86,14 @@ function Accounts({ status, version = 0 }) {
                       <Money value={r.totals.balance} currency={currency} className={r.totals.balance ? 'font-semibold' : ''} />
                       {r.totals.overdue > 0 && <span className="block text-caption text-error-fg">{money(r.totals.overdue, currency)} {tr('overdue')}</span>}
                     </TableCell>
-                    <TableCell><StatusBadge map={ACCOUNT_STATUS} value={r.status} /></TableCell>
+                    <TableCell>
+                      <StatusBadge map={ACCOUNT_STATUS} value={r.status} />
+                      {r.missingMonths?.length > 0 && (
+                        <span className="block text-caption text-warning-fg" title={r.missingMonths.map(monthName).join(', ')}>
+                          {r.missingMonths.length === 1 ? tr('1 month not charged') : tr('{count} months not charged', { count: r.missingMonths.length })}
+                        </span>
+                      )}
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>

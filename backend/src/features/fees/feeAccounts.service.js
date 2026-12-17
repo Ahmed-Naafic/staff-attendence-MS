@@ -7,7 +7,7 @@ import { calendarToday } from '../academic-calendar/calendar.service.js';
 import { actorOf, findScopedStudent, lockOperating, lockStudentAccount, permissions, studentScope, TX, yearOf } from './feeAccess.js';
 import { clearancePolicy, feeSettingsOf } from './feeSettings.js';
 import { feeFields, levelOf, monthlyFees, shownMonth } from './feeLevels.js';
-import { asDbDate, discountFor, discountRows, evaluateClearance, formatMoney, fromDbDate, invoiceStatus, isOverdue, monthLabel, monthlyDueDate, monthOf, monthsBetween, monthShort } from './feeRules.js';
+import { asDbDate, billedMonths, chargeableMonth, discountFor, discountRows, evaluateClearance, formatMoney, fromDbDate, invoiceStatus, isOverdue, monthLabel, monthlyDueDate, monthOf, monthsBetween, monthShort } from './feeRules.js';
 import { formerNumberMatch } from '../students/studentNumber.js';
 import { guardianPhoneKey, phoneSearchKey, studentIdsByPhoneKey } from '../students/guardianPhone.js';
 
@@ -84,8 +84,14 @@ export function totalsOf(obligations, today, graceDays) {
 export const accountStatus = (t, usualFee = 0) => (!t.count ? (usualFee > 0 ? 'not_charged' : 'free') : t.balance <= 0 ? 'cleared' : t.paid > 0 ? 'partial' : 'outstanding');
 
 /** Account statuses a list can be filtered by; 'none' is both statuses of students without fees. */
-export const ACCOUNT_FILTERS = ['all', 'cleared', 'partial', 'outstanding', 'overdue', 'not_charged', 'free', 'none'];
-export const matchesStatus = (r, status) => status === 'all' || (status === 'overdue' ? r.totals.overdue > 0 : status === 'none' ? !r.totals.count : r.status === status);
+export const ACCOUNT_FILTERS = ['all', 'cleared', 'partial', 'outstanding', 'overdue', 'missing', 'not_charged', 'free', 'none'];
+export const matchesStatus = (r, status) => {
+  if (status === 'all') return true;
+  if (status === 'overdue') return r.totals.overdue > 0;
+  if (status === 'missing') return r.missingMonths?.length > 0;
+  if (status === 'none') return !r.totals.count;
+  return r.status === status;
+};
 
 // ---- list --------------------------------------------------------------------------------------------
 
@@ -102,7 +108,8 @@ export function readAccountsQuery(query, { role }) {
 }
 
 /** Students of the year (enrolled in it, in the scope) with their fee totals for the year. */
-export async function accountRows(scope, { academicYear, classId, sectionId, branch, q }) {
+/** `missing`: also each student's missingMonths (months the monthly run should have charged, not charged). */
+export async function accountRows(scope, { academicYear, classId, sectionId, branch, q }, { missing = false } = {}) {
   const prisma = getPrisma();
   const year = await yearOf(prisma, scope, academicYear);
   if (!year) return { year: null, rows: [] };
@@ -128,6 +135,8 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
       student: { select: { id: true, firstName: true, middleName: true, lastName: true, studentNumber: true, status: true, guardianName: true, guardianPhone: true, branch: { select: { id: true, name: true } } } },
       section: { select: { id: true, name: true, class: { select: { id: true, name: true, sequence: true } } } },
       status: true,
+      enrolledAt: true,
+      endedAt: true,
     },
   });
   const ids = enrollments.map((e) => e.student.id);
@@ -143,12 +152,32 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
     byStudent.get(o.studentId).push(o);
   }
   // Students without fees this year: their usual monthly fee now tells "not charged yet" from "free".
-  const uncharged = ids.filter((id) => !byStudent.has(id));
+  // With `missing`: every student's months not charged that the monthly run would charge (enrolled,
+  // not withdrawn by the policy, a class fee that month, a usual fee above 0); a cancelled month is not missing.
+  const priced = missing ? ids : ids.filter((id) => !byStudent.has(id));
   const usual = new Map();
-  if (uncharged.length) {
-    const pricing = await monthlyFees(prisma, { schoolId: scope.school.id, year, settings, studentIds: uncharged });
-    const month = shownMonth(year, today);
-    for (const id of uncharged) usual.set(id, (await pricing.feeOf(id, month))?.amount ?? 0);
+  const missingOf = new Map();
+  if (priced.length) {
+    const pricing = await monthlyFees(prisma, { schoolId: scope.school.id, year, settings, studentIds: priced });
+    const now = shownMonth(year, today);
+    for (const id of priced) if (!byStudent.has(id)) usual.set(id, (await pricing.feeOf(id, now))?.amount ?? 0);
+    if (missing) {
+      const months = billedMonths({ startDate: fromDbDate(year.startDate), endDate: fromDbDate(year.endDate) }, today, settings.billingStartMonth);
+      const monthly = await prisma.feeObligation.findMany({ where: { studentId: { in: ids }, academicYearId: year.id, kind: 'MONTHLY' }, select: { studentId: true, billingMonth: true } });
+      const charged = new Set(monthly.map((o) => `${o.studentId}|${fromDbDate(o.billingMonth)}`));
+      const withdrawal = { policy: settings.withdrawalBilling, cutoffDay: settings.withdrawalCutoffDay };
+      for (const e of enrollments) {
+        const day = (d) => d?.toISOString().slice(0, 10) ?? null;
+        const list = [];
+        for (const m of months) {
+          if (charged.has(`${e.student.id}|${m}`)) continue;
+          if (!chargeableMonth(m, { enrolledDay: day(e.enrolledAt), endedDay: day(e.endedAt), status: e.status }, withdrawal)) continue;
+          const fee = await pricing.feeOf(e.student.id, m);
+          if (fee?.structureActive && !fee.excluded && fee.amount > 0) list.push(m);
+        }
+        missingOf.set(e.student.id, list);
+      }
+    }
   }
   const rows = enrollments.map((e) => {
     const totals = totalsOf(byStudent.get(e.student.id) ?? [], today, settings.overdueGraceDays);
@@ -160,6 +189,7 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
       enrollmentStatus: e.status.toLowerCase(),
       totals,
       status: accountStatus(totals, usual.get(e.student.id)),
+      ...(missing && { missingMonths: missingOf.get(e.student.id) ?? [] }),
       obligations: byStudent.get(e.student.id) ?? [],
     };
   });
@@ -168,11 +198,12 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
 }
 
 export async function listAccounts(scope, filters) {
-  const { year, rows, settings } = await accountRows(scope, filters);
-  const counts = { all: rows.length, cleared: 0, partial: 0, outstanding: 0, overdue: 0, not_charged: 0, free: 0, none: 0 };
+  const { year, rows, settings } = await accountRows(scope, filters, { missing: true });
+  const counts = { all: rows.length, cleared: 0, partial: 0, outstanding: 0, overdue: 0, missing: 0, not_charged: 0, free: 0, none: 0 };
   for (const r of rows) {
     counts[r.status] += 1;
     if (r.totals.overdue > 0) counts.overdue += 1;
+    if (r.missingMonths.length) counts.missing += 1;
     if (!r.totals.count) counts.none += 1;
   }
   const filtered = rows.filter((r) => matchesStatus(r, filters.status));
