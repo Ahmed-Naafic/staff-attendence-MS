@@ -553,6 +553,7 @@ export default {
   "Fee figures could not be loaded": "تعذّر تحميل أرقام الرسوم",
   "Fee not found.": "لم يُعثر على الرسم.",
   "Fee structure not found.": "لم يُعثر على هيكل الرسوم.",
+  "Fees cancelled": "الرسوم ملغاة",
   "Fees of a future month are generated on its first day.": "تُنشأ رسوم الشهر المستقبلي في يومه الأول.",
   "Fees overdue": "رسوم متأخرة",
   "Female": "أنثى",

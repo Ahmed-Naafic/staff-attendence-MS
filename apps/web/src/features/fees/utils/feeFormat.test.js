@@ -1,8 +1,15 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { checkPayment, fromCents, money, monthName, obligationState, toCents, yearMonths } from './feeFormat.js';
+import { checkPayment, fromCents, money, monthDays, monthName, obligationState, toCents, yearMonths } from './feeFormat.js';
 
 describe('fee display rules', () => {
+  test('a month as its first and last day', () => {
+    assert.deepEqual(monthDays('2026-12'), { from: '2026-12-01', to: '2026-12-31' });
+    assert.deepEqual(monthDays('2027-02'), { from: '2027-02-01', to: '2027-02-28' });
+    assert.deepEqual(monthDays('2028-02'), { from: '2028-02-01', to: '2028-02-29' });
+    assert.deepEqual(monthDays('2026-11'), { from: '2026-11-01', to: '2026-11-30' });
+  });
+
   test('money and amounts typed by staff', () => {
     assert.equal(money(123450), '$1,234.50');
     assert.equal(money(-500, 'USD'), '-$5.00');

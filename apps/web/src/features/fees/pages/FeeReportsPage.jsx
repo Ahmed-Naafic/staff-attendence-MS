@@ -51,13 +51,15 @@ function Reports({ status }) {
   const reports = status.reports;
   const [group, setGroup] = useState('basic');
   const [name, setName] = useState('collection');
-  const [filters, setFilters] = useState({ academicYear: '', branch: '', class: '', section: '', from: '', to: '', status: 'all', kind: 'all' });
+  const [filters, setFilters] = useState({ academicYear: '', branch: '', class: '', section: '', month: '', from: '', to: '', status: 'all', kind: 'all' });
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
-  const data = useApiData(() => loadReport(role, name, filters), `report|${name}|${JSON.stringify(filters)}`);
+  // The Month choice only fills from and to; the API gets the dates.
+  const { month: _month, ...apiFilters } = filters;
+  const data = useApiData(() => loadReport(role, name, apiFilters), `report|${name}|${JSON.stringify(apiFilters)}`);
   const r = data.data;
   const currency = status.currency;
-  const query = { ...filters, class: filters.class, section: filters.section };
+  const query = apiFilters;
   const exportAs = async (format) => {
     setBusy(format);
     setError('');
@@ -85,14 +87,14 @@ function Reports({ status }) {
         ))}
       </div>
       <Card className="p-4">
-        <FeeFilters status={status} value={filters} onChange={setFilters} show={['academicYear', 'branch', 'class', 'section', 'dates']}>
+        <FeeFilters status={status} value={filters} onChange={setFilters} show={['academicYear', 'branch', 'class', 'section', 'months']}>
           {sheet ? null : paymentReport ? (
             <Select label={t('Payment status')} size="sm" value={filters.status} onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value }))} options={[{ value: 'all', label: t('All') }, { value: 'recorded', label: t('Recorded') }, { value: 'reversed', label: t('Reversed') }]} />
           ) : (
             <Select label={t('Fee kind')} size="sm" value={filters.kind} onChange={(e) => setFilters((f) => ({ ...f, kind: e.target.value }))} options={[{ value: 'all', label: t('All fees') }, { value: 'monthly', label: t('Monthly fees') }, { value: 'exam', label: t('Examination fees') }, { value: 'other', label: t('Other charges') }]} />
           )}
         </FeeFilters>
-        <p className="mt-2 text-caption text-fg-muted">{paymentReport ? t('Dates are the days payments were received.') : sheet ? t('Monthly fees only, one column per month. Dates filter by due date: choose the first and last day of the months you want, or leave them empty for the whole year.') : t('Dates filter fees by their due date.')}</p>
+        <p className="mt-2 text-caption text-fg-muted">{paymentReport ? t('Dates are the days payments were received.') : sheet ? t('Monthly fees only, one column per month. Choose a month, or All months for the whole year.') : t('Dates filter fees by their due date.')}</p>
       </Card>
       {r?.summary && name === 'collection' && (
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_16rem]">

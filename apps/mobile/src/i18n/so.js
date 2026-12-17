@@ -553,6 +553,7 @@ export default {
   "Fee figures could not be loaded": "Tirooyinka lacagaha lama soo rari karin",
   "Fee not found.": "Lacagta lama helin.",
   "Fee structure not found.": "Qaab-dhismeedka lacagta lama helin.",
+  "Fees cancelled": "Lacagaha waa la joojiyay",
   "Fees of a future month are generated on its first day.": "Lacagaha bil mustaqbal ah waxaa la sameeyaa maalinteeda koowaad.",
   "Fees overdue": "Lacago dib u dhacay",
   "Female": "Dhedig",

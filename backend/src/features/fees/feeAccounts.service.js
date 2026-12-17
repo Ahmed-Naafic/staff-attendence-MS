@@ -52,9 +52,10 @@ export const toObligation = (o, today, graceDays) => ({
 
 const obligationInclude = { examination: { select: { id: true, name: true } }, branch: { select: { id: true, name: true } }, class: { select: { id: true, name: true } }, discounts: true };
 
-/** Totals of obligations (cancelled ones left out). */
+/** Totals of obligations (cancelled ones left out, except `cancelled`: how many, and what was paid on them and kept). */
 export function totalsOf(obligations, today, graceDays) {
   const live = obligations.filter((o) => o.status !== 'CANCELLED');
+  const cancelled = obligations.filter((o) => o.status === 'CANCELLED');
   const sum = (list, f) => list.reduce((n, o) => n + f(o), 0);
   const monthly = live.filter((o) => o.kind === 'MONTHLY');
   const exam = live.filter((o) => o.kind === 'EXAM');
@@ -73,18 +74,24 @@ export function totalsOf(obligations, today, graceDays) {
     monthly: { due: sum(monthly, (o) => o.netAmount), paid: sum(monthly, (o) => o.paidAmount), count: monthly.length },
     exam: { due: sum(exam, (o) => o.netAmount), paid: sum(exam, (o) => o.paidAmount), count: exam.length },
     other: { due: sum(other, (o) => o.netAmount), paid: sum(other, (o) => o.paidAmount), count: other.length },
+    cancelled: { count: cancelled.length, paid: sum(cancelled, (o) => o.paidAmount) },
   };
 }
 
 /**
  * A student's fee status from their totals: cleared (nothing owed), partial (some paid), outstanding.
- * With no fees this year: not_charged when their usual monthly fee now (feeLevels.js) is above 0, so
- * a fee is missing; free when it is 0 (a free child of a family, an own fee of 0) or no fee is set.
+ * With no fees this year: cancelled when every fee was cancelled (on purpose; what was paid on them is
+ * kept); else not_charged when their usual monthly fee now (feeLevels.js) is above 0, so a fee is
+ * missing; free when it is 0 (a free child of a family, an own fee of 0) or no fee is set.
  */
-export const accountStatus = (t, usualFee = 0) => (!t.count ? (usualFee > 0 ? 'not_charged' : 'free') : t.balance <= 0 ? 'cleared' : t.paid > 0 ? 'partial' : 'outstanding');
+export const accountStatus = (t, usualFee = 0) => {
+  if (t.count) return t.balance <= 0 ? 'cleared' : t.paid > 0 ? 'partial' : 'outstanding';
+  if (t.cancelled?.count) return 'cancelled';
+  return usualFee > 0 ? 'not_charged' : 'free';
+};
 
 /** Account statuses a list can be filtered by; 'none' is both statuses of students without fees. */
-export const ACCOUNT_FILTERS = ['all', 'cleared', 'partial', 'outstanding', 'overdue', 'missing', 'not_charged', 'free', 'none'];
+export const ACCOUNT_FILTERS = ['all', 'cleared', 'partial', 'outstanding', 'overdue', 'missing', 'not_charged', 'free', 'cancelled', 'none'];
 export const matchesStatus = (r, status) => {
   if (status === 'all') return true;
   if (status === 'overdue') return r.totals.overdue > 0;
@@ -142,12 +149,17 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
   const ids = enrollments.map((e) => e.student.id);
   const obligations = ids.length
     ? await prisma.feeObligation.findMany({
-        where: { studentId: { in: ids }, academicYearId: year.id, status: { not: 'CANCELLED' } },
+        where: { studentId: { in: ids }, academicYearId: year.id },
         select: { studentId: true, kind: true, status: true, standardAmount: true, amount: true, discountAmount: true, netAmount: true, paidAmount: true, dueDate: true },
       })
     : [];
+  // byStudent: fees not cancelled; allOf: with the cancelled ones too (their count and kept payments).
   const byStudent = new Map();
+  const allOf = new Map();
   for (const o of obligations) {
+    if (!allOf.has(o.studentId)) allOf.set(o.studentId, []);
+    allOf.get(o.studentId).push(o);
+    if (o.status === 'CANCELLED') continue;
     if (!byStudent.has(o.studentId)) byStudent.set(o.studentId, []);
     byStudent.get(o.studentId).push(o);
   }
@@ -180,7 +192,7 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
     }
   }
   const rows = enrollments.map((e) => {
-    const totals = totalsOf(byStudent.get(e.student.id) ?? [], today, settings.overdueGraceDays);
+    const totals = totalsOf(allOf.get(e.student.id) ?? [], today, settings.overdueGraceDays);
     return {
       student: { id: e.student.id, name: fullName(e.student), studentNumber: e.student.studentNumber, status: e.student.status.toLowerCase(), guardianName: e.student.guardianName, guardianPhone: e.student.guardianPhone },
       branch: e.student.branch,
@@ -199,7 +211,7 @@ export async function accountRows(scope, { academicYear, classId, sectionId, bra
 
 export async function listAccounts(scope, filters) {
   const { year, rows, settings } = await accountRows(scope, filters, { missing: true });
-  const counts = { all: rows.length, cleared: 0, partial: 0, outstanding: 0, overdue: 0, missing: 0, not_charged: 0, free: 0, none: 0 };
+  const counts = { all: rows.length, cleared: 0, partial: 0, outstanding: 0, overdue: 0, missing: 0, not_charged: 0, free: 0, cancelled: 0, none: 0 };
   for (const r of rows) {
     counts[r.status] += 1;
     if (r.totals.overdue > 0) counts.overdue += 1;

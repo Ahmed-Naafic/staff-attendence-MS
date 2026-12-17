@@ -31,20 +31,23 @@ export function DropdownMenu({ label = t('More actions'), items, align = 'end', 
   }
 
   // The menu is position: fixed so scrolling containers (e.g. tables) cannot clip it.
-  // Place it under the trigger, or above when there is no room below.
+  // Place it under the trigger, or above when there is no room below, always inside the screen: on a
+  // phone the trigger can sit near the left edge (wrapped header buttons), where a menu lined up with
+  // its right edge would run off the screen. A menu taller than the screen scrolls.
   const [position, setPosition] = useState(null);
   function place() {
     const trigger = triggerRef.current?.getBoundingClientRect();
     if (!trigger) return;
-    const menuHeight = menuRef.current?.offsetHeight ?? 0;
     const gap = 6;
-    const fitsBelow = trigger.bottom + gap + menuHeight <= window.innerHeight;
-    setPosition({
-      top: fitsBelow ? trigger.bottom + gap : Math.max(gap, trigger.top - gap - menuHeight),
-      ...(align === 'end'
-        ? { right: document.documentElement.clientWidth - trigger.right }
-        : { left: trigger.left }),
-    });
+    const viewWidth = document.documentElement.clientWidth;
+    const viewHeight = window.innerHeight;
+    const menuWidth = Math.min(menuRef.current?.offsetWidth ?? 0, viewWidth - 2 * gap);
+    const menuHeight = Math.min(menuRef.current?.scrollHeight ?? 0, viewHeight - 2 * gap);
+    const below = trigger.bottom + gap;
+    const top = below + menuHeight <= viewHeight ? below : Math.max(gap, trigger.top - gap - menuHeight);
+    const wanted = align === 'end' ? trigger.right - menuWidth : trigger.left;
+    const left = Math.min(Math.max(gap, wanted), viewWidth - gap - menuWidth);
+    setPosition({ top, left, maxWidth: viewWidth - 2 * gap, maxHeight: viewHeight - 2 * gap });
   }
   useLayoutEffect(() => {
     if (!open) {
@@ -143,7 +146,7 @@ export function DropdownMenu({ label = t('More actions'), items, align = 'end', 
           aria-label={label}
           onKeyDown={onMenuKeyDown}
           style={position ?? { visibility: 'hidden' }}
-          className="fixed z-30 flex min-w-48 flex-col rounded-md border border-border bg-elevated p-1 shadow-large"
+          className="fixed z-30 flex min-w-48 flex-col overflow-y-auto overscroll-contain rounded-md border border-border bg-elevated p-1 shadow-large"
         >
           {items.map((item, index) => {
             if (item.type === 'separator') {
