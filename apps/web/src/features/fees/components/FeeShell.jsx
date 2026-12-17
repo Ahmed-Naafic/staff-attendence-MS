@@ -4,7 +4,7 @@ import { Badge, Card, EmptyState, ErrorState, Input, LoadingState, Select } from
 import { useApiData } from '../../../hooks/useApiData.js';
 import { useSession } from '../../auth';
 import { loadFeeStatus } from '../data/feeApi.js';
-import { money } from '../utils/feeFormat.js';
+import { money, monthDays, yearMonths } from '../utils/feeFormat.js';
 
 import { t } from '../../../i18n/index.js';
 /** The account's role for the fee API: OWNER, MANAGER or ACCOUNTANT. */
@@ -70,9 +70,13 @@ export const StatRow = ({ children, cols = 4 }) => <ul className={`grid grid-col
 /**
  * The shared filters: academic year, branch (School Owner), class, section, a date range and extra
  * controls. `value` is the filter object, `onChange(next)` replaces it; `show` picks the controls.
+ * 'months' instead of 'dates': a Month list (all months, each month of the year, or custom dates) that
+ * fills `from` and `to`; `value.month` keeps the choice ('' | 'YYYY-MM' | 'custom').
  */
 export function FeeFilters({ status, value, onChange, show = ['academicYear', 'branch', 'class', 'section'], children }) {
-  const set = (k, v) => onChange({ ...value, [k]: v, ...(k === 'class' ? { section: '' } : {}), ...(k === 'branch' ? { section: '' } : {}), page: 1 });
+  const set = (k, v) => onChange({ ...value, [k]: v, ...(k === 'class' ? { section: '' } : {}), ...(k === 'branch' ? { section: '' } : {}), ...(k === 'academicYear' && show.includes('months') ? { month: '', from: '', to: '' } : {}), page: 1 });
+  const year = status.academicYears.find((y) => (value.academicYear ? y.id === value.academicYear : y.status === 'current'));
+  const pickMonth = (m) => onChange({ ...value, month: m, ...(m === 'custom' ? {} : m ? monthDays(m) : { from: '', to: '' }), page: 1 });
   const sections = status.sections.filter((s) => (!value.class || s.classId === value.class) && (!value.branch || s.branchId === value.branch));
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
@@ -86,7 +90,10 @@ export function FeeFilters({ status, value, onChange, show = ['academicYear', 'b
       {show.includes('section') && (
         <Select label={t('Section')} size="sm" value={value.section ?? ''} onChange={(e) => set('section', e.target.value)} options={[{ value: '', label: t('All sections') }, ...sections.map((s) => ({ value: s.id, label: `${status.classes.find((c) => c.id === s.classId)?.name ?? ''}${s.name}` }))]} />
       )}
-      {show.includes('dates') && (
+      {show.includes('months') && (
+        <Select label={t('Month')} size="sm" value={value.month ?? ''} onChange={(e) => pickMonth(e.target.value)} options={[{ value: '', label: t('All months') }, ...yearMonths(year), { value: 'custom', label: t('Custom dates') }]} />
+      )}
+      {(show.includes('dates') || (show.includes('months') && value.month === 'custom')) && (
         <>
           <Input label={t('From')} type="date" size="sm" value={value.from ?? ''} onChange={(e) => set('from', e.target.value)} />
           <Input label={t('To')} type="date" size="sm" value={value.to ?? ''} onChange={(e) => set('to', e.target.value)} />

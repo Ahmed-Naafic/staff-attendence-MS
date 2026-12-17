@@ -19,6 +19,7 @@ const STATUS_TABS = [
   { value: 'missing', label: tr('Missing months') },
   { value: 'not_charged', label: tr('Not charged') },
   { value: 'free', label: tr('No fees') },
+  { value: 'cancelled', label: tr('Fees cancelled') },
 ];
 
 function Accounts({ status, version = 0 }) {
@@ -81,7 +82,10 @@ function Accounts({ status, version = 0 }) {
                     <TableCell align="right"><Money value={r.totals.monthly.due} currency={currency} /></TableCell>
                     <TableCell align="right"><Money value={r.totals.exam.due} currency={currency} /></TableCell>
                     <TableCell align="right"><Money value={r.totals.due} currency={currency} /></TableCell>
-                    <TableCell align="right"><Money value={r.totals.paid} currency={currency} className="text-success-fg" /></TableCell>
+                    <TableCell align="right">
+                      <Money value={r.totals.paid} currency={currency} className="text-success-fg" />
+                      {r.totals.cancelled?.paid > 0 && <span className="block text-caption text-fg-muted">{tr('{money} on cancelled fees', { money: money(r.totals.cancelled.paid, currency) })}</span>}
+                    </TableCell>
                     <TableCell align="right">
                       <Money value={r.totals.balance} currency={currency} className={r.totals.balance ? 'font-semibold' : ''} />
                       {r.totals.overdue > 0 && <span className="block text-caption text-error-fg">{money(r.totals.overdue, currency)} {tr('overdue')}</span>}

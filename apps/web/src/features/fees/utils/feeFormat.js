@@ -47,6 +47,13 @@ export const monthShort = (m) => (m ? MONTHS[Number(m.slice(5, 7)) - 1].slice(0,
 export const dayText = (d) => (d ? new Date(`${d.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '—');
 export const dateTimeText = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
 
+/** A month ('2026-12') as a date range: { from: '2026-12-01', to: '2026-12-31' }. */
+export function monthDays(month) {
+  const [y, m] = month.split('-').map(Number);
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { from: `${month}-01`, to: `${month}-${String(last).padStart(2, '0')}` };
+}
+
 /** The months of a year (from its start and end dates) as select options. */
 export function yearMonths(year) {
   if (!year?.startDate) return [];
@@ -71,6 +78,7 @@ export const ACCOUNT_STATUS = {
   outstanding: { label: t('Outstanding'), variant: 'error' },
   not_charged: { label: t('Not charged'), variant: 'info' },
   free: { label: t('No fees'), variant: 'neutral' },
+  cancelled: { label: t('Fees cancelled'), variant: 'neutral' },
 };
 export const PAYMENT_STATE = {
   paid: { label: t('Paid'), variant: 'success' },

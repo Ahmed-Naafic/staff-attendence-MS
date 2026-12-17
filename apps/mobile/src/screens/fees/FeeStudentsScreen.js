@@ -11,8 +11,8 @@ import { space } from '../../theme/tokens';
 import { ServerList } from './feeCommon';
 
 import { t } from '../../i18n/index.js';
-const TONE = { cleared: 'success', partial: 'info', outstanding: 'warning', overdue: 'error', not_charged: 'info', free: 'neutral' };
-const LABEL = { cleared: t('Cleared'), partial: t('Partly paid'), outstanding: t('Outstanding'), overdue: t('Overdue'), not_charged: t('Not charged'), free: t('No fees') };
+const TONE = { cleared: 'success', partial: 'info', outstanding: 'warning', overdue: 'error', not_charged: 'info', free: 'neutral', cancelled: 'neutral' };
+const LABEL = { cleared: t('Cleared'), partial: t('Partly paid'), outstanding: t('Outstanding'), overdue: t('Overdue'), not_charged: t('Not charged'), free: t('No fees'), cancelled: t('Fees cancelled') };
 
 export default function FeeStudentsScreen({ navigation }) {
   const { colors } = useTheme();

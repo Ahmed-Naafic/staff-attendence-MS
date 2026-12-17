@@ -257,3 +257,7 @@ Domain activated. The school's users can work at it now.	Domain-ka waa la hawlge
 Missing months	Bilo maqan	أشهر ناقصة
 1 month not charged	1 bil lama dalacin	شهر واحد غير مفروض
 {count} months not charged	{count} bilood lama dalacin	{count} أشهر غير مفروضة
+Fees cancelled	Lacagaha waa la joojiyay	الرسوم ملغاة
+{money} on cancelled fees	{money} lacagaha la joojiyay	{money} على رسوم ملغاة
+All months	Bilaha oo dhan	كل الأشهر
+Monthly fees only, one column per month. Choose a month, or All months for the whole year.	Lacagaha bishii oo keliya, tiir bil kasta. Dooro bil, ama Bilaha oo dhan si aad u aragto sanadka oo dhan.	الرسوم الشهرية فقط، عمود لكل شهر. اختر شهرًا، أو كل الأشهر للسنة كاملة.
