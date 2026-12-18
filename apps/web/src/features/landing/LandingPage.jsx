@@ -30,24 +30,24 @@ const NAV = [
 ];
 
 const FEATURES = [
-  { icon: Users, title: tr('Students'), text: tr('Manage student records and enrollments'), accent: '#4aa3ff' },
-  { icon: UserRound, title: tr('Staff'), text: tr('Staff profiles, roles and permissions'), accent: '#5fb7ff' },
-  { icon: CalendarCheck, title: tr('Attendance'), text: tr('Student and staff attendance tracking'), accent: '#f5b82e' },
+  { icon: Users, title: tr('Students'), text: tr('Manage student records and enrollments'), accent: '#5ce3ed' },
+  { icon: UserRound, title: tr('Staff'), text: tr('Staff profiles, roles and permissions'), accent: '#6fe6ef' },
+  { icon: CalendarCheck, title: tr('Attendance'), text: tr('Student and staff attendance tracking'), accent: '#d6a52a' },
   { icon: FileText, title: tr('Examinations'), text: tr('Create exams, enter marks and results'), accent: '#a58bff' },
-  { icon: Coins, title: tr('Fee Management'), text: tr('Fees, invoices, payments and reports'), accent: '#f5b82e' },
+  { icon: Coins, title: tr('Fee Management'), text: tr('Fees, invoices, payments and reports'), accent: '#d6a52a' },
   { icon: CalendarDays, title: tr('Timetable'), text: tr('Class schedules and teaching plans'), accent: '#a58bff' },
   { icon: ChartColumnIncreasing, title: tr('Reports'), text: tr('Academic, financial and operational reports'), accent: '#2fd98f' },
 ];
 
 const ROLES = [
-  { icon: Crown, title: tr('Owner'), text: tr('Set up the school and overall policies'), c1: '#c98a12', c2: '#ffd36b' },
-  { icon: Settings, title: tr('Manager'), text: tr('Manage branches, classes and operations'), c1: '#1f6fd6', c2: '#5fb0ff' },
+  { icon: Crown, title: tr('Owner'), text: tr('Set up the school and overall policies'), c1: '#c99512', c2: '#e8c55e' },
+  { icon: Settings, title: tr('Manager'), text: tr('Manage branches, classes and operations'), c1: '#1fcad6', c2: '#5fd0c8' },
   { icon: GraduationCap, title: tr('Teacher'), text: tr('Take attendance, manage classes and enter marks'), c1: '#6a4fd8', c2: '#a58bff' },
   { icon: Coins, title: tr('Accountant'), text: tr('Handle fees, payments and cash closing'), c1: '#13a06a', c2: '#3ee0a0' },
 ];
 
 const STAT_ICONS = { schools: Users, students: Users, staff: GraduationCap, uptime: ShieldCheck };
-const STAT_ACCENTS = { gold: '#f5b82e', blue: '#4aa3ff', green: '#2fd98f' };
+const STAT_ACCENTS = { gold: '#d6a52a', blue: '#5ce3ed', green: '#2fd98f' };
 
 export default function LandingPage({ signIn = false, next = null }) {
   const rootRef = useRef(null);
@@ -431,16 +431,16 @@ function Waves() {
       <svg viewBox="0 0 1440 320" style={{ top: '30rem' }} preserveAspectRatio="none">
         <defs>
           <linearGradient id="lp-wave-a" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#1a5fc4" stopOpacity="0.5" />
-            <stop offset="0.5" stopColor="#0e3a7a" stopOpacity="0.15" />
-            <stop offset="1" stopColor="#1a5fc4" stopOpacity="0.45" />
+            <stop offset="0" stopColor="#1ab9c4" stopOpacity="0.5" />
+            <stop offset="0.5" stopColor="#0e737a" stopOpacity="0.15" />
+            <stop offset="1" stopColor="#1ab9c4" stopOpacity="0.45" />
           </linearGradient>
         </defs>
         <path d="M0 160 C240 60 480 60 720 150 C960 240 1200 240 1440 120 L1440 320 L0 320 Z" fill="url(#lp-wave-a)" opacity="0.35" />
-        <path d="M0 200 C300 120 520 140 760 200 C1000 260 1220 230 1440 170" stroke="#3b8cff" strokeOpacity="0.35" strokeWidth="2" fill="none" />
+        <path d="M0 200 C300 120 520 140 760 200 C1000 260 1220 230 1440 170" stroke="#4fe1eb" strokeOpacity="0.35" strokeWidth="2" fill="none" />
       </svg>
       <svg viewBox="0 0 1440 320" style={{ top: '62rem' }} preserveAspectRatio="none">
-        <path d="M0 120 C260 220 520 220 760 140 C1000 60 1240 80 1440 160" stroke="#3b8cff" strokeOpacity="0.25" strokeWidth="2" fill="none" />
+        <path d="M0 120 C260 220 520 220 760 140 C1000 60 1240 80 1440 160" stroke="#4fe1eb" strokeOpacity="0.25" strokeWidth="2" fill="none" />
       </svg>
     </div>
   );

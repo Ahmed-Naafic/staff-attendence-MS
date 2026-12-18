@@ -104,7 +104,7 @@ src/attendance/             queue, sync (upload rules), geo (on-device check), d
 src/components/             shared UI (ui.js) and attendance components (shift card, geofence diagram, sync banner)
 src/screens/                auth, home, attendance (check in/out, permission, result), history, sync, profile (profile, settings, about)
 src/navigation/             session-based navigation, bottom tabs
-src/theme/                  design tokens (navy #001D31, steel #73819A, gold #D6982D) and light/dark theme
+src/theme/                  design tokens (Naafic deep teal #082F35, steel #73819A, Naafic gold #D6A52A) and light/dark theme
 src/test/                   screen tests and the fake-API harness
 ```
 

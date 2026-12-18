@@ -44,7 +44,7 @@ const refuseUnknown = (body, allowed, where = '') => {
 export const emptyDraft = () => ({
   identity: { displayName: { so: '', ar: '', en: '' }, shortName: { so: '', ar: '', en: '' }, tagline: { so: '', ar: '', en: '' } },
   font: DEFAULT_FONT,
-  colors: { primary: '#001d31', secondary: '#73819a', accent: '#d6982d' },
+  colors: { primary: '#082f35', secondary: '#73819a', accent: '#d6a52a' },
   palettes: null,
   assets: { logoLight: null, logoDark: null, logoPdf: null, favicon: null, appIcon: null },
 });

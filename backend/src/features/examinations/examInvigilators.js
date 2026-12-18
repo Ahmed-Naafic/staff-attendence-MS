@@ -92,12 +92,12 @@ export function invigilatorMatrixPdf(scope, m) {
   return { buffer, filename: matrixFilename(m, 'pdf'), missingCharacters: r.doc.missingCharacters };
 }
 
-const NAVY = '001D31';
-const GOLD = 'D6982D';
+const NAVY = '082F35';
+const GOLD = 'D6A52A';
 const styles = createStyles({
   title: { font: { bold: true, size: 14, color: 'FFFFFF' }, fill: NAVY, align: { v: 'center' } },
   sub: { font: { color: '4A566B' } },
-  header: { font: { bold: true, color: 'FFFFFF' }, fill: NAVY, align: { h: 'center', v: 'center', wrap: true }, border: { color: '0A2F4A', bottom: { style: 'medium', color: GOLD } } },
+  header: { font: { bold: true, color: 'FFFFFF' }, fill: NAVY, align: { h: 'center', v: 'center', wrap: true }, border: { color: '10353B', bottom: { style: 'medium', color: GOLD } } },
   label: { font: { bold: true }, fill: 'F1F4F8', border: 'thin', align: { v: 'center', wrap: true } },
   cell: { border: 'thin', align: { h: 'center', v: 'center', wrap: true } },
   empty: { border: 'thin', fill: 'FAFBFC', font: { color: '8794A8' }, align: { h: 'center', v: 'center' } },

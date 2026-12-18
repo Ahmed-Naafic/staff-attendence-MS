@@ -61,14 +61,14 @@ export function sendReportCsv(res, { role, report, code }) {
   res.status(200).set(fileHeaders('text/csv; charset=utf-8', reportFilename(code, report, 'csv'), report.students.length)).send(body);
 }
 
-const NAVY = '001D31';
-const GOLD = 'D6982D';
+const NAVY = '082F35';
+const GOLD = 'D6A52A';
 const styles = createStyles({
   title: { font: { bold: true, size: 16, color: 'FFFFFF' }, fill: NAVY, align: { v: 'center' } },
   label: { font: { bold: true, color: '4A566B' }, align: { v: 'top' } },
   value: { align: { v: 'top', wrap: true } },
   note: { font: { color: '4A566B' }, align: { v: 'top', wrap: true } },
-  header: { font: { bold: true, color: 'FFFFFF' }, fill: NAVY, align: { h: 'center', v: 'center', wrap: true }, border: { color: '0A2F4A', bottom: { style: 'medium', color: GOLD } } },
+  header: { font: { bold: true, color: 'FFFFFF' }, fill: NAVY, align: { h: 'center', v: 'center', wrap: true }, border: { color: '10353B', bottom: { style: 'medium', color: GOLD } } },
   text: { border: 'thin', align: { v: 'center' } },
   number: { border: 'thin', align: { h: 'center', v: 'center' } },
   low: { font: { bold: true, color: 'B42318' }, fill: 'FEF3F2', border: 'thin', align: { h: 'center', v: 'center' } },

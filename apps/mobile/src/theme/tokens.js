@@ -1,20 +1,20 @@
 /*
  * EduTrack design tokens for the Staff mobile app. The brand palette and the semantic light/dark
  * values are the web app's (apps/web/src/index.css, docs/design/design-system.md), so both apps
- * share one look. Components use the semantic names only, never raw hex values.
+ * share one look: the Naafic colours (navy* holds Naafic deep teal/teal, gold* Naafic gold). Components use the semantic names only, never raw hex values.
  */
 
 export const palette = {
-  navy900: '#001D31',
-  navy950: '#041521',
-  navy800: '#0A2F4A',
-  navy600: '#025584',
-  navy400: '#4B9AD4',
+  navy900: '#082F35',
+  navy950: '#051F23',
+  navy800: '#10353B',
+  navy600: '#006B68',
+  navy400: '#3AA8A2',
   steel500: '#73819A',
   steel50: '#F3F7FB',
-  gold500: '#D6982D',
-  gold400: '#F1B237',
-  gold600: '#C4871F',
+  gold500: '#D6A52A',
+  gold400: '#E3B843',
+  gold600: '#B78A03',
   white: '#FFFFFF',
 };
 
@@ -24,13 +24,13 @@ const light = {
   secondary: palette.steel500,
   accent: palette.gold500,
   accentPressed: palette.gold600,
-  accentSoft: '#FDF6E7',
+  accentSoft: '#FBF6E6',
   // Gold for text and large labels on light surfaces (gold500 itself is too light for text).
-  accentFg: '#9A6A12',
+  accentFg: '#795900',
   onAccent: palette.navy900,
   interactive: palette.navy600,
-  interactiveSoft: '#E0F0FE',
-  page: palette.steel50,
+  interactiveSoft: '#E6F3F2',
+  page: '#F5F9F8',
   surface: '#FFFFFF',
   muted: '#EEF3F8',
   fg: '#0D1932',
@@ -53,7 +53,7 @@ const light = {
   info: '#2B7FC1',
   infoSoft: '#E0F0FE',
   infoFg: '#0B4F82',
-  overlay: 'rgba(0, 29, 49, 0.55)',
+  overlay: 'rgba(8, 47, 53, 0.55)',
   // Brand surfaces (splash, success header)
   brand: palette.navy900,
   onBrand: '#FFFFFF',
@@ -69,23 +69,23 @@ const dark = {
   primary: palette.navy900,
   secondary: '#8E9DB1',
   accent: palette.gold400,
-  accentPressed: '#F1C25A',
-  accentSoft: 'rgba(241, 178, 55, 0.14)',
+  accentPressed: '#E8C55E',
+  accentSoft: 'rgba(227, 184, 67, 0.14)',
   accentFg: palette.gold400,
   onAccent: palette.navy900,
   interactive: palette.navy400,
-  interactiveSoft: 'rgba(75, 154, 212, 0.16)',
-  page: '#051622',
-  surface: '#081E2E',
-  muted: '#0B2232',
+  interactiveSoft: 'rgba(58, 168, 162, 0.16)',
+  page: '#061D21',
+  surface: '#0A2A2F',
+  muted: '#0D2F34',
   fg: '#E8EEF5',
   fgSecondary: '#B4C1D0',
   fgMuted: '#8E9DB1',
   fgInverse: '#0D1932',
   fgDisabled: '#4E5D70',
-  border: '#173049',
-  borderSubtle: '#102739',
-  borderInput: '#56708C',
+  border: '#17393E',
+  borderSubtle: '#10292D',
+  borderInput: '#567C80',
   success: '#22C07E',
   successSoft: 'rgba(34, 192, 126, 0.15)',
   successFg: '#5FE0A8',
@@ -104,8 +104,8 @@ const dark = {
   onBrandMuted: '#B4C1D0',
   geofence: 'rgba(34, 192, 126, 0.18)',
   geofenceBorder: 'rgba(34, 192, 126, 0.6)',
-  mapBackground: '#0B2232',
-  mapLine: '#173049',
+  mapBackground: '#0D2F34',
+  mapLine: '#17393E',
 };
 
 export const themes = { light, dark };

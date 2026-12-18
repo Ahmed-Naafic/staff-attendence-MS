@@ -21,7 +21,7 @@ import { verifyDeviceToken } from './deviceSchool.js';
  * still authorised by the signed-in session.
  */
 
-export const DEFAULT_THEME = '#001d31';
+export const DEFAULT_THEME = '#082f35';
 export const DEFAULT_BACKGROUND = '#f8fafc';
 const DEFAULT_DESCRIPTION = 'School management: attendance, students, examinations and fees.';
 // EduTrack's own icons (from the approved EduTrack app icon), served by the web app itself.
