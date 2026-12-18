@@ -261,3 +261,20 @@ Fees cancelled	Lacagaha waa la joojiyay	الرسوم ملغاة
 {money} on cancelled fees	{money} lacagaha la joojiyay	{money} على رسوم ملغاة
 All months	Bilaha oo dhan	كل الأشهر
 Monthly fees only, one column per month. Choose a month, or All months for the whole year.	Lacagaha bishii oo keliya, tiir bil kasta. Dooro bil, ama Bilaha oo dhan si aad u aragto sanadka oo dhan.	الرسوم الشهرية فقط، عمود لكل شهر. اختر شهرًا، أو كل الأشهر للسنة كاملة.
+Period {n} · {subject}	Xiisad {n} · {subject}	الحصة {n} · {subject}
+No check-ins on this day	Maalintan qofna ma soo diiwaan gelin	لا تسجيلات حضور في هذا اليوم
+In {time}	Soo galay {time}	دخول {time}
+Out {time}	Baxay {time}	خروج {time}
+Not checked out	Weli ma bixin	لم يسجل الخروج
+Opening…	Waa la furayaa…	جارٍ الفتح…
+Take now	Hadda qaad	سجّل الآن
+No classes on this day	Maalintan fasallo ma jiraan	لا فصول في هذا اليوم
+Classes with attendance appear here.	Fasallada leh xaadirinta halkan ayay ka muuqdaan.	تظهر هنا الفصول التي لها حضور.
+No school on this day	Maalintan dugsi ma jiro	لا دراسة في هذا اليوم
+Lessons (taken by the teachers)	Casharrada (macallimiinta ayaa qaada)	الحصص (يسجلها المعلمون)
+Reason for the correction (required after the deadline)	Sababta saxitaanka (waa qasab wakhtiga kadib)	سبب التصحيح (مطلوب بعد الموعد النهائي)
+Absences	Maqnaanshaha	الغياب
+Attendance report	Warbixinta xaadirinta	تقرير الحضور
+Every student, the lowest attendance first.	Arday kasta, kuwa xaadirintoodu ugu hooseyso ayaa ugu horreeya.	كل الطلاب، الأقل حضورًا أولًا.
+No guardian phone recorded	Taleefanka waalidka lama diiwaan gelin	لم يُسجَّل هاتف ولي الأمر
+WhatsApp message	Fariinta WhatsApp	رسالة واتساب

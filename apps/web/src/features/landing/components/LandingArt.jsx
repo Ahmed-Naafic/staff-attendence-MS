@@ -14,18 +14,18 @@ export function EduTrackMark({ className }) {
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`${id}t`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffd86f" />
-          <stop offset="1" stopColor="#e8a11b" />
+          <stop offset="0" stopColor="#ffd66f" />
+          <stop offset="1" stopColor="#e8ae1b" />
         </linearGradient>
         <linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e9a420" />
-          <stop offset="1" stopColor="#b97609" />
+          <stop offset="0" stopColor="#e9b020" />
+          <stop offset="1" stopColor="#795900" />
         </linearGradient>
       </defs>
       <path d="M24 7 2 17.5 24 28l22-10.5Z" fill={`url(#${id}t)`} />
       <path d="M11 22.5v9.2c0 3.6 5.8 6.8 13 6.8s13-3.2 13-6.8v-9.2L24 29Z" fill={`url(#${id}b)`} />
-      <path d="M41 19.5v10.5" stroke="#ffd86f" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="41" cy="32" r="2.6" fill="#ffd86f" />
+      <path d="M41 19.5v10.5" stroke="#ffd66f" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="41" cy="32" r="2.6" fill="#ffd66f" />
     </svg>
   );
 }
@@ -37,18 +37,18 @@ export function GraduationCap() {
     <svg viewBox="0 0 320 230" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`${id}top`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3a5a8f" />
-          <stop offset="0.45" stopColor="#1a2f55" />
-          <stop offset="1" stopColor="#0b1a33" />
+          <stop offset="0" stopColor="#3a898f" />
+          <stop offset="0.45" stopColor="#1a5155" />
+          <stop offset="1" stopColor="#0b3033" />
         </linearGradient>
         <linearGradient id={`${id}skull`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#142a4d" />
-          <stop offset="1" stopColor="#060f1f" />
+          <stop offset="0" stopColor="#14494d" />
+          <stop offset="1" stopColor="#061d1f" />
         </linearGradient>
         <linearGradient id={`${id}gold`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#b8780c" />
-          <stop offset="0.5" stopColor="#ffd36b" />
-          <stop offset="1" stopColor="#c58410" />
+          <stop offset="0" stopColor="#b8870c" />
+          <stop offset="0.5" stopColor="#e8c55e" />
+          <stop offset="1" stopColor="#c59210" />
         </linearGradient>
         <radialGradient id={`${id}shine`} cx="0.35" cy="0.3" r="0.6">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.35" />
@@ -62,15 +62,15 @@ export function GraduationCap() {
       {/* board */}
       <path d="M160 22 L312 82 L172 146 L8 86 Z" fill={`url(#${id}top)`} />
       <path d="M160 22 L312 82 L172 146 L8 86 Z" fill={`url(#${id}shine)`} />
-      <path d="M8 86 L172 146 L172 156 L8 95 Z" fill="#0a1830" />
-      <path d="M172 146 L312 82 L312 91 L172 156 Z" fill="#132a4e" />
+      <path d="M8 86 L172 146 L172 156 L8 95 Z" fill="#0a2d30" />
+      <path d="M172 146 L312 82 L312 91 L172 156 Z" fill="#134a4e" />
       {/* button and cord */}
       <ellipse cx="162" cy="84" rx="10" ry="6" fill={`url(#${id}gold)`} />
       <path d="M162 84 C120 96 70 108 52 120 L50 170" stroke={`url(#${id}gold)`} strokeWidth="5" fill="none" strokeLinecap="round" />
       {/* tassel */}
       <path d="M50 166 l-12 50 h26 Z" fill={`url(#${id}gold)`} />
-      <rect x="43" y="160" width="14" height="12" rx="3" fill="#e9a420" />
-      <path d="M41 182 l-4 30 M47 182 l-2 32 M53 182 l1 32 M59 182 l3 30" stroke="#8a5a08" strokeWidth="1.2" opacity="0.6" />
+      <rect x="43" y="160" width="14" height="12" rx="3" fill="#e9b020" />
+      <path d="M41 182 l-4 30 M47 182 l-2 32 M53 182 l1 32 M59 182 l3 30" stroke="#8a6508" strokeWidth="1.2" opacity="0.6" />
     </svg>
   );
 }
@@ -93,16 +93,16 @@ export function BookStack({ variant = 'hero' }) {
     <svg viewBox="0 0 300 170" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`${id}blue`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3d78d8" />
-          <stop offset="1" stopColor="#173e86" />
+          <stop offset="0" stopColor="#3dced8" />
+          <stop offset="1" stopColor="#177f86" />
         </linearGradient>
         <linearGradient id={`${id}gold`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffd36b" />
-          <stop offset="1" stopColor="#c8860f" />
+          <stop offset="0" stopColor="#e8c55e" />
+          <stop offset="1" stopColor="#c8940f" />
         </linearGradient>
         <linearGradient id={`${id}pages`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff8e6" />
-          <stop offset="1" stopColor="#e2d3b0" />
+          <stop offset="1" stopColor="#e2d4b0" />
         </linearGradient>
       </defs>
       {books.map((b) => (
@@ -110,8 +110,8 @@ export function BookStack({ variant = 'hero' }) {
           <rect x={b.x} y={b.y} width={b.w} height="42" rx="7" fill={`url(#${id}${b.cover})`} />
           <rect x={b.x + 14} y={b.y + 8} width={b.w - 22} height="26" rx="3" fill={`url(#${id}pages)`} />
           <path d={`M${b.x + 14} ${b.y + 15} h${b.w - 22} M${b.x + 14} ${b.y + 21} h${b.w - 22} M${b.x + 14} ${b.y + 27} h${b.w - 22}`} stroke="#cdbb91" strokeWidth="1" />
-          <rect x={b.x} y={b.y} width="16" height="42" rx="6" fill={b.cover === 'gold' ? '#b8780c' : '#122f66'} />
-          <rect x={b.x + 4} y={b.y + 6} width="2" height="30" rx="1" fill={b.cover === 'gold' ? '#ffe39a' : '#f5b82e'} />
+          <rect x={b.x} y={b.y} width="16" height="42" rx="6" fill={b.cover === 'gold' ? '#b8870c' : '#126066'} />
+          <rect x={b.x + 4} y={b.y + 6} width="2" height="30" rx="1" fill={b.cover === 'gold' ? '#ffe29a' : '#d6a52a'} />
           <rect x={b.x} y={b.y} width={b.w} height="6" rx="3" fill="#ffffff" opacity="0.18" />
         </g>
       ))}
@@ -126,16 +126,16 @@ export function SchoolBuilding() {
     <svg viewBox="0 0 320 250" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`${id}wall`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fbf3e2" />
+          <stop offset="0" stopColor="#fbf4e2" />
           <stop offset="1" stopColor="#d9c8a6" />
         </linearGradient>
         <linearGradient id={`${id}roof`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#4d82d6" />
-          <stop offset="1" stopColor="#1f4b97" />
+          <stop offset="0" stopColor="#4dcdd6" />
+          <stop offset="1" stopColor="#1f8f97" />
         </linearGradient>
         <linearGradient id={`${id}win`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe08a" />
-          <stop offset="1" stopColor="#f0a92a" />
+          <stop offset="0" stopColor="#ffde8a" />
+          <stop offset="1" stopColor="#f0b82a" />
         </linearGradient>
         <radialGradient id={`${id}tree`} cx="0.4" cy="0.35" r="0.7">
           <stop offset="0" stopColor="#6fcf5a" />
@@ -143,7 +143,7 @@ export function SchoolBuilding() {
         </radialGradient>
       </defs>
       {/* ground */}
-      <ellipse cx="170" cy="232" rx="150" ry="14" fill="#0a1f3d" opacity="0.8" />
+      <ellipse cx="170" cy="232" rx="150" ry="14" fill="#0a3a3d" opacity="0.8" />
       {/* side wings */}
       <rect x="20" y="118" width="80" height="104" fill={`url(#${id}wall)`} />
       <rect x="240" y="118" width="74" height="104" fill={`url(#${id}wall)`} />
@@ -156,27 +156,27 @@ export function SchoolBuilding() {
       {/* pediment */}
       <path d="M82 100 L169 48 L256 100 Z" fill={`url(#${id}wall)`} stroke="#c9b48a" strokeWidth="2" />
       <path d="M76 102 L169 42 L262 102 L256 106 L169 50 L82 106 Z" fill={`url(#${id}roof)`} />
-      <circle cx="169" cy="80" r="11" fill="#f5b82e" stroke="#b8780c" strokeWidth="2" />
-      <path d="M169 72 v8 l5 4" stroke="#7a4f00" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <circle cx="169" cy="80" r="11" fill="#d6a52a" stroke="#b8870c" strokeWidth="2" />
+      <path d="M169 72 v8 l5 4" stroke="#7a5700" strokeWidth="2" fill="none" strokeLinecap="round" />
       {/* name */}
-      <rect x="112" y="102" width="114" height="22" rx="3" fill="#f3e6c8" stroke="#c9b48a" />
-      <text x="169" y="118" textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight="800" fontSize="15" letterSpacing="2" fill="#1f3b6e">
+      <rect x="112" y="102" width="114" height="22" rx="3" fill="#f3e7c8" stroke="#c9b48a" />
+      <text x="169" y="118" textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight="800" fontSize="15" letterSpacing="2" fill="#1f696e">
        {t('SCHOOL')}
       </text>
       {/* columns */}
       {[104, 128, 200, 224].map((x) => (
-        <rect key={x} x={x} y="128" width="11" height="90" fill="#fffaf0" stroke="#d6c39c" />
+        <rect key={x} x={x} y="128" width="11" height="90" fill="#fffbf0" stroke="#d6c39c" />
       ))}
       {/* door */}
       <rect x="150" y="150" width="38" height="70" rx="3" fill="#7a4a1d" />
       <rect x="153" y="154" width="15" height="62" fill={`url(#${id}win)`} opacity="0.9" />
       <rect x="170" y="154" width="15" height="62" fill={`url(#${id}win)`} opacity="0.9" />
       {/* steps */}
-      <rect x="128" y="218" width="82" height="6" fill="#e9dcc0" />
+      <rect x="128" y="218" width="82" height="6" fill="#e9ddc0" />
       <rect x="120" y="224" width="98" height="6" fill="#d5c39f" />
       {/* flag */}
       <rect x="168" y="6" width="3" height="40" fill="#d9c8a6" />
-      <path d="M171 8 C185 4 192 14 206 10 L206 28 C192 32 185 22 171 26 Z" fill="#f5b82e" />
+      <path d="M171 8 C185 4 192 14 206 10 L206 28 C192 32 185 22 171 26 Z" fill="#d6a52a" />
       {/* trees */}
       <rect x="10" y="196" width="6" height="28" fill="#6b4421" />
       <circle cx="13" cy="186" r="20" fill={`url(#${id}tree)`} />

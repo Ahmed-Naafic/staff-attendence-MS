@@ -8,8 +8,8 @@ import { colName, createStyles, rowXml, sheetXml, workbookBuffer } from '../../c
  */
 
 const DAY_NAMES = { MON: 'Monday', TUE: 'Tuesday', WED: 'Wednesday', THU: 'Thursday', FRI: 'Friday', SAT: 'Saturday', SUN: 'Sunday' };
-const NAVY = '001D31';
-const GOLD = 'D6982D';
+const NAVY = '082F35';
+const GOLD = 'D6A52A';
 
 const subjectText = (s) => s?.name ?? '';
 const teacherText = (t) => t?.name ?? '';
@@ -83,7 +83,7 @@ const headers = (type, filename) => ({ 'Content-Type': type, 'Content-Dispositio
 const styles = createStyles({
   title: { font: { bold: true, size: 14, color: 'FFFFFF' }, fill: NAVY, align: { v: 'center' } },
   sub: { font: { color: '4A566B' } },
-  header: { font: { bold: true, color: 'FFFFFF' }, fill: NAVY, align: { h: 'center', v: 'center', wrap: true }, border: { color: '0A2F4A', bottom: { style: 'medium', color: GOLD } } },
+  header: { font: { bold: true, color: 'FFFFFF' }, fill: NAVY, align: { h: 'center', v: 'center', wrap: true }, border: { color: '10353B', bottom: { style: 'medium', color: GOLD } } },
   label: { font: { bold: true }, fill: 'F1F4F8', border: 'thin', align: { v: 'center', wrap: true } },
   cell: { border: 'thin', align: { h: 'center', v: 'center', wrap: true } },
   empty: { border: 'thin', fill: 'FAFBFC' },

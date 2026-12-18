@@ -369,10 +369,10 @@ export function reportPdf(report, { schoolName, filters, lang = 'en', brand = nu
 }
 
 /** Excel styles in the school's colours (primary for the title and header, accent for the header line), else EduTrack's. */
-const stylesFor = (primary = '001D31', accent = 'D6982D') => createStyles({
+const stylesFor = (primary = '082F35', accent = 'D6A52A') => createStyles({
   title: { font: { bold: true, size: 14, color: 'FFFFFF' }, fill: primary, align: { v: 'center' } },
   sub: { font: { color: '4A566B' } },
-  header: { font: { bold: true, color: 'FFFFFF' }, fill: primary, align: { h: 'center', v: 'center', wrap: true }, border: { color: '0A2F4A', bottom: { style: 'medium', color: accent } } },
+  header: { font: { bold: true, color: 'FFFFFF' }, fill: primary, align: { h: 'center', v: 'center', wrap: true }, border: { color: '10353B', bottom: { style: 'medium', color: accent } } },
   cell: { border: 'thin', align: { v: 'center', wrap: true } },
   number: { border: 'thin', align: { h: 'right', v: 'center' } },
   total: { font: { bold: true }, fill: 'F1F4F8', border: 'thin', align: { v: 'center' } },
@@ -385,7 +385,7 @@ export function reportXlsx(report, { filters, lang = 'en', brand = null } = {}) 
   const tr = translatorFor(lang);
   const r = localizeReport(report, lang);
   const readable = (hex) => /^#[0-9a-f]{6}$/.test(hex ?? '') && contrast('#ffffff', hex) >= 3;
-  const st = readable(brand?.primary) ? stylesFor(brand.primary.slice(1).toUpperCase(), /^#[0-9a-f]{6}$/.test(brand.accent ?? '') ? brand.accent.slice(1).toUpperCase() : 'D6982D') : styles;
+  const st = readable(brand?.primary) ? stylesFor(brand.primary.slice(1).toUpperCase(), /^#[0-9a-f]{6}$/.test(brand.accent ?? '') ? brand.accent.slice(1).toUpperCase() : 'D6A52A') : styles;
   const S = st.id;
   const width = Math.max(1, r.columns.length);
   const last = colName(width - 1);

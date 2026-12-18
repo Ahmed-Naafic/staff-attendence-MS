@@ -175,9 +175,9 @@ function filled(color, ratio = 4.5) {
  * construction (the colours are moved, keeping their hue, where needed).
  */
 export function generatePalettes(colors) {
-  const primary = normalizeHex(colors?.primary) ?? '#001d31';
+  const primary = normalizeHex(colors?.primary) ?? '#082f35';
   const secondary = normalizeHex(colors?.secondary) ?? '#73819a';
-  const accent = normalizeHex(colors?.accent) ?? '#d6982d';
+  const accent = normalizeHex(colors?.accent) ?? '#d6a52a';
   return { light: lightPalette(primary, secondary, accent), dark: darkPalette(primary, secondary, accent) };
 }
 

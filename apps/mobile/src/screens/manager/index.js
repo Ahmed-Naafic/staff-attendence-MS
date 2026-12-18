@@ -1,10 +1,11 @@
 /*
- * Manager workspace (docs/mobile/workspaces.md): Home · Students · Attendance · More. Fee Management
+ * Manager workspace (docs/mobile/workspaces.md): Home · Students · Attendance · More (with the
+ * attendance report). Fee Management
  * uses the shared fee screens (registered with the Accountant workspace) on the Manager API.
  */
 import MoreScreen from '../more/MoreScreen';
+import { ManagerAttendanceReportScreen, ManagerAttendanceScreen, ManagerStudentAttendanceScreen, SessionMarksScreen } from './ManagerAttendanceScreens';
 import {
-  ManagerAttendanceScreen,
   ManagerClassesScreen,
   ManagerDuplicatesScreen,
   ManagerExamsScreen,
@@ -14,10 +15,10 @@ import {
   ManagerStaffScreen,
   ManagerStudentScreen,
   ManagerStudentsScreen,
-  SessionMarksScreen,
 } from './ManagerScreens';
 import ManagerDevicesScreen from '../devices/ManagerDevicesScreen';
-
+
+
 import { t } from '../../i18n/index.js';
 export const managerTabs = [
   { name: 'ManagerHome', label: t('Home'), component: ManagerHomeScreen, icon: 'home' },
@@ -31,6 +32,8 @@ export const managerStack = [
   ['ManagerDuplicates', ManagerDuplicatesScreen],
   ['ManagerRegisterStudent', ManagerRegisterStudentScreen],
   ['SessionMarks', SessionMarksScreen],
+  ['ManagerAttendanceReport', ManagerAttendanceReportScreen],
+  ['ManagerStudentAttendance', ManagerStudentAttendanceScreen],
   ['ManagerStaff', ManagerStaffScreen],
   ['ManagerClasses', ManagerClassesScreen],
   ['ManagerSectionTimetable', ManagerSectionTimetableScreen],

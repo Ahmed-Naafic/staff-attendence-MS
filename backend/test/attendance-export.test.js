@@ -389,7 +389,7 @@ describe('Excel: Overview and Attendance Records', () => {
     assert.match(book.files['xl/workbook.xml'], /'Attendance Records'!\$A\$2:\$K\$24/);
     // Header: navy with white text; dates are real dates shown as yyyy-mm-dd.
     const header = styleColours(book.files, sheet.cells.get('A2').style);
-    assert.deepEqual([header.fill, header.font], ['001D31', 'FFFFFF']);
+    assert.deepEqual([header.fill, header.font], ['082F35', 'FFFFFF']);
     assert.equal(sheet.cells.get('A3').type, 'n');
     assert.match(book.files['xl/styles.xml'], new RegExp(`<numFmt numFmtId="${styleColours(book.files, sheet.cells.get('A3').style).numFmt}" formatCode="yyyy-mm-dd"/>`));
     // Restrained status colours: Present green, Late amber; Missing >24h dark red text on a pale fill.

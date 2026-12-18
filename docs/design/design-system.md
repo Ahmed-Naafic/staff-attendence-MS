@@ -19,11 +19,13 @@ The visual foundation for the EduTrack web application. Visual references: `docs
 
 | Role | Color | Used for |
 |---|---|---|
-| Primary — **Navy** | `navy-900` `#001D31` | Sidebar, brand structure, text on gold |
+| Primary — **Naafic deep teal** | `navy-900` `#082F35` (teal `navy-600` `#006B68` for links and focus) | Sidebar, brand structure, text on gold |
 | Secondary — **Steel** | `steel-500` `#73819A` | Supporting elements, secondary text and borders (text uses darker steel shades for contrast) |
-| Accent — **Gold** | `gold-500` `#D6982D` (dark theme `gold-400` `#F1B237`) | Primary actions, active navigation, selected tabs, highlights |
+| Accent — **Naafic gold** | `gold-500` `#D6A52A` (dark theme `gold-400` `#E3B843`) | Primary actions, active navigation, selected tabs, highlights |
 
 Full raw scales (`navy-50…950`, `steel-50…900`, `gold-50…800`) exist in `index.css` for defining tokens; components should not use them directly.
+
+The palette is the Naafic one (the NAFICTECH website: deep teal `#082F35`, teal `#006B68`, gold `#D6A52A`). The `navy-*` scale keeps its name but holds the Naafic teals, so every token and component follows. The mobile app (`apps/mobile/src/theme/tokens.js`), the Excel exports and the school-branding defaults use the same values. A school's own brand colours (School branding) still replace these for that school; the Naafic colours are only the default for schools without their own.
 
 ## Theme
 

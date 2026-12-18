@@ -96,8 +96,8 @@ export async function sendCsvExport(res, role, base, filters) {
 
 // ---- Excel -----------------------------------------------------------------------------------
 
-const NAVY = '001D31';
-const GOLD = 'D6982D';
+const NAVY = '082F35';
+const GOLD = 'D6A52A';
 const STYLE_DEFS = {
   title: { font: { bold: true, size: 18, color: 'FFFFFF' }, fill: NAVY, align: { v: 'center' } },
   subtitle: { font: { bold: true, size: 12, color: 'FFFFFF' }, fill: NAVY, align: { v: 'center' } },
@@ -123,7 +123,7 @@ const STYLE_DEFS = {
     font: { bold: true, color: 'FFFFFF' },
     fill: NAVY,
     align: { h: 'center', v: 'center', wrap: true },
-    border: { color: '0A2F4A', bottom: { style: 'medium', color: GOLD } },
+    border: { color: '10353B', bottom: { style: 'medium', color: GOLD } },
   },
   text: { border: 'thin', align: { v: 'center' } },
   date: { border: 'thin', align: { h: 'center', v: 'center' }, numFmt: 'yyyy-mm-dd' },

@@ -124,7 +124,7 @@ function MiniDashboard() {
               <svg viewBox="0 0 42 42">
                 <circle cx="21" cy="21" r="15.9" fill="none" stroke="rgb(255 255 255 / 0.1)" strokeWidth="5" />
                 <circle cx="21" cy="21" r="15.9" fill="none" stroke="#22d3a0" strokeWidth="5" strokeDasharray="78 22" strokeDashoffset="25" strokeLinecap="round" />
-                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#f5b82e" strokeWidth="5" strokeDasharray="10 90" strokeDashoffset="47" strokeLinecap="round" />
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#d6a52a" strokeWidth="5" strokeDasharray="10 90" strokeDashoffset="47" strokeLinecap="round" />
                 <text x="21" y="23.5" textAnchor="middle" fontSize="7" fontWeight="700" fill="#fff">
                   78%
                 </text>

@@ -14,18 +14,21 @@
   --shadow-*: initial;
   --text-*: initial;
 
-  /* ---------- Brand palette (raw values; prefer semantic tokens) ---------- */
-  --color-navy-50: #eef4f9;
-  --color-navy-100: #d7e5f0;
-  --color-navy-200: #afc9df;
-  --color-navy-300: #7fa6c6;
-  --color-navy-400: #4b9ad4;
-  --color-navy-500: #1f6394;
-  --color-navy-600: #025584;
-  --color-navy-700: #03446b;
-  --color-navy-800: #0a2f4a;
-  --color-navy-900: #001d31;
-  --color-navy-950: #041521;
+  /* ---------- Brand palette (raw values; prefer semantic tokens) ----------
+     The Naafic colours (the NAFICTECH website): the navy-* scale holds Naafic deep teal / teal
+     (900 #082f35, 600 #006b68) and gold-* Naafic gold (500 #d6a52a). The names are kept so every
+     usage follows. A school's own brand colours still replace these (school branding). */
+  --color-navy-50: #e6f3f2;
+  --color-navy-100: #cce6e4;
+  --color-navy-200: #99cdc9;
+  --color-navy-300: #66b4ae;
+  --color-navy-400: #3aa8a2;
+  --color-navy-500: #128581;
+  --color-navy-600: #006b68;
+  --color-navy-700: #00504d;
+  --color-navy-800: #10353b;
+  --color-navy-900: #082f35;
+  --color-navy-950: #051f23;
 
   --color-steel-50: #f3f7fb;
   --color-steel-100: #e6ecf3;
@@ -38,15 +41,15 @@
   --color-steel-800: #2f3a4c;
   --color-steel-900: #1c2534;
 
-  --color-gold-50: #fdf6e7;
-  --color-gold-100: #fbeac4;
-  --color-gold-200: #f5d48a;
-  --color-gold-300: #f1c25a;
-  --color-gold-400: #f1b237;
-  --color-gold-500: #d6982d;
-  --color-gold-600: #c4871f;
-  --color-gold-700: #946115;
-  --color-gold-800: #6e4810;
+  --color-gold-50: #fbf6e6;
+  --color-gold-100: #f6e9c2;
+  --color-gold-200: #eed68c;
+  --color-gold-300: #e8c55e;
+  --color-gold-400: #e3b843;
+  --color-gold-500: #d6a52a;
+  --color-gold-600: #b78a03;
+  --color-gold-700: #795900;
+  --color-gold-800: #5c4400;
 
   /* ---------- Semantic tokens: light theme (default) ---------- */
 
@@ -62,7 +65,7 @@
   /* Interactive (links, checked controls, current page) */
   --color-interactive: var(--color-navy-600);
   --color-interactive-hover: var(--color-navy-700);
-  --color-interactive-soft: #e0f0fe;
+  --color-interactive-soft: #e6f3f2;
   --color-on-interactive: #ffffff;
 
   /* Primary action (Button variant "primary"): navy in light, gold in dark */
@@ -75,7 +78,7 @@
   --color-logo-tile: #ffffff;
 
   /* Backgrounds */
-  --color-page: #f2f5f9;
+  --color-page: #f5f9f8;
   --color-surface: #ffffff;
   --color-elevated: #ffffff;
   --color-muted: #f0f4f8;
@@ -124,7 +127,7 @@
 
   /* Focus, overlay, tooltip */
   --color-focus: var(--color-navy-600);
-  --color-overlay: rgb(4 21 33 / 0.5);
+  --color-overlay: rgb(5 31 35 / 0.5);
   --color-tooltip: var(--color-navy-900); /* text: fg-inverse */
 
   /* Sidebar: deep navy in both themes, so navigation stands apart from the content.
@@ -213,24 +216,24 @@
   --color-secondary: var(--color-steel-400);
   --color-accent: var(--color-gold-400);
   --color-accent-hover: var(--color-gold-300);
-  --color-accent-soft: rgb(241 178 55 / 0.14);
+  --color-accent-soft: rgb(227 184 67 / 0.14);
   --color-accent-fg: var(--color-gold-400);
   --color-on-accent: var(--color-navy-900);
 
   --color-interactive: var(--color-navy-400);
-  --color-interactive-hover: #6aaee0;
-  --color-interactive-soft: rgb(75 154 212 / 0.16);
+  --color-interactive-hover: #6cc3bd;
+  --color-interactive-soft: rgb(58 168 162 / 0.16);
   --color-on-interactive: var(--color-navy-950);
 
-  --color-primary-action: #e5b13b;
+  --color-primary-action: #e3b843;
   --color-primary-action-hover: var(--color-gold-300);
   --color-on-primary-action: var(--color-navy-900);
 
-  /* Deep navy page shared with the sidebar; cards are slightly lighter navy */
-  --color-page: #071c2b;
-  --color-surface: #0c2739;
-  --color-elevated: #113046;
-  --color-muted: #0f2b3f;
+  /* Deep teal page shared with the sidebar; cards are slightly lighter teal */
+  --color-page: #061d21;
+  --color-surface: #0a2a2f;
+  --color-elevated: #0f3439;
+  --color-muted: #0d2f34;
 
   --color-fg: #e8eef5;
   --color-fg-secondary: #b4c1d0;
@@ -238,10 +241,10 @@
   --color-fg-inverse: #0d1932;
   --color-fg-disabled: #4e5d70;
 
-  --color-border: #173049;
-  --color-border-strong: #2c4a66;
-  --color-border-subtle: #102739;
-  --color-border-input: #56708c;
+  --color-border: #17393e;
+  --color-border-strong: #2b5258;
+  --color-border-subtle: #10292d;
+  --color-border-input: #567c80;
 
   --color-success: #22c07e;
   --color-success-soft: rgb(34 192 126 / 0.15);
@@ -262,15 +265,15 @@
   --color-brand-navy: var(--color-navy-300);
   --color-brand-gold: var(--color-gold-400);
   --color-brand-steel: var(--color-steel-500);
-  --color-tile-navy: rgb(75 154 212 / 0.16);
+  --color-tile-navy: rgb(58 168 162 / 0.16);
   --color-tile-navy-fg: var(--color-navy-200);
-  --color-tile-gold: rgb(241 178 55 / 0.14);
+  --color-tile-gold: rgb(227 184 67 / 0.14);
   --color-tile-gold-fg: var(--color-gold-300);
   --color-tile-steel: rgb(142 157 177 / 0.16);
   --color-tile-steel-fg: var(--color-steel-200);
 
   --color-focus: var(--color-gold-400);
-  --color-overlay: rgb(0 8 15 / 0.7);
+  --color-overlay: rgb(0 12 14 / 0.7);
   --color-tooltip: var(--color-steel-100);
 
   --color-sidebar: var(--color-page);
@@ -279,7 +282,7 @@
   --color-sidebar-fg-muted: var(--color-steel-400);
   --color-sidebar-hover: rgb(255 255 255 / 0.07);
   --color-sidebar-hover-fg: #ffffff;
-  --color-sidebar-active: #fbbf24; /* bright gold */
+  --color-sidebar-active: var(--color-gold-300); /* bright gold */
   --color-sidebar-active-fg: var(--color-navy-900);
   --color-sidebar-active-bar: var(--color-navy-900);
   --color-sidebar-badge-fg: var(--color-gold-300);

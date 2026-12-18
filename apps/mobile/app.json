@@ -17,7 +17,7 @@
     "android": {
       "package": "com.edutrack.staff",
       "adaptiveIcon": {
-        "backgroundColor": "#001D31",
+        "backgroundColor": "#082F35",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -44,12 +44,12 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#001D31",
+          "backgroundColor": "#082F35",
           "image": "./assets/splash-icon.png",
           "imageWidth": 192,
           "resizeMode": "contain",
           "dark": {
-            "backgroundColor": "#001D31",
+            "backgroundColor": "#082F35",
             "image": "./assets/splash-icon.png"
           }
         }
@@ -70,7 +70,7 @@
         "expo-notifications",
         {
           "icon": "./assets/android-icon-monochrome.png",
-          "color": "#001D31",
+          "color": "#082F35",
           "defaultChannel": "default"
         }
       ],

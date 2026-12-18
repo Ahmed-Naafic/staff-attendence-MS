@@ -153,7 +153,7 @@ export function BrandingProvider({ children }) {
 
 const EDUTRACK_FAVICON = '/icons/favicon-48.png';
 const EDUTRACK_TOUCH_ICON = '/icons/apple-touch-icon.png';
-const EDUTRACK_THEME = '#001d31';
+const EDUTRACK_THEME = '#082f35';
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
 /** One <link> or <meta> of the page head, created when missing. */
