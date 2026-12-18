@@ -3,6 +3,7 @@
  * student attendance correction (an excuse needs a reason; the server records it).
  */
 import { fireEvent, screen } from '@testing-library/react-native';
+import { Linking } from 'react-native';
 import { resetDatabaseForTests } from '../db/database';
 import { createServer, renderApp, storeSession } from './harness';
 
@@ -12,8 +13,8 @@ const routes = (extra = {}) => ({
   'GET /api/manager/branch': () => [200, { branch: { id: 'b1', code: 'B1', name: 'Main Campus' }, school: { id: 's1', name: 'City School' } }],
   'GET /api/manager/dashboard': () => [200, { kpis: { students: { value: 320 }, staff: { value: 24 }, classes: { value: 8 }, sections: { value: 12 }, fees: null }, attendanceToday: { sections: 12, sectionsTaken: 9, sessionsMissing: 3 }, alerts: [{ key: 'missing', tone: 'warning', title: 'Attendance not taken', count: 3 }] }],
   'GET /api/manager/attendance/records': () => [200, { items: [{ id: 'r1', staff: { id: 'st', name: 'Ayaan Ahmed' }, shift: { name: 'Main' }, status: 'LATE', checkIn: { time: '07:58' }, checkOut: null }] }],
-  'GET /api/manager/student-attendance/day': () => [200, { date: '2026-11-27', totals: { sessions: 1, taken: 1 }, items: [{ section: { id: 'sec', displayName: 'Grade 7A' }, schoolDay: true, halves: [{ half: 'whole', session: { id: 'ses-1' } }], lessons: [] }] }],
-  'GET /api/manager/student-attendance/sessions/ses-1': () => [200, { students: [{ student: { id: 'a', name: 'Amina Hassan' }, status: 'absent', version: 2 }] }],
+  'GET /api/manager/student-attendance/day': () => [200, { date: '2026-11-27', totals: { sessions: 1, taken: 1 }, items: [{ section: { id: 'sec', displayName: 'Grade 7A' }, schoolDay: true, halves: [{ half: 'whole_day', start: '07:30', end: '12:30', state: 'open', status: 'incomplete', canTake: true, session: { id: 'ses-1' } }], lessons: [] }] }],
+  'GET /api/manager/student-attendance/sessions/ses-1': () => [200, { session: { id: 'ses-1', date: '2026-11-27', start: '07:30', end: '12:30', state: 'open' }, canMark: true, counts: { present: 0, absent: 1, late: 0, notMarked: 0 }, students: [{ student: { id: 'a', name: 'Amina Hassan', number: 'C0001' }, status: 'absent', effective: 'absent', version: 2 }] }],
   ...extra,
 });
 
@@ -46,7 +47,7 @@ test('a Manager corrects a student mark; an excuse needs a reason', async () => 
   );
   await renderApp(server);
   await fireEvent.press(await screen.findByTestId('action-student-att'));
-  await fireEvent.press(await screen.findByText('Day'));
+  await fireEvent.press(await screen.findByTestId('chip-sec-h-whole_day'));
   await fireEvent.press(await screen.findByTestId('mark-a-excused'));
   expect(screen.getByTestId('save-session-marks')).toBeDisabled();
   await fireEvent.changeText(screen.getByTestId('reason-a'), 'Hospital visit');
@@ -230,4 +231,84 @@ test('a Manager registers a student with one Full name box (split into first, mi
   expect(await screen.findByText('C0050')).toBeOnTheScreen();
   expect(sent.confirmDuplicate).toBe(true);
   expect(tries).toBe(2);
+});
+
+test('a Manager takes a daily session not taken yet, then marks the rest present', async () => {
+  let opened = null;
+  let sent = null;
+  const server = createServer(
+    routes({
+      'GET /api/manager/student-attendance/day': () => [200, { date: '2026-11-27', today: '2026-11-27', totals: { sessions: 2, taken: 0, complete: 0, missing: 0 }, items: [{ section: { id: 'sec', displayName: 'Grade 7A' }, students: 2, schoolDay: true, halves: [{ half: 'before_break', state: 'open', status: 'open', canTake: true, session: null }, { half: 'after_break', state: 'upcoming', status: 'upcoming', canTake: false, session: null }], lessons: [{ period: 1, subject: { name: 'Maths' }, state: 'open', status: 'open', session: null }] }] }],
+      'POST /api/manager/student-attendance/sessions': ({ body }) => {
+        opened = body;
+        return [201, { session: { id: 'ses-2' } }];
+      },
+      'GET /api/manager/student-attendance/sessions/ses-2': () => [200, { session: { id: 'ses-2', date: '2026-11-27', state: 'open' }, canMark: true, counts: { present: 0, absent: 0, late: 0, notMarked: 2 }, students: [{ student: { id: 'a', name: 'Amina Hassan' }, status: null, version: 1 }, { student: { id: 'b', name: 'Bashir Ali' }, status: null, version: 1 }] }],
+      'PUT /api/manager/student-attendance/sessions/ses-2/marks': ({ body }) => {
+        sent = body;
+        return [200, {}];
+      },
+    }),
+  );
+  await renderApp(server);
+  await fireEvent.press(await screen.findByTestId('action-student-att'));
+  expect(await screen.findByText('Before the break')).toBeOnTheScreen();
+  expect(screen.getByText('After the break')).toBeOnTheScreen();
+  expect(screen.getByText('Period 1 · Maths')).toBeOnTheScreen();
+  expect(screen.getByTestId('chip-sec-h-after_break')).toBeDisabled();
+  expect(screen.getByTestId('chip-sec-l-1')).toBeDisabled();
+  await fireEvent.press(screen.getByTestId('chip-sec-h-before_break'));
+  expect(opened).toEqual({ section: 'sec', date: '2026-11-27', half: 'before_break' });
+  await fireEvent.press(await screen.findByTestId('rest-present'));
+  await fireEvent.press(screen.getByTestId('mark-b-absent'));
+  await fireEvent.press(screen.getByTestId('save-session-marks'));
+  expect(await screen.findByText(/The server recorded the changes/)).toBeOnTheScreen();
+  expect(sent).toEqual({ marks: [{ student: 'a', status: 'present', version: 1 }, { student: 'b', status: 'absent', version: 1 }] });
+});
+
+test('the Attendance tab goes back a day and returns to today', async () => {
+  const server = createServer(routes({ 'GET /api/manager/attendance/records': () => [200, { items: [], filters: { from: '2026-11-27', to: '2026-11-27' } }] }));
+  await renderApp(server);
+  await fireEvent.press(await screen.findByTestId('action-staff-att'));
+  expect(await screen.findByText('2026-11-27')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId('day-previous'));
+  expect(await screen.findByText('2026-11-26')).toBeOnTheScreen();
+  expect(server.calls.some((c) => c.url.includes('/attendance/records?') && c.url.includes('from=2026-11-26&to=2026-11-26'))).toBe(true);
+  await fireEvent.press(screen.getByTestId('day-today'));
+  expect(await screen.findByText('2026-11-27')).toBeOnTheScreen();
+});
+
+test('the attendance report lists absences; a student opens with a WhatsApp message to the guardian', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  const server = createServer(
+    routes({
+      'GET /api/manager/student-attendance/reports': () => [200, { today: '2026-12-10', filters: { from: '2026-12-01', to: '2026-12-10' }, totals: { present: 40, absent: 3, late: 1, excused: 0, rate: 91 }, students: { items: [{ student: { id: 'st1', number: 'C0001', name: 'Ayaan Ali' }, sections: ['Grade 7A'], counts: { present: 8, absent: 2, late: 1, excused: 0 } }], total: 1 } }],
+      'GET /api/manager/student-attendance/students/st1': () => [
+        200,
+        {
+          student: { id: 'st1', name: 'Ayaan Ali', gender: 'male', guardianName: 'Maryan Cali', guardianPhone: '+252 61 2345678', schoolName: 'City School' },
+          items: [
+            { sessionId: 's1', date: '2026-12-02', kind: 'half_day', label: 'Whole day', effective: 'absent', night: false },
+            { sessionId: 's2', date: '2026-12-03', kind: 'half_day', label: 'Whole day', effective: 'absent', night: false },
+            { sessionId: 's3', date: '2026-12-04', kind: 'half_day', label: 'Whole day', effective: 'late', night: false },
+          ],
+        },
+      ],
+    }),
+  );
+  await renderApp(server);
+  await fireEvent.press(await screen.findByTestId('action-report'));
+  await fireEvent.press(await screen.findByTestId('report-period-this_month'));
+  expect(await screen.findByText('Ayaan Ali')).toBeOnTheScreen();
+  expect(screen.getByText('91%')).toBeOnTheScreen();
+  expect(server.calls.some((c) => c.url.includes('/student-attendance/reports?') && c.url.includes('status=absent'))).toBe(true);
+  await fireEvent.press(screen.getByTestId('report-student-st1'));
+  const text = await screen.findByTestId('guardian-message');
+  expect(text).toHaveTextContent('ASC Maryan Cali, waxaan rajeyneynaa inaad fiican tahay. Wiilkaaga Ayaan Ali wuxuu maqnaa 2 maalmood, wax cudurdaar ahna ma haysto. Fadlan la soco haddii aadan ka war hayn. Mahadsanid, City School.');
+  expect(screen.queryByText('2026-12-04')).toBeNull();
+  await fireEvent.press(screen.getByTestId('guardian-whatsapp'));
+  expect(open).toHaveBeenCalledWith(expect.stringMatching(/^https:\/\/wa\.me\/252612345678\?text=ASC%20Maryan/));
+  await fireEvent.press(screen.getByTestId('guardian-call'));
+  expect(open).toHaveBeenCalledWith('tel:+252612345678');
+  open.mockRestore();
 });

@@ -11,7 +11,8 @@ import { useNotifications } from '../../notifications/NotificationsProvider';
 import { useTheme } from '../../theme/ThemeProvider';
 import { space } from '../../theme/tokens';
 import { useWorkspace } from '../../workspace/WorkspaceProvider';
-
+
+
 import { t } from '../../i18n/index.js';
 /** The workspace features under More: [{ route, label, icon }]. */
 export const MORE_ITEMS = {
@@ -30,6 +31,7 @@ export const MORE_ITEMS = {
     { route: 'FeeReports', label: t('Reports'), icon: 'bar-chart-outline' },
   ],
   manager: [
+    { route: 'ManagerAttendanceReport', label: t('Attendance report'), icon: 'bar-chart-outline' },
     { route: 'ManagerStaff', label: t('Staff'), icon: 'people-outline' },
     { route: 'ManagerClasses', label: t('Classes'), icon: 'school-outline' },
     { route: 'ManagerTimetable', label: t('Timetables'), icon: 'calendar-outline' },
