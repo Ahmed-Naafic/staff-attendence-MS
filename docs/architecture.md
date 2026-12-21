@@ -276,6 +276,7 @@ Real values go in `backend/.env` (git-ignored). Placeholders are in `.env.exampl
 | `NODE_ENV` | API | Environment name |
 | `PORT` | API | HTTP port (default 4000) |
 | `WEB_ORIGIN` | API | Origin allowed to send state-changing requests (default `http://localhost:5173`) |
+| `WEB_ORIGIN_ALIASES` | API | Optional: other addresses of the central web app, comma-separated exact `https://` origins (e.g. the previous address after moving `WEB_ORIGIN`) |
 | `SESSION_HOURS` | API | Fallback session lifetime in hours while Platform Settings has none (used only when a whole number from 1 to 72; otherwise 12) |
 | `EDUTRACK_DB_BRANCH`, `DEV_ADMIN_PASSWORD` | `backend/.env.dev` only | Seed guard; dev Super Admin password |
 | `CRON_SECRET` | API | Enables and protects the scheduled notification job (`/api/internal/jobs/notifications`); Vercel Cron sends it |

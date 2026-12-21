@@ -9,6 +9,12 @@ export const env = {
   databaseUrl: process.env.DATABASE_URL,
   // Origin of the web app. State-changing requests from any other origin are refused.
   webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:5173',
+  // Other addresses of the same central web app (e.g. the previous one while people move to a new
+  // address): comma-separated exact https origins, accepted like WEB_ORIGIN. Optional.
+  webOriginAliases: (process.env.WEB_ORIGIN_ALIASES || '')
+    .split(',')
+    .map((o) => o.trim().toLowerCase().replace(/\/$/, ''))
+    .filter((o) => /^https:\/\/[a-z0-9.-]+$/.test(o)),
   // Fallback session lifetime (hours) when Platform Settings has none; used only when it is a
   // whole number from 1 to 72 (see features/auth/authPolicy.js). Undefined when not set.
   sessionHours: process.env.SESSION_HOURS === undefined ? undefined : Number(process.env.SESSION_HOURS),

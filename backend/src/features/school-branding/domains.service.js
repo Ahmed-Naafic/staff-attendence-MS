@@ -40,7 +40,9 @@ const hostOf = (origin) => {
   }
 };
 export const centralOrigin = () => env.webOrigin.replace(/\/$/, '');
-const centralHost = () => hostOf(centralOrigin());
+/** Every address of the central web app: WEB_ORIGIN and its aliases (WEB_ORIGIN_ALIASES). */
+export const centralOrigins = () => [centralOrigin(), ...env.webOriginAliases];
+const isCentralHost = (host) => centralOrigins().some((o) => hostOf(o)?.replace(/:\d+$/, '') === host);
 export const subdomainHost = (slug) => (env.brandBaseDomain && slug ? `${slug}.${env.brandBaseDomain}` : null);
 
 // ---- resolving hosts and origins ---------------------------------------------------------------------------
@@ -48,7 +50,7 @@ export const subdomainHost = (slug) => (env.brandBaseDomain && slug ? `${slug}.$
 /** The school a host name belongs to: { schoolId, via } or null (the central app or unknown). */
 export async function resolveHost(rawHost) {
   const host = typeof rawHost === 'string' ? rawHost.trim().toLowerCase().replace(/:\d+$/, '').replace(/\.$/, '') : '';
-  if (!host || host.length > 253 || host === centralHost()?.replace(/:\d+$/, '')) return null;
+  if (!host || host.length > 253 || isCentralHost(host)) return null;
   const prisma = getPrisma();
   const base = env.brandBaseDomain;
   if (base && host.endsWith(`.${base}`)) {
@@ -99,7 +101,7 @@ export function invalidateOrigins() {
  */
 export async function isAllowedOrigin(origin) {
   if (typeof origin !== 'string') return false;
-  if (origin === centralOrigin()) return true;
+  if (centralOrigins().includes(origin)) return true;
   const cached = originCache.get(origin);
   if (cached && cached.until > Date.now()) return cached.ok;
   let ok = false;
@@ -220,7 +222,7 @@ export async function addDomain(schoolId, { hostname }, user, req) {
   const school = await prisma.school.findUnique({ where: { id: schoolId }, select: { id: true, name: true } });
   if (!school) throw notFound('School not found.');
   const base = env.brandBaseDomain;
-  if ((base && (hostname === base || hostname.endsWith(`.${base}`))) || hostname === centralHost()) throw conflict('DOMAIN_RESERVED', 'This domain is EduTrack\'s own. Use the school\'s subdomain instead.', { hostname: 'EduTrack\'s own domain.' });
+  if ((base && (hostname === base || hostname.endsWith(`.${base}`))) || isCentralHost(hostname)) throw conflict('DOMAIN_RESERVED', 'This domain is EduTrack\'s own. Use the school\'s subdomain instead.', { hostname: 'EduTrack\'s own domain.' });
   try {
     await prisma.$transaction(async (tx) => {
       const existing = await tx.schoolDomain.findFirst({ where: { schoolId, status: { not: 'REMOVED' } } });
