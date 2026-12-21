@@ -461,6 +461,21 @@ describe('domains and origins', () => {
     assert.equal(school.status, 200);
     assert.equal(school.body.user.language, 'ar');
   });
+
+  test('WEB_ORIGIN_ALIASES: another address of the central app is accepted, and is no school domain', async () => {
+    const alias = `https://old-central-${tag}.example.org`;
+    assert.equal(await isAllowedOrigin(alias), false, 'not an alias yet');
+    const saved = env.webOriginAliases;
+    env.webOriginAliases = [alias];
+    try {
+      assert.equal(await isAllowedOrigin(alias), true);
+      const res = await call('/api/auth/preferences', { method: 'PUT', body: { language: 'so' }, cookie: cookies.OWNER_A, origin: alias });
+      assert.equal(res.status, 200);
+      assert.equal(await isAllowedOrigin(`http://old-central-${tag}.example.org`), false, 'http');
+    } finally {
+      env.webOriginAliases = saved;
+    }
+  });
 });
 
 describe('one-time sign-in hand-off', () => {
