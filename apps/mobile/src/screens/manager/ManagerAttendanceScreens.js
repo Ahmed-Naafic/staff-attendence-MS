@@ -26,10 +26,10 @@ import { M, ServerError, useManagerData } from './ManagerScreens';
 
 import { t as tr } from '../../i18n/index.js';
 
-function Segments({ items, value, onChange, testPrefix }) {
+export function Segments({ items, value, onChange, testPrefix, style }) {
   const { colors } = useTheme();
   return (
-    <View style={styles.segments} accessibilityRole="tablist">
+    <View style={[styles.segments, style]} accessibilityRole="tablist">
       {items.map((it) => (
         <Pressable
           key={it.value}
