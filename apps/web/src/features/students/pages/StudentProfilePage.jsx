@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { History } from 'lucide-react';
 import { PageContainer, PageHeader } from '../../../components/layout';
 import {
@@ -16,11 +16,13 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
+  Tabs,
 } from '../../../components/ui';
 import { useApiData } from '../../../hooks/useApiData.js';
 import { formatDate } from '../../../lib/format.js';
 import { useSession } from '../../auth';
 import { DeleteStudentModal, EnrollModal, EnrollmentModal, StudentFormModal, TransferOutModal, UndoTransferOutModal } from '../components/StudentModals.jsx';
+import { enrollmentYears, StudentAttendanceTab, StudentExamsTab, StudentFeesTab } from '../components/StudentRecordTabs.jsx';
 import { loadStudent } from '../data/studentsApi.js';
 import { DECISION, ENROLLMENT_STATUS, ENTRY, RESULT, STUDENT_STATUS } from '../utils/studentRules.js';
 
@@ -38,7 +40,9 @@ function Detail({ label, children }) {
  * One student: the permanent profile, the enrollment history (one row per academic year, with how the
  * student arrived and what was decided at the end), and — for the branch's Manager — enroll, update the
  * current enrollment (section or year-end result) and transfer out. Owners view and edit profiles. Both can undo a transfer out and delete a registration made by mistake.
+ * Tabs (?tab=) add the student's attendance, examination results and fees, read from those modules.
  */
+const TABS = ['profile', 'attendance', 'exams', 'fees'];
 export default function StudentProfilePage() {
   const { studentId } = useParams();
   const { user } = useSession();
@@ -47,6 +51,18 @@ export default function StudentProfilePage() {
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const tab = TABS.includes(params.get('tab')) ? params.get('tab') : 'profile';
+  const setTab = (value) =>
+    setParams(
+      (p) => {
+        const next = new URLSearchParams(p);
+        if (value === 'profile') next.delete('tab');
+        else next.set('tab', value);
+        return next;
+      },
+      { replace: true },
+    );
   const { status, data: student, error, retry } = useApiData(() => loadStudent(role, studentId), `${studentId}|${version}`);
   const done = (message) => (result) => {
     setDialog(null);
@@ -128,6 +144,24 @@ export default function StudentProfilePage() {
         </Alert>
       )}
 
+      <Tabs
+        id="student-tabs"
+        label={t('Student record')}
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { value: 'profile', label: t('Profile') },
+          { value: 'attendance', label: t('Attendance') },
+          { value: 'exams', label: t('Exams') },
+          { value: 'fees', label: t('Fees') },
+        ]}
+      />
+      {tab === 'attendance' && <StudentAttendanceTab role={role} studentId={student.id} />}
+      {tab === 'exams' && <StudentExamsTab role={role} studentId={student.id} years={enrollmentYears(student)} />}
+      {tab === 'fees' && <StudentFeesTab role={role} studentId={student.id} years={enrollmentYears(student)} />}
+
+      {tab === 'profile' && (
+      <>
       <Card as="section" aria-labelledby="student-profile" className="p-6">
         <div className="mb-5 flex flex-wrap items-center gap-3">
           <h2 id="student-profile" className="text-card-title text-fg">
@@ -200,6 +234,8 @@ export default function StudentProfilePage() {
           </Table>
         </div>
       </Card>
+      </>
+      )}
 
       <UndoTransferOutModal
         role={role}

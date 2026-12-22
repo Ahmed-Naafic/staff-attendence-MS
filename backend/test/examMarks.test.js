@@ -346,6 +346,19 @@ describe('results', () => {
     assert.equal(old, 1, 'the first revision is kept');
   });
 
+  test('a student’s profile lists their results in each examination of the year', async () => {
+    const one = await owner(`${O}/students/${students[2].id}/results`);
+    assert.equal(one.status, 200, JSON.stringify(one.body));
+    assert.equal(one.body.section.id, ctx.section.id);
+    const exam = one.body.examinations.find((e) => e.id === ctx.exam.id);
+    assert.ok(exam, 'the examination is listed');
+    assert.deepEqual([exam.status, exam.provisional, exam.result.percent, exam.result.grade, exam.result.rank], ['published', false, 65.5, 'B', 1]);
+    assert.deepEqual(exam.result.papers.map((p) => p.subject).sort(), ['English', 'Math']);
+    const corrected = await owner(`${O}/students/${students[5].id}/results`);
+    assert.equal(corrected.body.examinations.find((e) => e.id === ctx.exam.id).result.percent, 55, 'the published correction');
+    assert.equal((await owner(`${O}/students/${ctx.exam.id}/results`)).status, 404, 'not a student');
+  });
+
   test('the year’s final results are handed to Promotion', async () => {
     const final = await owner(`${O}/final-results?section=${ctx.section.id}`);
     assert.equal(final.status, 200, JSON.stringify(final.body));
