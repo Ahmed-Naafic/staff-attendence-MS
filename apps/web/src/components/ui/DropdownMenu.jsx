@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, EllipsisVertical } from 'lucide-react';
 import { cn } from '../../lib/cn.js';
 
@@ -30,7 +31,9 @@ export function DropdownMenu({ label = t('More actions'), items, align = 'end', 
     if (restoreFocus) triggerRef.current?.focus();
   }
 
-  // The menu is position: fixed so scrolling containers (e.g. tables) cannot clip it.
+  // The menu is position: fixed so scrolling containers (e.g. tables) cannot clip it, and it is rendered
+  // into <body> (a portal): an ancestor with backdrop-filter or transform (the blurred top bar) would
+  // otherwise become its containing block and shift it off the screen (e.g. by the sidebar's width).
   // Place it under the trigger, or above when there is no room below, always inside the screen: on a
   // phone the trigger can sit near the left edge (wrapped header buttons), where a menu lined up with
   // its right edge would run off the screen. A menu taller than the screen scrolls.
@@ -71,7 +74,7 @@ export function DropdownMenu({ label = t('More actions'), items, align = 'end', 
   useEffect(() => {
     if (!open) return undefined;
     function onPointerDown(event) {
-      if (!rootRef.current?.contains(event.target)) setOpen(false);
+      if (!rootRef.current?.contains(event.target) && !menuRef.current?.contains(event.target)) setOpen(false);
     }
     function onViewportChange(event) {
       if (menuRef.current?.contains(event.target)) return;
@@ -138,8 +141,9 @@ export function DropdownMenu({ label = t('More actions'), items, align = 'end', 
         </button>
       )}
 
-      {open && (
-        <div
+      {open &&
+        createPortal(
+          <div
           ref={menuRef}
           id={menuId}
           role="menu"
@@ -191,8 +195,9 @@ export function DropdownMenu({ label = t('More actions'), items, align = 'end', 
               </button>
             );
           })}
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </div>
   );
 }
