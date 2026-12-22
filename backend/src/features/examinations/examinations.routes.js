@@ -21,7 +21,7 @@ import { getSessionAttendance, saveSessionAttendance } from './examAttendance.se
 import { examDocument, markSheetDocument, sendPdf } from './examDocuments.service.js';
 import { examAnalytics } from './examAnalytics.service.js';
 import { confirmPaperUpload, listPaperFiles, paperFileDownload, readDownloadRequest, readPaperUpload, removePaperFile, startPaperUpload } from './examFiles.service.js';
-import { approveResults, correctResults, finalResults, getSectionResults, handOverFinalResults, classResultsSheet, listResults, publishAllResults, publishResults, reopenResults, reportCards } from './examResults.service.js';
+import { approveResults, correctResults, finalResults, getSectionResults, handOverFinalResults, classResultsSheet, listResults, publishAllResults, publishResults, reopenResults, reportCards, studentExamResults } from './examResults.service.js';
 import { approveMarkSheet, getMarkSheet, listMarkSheets, returnMarkSheet, saveMarkSheet, submitMarkSheet } from './examMarks.service.js';
 import { clearTimetable, generateTimetable, getTimetable, moveSitting, publishTimetable, sessionSeats, setInvigilators, timetableOptions } from './examTimetable.service.js';
 import { getInvigilatorMatrix, invigilatorMatrixPdf, invigilatorMatrixXlsx } from './examInvigilators.js';
@@ -246,6 +246,10 @@ export function mountExaminationRoutes(router, scopeOf, role) {
 
   // Results of an examination, per section; report cards; the year's final results.
   const branchQuery = (req) => ({ branch: role === 'OWNER' && typeof req.query.branch === 'string' && /^[0-9a-f-]{36}$/i.test(req.query.branch) ? req.query.branch : undefined });
+  // One student's results in each examination of a year (the student's profile).
+  router.get('/exams/students/:id/results', async (req, res) => {
+    res.json(await studentExamResults(scopeOf(req), req.params.id, { academicYear: typeof req.query.academicYear === 'string' && req.query.academicYear ? req.query.academicYear : 'current' }));
+  });
   router.get('/exams/examinations/:id/results', async (req, res) => {
     res.json(await listResults(scopeOf(req), req.params.id, branchQuery(req)));
   });

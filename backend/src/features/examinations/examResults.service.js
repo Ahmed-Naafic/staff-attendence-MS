@@ -9,7 +9,7 @@ import { recordAuditEvent } from '../audit-logs/auditService.js';
 import { lockActiveSchool, lockOperatingBranch } from '../branches/branches.service.js';
 import { sectionDisplayName } from '../classes/classInput.js';
 import { createNotifications } from '../notifications/notify.js';
-import { findExam } from './examinations.service.js';
+import { examInclude, examState, findExam } from './examinations.service.js';
 import { markRows } from './examMarks.service.js';
 import { effectiveExamSettings } from './examSettings.js';
 import { computeSection, gradeFor, summarize, yearFinal } from './resultsEngine.js';
@@ -275,6 +275,64 @@ export async function getSectionResults(scope, examId, sectionId) {
       correct: status === 'published' && canPublish(scope, exam) && today <= correctUntil,
     },
   };
+}
+
+/**
+ * One student's results in each examination of a year (the student's profile): the examinations their
+ * class sits in their branch (not drafts or cancelled ones), each with the student's row as the
+ * Results page shows it (live while draft, else the approved or published revision).
+ * → { academicYear, section, examinations: [{ id, name, type, period, startDate, endDate, state,
+ *     status, provisional, students, result }] }; `result` is null when the student has none.
+ */
+export async function studentExamResults(scope, studentId, { academicYear }) {
+  const prisma = getPrisma();
+  const student = isUuid(studentId) ? await prisma.student.findFirst({ where: { id: studentId, schoolId: scope.school.id, ...(scope.branch && { branchId: scope.branch.id }) }, select: { id: true } }) : null;
+  if (!student) throw notFound('Student not found.');
+  const year = await yearOf(prisma, scope, academicYear);
+  const enrollment = await prisma.enrollment.findUnique({
+    where: { studentId_academicYearId: { studentId: student.id, academicYearId: year.id } },
+    select: { section: { select: { id: true, name: true, classId: true, branchId: true, class: { select: { name: true } }, branch: { select: { id: true, name: true } } } } },
+  });
+  const academic = { id: year.id, name: year.name };
+  if (!enrollment) return { academicYear: academic, section: null, examinations: [] };
+  const { section } = enrollment;
+  const [exams, today] = await Promise.all([
+    prisma.examination.findMany({
+      where: { schoolId: scope.school.id, academicYearId: year.id, status: 'SCHEDULED', classes: { some: { classId: section.classId } }, OR: [{ branchId: null }, { branchId: section.branchId }] },
+      include: examInclude,
+      orderBy: [{ startDate: 'asc' }, { name: 'asc' }],
+    }),
+    calendarToday(),
+  ]);
+  const examinations = [];
+  for (const exam of exams) {
+    const r = await resultsForSection(prisma, exam, section);
+    const row = r.students.find((s) => s.student.id === student.id) ?? null;
+    const dates = { status: exam.status, startDate: toDay(exam.startDate), endDate: toDay(exam.endDate) };
+    examinations.push({
+      id: exam.id,
+      name: exam.name,
+      type: exam.examType?.name ?? null,
+      period: exam.academicPeriod?.name ?? null,
+      startDate: dates.startDate,
+      endDate: dates.endDate,
+      state: examState(dates, today),
+      status: r.status,
+      provisional: r.provisional,
+      students: r.students.filter((s) => s.percent !== null).length,
+      result: row && {
+        papers: row.papers.map((p) => ({ subject: p.subject, maxMarks: p.maxMarks, marks: p.marks, percent: p.percent, grade: p.grade, passed: p.passed, status: p.status })),
+        totalMarks: row.totalMarks,
+        totalMax: row.totalMax,
+        percent: row.percent,
+        grade: row.grade,
+        remark: row.remark ?? null,
+        passed: row.passed,
+        rank: row.rank,
+      },
+    });
+  }
+  return { academicYear: academic, section: { id: section.id, name: sectionName(section), branch: section.branch }, examinations };
 }
 
 // ---- steps ------------------------------------------------------------------------------------

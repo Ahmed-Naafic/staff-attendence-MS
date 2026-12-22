@@ -4,6 +4,7 @@
  * uses the shared fee screens (registered with the Accountant workspace) on the Manager API.
  */
 import MoreScreen from '../more/MoreScreen';
+import { ManagerStudentScreen } from './ManagerStudentScreen';
 import { ManagerAttendanceReportScreen, ManagerAttendanceScreen, ManagerStudentAttendanceScreen, SessionMarksScreen } from './ManagerAttendanceScreens';
 import {
   ManagerClassesScreen,
@@ -13,7 +14,6 @@ import {
   ManagerRegisterStudentScreen,
   ManagerSectionTimetableScreen,
   ManagerStaffScreen,
-  ManagerStudentScreen,
   ManagerStudentsScreen,
 } from './ManagerScreens';
 import ManagerDevicesScreen from '../devices/ManagerDevicesScreen';

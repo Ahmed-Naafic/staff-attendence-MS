@@ -113,6 +113,8 @@ const results = (role, examId, path = '') => `${base(role)}/examinations/${id(ex
 export const loadResults = (role, examId, branch) => apiRequest(results(role, examId), { query: { branch: owner(role, branch) } });
 export const publishAllResults = (role, examId, branch) => apiRequest(results(role, examId, '/publish-all'), { method: 'POST', query: { branch: owner(role, branch) } });
 /** { section, status, revision, live, papers, students, summary, revisions, settings, actions } */
+/** One student's results in each examination of a year (their profile). */
+export const loadStudentResults = (role, studentId, academicYear) => apiRequest(`${base(role)}/students/${id(studentId)}/results`, { query: { academicYear } });
 export const loadSectionResults = (role, examId, sectionId) => apiRequest(results(role, examId, `/${id(sectionId)}`));
 export const resultsStep = (role, examId, sectionId, step, body) => apiRequest(results(role, examId, `/${id(sectionId)}/${step}`), { method: 'POST', body });
 export const downloadReportCards = (role, examId, sectionId, student) => apiDownload(results(role, examId, `/${id(sectionId)}/report-cards`), { query: { student } });

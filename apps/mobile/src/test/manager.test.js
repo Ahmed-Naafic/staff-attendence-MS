@@ -312,3 +312,52 @@ test('the attendance report lists absences; a student opens with a WhatsApp mess
   expect(open).toHaveBeenCalledWith('tel:+252612345678');
   open.mockRestore();
 });
+
+test('a student opens with the whole record: profile, contacts, enrollments, attendance, exams and fees', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  const student = {
+    id: 'st1', studentNumber: 'C0001', firstName: 'Ayaan', lastName: 'Ali', fullName: 'Ayaan Ali', gender: 'male', dateOfBirth: '2014-03-02', phone: '', address: 'Hodan',
+    guardianName: 'Maryan Cali', guardianPhone: '+252 61 2345678', guardianRelationship: 'Mother', emergencyContactName: 'Cali Nuur', emergencyContactPhone: '+252 61 7654321',
+    status: 'enrolled', registeredAt: '2025-09-01T08:00:00.000Z', branch: { id: 'b1', name: 'Main Campus' },
+    enrollments: [
+      { id: 'e1', status: 'completed', entry: 'new', result: 'passed', academicYear: { id: 'y1', name: '2025/2026' }, section: { id: 's6', displayName: 'Grade 6A' }, decision: { decision: 'promote', status: 'done', toYear: '2026/2027' } },
+      { id: 'e2', status: 'active', entry: 'promoted', result: null, academicYear: { id: 'y2', name: '2026/2027' }, section: { id: 's7', displayName: 'Grade 7A' }, decision: null },
+    ],
+  };
+  const server = createServer(
+    routes({
+      'GET /api/manager/students': () => [200, { items: [{ ...student, enrollment: student.enrollments[1] }], total: 1 }],
+      'GET /api/manager/students/duplicates': () => [200, { groups: [] }],
+      'GET /api/manager/students/st1': () => [200, student],
+      'GET /api/manager/student-attendance/students/st1': () => [200, { summary: { manager: { rate: 92 }, lessons: { rate: 88 } }, items: [{ sessionId: 'a', date: '2026-12-02', kind: 'half_day', effective: 'absent' }] }],
+      'GET /api/manager/exams/students/st1/results': () => [200, { academicYear: { id: 'y2', name: '2026/2027' }, section: { id: 's7', name: 'Grade 7A' }, examinations: [{ id: 'x1', name: 'Midterm', type: 'Midterm', period: 'Term 1', startDate: '2026-11-01', endDate: '2026-11-05', state: 'completed', status: 'published', provisional: false, students: 30, result: { papers: [{ subject: { id: 'm', name: 'Mathematics' }, maxMarks: 100, marks: 81, grade: 'A', status: 'present' }], totalMarks: 81, totalMax: 100, percent: 81, grade: 'A', passed: true, rank: 4 } }] }],
+      'GET /api/manager/fees/students/st1': () => [200, { currency: 'USD', academicYear: { name: '2026/2027' }, totals: { paid: 5000, balance: 2000, overdue: 0 }, allTotals: { balance: 2000 }, clearance: { status: 'PARTIALLY_CLEARED' } }],
+    }),
+  );
+  await renderApp(server);
+  await fireEvent.press((await screen.findAllByText('Students')).at(-1));
+  await fireEvent.press(await screen.findByText('Ayaan Ali'));
+  expect(await screen.findByText('Grade 7A · 2026/2027')).toBeOnTheScreen();
+  expect(screen.getByText('Enrolled')).toBeOnTheScreen();
+  expect(screen.getByText('Male')).toBeOnTheScreen();
+  expect(screen.getByText('Maryan Cali · Mother')).toBeOnTheScreen();
+  expect(screen.getByText('New enrollment · Passed · Promote → 2026/2027')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId('emergency-call'));
+  expect(open).toHaveBeenCalledWith('tel:+252617654321');
+  await fireEvent.press(screen.getByTestId('guardian-whatsapp'));
+  expect(open).toHaveBeenCalledWith('https://wa.me/252612345678');
+
+  await fireEvent.press(screen.getByTestId('student-tab-attendance'));
+  expect(await screen.findByText('92%')).toBeOnTheScreen();
+  expect(screen.getByText('88%')).toBeOnTheScreen();
+
+  await fireEvent.press(screen.getByTestId('student-tab-exams'));
+  expect(await screen.findByText('Midterm')).toBeOnTheScreen();
+  expect(screen.getByText('4 of 30')).toBeOnTheScreen();
+  expect(screen.getByText('81 / 100 · A')).toBeOnTheScreen();
+
+  await fireEvent.press(screen.getByTestId('student-tab-fees'));
+  expect(await screen.findByText('Partially cleared')).toBeOnTheScreen();
+  expect(server.calls.some((c) => c.url.includes('/exams/students/st1/results?academicYear=current'))).toBe(true);
+  open.mockRestore();
+});
