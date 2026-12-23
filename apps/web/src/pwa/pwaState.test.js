@@ -125,3 +125,10 @@ test('the installable app’s files: manifest link, icons of the right sizes, an
   assert.match(offline, /id="retry"/);
   assert.equal(/\/api\//.test(offline), false, 'never calls the API');
 });
+
+test('on an iPhone: Safari, or another browser that should open the page in Safari first', async () => {
+  const { iosBrowser } = await import('./pwaState.js');
+  assert.equal(iosBrowser(UA.iphone), 'safari');
+  assert.equal(iosBrowser('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0 Mobile/15E148 Safari/604.1'), 'other');
+  assert.equal(iosBrowser('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/133.0 Mobile/15E148 Safari/605.1.15'), 'other');
+});
