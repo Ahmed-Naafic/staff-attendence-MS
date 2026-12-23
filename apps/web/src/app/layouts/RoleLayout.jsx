@@ -92,8 +92,7 @@ export default function RoleLayout() {
               name={user.name}
               roleLabel={branchName ? `${profile.label} · ${branchName}` : profile.label}
               items={[
-                // Profile is not available yet (no approved profile features).
-                { label: t('Profile'), icon: UserRound, disabled: true },
+                { label: t('Profile'), icon: UserRound, onSelect: () => navigate('/profile') },
                 ...(install.item ? [install.item] : []),
                 { type: 'separator' },
                 { label: t('Sign out'), icon: LogOut, onSelect: handleSignOut },

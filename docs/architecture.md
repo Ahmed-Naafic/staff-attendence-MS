@@ -126,6 +126,8 @@ Each feature has a `*.service.js` (Prisma queries, response shapes) and, where i
 | `POST /api/auth/logout` | public | Ends the session (idempotent; cookie or bearer token) |
 | `POST /api/auth/login` `{ identifier, password, client: 'mobile' }` | public | Mobile sign-in (STAFF, MANAGER): the same session, returned once as `{ user, token }` instead of a cookie; the app sends `Authorization: Bearer <token>` |
 | `POST /api/auth/password` `{ currentPassword, newPassword }` | signed in, must change password | Replaces a temporary password (first sign-in or after a reset); ends the account's other sessions; 403 for accounts that do not have to change their password |
+| `GET /api/auth/profile` | signed in | The account's own details for the Profile page: name, role, email, phone, Staff ID, job title, school, branch, last sign-in (read only) |
+| `POST /api/auth/password/change` `{ currentPassword, newPassword }` | signed in | The account holder changes their own password (Profile): the current password is checked (failures rate-limited), the new one must differ; ends the account's other sessions; `PASSWORD_CHANGED` audited; 204 |
 | `GET /api/branding` | public | `{ platformName }` only (null when not set or not valid), for the sign-in page and the app shell; no other setting |
 | `GET /api/platform/dashboard?range` | SUPER_ADMIN | Platform overview (months in the platform time zone; a `tz` parameter is ignored) |
 | `GET /api/platform/schools?q&status&location&registered&owner&page&pageSize`, `/:id` | SUPER_ADMIN | Schools (`status`: active, suspended; `owner=none`: schools without an owner) |

@@ -25,3 +25,14 @@ export function validatePasswordChange({ currentPassword, newPassword, confirmPa
   if (!problems.newPassword && confirmPassword !== newPassword) problems.confirmPassword = t('The passwords do not match.');
   return problems;
 }
+
+/** Changing one's own password (Profile): problems for { currentPassword, newPassword, confirmPassword }. */
+export function validateOwnPasswordChange({ currentPassword, newPassword, confirmPassword }) {
+  const problems = {};
+  if (!currentPassword) problems.currentPassword = t('Enter your current password.');
+  const problem = passwordProblem(newPassword, { label: 'a new password' });
+  if (problem) problems.newPassword = problem;
+  else if (newPassword === currentPassword) problems.newPassword = t('Choose a password different from your current one.');
+  if (!problems.newPassword && confirmPassword !== newPassword) problems.confirmPassword = t('The passwords do not match.');
+  return problems;
+}

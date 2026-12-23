@@ -348,3 +348,85 @@ authRouter.post('/password', requireAuth.allowingPasswordChange, async (req, res
   });
   res.json({ user: { ...publicUser(req.user), mustChangePassword: false } });
 });
+
+/**
+ * GET /api/auth/profile → { profile }: the signed-in account's own details for its Profile page
+ * (name, role, email, phone, Staff ID, job title, school, branch, last sign-in). Read only: an
+ * administrator changes these (School Owner, Super Admin). Never the password or other accounts.
+ */
+authRouter.get('/profile', requireAuth, async (req, res) => {
+  const account = await getPrisma().user.findUnique({
+    where: { id: req.user.id },
+    select: {
+      name: true, email: true, phone: true, role: true, staffId: true, jobTitle: true, lastSignInAt: true, createdAt: true,
+      branch: { select: { name: true, code: true, school: { select: { name: true } } } },
+      ownedSchool: { select: { name: true } },
+    },
+  });
+  res.json({
+    profile: {
+      name: account.name,
+      role: account.role,
+      email: account.email ?? null,
+      phone: account.phone ?? null,
+      staffId: account.staffId ?? null,
+      jobTitle: account.jobTitle ?? null,
+      school: account.ownedSchool?.name ?? account.branch?.school?.name ?? null,
+      branch: account.branch ? { name: account.branch.name, code: account.branch.code } : null,
+      lastSignInAt: account.lastSignInAt?.toISOString() ?? null,
+      createdAt: account.createdAt.toISOString(),
+    },
+  });
+});
+
+/**
+ * POST /api/auth/password/change { currentPassword, newPassword } (signed in, any role): the account
+ * holder changes their own password from the Profile page. The current password is required and
+ * failures are rate-limited; on success the account's other sessions end (this one stays) and
+ * PASSWORD_CHANGED is audited. A temporary password is replaced through POST /password instead.
+ */
+authRouter.post('/password/change', requireAuth, async (req, res) => {
+  const body = jsonBody(req);
+  const unknown = Object.keys(body).filter((key) => key !== 'currentPassword' && key !== 'newPassword');
+  if (unknown.length) throw badRequest(`Unknown fields: ${unknown.join(', ')}.`);
+  const { currentPassword, newPassword } = body;
+  const limiterKey = `password-change:${req.user.id}`;
+  const ip = clientIp(req);
+  assertNotLimited(limiterKey, ip);
+
+  const errors = {};
+  if (typeof currentPassword !== 'string' || !currentPassword || currentPassword.length > 1024) errors.currentPassword = 'Enter your current password.';
+  const problem = passwordProblem(newPassword);
+  if (problem) errors.newPassword = problem;
+  else if (newPassword === currentPassword) errors.newPassword = 'Choose a password different from your current one.';
+  if (Object.keys(errors).length) throw badRequest('Check the highlighted fields.', errors);
+
+  const account = await getPrisma().user.findUnique({ where: { id: req.user.id }, select: { passwordHash: true } });
+  if (!account?.passwordHash || !(await verifyPassword(currentPassword, account.passwordHash))) {
+    recordFailure(limiterKey, ip);
+    throw badRequest('Check the highlighted fields.', { currentPassword: 'The current password is incorrect.' });
+  }
+  clearFailures(limiterKey, ip);
+
+  const passwordHash = await hashPassword(newPassword);
+  const schoolId = await schoolIdOf(req.user);
+  await getPrisma().$transaction(async (tx) => {
+    // Conditional: a change or reset made meanwhile is not overwritten.
+    const { count } = await tx.user.updateMany({
+      where: { id: req.user.id, status: 'ACTIVE', passwordHash: account.passwordHash },
+      data: { passwordHash },
+    });
+    if (count === 0) throw conflict('INVALID_STATUS', 'Your password was changed in the meantime. Sign in again.');
+    await tx.session.deleteMany({ where: { userId: req.user.id, id: { not: req.sessionId } } });
+    await recordAuditEvent({
+      client: tx,
+      action: AUDIT_ACTIONS.PASSWORD_CHANGED,
+      actor: publicUser(req.user),
+      target: { type: 'user', id: req.user.id, name: req.user.name },
+      schoolId,
+      description: 'Password changed by the account holder (Profile).',
+      req,
+    });
+  });
+  res.status(204).end();
+});
