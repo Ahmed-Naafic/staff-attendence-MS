@@ -16,6 +16,7 @@ import { BranchesPage } from '../../features/branches';
 import { RequireSession, safeNext, useSession } from '../../features/auth';
 import { LandingPage } from '../../features/landing';
 import HandoffPage from '../../features/auth/HandoffPage.jsx';
+import ProfilePage from '../../features/auth/ProfilePage.jsx';
 import { SchoolSignInPage } from '../../features/auth/SchoolSignInPage.jsx';
 import { useBranding } from '../../features/branding';
 import { DashboardPage, SchoolDashboardPage } from '../../features/dashboard';
@@ -199,6 +200,8 @@ const routes = [
       { path: 'staff-devices', element: <StaffDevicesPage />, handle: { title: t('Staff Devices'), roles: OWNER_OR_MANAGER } },
       // OWNER and MANAGER — notification centre (each sees only their own notifications, decided by the API)
       // Super Admins see their platform alerts here too.
+      // Every role: the account's own Profile (from the account menu).
+      { path: 'profile', element: <ProfilePage />, handle: { title: t('Profile') } },
       { path: 'notifications', element: <NotificationsPage />, handle: { title: t('Notifications'), roles: [...FEE_ROLES, 'SUPER_ADMIN'] } },
 
       // Fee Management (OWNER, MANAGER, ACCOUNTANT)

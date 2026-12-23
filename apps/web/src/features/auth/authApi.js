@@ -35,3 +35,9 @@ export const startHandoff = (target) => apiRequest('/auth/handoff', { method: 'P
 
 /** Uses a hand-off code on this host → { user, context } and a session cookie. */
 export const exchangeHandoff = (code) => apiRequest('/auth/handoff/exchange', { method: 'POST', body: { code }, quietUnauthorized: true });
+
+/** The signed-in account's own details (Profile page) → { name, role, email, phone, staffId, jobTitle, school, branch, lastSignInAt, createdAt }. */
+export const loadProfile = async () => (await apiRequest('/auth/profile')).profile;
+
+/** Changes the signed-in account's own password (Profile); the account's other sessions end. */
+export const changeOwnPassword = (currentPassword, newPassword) => apiRequest('/auth/password/change', { method: 'POST', body: { currentPassword, newPassword } });

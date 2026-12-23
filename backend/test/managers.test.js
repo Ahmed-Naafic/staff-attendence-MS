@@ -414,6 +414,39 @@ describe('first sign-in: the temporary password must be changed (server-side)', 
     assert.deepEqual(statuses, [400, 400, 400, 400, 400, 429]);
     resetLimiter();
   });
+
+  test('Profile: the account reads its own details and changes its own password', async () => {
+    const ready = await readyManager('profile', 'A1');
+    const me = withCookie(ready.cookie);
+    const profile = await me('/api/auth/profile');
+    assert.equal(profile.status, 200);
+    assert.equal(profile.body.profile.email, ready.email.toLowerCase());
+    assert.equal(profile.body.profile.role, 'MANAGER');
+    assert.ok(profile.body.profile.school);
+    assert.ok(profile.body.profile.branch?.name);
+    assert.ok(!JSON.stringify(profile.body).includes('passwordHash'));
+    assert.equal((await call('/api/auth/profile')).status, 401);
+
+    // A second session of the same account ends when the password changes.
+    const other = await signIn(ready.email, ready.password);
+    assert.equal(other.status, 200);
+    const wrong = await me('/api/auth/password/change', { method: 'POST', body: { currentPassword: 'not-the-password-1', newPassword: newPassword() } });
+    assert.equal(wrong.status, 400);
+    assert.ok(wrong.body.details.currentPassword);
+    const same = await me('/api/auth/password/change', { method: 'POST', body: { currentPassword: ready.password, newPassword: ready.password } });
+    assert.equal(same.status, 400);
+    const chosen = newPassword();
+    const changed = await me('/api/auth/password/change', { method: 'POST', body: { currentPassword: ready.password, newPassword: chosen } });
+    assert.equal(changed.status, 204);
+    assert.equal((await me('/api/auth/profile')).status, 200, 'this session stays');
+    assert.equal((await withCookie(other.cookie)('/api/auth/profile')).status, 401, 'the other session ended');
+    assert.equal((await signIn(ready.email, chosen)).status, 200);
+    assert.equal((await signIn(ready.email, ready.password)).status, 401);
+    const events = await prisma.auditEvent.findMany({ where: { action: 'PASSWORD_CHANGED', actorId: ready.manager.id } });
+    assert.equal(events.length, 2);
+    assert.ok(!JSON.stringify(events).includes(chosen));
+    resetLimiter();
+  });
 });
 
 describe('transfers', () => {
