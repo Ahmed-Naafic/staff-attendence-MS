@@ -136,3 +136,11 @@ export function resetPwaStateForTests(patch = {}) {
   waitingWorker = null;
   deferredPrompt = null;
 }
+
+/**
+ * On an iPhone or iPad: whether this is Safari (Share → Add to Home Screen is surest there) or another
+ * browser (Chrome, Firefox, Edge, Google app… on iOS) → 'safari' | 'other'.
+ */
+export function iosBrowser(userAgent = '') {
+  return /CriOS\/|FxiOS\/|EdgiOS\/|OPiOS\/|GSA\/|FBAN|FBAV|Instagram|Line\//.test(userAgent) ? 'other' : 'safari';
+}

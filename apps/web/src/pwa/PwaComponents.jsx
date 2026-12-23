@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { BellRing, Download, Globe, RefreshCw, Smartphone, X } from 'lucide-react';
+import { BellRing, Copy, Download, Globe, RefreshCw, Share, SquarePlus, Smartphone, X } from 'lucide-react';
 import { Alert, Button, buttonClassName, Card, CardContent, CardHeader, Modal, Switch } from '../components/ui';
-import { applyUpdate, getPwaState, installMode, isStandalone, promptInstall, subscribePwa } from './pwaState.js';
+import { applyUpdate, getPwaState, installMode, iosBrowser, isStandalone, promptInstall, subscribePwa } from './pwaState.js';
 import { disablePush, enablePush, pushStatus } from './webPushClient.js';
 
 import { t } from '../i18n/index.js';
@@ -43,9 +43,50 @@ function InstallChoice({ icon: Icon, title, description, children }) {
 }
 
 /**
+ * iPhone and iPad: the web app from the home screen (Safari → Share → Add to Home Screen), step by
+ * step with the icons Safari shows. In another iOS browser the page is first opened in Safari (Copy
+ * link). The native phone app is Android only for now (an iOS build needs an Apple Developer account).
+ */
+function IphoneChoice({ appName }) {
+  const [copied, setCopied] = useState(false);
+  const inSafari = iosBrowser(globalThis.navigator?.userAgent ?? '') === 'safari';
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.origin);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+  const step = (Icon, text) => (
+    <li className="flex items-center gap-2">
+      {Icon && <Icon className="size-4 shrink-0 text-interactive" aria-hidden="true" />}
+      <span>{text}</span>
+    </li>
+  );
+  return (
+    <InstallChoice icon={Smartphone} title={t('iPhone and iPad')} description={t('Add {name} to your home screen: it opens full screen like an app, with check-in and notifications.', { name: appName })}>
+      {!inSafari && (
+        <Alert variant="warning" action={<Button size="sm" variant="outline" leftIcon={Copy} onClick={copy}>{copied ? t('Copied') : t('Copy link')}</Button>}>
+          {t('Open this page in Safari first: copy the link, then paste it in Safari.')}
+        </Alert>
+      )}
+      <ol className="flex list-decimal flex-col gap-2 ps-5 text-fg">
+        {!inSafari && step(Globe, t('Open this page in Safari.'))}
+        {step(Share, t('Tap the Share button (the square with an arrow, at the bottom or top of Safari).'))}
+        {step(SquarePlus, t('Scroll down and choose Add to Home Screen.'))}
+        {step(null, t('Tap Add. Open {name} from its new icon and sign in.', { name: appName }))}
+      </ol>
+      <p className="text-caption text-fg-muted">{t('Notifications on iPhone need iOS 16.4 or newer and the app opened from the home screen.')}</p>
+    </InstallChoice>
+  );
+}
+
+/**
  * "Install app": two choices — the web app (the browser's own install, or short instructions for
  * this browser) and the phone app (the Android download link from Platform Settings → General, when
- * set). Installing only adds an icon: it gives no new access; every account still signs in.
+ * set). On an iPhone or iPad the iPhone steps come first. Installing only adds an icon: it gives no
+ * new access; every account still signs in.
  */
 export function InstallAppDialog({ open, onClose, appName, androidAppUrl }) {
   const mode = useInstallMode();
@@ -55,10 +96,12 @@ export function InstallAppDialog({ open, onClose, appName, androidAppUrl }) {
     if (mode === 'prompt' && (await promptInstall()) !== 'unavailable') return onClose();
     setShowSteps(true);
   };
+  const ios = mode === 'ios';
   return (
     <Modal open={open} onClose={onClose} title={t('Install app')} description={t('Choose how to open {name} on this device. You still sign in, and you see only what your account allows.', { name: appName })}>
       <div className="flex flex-col gap-3 text-small">
-        <InstallChoice icon={Globe} title={t('Web app')} description={t('For computers and phones: opens {name} from your home screen or desktop like an app.', { name: appName })}>
+        {ios && <IphoneChoice appName={appName} />}
+        {!ios && <InstallChoice icon={Globe} title={t('Web app')} description={t('For computers and phones: opens {name} from your home screen or desktop like an app.', { name: appName })}>
           {mode === 'installed' ? (
             <Alert variant="success">{t('This app is already installed on this device.')}</Alert>
           ) : mode === 'unsupported' ? (
@@ -77,9 +120,9 @@ export function InstallAppDialog({ open, onClose, appName, androidAppUrl }) {
               )}
             </>
           )}
-        </InstallChoice>
-        <InstallChoice icon={Smartphone} title={t('Phone app · {name}', { name: MOBILE_APP_NAME })} description={t('For Android phones: staff check-in, class attendance and marks, also offline.')}>
-          {androidAppUrl ? (
+        </InstallChoice>}
+        <InstallChoice icon={Smartphone} title={t('Phone app · {name}', { name: MOBILE_APP_NAME })} description={ios ? t('For Android phones only for now. On iPhone, use the steps above.') : t('For Android phones: staff check-in, class attendance and marks, also offline.')}>
+          {ios ? null : androidAppUrl ? (
             <>
               <a href={androidAppUrl} target="_blank" rel="noopener noreferrer" className={buttonClassName({ variant: 'primary', className: 'self-start' })}>
                 <Smartphone className="size-[1.125rem]" aria-hidden="true" />
@@ -94,6 +137,47 @@ export function InstallAppDialog({ open, onClose, appName, androidAppUrl }) {
         <p className="text-caption text-fg-muted">{t('An internet connection is needed to use the school’s information. Nothing private is kept on the device.')}</p>
       </div>
     </Modal>
+  );
+}
+
+const IOS_HINT_KEY = 'edutrack-ios-install-hint';
+
+/**
+ * On an iPhone or iPad where the app is not on the home screen yet: a small hint at the bottom,
+ * "Install on your iPhone" with Show me (the Install app dialog) and close. Closed once, it stays
+ * closed on this device (a convenience kept in this browser only).
+ */
+export function IosInstallHint({ onShow }) {
+  const mode = useInstallMode();
+  const [hidden, setHidden] = useState(() => {
+    try {
+      return globalThis.localStorage?.getItem(IOS_HINT_KEY) === 'closed';
+    } catch {
+      return false;
+    }
+  });
+  if (mode !== 'ios' || hidden) return null;
+  const close = () => {
+    setHidden(true);
+    try {
+      globalThis.localStorage?.setItem(IOS_HINT_KEY, 'closed');
+    } catch {
+      // Private browsing: shown again next time.
+    }
+  };
+  return (
+    <div role="status" className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="flex w-full max-w-lg items-center gap-3 rounded-lg border border-border-subtle bg-surface p-3 shadow-lg">
+        <SquarePlus className="size-5 shrink-0 text-interactive" aria-hidden="true" />
+        <p className="min-w-0 flex-1 text-small text-fg">{t('Install on your iPhone: add it to your home screen to open it like an app.')}</p>
+        <Button size="sm" onClick={onShow}>
+          {t('Show me')}
+        </Button>
+        <Button size="sm" variant="ghost" iconOnly aria-label={t('Close')} onClick={close}>
+          <X className="size-4" aria-hidden="true" />
+        </Button>
+      </div>
+    </div>
   );
 }
 

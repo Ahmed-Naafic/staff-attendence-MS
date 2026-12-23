@@ -11,7 +11,7 @@ import { NotificationBell } from '../../features/notifications';
 import { getNavigationForRole, getRoleProfile } from '../config/navigation.js';
 import { DisplaySettingsProvider } from '../providers/DisplaySettingsProvider.jsx';
 import NotFoundPage from '../router/NotFoundPage.jsx';
-import { MOBILE_APP_NAME, useInstallMenuItem } from '../../pwa/PwaComponents.jsx';
+import { IosInstallHint, MOBILE_APP_NAME, useInstallMenuItem } from '../../pwa/PwaComponents.jsx';
 import { sidebarName } from '../../features/branding/sidebarName.js';
 
 import { t } from '../../i18n/index.js';
@@ -107,6 +107,7 @@ export default function RoleLayout() {
         {allowed ? <Outlet /> : <NotFoundPage />}
       </DisplaySettingsProvider>
       {install.dialog}
+      <IosInstallHint onShow={install.item.onSelect} />
     </AppShell>
   );
 }
