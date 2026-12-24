@@ -407,203 +407,53 @@
   background: rgb(214 165 42 / 0.45);
 }
 
-/* Glowing platform */
-.lp-platform {
+/* The laptop: a real photo (public/landing/laptop.webp, CC0) with the dashboard placed on its
+   screen. The screen box is measured on the photo (left 7.737%, top 6.143%, 80.077% × 61.916%). */
+.lp-device {
   position: absolute;
-  left: 8%;
-  right: 4%;
-  bottom: 6%;
-  height: 24%;
-}
-.lp-platform__disc {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 40%, #1b6166 0%, #0c4246 55%, #073033 100%);
-  box-shadow:
-    inset 0 -10px 30px rgb(0 0 0 / 0.45),
-    0 30px 60px -20px rgb(0 0 0 / 0.8);
-}
-.lp-platform__ring {
-  position: absolute;
-  inset: 6% 4%;
-  border-radius: 50%;
-  border: 3px solid var(--lp-gold);
-  box-shadow:
-    0 0 18px 2px rgb(214 165 42 / 0.85),
-    0 0 50px 8px rgb(214 165 42 / 0.35),
-    inset 0 0 18px rgb(214 165 42 / 0.55);
-  animation: lp-ring-pulse 4s ease-in-out infinite;
-}
-.lp-platform__edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -9%;
-  height: 30%;
-  border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  background: linear-gradient(180deg, #0d4b4f, #062729);
-  z-index: -1;
-}
-
-/* Laptop — drawn like the real thing: an aluminium lid with a black glass bezel and its camera, a
-   reflection on the glass, the hinge, the keyboard deck seen in perspective (keys, trackpad), the
-   front lip with its notch, and a soft shadow on the platform. */
-.lp-laptop {
-  position: absolute;
-  left: 15%;
-  top: 11%;
-  width: 70%;
-  perspective: 1800px;
+  left: 12%;
+  top: 5%;
+  width: 76%;
   animation: lp-float-soft 7s ease-in-out infinite;
 }
-.lp-laptop__lid {
+.lp-device__photo {
   position: relative;
-  z-index: 2;
-  padding: 1.1%;
-  border-radius: 1.6vmin 1.6vmin 0.5vmin 0.5vmin;
-  background: linear-gradient(160deg, #5b6268 0%, #2b3035 22%, #1b1f23 60%, #2e3439 100%);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.18),
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 40px 70px -30px rgb(0 0 0 / 0.85),
-    0 0 80px -20px rgb(31 181 173 / 0.4);
-  transform: rotateY(-14deg) rotateX(4deg) rotateZ(1deg);
-  transform-origin: bottom center;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 32px rgb(0 0 0 / 0.35));
 }
-.lp-laptop__bezel {
-  position: relative;
-  padding: 2.4% 1.7% 2.2%;
-  border-radius: 1.2vmin 1.2vmin 0.3vmin 0.3vmin;
-  background: #050607;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
-}
-/* The camera, centred in the top bezel. */
-.lp-laptop__camera {
+.lp-device__screen {
   position: absolute;
-  top: 0.9%;
-  left: 50%;
-  width: 0.7%;
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #3b5b7a 0 25%, #0b1118 45%, #000 70%);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
-}
-.lp-laptop__screen {
-  position: relative;
-  aspect-ratio: 16 / 10;
+  z-index: 2;
+  left: 7.737%;
+  top: 6.143%;
+  width: 80.077%;
+  height: 61.916%;
   overflow: hidden;
-  border-radius: 0.3vmin;
+  border-radius: 0.2%;
   container-type: inline-size;
-  background: var(--d-page);
+  background: #05080a;
 }
 /* The glass: a soft diagonal reflection over the screen. */
-.lp-laptop__screen::after {
+.lp-device__screen::after {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(118deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.04) 28%, transparent 29%, transparent 62%, rgb(255 255 255 / 0.05) 100%);
+  background: linear-gradient(118deg, rgb(255 255 255 / 0.14) 0%, rgb(255 255 255 / 0.03) 30%, transparent 31%, transparent 65%, rgb(255 255 255 / 0.04) 100%);
   pointer-events: none;
 }
-/* The hinge, the deck in perspective, the front lip. */
-.lp-laptop__body {
-  position: relative;
-  z-index: 1;
-  width: 116%;
-  margin-left: -8%;
-  margin-top: -0.6%;
-  transform: rotateY(-14deg) rotateZ(1deg);
-}
-.lp-laptop__deck {
-  position: relative;
-  height: 0;
-  padding-bottom: 30%;
-  border-radius: 0.8vmin 0.8vmin 0.4vmin 0.4vmin;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.55), transparent 9%),
-    linear-gradient(180deg, #e4e8eb 0%, #c3c9ce 55%, #9aa2a9 100%);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(0 0 0 / 0.25);
-  transform: rotateX(70deg);
-  transform-origin: top center;
-}
-/* The hinge: a dark strip where the lid meets the deck. */
-.lp-laptop__deck::before {
-  content: '';
+.lp-device__shadow {
   position: absolute;
-  top: 0;
-  left: 18%;
-  right: 18%;
-  height: 4%;
-  border-radius: 0 0 0.6vmin 0.6vmin;
-  background: linear-gradient(180deg, #1a1d20, #3a4046);
-}
-.lp-laptop__keys {
-  position: absolute;
-  left: 9%;
-  right: 9%;
-  top: 9%;
-  height: 52%;
-  display: flex;
-  flex-direction: column;
-  gap: 4%;
-  padding: 1.2%;
-  border-radius: 0.5vmin;
-  background: rgb(0 0 0 / 0.16);
-}
-.lp-laptop__row {
-  flex: 1;
-  display: flex;
-  gap: 0.9%;
-}
-.lp-laptop__row span {
-  flex-basis: 0;
-  border-radius: 0.25vmin;
-  background: linear-gradient(180deg, #2a2e33, #15181b);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 0 rgb(0 0 0 / 0.45);
-}
-.lp-laptop__pad {
-  position: absolute;
-  left: 34%;
-  right: 34%;
-  top: 66%;
-  bottom: 7%;
-  border-radius: 0.6vmin;
-  background: linear-gradient(180deg, #cfd4d8, #b7bdc2);
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), inset 0 1px 2px rgb(0 0 0 / 0.12);
-}
-.lp-laptop__lip {
-  position: relative;
-  display: block;
-  height: 0;
-  padding-bottom: 2.1%;
-  margin-top: -0.2%;
-  border-radius: 0 0 1.4vmin 1.4vmin / 0 0 100% 100%;
-  background: linear-gradient(180deg, #d4d9dd, #8f979e 70%, #6c747b);
-  box-shadow: 0 14px 22px -10px rgb(0 0 0 / 0.7);
-}
-/* The notch to open the lid. */
-.lp-laptop__lip::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 44%;
-  right: 44%;
-  height: 45%;
-  border-radius: 0 0 0.6vmin 0.6vmin;
-  background: linear-gradient(180deg, #7d858c, #a7aeb4);
-}
-.lp-laptop__shadow {
-  position: absolute;
-  left: 2%;
-  right: -2%;
-  bottom: -8%;
-  height: 10%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
-  filter: blur(6px);
   z-index: 0;
+  left: 4%;
+  right: 4%;
+  bottom: -5%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent);
+  filter: blur(8px);
 }
 
 /* The dashboard on the screen: the Manager dashboard as the app draws it. Sizes follow the screen
@@ -966,27 +816,6 @@
   width: 100%;
   height: auto;
 }
-.lp-art--cap {
-  left: 2%;
-  top: -6%;
-  width: 27%;
-  animation: lp-float 6s ease-in-out infinite;
-  filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.55));
-}
-.lp-art--books {
-  left: -2%;
-  top: 44%;
-  width: 26%;
-  animation: lp-float 7.5s ease-in-out infinite;
-  animation-delay: -2s;
-  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.5));
-}
-.lp-art--school {
-  right: -9%;
-  top: 19%;
-  width: 34%;
-  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.45));
-}
 .lp-chip {
   position: absolute;
   display: flex;
@@ -1012,16 +841,16 @@
   height: 1rem;
 }
 .lp-chip--a {
-  right: 0;
-  bottom: 4%;
+  right: 1%;
+  bottom: 14%;
   animation-delay: -3s;
 }
 .lp-chip--a svg {
   color: var(--lp-green);
 }
 .lp-chip--b {
-  left: 38%;
-  top: 2%;
+  left: -1%;
+  top: 56%;
   animation-delay: -1s;
 }
 .lp-chip--b svg {
