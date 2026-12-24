@@ -412,7 +412,7 @@ describe('Excel: Overview and Attendance Records', () => {
     const { book } = workbookRecords(res, OWNER_COLUMNS);
     const overview = book.sheets.Overview;
     const texts = [...overview.cells.values()].map((c) => c.value).filter((v) => v !== null);
-    assert.equal(overview.cells.get('A1').value, 'EduTrack – Attendance Report');
+    assert.equal(overview.cells.get('A1').value, 'Kormeer platform – Attendance Report');
     assert.equal(overview.cells.get('A2').value, `Export School A ${tag}`);
     assert.match(overview.cells.get('A3').value, new RegExp(`^Period: .* – .*\\| {3}Time zone: ${zone}$`));
     const detail = (label) => {
@@ -610,7 +610,7 @@ describe('PDF', () => {
     assert.equal(res.headers.get('x-export-rows'), '22');
     const pdf = readPdf(res.buffer);
     const first = pdf.pages[0].lines;
-    assert.equal(first[0], 'EduTrack – Attendance Report');
+    assert.equal(first[0], 'Kormeer platform – Attendance Report');
     assert.ok(first.includes(`Export School A ${tag}`));
     assert.ok(first.some((l) => new RegExp(`^Period: .* – .*\\| {3}Time zone: ${zone}$`).test(l)));
     assert.ok(first.includes('All branches') && first.includes('None'));
@@ -661,7 +661,7 @@ describe('export preview', () => {
     const res = await previewAs('ownerA', 'owner', { ...RANGE(), sort: 'date', order: 'asc' });
     assert.equal(res.status, 200, res.text);
     const p = res.json();
-    assert.equal(p.head.title, 'EduTrack – Attendance Report');
+    assert.equal(p.head.title, 'Kormeer platform – Attendance Report');
     assert.equal(p.head.school, `Export School A ${tag}`);
     assert.equal(p.head.scope, 'All branches');
     assert.equal(p.head.filters, 'None');

@@ -15,7 +15,7 @@ Choose a branch before choosing a shift.	Dooro laan ka hor intaadan dooran waree
 "{name}" is a records filter; the summary counts every status.	"{name}" waa shaandho diiwaanno; soo koobiddu waxay tirisaa xaalad kasta.	«{name}» مرشح للسجلات؛ يحتسب الملخص كل الحالات.
 Audit event not found.	Dhacdada hubinta lama helin.	لم يُعثر على حدث التدقيق.
 "client" must be "mobile" when given.	"client" waa inuu noqdaa "mobile" marka la bixiyo.	يجب أن يكون «client» هو «mobile» عند إعطائه.
-This account signs in on the EduTrack web app.	Akoonkani wuxuu ku soo galaa app-ka shabakadda EduTrack.	يسجّل هذا الحساب الدخول في تطبيق الويب EduTrack.
+This account signs in on the Kormeer platform web app.	Akoonkani wuxuu ku soo galaa app-ka shabakadda Kormeer platform.	يسجّل هذا الحساب الدخول في تطبيق الويب Kormeer platform.
 Unknown field: {unknown[0]}.	Goob aan la aqoon: {unknown[0]}.	حقل غير معروف: {unknown[0]}.
 Send "theme" or "language".	Dir "theme" ama "language".	أرسل «theme» أو «language».
 "theme" must be "light" or "dark".	"theme" waa inuu noqdaa "light" ama "dark".	يجب أن يكون «theme» هو «light» أو «dark».
@@ -237,7 +237,7 @@ Only an active Accountant can be suspended.	Xisaabiye firfircoon oo keliya ayaa 
 Only a suspended Accountant can be reactivated.	Xisaabiye la hakiyay oo keliya ayaa dib loo hawlgelin karaa.	يمكن إعادة تفعيل المحاسب المعلّق فقط.
 Only an active staff member can be given Fee Management access.	Shaqaale firfircoon oo keliya ayaa la siin karaa gelitaanka Maaraynta Lacagaha.	يمكن منح صلاحية إدارة الرسوم للموظف النشط فقط.
 Student not found.	Ardayga lama helin.	لم يُعثر على الطالب.
-Fee Management is not switched on for your school. Contact EduTrack support to switch it on.	Maaraynta Lacagaha looma shidin dugsigaaga. La xiriir taageerada EduTrack si loo shido.	إدارة الرسوم غير مفعّلة لمدرستك. تواصل مع دعم EduTrack لتفعيلها.
+Fee Management is not switched on for your school. Contact Kormeer platform support to switch it on.	Maaraynta Lacagaha looma shidin dugsigaaga. La xiriir taageerada Kormeer platform si loo shido.	إدارة الرسوم غير مفعّلة لمدرستك. تواصل مع دعم Kormeer platform لتفعيلها.
 Your school is suspended. Fee records can be viewed but not changed until it is reactivated.	Dugsigaaga waa la hakiyay. Diiwaannada lacagaha waa la arki karaa laakiin lama beddeli karo ilaa dib loo hawlgeliyo.	مدرستك معلّقة. يمكن عرض سجلات الرسوم دون تغييرها حتى إعادة التفعيل.
 Your branch is suspended. Fee records can be viewed but not changed until it is reactivated.	Laantaada waa la hakiyay. Diiwaannada lacagaha waa la arki karaa laakiin lama beddeli karo ilaa dib loo hawlgeliyo.	فرعك معلّق. يمكن عرض سجلات الرسوم دون تغييرها حتى إعادة التفعيل.
 Only the School Owner can raise a fee above its standard amount.	Milkiilaha dugsiga oo keliya ayaa kor u qaadi kara lacag ka badan qadarkeeda caadiga ah.	يمكن لمالك المدرسة فقط رفع رسم فوق مبلغه القياسي.

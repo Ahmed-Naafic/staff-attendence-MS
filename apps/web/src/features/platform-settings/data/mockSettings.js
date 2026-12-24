@@ -24,7 +24,7 @@ export function createMockSettings() {
     isDemo: true,
     settings: {
       information: {
-        platformName: 'EduTrack',
+        platformName: 'Kormeer platform',
         description: 'A staff attendance management platform for schools.',
         supportEmail: 'support@edutrack.example',
         supportPhone: '+252 61 2345678',

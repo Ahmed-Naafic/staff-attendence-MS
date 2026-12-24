@@ -67,7 +67,7 @@ const fake = {
 };
 const dnsRecords = { txt: new Map(), cname: new Map(), a: new Map() };
 const vercelCalls = [];
-const served = new Set(); // hosts whose https://<host>/api/health answers as EduTrack
+const served = new Set(); // hosts whose https://<host>/api/health answers as Kormeer platform
 const fakeDns = {
   resolveTxt: async (h) => dnsRecords.txt.get(h) ?? [],
   resolveCname: async (h) => dnsRecords.cname.get(h) ?? [],
@@ -208,7 +208,7 @@ describe('branding management', () => {
     assert.ok([400, 403].includes(fee.status));
     const res = await admin(`${P()}/branding`);
     assert.equal(res.status, 200);
-    assert.equal(res.body.status, 'DEFAULT', 'a school starts with EduTrack branding');
+    assert.equal(res.body.status, 'DEFAULT', 'a school starts with Kormeer platform branding');
     assert.equal(res.body.draftRevision, 0);
     assert.deepEqual(res.body.contrast, []);
   });
@@ -316,12 +316,12 @@ describe('branding management', () => {
     assert.equal(session.body.context.branding.version, 1);
     assert.equal(session.body.context.homeOrigin, `https://${host}`);
     assert.equal((await as('OWNER_B')('/api/auth/session')).body.context.branding, null);
-    assert.equal((await admin('/api/auth/session')).body.context.branding, null, 'the Super Admin keeps EduTrack branding');
+    assert.equal((await admin('/api/auth/session')).body.context.branding, null, 'the Super Admin keeps Kormeer platform branding');
     state.publicLogo = pub.body.school.assets.logoLight;
     state.draftLogo = draftLogo.id;
   });
 
-  test('versions and rollback; disabling keeps everything and shows EduTrack; enabling restores the latest', async () => {
+  test('versions and rollback; disabling keeps everything and shows Kormeer platform; enabling restores the latest', async () => {
     const v2 = await admin(`${P()}/branding/publish`, { method: 'POST', body: { revision: 4 } });
     assert.equal(v2.status, 200, JSON.stringify(v2.body));
     assert.equal(v2.body.active.version, 2);
@@ -418,7 +418,7 @@ describe('domains and origins', () => {
     state.custom = { id: d.id, host };
   });
 
-  test('without the hosting connection: activated once the domain added in Vercel by hand opens EduTrack', async () => {
+  test('without the hosting connection: activated once the domain added in Vercel by hand opens Kormeer platform', async () => {
     const host = `manual-${tag}.example`;
     const d = (await admin(`${P('B')}/domains`, { method: 'POST', body: { hostname: host } })).body.domains[0];
     dnsRecords.txt.set(`_edutrack-verify.${host}`, [[d.records.txt.value]]);
@@ -448,7 +448,7 @@ describe('domains and origins', () => {
     }
   });
 
-  test('state-changing requests: exact EduTrack https origins only', async () => {
+  test('state-changing requests: exact Kormeer platform https origins only', async () => {
     assert.equal(await isAllowedOrigin(`https://${schools.A.slug}.${BASE}`), true);
     assert.equal(await isAllowedOrigin(`http://${schools.A.slug}.${BASE}`), false, 'http');
     assert.equal(await isAllowedOrigin(`https://${schools.A.slug}.${BASE}:8443`), false, 'port');

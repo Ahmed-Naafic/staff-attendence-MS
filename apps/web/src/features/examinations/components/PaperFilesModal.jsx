@@ -123,7 +123,7 @@ export function PaperFilesModal({ role, paper, className, open, onClose }) {
           <div className="flex flex-col gap-4">
             {!d.configured && (
               <Alert variant="info" title={t('File storage is not set up yet')}>
-               {t('Paper files are kept in a private storage area that EduTrack support connects for your school.')}
+               {t('Paper files are kept in a private storage area that Kormeer platform support connects for your school.')}
               </Alert>
             )}
             {message && (

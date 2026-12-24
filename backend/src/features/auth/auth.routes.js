@@ -36,8 +36,8 @@ const publicUser = (user) => ({
   language: user.language ? user.language.toLowerCase() : null,
   ...(user.role === 'STAFF' && { feeAccess: user.feeAccess === true }),
 });
-const WEB_APP = { type: 'system', name: 'EduTrack web app' };
-const MOBILE_APP = { type: 'system', name: 'EduTrack mobile app' };
+const WEB_APP = { type: 'system', name: 'Kormeer platform web app' };
+const MOBILE_APP = { type: 'system', name: 'Kormeer platform mobile app' };
 // Roles of the mobile app (docs/architecture.md → Applications).
 // Staff (Teacher workspace, and Accountant with Fee Management access), Managers and Accountants.
 const MOBILE_ROLES = ['STAFF', 'MANAGER', 'ACCOUNTANT'];
@@ -156,7 +156,7 @@ authRouter.post('/login', async (req, res) => {
       description: 'Sign-in refused: this account uses the web app, not the mobile app.',
       req,
     });
-    throw forbidden('This account signs in on the EduTrack web app.');
+    throw forbidden('This account signs in on the Kormeer platform web app.');
   }
   await deleteExpiredSessions();
   // The lifetime in force at sign-in (Platform Settings → Authentication); it never changes afterwards.
@@ -173,7 +173,7 @@ authRouter.post('/login', async (req, res) => {
     actor: publicUser(user),
     target: app,
     schoolId: await schoolIdOf(user),
-    description: mobile ? 'Signed in to the EduTrack mobile app.' : 'Signed in to the EduTrack web app.',
+    description: mobile ? 'Signed in to the Kormeer platform mobile app.' : 'Signed in to the Kormeer platform web app.',
     req,
   });
 
@@ -229,7 +229,7 @@ authRouter.post('/handoff/exchange', async (req, res) => {
   }
   const { hours } = await sessionLifetime();
   const { token, expiresAt } = await createSession(user.id, { ipAddress: ip, userAgent: req.get('user-agent'), lifetimeHours: hours });
-  await recordAuditEvent({ action: AUDIT_ACTIONS.SIGN_IN, actor: publicUser(user), target: WEB_APP, schoolId: await schoolIdOf(user), description: `Signed in to the EduTrack web app at ${req.get('origin')} (moved from another EduTrack address).`, req });
+  await recordAuditEvent({ action: AUDIT_ACTIONS.SIGN_IN, actor: publicUser(user), target: WEB_APP, schoolId: await schoolIdOf(user), description: `Signed in to the Kormeer platform web app at ${req.get('origin')} (moved from another Kormeer platform address).`, req });
   setSessionCookie(res, token, expiresAt);
   res.json({ user: publicUser(user), context: await accountContext(user) });
 });
@@ -246,7 +246,7 @@ authRouter.post('/logout', async (req, res) => {
       actor: publicUser(session.user),
       target: WEB_APP,
       schoolId: await schoolIdOf(session.user),
-      description: 'Signed out of the EduTrack web app.',
+      description: 'Signed out of the Kormeer platform web app.',
       req,
     });
   }

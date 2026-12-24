@@ -208,7 +208,7 @@ A student's clearance decision and why.	Go'aanka oggolaanshaha ardayga iyo sabab
 {label}: expected {money}, collected {money3}	{label}: la filayay {money}, la ururiyay {money3}	{label}: المتوقع {money}، المحصّل {money3}
 Monthly collection trend	Isbeddelka ururinta bishii	اتجاه التحصيل الشهري
 Monthly fees generated: {created} new.	Lacagaha bishii waa la sameeyay: {created} cusub.	تم إنشاء الرسوم الشهرية: {created} جديدة.
-Generation failed: {error}. EduTrack retries automatically.	Samayntu way fashilantay: {error}. EduTrack si toos ah ayuu mar kale isugu dayaa.	فشل الإنشاء: {error}. يعيد EduTrack المحاولة تلقائيًا.
+Generation failed: {error}. Kormeer platform retries automatically.	Samayntu way fashilantay: {error}. Kormeer platform si toos ah ayuu mar kale isugu dayaa.	فشل الإنشاء: {error}. يعيد Kormeer platform المحاولة تلقائيًا.
 The overview could not be loaded	Guudmarka lama soo rari karin	تعذّر تحميل النظرة العامة
 Loading the overview…	Guudmarka ayaa la soo rarayaa…	جارٍ تحميل النظرة العامة…
 Fees are charged within an academic year. Start one under Academic Years.	Lacagaha waxaa lagu dalacaa sanad dugsiyeed gudihiisa. Mid ka bilow Sannadaha Dugsiga.	تُفرض الرسوم ضمن عام دراسي. ابدأ واحدًا في الأعوام الدراسية.
@@ -219,7 +219,7 @@ Total expected	Wadarta la filayo	إجمالي المتوقع
 Collection rate	Heerka ururinta	نسبة التحصيل
 {money} in discounts	{money} dhimisyo	{money} خصومات
 Retry now	Hadda isku day mar kale	إعادة المحاولة الآن
-EduTrack generates monthly fees on the first day of each month and retries automatically.	EduTrack wuxuu sameeyaa lacagaha bishii maalinta koowaad ee bil kasta wuxuuna si toos ah mar kale isugu dayaa.	ينشئ EduTrack الرسوم الشهرية في اليوم الأول من كل شهر ويعيد المحاولة تلقائيًا.
+Kormeer platform generates monthly fees on the first day of each month and retries automatically.	Kormeer platform wuxuu sameeyaa lacagaha bishii maalinta koowaad ee bil kasta wuxuuna si toos ah mar kale isugu dayaa.	ينشئ Kormeer platform الرسوم الشهرية في اليوم الأول من كل شهر ويعيد المحاولة تلقائيًا.
 What each month charged against what has been collected for it.	Waxa bil kasta la dalacay iyo waxa loo ururiyay.	ما فُرض كل شهر مقابل ما حُصّل عنه.
 No fees yet.	Weli lacag ma jirto.	لا توجد رسوم بعد.
 Fee status (students)	Xaaladda lacagaha (ardayda)	حالة الرسوم (الطلاب)
@@ -266,8 +266,8 @@ Receipt and invoice design saved. Receipts already issued keep their design.	Naq
 Receipts and invoices	Rasiidhada iyo qaansheegyada	الإيصالات والفواتير
 Design version {version}{v2}. Each school has its own; issued documents keep the version they were issued with.	Nooca naqshadda {version}{v2}. Dugsi kastaa wuxuu leeyahay mid u gaar ah; dukumentiyada la soo saaray waxay haysanayaan noocii lagu soo saaray.	إصدار التصميم {version}{v2}. لكل مدرسة تصميمها؛ وتحتفظ المستندات الصادرة بالإصدار الذي صدرت به.
 School logo	Astaanta dugsiga	شعار المدرسة
-The name and logo come from the school's branding, managed by EduTrack.	Magaca iyo astaantu waxay ka yimaadaan astaanta dugsiga, oo EduTrack maareeyo.	يأتي الاسم والشعار من هوية المدرسة التي يديرها EduTrack.
-The name and logo printed on documents are managed by EduTrack (school branding). Ask EduTrack support to change them.	Magaca iyo astaanta lagu daabaco dukumentiyada waxaa maareeya EduTrack (astaanta dugsiga). Weydii taageerada EduTrack si loo beddelo.	يدير EduTrack الاسم والشعار المطبوعين على المستندات (هوية المدرسة). اطلب من دعم EduTrack تغييرهما.
+The name and logo come from the school's branding, managed by Kormeer platform.	Magaca iyo astaantu waxay ka yimaadaan astaanta dugsiga, oo Kormeer platform maareeyo.	يأتي الاسم والشعار من هوية المدرسة التي يديرها Kormeer platform.
+The name and logo printed on documents are managed by Kormeer platform (school branding). Ask Kormeer platform support to change them.	Magaca iyo astaanta lagu daabaco dukumentiyada waxaa maareeya Kormeer platform (astaanta dugsiga). Weydii taageerada Kormeer platform si loo beddelo.	يدير Kormeer platform الاسم والشعار المطبوعين على المستندات (هوية المدرسة). اطلب من دعم Kormeer platform تغييرهما.
 Website	Bogga internetka	الموقع الإلكتروني
 Signature label	Calaamadda saxiixa	تسمية التوقيع
 Footer message	Farriinta hoose	رسالة التذييل

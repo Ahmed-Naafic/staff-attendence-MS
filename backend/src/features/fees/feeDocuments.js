@@ -356,7 +356,7 @@ export function reportPdf(report, { schoolName, filters, lang = 'en', brand = nu
     rtl: isRtlLanguage(lang),
     arabic: brand?.font === 'plex-arabic' ? 'plex' : 'noto',
     brand: primary || logo ? { primary, logo } : null,
-    labels: { generated: (stamp) => tr('EduTrack · generated {stamp} UTC', { stamp }), page: (page, count) => tr('Page {page} of {count}', { page, count }) },
+    labels: { generated: (stamp) => tr('Kormeer platform · generated {stamp} UTC', { stamp }), page: (page, count) => tr('Page {page} of {count}', { page, count }) },
   });
   if (r.summary) pdf.facts(Object.entries(r.summary).map(([k, v]) => [tr(k[0].toUpperCase() + k.slice(1)), k === 'rate' ? `${(v / 100).toFixed(1)}%` : formatMoney(v, r.currency)]), 5);
   if (!r.rows.length) pdf.paragraph(tr('No records match these filters.'));

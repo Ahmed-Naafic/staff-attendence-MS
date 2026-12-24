@@ -91,7 +91,7 @@ function LockScreen({ lock, onUnlock }) {
 
   async function biometric() {
     try {
-      const result = await LocalAuthentication.authenticateAsync({ promptMessage: tr('Unlock EduTrack'), disableDeviceFallback: true, cancelLabel: tr('Use PIN') });
+      const result = await LocalAuthentication.authenticateAsync({ promptMessage: tr('Unlock Kormeer platform'), disableDeviceFallback: true, cancelLabel: tr('Use PIN') });
       if (result.success) return onUnlock();
       if (result.error !== 'user_cancel' && result.error !== 'system_cancel') fail(tr('Not recognised. Try again.'));
     } catch {
@@ -109,7 +109,7 @@ function LockScreen({ lock, onUnlock }) {
   async function enterPin() {
     if (await checkPin(lock, pin)) return onUnlock();
     setPin('');
-    fail(failures + 1 >= MAX_FAILURES ? tr('Too many attempts. Enter your EduTrack password.') : 'Wrong PIN.');
+    fail(failures + 1 >= MAX_FAILURES ? tr('Too many attempts. Enter your Kormeer platform password.') : 'Wrong PIN.');
   }
 
   async function enterPassword() {
@@ -131,7 +131,7 @@ function LockScreen({ lock, onUnlock }) {
       <View style={styles.wrap}>
         <Logo size={56} />
         <AppText variant="section" style={{ marginTop: space(4) }}>
-         {tr('EduTrack is locked')}
+         {tr('Kormeer platform is locked')}
         </AppText>
         <AppText variant="small" style={{ marginBottom: space(5) }}>
           {user?.name}
@@ -139,7 +139,7 @@ function LockScreen({ lock, onUnlock }) {
         {message ? <Notice tone="error" message={message} /> : null}
         {needPassword ? (
           <View style={styles.form}>
-            <TextField testID="unlock-password" label={tr('EduTrack password')} icon="lock-closed-outline" value={password} onChangeText={setPassword} secure />
+            <TextField testID="unlock-password" label={tr('Kormeer platform password')} icon="lock-closed-outline" value={password} onChangeText={setPassword} secure />
             <Button testID="unlock-with-password" title={tr('Unlock')} loading={busy} disabled={!password || busy} onPress={enterPassword} />
           </View>
         ) : (

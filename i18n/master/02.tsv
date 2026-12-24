@@ -1,6 +1,6 @@
 # English	Somali	Arabic — batch 02: mobile screens.
 Registered {formatDayTime} · last active {formatDayTime2}	La diiwaangeliyay {formatDayTime} · markii ugu dambeysay {formatDayTime2}	سُجّل {formatDayTime} · آخر نشاط {formatDayTime2}
-{name} is blocked. Its EduTrack data is deleted when it next connects. Your Manager and School Owner were told.	{name} waa la xiray. Xogtiisa EduTrack waa la tirtiri doonaa marka uu mar kale xirmo. Maamulahaaga iyo milkiilaha dugsiga waa la ogeysiiyay.	تم حظر {name}. ستُحذف بيانات EduTrack منه عند اتصاله التالي. تم إبلاغ مديرك ومالك المدرسة.
+{name} is blocked. Its Kormeer platform data is deleted when it next connects. Your Manager and School Owner were told.	{name} waa la xiray. Xogtiisa Kormeer platform waa la tirtiri doonaa marka uu mar kale xirmo. Maamulahaaga iyo milkiilaha dugsiga waa la ogeysiiyay.	تم حظر {name}. ستُحذف بيانات Kormeer platform منه عند اتصاله التالي. تم إبلاغ مديرك ومالك المدرسة.
 My devices	Qalabkayga	أجهزتي
 At most {max} phones	Ugu badnaan {max} taleefan	{max} هواتف كحد أقصى
 Your devices could not be loaded	Qalabkaaga lama soo rari karin	تعذّر تحميل أجهزتك
@@ -11,7 +11,7 @@ Waiting for your Manager or School Owner	Sugaya maamulahaaga ama milkiilaha dugs
 Approved: sign in on that phone	La oggolaaday: ka soo gal taleefankaas	تمت الموافقة: سجّل الدخول على ذلك الهاتف
 Refused	La diiday	مرفوض
 Report {v1} lost or stolen?	Ma sheegaysaa in {v1} uu lumay ama la xaday?	الإبلاغ عن فقدان {v1} أو سرقته؟
-It is signed out and blocked now, and everything EduTrack keeps on it (including records not uploaded) is deleted when it next connects. This cannot be undone; if you find it, sign in again to register it as a new phone.	Hadda waa laga saarayaa waana la xirayaa, wax kasta oo EduTrack ku hayo (oo ay ku jiraan diiwaannada aan la dirin) waa la tirtiri doonaa marka uu mar kale xirmo. Tan dib looma celin karo; haddii aad hesho, mar kale soo gal si aad ugu diiwaangeliso taleefan cusub.	سيُسجَّل خروجه ويُحظر الآن، وسيُحذف كل ما يحفظه EduTrack عليه (بما في ذلك السجلات غير المرفوعة) عند اتصاله التالي. لا يمكن التراجع عن ذلك؛ إذا وجدته، سجّل الدخول مرة أخرى لتسجيله كهاتف جديد.
+It is signed out and blocked now, and everything Kormeer platform keeps on it (including records not uploaded) is deleted when it next connects. This cannot be undone; if you find it, sign in again to register it as a new phone.	Hadda waa laga saarayaa waana la xirayaa, wax kasta oo Kormeer platform ku hayo (oo ay ku jiraan diiwaannada aan la dirin) waa la tirtiri doonaa marka uu mar kale xirmo. Tan dib looma celin karo; haddii aad hesho, mar kale soo gal si aad ugu diiwaangeliso taleefan cusub.	سيُسجَّل خروجه ويُحظر الآن، وسيُحذف كل ما يحفظه Kormeer platform عليه (بما في ذلك السجلات غير المرفوعة) عند اتصاله التالي. لا يمكن التراجع عن ذلك؛ إذا وجدته، سجّل الدخول مرة أخرى لتسجيله كهاتف جديد.
 Report and wipe	Sheeg oo tirtir	الإبلاغ والمسح
 Staff devices	Qalabka shaqaalaha	أجهزة الموظفين
 At most {max} phones per person	Ugu badnaan {max} taleefan qofkiiba	{max} هواتف كحد أقصى لكل شخص
@@ -21,7 +21,7 @@ Approve	Oggolow	موافقة
 Refuse	Diid	رفض
 Revoke	Ka noqo	إلغاء
 Revoke {v1}?	Ka noqo {v1}?	إلغاء {v1}؟
-It is signed out and blocked now, and all EduTrack data on it, including records not uploaded, is deleted when it next connects. This cannot be cancelled.	Hadda waa laga saarayaa waana la xirayaa, dhammaan xogta EduTrack ee ku jirta, oo ay ku jiraan diiwaannada aan la dirin, waa la tirtiri doonaa marka uu mar kale xirmo. Tan lama joojin karo.	سيُسجَّل خروجه ويُحظر الآن، وستُحذف جميع بيانات EduTrack عليه، بما في ذلك السجلات غير المرفوعة، عند اتصاله التالي. لا يمكن إلغاء ذلك.
+It is signed out and blocked now, and all Kormeer platform data on it, including records not uploaded, is deleted when it next connects. This cannot be cancelled.	Hadda waa laga saarayaa waana la xirayaa, dhammaan xogta Kormeer platform ee ku jirta, oo ay ku jiraan diiwaannada aan la dirin, waa la tirtiri doonaa marka uu mar kale xirmo. Tan lama joojin karo.	سيُسجَّل خروجه ويُحظر الآن، وستُحذف جميع بيانات Kormeer platform عليه، بما في ذلك السجلات غير المرفوعة، عند اتصاله التالي. لا يمكن إلغاء ذلك.
 It is signed out now and cannot be used with this registration again.	Hadda waa laga saarayaa mana isticmaali karo diiwaangelintan mar kale.	سيُسجَّل خروجه الآن ولا يمكن استخدامه بهذا التسجيل مرة أخرى.
 Reason	Sababta	السبب
 Loading your duties…	Hawlahaaga ayaa la soo rarayaa…	جارٍ تحميل مهامك…

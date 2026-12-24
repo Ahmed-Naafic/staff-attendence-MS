@@ -222,7 +222,7 @@ export async function addDomain(schoolId, { hostname }, user, req) {
   const school = await prisma.school.findUnique({ where: { id: schoolId }, select: { id: true, name: true } });
   if (!school) throw notFound('School not found.');
   const base = env.brandBaseDomain;
-  if ((base && (hostname === base || hostname.endsWith(`.${base}`))) || isCentralHost(hostname)) throw conflict('DOMAIN_RESERVED', 'This domain is EduTrack\'s own. Use the school\'s subdomain instead.', { hostname: 'EduTrack\'s own domain.' });
+  if ((base && (hostname === base || hostname.endsWith(`.${base}`))) || isCentralHost(hostname)) throw conflict('DOMAIN_RESERVED', 'This domain is Kormeer platform\'s own. Use the school\'s subdomain instead.', { hostname: 'Kormeer platform\'s own domain.' });
   try {
     await prisma.$transaction(async (tx) => {
       const existing = await tx.schoolDomain.findFirst({ where: { schoolId, status: { not: 'REMOVED' } } });
@@ -319,7 +319,7 @@ export async function activateDomain(schoolId, domainId, user, req) {
   if (d.status !== 'VERIFIED') throw conflict('DOMAIN_NOT_VERIFIED', 'Verify the DNS records first.');
   if (!hostingConfigured()) {
     if (!(await servesEduTrack(d.hostname))) {
-      const message = `https://${d.hostname} does not open EduTrack yet. Add the domain to the web project in Vercel (Settings → Domains), wait until Vercel shows it as valid, then try again.`;
+      const message = `https://${d.hostname} does not open Kormeer platform yet. Add the domain to the web project in Vercel (Settings → Domains), wait until Vercel shows it as valid, then try again.`;
       await prisma.schoolDomain.update({ where: { id: d.id }, data: { lastCheckedAt: new Date(), lastError: message } });
       throw conflict('DOMAIN_NOT_SERVED', message);
     }

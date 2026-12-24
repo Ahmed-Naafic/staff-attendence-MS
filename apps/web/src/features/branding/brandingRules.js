@@ -3,7 +3,7 @@ import { t } from '../../i18n/index.js';
 // so problems show immediately. The API validates again and has the final say.
 
 /** Shown whenever no valid platform name is available (not set, or the request failed). */
-export const DEFAULT_PLATFORM_NAME = 'EduTrack';
+export const DEFAULT_PLATFORM_NAME = 'Kormeer platform';
 export const PLATFORM_NAME_MAX = 60;
 const CONTROL = /\p{Cc}/u;
 

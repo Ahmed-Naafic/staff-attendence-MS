@@ -16,7 +16,7 @@ import { contrastFailures, generatePalettes, normalizeHex, PALETTE_KEYS } from '
  * platform itself keeps EduTrack's branding: nothing of the draft is applied outside the preview.
  */
 
-const STATUS_BADGE = { DEFAULT: ['neutral', 'EduTrack default'], ACTIVE: ['success', 'Active'], DISABLED: ['warning', 'Disabled'] };
+const STATUS_BADGE = { DEFAULT: ['neutral', 'Kormeer platform default'], ACTIVE: ['success', 'Active'], DISABLED: ['warning', 'Disabled'] };
 const FIELDS = [
   ['displayName', 'Display name', 'The name shown in the app, on the sign-in page and on documents. English is required (used when a translation is missing).'],
   ['shortName', 'Short name', 'Used where space is short (the sidebar, small screens).'],
@@ -28,7 +28,7 @@ const SLOT_HINTS = {
   logoLight: 'PNG, JPEG or WebP, at least 64 pixels on each side, at most 1 MB. Its colours are suggested from it; a JPEG copy is made for documents.',
   logoDark: 'Optional: shown in dark mode (else the light logo is used).',
   favicon: 'Square PNG, 32–512 pixels, at most 256 KB.',
-  appIcon: 'PNG, exactly 1024 × 1024 pixels, at most 2 MB. The icon of the installed web app for this school (the shared EduTrack mobile app keeps its own icon).',
+  appIcon: 'PNG, exactly 1024 × 1024 pixels, at most 2 MB. The icon of the installed web app for this school (the shared Kormeer platform mobile app keeps its own icon).',
 };
 const label = (key) => t(key.replace(/[A-Z]/g, (c) => ` ${c.toLowerCase()}`).replace(/^./, (c) => c.toUpperCase()));
 const dateTime = (iso) => (iso ? new Date(iso).toLocaleString() : '—');
@@ -192,7 +192,7 @@ export default function SchoolBrandingPage() {
       {tab === 'overview' && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card className="p-5">
-            <CardHeader title={t('Status')} description={t('DEFAULT: EduTrack branding. ACTIVE: the school\'s branding. DISABLED: kept, but EduTrack\'s is shown.')} />
+            <CardHeader title={t('Status')} description={t('DEFAULT: Kormeer platform branding. ACTIVE: the school\'s branding. DISABLED: kept, but Kormeer platform\'s is shown.')} />
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <Badge variant={badgeVariant} dot>{t(badgeText)}</Badge>
               {data.statusChangedAt && <span className="text-small text-fg-muted">{t('Changed {when} by {who}', { when: dateTime(data.statusChangedAt), who: data.statusChangedBy ?? '—' })}</span>}
@@ -221,7 +221,7 @@ export default function SchoolBrandingPage() {
                 </div>
               </div>
             ) : (
-              <p className="mt-3 text-small text-fg-secondary">{t('Nothing is published yet: the school shows EduTrack\'s branding.')}</p>
+              <p className="mt-3 text-small text-fg-secondary">{t('Nothing is published yet: the school shows Kormeer platform\'s branding.')}</p>
             )}
             <p className="mt-4 text-caption text-fg-muted">{t('Draft last saved {when} by {who}.', { when: dateTime(data.draftUpdatedAt), who: data.draftUpdatedBy ?? '—' })}</p>
           </Card>
@@ -396,7 +396,7 @@ export default function SchoolBrandingPage() {
         open={confirm === 'disable'}
         onClose={() => setConfirm(null)}
         title={t('Disable the school\'s branding?')}
-        description={t('EduTrack\'s branding is shown instead. Nothing is deleted: enabling it again restores the latest published version.')}
+        description={t('Kormeer platform\'s branding is shown instead. Nothing is deleted: enabling it again restores the latest published version.')}
         confirmLabel={t('Disable branding')}
         run={() => act('status', () => setBrandingStatus(schoolId, 'DISABLED'), t('Branding disabled.'))}
         onDone={() => setConfirm(null)}

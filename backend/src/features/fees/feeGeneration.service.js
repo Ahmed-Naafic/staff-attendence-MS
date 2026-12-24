@@ -17,7 +17,7 @@ import { addDays, addMonths, asDbDate, chargeableMonth, chargeWithdrawalMonth, d
  * Obligations already created are never changed by generation.
  */
 
-const SYSTEM = 'EduTrack';
+const SYSTEM = 'Kormeer platform';
 
 /** Tests only: a function run inside each generation attempt (throwing simulates a failure). */
 let generationFault = null;
@@ -178,7 +178,7 @@ export async function generateMonth(schoolId, month, { trigger = 'AUTOMATIC', us
         actor: user ? actorOf(user) : null,
         target: { type: 'school', id: schoolId, name: monthLabel(month) },
         schoolId,
-        description: `Monthly fee generation for ${monthLabel(month)} failed${trigger === 'MANUAL' ? ' (run by hand)' : ''}. EduTrack retries automatically.`,
+        description: `Monthly fee generation for ${monthLabel(month)} failed${trigger === 'MANUAL' ? ' (run by hand)' : ''}. Kormeer platform retries automatically.`,
       }).catch(() => {});
       if (attempt < attempts) await new Promise((r) => setTimeout(r, 400 * attempt));
     }
@@ -254,7 +254,7 @@ export async function runGenerationByHand(scope, { month }, user) {
   const settings = await feeSettingsOf(scope.school.id);
   const year = await yearForMonth(getPrisma(), scope.school.id, target);
   if (!year) throw new HttpError(409, 'NO_CURRENT_YEAR', `${monthLabel(target)} is not part of the current academic year.`);
-  if (!chargeableMonths(year, settings, today).includes(target)) throw new HttpError(409, 'NOT_CHARGED', `${monthLabel(target)} is before the first month your school charges fees in EduTrack.`);
+  if (!chargeableMonths(year, settings, today).includes(target)) throw new HttpError(409, 'NOT_CHARGED', `${monthLabel(target)} is before the first month your school charges fees in Kormeer platform.`);
   const run = await generateMonth(scope.school.id, target, { trigger: 'MANUAL', user });
   return { run: toRun(run) };
 }

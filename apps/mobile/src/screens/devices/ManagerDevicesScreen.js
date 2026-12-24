@@ -95,7 +95,7 @@ export default function ManagerDevicesScreen({ navigation }) {
             <AppText variant="cardTitle">{action?.kind === 'wipe' ? t('Report {v1} lost or stolen?', { v1: action?.device.name }) : t('Revoke {v1}?', { v1: action?.device.name })}</AppText>
             <AppText variant="small" color={colors.fgSecondary}>
               {action?.kind === 'wipe'
-                ? t('It is signed out and blocked now, and all EduTrack data on it, including records not uploaded, is deleted when it next connects. This cannot be cancelled.')
+                ? t('It is signed out and blocked now, and all Kormeer platform data on it, including records not uploaded, is deleted when it next connects. This cannot be cancelled.')
                 : t('It is signed out now and cannot be used with this registration again.')}
             </AppText>
             <TextField testID="device-reason" label={t('Reason')} icon="create-outline" value={reason} onChangeText={setReason} />

@@ -1,4 +1,4 @@
-# English	Somali	Arabic — EduTrack master translations (docs/i18n.md). Batch 01: mobile app core.
+# English	Somali	Arabic — Kormeer platform master translations (docs/i18n.md). Batch 01: mobile app core.
 The app has no server address. Set EXPO_PUBLIC_API_URL and restart it.	App-ku ma laha cinwaanka server-ka. Deji EXPO_PUBLIC_API_URL kadibna dib u bilow.	لا يحتوي التطبيق على عنوان الخادم. اضبط EXPO_PUBLIC_API_URL ثم أعد تشغيله.
 The server took too long to answer.	Server-ku wuu raagay intuu jawaabayay.	استغرق الخادم وقتًا طويلًا للرد.
 The request was cancelled.	Codsiga waa la joojiyay.	تم إلغاء الطلب.
@@ -7,7 +7,7 @@ The server sent an answer the app cannot read.	Server-ku wuxuu soo diray jawaab 
 The server answered with an error ({status}).	Server-ku wuxuu ku jawaabay qalad ({status}).	ردّ الخادم بخطأ ({status}).
 The server sent an unexpected answer ({what}).	Server-ku wuxuu soo diray jawaab aan la filayn ({what}).	أرسل الخادم ردًا غير متوقع ({what}).
 Something went wrong. Try again.	Wax baa khaldamay. Isku day mar kale.	حدث خطأ ما. حاول مرة أخرى.
-No connection to the EduTrack server. Check your internet connection and try again.	Xiriir lalama haysto server-ka EduTrack. Hubi internetkaaga kadibna isku day mar kale.	لا يوجد اتصال بخادم EduTrack. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.
+No connection to the Kormeer platform server. Check your internet connection and try again.	Xiriir lalama haysto server-ka Kormeer platform. Hubi internetkaaga kadibna isku day mar kale.	لا يوجد اتصال بخادم Kormeer platform. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.
 The server took too long to answer. Try again.	Server-ku wuu raagay intuu jawaabayay. Isku day mar kale.	استغرق الخادم وقتًا طويلًا للرد. حاول مرة أخرى.
 The server sent an answer the app could not read. Try again later.	Server-ku wuxuu soo diray jawaab uusan app-ku akhriyi karin. Isku day goor dambe.	أرسل الخادم ردًا تعذّر على التطبيق قراءته. حاول لاحقًا.
 Something went wrong on the server. Try again in a moment.	Wax baa ka khaldamay server-ka. Isku day wax yar kadib.	حدث خطأ في الخادم. حاول بعد لحظات.
@@ -36,9 +36,9 @@ Your location could not be read. Try again.	Goobtaada lama akhrin karin. Isku da
 Your location is not accurate enough (it must be 50 m or better). Move to an open spot and try again.	Goobtaadu kuma filna saxnaan (waa inay noqotaa 50 m ama ka wanaagsan). U dhaqaaq meel bannaan kadibna isku day mar kale.	موقعك غير دقيق بما يكفي (يجب أن يكون 50 م أو أفضل). انتقل إلى مكان مفتوح وحاول مرة أخرى.
 Your branch location is not available on this phone. Connect to the internet and refresh, then try again.	Goobta laantaadu kuma jirto taleefankan. Ku xir internetka, cusboonaysii, kadibna isku day mar kale.	موقع فرعك غير متاح على هذا الهاتف. اتصل بالإنترنت وحدّث، ثم حاول مرة أخرى.
 You are more than 100 m from your branch. Move closer and try again.	Waxaad laantaada u jirtaa in ka badan 100 m. U dhowow kadibna isku day mar kale.	أنت على بُعد أكثر من 100 م من فرعك. اقترب وحاول مرة أخرى.
-This account uses the EduTrack web app. The mobile app is for staff, Managers and Accountants.	Akoonkan wuxuu isticmaalaa app-ka shabakadda EduTrack. App-ka taleefanku waa shaqaalaha, maamulayaasha iyo xisaabiyeyaasha.	يستخدم هذا الحساب تطبيق الويب EduTrack. تطبيق الهاتف مخصص للموظفين والمديرين والمحاسبين.
-This phone was reported lost or stolen, so its EduTrack data was deleted. Sign in again to register it as a new phone.	Taleefankan waxaa la sheegay inuu lumay ama la xaday, sidaas darteed xogtiisii EduTrack waa la tirtiray. Mar kale soo gal si aad ugu diiwaangeliso taleefan cusub.	أُبلغ عن فقدان هذا الهاتف أو سرقته، لذلك حُذفت بيانات EduTrack منه. سجّل الدخول مرة أخرى لتسجيله كهاتف جديد.
-No connection to the EduTrack server. Try again.	Xiriir lalama haysto server-ka EduTrack. Isku day mar kale.	لا يوجد اتصال بخادم EduTrack. حاول مرة أخرى.
+This account uses the Kormeer platform web app. The mobile app is for staff, Managers and Accountants.	Akoonkan wuxuu isticmaalaa app-ka shabakadda Kormeer platform. App-ka taleefanku waa shaqaalaha, maamulayaasha iyo xisaabiyeyaasha.	يستخدم هذا الحساب تطبيق الويب Kormeer platform. تطبيق الهاتف مخصص للموظفين والمديرين والمحاسبين.
+This phone was reported lost or stolen, so its Kormeer platform data was deleted. Sign in again to register it as a new phone.	Taleefankan waxaa la sheegay inuu lumay ama la xaday, sidaas darteed xogtiisii Kormeer platform waa la tirtiray. Mar kale soo gal si aad ugu diiwaangeliso taleefan cusub.	أُبلغ عن فقدان هذا الهاتف أو سرقته، لذلك حُذفت بيانات Kormeer platform منه. سجّل الدخول مرة أخرى لتسجيله كهاتف جديد.
+No connection to the Kormeer platform server. Try again.	Xiriir lalama haysto server-ka Kormeer platform. Isku day mar kale.	لا يوجد اتصال بخادم Kormeer platform. حاول مرة أخرى.
 Open {label}?	Ma furaysaa {label}?	فتح {label}؟
 {waiting} {v2} still waiting to upload. {v3} on this phone and upload as usual.	{waiting} {v2} weli waxay sugayaan in la diro. {v3} taleefankan oo sida caadiga ah ayaa loo diri doonaa.	{waiting} {v2} لا تزال بانتظار الرفع. {v3} على هذا الهاتف وتُرفع كالمعتاد.
 Switch to {name}?	U beddel {name}?	التبديل إلى {name}؟
@@ -76,7 +76,7 @@ This takes a few seconds.	Tani waxay qaadanaysaa dhowr ilbiriqsi.	يستغرق �
 Location permission needed	Oggolaanshaha goobta ayaa loo baahan yahay	مطلوب إذن الموقع
 You’ll be asked when you tap Check In.	Waa lagu weydiin doonaa marka aad riixdo Imaansho.	سيُطلب منك ذلك عند الضغط على تسجيل الحضور.
 Location access is off	Gelitaanka goobta waa dansan yahay	الوصول إلى الموقع متوقف
-Allow location for EduTrack in the phone’s settings.	U oggolow EduTrack goobta dejinta taleefanka.	اسمح لـ EduTrack بالوصول إلى الموقع من إعدادات الهاتف.
+Allow location for Kormeer platform in the phone’s settings.	U oggolow Kormeer platform goobta dejinta taleefanka.	اسمح لـ Kormeer platform بالوصول إلى الموقع من إعدادات الهاتف.
 Location is off	Goobtu waa dansan tahay	الموقع متوقف
 Turn on location services on your phone.	Ka shid adeegga goobta taleefankaaga.	شغّل خدمات الموقع على هاتفك.
 Location not available	Goobtu lama heli karo	الموقع غير متاح
@@ -147,21 +147,21 @@ Friday	Jimce	الجمعة
 Good morning	Subax wanaagsan	صباح الخير
 Good afternoon	Galab wanaagsan	مساء الخير
 Good evening	Fiid wanaagsan	مساء الخير
-Unlock EduTrack	Fur EduTrack	فتح قفل EduTrack
+Unlock Kormeer platform	Fur Kormeer platform	فتح قفل Kormeer platform
 Use PIN	Isticmaal PIN	استخدام رمز PIN
 Not recognised. Try again.	Lama aqoonsan. Isku day mar kale.	لم يتم التعرّف. حاول مرة أخرى.
 Fingerprint or face unlock is not available. Use your PIN.	Furitaanka faraha ama wejiga lama heli karo. Isticmaal PIN-kaaga.	فتح القفل بالبصمة أو الوجه غير متاح. استخدم رمز PIN.
-Too many attempts. Enter your EduTrack password.	Isku dayo aad u badan. Geli furaha sirta EduTrack.	محاولات كثيرة جدًا. أدخل كلمة مرور EduTrack.
+Too many attempts. Enter your Kormeer platform password.	Isku dayo aad u badan. Geli furaha sirta Kormeer platform.	محاولات كثيرة جدًا. أدخل كلمة مرور Kormeer platform.
 That is not your password.	Kaasi ma aha furahaaga sirta.	هذه ليست كلمة مرورك.
-EduTrack is locked	EduTrack waa xiran yahay	EduTrack مقفل
-EduTrack password	Furaha sirta EduTrack	كلمة مرور EduTrack
+Kormeer platform is locked	Kormeer platform waa xiran yahay	Kormeer platform مقفل
+Kormeer platform password	Furaha sirta Kormeer platform	كلمة مرور Kormeer platform
 Unlock	Fur	فتح القفل
 PIN	PIN	رمز PIN
 Use fingerprint or face	Isticmaal faraha ama wejiga	استخدام البصمة أو الوجه
 Sign out	Ka bax	تسجيل الخروج
 A PIN is 4 to 6 digits.	PIN-ku waa 4 ilaa 6 god.	رمز PIN من 4 إلى 6 أرقام.
 The two PINs are different.	Labada PIN way kala duwan yihiin.	رمزا PIN مختلفان.
-PIN saved. EduTrack locks after a minute in the background.	PIN-ka waa la kaydiyay. EduTrack wuu xirmaa daqiiqad kadib marka uu gadaal ku jiro.	تم حفظ رمز PIN. يُقفل EduTrack بعد دقيقة في الخلفية.
+PIN saved. Kormeer platform locks after a minute in the background.	PIN-ka waa la kaydiyay. Kormeer platform wuu xirmaa daqiiqad kadib marka uu gadaal ku jiro.	تم حفظ رمز PIN. يُقفل Kormeer platform بعد دقيقة في الخلفية.
 Change PIN	Beddel PIN-ka	تغيير رمز PIN
 Unlock with a PIN	Ku fur PIN	فتح القفل برمز PIN
 Fingerprint or face unlock	Ku furitaanka faraha ama wejiga	فتح القفل بالبصمة أو الوجه
@@ -204,8 +204,8 @@ Used only for attendance	Waxaa loo isticmaalaa oo keliya imaanshaha	يُستخد
 Read only when you check in or out, not tracked	Waxaa la akhriyaa oo keliya marka aad gasho ama baxdo, lama raadraaco	يُقرأ فقط عند تسجيل الحضور أو الانصراف، ولا يُتتبّع
 Required for check-in and check-out	Waxaa loo baahan yahay imaanshaha iyo bixitaanka	مطلوب لتسجيل الحضور والانصراف
 Allow location access	Oggolow gelitaanka goobta	السماح بالوصول إلى الموقع
-EduTrack needs your location to verify that you are at your school when checking in and out.	EduTrack wuxuu u baahan yahay goobtaada si uu u xaqiijiyo inaad dugsigaaga joogto marka aad gasho iyo marka aad baxdo.	يحتاج EduTrack إلى موقعك للتحقق من وجودك في مدرستك عند تسجيل الحضور والانصراف.
-Location access was turned off for EduTrack. Open the app settings and allow location.	Gelitaanka goobta waa laga damiyay EduTrack. Fur dejinta app-ka oo oggolow goobta.	تم إيقاف الوصول إلى الموقع لـ EduTrack. افتح إعدادات التطبيق واسمح بالموقع.
+Kormeer platform needs your location to verify that you are at your school when checking in and out.	Kormeer platform wuxuu u baahan yahay goobtaada si uu u xaqiijiyo inaad dugsigaaga joogto marka aad gasho iyo marka aad baxdo.	يحتاج Kormeer platform إلى موقعك للتحقق من وجودك في مدرستك عند تسجيل الحضور والانصراف.
+Location access was turned off for Kormeer platform. Open the app settings and allow location.	Gelitaanka goobta waa laga damiyay Kormeer platform. Fur dejinta app-ka oo oggolow goobta.	تم إيقاف الوصول إلى الموقع لـ Kormeer platform. افتح إعدادات التطبيق واسمح بالموقع.
 Open settings	Fur dejinta	فتح الإعدادات
 Not now	Hadda maya	ليس الآن
 Change password	Beddel furaha sirta	تغيير كلمة المرور
@@ -229,7 +229,7 @@ Different from your temporary password	Ka duwan furahaaga sirta ku meel gaarka a
 Both new passwords match	Labada furaha sirta cusub way isku mid yihiin	كلمتا المرور الجديدتان متطابقتان
 Enter your phone number or email.	Geli lambarka taleefankaaga ama iimaylkaaga.	أدخل رقم هاتفك أو بريدك الإلكتروني.
 Enter your password.	Geli furahaaga sirta.	أدخل كلمة المرور.
-EduTrack	EduTrack	EduTrack
+Kormeer platform	Kormeer platform	Kormeer platform
 Staff Attendance	Imaanshaha shaqaalaha	حضور الموظفين
 Server not set	Server-ka lama dejin	لم يُضبط الخادم
 Phone number or email	Lambarka taleefanka ama iimaylka	رقم الهاتف أو البريد الإلكتروني
@@ -240,8 +240,8 @@ Forgot password?	Ma ilowday furaha sirta?	نسيت كلمة المرور؟
 Forgot your password?	Ma ilowday furahaaga sirta?	هل نسيت كلمة المرور؟
 Ask your branch Manager to set a new temporary password for you. Then sign in with it and choose a new password.	Weydii maamulaha laantaada inuu kuu dejiyo furaha sirta ku meel gaarka ah oo cusub. Kadib ku soo gal oo dooro furaha sirta cusub.	اطلب من مدير فرعك تعيين كلمة مرور مؤقتة جديدة لك. ثم سجّل الدخول بها واختر كلمة مرور جديدة.
 OK	Hagaag	موافق
-EduTrack Staff Attendance is starting	EduTrack Imaanshaha Shaqaalaha wuu bilaabmayaa	جارٍ تشغيل EduTrack لحضور الموظفين
-EduTrack School Attendance	EduTrack Imaanshaha Dugsiga	EduTrack لحضور المدرسة
+Kormeer platform Staff Attendance is starting	Kormeer platform Imaanshaha Shaqaalaha wuu bilaabmayaa	جارٍ تشغيل Kormeer platform لحضور الموظفين
+Kormeer platform School Attendance	Kormeer platform Imaanshaha Dugsiga	Kormeer platform لحضور المدرسة
 Build a brighter tomorrow	Dhis berri ifaya	ابنِ غدًا أكثر إشراقًا
 through better education	adigoo adeegsanaya waxbarasho wanaagsan	من خلال تعليم أفضل
 Lost or stolen	Lumay ama la xaday	مفقود أو مسروق

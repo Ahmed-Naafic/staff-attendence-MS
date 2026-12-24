@@ -2,7 +2,7 @@ import { HttpError } from '../common/httpError.js';
 import { getPrisma } from '../config/prisma.js';
 
 export const EXAMINATIONS_DISABLED = () =>
-  new HttpError(403, 'FEATURE_DISABLED', 'Examinations are not switched on for your school. Contact EduTrack support to switch them on.');
+  new HttpError(403, 'FEATURE_DISABLED', 'Examinations are not switched on for your school. Contact Kormeer platform support to switch them on.');
 
 /**
  * Examinations must be switched on for the school (Super Admin; School.examinationsEnabled), read

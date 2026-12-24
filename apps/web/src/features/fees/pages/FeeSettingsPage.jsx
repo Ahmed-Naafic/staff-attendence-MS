@@ -139,7 +139,7 @@ function Branding({ onNotice }) {
             <span className="grid size-20 place-items-center overflow-hidden rounded-md border border-border-subtle bg-muted">{identity.logo ? <img src={identity.logo} alt={t('School logo')} className="size-full object-contain" /> : <ImageUp className="size-6 text-fg-muted" aria-hidden="true" />}</span>
             <div className="flex min-w-0 flex-col gap-1">
               <p className="text-card-title text-fg">{identity.name}</p>
-              <p className="text-caption text-fg-muted">{identity.source === 'school-branding' ? t('The name and logo come from the school\'s branding, managed by EduTrack.') : t('The name and logo printed on documents are managed by EduTrack (school branding). Ask EduTrack support to change them.')}</p>
+              <p className="text-caption text-fg-muted">{identity.source === 'school-branding' ? t('The name and logo come from the school\'s branding, managed by Kormeer platform.') : t('The name and logo printed on documents are managed by Kormeer platform (school branding). Ask Kormeer platform support to change them.')}</p>
             </div>
           </div>
           <Input label={t('Address')} disabled={!edit} value={b.address ?? ''} onChange={(e) => set('address', e.target.value)} />

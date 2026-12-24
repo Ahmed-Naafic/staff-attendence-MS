@@ -51,7 +51,7 @@ const STAT_ACCENTS = { gold: '#d6a52a', blue: '#5ce3ed', green: '#2fd98f' };
 export default function LandingPage() {
   const rootRef = useRef(null);
   const { platformName, logoUrl, loaded } = useBranding();
-  const name = loaded && platformName ? platformName : 'EduTrack';
+  const name = loaded && platformName ? platformName : 'Kormeer platform';
   const navigate = useNavigate();
   // Sign In opens the sign-in page (/login: CentralSignInPage).
   const openSignIn = () => navigate('/login');
@@ -240,7 +240,7 @@ function HowItWorks() {
         </div>
         <div>
           <h2 id="lp-works-title" className="lp-h2" data-reveal>
-           {tr('How EduTrack Works')}
+           {tr('How Kormeer platform Works')}
           </h2>
           <p className="lp-sub" data-reveal style={{ '--d': '0.05s' }}>
            {tr('A connected platform for everyone in your school.')}
@@ -269,7 +269,7 @@ function HowItWorks() {
 function Stats() {
   return (
     <div className="lp-card lp-stats" data-reveal="zoom" style={{ '--d': '0.1s' }}>
-      <h3 className="sr-only">{landingConfig.verifiedStats ? tr('EduTrack in numbers') : tr('EduTrack at a glance')}</h3>
+      <h3 className="sr-only">{landingConfig.verifiedStats ? tr('Kormeer platform in numbers') : tr('Kormeer platform at a glance')}</h3>
       {landingConfig.stats.map((s) => {
         const Icon = STAT_ICONS[s.icon] ?? Users;
         return (
@@ -294,8 +294,8 @@ function FinalCta({ onSignIn }) {
         <div className="lp-cta" data-reveal="zoom">
           <div>
             <h2 id="lp-cta-title">{tr('Ready to Digitize Your School?')}</h2>
-            <p>{tr('Join schools that trust EduTrack to simplify management, improve efficiency and drive better learning outcomes.')}</p>
-            {!contact && <p className="lp-cta__note">{tr('EduTrack sets up each school’s account. Already set up? Sign in with the details you were given.')}</p>}
+            <p>{tr('Join schools that trust Kormeer platform to simplify management, improve efficiency and drive better learning outcomes.')}</p>
+            {!contact && <p className="lp-cta__note">{tr('Kormeer platform sets up each school’s account. Already set up? Sign in with the details you were given.')}</p>}
           </div>
           {contact ? (
             <a href={contact} className="lp-btn lp-btn--gold lp-btn--lg">
@@ -354,7 +354,7 @@ function Footer({ name, logoUrl, onSignIn }) {
             </ul>
           </div>
           {socials.length > 0 && (
-            <ul className="lp-socials" aria-label={tr('EduTrack on social media')}>
+            <ul className="lp-socials" aria-label={tr('Kormeer platform on social media')}>
               {socials.map((s) => (
                 <li key={s.key}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}>

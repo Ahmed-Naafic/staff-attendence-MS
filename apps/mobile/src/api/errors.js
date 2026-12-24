@@ -11,7 +11,7 @@ export function userMessage(error) {
     case 'config':
       return error.message;
     case 'network':
-      return t('No connection to the EduTrack server. Check your internet connection and try again.');
+      return t('No connection to the Kormeer platform server. Check your internet connection and try again.');
     case 'timeout':
       return t('The server took too long to answer. Try again.');
     case 'invalid_response':

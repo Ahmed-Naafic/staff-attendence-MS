@@ -757,7 +757,7 @@ test('push: one token per session, generic payloads, retries, dead tokens remove
   assert.ok(mine.length >= 1);
   for (const m of mine) {
     const { data, ...shown } = m;
-    assert.deepEqual(shown, { to: token, title: 'EduTrack', body: 'Waxaad leedahay ogeysiis cusub oo imaanshaha ah.', sound: 'default', priority: 'high', channelId: 'default' });
+    assert.deepEqual(shown, { to: token, title: 'Kormeer platform', body: 'Waxaad leedahay ogeysiis cusub oo imaanshaha ah.', sound: 'default', priority: 'high', channelId: 'default' });
     assert.deepEqual(Object.keys(data).sort(), ['id', 'kind', 'source'], 'only an opaque reference for the tap');
   }
   assert.ok(!JSON.stringify(mine).includes(people.S1.name) && !JSON.stringify(mine).includes(today), 'nothing personal on the lock screen');

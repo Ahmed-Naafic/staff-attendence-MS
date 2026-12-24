@@ -10,8 +10,8 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.edutrack.staff",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "EduTrack uses your location when you check in or out, to verify that you are at your branch.",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "If you turn on check-in reminders, your phone tells EduTrack when you arrive at your branch so it can remind you to check in. EduTrack does not track or store your location history."
+        "NSLocationWhenInUseUsageDescription": "Kormeer platform uses your location when you check in or out, to verify that you are at your branch.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "If you turn on check-in reminders, your phone tells Kormeer platform when you arrive at your branch so it can remind you to check in. Kormeer platform does not track or store your location history."
       }
     },
     "android": {
@@ -57,8 +57,8 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "EduTrack uses your location when you check in or out, to verify that you are at your branch.",
-          "locationAlwaysAndWhenInUsePermission": "If you turn on check-in reminders, your phone tells EduTrack when you arrive at your branch so it can remind you to check in. EduTrack does not track or store your location history.",
+          "locationWhenInUsePermission": "Kormeer platform uses your location when you check in or out, to verify that you are at your branch.",
+          "locationAlwaysAndWhenInUsePermission": "If you turn on check-in reminders, your phone tells Kormeer platform when you arrive at your branch so it can remind you to check in. Kormeer platform does not track or store your location history.",
           "isAndroidBackgroundLocationEnabled": true,
           "isAndroidForegroundServiceEnabled": false,
           "isIosBackgroundLocationEnabled": false
@@ -78,7 +78,7 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "EduTrack can use Face ID to unlock the app, if you turn it on in Settings."
+          "faceIDPermission": "Kormeer platform can use Face ID to unlock the app, if you turn it on in Settings."
         }
       ]
     ],

@@ -159,7 +159,7 @@ test('a denied background permission is explained; the consent can be withdrawn'
   fireEvent(await screen.findByTestId('checkin-switch'), 'valueChange', true);
   const agree = await screen.findByText('Agree and continue');
   await act(async () => fireEvent.press(agree));
-  expect(await screen.findByText(/turned off or restricted for EduTrack/)).toBeOnTheScreen();
+  expect(await screen.findByText(/turned off or restricted for Kormeer platform/)).toBeOnTheScreen();
   expect(screen.getByText('Open phone settings')).toBeOnTheScreen();
   expect(Location.startGeofencingAsync).not.toHaveBeenCalled();
   fireEvent(screen.getByTestId('checkin-switch'), 'valueChange', false);

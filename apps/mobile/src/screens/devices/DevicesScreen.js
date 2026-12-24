@@ -67,7 +67,7 @@ export default function DevicesScreen({ navigation }) {
     setConfirm(null);
     try {
       await api.request(`/api/devices/${device.id}/report-lost`, { method: 'POST', body: {} });
-      setMessage({ tone: 'success', text: t('{name} is blocked. Its EduTrack data is deleted when it next connects. Your Manager and School Owner were told.', { name: device.name }) });
+      setMessage({ tone: 'success', text: t('{name} is blocked. Its Kormeer platform data is deleted when it next connects. Your Manager and School Owner were told.', { name: device.name }) });
       await load();
     } catch (e) {
       setMessage({ tone: 'error', text: userMessage(e) });
@@ -98,7 +98,7 @@ export default function DevicesScreen({ navigation }) {
       <ConfirmDialog
         visible={Boolean(confirm)}
         title={t('Report {v1} lost or stolen?', { v1: confirm?.name ?? '' })}
-        message={t('It is signed out and blocked now, and everything EduTrack keeps on it (including records not uploaded) is deleted when it next connects. This cannot be undone; if you find it, sign in again to register it as a new phone.')}
+        message={t('It is signed out and blocked now, and everything Kormeer platform keeps on it (including records not uploaded) is deleted when it next connects. This cannot be undone; if you find it, sign in again to register it as a new phone.')}
         confirmLabel={t('Report and wipe')}
         destructive
         onConfirm={() => reportLost(confirm)}

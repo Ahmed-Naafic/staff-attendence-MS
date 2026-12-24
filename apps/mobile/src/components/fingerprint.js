@@ -103,7 +103,7 @@ export function LocationStatusCard({ status, check, position, stale, onPress }) 
   let view;
   if (status === 'idle' || status === 'locating') view = { tone: 'neutral', title: t('Checking your location…'), message: t('This takes a few seconds.') };
   else if (status === 'permission') view = { tone: 'warning', icon: 'location-outline', title: t('Location permission needed'), message: t('You’ll be asked when you tap Check In.') };
-  else if (status === 'denied') view = { tone: 'error', icon: 'location-outline', title: t('Location access is off'), message: t('Allow location for EduTrack in the phone’s settings.') };
+  else if (status === 'denied') view = { tone: 'error', icon: 'location-outline', title: t('Location access is off'), message: t('Allow location for Kormeer platform in the phone’s settings.') };
   else if (status === 'servicesOff') view = { tone: 'warning', icon: 'location-outline', title: t('Location is off'), message: t('Turn on location services on your phone.') };
   else if (status === 'error' || !check) view = { tone: 'error', icon: 'alert-circle', title: t('Location not available'), message: t('Your location could not be read. Tap to try again.') };
   else if (stale) view = { tone: 'neutral', icon: 'refresh', title: t('Check your location again'), message: t('The last reading is more than 2 minutes old. Tap to check again.') };

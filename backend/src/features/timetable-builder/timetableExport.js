@@ -176,7 +176,7 @@ export function sendTimetablePdf(res, view, generated = new Date()) {
     drawTable(doc, view.kind === 'section' ? sectionTable(view) : teacherTable(view), { title, sub, note });
   }
   const buffer = doc.toBuffer((page, count) => {
-    doc.text(`EduTrack · ${generated.toISOString().slice(0, 16).replace('T', ' ')} UTC · Page ${page} of ${count}`, M, doc.height - 12, { size: 7, color: '8A94A6' });
+    doc.text(`Kormeer platform · ${generated.toISOString().slice(0, 16).replace('T', ' ')} UTC · Page ${page} of ${count}`, M, doc.height - 12, { size: 7, color: '8A94A6' });
   });
   res.status(200).set(headers('application/pdf', timetableFilename(view, 'pdf'))).send(buffer);
 }

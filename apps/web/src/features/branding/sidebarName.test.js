@@ -7,5 +7,5 @@ test('a long display name gives way to the short name; a short one stays', () =>
   assert.equal(sidebarName('Hilaal International Primary and Secondary School', 'Hilaal School'), 'Hilaal School');
   assert.equal(sidebarName('Hilaal Academy', 'Hilaal'), 'Hilaal Academy');
   assert.equal(sidebarName('Hilaal International Primary and Secondary School', ''), 'Hilaal International Primary and Secondary School', 'no short name: the full name');
-  assert.equal(sidebarName('EduTrack', 'EduTrack'), 'EduTrack');
+  assert.equal(sidebarName('Kormeer platform', 'Kormeer platform'), 'Kormeer platform');
 });

@@ -16,7 +16,7 @@ export function PhoneCheckIn() {
           <div className="lp-phone__screen">
             <div className="lp-phone__brand">
               <EduTrackMark />
-             {t('EduTrack')}
+             {t('Kormeer platform')}
             </div>
             <div className="lp-phone__label">
               <Smartphone />
@@ -41,7 +41,7 @@ export function PhoneCheckIn() {
         </div>
         <span className="lp-orbit lp-orbit--front" />
       </div>
-      <figcaption className="lp-illustration-note">{t('Staff check in from the EduTrack mobile app (illustration).')}</figcaption>
+      <figcaption className="lp-illustration-note">{t('Staff check in from the Kormeer platform mobile app (illustration).')}</figcaption>
     </figure>
   );
 }

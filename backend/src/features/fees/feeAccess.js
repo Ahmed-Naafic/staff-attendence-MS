@@ -13,7 +13,7 @@ import { feeSettingsOf } from './feeSettings.js';
  * payments received there, their own cash closings.
  */
 
-export const FEES_DISABLED = () => new HttpError(403, 'FEATURE_DISABLED', 'Fee Management is not switched on for your school. Contact EduTrack support to switch it on.');
+export const FEES_DISABLED = () => new HttpError(403, 'FEATURE_DISABLED', 'Fee Management is not switched on for your school. Contact Kormeer platform support to switch it on.');
 
 /** Fee Management must be switched on for the school (Super Admin; School.feesEnabled). */
 export const requireFees = (scopeOf) => async (req, res, next) => {

@@ -73,14 +73,14 @@ test('no connection at sign-in: a plain message', async () => {
   });
   await renderApp(server);
   await signIn();
-  expect(await screen.findByText(/No connection to the EduTrack server/)).toBeOnTheScreen();
+  expect(await screen.findByText(/No connection to the Kormeer platform server/)).toBeOnTheScreen();
 });
 
 test('an Owner account is signed out at once with an explanation (web app only)', async () => {
   const server = createServer({ 'POST /api/auth/login': loginOk({ ...STAFF, role: 'OWNER' }) });
   await renderApp(server);
   await signIn();
-  expect(await screen.findByText(/This account uses the EduTrack web app/)).toBeOnTheScreen();
+  expect(await screen.findByText(/This account uses the Kormeer platform web app/)).toBeOnTheScreen();
   expect(server.count('POST /api/auth/logout')).toBe(1);
   expect([...global.__secureStore.keys()].filter((k) => k.startsWith('edutrack.session.'))).toEqual([]);
 });

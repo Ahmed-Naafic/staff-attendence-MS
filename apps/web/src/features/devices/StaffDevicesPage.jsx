@@ -49,7 +49,7 @@ export default function StaffDevicesPage() {
     <PageContainer>
       <PageHeader
         title={t('Staff Devices')}
-        description={t('Phones used for the EduTrack mobile app: at most {v1} per person. {v2}', { v1: d?.max ?? 3, v2: user.role === 'OWNER' ? 'Every branch of your school.' : 'Staff and Accountants of your branch.' })}
+        description={t('Phones used for the Kormeer platform mobile app: at most {v1} per person. {v2}', { v1: d?.max ?? 3, v2: user.role === 'OWNER' ? 'Every branch of your school.' : 'Staff and Accountants of your branch.' })}
       />
       <div className="flex flex-col gap-6">
         {notice && <Alert variant="success" onDismiss={() => setNotice(null)}>{notice}</Alert>}
@@ -150,7 +150,7 @@ export default function StaffDevicesPage() {
         title={dialog?.kind === 'wipe' ? t('Report {v1} lost or stolen?', { v1: dialog?.item.name }) : t('Revoke {v1}?', { v1: dialog?.item?.name ?? '' })}
         description={
           dialog?.kind === 'wipe'
-            ? t('The phone is signed out and blocked now. Everything EduTrack keeps on it, including records not yet uploaded, is deleted when it next connects. This cannot be cancelled.')
+            ? t('The phone is signed out and blocked now. Everything Kormeer platform keeps on it, including records not yet uploaded, is deleted when it next connects. This cannot be cancelled.')
             : t('The phone is signed out now and cannot be used with this registration again.')
         }
         confirmLabel={dialog?.kind === 'wipe' ? t('Report and wipe') : t('Revoke')}

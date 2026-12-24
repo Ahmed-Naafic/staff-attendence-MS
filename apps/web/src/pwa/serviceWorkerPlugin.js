@@ -55,7 +55,7 @@ export function serviceWorkerSource({ precache, contents, rules, runtime }) {
   const version = hash.digest('hex').slice(0, 16);
   // swRules.js is a module; in the classic worker its exports become plain declarations.
   const plainRules = rules.replace(/^export /gm, '');
-  return { version, source: `/* EduTrack service worker · build ${version} · generated, do not edit */\nconst PRECACHE = ${JSON.stringify(precache)};\nconst VERSION = ${JSON.stringify(version)};\n${plainRules}\n${runtime}` };
+  return { version, source: `/* Kormeer platform service worker · build ${version} · generated, do not edit */\nconst PRECACHE = ${JSON.stringify(precache)};\nconst VERSION = ${JSON.stringify(version)};\n${plainRules}\n${runtime}` };
 }
 
 /** The Vite plugin: emits sw.js into the build. */

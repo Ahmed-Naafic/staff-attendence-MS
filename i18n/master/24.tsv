@@ -29,7 +29,7 @@ Explain the surplus of {amount}.	Sharax dheeraadka {amount}.	اشرح الزيا
 {student} already has {name}.	{student} horey ayuu u haystay {name}.	لدى {student} {name} بالفعل.
 {name} is not for {name2}.	{name} looguma talagalin {name2}.	{name} ليس لـ {name2}.
 {name} is not for students without a class.	{name} looguma talagalin ardayda aan fasal lahayn.	{name} ليس للطلاب الذين بلا صف.
-{target} is before the first month your school charges fees in EduTrack.	{target} wuxuu ka horreeyaa bisha koowaad ee dugsigaagu lacagaha ku dalaco EduTrack.	{target} قبل أول شهر تفرض فيه مدرستك الرسوم في EduTrack.
+{target} is before the first month your school charges fees in Kormeer platform.	{target} wuxuu ka horreeyaa bisha koowaad ee dugsigaagu lacagaha ku dalaco Kormeer platform.	{target} قبل أول شهر تفرض فيه مدرستك الرسوم في Kormeer platform.
 {student} has no fees in this period.	{student} ma laha lacago xilligan.	ليس على {student} رسوم في هذه الفترة.
 {effective} is after {name}.	{effective} wuxuu ka dambeeyaa {name}.	{effective} بعد {name}.
 The hosting provider did not remove the domain. Try again.	Bixiyaha martigelinta ma saarin domain-ka. Isku day mar kale.	لم يُزل مزوّد الاستضافة النطاق. حاول مرة أخرى.

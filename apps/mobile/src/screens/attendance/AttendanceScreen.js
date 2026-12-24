@@ -139,7 +139,7 @@ export function LocationPermission({ denied, onAllow, onNotNow }) {
             {t('Allow location access')}
           </AppText>
           <AppText variant="body" color={colors.fgSecondary} style={{ marginTop: space(2), textAlign: 'center' }}>
-            {t('EduTrack needs your location to verify that you are at your school when checking in and out.')}
+            {t('Kormeer platform needs your location to verify that you are at your school when checking in and out.')}
           </AppText>
         </View>
         <Card style={{ marginTop: space(6), backgroundColor: colors.interactiveSoft, borderColor: 'transparent' }}>
@@ -154,7 +154,7 @@ export function LocationPermission({ denied, onAllow, onNotNow }) {
         </Card>
         {denied ? (
           <View style={{ marginTop: space(4) }}>
-            <Notice tone="warning" message={t('Location access was turned off for EduTrack. Open the app settings and allow location.')} />
+            <Notice tone="warning" message={t('Location access was turned off for Kormeer platform. Open the app settings and allow location.')} />
           </View>
         ) : null}
         <Button testID="allow-location" title={denied ? t('Open settings') : t('Allow location access')} onPress={onAllow} style={{ marginTop: space(6) }} />

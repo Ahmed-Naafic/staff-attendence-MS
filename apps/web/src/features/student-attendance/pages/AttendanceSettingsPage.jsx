@@ -11,7 +11,7 @@ import { loadAttendanceSettings, saveAttendanceSettings } from '../data/studentA
 import { settingsChanges } from '../utils/attendanceRules.js';
 
 import { t } from '../../../i18n/index.js';
-const SOURCE_LABELS = { platform: t('EduTrack default'), school: 'School setting', branch: 'Branch setting' };
+const SOURCE_LABELS = { platform: t('Kormeer platform default'), school: 'School setting', branch: 'Branch setting' };
 const UNITS = { minutes: 'minutes', days: 'days' };
 
 const showValue = (field, value) => {
@@ -81,7 +81,7 @@ export default function AttendanceSettingsPage() {
   }
 
   const above = (key) => (owner ? data.platformDefaults[key] : data.school.effective[key]);
-  const aboveLabel = owner ? t('EduTrack default') : t('School setting');
+  const aboveLabel = owner ? t('Kormeer platform default') : t('School setting');
   const groups = [
     { title: t('Manager attendance'), description: t('Taken by the branch Managers for each section.'), fields: data.fields.filter((f) => !f.phase) },
     { title: t('Teacher lesson attendance'), description: t('Used when teachers take attendance in their lessons on the mobile app.'), fields: data.fields.filter((f) => f.phase === 'teachers') },

@@ -2,5 +2,5 @@ import app from './app.js';
 import { env } from './config/env.js';
 
 app.listen(env.port, () => {
-  console.log(`EduTrack API listening on port ${env.port} (${env.nodeEnv})`);
+  console.log(`Kormeer platform API listening on port ${env.port} (${env.nodeEnv})`);
 });

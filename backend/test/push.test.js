@@ -179,7 +179,7 @@ test('submission to every device: tickets stored per device; SUBMITTED is not AC
   assert.deepEqual([row.status, Boolean(row.submittedAt), row.acceptedAt], ['SUBMITTED', true, null]);
   assert.deepEqual(row.deliveries.map((d) => [d.status, Boolean(d.ticketId)]), [['SUBMITTED', true], ['SUBMITTED', true]]);
   for (const m of expo.sent) {
-    assert.equal(m.title, 'EduTrack');
+    assert.equal(m.title, 'Kormeer platform');
     assert.equal(m.body, 'Waxaad leedahay ogeysiis cusub oo imaanshaha ah.');
     assert.deepEqual(m.data, { kind: 'notification', source: 'notification', id: row.sourceKey.split(':')[1] });
     assert.ok(!JSON.stringify(m).includes(people.S1.name) && !JSON.stringify(m).includes(people.S1.phone) && !JSON.stringify(m).includes('2026-11-02'));
@@ -303,7 +303,7 @@ test('receipts: read after 15 minutes; ok → ACCEPTED, DeviceNotRegistered → 
 test('Expo HTTP: tickets and receipts are read; 503 is temporary; 401 and request errors are permanent; the access token is sent when configured', async () => {
   stub = { status: 200, body: { data: [{ status: 'ok', id: 'ticket-1' }] }, requests: [] };
   env.expoAccessToken = 'test-access-token';
-  assert.deepEqual(await expoSend([{ to: token('z'), title: 'EduTrack', body: 'x' }]), [{ status: 'ok', id: 'ticket-1' }]);
+  assert.deepEqual(await expoSend([{ to: token('z'), title: 'Kormeer platform', body: 'x' }]), [{ status: 'ok', id: 'ticket-1' }]);
   assert.equal(stub.requests[0].url, '/push/send');
   assert.equal(stub.requests[0].headers.authorization, 'Bearer test-access-token');
   env.expoAccessToken = undefined;

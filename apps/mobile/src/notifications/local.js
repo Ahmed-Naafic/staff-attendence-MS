@@ -19,7 +19,7 @@ export async function ensureChannel() {
   if (Platform.OS !== 'android') return;
   // AndroidImportance is re-exported through `export *`, which the import rule cannot follow.
   // eslint-disable-next-line import/namespace
-  await Notifications.setNotificationChannelAsync(CHANNEL_ID, { name: 'EduTrack', importance: Notifications.AndroidImportance.HIGH });
+  await Notifications.setNotificationChannelAsync(CHANNEL_ID, { name: 'Kormeer platform', importance: Notifications.AndroidImportance.HIGH });
 }
 
 /** 'granted' | 'denied' | 'undetermined', asking when `ask` and the system still allows it. */

@@ -216,7 +216,7 @@ CANCELLED	LA JOOJIYAY	ملغاة
 Invoice {number}	Qaansheegga {number}	الفاتورة {number}
 Invoices ({count})	Qaansheegyada ({count})	الفواتير ({count})
 {from} to {to}	{from} ilaa {to}	{from} إلى {to}
-EduTrack · generated {stamp} UTC	EduTrack · la sameeyay {stamp} UTC	EduTrack · أُنشئ {stamp} UTC
+Kormeer platform · generated {stamp} UTC	Kormeer platform · la sameeyay {stamp} UTC	Kormeer platform · أُنشئ {stamp} UTC
 Page {page} of {count}	Bogga {page} ee {count}	الصفحة {page} من {count}
 No records match these filters.	Diiwaanno ku habboon shaandhooyinkan ma jiraan.	لا توجد سجلات تطابق هذه المرشحات.
 rates in %	heerarka %	النسب بـ %
@@ -226,14 +226,14 @@ Allowed: {allowedText}.	La oggol yahay: {allowedText}.	المسموح: {allowedT
 The file type is not valid.	Nooca faylku sax ma aha.	نوع الملف غير صالح.
 The file type does not match its name (.{ext}).	Nooca faylku kuma habboona magaciisa (.{ext}).	نوع الملف لا يطابق اسمه (.{ext}).
 The file location is not valid.	Goobta faylku sax ma aha.	موقع الملف غير صالح.
-File storage is not set up yet. Ask EduTrack support to connect it.	Kaydinta faylasha weli lama dejin. Weydii taageerada EduTrack inay xiraan.	تخزين الملفات غير مُعدّ بعد. اطلب من دعم EduTrack ربطه.
-File storage refused the connection. Ask EduTrack support to check it.	Kaydinta faylasha way diiday xiriirka. Weydii taageerada EduTrack inay hubiyaan.	رفض تخزين الملفات الاتصال. اطلب من دعم EduTrack فحصه.
+File storage is not set up yet. Ask Kormeer platform support to connect it.	Kaydinta faylasha weli lama dejin. Weydii taageerada Kormeer platform inay xiraan.	تخزين الملفات غير مُعدّ بعد. اطلب من دعم Kormeer platform ربطه.
+File storage refused the connection. Ask Kormeer platform support to check it.	Kaydinta faylasha way diiday xiriirka. Weydii taageerada Kormeer platform inay hubiyaan.	رفض تخزين الملفات الاتصال. اطلب من دعم Kormeer platform فحصه.
 The stored file could not be found.	Faylka la kaydiyay lama helin.	تعذّر العثور على الملف المخزّن.
 A file is already stored at this location.	Fayl ayaa horey loogu kaydiyay goobtan.	يوجد ملف مخزّن بالفعل في هذا الموقع.
 File storage did not answer ({operation}). Try again in a moment.	Kaydinta faylasha ma jawaabin ({operation}). Isku day mar kale wax yar kadib.	لم يستجب تخزين الملفات ({operation}). حاول مرة أخرى بعد لحظة.
 File storage did not answer. Try again in a moment.	Kaydinta faylasha ma jawaabin. Isku day mar kale wax yar kadib.	لم يستجب تخزين الملفات. حاول مرة أخرى بعد لحظة.
-File storage is not ready (its storage area is missing). Ask EduTrack support to check it.	Kaydinta faylasha diyaar ma aha (meesha kaydkeedu way maqan tahay). Weydii taageerada EduTrack inay hubiyaan.	تخزين الملفات غير جاهز (مساحة التخزين مفقودة). اطلب من دعم EduTrack فحصه.
-File storage is not safe to use (its storage area is public). Ask EduTrack support to make it private.	Kaydinta faylasha ma ammaana in la isticmaalo (meesha kaydkeedu waa dadweyne). Weydii taageerada EduTrack inay ka dhigaan gaar.	تخزين الملفات غير آمن للاستخدام (مساحة التخزين عامة). اطلب من دعم EduTrack جعلها خاصة.
+File storage is not ready (its storage area is missing). Ask Kormeer platform support to check it.	Kaydinta faylasha diyaar ma aha (meesha kaydkeedu way maqan tahay). Weydii taageerada Kormeer platform inay hubiyaan.	تخزين الملفات غير جاهز (مساحة التخزين مفقودة). اطلب من دعم Kormeer platform فحصه.
+File storage is not safe to use (its storage area is public). Ask Kormeer platform support to make it private.	Kaydinta faylasha ma ammaana in la isticmaalo (meesha kaydkeedu waa dadweyne). Weydii taageerada Kormeer platform inay ka dhigaan gaar.	تخزين الملفات غير آمن للاستخدام (مساحة التخزين عامة). اطلب من دعم Kormeer platform جعلها خاصة.
 The file is no longer in storage.	Faylku hadda kuma jiro kaydka.	لم يعد الملف في التخزين.
 The file is too large.	Faylku aad buu u weyn yahay.	الملف كبير جدًا.
 Invalid link lifetime.	Muddada xiriirku sax ma aha.	مدة صلاحية الرابط غير صالحة.

@@ -39,6 +39,6 @@ test('a notification opens a page of this app only; its text is the server’s g
   assert.equal(safeNotificationUrl('https://evil.example/phish', ORIGIN), '/notifications');
   assert.equal(safeNotificationUrl('/api/owner/students', ORIGIN), '/notifications');
   assert.equal(safeNotificationUrl('javascript:alert(1)', ORIGIN), '/notifications');
-  assert.deepEqual(notificationText({}), { title: 'EduTrack', body: '' });
+  assert.deepEqual(notificationText({}), { title: 'Kormeer platform', body: '' });
   assert.equal(notificationText({ title: 'x'.repeat(200), body: 'y'.repeat(500) }).body.length, 200);
 });

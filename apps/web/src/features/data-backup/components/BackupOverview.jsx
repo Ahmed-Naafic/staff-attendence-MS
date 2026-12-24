@@ -87,7 +87,7 @@ export function BackupOverview({ overview, onChanged, onOpen }) {
           <CardHeader
             titleAs="h2"
             title={<span id="backup-schedule">{t('Schedule')}</span>}
-            description={t('Neon runs scheduled backups itself; no EduTrack job is involved.')}
+            description={t('Neon runs scheduled backups itself; no Kormeer platform job is involved.')}
             action={
               <Button variant="secondary" size="sm" leftIcon={CalendarClock} onClick={() => onOpen('configuration')}>
                {t('Change')}

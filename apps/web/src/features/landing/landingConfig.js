@@ -47,7 +47,7 @@ export function buildLandingConfig(values = env) {
       ];
   return {
     contactEmail,
-    contactHref: contactEmail ? `mailto:${contactEmail}?subject=${encodeURIComponent(t('EduTrack for our school'))}` : '',
+    contactHref: contactEmail ? `mailto:${contactEmail}?subject=${encodeURIComponent(t('Kormeer platform for our school'))}` : '',
     socials,
     stats,
     verifiedStats: verified,

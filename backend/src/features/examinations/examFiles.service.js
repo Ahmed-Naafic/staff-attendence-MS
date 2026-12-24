@@ -119,7 +119,7 @@ export async function listPaperFiles(scope, paperId) {
 
 /** Starts an upload (or a replacement): { file (pending), upload: { url, method, headers } }. */
 export async function startPaperUpload(scope, paperId, { kind, fileName, type, size, replaces }, user) {
-  if (!storageConfigured()) throw new HttpError(503, 'STORAGE_NOT_CONFIGURED', 'File storage is not set up yet. Ask EduTrack support to connect it.');
+  if (!storageConfigured()) throw new HttpError(503, 'STORAGE_NOT_CONFIGURED', 'File storage is not set up yet. Ask Kormeer platform support to connect it.');
   const prisma = getPrisma();
   const found = await paperOf(prisma, scope, paperId);
   assertCanChange(found);

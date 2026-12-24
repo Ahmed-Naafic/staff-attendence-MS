@@ -30,12 +30,12 @@ test('three wrong PINs ask for the password, which the server checks', async () 
   await setPin(STAFF.id, '4821');
   const server = createServer({ 'POST /api/auth/verify-password': ({ body }) => (body.password === 'correct horse battery' ? [204] : [422, { error: 'That is not your password.', code: 'WRONG_PASSWORD' }]) });
   await renderApp(server);
-  expect(await screen.findByText('EduTrack is locked')).toBeOnTheScreen();
+  expect(await screen.findByText('Kormeer platform is locked')).toBeOnTheScreen();
   for (let i = 0; i < 3; i += 1) {
     await fireEvent.changeText(screen.getByTestId('unlock-pin'), '1111');
     await fireEvent.press(screen.getByTestId('unlock-with-pin'));
   }
-  expect(await screen.findByText('Too many attempts. Enter your EduTrack password.')).toBeOnTheScreen();
+  expect(await screen.findByText('Too many attempts. Enter your Kormeer platform password.')).toBeOnTheScreen();
   await fireEvent.changeText(screen.getByTestId('unlock-password'), 'wrong');
   await fireEvent.press(screen.getByTestId('unlock-with-password'));
   expect(await screen.findByText('That is not your password.')).toBeOnTheScreen();
@@ -64,7 +64,7 @@ test('the right PIN unlocks; a minute in the background locks again; sign-out re
   await act(async () => [...listeners].forEach((fn) => fn('background')));
   now += 61_000;
   await act(async () => [...listeners].forEach((fn) => fn('active')));
-  expect(await screen.findByText('EduTrack is locked')).toBeOnTheScreen();
+  expect(await screen.findByText('Kormeer platform is locked')).toBeOnTheScreen();
   await fireEvent.press(screen.getByTestId('lock-sign-out'));
   expect(await screen.findByTestId('phone')).toBeOnTheScreen();
   expect(await readLock()).toBeNull();
