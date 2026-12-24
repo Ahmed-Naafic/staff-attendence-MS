@@ -446,230 +446,514 @@
   z-index: -1;
 }
 
-/* Laptop */
+/* Laptop — drawn like the real thing: an aluminium lid with a black glass bezel and its camera, a
+   reflection on the glass, the hinge, the keyboard deck seen in perspective (keys, trackpad), the
+   front lip with its notch, and a soft shadow on the platform. */
 .lp-laptop {
   position: absolute;
-  left: 17%;
-  top: 13%;
-  width: 68%;
-  transform-style: preserve-3d;
-  perspective: 1400px;
+  left: 15%;
+  top: 11%;
+  width: 70%;
+  perspective: 1800px;
   animation: lp-float-soft 7s ease-in-out infinite;
 }
 .lp-laptop__lid {
   position: relative;
-  aspect-ratio: 1.55;
-  border-radius: 14px 14px 6px 6px;
-  padding: 2.6%;
-  background: linear-gradient(160deg, #3a5456, #1a2f30 40%, #0d1b1c);
+  z-index: 2;
+  padding: 1.1%;
+  border-radius: 1.6vmin 1.6vmin 0.5vmin 0.5vmin;
+  background: linear-gradient(160deg, #5b6268 0%, #2b3035 22%, #1b1f23 60%, #2e3439 100%);
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.12),
-    0 30px 60px -20px rgb(0 0 0 / 0.9),
-    0 0 60px -10px rgb(31 181 173 / 0.45);
-  transform: rotateY(-16deg) rotateX(5deg) rotateZ(1.5deg);
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 40px 70px -30px rgb(0 0 0 / 0.85),
+    0 0 80px -20px rgb(31 181 173 / 0.4);
+  transform: rotateY(-14deg) rotateX(4deg) rotateZ(1deg);
   transform-origin: bottom center;
+}
+.lp-laptop__bezel {
+  position: relative;
+  padding: 2.4% 1.7% 2.2%;
+  border-radius: 1.2vmin 1.2vmin 0.3vmin 0.3vmin;
+  background: #050607;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+/* The camera, centred in the top bezel. */
+.lp-laptop__camera {
+  position: absolute;
+  top: 0.9%;
+  left: 50%;
+  width: 0.7%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3b5b7a 0 25%, #0b1118 45%, #000 70%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
 }
 .lp-laptop__screen {
   position: relative;
-  height: 100%;
-  border-radius: 6px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: linear-gradient(160deg, #0b3538, #072527);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  border-radius: 0.3vmin;
+  container-type: inline-size;
+  background: var(--d-page);
 }
+/* The glass: a soft diagonal reflection over the screen. */
 .lp-laptop__screen::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0.1), transparent 35%, transparent 70%, rgb(255 255 255 / 0.04));
+  background:
+    linear-gradient(118deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.04) 28%, transparent 29%, transparent 62%, rgb(255 255 255 / 0.05) 100%);
   pointer-events: none;
 }
-.lp-laptop__base {
+/* The hinge, the deck in perspective, the front lip. */
+.lp-laptop__body {
   position: relative;
-  width: 112%;
+  z-index: 1;
+  width: 116%;
   margin-left: -8%;
+  margin-top: -0.6%;
+  transform: rotateY(-14deg) rotateZ(1deg);
+}
+.lp-laptop__deck {
+  position: relative;
   height: 0;
-  padding-bottom: 34%;
-  margin-top: -1%;
-  transform: rotateY(-16deg) rotateX(72deg) rotateZ(1.5deg);
+  padding-bottom: 30%;
+  border-radius: 0.8vmin 0.8vmin 0.4vmin 0.4vmin;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.55), transparent 9%),
+    linear-gradient(180deg, #e4e8eb 0%, #c3c9ce 55%, #9aa2a9 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(0 0 0 / 0.25);
+  transform: rotateX(70deg);
   transform-origin: top center;
 }
-.lp-laptop__base > span {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px 6px 16px 16px;
-  background: linear-gradient(180deg, #cfdedf, #8ba4a6 60%, #5d7476);
-  box-shadow:
-    0 2px 0 #b8cbcc inset,
-    0 20px 40px -10px rgb(0 0 0 / 0.8);
-}
-.lp-laptop__base > span::after {
+/* The hinge: a dark strip where the lid meets the deck. */
+.lp-laptop__deck::before {
   content: '';
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 10%;
-  bottom: 34%;
-  border-radius: 4px;
-  background: repeating-linear-gradient(90deg, #2c3f40 0 6%, #4b6163 6% 6.8%), #2c3f40;
-  opacity: 0.85;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 4%;
+  border-radius: 0 0 0.6vmin 0.6vmin;
+  background: linear-gradient(180deg, #1a1d20, #3a4046);
+}
+.lp-laptop__keys {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 9%;
+  height: 52%;
+  display: flex;
+  flex-direction: column;
+  gap: 4%;
+  padding: 1.2%;
+  border-radius: 0.5vmin;
+  background: rgb(0 0 0 / 0.16);
+}
+.lp-laptop__row {
+  flex: 1;
+  display: flex;
+  gap: 0.9%;
+}
+.lp-laptop__row span {
+  flex-basis: 0;
+  border-radius: 0.25vmin;
+  background: linear-gradient(180deg, #2a2e33, #15181b);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 0 rgb(0 0 0 / 0.45);
+}
+.lp-laptop__pad {
+  position: absolute;
+  left: 34%;
+  right: 34%;
+  top: 66%;
+  bottom: 7%;
+  border-radius: 0.6vmin;
+  background: linear-gradient(180deg, #cfd4d8, #b7bdc2);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), inset 0 1px 2px rgb(0 0 0 / 0.12);
+}
+.lp-laptop__lip {
+  position: relative;
+  display: block;
+  height: 0;
+  padding-bottom: 2.1%;
+  margin-top: -0.2%;
+  border-radius: 0 0 1.4vmin 1.4vmin / 0 0 100% 100%;
+  background: linear-gradient(180deg, #d4d9dd, #8f979e 70%, #6c747b);
+  box-shadow: 0 14px 22px -10px rgb(0 0 0 / 0.7);
+}
+/* The notch to open the lid. */
+.lp-laptop__lip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 44%;
+  right: 44%;
+  height: 45%;
+  border-radius: 0 0 0.6vmin 0.6vmin;
+  background: linear-gradient(180deg, #7d858c, #a7aeb4);
+}
+.lp-laptop__shadow {
+  position: absolute;
+  left: 2%;
+  right: -2%;
+  bottom: -8%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+  filter: blur(6px);
+  z-index: 0;
 }
 
-/* Mini dashboard on the laptop screen (an illustration of the EduTrack dashboard) */
+/* The dashboard on the screen: the Manager dashboard as the app draws it. Sizes follow the screen
+   (container units), so it stays crisp at any size; the colours follow the landing page's theme. */
 .lp-dash {
+  --d-page: #061d21;
+  --d-surface: #0a2a2f;
+  --d-border: #17393e;
+  --d-fg: #e8eef5;
+  --d-muted: #8fb0b3;
+  --d-tile: rgb(58 168 162 / 0.16);
+  --d-tile-fg: #99cdc9;
+  --d-track: rgb(255 255 255 / 0.1);
   display: grid;
-  grid-template-columns: 19% 1fr;
+  grid-template-columns: 18% 1fr;
   height: 100%;
-  font-size: clamp(5px, 1.05vw, 9px);
-  color: #dff4f5;
+  font-size: 1.5cqi;
+  line-height: 1.25;
+  color: var(--d-fg);
+  background: var(--d-page);
+  text-align: start;
+}
+[data-theme='light'] .lp-dash {
+  --d-page: #f5f9f8;
+  --d-surface: #ffffff;
+  --d-border: #dce7e5;
+  --d-fg: #142f32;
+  --d-muted: #5a6e70;
+  --d-tile: #e6f3f2;
+  --d-tile-fg: #00504d;
+  --d-track: #e6f3f2;
+}
+.lp-dash svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
 }
 .lp-dash__side {
-  padding: 8% 7%;
-  background: rgb(0 0 0 / 0.25);
-  border-right: 1px solid rgb(255 255 255 / 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 1.2em 0.9em;
+  background: #082f35;
+  color: #e6ecf3;
 }
 .lp-dash__brand {
   display: flex;
   align-items: center;
-  gap: 4%;
+  gap: 0.5em;
   font-weight: 700;
-  margin-bottom: 14%;
+  font-size: 1.05em;
 }
-.lp-dash__brand svg {
-  width: 1.6em;
-  height: 1.6em;
-  color: var(--lp-gold);
+.lp-dash__mark {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 0.5em;
+  background: #fff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.lp-dash__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lp-dash__mark svg {
+  width: 1.4em;
+  height: 1.4em;
+  color: #082f35;
+}
+.lp-dash__brand-name {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.15;
+}
+.lp-dash__role {
+  align-self: flex-start;
+  margin-bottom: 0.4em;
+  padding: 0.1em 0.5em;
+  border: 1px solid #d6a52a;
+  border-radius: 0.3em;
+  font-size: 0.75em;
+  font-weight: 600;
+  color: #e8c55e;
 }
 .lp-dash__nav {
   display: flex;
   flex-direction: column;
-  gap: 0.55em;
+  gap: 0.25em;
 }
 .lp-dash__nav span {
-  display: block;
-  height: 1.35em;
-  border-radius: 3px;
-  background: rgb(255 255 255 / 0.07);
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.45em 0.55em;
+  border-radius: 0.4em;
+  font-size: 0.92em;
+  white-space: nowrap;
+  overflow: hidden;
 }
-.lp-dash__nav span:first-child {
-  background: linear-gradient(90deg, var(--lp-gold), var(--lp-gold-2));
+.lp-dash__nav span.is-active {
+  background: #e8c55e;
+  color: #082f35;
+  font-weight: 600;
 }
 .lp-dash__main {
-  padding: 4% 5%;
   display: flex;
   flex-direction: column;
-  gap: 5%;
+  min-width: 0;
 }
 .lp-dash__top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 0.9em;
+  height: 3.2em;
+  padding: 0 1.4em;
+  border-bottom: 1px solid var(--d-border);
+  background: var(--d-surface);
+  color: var(--d-muted);
 }
-.lp-dash__title {
-  font-size: 1.6em;
-  font-weight: 700;
-  color: #fff;
+.lp-dash__bell {
+  position: relative;
+  display: inline-flex;
 }
-.lp-dash__user {
-  display: flex;
-  align-items: center;
-  gap: 0.8em;
-  color: #c9e6e8;
-}
-.lp-dash__user svg {
-  width: 1.4em;
-  height: 1.4em;
+.lp-dash__bell i {
+  position: absolute;
+  top: -0.2em;
+  right: -0.25em;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #e5484d;
 }
 .lp-dash__avatar {
-  width: 1.9em;
-  height: 1.9em;
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #ffd8b0, #c58a5a 60%, #6b4630);
-  border: 1px solid #fff;
+  background: #006b68;
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.lp-dash__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  padding: 1.3em 1.4em;
+  min-height: 0;
+}
+.lp-dash__hello b {
+  display: block;
+  font-size: 1.55em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.lp-dash__hello small {
+  color: var(--d-muted);
+  font-size: 0.9em;
+}
+.lp-dash__card {
+  border: 1px solid var(--d-border);
+  border-radius: 0.7em;
+  background: var(--d-surface);
+  padding: 0.85em 0.95em;
+  min-width: 0;
 }
 .lp-dash__kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 3%;
+  gap: 0.75em;
 }
 .lp-kpi {
-  border-radius: 5px;
-  padding: 7% 8%;
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.lp-kpi__icon {
+  display: grid;
+  place-items: center;
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 0.55em;
+  background: var(--d-tile);
+  color: var(--d-tile-fg);
+  flex-shrink: 0;
+}
+.lp-kpi small {
+  display: block;
+  color: var(--d-muted);
+  font-size: 0.82em;
 }
 .lp-kpi b {
   display: block;
-  font-size: 1.55em;
-  white-space: nowrap;
-  line-height: 1.15;
-}
-.lp-kpi small {
-  font-size: 0.85em;
-  opacity: 0.85;
-}
-.lp-kpi--blue {
-  background: linear-gradient(140deg, #2fd4e0, #1b9fa8);
-}
-.lp-kpi--purple {
-  background: linear-gradient(140deg, #6b55e8, #4330b8);
-}
-.lp-kpi--teal {
-  background: linear-gradient(140deg, #13a987, #0b7660);
-}
-.lp-kpi--gold {
-  background: linear-gradient(140deg, #f2be3a, #b9890f);
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.1;
 }
 .lp-dash__panels {
   flex: 1;
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: 3%;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 0.75em;
   min-height: 0;
 }
-.lp-dash__panel {
-  border-radius: 6px;
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid rgb(255 255 255 / 0.06);
-  padding: 5% 6%;
+.lp-dash__panels .lp-dash__card {
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  gap: 0.7em;
 }
-.lp-dash__panel header {
+.lp-dash__panels header {
   display: flex;
   justify-content: space-between;
   font-weight: 600;
-  margin-bottom: 4%;
 }
-.lp-dash__panel header em {
+.lp-dash__panels header em {
   font-style: normal;
-  color: var(--lp-green);
   font-weight: 700;
+  color: #22c07e;
+}
+.lp-donut {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+.lp-donut svg {
+  width: 48%;
+  height: auto;
+}
+.lp-donut__track {
+  stroke: var(--d-track);
+}
+.lp-donut__value {
+  stroke: #d6a52a;
+}
+.lp-donut text {
+  font-size: 7px;
+  font-weight: 700;
+  fill: var(--d-fg);
+}
+.lp-donut ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  font-size: 0.85em;
+  color: var(--d-muted);
+}
+.lp-donut li {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+.lp-donut li i {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--d-track);
+  box-shadow: inset 0 0 0 1px var(--d-border);
+}
+.lp-donut li i.is-gold {
+  background: #d6a52a;
+  box-shadow: none;
 }
 .lp-bars {
   flex: 1;
   display: flex;
   align-items: flex-end;
-  gap: 4%;
-  padding-bottom: 2%;
-  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  gap: 9%;
+  padding: 0 4%;
+  border-bottom: 1px solid var(--d-border);
+}
+.lp-days {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4%;
+  margin-top: -0.4em;
+  font-size: 0.75em;
+  color: var(--d-muted);
+}
+.lp-donut li b {
+  margin-inline-start: 0.4em;
+  color: var(--d-fg);
+}
+.lp-pay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+.lp-pay header {
+  font-weight: 600;
+}
+.lp-pay > div {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.2em;
+  align-items: center;
+  padding-top: 0.45em;
+  border-top: 1px solid var(--d-border);
+  font-size: 0.88em;
+}
+.lp-pay__class {
+  padding: 0.05em 0.5em;
+  border-radius: 0.3em;
+  background: var(--d-tile);
+  color: var(--d-tile-fg);
+  font-size: 0.85em;
+}
+.lp-pay b {
+  color: #22c07e;
 }
 .lp-bars span {
   flex: 1;
-  border-radius: 2px 2px 0 0;
-  background: linear-gradient(180deg, #5fd8ff, #1fb5ad);
+  border-radius: 0.25em 0.25em 0 0;
+  background: linear-gradient(180deg, #3aa8a2, #006b68);
   transform-origin: bottom;
   animation: lp-bar 2.4s var(--lp-ease) both;
 }
-.lp-donut {
-  flex: 1;
-  display: grid;
-  place-items: center;
+.lp-exams {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
 }
-.lp-donut svg {
-  width: 72%;
-  max-width: 7rem;
+.lp-exams span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.lp-exams em {
+  font-style: normal;
+  font-weight: 700;
+}
+.lp-exams i {
+  display: block;
+  height: 0.45em;
+  margin-top: 0.35em;
+  border-radius: 1em;
+  background: linear-gradient(90deg, #d6a52a, #e8c55e);
+  box-shadow: 0 0 0 0.001em var(--d-track);
 }
 
 /* SVG art placement */
@@ -683,9 +967,9 @@
   height: auto;
 }
 .lp-art--cap {
-  left: 14%;
-  top: -2%;
-  width: 30%;
+  left: 2%;
+  top: -6%;
+  width: 27%;
   animation: lp-float 6s ease-in-out infinite;
   filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.55));
 }
@@ -736,8 +1020,8 @@
   color: var(--lp-green);
 }
 .lp-chip--b {
-  left: 0;
-  top: 18%;
+  left: 38%;
+  top: 2%;
   animation-delay: -1s;
 }
 .lp-chip--b svg {
