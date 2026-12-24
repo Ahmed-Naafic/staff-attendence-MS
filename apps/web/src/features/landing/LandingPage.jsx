@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { BadgeCheck, CalendarCheck, CalendarDays, ChartColumnIncreasing, ChevronRight, Coins, Crown, FileText, GraduationCap, Menu, Moon, Play, Settings, ShieldCheck, Sun, UserRound, Users, X } from 'lucide-react';
 import { useTheme } from '../../app/providers/ThemeProvider.jsx';
 import { useBranding } from '../branding';
-import { EduTrackMark, BookStack, GraduationCap as CapArt } from './components/LandingArt.jsx';
+import { EduTrackMark } from './components/LandingArt.jsx';
 import { HeroScene } from './components/HeroScene.jsx';
 import { ParticleWaves } from './components/ParticleWaves.jsx';
 import { PhoneCheckIn } from './components/PhoneCheckIn.jsx';
@@ -292,14 +292,6 @@ function FinalCta({ onSignIn }) {
     <section id="get-started" className="lp-section" aria-labelledby="lp-cta-title">
       <div className="lp-container">
         <div className="lp-cta" data-reveal="zoom">
-          <div className="lp-cta__art" aria-hidden="true">
-            <div className="lp-art lp-art--cta-books">
-              <BookStack variant="cta" />
-            </div>
-            <div className="lp-art lp-art--cta-cap">
-              <CapArt />
-            </div>
-          </div>
           <div>
             <h2 id="lp-cta-title">{tr('Ready to Digitize Your School?')}</h2>
             <p>{tr('Join schools that trust EduTrack to simplify management, improve efficiency and drive better learning outcomes.')}</p>
