@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { Bell, Building2, CalendarCheck, CircleCheck, GraduationCap as CapIcon, LayoutDashboard, Layers, NotebookPen, School, UserRound, Users, Wallet } from 'lucide-react';
 import { useBranding } from '../../branding';
 import { usePointerTilt } from '../useLandingMotion.js';
-import { BookStack, EduTrackMark, GraduationCap, SchoolBuilding } from './LandingArt.jsx';
+import { EduTrackMark } from './LandingArt.jsx';
 
 import { t } from '../../../i18n/index.js';
 
@@ -16,11 +16,11 @@ const PAYMENTS = [
 ];
 
 /**
- * The hero illustration: a laptop drawn like the real thing (aluminium lid, black glass bezel with its
- * camera, a reflection, the hinge, a keyboard deck with its keys and trackpad, the front lip and its
- * shadow) showing the EduTrack Manager dashboard as the app draws it (sample figures, the platform's
- * name, translated labels), with the graduation cap, books, the school and the glowing platform around
- * it. It tilts gently with the pointer and floats; decorative for screen readers.
+ * The hero picture: a real laptop (a CC0 photo, public/landing/laptop.webp: "Macbook Green Screen" by
+ * ohrie on Flickr, cut out, its green screen blacked out) with the EduTrack Manager dashboard placed
+ * exactly on its screen, as the app draws it (sample figures, the platform's name, translated labels,
+ * the page's theme), on a soft glow, with two notification cards. It tilts gently with the pointer and
+ * floats; decorative for screen readers.
  */
 export function HeroScene() {
   const ref = useRef(null);
@@ -31,22 +31,12 @@ export function HeroScene() {
       <div className="lp-scene__tilt">
         <span className="lp-glow lp-scene__glow-blue" />
         <span className="lp-glow lp-scene__glow-gold" />
-        <div className="lp-art lp-art--school">
-          <SchoolBuilding />
-        </div>
-        <div className="lp-platform">
-          <span className="lp-platform__edge" />
-          <span className="lp-platform__disc" />
-          <span className="lp-platform__ring" />
-        </div>
-        <div className="lp-art lp-art--books">
-          <BookStack />
-        </div>
-        <Laptop>
-          <Dashboard name={platformName} logoUrl={logoUrl} />
-        </Laptop>
-        <div className="lp-art lp-art--cap">
-          <GraduationCap />
+        <div className="lp-device">
+          <img className="lp-device__photo" src="/landing/laptop.webp" width="1034" height="814" alt="" decoding="async" fetchPriority="high" />
+          <div className="lp-device__screen">
+            <Dashboard name={platformName} logoUrl={logoUrl} />
+          </div>
+          <span className="lp-device__shadow" />
         </div>
         <div className="lp-chip lp-chip--a">
           <CircleCheck />
@@ -61,45 +51,6 @@ export function HeroScene() {
           </span>
         </div>
       </div>
-    </div>
-  );
-}
-
-/* The keyboard: rows of key widths (1 = a letter key). */
-const KEY_ROWS = [
-  [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5],
-  [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5],
-  [1.8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.2],
-  [2.3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.7],
-  [1, 1, 1.2, 1.4, 5.6, 1.4, 1.2, 1, 1, 1],
-];
-
-/** A laptop: lid (aluminium shell, glass bezel, camera, screen with reflection), hinge, deck, lip, shadow. */
-function Laptop({ children }) {
-  return (
-    <div className="lp-laptop">
-      <div className="lp-laptop__lid">
-        <div className="lp-laptop__bezel">
-          <span className="lp-laptop__camera" />
-          <div className="lp-laptop__screen">{children}</div>
-        </div>
-      </div>
-      <div className="lp-laptop__body">
-        <div className="lp-laptop__deck">
-          <div className="lp-laptop__keys">
-            {KEY_ROWS.map((row, r) => (
-              <div key={r} className="lp-laptop__row">
-                {row.map((w, k) => (
-                  <span key={k} style={{ flexGrow: w }} />
-                ))}
-              </div>
-            ))}
-          </div>
-          <span className="lp-laptop__pad" />
-        </div>
-        <span className="lp-laptop__lip" />
-      </div>
-      <span className="lp-laptop__shadow" />
     </div>
   );
 }
