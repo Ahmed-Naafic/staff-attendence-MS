@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { BadgeCheck, CalendarCheck, CalendarDays, ChartColumnIncreasing, ChevronRight, Coins, Crown, FileText, GraduationCap, Menu, Moon, Play, Settings, ShieldCheck, Sun, UserRound, Users, X } from 'lucide-react';
 import { useTheme } from '../../app/providers/ThemeProvider.jsx';
 import { useBranding } from '../branding';
@@ -7,7 +7,6 @@ import { EduTrackMark, BookStack, GraduationCap as CapArt } from './components/L
 import { HeroScene } from './components/HeroScene.jsx';
 import { ParticleWaves } from './components/ParticleWaves.jsx';
 import { PhoneCheckIn } from './components/PhoneCheckIn.jsx';
-import { SignInDialog } from './components/SignInDialog.jsx';
 import { landingConfig } from './landingConfig.js';
 import { useActiveSection, useReveal, useScrolled } from './useLandingMotion.js';
 import './landing.css';
@@ -49,25 +48,18 @@ const ROLES = [
 const STAT_ICONS = { schools: Users, students: Users, staff: GraduationCap, uptime: ShieldCheck };
 const STAT_ACCENTS = { gold: '#d6a52a', blue: '#5ce3ed', green: '#2fd98f' };
 
-export default function LandingPage({ signIn = false, next = null }) {
+export default function LandingPage() {
   const rootRef = useRef(null);
   const { platformName, logoUrl, loaded } = useBranding();
   const name = loaded && platformName ? platformName : 'EduTrack';
   const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const [signInOpen, setSignInOpen] = useState(signIn);
-  useEffect(() => setSignInOpen(signIn), [signIn]);
-  const openSignIn = () => setSignInOpen(true);
-  const closeSignIn = () => {
-    setSignInOpen(false);
-    // Closed on /login (e.g. after a redirect): back to the plain landing page address.
-    if (pathname === '/login') navigate('/', { replace: true });
-  };
+  // Sign In opens the sign-in page (/login: CentralSignInPage).
+  const openSignIn = () => navigate('/login');
   useReveal(rootRef);
 
   useEffect(() => {
-    document.title = signInOpen ? tr('Sign in · {name}', { name }) : `${name} · School Management System`;
-  }, [name, signInOpen]);
+    document.title = `${name} · School Management System`;
+  }, [name]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -90,7 +82,6 @@ export default function LandingPage({ signIn = false, next = null }) {
         <FinalCta onSignIn={openSignIn} />
       </main>
       <Footer name={name} logoUrl={logoUrl} onSignIn={openSignIn} />
-      <SignInDialog open={signInOpen} onClose={closeSignIn} name={name} logoUrl={logoUrl} next={next} />
     </div>
   );
 }

@@ -18,6 +18,7 @@ import { LandingPage } from '../../features/landing';
 import HandoffPage from '../../features/auth/HandoffPage.jsx';
 import ProfilePage from '../../features/auth/ProfilePage.jsx';
 import { SchoolSignInPage } from '../../features/auth/SchoolSignInPage.jsx';
+import { CentralSignInPage } from '../../features/auth/CentralSignInPage.jsx';
 import { useBranding } from '../../features/branding';
 import { DashboardPage, SchoolDashboardPage } from '../../features/dashboard';
 import { ManagersPage } from '../../features/managers';
@@ -57,7 +58,7 @@ function RoleHome() {
 }
 
 // "/" and "/login": the public landing page when signed out (or when the API cannot be reached: it needs
-// no data). "/login" opens its Sign In dialog (pages that need a session send people there, with ?next=).
+// no data). "/login" is the sign-in page (pages that need a session send people there, with ?next=).
 // Signed in: "next" or the role's start page (through RequireSession, which handles a temporary password).
 function PublicHome({ signIn = false }) {
   const { status } = useSession();
@@ -71,9 +72,11 @@ function PublicHome({ signIn = false }) {
   if (!loaded) return <div className="min-h-dvh bg-page" />;
   // A school's own address shows the school's sign-in page; the central address EduTrack's landing page.
   if (school) return <SchoolSignInPage next={next} />;
+  // The central address: /login is its own sign-in page; / the landing page.
+  if (signIn) return <CentralSignInPage next={next} />;
   return (
     <Suspense fallback={<div className="min-h-dvh bg-page" />}>
-      <LandingPage signIn={signIn} next={next} />
+      <LandingPage />
     </Suspense>
   );
 }
