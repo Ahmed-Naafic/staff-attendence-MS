@@ -1324,30 +1324,10 @@
 }
 @media (min-width: 768px) {
   .lp-cta {
-    grid-template-columns: 15rem 1fr auto;
-    padding: 1.25rem 2.25rem 1.25rem 1.25rem;
+    grid-template-columns: 1fr auto;
+    gap: 2.5rem;
+    padding: 2rem 2.5rem;
   }
-}
-.lp-cta__art {
-  position: relative;
-  height: 8.5rem;
-}
-@media (max-width: 767px) {
-  .lp-cta__art {
-    width: 13rem;
-    margin: 0 auto;
-  }
-}
-.lp-cta__art .lp-art--cta-books {
-  left: 0;
-  bottom: 0;
-  width: 100%;
-}
-.lp-cta__art .lp-art--cta-cap {
-  left: 26%;
-  top: -14%;
-  width: 54%;
-  animation: lp-float 6.5s ease-in-out infinite;
 }
 .lp-cta h2 {
   font-size: clamp(1.4rem, 3vw, 1.75rem);
