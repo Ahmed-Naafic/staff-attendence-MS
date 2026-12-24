@@ -59,7 +59,7 @@ None	Midna	لا شيء
 Running now	Hadda socda	قيد التشغيل الآن
 Running	Socda	قيد التشغيل
 Nothing	Waxba	لا شيء
-Neon runs scheduled backups itself; no EduTrack job is involved.	Neon laftiisa ayaa wada kaydadka la qorsheeyay; hawl EduTrack ah kuma jirto.	تشغّل Neon النسخ المجدولة بنفسها؛ دون أي مهمة من EduTrack.
+Neon runs scheduled backups itself; no Kormeer platform job is involved.	Neon laftiisa ayaa wada kaydadka la qorsheeyay; hawl Kormeer platform ah kuma jirto.	تشغّل Neon النسخ المجدولة بنفسها؛ دون أي مهمة من Kormeer platform.
 Change	Beddel	تغيير
 Current schedule	Jadwalka hadda	الجدول الحالي
 {text}, kept {retentionDays} days	{text}, la hayaa {retentionDays} maalmood	{text}، تُحفظ {retentionDays} يومًا
@@ -90,7 +90,7 @@ Data & Backup could not be loaded	Xogta & Kaydka lama soo rari karin	تعذّر 
 Only a Super Admin can manage backups.	Maamulaha sare oo keliya ayaa maarayn kara kaydadka.	يمكن للمشرف العام فقط إدارة النسخ الاحتياطية.
 Data & Backup sections	Qaybaha Xogta & Kaydka	أقسام البيانات والنسخ الاحتياطي
 Neon restores the backup onto a new, separate branch. Production is not touched.	Neon wuxuu kaydka ku soo celiyaa laan cusub oo gooni ah. Nidaamka shaqaynaya lama taabto.	تستعيد Neon النسخة إلى فرع جديد منفصل. لا يُمَس الإنتاج.
-EduTrack reads the staged database: it opens, has the application’s tables and migrations, and an active Super Admin. Row counts are shown next to production’s.	EduTrack wuxuu akhriyaa xogta la diyaariyay: way furantaa, waxay leedahay shaxaha iyo guuritaannada app-ka, iyo maamule sare oo firfircoon. Tirada safafka waxaa lagu muujiyaa kuwa nidaamka shaqaynaya agtooda.	يقرأ EduTrack قاعدة البيانات المجهّزة: تُفتح، وتحتوي جداول التطبيق وترحيلاته، ومشرفًا عامًا نشطًا. تُعرض أعداد الصفوف بجانب أعداد الإنتاج.
+Kormeer platform reads the staged database: it opens, has the application’s tables and migrations, and an active Super Admin. Row counts are shown next to production’s.	Kormeer platform wuxuu akhriyaa xogta la diyaariyay: way furantaa, waxay leedahay shaxaha iyo guuritaannada app-ka, iyo maamule sare oo firfircoon. Tirada safafka waxaa lagu muujiyaa kuwa nidaamka shaqaynaya agtooda.	يقرأ Kormeer platform قاعدة البيانات المجهّزة: تُفتح، وتحتوي جداول التطبيق وترحيلاته، ومشرفًا عامًا نشطًا. تُعرض أعداد الصفوف بجانب أعداد الإنتاج.
 Discard the staged branch, or replace production with it after typing a confirmation. The current database is kept as a Neon branch (recovery point) so the switch can be undone.	Iska tuur laanta la diyaariyay, ama ku beddel nidaamka shaqaynaya kadib markaad qorto xaqiijin. Xogta hadda waxaa loo hayaa laan Neon ah (barta soo kabashada) si beddelka dib loogu celin karo.	تجاهل الفرع المجهّز، أو استبدل به الإنتاج بعد كتابة تأكيد. تُحفظ قاعدة البيانات الحالية كفرع Neon (نقطة استرداد) ليمكن التراجع عن التبديل.
 Row counts	Tirada safafka	أعداد الصفوف
 Table	Shax	الجدول
@@ -117,7 +117,7 @@ The backup is restored onto a separate branch first. Production is not changed i
 Backup date	Taariikhda kaydka	تاريخ النسخة
 · full database	· xogta oo dhan	· قاعدة البيانات كاملة
 What staging does	Waxa diyaarintu samayso	ما الذي يفعله التجهيز
-Neon creates a new branch with the data as it was at that time, and EduTrack checks it. It uses Neon resources (a branch and briefly a compute) until you discard it or restore production from it.	Neon wuxuu sameeyaa laan cusub oo xogtu sidii ay ahayd waqtigaas tahay, EduTrack-na wuu hubiyaa. Wuxuu isticmaalaa kheyraadka Neon (laan iyo xisaabin gaaban) ilaa aad iska tuurto ama ka soo celiso nidaamka shaqaynaya.	تنشئ Neon فرعًا جديدًا بالبيانات كما كانت في ذلك الوقت، ويتحقق منه EduTrack. يستخدم موارد Neon (فرعًا وحوسبة لفترة وجيزة) حتى تتجاهله أو تستعيد الإنتاج منه.
+Neon creates a new branch with the data as it was at that time, and Kormeer platform checks it. It uses Neon resources (a branch and briefly a compute) until you discard it or restore production from it.	Neon wuxuu sameeyaa laan cusub oo xogtu sidii ay ahayd waqtigaas tahay, Kormeer platform-na wuu hubiyaa. Wuxuu isticmaalaa kheyraadka Neon (laan iyo xisaabin gaaban) ilaa aad iska tuurto ama ka soo celiso nidaamka shaqaynaya.	تنشئ Neon فرعًا جديدًا بالبيانات كما كانت في ذلك الوقت، ويتحقق منه Kormeer platform. يستخدم موارد Neon (فرعًا وحوسبة لفترة وجيزة) حتى تتجاهله أو تستعيد الإنتاج منه.
 I understand that staging does not change production, and that restoring production later replaces all data with this backup's.	Waan fahmay in diyaarintu aysan beddelin nidaamka shaqaynaya, iyo in soo celinta nidaamka shaqaynaya goor dambe ay xogta oo dhan ku beddesho tan kaydkan.	أفهم أن التجهيز لا يغيّر الإنتاج، وأن استعادة الإنتاج لاحقًا تستبدل كل البيانات ببيانات هذه النسخة.
 Stage restore	Diyaari soo celinta	تجهيز الاستعادة
 No restore is in progress. To restore, open Backup History and choose Restore in a backup’s actions menu.	Soo celin ma socoto. Si aad u soo celiso, fur Taariikhda Kaydka oo dooro Soo celi liiska ficillada kayd.	لا توجد استعادة قيد التنفيذ. للاستعادة، افتح سجل النسخ واختر «استعادة» من قائمة إجراءات النسخة.
@@ -188,7 +188,7 @@ Enter 1 to 365 days.	Geli 1 ilaa 365 maalmood.	أدخل من 1 إلى 365 يوم
 Scheduled backups will be kept {retentionDays} days instead of {retentionDays2}: Neon may remove scheduled backups older than that, and you can restore less far back.	Kaydadka la qorsheeyay waxaa la hayn doonaa {retentionDays} maalmood halkii {retentionDays2}: Neon wuxuu tirtiri karaa kaydadka ka da'da weyn, waxaadna dib ugu noqon kartaa wakhti ka yar.	ستُحفظ النسخ المجدولة {retentionDays} يومًا بدلًا من {retentionDays2}: قد تحذف Neon النسخ الأقدم من ذلك، وستتمكن من الاستعادة لفترة أقصر.
 New manual backups will expire after {manualRetentionDays} days. Existing manual backups keep the expiry they were created with.	Kaydadka gacmeed ee cusub waxay dhacayaan {manualRetentionDays} maalmood kadib. Kaydadka gacmeed ee jira waxay haysanayaan dhicitaankii lagu sameeyay.	ستنتهي النسخ اليدوية الجديدة بعد {manualRetentionDays} يومًا. تحتفظ النسخ اليدوية الحالية بتاريخ انتهائها الأصلي.
 Keeping backups longer uses more Neon storage, which Neon bills.	Haynta kaydadka muddo dheer waxay isticmaashaa kayd badan oo Neon ah, oo Neon lacag ku qaato.	الاحتفاظ بالنسخ لفترة أطول يستهلك مساحة أكبر في Neon، وتفرض Neon رسومًا عليها.
-Phones used for the EduTrack mobile app: at most {v1} per person. {v2}	Taleefannada loo isticmaalo app-ka taleefanka EduTrack: ugu badnaan {v1} qofkiiba. {v2}	الهواتف المستخدمة لتطبيق EduTrack للهاتف: {v1} كحد أقصى لكل شخص. {v2}
+Phones used for the Kormeer platform mobile app: at most {v1} per person. {v2}	Taleefannada loo isticmaalo app-ka taleefanka Kormeer platform: ugu badnaan {v1} qofkiiba. {v2}	الهواتف المستخدمة لتطبيق Kormeer platform للهاتف: {v1} كحد أقصى لكل شخص. {v2}
 These accounts already use three phones and asked to use one more.	Akoonnadani horey ayay u isticmaalaan saddex taleefan waxayna codsadeen mid kale.	تستخدم هذه الحسابات ثلاثة هواتف بالفعل وطلبت استخدام هاتف إضافي.
 Person	Qof	الشخص
 Asked	La codsaday	تاريخ الطلب
@@ -201,7 +201,7 @@ Approve another phone for {v1}?	Ma u oggolaanaysaa taleefan kale {v1}?	المو�
 Refuse this phone for {v1}?	Ma diidaysaa taleefankan {v1}?	رفض هذا الهاتف لـ {v1}؟
 The phone is registered the next time they sign in on it.	Taleefanka waxaa la diiwaangelinayaa marka xigta ee ay ku soo galaan.	يُسجَّل الهاتف في المرة التالية التي يسجّلون فيها الدخول عليه.
 They keep using their registered phones.	Waxay sii isticmaalayaan taleefannadooda la diiwaangeliyay.	يواصلون استخدام هواتفهم المسجّلة.
-The phone is signed out and blocked now. Everything EduTrack keeps on it, including records not yet uploaded, is deleted when it next connects. This cannot be cancelled.	Taleefanka hadda waa laga saarayaa waana la xirayaa. Wax kasta oo EduTrack ku hayo, oo ay ku jiraan diiwaannada aan weli la dirin, waa la tirtirayaa marka uu mar kale xirmo. Tan lama joojin karo.	يُسجَّل خروج الهاتف ويُحظر الآن. يُحذف كل ما يحفظه EduTrack عليه، بما في ذلك السجلات غير المرفوعة، عند اتصاله التالي. لا يمكن إلغاء ذلك.
+The phone is signed out and blocked now. Everything Kormeer platform keeps on it, including records not yet uploaded, is deleted when it next connects. This cannot be cancelled.	Taleefanka hadda waa laga saarayaa waana la xirayaa. Wax kasta oo Kormeer platform ku hayo, oo ay ku jiraan diiwaannada aan weli la dirin, waa la tirtirayaa marka uu mar kale xirmo. Tan lama joojin karo.	يُسجَّل خروج الهاتف ويُحظر الآن. يُحذف كل ما يحفظه Kormeer platform عليه، بما في ذلك السجلات غير المرفوعة، عند اتصاله التالي. لا يمكن إلغاء ذلك.
 The phone is signed out now and cannot be used with this registration again.	Taleefanka hadda waa laga saarayaa mana isticmaali karo diiwaangelintan mar kale.	يُسجَّل خروج الهاتف الآن ولا يمكن استخدامه بهذا التسجيل مرة أخرى.
 Security history · {v1}	Taariikhda amniga · {v1}	سجل الأمان · {v1}
 No events recorded.	Dhacdo lama diiwaangelin.	لم تُسجَّل أحداث.
@@ -222,7 +222,7 @@ Attendance is taken from the day of the session ({date}), by the room’s invigi
 Examinations could not be loaded	Imtixaannada lama soo rari karin	تعذّر تحميل الامتحانات
 Loading examinations…	Imtixaannada ayaa la soo rarayaa…	جارٍ تحميل الامتحانات…
 Examinations are not switched on for your school	Imtixaannada looma shidin dugsigaaga	الامتحانات غير مفعّلة لمدرستك
-Examination timetables, marks, results and report cards become available once EduTrack support switches them on for your school.	Jadwallada imtixaanka, dhibcaha, natiijooyinka iyo shahaadooyinku waxay diyaar noqonayaan marka taageerada EduTrack u shido dugsigaaga.	تصبح جداول الامتحانات والدرجات والنتائج والشهادات متاحة بعد أن يفعّلها دعم EduTrack لمدرستك.
+Examination timetables, marks, results and report cards become available once Kormeer platform support switches them on for your school.	Jadwallada imtixaanka, dhibcaha, natiijooyinka iyo shahaadooyinku waxay diyaar noqonayaan marka taageerada Kormeer platform u shido dugsigaaga.	تصبح جداول الامتحانات والدرجات والنتائج والشهادات متاحة بعد أن يفعّلها دعم Kormeer platform لمدرستك.
 Edit Examination	Wax ka beddel Imtixaanka	تعديل الامتحان
 New Examination	Imtixaan Cusub	امتحان جديد
 {name}: {startDate} to {endDate}.	{name}: {startDate} ilaa {endDate}.	{name}: من {startDate} إلى {endDate}.

@@ -26,7 +26,7 @@ const ITEM = {
   link: null,
   data: null,
 };
-const tapResponse = (data, identifier = `push-${Math.random()}`) => ({ actionIdentifier: 'expo.modules.notifications.actions.DEFAULT', notification: { request: { identifier, content: { title: 'EduTrack', body: 'Waxaad leedahay ogeysiis cusub oo imaanshaha ah.', data } } } });
+const tapResponse = (data, identifier = `push-${Math.random()}`) => ({ actionIdentifier: 'expo.modules.notifications.actions.DEFAULT', notification: { request: { identifier, content: { title: 'Kormeer platform', body: 'Waxaad leedahay ogeysiis cusub oo imaanshaha ah.', data } } } });
 const lastCall = (mock) => mock.mock.calls.at(-1)?.[0];
 
 function pushServer(extra = {}) {

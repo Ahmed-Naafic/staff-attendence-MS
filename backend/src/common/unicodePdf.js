@@ -219,7 +219,7 @@ const ARABIC_KEYS = { regular: 'F3', bold: 'F4', italic: 'F3' };
 
 /** A Unicode PDF document built page by page; `toBuffer()` returns the file. */
 export class UnicodePdfDocument {
-  constructor({ width = 595, height = 842, title = '', author = 'EduTrack', created = new Date(), arabic = 'noto' } = {}) {
+  constructor({ width = 595, height = 842, title = '', author = 'Kormeer platform', created = new Date(), arabic = 'noto' } = {}) {
     Object.assign(this, { width, height, title, author, created });
     /** The Arabic font family: 'noto' (Noto Sans Arabic) or 'plex' (IBM Plex Sans Arabic). */
     this.arabic = arabic === 'plex' ? 'plex' : 'noto';
@@ -360,7 +360,7 @@ export class UnicodePdfDocument {
     objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
     const date = `D:${this.created.toISOString().replace(/[-:T]/g, '').slice(0, 14)}Z`;
     const utf16 = (value) => `<FEFF${[...String(value)].map((ch) => Buffer.from(ch, 'utf16le').swap16().toString('hex')).join('').toUpperCase()}>`;
-    const info = add(`<< /Title ${utf16(this.title)} /Author ${utf16(this.author)} /Producer (EduTrack) /CreationDate (${date}) >>`);
+    const info = add(`<< /Title ${utf16(this.title)} /Author ${utf16(this.author)} /Producer (Kormeer platform) /CreationDate (${date}) >>`);
 
     const chunks = [Buffer.from('%PDF-1.7\n%\xE2\xE3\xCF\xD3\n', 'latin1')];
     let offset = chunks[0].length;
@@ -530,7 +530,7 @@ export class PdfReport {
 
   toBuffer() {
     const stamp = this.generatedAt.toISOString().slice(0, 16).replace('T', ' ');
-    const generated = this.labels?.generated ? this.labels.generated(stamp) : `EduTrack · generated ${stamp} UTC`;
+    const generated = this.labels?.generated ? this.labels.generated(stamp) : `Kormeer platform · generated ${stamp} UTC`;
     return this.doc.toBuffer((page, count) => {
       const pageText = this.labels?.page ? this.labels.page(page, count) : `Page ${page} of ${count}`;
       this.doc.text(generated, this.margin, this.doc.height - 20, { size: 7.5, color: '8794A8', align: this.rtl ? 'right' : 'left', width: this.inner });

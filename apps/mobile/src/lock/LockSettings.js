@@ -43,7 +43,7 @@ export function LockSettings() {
     setEditing(false);
     setPinText('');
     setAgain('');
-    setMessage({ tone: 'success', text: tr('PIN saved. EduTrack locks after a minute in the background.') });
+    setMessage({ tone: 'success', text: tr('PIN saved. Kormeer platform locks after a minute in the background.') });
     await refresh();
   }
 

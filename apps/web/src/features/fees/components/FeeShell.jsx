@@ -31,7 +31,7 @@ export function FeePage({ title, description, primaryAction, secondaryActions, c
         <LoadingState label={t('Loading fees…')} />
       ) : !on ? (
         <Card className="p-2">
-          <EmptyState icon={Wallet} title={t('Fee Management is not switched on for your school')} description={t('Monthly fees, payments and receipts, invoices, discounts, fee clearance, cash closing and fee reports become available once EduTrack support switches Fee Management on for your school.')} />
+          <EmptyState icon={Wallet} title={t('Fee Management is not switched on for your school')} description={t('Monthly fees, payments and receipts, invoices, discounts, fee clearance, cash closing and fee reports become available once Kormeer platform support switches Fee Management on for your school.')} />
         </Card>
       ) : (
         children(status.data, status.retry)

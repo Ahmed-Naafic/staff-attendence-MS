@@ -16,7 +16,7 @@ describe('school branding on the web', () => {
     assert.ok(css.includes(`:root:root[data-theme="dark"]{`));
     assert.ok(css.includes(`--color-brand-navy:${SCHOOL_A.palettes.dark.brandPrimary};`), 'design-system names');
     assert.ok(css.includes(`--font-sans:${FONT_STACKS.noto};`));
-    assert.ok(!css.includes('--color-success'), 'status colours stay EduTrack\'s');
+    assert.ok(!css.includes('--color-success'), 'status colours stay Kormeer platform\'s');
   });
 
   test('DEFAULT / DISABLED (no branding): nothing is applied', () => {

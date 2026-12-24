@@ -197,14 +197,14 @@ Identity	Aqoonsiga	الهوية
 Colours	Midabada	الألوان
 Version history	Taariikhda noocyada	سجل الإصدارات
 Domains	Domain-yada	النطاقات
-DEFAULT: EduTrack branding. ACTIVE: the school's branding. DISABLED: kept, but EduTrack's is shown.	CAADI: astaanta EduTrack. FIRFIRCOON: astaanta dugsiga. LA DAMIYAY: waa la hayaa, laakiin tan EduTrack ayaa la muujiyaa.	افتراضي: هوية EduTrack. نشط: هوية المدرسة. معطّل: محفوظة، لكن تظهر هوية EduTrack.
+DEFAULT: Kormeer platform branding. ACTIVE: the school's branding. DISABLED: kept, but Kormeer platform's is shown.	CAADI: astaanta Kormeer platform. FIRFIRCOON: astaanta dugsiga. LA DAMIYAY: waa la hayaa, laakiin tan Kormeer platform ayaa la muujiyaa.	افتراضي: هوية Kormeer platform. نشط: هوية المدرسة. معطّل: محفوظة، لكن تظهر هوية Kormeer platform.
 Changed {when} by {who}	Waxaa beddelay {who} {when}	غيّرها {who} في {when}
 Disable branding	Dami astaanta	تعطيل الهوية
 Enable branding	Shid astaanta	تفعيل الهوية
 Publishing the first version turns the school's branding on.	Daabacaadda nooca koowaad waxay shiddaa astaanta dugsiga.	يُفعّل نشر الإصدار الأول هوية المدرسة.
 Published version	Nooca la daabacay	الإصدار المنشور
 Version {version} · published {when} by {who}	Nooca {version} · waxaa daabacay {who} {when}	الإصدار {version} · نشره {who} في {when}
-Nothing is published yet: the school shows EduTrack's branding.	Weli waxba lama daabicin: dugsigu wuxuu muujiyaa astaanta EduTrack.	لم يُنشر شيء بعد: تعرض المدرسة هوية EduTrack.
+Nothing is published yet: the school shows Kormeer platform's branding.	Weli waxba lama daabicin: dugsigu wuxuu muujiyaa astaanta Kormeer platform.	لم يُنشر شيء بعد: تعرض المدرسة هوية Kormeer platform.
 Draft last saved {when} by {who}.	Qabyada waxaa ugu dambeyntii kaydiyay {who} {when}.	آخر حفظ للمسودة بواسطة {who} في {when}.
 Images	Sawirrada	الصور
 Images are checked from their contents (type, size, pixels). SVG files are not accepted.	Sawirrada waxaa laga hubiyaa waxa ku jira (nooca, cabbirka, pixel-yada). Faylasha SVG lama aqbalo.	تُفحص الصور من محتواها (النوع والحجم والبكسلات). لا تُقبل ملفات SVG.
@@ -241,7 +241,7 @@ Publish this branding?	Ma daabacaysaa astaantan?	نشر هذه الهوية؟
 It becomes version {version} and {school} shows it at once (web, mobile app, sign-in pages, new receipts and invoices). Documents already issued keep their branding.	Waxay noqonaysaa nooca {version}, {school}-na isla markiiba wuu muujinayaa (shabakadda, app-ka mobilka, bogagga soo gelitaanka, rasiidhada iyo qaansheegyada cusub). Dukumentiyada horey loo soo saaray waxay haysanayaan astaantooda.	يصبح الإصدار {version} وتعرضه {school} فورًا (الويب وتطبيق الجوال وصفحات الدخول والإيصالات والفواتير الجديدة). تحتفظ المستندات الصادرة سابقًا بهويتها.
 Published. The school now shows this branding.	Waa la daabacay. Dugsigu hadda wuxuu muujinayaa astaantan.	تم النشر. تعرض المدرسة الآن هذه الهوية.
 Disable the school's branding?	Ma damisaa astaanta dugsiga?	تعطيل هوية المدرسة؟
-EduTrack's branding is shown instead. Nothing is deleted: enabling it again restores the latest published version.	Astaanta EduTrack ayaa la muujinayaa halkeeda. Waxba lama tirtirayo: mar kale shididdu waxay soo celinaysaa nooca ugu dambeeyay ee la daabacay.	تظهر هوية EduTrack بدلًا منها. لا يُحذف شيء: يعيد التفعيل آخر إصدار منشور.
+Kormeer platform's branding is shown instead. Nothing is deleted: enabling it again restores the latest published version.	Astaanta Kormeer platform ayaa la muujinayaa halkeeda. Waxba lama tirtirayo: mar kale shididdu waxay soo celinaysaa nooca ugu dambeeyay ee la daabacay.	تظهر هوية Kormeer platform بدلًا منها. لا يُحذف شيء: يعيد التفعيل آخر إصدار منشور.
 Branding disabled.	Astaanta waa la damiyay.	تم تعطيل الهوية.
 Enable the school's branding?	Ma shidaysaa astaanta dugsiga?	تفعيل هوية المدرسة؟
 The latest published version is shown again at once.	Nooca ugu dambeeyay ee la daabacay isla markiiba mar kale ayaa la muujinayaa.	يظهر آخر إصدار منشور مرة أخرى فورًا.

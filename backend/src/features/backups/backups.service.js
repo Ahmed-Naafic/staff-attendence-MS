@@ -245,7 +245,7 @@ export async function getOverview({ now = new Date() } = {}) {
 
   const alerts = [];
   if (!provider.configured) {
-    alerts.push({ level: 'error', code: 'NOT_CONFIGURED', text: 'Backups are not configured on this server: EduTrack cannot see or create backups. Neon may still keep its own history; see Storage Configuration.' });
+    alerts.push({ level: 'error', code: 'NOT_CONFIGURED', text: 'Backups are not configured on this server: Kormeer platform cannot see or create backups. Neon may still keep its own history; see Storage Configuration.' });
   }
   if (state.providerError) alerts.push({ level: 'error', code: 'PROVIDER_ERROR', text: `Neon could not be read: ${state.providerError.message}` });
   if (state.branch?.mismatch) {
@@ -306,7 +306,7 @@ export const COVERAGE = {
     'Staff app builds and push credentials (Expo/EAS, Firebase)',
     'Off-site copies: snapshots stay inside the Neon project; deleting the project deletes them',
   ],
-  files: 'EduTrack stores no uploaded files or documents (logo uploads are not available), so there is no file storage to back up.',
+  files: 'Kormeer platform stores no uploaded files or documents (logo uploads are not available), so there is no file storage to back up.',
 };
 
 // ---- actions ---------------------------------------------------------------------------------

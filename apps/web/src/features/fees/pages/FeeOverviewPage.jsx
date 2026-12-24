@@ -62,7 +62,7 @@ function Overview({ status }) {
     setRunning(true);
     try {
       const r = await runGeneration(role);
-      setNotice(r.run.status === 'succeeded' ? t('Monthly fees generated: {created} new.', { created: r.run.created }) : t('Generation failed: {error}. EduTrack retries automatically.', { error: r.run.error }));
+      setNotice(r.run.status === 'succeeded' ? t('Monthly fees generated: {created} new.', { created: r.run.created }) : t('Generation failed: {error}. Kormeer platform retries automatically.', { error: r.run.error }));
       setVersion((n) => n + 1);
     } catch (e) {
       setNotice(requestFailure(e));
@@ -95,7 +95,7 @@ function Overview({ status }) {
           </StatRow>
           {lastMonth && lastMonth.status !== 'succeeded' && (
             <Alert variant={lastMonth.status === 'failed' ? 'error' : 'warning'} title={t('Monthly fees of {label}: {v2}', { label: lastMonth.label, v2: lastMonth.status === 'failed' ? 'generation failed' : 'not generated yet' })} action={p.runGeneration && <Button size="sm" variant="outline" leftIcon={RefreshCcw} loading={running} onClick={retry}>{t('Retry now')}</Button>}>
-              {lastMonth.lastRun?.error ?? t('EduTrack generates monthly fees on the first day of each month and retries automatically.')}
+              {lastMonth.lastRun?.error ?? t('Kormeer platform generates monthly fees on the first day of each month and retries automatically.')}
             </Alert>
           )}
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">

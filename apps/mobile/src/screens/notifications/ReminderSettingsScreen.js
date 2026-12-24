@@ -26,7 +26,7 @@ const CATEGORY_LABELS = {
   ASSIGNMENT: t('Shift assignment changes'),
   SCHEDULE: t('Branch schedule changes'),
   STATUS: t('School and branch suspensions'),
-  ANNOUNCEMENT: t('EduTrack announcements'),
+  ANNOUNCEMENT: t('Kormeer platform announcements'),
   TRANSFER: t('Branch transfers'),
   STUDENT_ATTENDANCE: t('Lesson attendance reminders'),
   EXAMINATION: t('Examination invigilation duties'),
@@ -97,7 +97,7 @@ export default function ReminderSettingsScreen({ navigation }) {
 
   async function needNotifications() {
     const status = await notificationPermission({ ask: true }).catch(() => 'denied');
-    if (status !== 'granted') setNotice(t('Notifications are turned off for EduTrack on this phone. Turn them on in the phone settings to receive reminders.'));
+    if (status !== 'granted') setNotice(t('Notifications are turned off for Kormeer platform on this phone. Turn them on in the phone settings to receive reminders.'));
     return status === 'granted';
   }
 
@@ -112,7 +112,7 @@ export default function ReminderSettingsScreen({ navigation }) {
       setNotice(
         status.canAskAgain
           ? t('Check-in reminders need location access set to “Allow all the time”. Without it the reminder cannot work; your check-ins are not affected.')
-          : t('Location access “Allow all the time” is turned off or restricted for EduTrack. Open the phone settings to allow it, or keep check-in reminders off.'),
+          : t('Location access “Allow all the time” is turned off or restricted for Kormeer platform. Open the phone settings to allow it, or keep check-in reminders off.'),
       );
     }
   }
@@ -141,7 +141,7 @@ export default function ReminderSettingsScreen({ navigation }) {
               <Row
                 testID="push-switch"
                 label={t('Notify me on this phone')}
-                description={t('Shows “You have a new notification” on the lock screen. Details are only shown inside EduTrack.')}
+                description={t('Shows “You have a new notification” on the lock screen. Details are only shown inside Kormeer platform.')}
                 value={preferences.push.enabled}
                 disabled={saving}
                 onChange={(on) => save({ pushEnabled: on }, async () => on && (await needNotifications()) && setPushState(await enablePush(api, { ask: true })))}
@@ -219,7 +219,7 @@ export default function ReminderSettingsScreen({ navigation }) {
       <ConfirmDialog
         visible={consentAsk}
         title={t('Turn on check-in reminders?')}
-        message={t('Your phone will tell EduTrack when you arrive at your branch, so it can remind you to check in. Your location is not tracked or saved, and nothing is sent to the server. A reminder never checks you in. Next, allow location “All the time” for EduTrack.')}
+        message={t('Your phone will tell Kormeer platform when you arrive at your branch, so it can remind you to check in. Your location is not tracked or saved, and nothing is sent to the server. A reminder never checks you in. Next, allow location “All the time” for Kormeer platform.')}
         confirmLabel={t('Agree and continue')}
         onConfirm={agreeToLocation}
         onCancel={() => setConsentAsk(false)}

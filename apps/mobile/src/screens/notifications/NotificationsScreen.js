@@ -138,7 +138,7 @@ export default function NotificationsScreen({ navigation }) {
               {unread ? <Button title={t('Mark all as read')} variant="secondary" icon="checkmark-done-outline" onPress={readAll} loading={busy} testID="mark-all-read" /> : null}
             </View>
           }
-          ListEmptyComponent={<EmptyState icon="notifications-outline" title={t('No notifications')} message={t('Changes to your shifts, your branch and messages from EduTrack appear here.')} />}
+          ListEmptyComponent={<EmptyState icon="notifications-outline" title={t('No notifications')} message={t('Changes to your shifts, your branch and messages from Kormeer platform appear here.')} />}
           ListFooterComponent={state.items.length < state.total ? <Button title={t('Show older')} variant="ghost" onPress={() => load(state.page + 1)} /> : null}
           renderItem={({ item }) => (
             <Pressable

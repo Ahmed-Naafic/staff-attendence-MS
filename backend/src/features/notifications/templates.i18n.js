@@ -155,7 +155,7 @@ export const EN = table({
     overdueTotal: (scope, amount) => `${scope} · Total overdue: ${amount}`,
     overdueLine: (s) => `${s.name} (${s.studentNumber}) · ${s.amount} · ${s.days} days`,
     generationFailedTitle: (m) => `The monthly fees of ${m} could not be created`,
-    generationFailedBody: (n) => `Failed attempts: ${n}. EduTrack will try again.`,
+    generationFailedBody: (n) => `Failed attempts: ${n}. Kormeer platform will try again.`,
     generationStartHint: 'You can also start it from Fees → Overview.',
     schoolRegisteredTitle: (n) => `New school registered: ${n}`,
     schoolCode: (c) => `School Code: ${c}`,
@@ -172,7 +172,7 @@ export const EN = table({
     lostTitle: (n) => `Phone reported lost: ${n}`,
     phone: 'Phone',
     reportedBy: (b) => `Reported by: ${b}`,
-    lostBody: 'The phone was blocked; the EduTrack data on it will be deleted when it connects to the internet.',
+    lostBody: 'The phone was blocked; the Kormeer platform data on it will be deleted when it connects to the internet.',
     deviceRequestTitle: (n) => `Request for another phone: ${n}`,
     newPhone: 'New phone',
     deviceRequestBody: 'This account already uses 3 phones. Approve or refuse: Staff → Devices.',
@@ -267,7 +267,7 @@ export const AR = table({
     overdueTotal: (scope, amount) => `${scope} · إجمالي المتأخر: ${amount}`,
     overdueLine: (s) => `${s.name} (${s.studentNumber}) · ${s.amount} · ${s.days} يوم`,
     generationFailedTitle: (m) => `تعذّر إنشاء الرسوم الشهرية لشهر ${m}`,
-    generationFailedBody: (n) => `محاولات فاشلة: ${n}. سيحاول EduTrack مرة أخرى.`,
+    generationFailedBody: (n) => `محاولات فاشلة: ${n}. سيحاول Kormeer platform مرة أخرى.`,
     generationStartHint: 'يمكنك أيضًا البدء من الرسوم ← نظرة عامة.',
     schoolRegisteredTitle: (n) => `تم تسجيل مدرسة جديدة: ${n}`,
     schoolCode: (c) => `رمز المدرسة: ${c}`,
@@ -284,7 +284,7 @@ export const AR = table({
     lostTitle: (n) => `هاتف أُبلغ عن فقدانه: ${n}`,
     phone: 'الهاتف',
     reportedBy: (b) => `أبلغ عنه: ${b}`,
-    lostBody: 'تم حظر الهاتف؛ وستُحذف بيانات EduTrack الموجودة عليه عند اتصاله بالإنترنت.',
+    lostBody: 'تم حظر الهاتف؛ وستُحذف بيانات Kormeer platform الموجودة عليه عند اتصاله بالإنترنت.',
     deviceRequestTitle: (n) => `طلب هاتف إضافي: ${n}`,
     newPhone: 'الهاتف الجديد',
     deviceRequestBody: 'يستخدم هذا الحساب 3 هواتف بالفعل. وافق أو ارفض: الموظفون ← الأجهزة.',
@@ -292,6 +292,6 @@ export const AR = table({
 });
 
 export const PUSH_I18N = {
-  en: { title: 'EduTrack', attendance: 'You have a new attendance notification.', announcement: 'You have a new EduTrack notification.', examination: 'You have a new examination notification.' },
-  ar: { title: 'EduTrack', attendance: 'لديك إشعار حضور جديد.', announcement: 'لديك إشعار جديد من EduTrack.', examination: 'لديك إشعار امتحان جديد.' },
+  en: { title: 'Kormeer platform', attendance: 'You have a new attendance notification.', announcement: 'You have a new Kormeer platform notification.', examination: 'You have a new examination notification.' },
+  ar: { title: 'Kormeer platform', attendance: 'لديك إشعار حضور جديد.', announcement: 'لديك إشعار جديد من Kormeer platform.', examination: 'لديك إشعار امتحان جديد.' },
 };

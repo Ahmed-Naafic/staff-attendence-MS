@@ -168,7 +168,7 @@ export const recordRowXml = (columns, record, number) =>
 export function reportHeader({ role, filters, context, timeZones, generated }) {
   const branch = context.branch ? `${context.branch.name} (${context.branch.code})` : null;
   return {
-    title: 'EduTrack – Attendance Report',
+    title: 'Kormeer platform – Attendance Report',
     school: context.school?.name ?? '',
     period: filters.from === filters.to ? longDay(filters.from) : `${longDay(filters.from)} – ${longDay(filters.to)}`,
     scope: role === 'OWNER' ? (branch ?? 'All branches') : `Branch: ${branch}`,

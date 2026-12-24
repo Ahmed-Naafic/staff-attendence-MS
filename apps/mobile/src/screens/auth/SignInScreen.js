@@ -90,7 +90,7 @@ export default function SignInScreen() {
           <View style={styles.brand}>
             <Logo size={72} />
             <AppText variant="display" color={colors.fg} style={{ marginTop: space(3), fontSize: 32 }}>
-             {t('EduTrack')}
+             {t('Kormeer platform')}
             </AppText>
             <AppText variant="body" color={colors.fgSecondary}>
              {t('Staff Attendance')}

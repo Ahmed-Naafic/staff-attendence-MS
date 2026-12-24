@@ -171,14 +171,14 @@ test('push payloads are generic (N21): no names, times, statuses, branches or re
   const id = '8f1c2c1e-0a7b-4c55-9c41-3a0e7d1b2f10';
   for (const category of ['ATTENDANCE', 'STATUS', 'ANNOUNCEMENT']) {
     const message = genericPushMessage('ExponentPushToken[abcdefghijklmnop]', category, `notification:${id}`);
-    assert.equal(message.title, 'EduTrack');
+    assert.equal(message.title, 'Kormeer platform');
     assert.ok([PUSH_TEXTS.so.attendance, PUSH_TEXTS.so.announcement].includes(message.body));
     assert.deepEqual(message.data, { kind: 'notification', source: 'notification', id });
     assert.deepEqual(Object.keys(message).sort(), ['body', 'channelId', 'data', 'priority', 'sound', 'title', 'to']);
   }
   assert.deepEqual(genericPushMessage('t', 'ANNOUNCEMENT', `announcement:${id}`).data, { kind: 'notification', source: 'announcement', id });
   assert.deepEqual(genericPushMessage('t', 'ATTENDANCE').data, { kind: 'notification' });
-  assert.equal(genericPushMessage('t', 'ANNOUNCEMENT').body, 'Waxaad leedahay ogeysiis cusub oo EduTrack ah.');
+  assert.equal(genericPushMessage('t', 'ANNOUNCEMENT').body, 'Waxaad leedahay ogeysiis cusub oo Kormeer platform ah.');
   assert.equal(genericPushMessage('t', 'ATTENDANCE').body, 'Waxaad leedahay ogeysiis cusub oo imaanshaha ah.');
 });
 

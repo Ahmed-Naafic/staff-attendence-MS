@@ -33,7 +33,7 @@ export const CATEGORY_DESCRIPTIONS = {
   BRANCH_SETUP: t('A branch has no schedule in effect or no active Manager.'),
   MANAGER_ASSIGNMENT: t('You were transferred to another branch.'),
   STATUS: t('Your school or branch was suspended or reactivated.'),
-  ANNOUNCEMENT: t('Messages from the EduTrack platform team.'),
+  ANNOUNCEMENT: t('Messages from the Kormeer platform team.'),
   TRANSFER: t('A staff member is joining your branch, or a transfer was cancelled.'),
   STUDENT_ATTENDANCE: t('Student attendance not taken or incomplete (Managers), and each day’s summary across branches (Owners).'),
   EXAMINATION: t('Invigilation duties and returned marks (staff); results waiting for publication (Owners) or published (Managers).'),

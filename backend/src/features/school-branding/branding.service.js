@@ -310,7 +310,7 @@ export async function setBrandingStatus(schoolId, { status }, user, req) {
       actor: actorOf(user),
       target: { type: 'school', id: school.id, name: school.name },
       schoolId,
-      description: status === 'ACTIVE' ? `School branding of ${school.name} enabled.` : `School branding of ${school.name} disabled: EduTrack's branding is shown; the school's branding is kept.`,
+      description: status === 'ACTIVE' ? `School branding of ${school.name} enabled.` : `School branding of ${school.name} disabled: Kormeer platform's branding is shown; the school's branding is kept.`,
       change: { field: 'brandingStatus', from: row.status, to: status },
       req,
     });

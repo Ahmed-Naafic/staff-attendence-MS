@@ -71,7 +71,7 @@ export function DomainsPanel({ schoolId }) {
 
       <Card className="p-5">
         <CardHeader title={t('Custom domain')} description={t('One domain per school, e.g. portal.yourschool.edu.so. It needs two DNS records at the school\'s DNS provider, then activation.')} />
-        {!data.hostingConfigured && <Alert variant="info" className="mt-3">{t('Add the domain in Vercel by hand: the web project → Settings → Domains → Add. When Vercel shows it as valid and the DNS records here are verified, press Activate: EduTrack checks that the domain opens it.')}</Alert>}
+        {!data.hostingConfigured && <Alert variant="info" className="mt-3">{t('Add the domain in Vercel by hand: the web project → Settings → Domains → Add. When Vercel shows it as valid and the DNS records here are verified, press Activate: Kormeer platform checks that the domain opens it.')}</Alert>}
         {live ? (
           <div className="mt-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-3">

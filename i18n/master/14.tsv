@@ -162,7 +162,7 @@ overdue	dib u dhacay	متأخر
 Reminders could not be loaded	Xasuusinta lama soo rari karin	تعذّر تحميل التذكيرات
 Parent reminders are off	Xasuusinta waalidiinta waa dansan tahay	تذكيرات أولياء الأمور متوقفة
 Your School Owner can turn them on under Fees → Settings. The list below still shows guardians of students with overdue fees.	Milkiilaha dugsigaagu wuu ku shidi karaa Lacagaha → Dejinta. Liiska hoose wuxuu weli muujinayaa waalidiinta ardayda leh lacagaha dib u dhacay.	يمكن لمالك مدرستك تشغيلها من الرسوم ← الإعدادات. ما زالت القائمة أدناه تعرض أولياء أمور الطلاب ذوي الرسوم المتأخرة.
-First reminder after {firstAfterDays} days overdue, then every {repeatDays} days. EduTrack has no direct WhatsApp or SMS service: send from your phone, then mark it sent.	Xasuusinta koowaad kadib {firstAfterDays} maalmood oo dib u dhac ah, kadibna {repeatDays} maalmood kasta. EduTrack ma laha adeeg toos ah oo WhatsApp ama SMS: ka dir taleefankaaga, kadib calaamadee in la diray.	التذكير الأول بعد {firstAfterDays} يومًا من التأخر، ثم كل {repeatDays} يومًا. لا يملك EduTrack خدمة واتساب أو رسائل مباشرة: أرسل من هاتفك ثم ضع علامة «أُرسل».
+First reminder after {firstAfterDays} days overdue, then every {repeatDays} days. Kormeer platform has no direct WhatsApp or SMS service: send from your phone, then mark it sent.	Xasuusinta koowaad kadib {firstAfterDays} maalmood oo dib u dhac ah, kadibna {repeatDays} maalmood kasta. Kormeer platform ma laha adeeg toos ah oo WhatsApp ama SMS: ka dir taleefankaaga, kadib calaamadee in la diray.	التذكير الأول بعد {firstAfterDays} يومًا من التأخر، ثم كل {repeatDays} يومًا. لا يملك Kormeer platform خدمة واتساب أو رسائل مباشرة: أرسل من هاتفك ثم ضع علامة «أُرسل».
 Guardians to remind	Waalidiinta la xasuusinayo	أولياء الأمور المطلوب تذكيرهم
 Last reminder	Xasuusintii ugu dambeysay	آخر تذكير
 Send	Dir	إرسال
@@ -195,7 +195,7 @@ SCHOOL	DUGSI	المدرسة
 Teacher Check-In	Imaanshaha Macallinka	تسجيل حضور المعلم
 Check-In	Imaansho	تسجيل الحضور
 Successful!	Waa lagu guulaystay!	تم بنجاح!
-Staff check in from the EduTrack mobile app (illustration).	Shaqaaluhu waxay imaanshaha ka sameeyaan app-ka mobilka ee EduTrack (sawir tusaale ah).	يسجّل الموظفون حضورهم من تطبيق EduTrack للجوال (رسم توضيحي).
+Staff check in from the Kormeer platform mobile app (illustration).	Shaqaaluhu waxay imaanshaha ka sameeyaan app-ka mobilka ee Kormeer platform (sawir tusaale ah).	يسجّل الموظفون حضورهم من تطبيق Kormeer platform للجوال (رسم توضيحي).
 {name} — school management	{name} — maaraynta dugsiga	{name} — إدارة المدرسة
 Staff Members	Shaqaalaha	الموظفون
 Uptime	Waqtiga shaqeynta	مدة التشغيل
@@ -203,7 +203,7 @@ Connected modules	Qaybaha isku xiran	الوحدات المترابطة
 Roles, one platform	Doorar, hal madal	أدوار، منصة واحدة
 Office and staff apps	App-ka xafiiska iyo shaqaalaha	تطبيقات المكتب والموظفين
 Schools of any size	Dugsiyo cabbir kasta leh	مدارس بأي حجم
-EduTrack for our school	EduTrack dugsigayaga	EduTrack لمدرستنا
+Kormeer platform for our school	Kormeer platform dugsigayaga	Kormeer platform لمدرستنا
 Features	Astaamaha	المزايا
 How It Works	Sida uu u Shaqeeyo	كيف يعمل
 Pricing	Qiimaha	الأسعار
@@ -234,20 +234,20 @@ Secure & Reliable	Ammaan & La Isku Halleyn Karo	آمن وموثوق
 Key Features	Astaamaha Muhiimka ah	المزايا الرئيسية
 Powerful Modules for Modern Schools	Qaybo Awood leh oo Dugsiyada Casriga ah	وحدات قوية للمدارس الحديثة
 Everything your school needs, in one connected platform.	Wax kasta oo dugsigaagu u baahan yahay, hal madal oo isku xiran.	كل ما تحتاجه مدرستك في منصة واحدة مترابطة.
-How EduTrack Works	Sida EduTrack u Shaqeeyo	كيف يعمل EduTrack
+How Kormeer platform Works	Sida Kormeer platform u Shaqeeyo	كيف يعمل Kormeer platform
 A connected platform for everyone in your school.	Madal isku xiran oo qof kasta oo dugsigaaga ah.	منصة مترابطة لكل من في مدرستك.
-EduTrack in numbers	EduTrack tirooyin ahaan	EduTrack بالأرقام
-EduTrack at a glance	EduTrack jaleecada koowaad	EduTrack في لمحة
+Kormeer platform in numbers	Kormeer platform tirooyin ahaan	Kormeer platform بالأرقام
+Kormeer platform at a glance	Kormeer platform jaleecada koowaad	Kormeer platform في لمحة
 Ready to Digitize Your School?	Diyaar ma u tahay inaad Dugsigaaga Dijitaal ka dhigto?	هل أنت مستعد لرقمنة مدرستك؟
-Join schools that trust EduTrack to simplify management, improve efficiency and drive better learning outcomes.	Ku biir dugsiyada ku kalsoon EduTrack si ay u fududeeyaan maaraynta, u hagaajiyaan waxtarka oo ay u keenaan natiijooyin waxbarasho oo wanaagsan.	انضم إلى المدارس التي تثق بـ EduTrack لتبسيط الإدارة وتحسين الكفاءة وتحقيق نتائج تعلم أفضل.
-EduTrack sets up each school’s account. Already set up? Sign in with the details you were given.	EduTrack ayaa diyaariya akoonka dugsi kasta. Horey ma loo diyaariyay? Ku soo gal xogta lagu siiyay.	يُعدّ EduTrack حساب كل مدرسة. هل أُعدّ حسابك؟ سجّل الدخول بالبيانات التي حصلت عليها.
+Join schools that trust Kormeer platform to simplify management, improve efficiency and drive better learning outcomes.	Ku biir dugsiyada ku kalsoon Kormeer platform si ay u fududeeyaan maaraynta, u hagaajiyaan waxtarka oo ay u keenaan natiijooyin waxbarasho oo wanaagsan.	انضم إلى المدارس التي تثق بـ Kormeer platform لتبسيط الإدارة وتحسين الكفاءة وتحقيق نتائج تعلم أفضل.
+Kormeer platform sets up each school’s account. Already set up? Sign in with the details you were given.	Kormeer platform ayaa diyaariya akoonka dugsi kasta. Horey ma loo diyaariyay? Ku soo gal xogta lagu siiyay.	يُعدّ Kormeer platform حساب كل مدرسة. هل أُعدّ حسابك؟ سجّل الدخول بالبيانات التي حصلت عليها.
 Get Started Today	Maanta Bilow	ابدأ اليوم
 {name} brings a school’s students, staff, attendance, examinations, timetables and fees into one platform, with a web workspace for the office and a mobile app for staff.	{name} wuxuu isu keenaa ardayda dugsiga, shaqaalaha, imaanshaha, imtixaannada, jadwallada iyo lacagaha hal madal, oo leh goob shaqo shabakadeed xafiiska iyo app mobil ah shaqaalaha.	يجمع {name} طلاب المدرسة وموظفيها وحضورها وامتحاناتها وجداولها ورسومها في منصة واحدة، مع مساحة عمل على الويب للمكتب وتطبيق جوال للموظفين.
 Product	Alaab	المنتج
 Company	Shirkad	الشركة
 Contact	Xiriir	اتصل بنا
 Support	Taageero	الدعم
-EduTrack on social media	EduTrack baraha bulshada	EduTrack على وسائل التواصل
+Kormeer platform on social media	Kormeer platform baraha bulshada	Kormeer platform على وسائل التواصل
 {name}. All rights reserved.	{name}. Xuquuqda oo dhan way xifdisan tahay.	{name}. جميع الحقوق محفوظة.
 The Manager could not be {verb}. Try again.	Maamulaha lama {verb} karin. Isku day mar kale.	تعذّر {verb} المدير. حاول مرة أخرى.
 Choose the branch to move this Manager to.	Dooro laanta loo wareejinayo maamulahan.	اختر الفرع لنقل هذا المدير إليه.

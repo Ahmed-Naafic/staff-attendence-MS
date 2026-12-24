@@ -115,7 +115,7 @@ export default function SettingsScreen({ navigation }) {
          {t('App')}
         </AppText>
         <Card style={styles.list}>
-          <ListRow icon="information-circle-outline" label={t('About EduTrack')} onPress={() => navigation.navigate('About')} />
+          <ListRow icon="information-circle-outline" label={t('About Kormeer platform')} onPress={() => navigation.navigate('About')} />
         </Card>
         <Card style={[styles.list, { marginTop: space(5) }]}>
           <ListRow icon="log-out-outline" label={t('Sign out')} tone="danger" onPress={requestSignOut} />

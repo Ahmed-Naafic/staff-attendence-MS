@@ -202,7 +202,7 @@ describe('mobile sessions', () => {
     assert.equal((await call('/api/auth/session', { token: login.body.token })).body.user, null);
     assert.equal((await call('/api/auth/session', { token: 'not-a-real-token-but-long-enough-0000' })).body.user, null);
     const event = await prisma.auditEvent.findFirst({ where: { actorId: staff.id, action: 'SIGN_IN', result: 'SUCCESS' } });
-    assert.equal(event.targetName, 'EduTrack mobile app');
+    assert.equal(event.targetName, 'Kormeer platform mobile app');
   });
 
   test('only STAFF and MANAGER accounts can use the mobile app; an invalid client is refused', async () => {

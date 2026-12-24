@@ -6,8 +6,8 @@ export function FeatureOffNotice({ owner }) {
   return (
     <Alert variant="info" title={t('Student Attendance is not switched on for your school')}>
       {owner
-        ? t('EduTrack support switches it on for your school. You can already prepare: the academic calendar, timetables and the attendance settings.')
-        : t('Your School Owner can ask EduTrack support to switch it on. Timetables and the academic calendar can already be prepared.')}
+        ? t('Kormeer platform support switches it on for your school. You can already prepare: the academic calendar, timetables and the attendance settings.')
+        : t('Your School Owner can ask Kormeer platform support to switch it on. Timetables and the academic calendar can already be prepared.')}
     </Alert>
   );
 }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#082f35" />
     <link rel="icon" href="/icons/favicon-48.png" type="image/png" />
-    <title>Offline · EduTrack</title>
+    <title>Offline · Kormeer platform</title>
     <!--
       Shown by the service worker when a page cannot load without the internet (docs/pwa.md). No school
       information is stored for it: only the school name and colours this browser already keeps for the
@@ -29,17 +29,17 @@
   <body>
     <main>
       <img id="logo" src="/icons/icon-192.png" alt="" />
-      <span class="name" id="name">EduTrack</span>
+      <span class="name" id="name">Kormeer platform</span>
       <h1 id="title">You are offline</h1>
-      <p id="body">EduTrack needs an internet connection for school work. No school information is shown offline.</p>
+      <p id="body">Kormeer platform needs an internet connection for school work. No school information is shown offline.</p>
       <button type="button" id="retry">Try again</button>
     </main>
     <script>
       (function () {
         var TEXT = {
-          en: { title: 'You are offline', body: 'EduTrack needs an internet connection for school work. No school information is shown offline.', retry: 'Try again' },
-          so: { title: 'Internet ma jiro', body: 'EduTrack wuxuu u baahan yahay internet si loo qabto shaqada dugsiga. Xog dugsi lama muujinayo marka internet la’aan tahay.', retry: 'Isku day mar kale' },
-          ar: { title: 'أنت غير متصل بالإنترنت', body: 'يحتاج EduTrack إلى اتصال بالإنترنت لأعمال المدرسة. لا تُعرض أي معلومات مدرسية دون اتصال.', retry: 'حاول مرة أخرى' },
+          en: { title: 'You are offline', body: 'Kormeer platform needs an internet connection for school work. No school information is shown offline.', retry: 'Try again' },
+          so: { title: 'Internet ma jiro', body: 'Kormeer platform wuxuu u baahan yahay internet si loo qabto shaqada dugsiga. Xog dugsi lama muujinayo marka internet la’aan tahay.', retry: 'Isku day mar kale' },
+          ar: { title: 'أنت غير متصل بالإنترنت', body: 'يحتاج Kormeer platform إلى اتصال بالإنترنت لأعمال المدرسة. لا تُعرض أي معلومات مدرسية دون اتصال.', retry: 'حاول مرة أخرى' },
         };
         var lang = 'en';
         try {

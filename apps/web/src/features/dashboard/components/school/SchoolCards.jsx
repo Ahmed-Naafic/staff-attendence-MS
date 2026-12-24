@@ -41,7 +41,7 @@ import { t } from '../../../../i18n/index.js';
  */
 
 export function ModuleOff({ name }) {
-  return <EmptyState compact icon={Info} title={t('{name} is not switched on', { name })} description={t('Your school does not use {name} yet. Contact EduTrack support to switch it on.', { name })} />;
+  return <EmptyState compact icon={Info} title={t('{name} is not switched on', { name })} description={t('Your school does not use {name} yet. Contact Kormeer platform support to switch it on.', { name })} />;
 }
 
 // ---- Filters --------------------------------------------------------------------------------------------

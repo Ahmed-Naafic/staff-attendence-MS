@@ -11,7 +11,7 @@ test('the address’s school first; signed in, the account’s; signed out in th
   assert.deepEqual(chooseSchool({ host: null, account: school('acct'), device, standalone: true }), { school: school('acct'), source: 'account' });
   assert.deepEqual(chooseSchool({ host: null, account: null, device, standalone: true }), { school: null, source: null }, 'Super Admin: platform');
   assert.deepEqual(chooseSchool({ host: null, account: undefined, device, standalone: true }), { school: school('device'), source: 'device' });
-  assert.deepEqual(chooseSchool({ host: null, account: undefined, device, standalone: false }), { school: null, source: null }, 'a browser tab keeps EduTrack’s landing page');
+  assert.deepEqual(chooseSchool({ host: null, account: undefined, device, standalone: false }), { school: null, source: null }, 'a browser tab keeps Kormeer platform’s landing page');
   assert.deepEqual(chooseSchool({ host: null, account: undefined, device: null, standalone: true }), { school: null, source: null });
 });
 

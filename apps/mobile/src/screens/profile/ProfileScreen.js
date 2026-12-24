@@ -110,7 +110,7 @@ export default function ProfileScreen({ navigation }) {
           <Divider />
           <ListRow testID="open-settings" icon="settings-outline" label={t('Settings')} onPress={() => navigation.navigate('Settings')} />
           <Divider />
-          <ListRow icon="information-circle-outline" label={t('About EduTrack')} value={`v${APP_VERSION}`} onPress={() => navigation.navigate('About')} />
+          <ListRow icon="information-circle-outline" label={t('About Kormeer platform')} value={`v${APP_VERSION}`} onPress={() => navigation.navigate('About')} />
         </Card>
 
         <Card style={styles.list}>

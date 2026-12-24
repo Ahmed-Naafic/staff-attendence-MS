@@ -32,7 +32,7 @@ Missing check-out	Bixitaan maqan	انصراف غير مسجّل
 Shift assignment	Qoondaynta wareegga	تعيين النوبة
 Schedule change	Isbeddelka jadwalka	تغيير الجدول
 School or branch status	Xaaladda dugsiga ama laanta	حالة المدرسة أو الفرع
-EduTrack announcement	Ogeysiiska EduTrack	إعلان EduTrack
+Kormeer platform announcement	Ogeysiiska Kormeer platform	إعلان Kormeer platform
 Branch transfer	Wareejinta laanta	النقل بين الفروع
 Notification	Ogeysiis	إشعار
 UTC	UTC	UTC
@@ -44,13 +44,13 @@ Loading notifications…	Ogeysiisyada ayaa la soo rarayaa…	جارٍ تحميل
 Notifications couldn’t be loaded	Ogeysiisyada lama soo rari karin	تعذّر تحميل الإشعارات
 Mark all as read	Calaamadi dhammaan inay la akhriyay	تحديد الكل كمقروء
 No notifications	Ogeysiis ma jiro	لا توجد إشعارات
-Changes to your shifts, your branch and messages from EduTrack appear here.	Isbeddellada wareegyadaada, laantaada iyo fariimaha EduTrack halkan ayay ka muuqdaan.	تظهر هنا التغييرات على نوباتك وفرعك ورسائل EduTrack.
+Changes to your shifts, your branch and messages from Kormeer platform appear here.	Isbeddellada wareegyadaada, laantaada iyo fariimaha Kormeer platform halkan ayay ka muuqdaan.	تظهر هنا التغييرات على نوباتك وفرعك ورسائل Kormeer platform.
 Show older	Muuji kuwii hore	عرض الأقدم
 Missing check-outs	Bixitaanno maqan	انصرافات غير مسجّلة
 Shift assignment changes	Isbeddellada qoondaynta wareegga	تغييرات تعيين النوبات
 Branch schedule changes	Isbeddellada jadwalka laanta	تغييرات جدول الفرع
 School and branch suspensions	Hakinta dugsiga iyo laanta	إيقاف المدرسة والفرع
-EduTrack announcements	Ogeysiisyada EduTrack	إعلانات EduTrack
+Kormeer platform announcements	Ogeysiisyada Kormeer platform	إعلانات Kormeer platform
 Branch transfers	Wareejinta laamaha	النقل بين الفروع
 Lesson attendance reminders	Xasuusinta imaanshaha casharka	تذكيرات حضور الحصص
 Examination invigilation duties	Hawlaha ilaalinta imtixaanka	مهام مراقبة الامتحانات
@@ -59,13 +59,13 @@ Examination invigilation duties	Hawlaha ilaalinta imtixaanka	مهام مراقب
 {value} min	{value} daq	{value} د
 {label}: more minutes	{label}: daqiiqado badan	{label}: دقائق أكثر
 Loading settings…	Dejinta ayaa la soo rarayaa…	جارٍ تحميل الإعدادات…
-Notifications are turned off for EduTrack on this phone. Turn them on in the phone settings to receive reminders.	Ogeysiisyada waa laga damiyay EduTrack taleefankan. Ka shid dejinta taleefanka si aad u hesho xasuusinno.	الإشعارات متوقفة لـ EduTrack على هذا الهاتف. شغّلها من إعدادات الهاتف لتلقي التذكيرات.
+Notifications are turned off for Kormeer platform on this phone. Turn them on in the phone settings to receive reminders.	Ogeysiisyada waa laga damiyay Kormeer platform taleefankan. Ka shid dejinta taleefanka si aad u hesho xasuusinno.	الإشعارات متوقفة لـ Kormeer platform على هذا الهاتف. شغّلها من إعدادات الهاتف لتلقي التذكيرات.
 Check-in reminders need location access set to “Allow all the time”. Without it the reminder cannot work; your check-ins are not affected.	Xasuusinta imaanshaha waxay u baahan tahay in gelitaanka goobta la dejiyo “Oggolow mar walba”. La'aanteed xasuusintu ma shaqayn karto; imaanshahaagu wax saameyn ah ma yeelanayo.	تتطلب تذكيرات الحضور ضبط الوصول إلى الموقع على “السماح دائمًا”. بدونه لا يعمل التذكير؛ ولا يتأثر تسجيل حضورك.
-Location access “Allow all the time” is turned off or restricted for EduTrack. Open the phone settings to allow it, or keep check-in reminders off.	Gelitaanka goobta “Oggolow mar walba” waa dansan yahay ama waa xaddidan yahay EduTrack. Fur dejinta taleefanka si aad u oggolaato, ama xasuusinta imaanshaha dami.	الوصول إلى الموقع “السماح دائمًا” متوقف أو مقيّد لـ EduTrack. افتح إعدادات الهاتف للسماح به، أو أبقِ تذكيرات الحضور متوقفة.
+Location access “Allow all the time” is turned off or restricted for Kormeer platform. Open the phone settings to allow it, or keep check-in reminders off.	Gelitaanka goobta “Oggolow mar walba” waa dansan yahay ama waa xaddidan yahay Kormeer platform. Fur dejinta taleefanka si aad u oggolaato, ama xasuusinta imaanshaha dami.	الوصول إلى الموقع “السماح دائمًا” متوقف أو مقيّد لـ Kormeer platform. افتح إعدادات الهاتف للسماح به، أو أبقِ تذكيرات الحضور متوقفة.
 Notifications and reminders	Ogeysiisyo iyo xasuusinno	الإشعارات والتذكيرات
 Push notifications	Ogeysiisyada degdegga ah	الإشعارات الفورية
 Notify me on this phone	Igu ogeysii taleefankan	أبلغني على هذا الهاتف
-Shows “You have a new notification” on the lock screen. Details are only shown inside EduTrack.	Wuxuu muujiyaa “Waxaad leedahay ogeysiis cusub” shaashadda xiran. Faahfaahinta waxaa lagu muujiyaa oo keliya gudaha EduTrack.	يعرض “لديك إشعار جديد” على شاشة القفل. تُعرض التفاصيل داخل EduTrack فقط.
+Shows “You have a new notification” on the lock screen. Details are only shown inside Kormeer platform.	Wuxuu muujiyaa “Waxaad leedahay ogeysiis cusub” shaashadda xiran. Faahfaahinta waxaa lagu muujiyaa oo keliya gudaha Kormeer platform.	يعرض “لديك إشعار جديد” على شاشة القفل. تُعرض التفاصيل داخل Kormeer platform فقط.
 Reminders	Xasuusinno	التذكيرات
 Your branch or school is suspended, so there are no check-in reminders.	Laantaada ama dugsigaaga waa la hakiyay, sidaas darteed xasuusinta imaanshaha ma jirto.	فرعك أو مدرستك موقوفة، لذا لا توجد تذكيرات حضور.
 Check-in reminder when I arrive	Xasuusinta imaanshaha marka aan imaado	تذكير بالحضور عند وصولي
@@ -83,10 +83,10 @@ Always on.	Mar walba shidan.	مفعّلة دائمًا.
 Notifications are in Somali and kept for 90 days.	Ogeysiisyadu waa Soomaali waxaana la hayaa 90 maalmood.	الإشعارات باللغة الصومالية وتُحفظ لمدة 90 يومًا.
 Notifications follow your language and are kept for 90 days.	Ogeysiisyadu waxay raacaan luqaddaada waxaana la hayaa 90 maalmood.	تتبع الإشعارات لغتك وتُحفظ لمدة 90 يومًا.
 Turn on check-in reminders?	Ma shidaysaa xasuusinta imaanshaha?	تشغيل تذكيرات الحضور؟
-Your phone will tell EduTrack when you arrive at your branch, so it can remind you to check in. Your location is not tracked or saved, and nothing is sent to the server. A reminder never checks you in. Next, allow location “All the time” for EduTrack.	Taleefankaagu wuxuu u sheegi doonaa EduTrack marka aad timaado laantaada, si uu kuugu xasuusiyo imaanshaha. Goobtaada lama raadraaco lamana kaydiyo, waxbana looma diro server-ka. Xasuusintu weligeed ku ma diiwaangeliso imaansho. Kadib, u oggolow EduTrack goobta “Mar walba”.	سيُبلغ هاتفك EduTrack عند وصولك إلى فرعك ليذكّرك بتسجيل الحضور. لا يُتتبّع موقعك ولا يُحفظ، ولا يُرسل شيء إلى الخادم. التذكير لا يسجّل حضورك أبدًا. بعد ذلك، اسمح لـ EduTrack بالموقع “دائمًا”.
+Your phone will tell Kormeer platform when you arrive at your branch, so it can remind you to check in. Your location is not tracked or saved, and nothing is sent to the server. A reminder never checks you in. Next, allow location “All the time” for Kormeer platform.	Taleefankaagu wuxuu u sheegi doonaa Kormeer platform marka aad timaado laantaada, si uu kuugu xasuusiyo imaanshaha. Goobtaada lama raadraaco lamana kaydiyo, waxbana looma diro server-ka. Xasuusintu weligeed ku ma diiwaangeliso imaansho. Kadib, u oggolow Kormeer platform goobta “Mar walba”.	سيُبلغ هاتفك Kormeer platform عند وصولك إلى فرعك ليذكّرك بتسجيل الحضور. لا يُتتبّع موقعك ولا يُحفظ، ولا يُرسل شيء إلى الخادم. التذكير لا يسجّل حضورك أبدًا. بعد ذلك، اسمح لـ Kormeer platform بالموقع “دائمًا”.
 Agree and continue	Oggolow oo sii wad	موافقة ومتابعة
 Not set	Lama dejin	غير محدّد
-About EduTrack	Ku saabsan EduTrack	حول EduTrack
+About Kormeer platform	Ku saabsan Kormeer platform	حول Kormeer platform
 Version	Nooca	الإصدار
 Server	Server-ka	الخادم
 Your location is read only when you check in or out, and is sent with that event to verify that you are within 100 m of your branch. Attendance saved while offline stays on this phone until it is uploaded; the server decides whether each event is accepted. If you forget your password, ask your branch Manager to set a new temporary password.	Goobtaada waxaa la akhriyaa oo keliya marka aad gasho ama baxdo, waxaana lala diraa dhacdadaas si loo xaqiijiyo inaad ku jirto 100 m gudahood ee laantaada. Imaanshaha internet la'aanta lagu kaydiyay wuxuu ku jiraa taleefankan ilaa la diro; server-ka ayaa go'aamiya in dhacdo kasta la aqbalo. Haddii aad ilowdo furaha sirta, weydii maamulaha laantaada inuu kuu dejiyo furaha sirta ku meel gaarka ah oo cusub.	يُقرأ موقعك فقط عند تسجيل الحضور أو الانصراف، ويُرسل مع ذلك الحدث للتحقق من أنك ضمن 100 م من فرعك. يبقى الحضور المحفوظ دون اتصال على هذا الهاتف حتى يُرفع؛ ويقرر الخادم قبول كل حدث. إذا نسيت كلمة المرور، اطلب من مدير فرعك تعيين كلمة مرور مؤقتة جديدة.
@@ -184,7 +184,7 @@ Subjects	Maaddooyinka	المواد
 Teaching	Waxbarid	التدريس
 My Branch	Laantayda	فرعي
 Page not found	Bogga lama helin	الصفحة غير موجودة
-Staff use the EduTrack mobile app	Shaqaaluhu waxay isticmaalaan app-ka taleefanka EduTrack	يستخدم الموظفون تطبيق الهاتف EduTrack
+Staff use the Kormeer platform mobile app	Shaqaaluhu waxay isticmaalaan app-ka taleefanka Kormeer platform	يستخدم الموظفون تطبيق الهاتف Kormeer platform
 No web workspace for this role yet	Doorkan weli ma laha goob shaqo oo shabakadda ah	لا توجد مساحة عمل على الويب لهذا الدور بعد
 Check in and see your attendance in the mobile app. If you take fees for your branch, ask your School Owner to give you Fee Management access, then sign in here again.	Ka diiwaangeli imaanshaha oo ka eeg imaanshahaaga app-ka taleefanka. Haddii aad laantaada lacag u qaado, weydii milkiilaha dugsiga inuu ku siiyo gelitaanka Maaraynta Lacagaha, kadibna mar kale halkan ka soo gal.	سجّل حضورك واطّلع عليه في تطبيق الهاتف. إذا كنت تحصّل الرسوم لفرعك، اطلب من مالك المدرسة منحك صلاحية إدارة الرسوم، ثم سجّل الدخول هنا مرة أخرى.
 This account's role does not have web navigation in this version.	Doorka akoonkan ma laha hagid shabakadeed noocan.	لا يملك دور هذا الحساب تنقلًا على الويب في هذا الإصدار.

@@ -96,10 +96,10 @@ export async function manifestFor(host, lang = 'en', { accountSchoolId = null, d
     categories: ['education', 'productivity'],
   };
   if (!school) {
-    const name = platform.platformName ?? 'EduTrack';
+    const name = platform.platformName ?? 'Kormeer platform';
     return { ...base, name, short_name: shortOf(name), description: DEFAULT_DESCRIPTION, theme_color: DEFAULT_THEME, background_color: DEFAULT_BACKGROUND, icons: EDUTRACK_ICONS };
   }
-  const name = text(school.identity.displayName, lang) || platform.platformName || 'EduTrack';
+  const name = text(school.identity.displayName, lang) || platform.platformName || 'Kormeer platform';
   const short = text(school.identity.shortName, lang) || shortOf(name);
   const tagline = text(school.identity.tagline, lang);
   const palette = school.palettes?.light ?? generatePalettes(school.colors).light;

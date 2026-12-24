@@ -11,7 +11,7 @@ import { getPrisma } from '../config/prisma.js';
  * `schoolIdOf(req)` → the signed-in account's school id (set by requireOwnerSchool /
  * requireManagerBranch). Read from the database on every request, so switching off applies at once.
  */
-export const FEATURE_DISABLED = () => new HttpError(403, 'FEATURE_DISABLED', 'Student Attendance is not switched on for your school. Contact EduTrack support to switch it on.');
+export const FEATURE_DISABLED = () => new HttpError(403, 'FEATURE_DISABLED', 'Student Attendance is not switched on for your school. Contact Kormeer platform support to switch it on.');
 
 export const requireStudentAttendance = (schoolIdOf) => async (req, res, next) => {
   try {

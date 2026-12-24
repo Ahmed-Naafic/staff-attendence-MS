@@ -158,7 +158,7 @@ export async function deviceWipeComplete({ installationId, secret }, req) {
   if (d.wipeState !== 'COMPLETED') {
     await prisma.device.update({ where: { id: d.id }, data: { wipeState: 'COMPLETED', wipeCompletedAt: new Date(), ...(d.wipeDeliveredAt ? {} : { wipeDeliveredAt: new Date() }) } });
     const { schoolId } = await schoolOfUser(prisma, d.userId);
-    await recordAuditEvent({ action: AUDIT_ACTIONS.DEVICE_WIPE_COMPLETED, actor: null, target: { type: 'device', id: d.id, name: d.name }, schoolId, description: `The phone ${d.name} reported its EduTrack data deleted.`, req });
+    await recordAuditEvent({ action: AUDIT_ACTIONS.DEVICE_WIPE_COMPLETED, actor: null, target: { type: 'device', id: d.id, name: d.name }, schoolId, description: `The phone ${d.name} reported its Kormeer platform data deleted.`, req });
   }
   return { done: true };
 }

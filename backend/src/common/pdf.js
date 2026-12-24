@@ -136,7 +136,7 @@ const literal = (text) =>
 
 /** A PDF document built page by page; `toBuffer()` returns the file. */
 export class PdfDocument {
-  constructor({ width = 842, height = 595, title = '', author = 'EduTrack', created = new Date() } = {}) {
+  constructor({ width = 842, height = 595, title = '', author = 'Kormeer platform', created = new Date() } = {}) {
     Object.assign(this, { width, height, title, author, created });
     this.pages = [];
     this.replacedCharacters = false;
@@ -208,7 +208,7 @@ export class PdfDocument {
     const date = `D:${this.created.toISOString().replace(/[-:T]/g, '').slice(0, 14)}Z`;
     // Document information strings are text strings (not page text): UTF-16BE with a byte-order mark, exact for any character.
     const utf16 = (value) => `<FEFF${[...String(value)].map((ch) => Buffer.from(ch, 'utf16le').swap16().toString('hex')).join('').toUpperCase()}>`;
-    const info = add(`<< /Title ${utf16(this.title)} /Author ${utf16(this.author)} /Producer (EduTrack) /CreationDate (${date}) >>`);
+    const info = add(`<< /Title ${utf16(this.title)} /Author ${utf16(this.author)} /Producer (Kormeer platform) /CreationDate (${date}) >>`);
 
     const chunks = [Buffer.from('%PDF-1.7\n%\xE2\xE3\xCF\xD3\n', 'latin1')];
     let offset = chunks[0].length;

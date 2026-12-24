@@ -25,7 +25,7 @@ import { confirmationOk, formatBytes, KIND_LABELS, PRODUCTION_CONFIRMATION, rest
 import { t } from '../../../i18n/index.js';
 const STEPS = [
   ['Stage', t('Neon restores the backup onto a new, separate branch. Production is not touched.')],
-  ['Check', t('EduTrack reads the staged database: it opens, has the application’s tables and migrations, and an active Super Admin. Row counts are shown next to production’s.')],
+  ['Check', t('Kormeer platform reads the staged database: it opens, has the application’s tables and migrations, and an active Super Admin. Row counts are shown next to production’s.')],
   ['Decide', t('Discard the staged branch, or replace production with it after typing a confirmation. The current database is kept as a Neon branch (recovery point) so the switch can be undone.')],
 ];
 
@@ -238,7 +238,7 @@ export function RestoreManagement({ overview, restores, selected, onSelectedUsed
               </div>
             </dl>
             <Alert variant="info" title={t('What staging does')}>
-             {t('Neon creates a new branch with the data as it was at that time, and EduTrack checks it. It uses Neon resources (a branch and briefly a compute) until you discard it or restore production from it.')}
+             {t('Neon creates a new branch with the data as it was at that time, and Kormeer platform checks it. It uses Neon resources (a branch and briefly a compute) until you discard it or restore production from it.')}
             </Alert>
             <Checkbox label={t('I understand that staging does not change production, and that restoring production later replaces all data with this backup\'s.')} checked={understood} onChange={(e) => setUnderstood(e.target.checked)} />
             <div className="flex justify-end gap-2">

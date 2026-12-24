@@ -13,9 +13,9 @@ const LOGO_FULL = require('../../../assets/logo-full.png');
 export default function SplashScreen() {
   const { colors } = useTheme();
   return (
-    <View style={[styles.root, { backgroundColor: palette.navy900 }]} accessibilityLabel={t('EduTrack Staff Attendance is starting')}>
+    <View style={[styles.root, { backgroundColor: palette.navy900 }]} accessibilityLabel={t('Kormeer platform Staff Attendance is starting')}>
       <View style={styles.center}>
-        <Image source={LOGO_FULL} style={styles.logo} resizeMode="contain" accessible accessibilityRole="image" accessibilityLabel={t('EduTrack School Attendance')} />
+        <Image source={LOGO_FULL} style={styles.logo} resizeMode="contain" accessible accessibilityRole="image" accessibilityLabel={t('Kormeer platform School Attendance')} />
         <ActivityIndicator color={colors.accent} style={{ marginTop: space(8) }} />
       </View>
       <View style={[styles.wave, { backgroundColor: palette.navy800 }]} />

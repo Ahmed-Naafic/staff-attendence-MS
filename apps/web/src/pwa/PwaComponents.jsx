@@ -201,7 +201,7 @@ export function PwaUpdateBanner() {
     <div role="status" className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <div className="flex w-full max-w-lg flex-wrap items-center gap-3 rounded-lg border border-border-subtle bg-surface p-3 shadow-lg">
         <RefreshCw className="size-5 shrink-0 text-interactive" aria-hidden="true" />
-        <p className="min-w-0 flex-[1_1_12rem] text-small text-fg">{t('A new version of EduTrack is ready. Save your work, then reload.')}</p>
+        <p className="min-w-0 flex-[1_1_12rem] text-small text-fg">{t('A new version of Kormeer platform is ready. Save your work, then reload.')}</p>
         <div className="flex gap-2">
           <Button size="sm" onClick={() => applyUpdate()}>{t('Reload')}</Button>
           <Button size="sm" variant="ghost" leftIcon={X} onClick={() => setHidden(true)} aria-label={t('Later')}>{t('Later')}</Button>

@@ -24,7 +24,7 @@ export function RequireSession({ children }) {
     return (
       <main className="grid min-h-dvh place-items-center bg-page p-6">
         <ErrorState
-          title={t('EduTrack is not reachable')}
+          title={t('Kormeer platform is not reachable')}
           description={t('Your session could not be checked. Check your connection and try again.')}
           onRetry={retry}
         />

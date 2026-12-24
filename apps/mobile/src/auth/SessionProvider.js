@@ -31,10 +31,10 @@ const defaultClearCaches = async () => clearAccountCaches(await getDatabase());
 
 const SessionContext = createContext(null);
 
-const NOT_MOBILE = t('This account uses the EduTrack web app. The mobile app is for staff, Managers and Accountants.');
+const NOT_MOBILE = t('This account uses the Kormeer platform web app. The mobile app is for staff, Managers and Accountants.');
 const mobileRole = (user) => MOBILE_ROLES.includes(user?.role);
 export const SESSION_ENDED = t('Your session has ended. Sign in again.');
-export const PHONE_WIPED = t('This phone was reported lost or stolen, so its EduTrack data was deleted. Sign in again to register it as a new phone.');
+export const PHONE_WIPED = t('This phone was reported lost or stolen, so its Kormeer platform data was deleted. Sign in again to register it as a new phone.');
 
 export function SessionProvider({ children, baseUrl = apiBaseUrl(), fetchImpl, tokenStore = defaultTokenStore, timeoutMs = REQUEST_TIMEOUT_MS, clearCaches = defaultClearCaches, checkWipe = checkRemoteWipe, device = deviceInfo }) {
   const [state, setState] = useState({ status: 'restoring', user: null, notice: null, offline: false, verified: false, checkedAt: null });
@@ -106,7 +106,7 @@ export function SessionProvider({ children, baseUrl = apiBaseUrl(), fetchImpl, t
         if (error instanceof ApiError && error.retryable && mobileRole(stored.user)) {
           setState({ status: statusFor(stored.user), user: stored.user, notice: null, offline: true, verified: false, checkedAt: null });
         } else if (error instanceof ApiError && error.retryable) {
-          setState({ status: 'signedOut', user: null, notice: t('No connection to the EduTrack server. Try again.'), offline: true, verified: false, checkedAt: null });
+          setState({ status: 'signedOut', user: null, notice: t('No connection to the Kormeer platform server. Try again.'), offline: true, verified: false, checkedAt: null });
         } else {
           endLocally(SESSION_ENDED);
         }

@@ -16,12 +16,12 @@ export default function AboutScreen({ navigation }) {
   }
   return (
     <Screen edges={['top', 'bottom']}>
-      <ScreenHeader title={t('About EduTrack')} onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('About Kormeer platform')} onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={{ padding: space(5), paddingTop: 0 }}>
         <View style={styles.brand}>
           <Logo size={64} />
           <AppText variant="title" style={{ marginTop: space(2) }}>
-            {t('EduTrack')}
+            {t('Kormeer platform')}
           </AppText>
           <AppText variant="body" color={colors.fgSecondary}>
             {t('Staff Attendance')}

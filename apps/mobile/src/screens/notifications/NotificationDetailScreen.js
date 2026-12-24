@@ -10,7 +10,7 @@ const CATEGORY = {
   ASSIGNMENT: t('Shift assignment'),
   SCHEDULE: t('Schedule change'),
   STATUS: t('School or branch status'),
-  ANNOUNCEMENT: t('EduTrack announcement'),
+  ANNOUNCEMENT: t('Kormeer platform announcement'),
   TRANSFER: t('Branch transfer'),
 };
 

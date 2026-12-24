@@ -195,12 +195,12 @@ SO.FEES_OVERDUE = (p) => ({
 });
 SO.FEE_GENERATION_FAILED = (p) => ({
   title: `Khidmadda bisha ${p.month} lama abuuri karin`,
-  body: [`Isku dayo fashilmay: ${p.failures}. EduTrack wuu isku dayi doonaa mar kale.`, 'Waxaad sidoo kale ka bilaabi kartaa Fees → Overview.'].join('\n'),
+  body: [`Isku dayo fashilmay: ${p.failures}. Kormeer platform wuu isku dayi doonaa mar kale.`, 'Waxaad sidoo kale ka bilaabi kartaa Fees → Overview.'].join('\n'),
 });
 
 SO.DEVICE_REPORTED_LOST = (p) => ({
   title: `Telefoon la sheegay inuu lumay: ${p.name}`,
-  body: [`Telefoonka: ${p.device}`, `Waxaa sheegay: ${p.by}`, 'Telefoonka waa la xiray, xogta EduTrack ee ku jirtana waa la tirtiri doonaa marka uu internetka ku xirmo.'].join('\n'),
+  body: [`Telefoonka: ${p.device}`, `Waxaa sheegay: ${p.by}`, 'Telefoonka waa la xiray, xogta Kormeer platform ee ku jirtana waa la tirtiri doonaa marka uu internetka ku xirmo.'].join('\n'),
 });
 SO.DEVICE_APPROVAL_NEEDED = (p) => ({
   title: `Codsi telefoon kale: ${p.name}`,
@@ -232,9 +232,9 @@ const TEMPLATES = { so: SO, en: EN, ar: AR };
 /** Generic push texts (N21): never a name, time, status, branch or reason on the lock screen. */
 export const PUSH_TEXTS = {
   so: {
-    title: 'EduTrack',
+    title: 'Kormeer platform',
     attendance: 'Waxaad leedahay ogeysiis cusub oo imaanshaha ah.',
-    announcement: 'Waxaad leedahay ogeysiis cusub oo EduTrack ah.',
+    announcement: 'Waxaad leedahay ogeysiis cusub oo Kormeer platform ah.',
     examination: 'Waxaad leedahay ogeysiis cusub oo imtixaan ah.',
   },
   ...PUSH_I18N,

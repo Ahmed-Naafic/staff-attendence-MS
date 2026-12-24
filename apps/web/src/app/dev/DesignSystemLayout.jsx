@@ -21,7 +21,7 @@ export default function DesignSystemLayout() {
     <AppShell
       sidebar={
         <Sidebar
-          brand={{ name: 'EduTrack', subtitle: 'Design System' }}
+          brand={{ name: 'Kormeer platform', subtitle: 'Design System' }}
           roleLabel="Preview"
           sections={sections}
         />

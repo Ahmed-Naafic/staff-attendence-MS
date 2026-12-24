@@ -15,7 +15,7 @@ import { pick } from '../i18n';
 import { useTheme } from '../theme/ThemeProvider';
 import { logoDataUri } from './brandingTheme';
 
-const BrandingContext = createContext({ branding: null, logo: null, displayName: 'EduTrack', shortName: 'EduTrack', tagline: '' });
+const BrandingContext = createContext({ branding: null, logo: null, displayName: 'Kormeer platform', shortName: 'Kormeer platform', tagline: '' });
 export const useBranding = () => useContext(BrandingContext);
 const cacheKey = (userId) => `branding:${userId}`;
 
@@ -83,12 +83,12 @@ export function BrandingProvider({ children, openDatabase = getDatabase }) {
 
   const value = useMemo(() => {
     const identity = state.branding?.identity;
-    const displayName = (identity && pick(identity.displayName)) || 'EduTrack';
+    const displayName = (identity && pick(identity.displayName)) || 'Kormeer platform';
     return {
       branding: state.branding,
       logo: (scheme === 'dark' ? state.logos.logoDark || state.logos.logoLight : state.logos.logoLight) || null,
       displayName,
-      shortName: (identity && (pick(identity.shortName) || pick(identity.displayName))) || 'EduTrack',
+      shortName: (identity && (pick(identity.shortName) || pick(identity.displayName))) || 'Kormeer platform',
       tagline: (identity && pick(identity.tagline)) || '',
     };
   }, [state, scheme]);

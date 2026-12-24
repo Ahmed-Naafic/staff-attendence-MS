@@ -40,7 +40,7 @@ export const maxFileBytes = () => Math.floor(env.storageMaxFileMb * 1024 * 1024)
 /** Whether storage features can be offered (configuration only; the bucket is checked on use). */
 export const storageConfigured = () => checkStorageConfig(env).configured;
 
-const notConfigured = () => new HttpError(503, 'STORAGE_NOT_CONFIGURED', 'File storage is not set up yet. Ask EduTrack support to connect it.');
+const notConfigured = () => new HttpError(503, 'STORAGE_NOT_CONFIGURED', 'File storage is not set up yet. Ask Kormeer platform support to connect it.');
 
 function backend() {
   if (!storageConfigured()) throw notConfigured();
@@ -57,7 +57,7 @@ function toHttp(error) {
   if (error instanceof StorageBackendError) {
     if (error.kind === 'denied') {
       console.error(`[storage] Supabase refused the secret key during "${error.operation}". Check SUPABASE_SECRET_KEY.`);
-      return new HttpError(503, 'STORAGE_ACCESS_DENIED', 'File storage refused the connection. Ask EduTrack support to check it.');
+      return new HttpError(503, 'STORAGE_ACCESS_DENIED', 'File storage refused the connection. Ask Kormeer platform support to check it.');
     }
     if (error.kind === 'not_found') return new HttpError(404, 'FILE_MISSING', 'The stored file could not be found.');
     if (error.kind === 'conflict') return new HttpError(409, 'FILE_EXISTS', 'A file is already stored at this location.');
@@ -99,13 +99,13 @@ export async function assertStorageReady(bucket = storageBucket()) {
   } catch (error) {
     if (error.code === 'FILE_MISSING') {
       console.error(`[storage] The bucket "${bucket}" does not exist in the Supabase project.`);
-      throw new HttpError(503, 'STORAGE_BUCKET_MISSING', 'File storage is not ready (its storage area is missing). Ask EduTrack support to check it.');
+      throw new HttpError(503, 'STORAGE_BUCKET_MISSING', 'File storage is not ready (its storage area is missing). Ask Kormeer platform support to check it.');
     }
     throw error;
   }
   if (info.public) {
-    console.error(`[storage] The bucket "${bucket}" is PUBLIC. EduTrack refuses to use it until it is made private.`);
-    throw new HttpError(503, 'STORAGE_BUCKET_PUBLIC', 'File storage is not safe to use (its storage area is public). Ask EduTrack support to make it private.');
+    console.error(`[storage] The bucket "${bucket}" is PUBLIC. Kormeer platform refuses to use it until it is made private.`);
+    throw new HttpError(503, 'STORAGE_BUCKET_PUBLIC', 'File storage is not safe to use (its storage area is public). Ask Kormeer platform support to make it private.');
   }
   bucketChecks.set(bucket, { until: Date.now() + BUCKET_CHECK_MS });
 }

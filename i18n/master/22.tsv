@@ -50,7 +50,7 @@ Only the School Owner manages Accountant accounts.	Milkiilaha dugsiga oo keliya 
 Only the School Owner gives Fee Management access.	Milkiilaha dugsiga oo keliya ayaa bixiya gelitaanka Maaraynta Lacagaha.	يمنح مالك المدرسة فقط صلاحية إدارة الرسوم.
 Only the School Owner changes fee policies.	Milkiilaha dugsiga oo keliya ayaa beddela siyaasadaha lacagaha.	يغيّر مالك المدرسة فقط سياسات الرسوم.
 Only the School Owner changes receipts and invoices.	Milkiilaha dugsiga oo keliya ayaa beddela rasiidhada iyo qaansheegyada.	يغيّر مالك المدرسة فقط الإيصالات والفواتير.
-The school name and logo on receipts and invoices come from the school branding, managed by EduTrack.	Magaca iyo astaanta dugsiga ee rasiidhada iyo qaansheegyada waxay ka yimaadaan astaanta dugsiga, oo EduTrack maareeyo.	يأتي اسم المدرسة وشعارها في الإيصالات والفواتير من هوية المدرسة التي يديرها EduTrack.
+The school name and logo on receipts and invoices come from the school branding, managed by Kormeer platform.	Magaca iyo astaanta dugsiga ee rasiidhada iyo qaansheegyada waxay ka yimaadaan astaanta dugsiga, oo Kormeer platform maareeyo.	يأتي اسم المدرسة وشعارها في الإيصالات والفواتير من هوية المدرسة التي يديرها Kormeer platform.
 Fee structure not found.	Qaab-dhismeedka lacagta lama helin.	لم يُعثر على هيكل الرسوم.
 Check the examination fees.	Hubi lacagaha imtixaanka.	تحقق من رسوم الامتحانات.
 A class or examination type was not found.	Fasal ama nooc imtixaan lama helin.	لم يُعثر على صف أو نوع امتحان.
@@ -166,7 +166,7 @@ The logo for documents is missing. Upload the light mode logo again.	Astaanta du
 Choose a version.	Dooro nooc.	اختر إصدارًا.
 Give a reason (at most 300 characters).	Sheeg sabab (ugu badnaan 300 xaraf).	اذكر سببًا (300 حرف على الأكثر).
 "{slug}" is used by another school. Choose another.	"{slug}" waxaa isticmaala dugsi kale. Dooro mid kale.	«{slug}» تستخدمه مدرسة أخرى. اختر غيره.
-This domain is EduTrack's own. Use the school's subdomain instead.	Domain-kani waa ka EduTrack. Halkii isticmaal subdomain-ka dugsiga.	هذا النطاق خاص بـ EduTrack. استخدم النطاق الفرعي للمدرسة بدلًا منه.
+This domain is Kormeer platform's own. Use the school's subdomain instead.	Domain-kani waa ka Kormeer platform. Halkii isticmaal subdomain-ka dugsiga.	هذا النطاق خاص بـ Kormeer platform. استخدم النطاق الفرعي للمدرسة بدلًا منه.
 {name} already has the custom domain {hostname}. Remove it first.	{name} horey ayuu u lahaa domain-ka gaarka ah {hostname}. Marka hore ka saar.	لـ {name} النطاق المخصص {hostname} بالفعل. أزله أولًا.
 This domain is used by another school.	Domain-kan waxaa isticmaala dugsi kale.	تستخدم مدرسة أخرى هذا النطاق.
 Verify the DNS records first.	Marka hore xaqiiji diiwaannada DNS.	تحقق من سجلات DNS أولًا.

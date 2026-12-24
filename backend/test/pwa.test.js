@@ -129,7 +129,7 @@ after(async () => {
 describe('manifest per address', () => {
   const manifest = (headers) => call('/api/pwa/manifest.webmanifest', { headers });
 
-  test('the central or an unknown address installs EduTrack, with its icons', async () => {
+  test('the central or an unknown address installs Kormeer platform, with its icons', async () => {
     for (const referer of ['http://localhost:5173/dashboard', 'https://unknown-host.test/']) {
       const res = await manifest({ referer });
       assert.equal(res.status, 200);
@@ -157,7 +157,7 @@ describe('manifest per address', () => {
     assert.equal(en.body.icons[0].src, '/icons/icon-192.png');
   });
 
-  test('DISABLED branding installs EduTrack; the address decides, never a query or a forged parameter', async () => {
+  test('DISABLED branding installs Kormeer platform; the address decides, never a query or a forged parameter', async () => {
     const disabled = await manifest({ referer: `https://portal-${lower}.school-b.test/` });
     assert.notEqual(disabled.body.name, 'Hilaal Academy B');
     // School B's page asking for school A by query still gets its own (EduTrack) manifest.
@@ -172,14 +172,14 @@ describe('manifest per address', () => {
 describe('manifest for the signed-in account', () => {
   const manifest = (cookie, referer = 'http://localhost:5173/dashboard') => call('/api/pwa/manifest.webmanifest?v=anything', { cookie, headers: { referer } });
 
-  test('at the central address a signed-in school account installs its own school; visitors and Super Admins EduTrack', async () => {
+  test('at the central address a signed-in school account installs its own school; visitors and Super Admins Kormeer platform', async () => {
     const owner = await manifest(cookies.OWNER_A);
     assert.equal(owner.body.name, 'Hilaal Academy A');
     assert.equal(owner.body.theme_color, '#0a5c36');
     assert.match(owner.headers.get('vary'), /Cookie/);
     assert.notEqual((await manifest(undefined)).body.name, 'Hilaal Academy A', 'signed out');
     assert.notEqual((await manifest(cookies.SA1)).body.name, 'Hilaal Academy A', 'Super Admin: platform');
-    assert.notEqual((await manifest(cookies.OWNER_B)).body.name, 'Hilaal Academy B', 'DISABLED branding: EduTrack');
+    assert.notEqual((await manifest(cookies.OWNER_B)).body.name, 'Hilaal Academy B', 'DISABLED branding: Kormeer platform');
     assert.notEqual((await manifest('edutrack_session=forged-token')).body.name, 'Hilaal Academy A', 'an invalid session is nobody');
   });
 
@@ -212,7 +212,7 @@ describe('installed app at the central address: the device keeps its school', ()
     const onB = await call(`/api/pwa/manifest.webmanifest?device=${encodeURIComponent(token)}`, { headers: { referer: `https://portal-${lower}.school-b.test/` } });
     assert.notEqual(onB.body.name, 'Hilaal Academy A', 'school B’s address');
     const ownerB = await call(`/api/pwa/manifest.webmanifest?device=${encodeURIComponent(token)}`, { cookie: cookies.OWNER_B, headers: { referer: 'http://localhost:5173/' } });
-    assert.notEqual(ownerB.body.name, 'Hilaal Academy A', 'owner B signed in: their school (branding off: EduTrack)');
+    assert.notEqual(ownerB.body.name, 'Hilaal Academy A', 'owner B signed in: their school (branding off: Kormeer platform)');
   });
 });
 
@@ -275,7 +275,7 @@ describe('web push delivery', () => {
     assert.equal(counts.submitted, 1);
     assert.deepEqual(web.sent.map((s) => s.endpoint), [subA.endpoint], 'school B’s owner gets nothing');
     const { payload } = web.sent[0];
-    assert.equal(payload.title, 'EduTrack');
+    assert.equal(payload.title, 'Kormeer platform');
     assert.equal(payload.url, `/notifications?item=${message.sourceKey}`);
     const text = JSON.stringify(payload);
     for (const secret of ['November', 'PWA School', schools.A.name, 'failures']) assert.equal(text.includes(secret), false, `no "${secret}" in the push`);
@@ -326,7 +326,7 @@ describe('web push delivery', () => {
     await sendPendingPush({ sendWeb: web.sendWeb, send: async (batch) => (expo.push(...batch), batch.map(() => ({ status: 'ok', id: randomUUID() }))) });
     assert.equal(web.sent.some((s) => s.endpoint === sub.endpoint), false, 'never to an ended session');
     assert.deepEqual(expo.map((m) => m.to), [expoToken]);
-    assert.equal(expo[0].title, 'EduTrack');
+    assert.equal(expo[0].title, 'Kormeer platform');
   });
 });
 

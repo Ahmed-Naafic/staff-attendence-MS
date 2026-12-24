@@ -175,7 +175,7 @@ function useAppHead(school, deviceToken = null) {
   const icon = school?.assets?.appIcon || school?.assets?.favicon || EDUTRACK_TOUCH_ICON;
   const primary = school?.colors?.primary;
   const color = HEX_COLOR.test(primary ?? '') ? primary : EDUTRACK_THEME;
-  const title = (school?.identity?.shortName?.en || school?.identity?.displayName?.en || '').trim() || 'EduTrack';
+  const title = (school?.identity?.shortName?.en || school?.identity?.displayName?.en || '').trim() || 'Kormeer platform';
   // A new link address makes the browser read the manifest again once the shown school changes (e.g.
   // after signing in). The value is only a cache key: the server picks the school from the address or
   // the session, never from it.

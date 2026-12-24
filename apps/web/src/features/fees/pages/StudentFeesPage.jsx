@@ -132,7 +132,7 @@ function Reminders({ status }) {
       <div className="flex flex-col gap-2 p-4">
         {d && !d.enabled && <Alert variant="info" title={tr('Parent reminders are off')}>{tr('Your School Owner can turn them on under Fees → Settings. The list below still shows guardians of students with overdue fees.')}</Alert>}
         <p className="text-small text-fg-muted">
-          {d ? tr('First reminder after {firstAfterDays} days overdue, then every {repeatDays} days. EduTrack has no direct WhatsApp or SMS service: send from your phone, then mark it sent.', { firstAfterDays: d.firstAfterDays, repeatDays: d.repeatDays }) : tr('Loading…')}
+          {d ? tr('First reminder after {firstAfterDays} days overdue, then every {repeatDays} days. Kormeer platform has no direct WhatsApp or SMS service: send from your phone, then mark it sent.', { firstAfterDays: d.firstAfterDays, repeatDays: d.repeatDays }) : tr('Loading…')}
         </p>
         {error && <Alert variant="error">{error}</Alert>}
       </div>

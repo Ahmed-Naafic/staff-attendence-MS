@@ -36,7 +36,7 @@ export function ExamPage({ title, description, primaryAction, children }) {
           <EmptyState
             icon={GraduationCap}
             title={t('Examinations are not switched on for your school')}
-            description={t('Examination timetables, marks, results and report cards become available once EduTrack support switches them on for your school.')}
+            description={t('Examination timetables, marks, results and report cards become available once Kormeer platform support switches them on for your school.')}
           />
         </Card>
       ) : (

@@ -57,7 +57,7 @@ export function safeNotificationUrl(value, origin) {
 
 /** The text a push may show: the generic title and body the server sent, trimmed; EduTrack's otherwise. */
 export function notificationText(data) {
-  const title = typeof data?.title === 'string' && data.title.trim() ? data.title.trim().slice(0, 80) : 'EduTrack';
+  const title = typeof data?.title === 'string' && data.title.trim() ? data.title.trim().slice(0, 80) : 'Kormeer platform';
   const body = typeof data?.body === 'string' ? data.body.trim().slice(0, 200) : '';
   return { title, body };
 }
